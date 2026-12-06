@@ -1,0 +1,95 @@
+name: Synthetic Scene Render Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    name: Render multi-scene synthetic MP4 and run QC
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes ffmpeg
+
+      - name: Render two-scene synthetic video
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p output
+          FONT=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
+          test -f "$FONT"
+
+          ffmpeg -hide_banner -y \
+            -f lavfi -i "color=c=0x17243A:s=1280x720:r=24:d=6" \
+            -f lavfi -i "color=c=0x8A4B22:s=1280x720:r=24:d=6" \
+            -f lavfi -i "sine=frequency=440:sample_rate=48000:duration=12" \
+            -filter_complex "\
+              [0:v]drawtext=fontfile=$FONT:text='ROOT MEDIA CLOUD':fontcolor=white:fontsize=58:box=1:boxcolor=black@0.35:boxborderw=24:x='(w-text_w)/2+18*sin(t*1.2)':y='(h-text_h)/2-35'[scene1];\
+              [1:v]drawtext=fontfile=$FONT:text='CLOUD RENDER PIPELINE':fontcolor=white:fontsize=48:box=1:boxcolor=black@0.35:boxborderw=24:x='(w-text_w)/2+18*sin(t*1.2)':y='(h-text_h)/2-35'[scene2];\
+              [scene1][scene2]concat=n=2:v=1:a=0[v]" \
+            -map "[v]" -map 2:a \
+            -c:v libx264 -preset veryfast -pix_fmt yuv420p \
+            -c:a aac -b:a 128k -shortest -movflags +faststart \
+            output/root-media-cloud-scene-demo.mp4
+
+      - name: Validate render and write QC report
+        shell: bash
+        run: |
+          set -euo pipefail
+          ffprobe -v error \
+            -show_entries format=duration,size:stream=codec_type,width,height,avg_frame_rate \
+            -of json output/root-media-cloud-scene-demo.mp4 > output/probe.json
+
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          video_path = Path("output/root-media-cloud-scene-demo.mp4")
+          data = json.loads(Path("output/probe.json").read_text())
+          streams = data.get("streams", [])
+          video = next((s for s in streams if s.get("codec_type") == "video"), None)
+          audio = next((s for s in streams if s.get("codec_type") == "audio"), None)
+          duration = float(data.get("format", {}).get("duration", 0))
+          size = video_path.stat().st_size
+
+          checks = {
+              "video_stream_present": video is not None,
+              "audio_stream_present": audio is not None,
+              "width_1280": bool(video and video.get("width") == 1280),
+              "height_720": bool(video and video.get("height") == 720),
+              "frame_rate_24fps": bool(video and video.get("avg_frame_rate") == "24/1"),
+              "duration_12_seconds": 11.8 <= duration <= 12.2,
+              "file_size_over_100kb": size > 100_000,
+          }
+          report = {
+              "result": "PASS" if all(checks.values()) else "FAIL",
+              "checks": checks,
+              "duration_seconds": round(duration, 3),
+              "file_size_bytes": size,
+              "video": video,
+              "audio": audio,
+              "scenes": 2,
+              "note": "Synthetic demonstration only; no private assets or voice used."
+          }
+          Path("output/qc-report.json").write_text(json.dumps(report, indent=2) + "\n")
+          print(json.dumps(report, indent=2))
+          if not all(checks.values()):
+              raise SystemExit("QC failed")
+          PY
+
+      - name: Upload synthetic MP4 and QC report
+        uses: actions/upload-artifact@v4
+        with:
+          name: root-media-cloud-scene-render
+          path: |
+            output/root-media-cloud-scene-demo.mp4
+            output/qc-report.json
+          if-no-files-found: error
+          retention-days: 1
