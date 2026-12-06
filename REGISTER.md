@@ -243,3 +243,9 @@ Build an isolated, free-first GitHub Actions proof of concept that renders and v
 ### User media review — Hindi shaping diagnostic — 2026-12-07
 - User confirmed completion of their own MP4 watch/listen review after the assistant's technical and preview-frame inspection.
 - **Review completion: CONFIRMED.** The user has not separately stated whether the visual/audio quality was acceptable or whether any defects were noticed; do not infer acceptance or a defect-free result from the word “Done”.
+
+
+### User media acceptance — Hindi shaping diagnostic — 2026-12-07
+- User explicitly confirmed that both the video and audio looked/sounded correct.
+- **User visual/audio review: ACCEPTED.** Combined with the successful runtime QC and assistant inspection of both preview frames, the synthetic Hindi shaping diagnostic is fully accepted for its registered scope.
+- Scope limitation remains: this is synthetic diagnostic acceptance only; it is not production lesson, private voice, long-form render, or RME integration acceptance.
