@@ -1,0 +1,61 @@
+name: Synthetic FFmpeg Render Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    name: Render and validate synthetic MP4
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes ffmpeg
+
+      - name: Generate synthetic 10-second video
+        run: |
+          mkdir -p output
+          ffmpeg -hide_banner -y \
+            -f lavfi -i "testsrc2=size=1280x720:rate=24:duration=10" \
+            -f lavfi -i "sine=frequency=440:sample_rate=48000:duration=10" \
+            -c:v libx264 -preset veryfast -pix_fmt yuv420p \
+            -c:a aac -b:a 128k -shortest \
+            -movflags +faststart output/root-media-cloud-synthetic-test.mp4
+
+      - name: Validate output with ffprobe
+        run: |
+          ffprobe -v error \
+            -show_entries format=duration:stream=codec_type,width,height,avg_frame_rate \
+            -of json output/root-media-cloud-synthetic-test.mp4 > output/probe.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          data = json.loads(Path("output/probe.json").read_text())
+          streams = data.get("streams", [])
+          video = next((s for s in streams if s.get("codec_type") == "video"), None)
+          audio = next((s for s in streams if s.get("codec_type") == "audio"), None)
+          duration = float(data.get("format", {}).get("duration", 0))
+
+          assert video is not None, "Missing video stream"
+          assert audio is not None, "Missing audio stream"
+          assert video.get("width") == 1280, f"Unexpected width: {video.get('width')}"
+          assert video.get("height") == 720, f"Unexpected height: {video.get('height')}"
+          assert video.get("avg_frame_rate") == "24/1", f"Unexpected frame rate: {video.get('avg_frame_rate')}"
+          assert 9.8 <= duration <= 10.2, f"Unexpected duration: {duration}"
+          print(f"PASS: duration={duration:.3f}s, 1280x720, 24fps, audio present")
+          PY
+
+      - name: Upload synthetic render artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: root-media-cloud-synthetic-render
+          path: output/root-media-cloud-synthetic-test.mp4
+          if-no-files-found: error
+          retention-days: 1
