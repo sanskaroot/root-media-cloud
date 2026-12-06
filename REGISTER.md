@@ -55,22 +55,22 @@ Build an isolated, free-first GitHub Actions proof of concept that renders and v
 - 2026-12-07: Manual-only synthetic FFmpeg workflow committed in `38904f41a718824ab4ffd04c41504e70d3808170`.
 - 2026-12-07: User manually dispatched workflow. GitHub Actions run #1 completed successfully; job, ffprobe validation, and artifact upload verified.
 
-## Phase 2 — Registered next work (NOT YET IMPLEMENTED)
+## Phase 2 — Implementation committed; runtime verification pending
 **Goal:** Prove a repeatable, scene-based synthetic video pipeline in GitHub-hosted cloud compute before introducing any real lesson content.
 
 ### Planned scope
-- Add a second manual-only workflow; do not alter the already-passing Phase 1 workflow.
+- [x] Add a second manual-only workflow; the already-passing Phase 1 workflow remains unchanged.
 - Accept only bounded, non-sensitive render parameters (for example: sample title and short duration); keep safe defaults and strict input validation.
-- Generate a short multi-scene synthetic MP4 with generated backgrounds, simple motion/scene transitions, title cards, and synthetic placeholder audio.
-- Run automated QC with ffprobe and explicit checks for video/audio streams, dimensions, frame rate, duration, and non-zero output size.
-- Upload the MP4 plus a small machine-readable QC report as a short-retention Actions artifact.
+- [x] Generate a 12-second, two-scene synthetic MP4 with generated backgrounds, moving title text, and synthetic placeholder audio.
+- [x] Add automated QC using ffprobe for video/audio streams, dimensions, frame rate, duration, and output size.
+- [x] Upload the MP4 plus a machine-readable QC report as a one-day Actions artifact.
 - Keep all code/assets synthetic and publicly safe.
 
 ### Phase 2 acceptance criteria
-1. Manual-only trigger; GitHub-hosted runner; no secrets or external services.
-2. Render produces a multi-scene MP4 with at least two distinct scenes and an audio stream.
-3. QC fails closed if required streams, dimensions, frame rate, duration, or output file are invalid.
-4. Artifact contains the MP4 and QC report.
+1. Manual-only trigger; GitHub-hosted runner; no secrets or external services. **Workflow definition verified; runtime pending.**
+2. Render produces a multi-scene MP4 with at least two distinct scenes and an audio stream. **Pending user-dispatched run.**
+3. QC fails closed if required streams, dimensions, frame rate, duration, or output file are invalid. **Code implemented; runtime pending.**
+4. Artifact contains the MP4 and QC report. **Pending user-dispatched run.**
 5. Run evidence and commit SHA are appended here after user dispatches the workflow and the run is verified.
 
 ### Explicit exclusions
@@ -79,3 +79,4 @@ Build an isolated, free-first GitHub Actions proof of concept that renders and v
 - No automatic workflow execution; user must manually dispatch Phase 2 test.
 - No production-ready claim from synthetic tests.
 
+- 2026-12-07: Phase 2 workflow committed in `62eaeb8257c566d393c3140ede89772dc3ecb403`; workflow file and GitHub Actions workflow registration verified active. No run has been dispatched yet; Phase 2 remains runtime-unverified.\n
