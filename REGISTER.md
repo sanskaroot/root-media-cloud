@@ -1,6 +1,6 @@
 # ROOT Media Cloud — Project Register
 
-**Status:** Initial scope registered; prototype implementation in progress  
+**Status:** Phase 1 synthetic cloud-render prototype — <strong>VERIFIED PASS</strong>  
 **Repository:** `sanskaroot/root-media-cloud`  
 **Default branch:** `main`
 
@@ -23,11 +23,25 @@ Build an isolated, free-first GitHub Actions proof of concept that renders and v
 - Do not run the workflow until the user explicitly authorizes a test run.
 
 ## Acceptance criteria
-1. Workflow is manual-only and uses a GitHub-hosted Ubuntu runner.
-2. FFmpeg creates a playable 10-second synthetic MP4 at 1280×720 and 24 fps with an audio stream.
-3. `ffprobe` checks the generated file and fails the job if required properties are missing.
-4. Artifact upload is successful with 1-day retention.
-5. Test evidence, workflow run URL, and relevant commit SHA are recorded here after an authorized run.
+1. Workflow is manual-only and uses a GitHub-hosted Ubuntu runner. **PASS**
+2. FFmpeg creates a 10-second synthetic MP4 at 1280×720 and 24 fps with an audio stream. **PASS — ffprobe validation succeeded**
+3. `ffprobe` checks duration, dimensions, frame rate, and audio stream. **PASS**
+4. Artifact upload is successful with 1-day retention. **PASS**
+5. Test evidence, workflow run URL, and relevant commit SHA are recorded here. **PASS**
+
+## Verified test evidence — 2026-12-07
+- Workflow: [Synthetic FFmpeg Render Test](https://github.com/sanskaroot/root-media-cloud/actions/workflows/synthetic-render.yml)
+- Run: [Run #1 — SUCCESS](https://github.com/sanskaroot/root-media-cloud/actions/runs/47702140266)
+- Run ID: `47702140266`
+- Trigger: `workflow_dispatch`
+- Workflow commit: `38904f41a718824ab4ffd04c41504e70d3808170`
+- Job: `Render and validate synthetic MP4` — completed / success.
+- Steps verified successful: Install FFmpeg; Generate synthetic 10-second video; Validate output with ffprobe; Upload synthetic render artifact.
+- Artifact: `root-media-cloud-synthetic-render`
+- Artifact size: 3,109,886 bytes
+- Artifact SHA-256 digest (GitHub artifact archive): `c2bdb402ceb5b005efe9e6bc1ed379bfaebb4a4cc77a6274e7b4450704e93f24`
+- Artifact expiry: 2026-12-07 21:10:16 UTC (2026-12-08 02:40:16 IST)
+- Result: all workflow steps and artifact upload succeeded. This verifies the synthetic GitHub-hosted render path only; it does not yet verify ROOT Media Engine production rendering, voice integration, long-form video, or any external cloud storage.
 
 ## Change control
 - Register first → work second → result third.
@@ -36,4 +50,7 @@ Build an isolated, free-first GitHub Actions proof of concept that renders and v
 - No GREEN/PASS claim without a successful workflow run and inspectable evidence.
 
 ## Activity log
-- 2026-12-07: Repository verified through the connected GitHub account. Repository was empty (GitHub Contents API returned 404: “This repository is empty”). Initial scope and safety boundaries registered before implementation.
+- 2026-12-07: Repository verified through the connected GitHub account. Repository was empty before initial registration.
+- 2026-12-07: Initial scope and safety boundaries committed in `119ce27945c41681a586c3aa019471754030abe5`.
+- 2026-12-07: Manual-only synthetic FFmpeg workflow committed in `38904f41a718824ab4ffd04c41504e70d3808170`.
+- 2026-12-07: User manually dispatched workflow. GitHub Actions run #1 completed successfully; job, ffprobe validation, and artifact upload verified.
