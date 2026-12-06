@@ -238,3 +238,8 @@ Build an isolated, free-first GitHub Actions proof of concept that renders and v
 - Both extracted preview frames were independently inspected: Devanagari title and conjunct/diacritic sample text are legible with no visible missing-glyph boxes or obvious broken shaping.
 - Runner report: render time 2 seconds; 4 vCPU; approximately 15.7 GB RAM available; output 1.1 MB. These are hosted-runner measurements, not laptop measurements.
 - **Status: Hindi shaping diagnostic technical verification — VERIFIED PASS.** Assistant visual inspection of both preview frames — PASS. User's own viewing/listening confirmation remains separate and is not claimed. This synthetic diagnostic does not prove production lesson rendering, voice integration, long-form production, or all Hindi fonts/text combinations.
+
+
+### User media review — Hindi shaping diagnostic — 2026-12-07
+- User confirmed completion of their own MP4 watch/listen review after the assistant's technical and preview-frame inspection.
+- **Review completion: CONFIRMED.** The user has not separately stated whether the visual/audio quality was acceptable or whether any defects were noticed; do not infer acceptance or a defect-free result from the word “Done”.
