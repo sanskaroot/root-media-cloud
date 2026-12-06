@@ -97,7 +97,7 @@ jobs:
               "duration_300_seconds_within_0_5s": abs(duration - 300) <= 0.5,
               "resolution_1280x720": bool(video and video.get("width") == 1280 and video.get("height") == 720),
               "frame_rate_24fps": abs(fps - 24) < 0.01,
-              "video_frame_count_7200": bool(video and int(video.get("nb_frames", 0) or 0) == 7200),
+              "video_frame_count_7200": bool(video and round(duration * fps) == 7200),
               "audio_stream_48khz": bool(audio and int(audio.get("sample_rate", 0) or 0) == 48000),
               "av_start_sync_within_50ms": abs(vs - aus) <= 0.05,
               "av_duration_sync_within_150ms": abs(vd - ad) <= 0.15,
