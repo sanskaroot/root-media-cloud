@@ -301,3 +301,35 @@ Measure render duration, output size, and hosted-runner resource use at five min
 - Audio is a generated 440 Hz synthetic tone only, not human speech or TTS. User visual/listening review of this 5-minute MP4 has not yet been recorded; assistant has inspected the QC logs, not the downloaded video/preview image.
 - **Status: hosted runtime and strict technical QC — VERIFIED PASS (11/11). User media review — PENDING.** One five-minute synthetic test does not establish 1–2 hour production capacity or production readiness.
 
+## Next registered task — 15-minute synthetic cloud render
+**Status: REGISTERED; implementation pending.**
+
+### Trigger and prior result
+- User asked to proceed after the 5-minute synthetic render. The user described that output as “Thik hi”; record this as a brief positive/okay review, not a detailed production-quality sign-off.
+- Prior 5-minute run: `47706461643`; strict technical QC 11/11 PASS; hosted runner render time 25.38 sec; peak RAM 226,472 KB; MP4 77,143,359 bytes.
+- Prior test audio was a 440 Hz synthetic tone, not speech or TTS.
+
+### Purpose
+Measure whether a longer 15-minute synthetic render remains stable on a GitHub-hosted runner, and record the scaling of render time, output size, CPU/RAM and artifact upload.
+
+### Scope
+- Create a separate manual-only workflow on a feature branch; preserve the existing 5-minute and 60-second workflows unchanged.
+- GitHub-hosted Ubuntu runner only; synthetic generated video, Hindi/Latin title cards and 440 Hz tone only.
+- Render exactly 900 seconds at 1280×720, 24 fps, H.264/AAC; 48 kHz mono audio.
+- Capture FFmpeg/FFprobe versions, runner CPU/RAM/storage observations, render wall time, CPU time/utilization, peak RAM, output size, ffprobe metadata, black-frame scan and MP4 SHA-256.
+- Strict QC: duration within 0.5 sec; 1280×720; 24 fps and 21,600 frames; audio stream at 48 kHz; A/V start delta <=50 ms; A/V duration delta <=150 ms; no detected black frames; valid SHA-256; non-empty output; preview frame exists.
+- Upload MP4, preview and reports even if QC fails; artifact retention <=7 days.
+- Manual `workflow_dispatch` only. User performs the dispatch after workflow is merged to main.
+
+### Acceptance criteria
+1. Workflow code is committed on a feature branch and a PR is opened for review.
+2. Workflow remains manual-only and uses GitHub-hosted Ubuntu; no secrets or external services.
+3. A user-dispatched run completes and all strict QC checks pass.
+4. Record run ID, commit SHA, artifact ID/digest/expiry, MP4 SHA/size, render time and resource metrics.
+5. User review of MP4/preview remains distinct from automated QC. Tone is not voice; no TTS/voice acceptance may be inferred.
+
+### Safety and limits
+- Synthetic-only public repository: no private voice, lesson scripts, customer data, production assets, secrets, tokens, private RME/BullRoot access, external storage, paid APIs, billing, deployment or automatic dispatch.
+- One 15-minute synthetic run does not establish 1-hour/2-hour production capacity or production readiness.
+- Do not integrate Node/Sharp or private RME assets until results are recorded and the single-worker versus disposable cloud runner decision is separately registered in the private RME Master Register.
+
