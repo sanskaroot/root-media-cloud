@@ -1,0 +1,165 @@
+name: Hindi 60s Synthetic Render — Phases 3 to 5
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render-and-qc:
+    name: Hindi render, full QC, and resource report
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Install FFmpeg and Devanagari font
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install --yes ffmpeg fonts-noto-core
+          fc-cache -f
+          FONT="$(find /usr/share/fonts -type f -iname 'NotoSansDevanagari-Regular.ttf' | head -n 1)"
+          test -n "$FONT"
+          echo "DEVANAGARI_FONT=$FONT" >> "$GITHUB_ENV"
+          echo "Using Devanagari font: $FONT"
+
+      - name: Render 60-second synthetic Hindi video and measure resources
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p output
+          WORKSPACE="$GITHUB_WORKSPACE"
+          df -B1 --output=avail "$WORKSPACE" | tail -n 1 | tr -d ' ' > output/storage-available-before.txt
+          du -sb "$WORKSPACE" | awk '{print $1}' > output/workspace-bytes-before.txt
+
+          /usr/bin/time -f '%e %U %S %P %M' -o output/render-time.txt \
+            ffmpeg -hide_banner -y \
+              -f lavfi -i "testsrc2=size=1280x720:rate=24:duration=60" \
+              -f lavfi -i "sine=frequency=440:sample_rate=48000:duration=60" \
+              -vf "drawtext=fontfile='$DEVANAGARI_FONT':text='नमस्ते भारत':fontcolor=white:fontsize=76:box=1:boxcolor=0x17243A@0.82:boxborderw=28:x='(w-text_w)/2+22*sin(t*0.8)':y='(h-text_h)/2',drawtext=fontfile='$DEVANAGARI_FONT':text='SYNTHETIC FONT TEST':fontcolor=white:fontsize=28:x=(w-text_w)/2:y=h-100" \
+              -map 0:v:0 -map 1:a:0 \
+              -t 60 -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p \
+              -r 24 -fps_mode cfr -c:a aac -b:a 128k -ar 48000 \
+              -movflags +faststart output/root-media-cloud-hindi-60s.mp4
+
+          df -B1 --output=avail "$WORKSPACE" | tail -n 1 | tr -d ' ' > output/storage-available-after.txt
+          du -sb "$WORKSPACE" | awk '{print $1}' > output/workspace-bytes-after.txt
+          sha256sum output/root-media-cloud-hindi-60s.mp4 | awk '{print $1}' > output/video-sha256.txt
+
+      - name: Probe streams and scan for black frames
+        shell: bash
+        run: |
+          set -euo pipefail
+          ffprobe -v error \
+            -show_entries format=duration,size:stream=index,codec_type,width,height,avg_frame_rate,start_time,duration,sample_rate,channels \
+            -of json output/root-media-cloud-hindi-60s.mp4 > output/probe.json
+
+          ffmpeg -hide_banner -i output/root-media-cloud-hindi-60s.mp4 \
+            -vf "blackdetect=d=0.1:pix_th=0.10" -an -f null - \
+            2> output/blackdetect.log
+
+      - name: Evaluate QC and write reports
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, re, subprocess
+          from pathlib import Path
+
+          out = Path("output")
+          probe = json.loads((out / "probe.json").read_text())
+          streams = probe.get("streams", [])
+          video = next((s for s in streams if s.get("codec_type") == "video"), None)
+          audio = next((s for s in streams if s.get("codec_type") == "audio"), None)
+          duration = float(probe.get("format", {}).get("duration", 0) or 0)
+          video_duration = float((video or {}).get("duration", 0) or 0)
+          audio_duration = float((audio or {}).get("duration", 0) or 0)
+          video_start = float((video or {}).get("start_time", 0) or 0)
+          audio_start = float((audio or {}).get("start_time", 0) or 0)
+          size = (out / "root-media-cloud-hindi-60s.mp4").stat().st_size
+          sha256 = (out / "video-sha256.txt").read_text().strip()
+          black_log = (out / "blackdetect.log").read_text(errors="replace")
+          black_events = re.findall(r"black_(?:start|end):", black_log)
+
+          sync_start_delta = abs(video_start - audio_start)
+          sync_duration_delta = abs(video_duration - audio_duration)
+          checks = {
+              "duration_60_seconds": 59.8 <= duration <= 60.2,
+              "resolution_1280x720": bool(video and video.get("width") == 1280 and video.get("height") == 720),
+              "frame_rate_24fps": bool(video and video.get("avg_frame_rate") == "24/1"),
+              "audio_stream_present": bool(audio and int(audio.get("sample_rate", 0)) >= 44100),
+              "av_start_sync_within_50ms": sync_start_delta <= 0.05,
+              "av_duration_sync_within_50ms": sync_duration_delta <= 0.05,
+              "no_detected_black_frames": len(black_events) == 0,
+              "sha256_present": bool(re.fullmatch(r"[0-9a-f]{64}", sha256)),
+              "output_nonempty": size > 100_000,
+              "devanagari_font_installed": Path(__import__("os").environ["DEVANAGARI_FONT"]).is_file(),
+          }
+
+          time_parts = (out / "render-time.txt").read_text().strip().split()
+          elapsed, user_cpu, system_cpu, cpu_percent, max_rss_kb = time_parts
+          available_before = int((out / "storage-available-before.txt").read_text())
+          available_after = int((out / "storage-available-after.txt").read_text())
+          workspace_before = int((out / "workspace-bytes-before.txt").read_text())
+          workspace_after = int((out / "workspace-bytes-after.txt").read_text())
+
+          qc = {
+              "result": "PASS" if all(checks.values()) else "FAIL",
+              "checks": checks,
+              "duration_seconds": round(duration, 3),
+              "video_stream": video,
+              "audio_stream": audio,
+              "av_sync": {
+                  "start_delta_seconds": round(sync_start_delta, 6),
+                  "duration_delta_seconds": round(sync_duration_delta, 6),
+                  "tolerance_seconds": 0.05,
+              },
+              "black_frame_scan": {
+                  "detected_events": len(black_events),
+                  "method": "ffmpeg blackdetect, duration threshold 0.1s, pixel threshold 0.10",
+                  "log": "blackdetect.log",
+              },
+              "sha256": sha256,
+              "output_size_bytes": size,
+              "font": __import__("os").environ["DEVANAGARI_FONT"],
+              "content": "Synthetic Devanagari text and synthetic tone only.",
+          }
+          resource = {
+              "render_elapsed_seconds": float(elapsed),
+              "cpu_user_seconds": float(user_cpu),
+              "cpu_system_seconds": float(system_cpu),
+              "cpu_utilization_percent": cpu_percent,
+              "peak_ram_kb": int(max_rss_kb),
+              "storage_available_before_bytes": available_before,
+              "storage_available_after_bytes": available_after,
+              "workspace_bytes_before": workspace_before,
+              "workspace_bytes_after": workspace_after,
+              "rendered_video_bytes": size,
+              "measurement_note": "Runner-level measurements from /usr/bin/time, df, and du; values describe this GitHub-hosted job only.",
+          }
+          (out / "qc-report.json").write_text(json.dumps(qc, indent=2, ensure_ascii=False) + "\n")
+          (out / "resource-report.json").write_text(json.dumps(resource, indent=2) + "\n")
+          print("QC REPORT")
+          print(json.dumps(qc, indent=2, ensure_ascii=False))
+          print("RESOURCE REPORT")
+          print(json.dumps(resource, indent=2))
+          if not all(checks.values()):
+              raise SystemExit("QC failed; artifact will not be uploaded as a successful render.")
+          PY
+
+      - name: Upload MP4 and all QC/resource evidence as one artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: root-media-cloud-hindi-60s-qc
+          path: |
+            output/root-media-cloud-hindi-60s.mp4
+            output/qc-report.json
+            output/resource-report.json
+            output/probe.json
+            output/blackdetect.log
+            output/video-sha256.txt
+          if-no-files-found: error
+          retention-days: 1
