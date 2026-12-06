@@ -249,3 +249,10 @@ Build an isolated, free-first GitHub Actions proof of concept that renders and v
 - User explicitly confirmed that both the video and audio looked/sounded correct.
 - **User visual/audio review: ACCEPTED.** Combined with the successful runtime QC and assistant inspection of both preview frames, the synthetic Hindi shaping diagnostic is fully accepted for its registered scope.
 - Scope limitation remains: this is synthetic diagnostic acceptance only; it is not production lesson, private voice, long-form render, or RME integration acceptance.
+
+
+### Acceptance clarification — synthetic tone is not voice — 2026-12-07
+- User clarified that the audible content in the Hindi shaping diagnostic was the sustained synthetic “tin/tone” sound, not a human voice.
+- Correct interpretation: user has reviewed and accepted the synthetic video and its test tone/audio track only.
+- **Human voice/TTS quality acceptance: NOT TESTED.** Do not describe this run as voice testing or voice approval. The workflow intentionally generated a 440 Hz synthetic tone and used no real/private voice.
+- This clarification supersedes any broader wording in the earlier user media acceptance entry that could be read as acceptance of a human voice.
