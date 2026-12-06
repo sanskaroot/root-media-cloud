@@ -256,3 +256,35 @@ Build an isolated, free-first GitHub Actions proof of concept that renders and v
 - Correct interpretation: user has reviewed and accepted the synthetic video and its test tone/audio track only.
 - **Human voice/TTS quality acceptance: NOT TESTED.** Do not describe this run as voice testing or voice approval. The workflow intentionally generated a 440 Hz synthetic tone and used no real/private voice.
 - This clarification supersedes any broader wording in the earlier user media acceptance entry that could be read as acceptance of a human voice.
+
+
+### User media review — Hindi shaping diagnostic — 2026-12-07 (confirmation)
+- User confirmed that the two preview frames were visually correct and the 60-second MP4/test-tone playback check was completed successfully.
+- **User review: ACCEPTED for synthetic Hindi visuals and synthetic tone only.** Human voice/TTS remains NOT TESTED.
+
+## Next registered task — 5-minute synthetic cloud render
+**Status: REGISTERED; implementation pending.**
+
+### Purpose
+Measure render duration, output size, and hosted-runner resource use at five minutes before considering any private production renderer or private assets.
+
+### Scope
+- Add a separate manual-only GitHub Actions workflow on a feature branch; do not modify the existing 60-second diagnostic workflow.
+- GitHub-hosted Ubuntu runner only; synthetic Hindi text and generated test tone only.
+- Render exactly 300 seconds at 1280×720, 24 fps, H.264/AAC; include Devanagari title cards and a synthetic tone, not speech.
+- Capture FFmpeg/FFprobe versions, render wall time, CPU/RAM/storage observations, output size, ffprobe metadata, and MP4 SHA-256.
+- Run strict QC for duration, resolution, frame rate, audio presence, A/V synchronization, and valid SHA-256; upload evidence even on QC failure.
+- Artifact retention: 7 days or less. Manual workflow_dispatch only.
+
+### Acceptance criteria
+1. Workflow code is committed and remains manual-only on GitHub-hosted Ubuntu.
+2. A manually dispatched run completes successfully.
+3. QC confirms a 300-second 1280×720/24fps synthetic MP4 with audio and valid SHA-256.
+4. Record actual render time, output size, runner resource observations, run ID, artifact details, and commit SHA.
+5. User reviews the resulting MP4 and preview frames. Synthetic tone is not voice; no TTS/voice acceptance may be inferred.
+
+### Safety and limits
+- Public repository remains synthetic-only. No private voice, scripts, customer data, production assets, secrets, tokens, RME/BullRoot access, external storage, paid APIs, billing, or deployment.
+- This test measures one 5-minute synthetic workload only; it does not establish 1–2 hour capacity or production reliability.
+- Do not proceed to Node/Sharp/private RME renderer integration until this result is recorded and a separate decision is registered in the private RME Master Register: single-worker policy versus disposable cloud runner.
+- User manually dispatches the workflow; no automatic run.
