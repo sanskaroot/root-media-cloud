@@ -141,3 +141,38 @@ Build an isolated, free-first GitHub Actions proof of concept that renders and v
 - Visual frame review at 5 seconds confirms the Hindi heading `नमस्ते भारत` and Latin caption `SYNTHETIC FONT TEST` both render legibly; the earlier missing-glyph issue is resolved.
 - Runner resource report: render elapsed 7.02 s; CPU user 22.33 s; CPU system 0.44 s; reported CPU utilization 324%; peak RAM 222,136 KB (~217 MB); video output 19,372,639 bytes. These are GitHub-hosted runner measurements, not laptop measurements.
 - Final status: **Phases 3–5 synthetic cloud render and QC — VERIFIED PASS.** This validates the synthetic GitHub-hosted render path only, not production lesson generation, voice integration, long-form production, or external cloud storage.
+
+
+## Cloud runner blueprint — registered next-stage gates — 2026-12-07
+**Scope lock:** only public repository `sanskaroot/root-media-cloud`, feature branches for new implementation, synthetic assets only. No laptop installs. No access to private `root-media-engine`, BullRoot, broker systems, credentials, private assets, or other repositories.
+
+### Runner environment requirements for the future Node/Sharp compatibility workflow
+- Use `actions/checkout` to retrieve repository code.
+- Pin Node.js 22 with `actions/setup-node`.
+- Use `npm ci` from a committed lockfile; Sharp and all dependencies must be declared/locked in the repository.
+- Install `fonts-noto-core` and `fonts-noto-ui-core` on the GitHub-hosted Ubuntu runner.
+- Log `node -v`, `ffmpeg -version`, `ffprobe -version`, and installed Noto font files.
+- Treat FFmpeg/FFprobe as runner-provided tools only after checking and recording their versions; do not assume a particular version.
+- No dependency installation or build steps on the user's laptop.
+
+### Ordered acceptance gates
+1. **Phase 2 runtime verification — NEXT:** user manually dispatches the existing [scene-render workflow](https://github.com/sanskaroot/root-media-cloud/actions/workflows/scene-render.yml); verify successful run, inspect MP4 and QC artifact, and record run/artifact evidence. Existing Phase 2 implementation is committed but not yet runtime-verified.
+2. **Phase 3 Hindi visual test — already runtime verified as part of Phases 3–5:** run #2 verified both Devanagari and Latin fallback fonts, with visual frame inspection and no missing-glyph boxes.
+3. **Phase 4 60-second baseline — already verified:** 1280×720, 24 fps synthetic MP4 with audio.
+4. **Automated QC — already verified:** duration, resolution, frame rate, audio, A/V sync, black-frame scan, SHA-256.
+5. **Phase 5 resource report — already verified:** render time, CPU, peak RAM, storage and output size captured from the GitHub-hosted runner.
+6. **Register evidence — ongoing:** every completed gate is recorded here with actual run/commit/artifact details.
+7. **Only after Phase 2 visual/artifact verification and a separately registered compatibility brief:** add a synthetic-only Node 22 + Sharp + FFmpeg runner compatibility test. This is not permission to connect the private RME renderer or private assets.
+
+### Future RME decision gate — NOT AUTHORIZED / NOT STARTED
+- Before any RME code change, first record in the private RME Master Register the decision: single-worker policy versus disposable cloud runner, including security, job isolation, cost/quota, asset handling, and operational trade-offs.
+- Private assets require private storage and short-lived job tokens. Never place private assets, tokens, or production artifacts in this public repository or its public Actions artifacts.
+- Telegram bot, Hermes integration, and YouTube Private upload remain last-stage work and are out of current scope.
+- Stop and obtain explicit user approval before any secret/token, paid service, billing, public publishing, private-repository access, or RME modification.
+- Free-first constraint: use public-repository standard hosted runners for synthetic tests; verify current account quota and runner limits rather than claiming unlimited usage. Start with 60 seconds, then 5 minutes; do not infer 1–2 hour production capacity from short tests.
+
+### User-owned acceptance responsibilities
+- User manually dispatches each workflow and checks the GitHub Actions green status.
+- User opens and watches/listens to the MP4 to verify Hindi legibility and audio/video synchronization.
+- Assistant independently inspects available workflow evidence and records technical results, but must not claim the user personally watched/listened unless the user confirms.
+- A workflow's SUCCESS status alone is insufficient for visual/audio acceptance.
