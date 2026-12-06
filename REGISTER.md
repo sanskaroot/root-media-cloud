@@ -80,3 +80,30 @@ Build an isolated, free-first GitHub Actions proof of concept that renders and v
 - No production-ready claim from synthetic tests.
 
 - 2026-12-07: Phase 2 workflow committed in `62eaeb8257c566d393c3140ede89772dc3ecb403`; workflow file and GitHub Actions workflow registration verified active. No run has been dispatched yet; Phase 2 remains runtime-unverified.\n
+
+## Phases 3–5 — Hindi 60-second render, full QC, and resource report
+**Status:** Registered on branch `feat/phase-3-5-hindi-60s-qc`; implementation pending.
+
+### Scope
+- Add a manual-only GitHub-hosted workflow on this branch; do not alter `main`.
+- Install a Devanagari-capable Noto font and render synthetic Hindi title text only.
+- Produce exactly 60 seconds of synthetic 1280×720, 24 fps MP4 with synthetic tone audio.
+- QC: duration, resolution, frame rate, audio stream, audio/video start and duration alignment, black-frame scan, and SHA-256 of the MP4.
+- Resource report: wall-clock render time, CPU utilization/time, peak RAM, runner storage before/after, and output size.
+- Upload MP4, QC JSON, resource JSON, and probe/black-frame evidence in one Actions artifact with one-day retention.
+
+### Acceptance criteria
+1. Manual-only trigger; Ubuntu GitHub-hosted runner; no secrets, private repositories, external APIs, or paid services.
+2. Devanagari text is rendered using an installed Noto Devanagari font.
+3. MP4 is 60 seconds, 1280×720, 24 fps, with an audio stream.
+4. QC fails closed for invalid duration, resolution, frame rate, missing audio, A/V start or duration mismatch, detected black frames, or missing SHA-256.
+5. Resource report includes render elapsed time, CPU utilization/time, peak RAM, storage before/after, and output bytes.
+6. A single artifact contains the MP4 and all QC/resource reports.
+7. Record commit, run ID, artifact details, and actual PASS/FAIL only after GitHub Actions runtime verification.
+
+### Explicit exclusions
+- Synthetic content only; no real voice, scripts, JAIIB material, copyrighted assets, customer data, or private production files.
+- Do not access or modify `root-media-engine`, BullRoot, broker systems, or any private repository.
+- No secrets/tokens, paid service, billing, deployment, or public publishing of generated production content.
+- No automatic workflow execution; user manually dispatches the test.
+
