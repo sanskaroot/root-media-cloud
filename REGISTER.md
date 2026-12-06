@@ -333,3 +333,12 @@ Measure whether a longer 15-minute synthetic render remains stable on a GitHub-h
 - One 15-minute synthetic run does not establish 1-hour/2-hour production capacity or production readiness.
 - Do not integrate Node/Sharp or private RME assets until results are recorded and the single-worker versus disposable cloud runner decision is separately registered in the private RME Master Register.
 
+### 15-minute workflow implementation prepared — 2026-12-07
+- Registered task acceptance criteria were committed to `main` first: `8b13cadb5a25e9c9c1fd488707fe06ce8ca206a9`.
+- Implementation branch: `feat/synthetic-15min-render`.
+- Workflow file: `.github/workflows/synthetic-15min-render.yml`.
+- Implementation commit: `12ecd6e0149139142b54fd0ce2d8da00238a31b5`.
+- Workflow file independently re-fetched and checked for manual `workflow_dispatch`, 900-second input, 21,600-frame QC, and 7-day artifact retention.
+- PR #4 opened: https://github.com/sanskaroot/root-media-cloud/pull/4
+- **Status: implementation prepared; PR open and not merged.** No workflow run has been started. Merge/review is required before manual dispatch.
+
