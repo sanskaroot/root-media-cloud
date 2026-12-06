@@ -118,3 +118,11 @@ Build an isolated, free-first GitHub Actions proof of concept that renders and v
 - Workflow uses manual dispatch only, Ubuntu hosted runner, FFmpeg, and Noto Sans Devanagari.
 - Workflow is now present on the default `main` branch and available for manual dispatch.
 - Runtime QC and artifact acceptance remain **PENDING** until the user manually dispatches the workflow and the resulting run/artifact are inspected.
+
+
+### Visual review and remediation — 2026-12-07
+- Runtime run #1 completed successfully: run ID `47702865713`; automated QC reported PASS for all 10 checks.
+- Artifact inspection confirmed the primary Devanagari heading `नमस्ते भारत` renders correctly.
+- Frame inspection found the secondary Latin caption `SYNTHETIC FONT TEST` rendered as missing-glyph boxes because the Devanagari-only font was also used for Latin text.
+- Remediation registered before implementation: install/use a Latin-capable Noto Sans or DejaVu Sans font for the English caption while retaining Noto Sans Devanagari for Hindi; rerun the manual workflow and inspect a rendered frame before declaring visual acceptance.
+- Current runtime status: **automated QC PASS; visual acceptance PARTIAL pending remediation and rerun**.
