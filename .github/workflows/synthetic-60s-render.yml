@@ -1,0 +1,176 @@
+name: Hindi Shaping Diagnostic — Synthetic 60s
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnostic-render:
+    name: Render synthetic Hindi shaping diagnostic and QC
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg and Hindi fonts on runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-noto-ui-core
+          fc-cache -f
+
+      - name: Log versions and text-shaping capabilities
+        id: capabilities
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          {
+            echo "== ffmpeg =="; ffmpeg -version | head -n 1
+            echo "== ffprobe =="; ffprobe -version | head -n 1
+            echo "== node =="; node -v
+            echo "== ffmpeg build configuration: shaping libraries =="
+            ffmpeg -buildconf 2>&1 | grep -iE 'harfbuzz|fribidi' || echo "No HarfBuzz/FriBidi build flag reported"
+            echo "== drawtext filter options =="
+            ffmpeg -hide_banner -h filter=drawtext 2>&1 | tee out/drawtext-help.txt
+            echo "== Devanagari fonts =="
+            fc-list :lang=hi family | sort -u
+            echo "== matching Noto font files =="
+            fc-list "Noto Sans Devanagari" file
+            echo "== runner machine =="
+            nproc
+            free -m
+          } | tee out/versions.txt
+
+          if grep -qE 'text_shaping' out/drawtext-help.txt; then
+            echo "supported=true" >> "$GITHUB_OUTPUT"
+            echo "drawtext_text_shaping_supported=true" | tee out/shaping-capability.txt
+          else
+            echo "supported=false" >> "$GITHUB_OUTPUT"
+            echo "drawtext_text_shaping_supported=false" | tee out/shaping-capability.txt
+          fi
+
+      - name: Render 60-second synthetic Hindi diagnostic
+        shell: bash
+        env:
+          SHAPING_SUPPORTED: ${{ steps.capabilities.outputs.supported }}
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          FONT="$(fc-match -f '%{file}' 'Noto Sans Devanagari' | head -n 1)"
+          test -n "$FONT"
+          test -f "$FONT"
+          printf '%s' 'संस्कार रूट' > out/scene1.txt
+          printf '%s' 'क्ष त्र ज्ञ श्रि — हिंदी संयुक्ताक्षर परीक्षण' > out/scene2.txt
+          echo "Selected Devanagari font: $FONT" | tee out/font-used.txt
+
+          if [ "$SHAPING_SUPPORTED" = "true" ]; then
+            SHAPE_OPT=":text_shaping=1"
+          else
+            SHAPE_OPT=""
+          fi
+
+          START=$(date +%s)
+          ffmpeg -y -hide_banner -loglevel error \
+            -f lavfi -i "color=c=0x1e3a8a:s=1280x720:r=24:d=30" \
+            -f lavfi -i "color=c=0x14532d:s=1280x720:r=24:d=30" \
+            -f lavfi -i "sine=frequency=440:sample_rate=48000:duration=60" \
+            -filter_complex "[0:v][1:v]concat=n=2:v=1:a=0[bg];[bg]drawtext=fontfile='$FONT':textfile=out/scene1.txt:fontsize=76:fontcolor=white:x=(w-text_w)/2:y=(h-text_h)/2${SHAPE_OPT}:enable='lt(t,30)',drawtext=fontfile='$FONT':textfile=out/scene2.txt:fontsize=64:fontcolor=white:x=(w-text_w)/2:y=(h-text_h)/2${SHAPE_OPT}:enable='gte(t,30)'[v];[2:a]volume=0.2[a]" \
+            -map "[v]" -map "[a]" -t 60 \
+            -c:v libx264 -pix_fmt yuv420p -preset veryfast -r 24 -fps_mode cfr \
+            -c:a aac -b:a 128k -ar 48000 out/test60.mp4
+          END=$(date +%s)
+          echo "render_seconds=$((END-START))" | tee out/timing.txt
+
+      - name: Extract Hindi preview frames
+        shell: bash
+        run: |
+          set -euo pipefail
+          ffmpeg -y -hide_banner -loglevel error -ss 5 -i out/test60.mp4 -frames:v 1 out/frame_scene1.png
+          ffmpeg -y -hide_banner -loglevel error -ss 40 -i out/test60.mp4 -frames:v 1 out/frame_scene2.png
+
+      - name: Run strict media QC and resource report
+        shell: bash
+        env:
+          SHAPING_SUPPORTED: ${{ steps.capabilities.outputs.supported }}
+        run: |
+          set -euo pipefail
+          ffprobe -v error -print_format json -show_format -show_streams out/test60.mp4 > out/ffprobe.json
+          ffmpeg -hide_banner -i out/test60.mp4 -vf blackdetect=d=0.5:pix_th=0.05 -an -f null - 2> out/blackdetect.log
+          ffmpeg -hide_banner -i out/test60.mp4 -af volumedetect -vn -f null - 2> out/volume.log
+          sha256sum out/test60.mp4 | tee out/sha256.txt
+
+          python3 - <<'PY' | tee out/qc_report.txt
+          import json, os, re, sys
+          from pathlib import Path
+          d = json.loads(Path("out/ffprobe.json").read_text())
+          v = next((s for s in d["streams"] if s.get("codec_type") == "video"), None)
+          a = next((s for s in d["streams"] if s.get("codec_type") == "audio"), None)
+          dur = float(d.get("format", {}).get("duration", 0) or 0)
+          fps = 0.0
+          if v:
+              n, den = v["avg_frame_rate"].split("/")
+              fps = float(n) / float(den)
+          vd = float((v or {}).get("duration", 0) or 0)
+          ad = float((a or {}).get("duration", 0) or 0)
+          vs = float((v or {}).get("start_time", 0) or 0)
+          aus = float((a or {}).get("start_time", 0) or 0)
+          black = Path("out/blackdetect.log").read_text(errors="replace")
+          volume = Path("out/volume.log").read_text(errors="replace")
+          max_match = re.search(r"max_volume:\s*(-?[0-9.]+)\s*dB", volume)
+          max_volume = float(max_match.group(1)) if max_match else None
+          sha = Path("out/sha256.txt").read_text().split()[0]
+          shaping = os.environ.get("SHAPING_SUPPORTED") == "true"
+          checks = {
+              "duration_59_to_61_seconds": 59 <= dur <= 61,
+              "resolution_1280x720": bool(v and v.get("width") == 1280 and v.get("height") == 720),
+              "frame_rate_24fps": abs(fps - 24) < 0.01,
+              "audio_stream_present": a is not None,
+              "av_start_sync_under_150ms": abs(vs - aus) < 0.15,
+              "av_duration_sync_under_150ms": abs(vd - ad) < 0.15,
+              "no_black_frame_events": "black_start:" not in black,
+              "audio_peak_not_clipping": max_volume is not None and max_volume < -1.0,
+              "sha256_valid": bool(re.fullmatch(r"[0-9a-f]{64}", sha)),
+              "drawtext_text_shaping_option_available": shaping,
+              "preview_frames_created": Path("out/frame_scene1.png").is_file() and Path("out/frame_scene2.png").is_file(),
+          }
+          for key, ok in checks.items():
+              print(("PASS  " if ok else "FAIL  ") + key)
+          print(f"duration_seconds={dur:.3f}; fps={fps:.3f}; max_volume_db={max_volume}")
+          print(f"drawtext_text_shaping_supported={shaping}")
+          Path("out/qc_report.json").write_text(json.dumps({
+              "result": "PASS" if all(checks.values()) else "FAIL",
+              "checks": checks,
+              "duration_seconds": dur,
+              "video_stream": v,
+              "audio_stream": a,
+              "audio_max_volume_db": max_volume,
+              "sha256": sha,
+              "note": "Synthetic Devanagari text and 440Hz tone only. Visual shaping still requires human review."
+          }, indent=2, ensure_ascii=False) + "\n")
+          sys.exit(0 if all(checks.values()) else 1)
+          PY
+
+          {
+            echo "== runner resources =="; nproc; free -m; df -h . | tail -n 1
+            echo "== output size =="; ls -lh out/test60.mp4
+            echo "== render timing =="; cat out/timing.txt
+          } | tee out/resources.txt
+
+      - name: Upload diagnostic media and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-60s-hindi-shaping-diagnostic
+          path: |
+            out/test60.mp4
+            out/*.txt
+            out/*.json
+            out/*.log
+            out/*.png
+          if-no-files-found: warn
+          retention-days: 7
