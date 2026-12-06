@@ -107,3 +107,11 @@ Build an isolated, free-first GitHub Actions proof of concept that renders and v
 - No secrets/tokens, paid service, billing, deployment, or public publishing of generated production content.
 - No automatic workflow execution; user manually dispatches the test.
 
+
+
+### Implementation record — code committed, runtime pending
+- Workflow: [Hindi 60s Synthetic Render — Phases 3 to 5](https://github.com/sanskaroot/root-media-cloud/blob/feat/phase-3-5-hindi-60s-qc/.github/workflows/hindi-60s-qc.yml)
+- Workflow commit: `6aed01c32c88fd48d8d942e7665fad0be1c32ae0`
+- Register-first commit: `6bcf8869dac901eab16771a8565e74a68d448c90`
+- Workflow uses manual dispatch only, Ubuntu hosted runner, FFmpeg, and Noto Sans Devanagari.
+- Runtime QC and artifact acceptance remain **PENDING** until the user manually dispatches the workflow and the resulting run/artifact are inspected.
