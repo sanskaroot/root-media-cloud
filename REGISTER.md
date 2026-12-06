@@ -213,3 +213,14 @@ Build an isolated, free-first GitHub Actions proof of concept that renders and v
 - No Node/Sharp compatibility implementation is included in this task; Node version is logged only.
 - Keep all future changes on a feature branch and merge only with explicit user approval.
 
+
+
+### Implementation result — Hindi shaping diagnostic
+- Register-first planning commit on `main`: `921e4c714bb2c306f15ec199e276cacfadad556f`.
+- Feature branch: `feat/hindi-shaping-diagnostic`.
+- Workflow: [Hindi Shaping Diagnostic — Synthetic 60s](https://github.com/sanskaroot/root-media-cloud/blob/feat/hindi-shaping-diagnostic/.github/workflows/synthetic-60s-render.yml).
+- Workflow implementation commit: `843acf9bacf4dc25138db90ca2397ba0523d7969`.
+- Workflow is manual-only (`workflow_dispatch`) and runs on GitHub-hosted Ubuntu. It installs FFmpeg and Noto Hindi fonts on the runner; logs FFmpeg/FFprobe/Node versions, FFmpeg shaping-library build flags, drawtext shaping-option availability, font inventory, and runner resources.
+- Synthetic output: two Devanagari scenes (including conjunct samples), 60-second 1280×720/24fps MP4, and 440Hz test tone. Preview frames at 5s and 40s; strict QC covers media properties, A/V alignment, black-frame scan, audio peak, SHA-256, and shaping-option availability. Artifact upload runs even when QC fails.
+- No laptop installation, secrets, paid services, private RME assets, BullRoot access, or real voice/content.
+- **Implementation status: COMMITTED ON FEATURE BRANCH; runtime status: NOT TESTED.** No workflow dispatch has been performed by the assistant. User must manually dispatch and review the artifact; do not call it PASS before runtime evidence and human visual/audio review.
