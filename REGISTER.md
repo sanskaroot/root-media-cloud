@@ -127,3 +127,17 @@ Build an isolated, free-first GitHub Actions proof of concept that renders and v
 - Remediation registered before implementation: install/use a Latin-capable Noto Sans or DejaVu Sans font for the English caption while retaining Noto Sans Devanagari for Hindi; rerun the manual workflow and inspect a rendered frame before declaring visual acceptance.
 - Remediation commit: `d881aac860783c0c5e883a851006a967453145b3` (DejaVu Sans for the Latin caption; Noto Sans Devanagari remains for Hindi).
 - Current runtime status: **first run automated QC PASS; visual acceptance PARTIAL pending rerun of the remediation commit**.
+
+
+### Final runtime verification — rerun #2 — 2026-12-07
+- Run: [Run #2 — SUCCESS](https://github.com/sanskaroot/root-media-cloud/actions/runs/47703145255)
+- Run ID: `47703145255`; branch `main`; dispatched manually with `workflow_dispatch`.
+- Run head SHA: `7c4dc03dea7ee40a17f336d45e301e8e784c06dc`.
+- Job `Hindi render, full QC, and resource report`: completed / success; all seven job steps completed successfully.
+- Artifact: `root-media-cloud-hindi-60s-qc`; artifact ID `16009724450`; ZIP size 19,354,414 bytes; archive SHA-256 `72cc35b7d692143ae3470f6c8c53e5439880eb9a348597896bb5c31508bfc283`.
+- QC report result: **PASS — all 11 checks true**, including both `devanagari_font_installed` and `latin_fallback_font_installed`.
+- Media: 60.000 seconds; 1280×720; 24 fps; H.264 video; 48 kHz mono audio; A/V start and duration deltas both 0.000 seconds; blackdetect events: 0.
+- MP4 size: 19,372,639 bytes. MP4 SHA-256: `d909c6c8d88be2423638ed1673d345eca84cfd7ca24b4fb1b2cf27bd6f1a34d6`; independently recomputed locally and matched the QC report.
+- Visual frame review at 5 seconds confirms the Hindi heading `नमस्ते भारत` and Latin caption `SYNTHETIC FONT TEST` both render legibly; the earlier missing-glyph issue is resolved.
+- Runner resource report: render elapsed 7.02 s; CPU user 22.33 s; CPU system 0.44 s; reported CPU utilization 324%; peak RAM 222,136 KB (~217 MB); video output 19,372,639 bytes. These are GitHub-hosted runner measurements, not laptop measurements.
+- Final status: **Phases 3–5 synthetic cloud render and QC — VERIFIED PASS.** This validates the synthetic GitHub-hosted render path only, not production lesson generation, voice integration, long-form production, or external cloud storage.
