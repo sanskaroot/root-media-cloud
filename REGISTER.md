@@ -125,4 +125,5 @@ Build an isolated, free-first GitHub Actions proof of concept that renders and v
 - Artifact inspection confirmed the primary Devanagari heading `नमस्ते भारत` renders correctly.
 - Frame inspection found the secondary Latin caption `SYNTHETIC FONT TEST` rendered as missing-glyph boxes because the Devanagari-only font was also used for Latin text.
 - Remediation registered before implementation: install/use a Latin-capable Noto Sans or DejaVu Sans font for the English caption while retaining Noto Sans Devanagari for Hindi; rerun the manual workflow and inspect a rendered frame before declaring visual acceptance.
-- Current runtime status: **automated QC PASS; visual acceptance PARTIAL pending remediation and rerun**.
+- Remediation commit: `d881aac860783c0c5e883a851006a967453145b3` (DejaVu Sans for the Latin caption; Noto Sans Devanagari remains for Hindi).
+- Current runtime status: **first run automated QC PASS; visual acceptance PARTIAL pending rerun of the remediation commit**.
