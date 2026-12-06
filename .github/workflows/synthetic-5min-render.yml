@@ -1,0 +1,162 @@
+name: Synthetic Hindi Render — 5 Minutes
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render-and-qc:
+    name: Render 5-minute synthetic Hindi video and QC
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg and fonts on hosted runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-dejavu-core
+          fc-cache -f
+          DEV_FONT="$(fc-match -f '%{file}' 'Noto Sans Devanagari' | head -n 1)"
+          LATIN_FONT="$(fc-match -f '%{file}' 'DejaVu Sans' | head -n 1)"
+          test -f "$DEV_FONT"
+          test -f "$LATIN_FONT"
+          echo "DEV_FONT=$DEV_FONT" >> "$GITHUB_ENV"
+          echo "LATIN_FONT=$LATIN_FONT" >> "$GITHUB_ENV"
+          mkdir -p output
+          {
+            echo "== ffmpeg =="; ffmpeg -version | head -n 1
+            echo "== ffprobe =="; ffprobe -version | head -n 1
+            echo "== runner =="; nproc; free -m; df -h .
+            echo "== fonts =="; echo "$DEV_FONT"; echo "$LATIN_FONT"
+            echo "== shaping build flags =="; ffmpeg -buildconf 2>&1 | grep -iE 'harfbuzz|fribidi' || true
+            echo "== drawtext shaping option =="
+            ffmpeg -hide_banner -h filter=drawtext 2>&1 | grep -E 'text_shaping' || true
+          } | tee output/versions-and-runner.txt
+          df -B1 --output=avail "$GITHUB_WORKSPACE" | tail -n 1 | tr -d ' ' > output/storage-available-before.txt
+          du -sb "$GITHUB_WORKSPACE" | awk '{print $1}' > output/workspace-bytes-before.txt
+
+      - name: Render exactly 300 seconds of synthetic video and tone
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '%s' 'पाँच मिनट का हिंदी क्लाउड रेंडर परीक्षण' > output/title-hi.txt
+          printf '%s' 'SYNTHETIC 5-MINUTE CLOUD RENDER' > output/title-en.txt
+          /usr/bin/time -f '%e %U %S %P %M' -o output/render-time.txt \
+            ffmpeg -hide_banner -y -loglevel warning \
+              -f lavfi -i "testsrc2=size=1280x720:rate=24:duration=300" \
+              -f lavfi -i "sine=frequency=440:sample_rate=48000:duration=300" \
+              -vf "drawtext=fontfile='$DEV_FONT':textfile=output/title-hi.txt:fontcolor=white:fontsize=64:box=1:boxcolor=0x17243A@0.85:boxborderw=24:x=(w-text_w)/2:y=(h-text_h)/2:text_shaping=1,drawtext=fontfile='$LATIN_FONT':textfile=output/title-en.txt:fontcolor=white:fontsize=26:x=(w-text_w)/2:y=h-90" \
+              -map 0:v:0 -map 1:a:0 -t 300 \
+              -c:v libx264 -preset veryfast -crf 25 -pix_fmt yuv420p -r 24 -fps_mode cfr \
+              -c:a aac -b:a 96k -ar 48000 -movflags +faststart \
+              output/synthetic-hindi-5min.mp4
+          sha256sum output/synthetic-hindi-5min.mp4 | awk '{print $1}' > output/video-sha256.txt
+          ffmpeg -hide_banner -y -loglevel error -ss 10 -i output/synthetic-hindi-5min.mp4 -frames:v 1 output/frame-preview.png
+          df -B1 --output=avail "$GITHUB_WORKSPACE" | tail -n 1 | tr -d ' ' > output/storage-available-after.txt
+          du -sb "$GITHUB_WORKSPACE" | awk '{print $1}' > output/workspace-bytes-after.txt
+
+      - name: Probe media and scan black frames
+        shell: bash
+        run: |
+          set -euo pipefail
+          ffprobe -v error -show_entries format=duration,size:stream=index,codec_type,width,height,avg_frame_rate,start_time,duration,sample_rate,channels -of json output/synthetic-hindi-5min.mp4 > output/probe.json
+          ffmpeg -hide_banner -i output/synthetic-hindi-5min.mp4 -vf "blackdetect=d=0.1:pix_th=0.10" -an -f null - 2> output/blackdetect.log
+
+      - name: Evaluate strict QC and resource report
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          out = Path("output")
+          probe = json.loads((out / "probe.json").read_text())
+          streams = probe.get("streams", [])
+          video = next((s for s in streams if s.get("codec_type") == "video"), None)
+          audio = next((s for s in streams if s.get("codec_type") == "audio"), None)
+          duration = float(probe.get("format", {}).get("duration", 0) or 0)
+          vd = float((video or {}).get("duration", 0) or 0)
+          ad = float((audio or {}).get("duration", 0) or 0)
+          vs = float((video or {}).get("start_time", 0) or 0)
+          aus = float((audio or {}).get("start_time", 0) or 0)
+          fps = 0.0
+          if video and video.get("avg_frame_rate"):
+              n, d = video["avg_frame_rate"].split("/")
+              fps = float(n) / float(d)
+          size = (out / "synthetic-hindi-5min.mp4").stat().st_size
+          sha = (out / "video-sha256.txt").read_text().strip()
+          black_log = (out / "blackdetect.log").read_text(errors="replace")
+          black_events = re.findall(r"black_(?:start|end):", black_log)
+          checks = {
+              "duration_300_seconds_within_0_5s": abs(duration - 300) <= 0.5,
+              "resolution_1280x720": bool(video and video.get("width") == 1280 and video.get("height") == 720),
+              "frame_rate_24fps": abs(fps - 24) < 0.01,
+              "video_frame_count_7200": bool(video and int(video.get("nb_frames", 0) or 0) == 7200),
+              "audio_stream_48khz": bool(audio and int(audio.get("sample_rate", 0) or 0) == 48000),
+              "av_start_sync_within_50ms": abs(vs - aus) <= 0.05,
+              "av_duration_sync_within_150ms": abs(vd - ad) <= 0.15,
+              "no_detected_black_frames": len(black_events) == 0,
+              "sha256_valid": bool(re.fullmatch(r"[0-9a-f]{64}", sha)),
+              "output_nonempty": size > 100000,
+              "preview_frame_created": (out / "frame-preview.png").is_file(),
+          }
+          t = (out / "render-time.txt").read_text().strip().split()
+          before = int((out / "storage-available-before.txt").read_text())
+          after = int((out / "storage-available-after.txt").read_text())
+          wb = int((out / "workspace-bytes-before.txt").read_text())
+          wa = int((out / "workspace-bytes-after.txt").read_text())
+          qc = {
+              "result": "PASS" if all(checks.values()) else "FAIL",
+              "checks": checks,
+              "duration_seconds": duration,
+              "video_stream": video,
+              "audio_stream": audio,
+              "av_sync_start_delta_seconds": abs(vs - aus),
+              "av_sync_duration_delta_seconds": abs(vd - ad),
+              "black_detect_events": len(black_events),
+              "output_size_bytes": size,
+              "sha256": sha,
+              "content_note": "Synthetic Hindi/Latin title cards and 440Hz tone only; not speech or production content."
+          }
+          resources = {
+              "render_elapsed_seconds": float(t[0]),
+              "cpu_user_seconds": float(t[1]),
+              "cpu_system_seconds": float(t[2]),
+              "cpu_utilization_percent": t[3],
+              "peak_ram_kb": int(t[4]),
+              "storage_available_before_bytes": before,
+              "storage_available_after_bytes": after,
+              "workspace_bytes_before": wb,
+              "workspace_bytes_after": wa,
+              "rendered_video_bytes": size,
+              "runner_note": "Measurements apply only to this GitHub-hosted runner execution."
+          }
+          (out / "qc-report.json").write_text(json.dumps(qc, indent=2, ensure_ascii=False) + "\n")
+          (out / "resource-report.json").write_text(json.dumps(resources, indent=2) + "\n")
+          print(json.dumps(qc, indent=2, ensure_ascii=False))
+          print(json.dumps(resources, indent=2))
+          for name, ok in checks.items():
+              print(("PASS " if ok else "FAIL ") + name)
+          if not all(checks.values()):
+              raise SystemExit("Strict QC failed.")
+          PY
+
+      - name: Upload video, preview, and diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-hindi-5min-render
+          path: |
+            output/synthetic-hindi-5min.mp4
+            output/frame-preview.png
+            output/*.json
+            output/*.txt
+            output/*.log
+          if-no-files-found: warn
+          retention-days: 7
