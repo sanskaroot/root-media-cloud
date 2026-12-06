@@ -18,12 +18,17 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update
-          sudo apt-get install --yes ffmpeg fonts-noto-core
+          sudo apt-get install --yes ffmpeg fonts-noto-core fonts-dejavu-core
           fc-cache -f
           FONT="$(find /usr/share/fonts -type f -iname 'NotoSansDevanagari-Regular.ttf' | head -n 1)"
           test -n "$FONT"
+          SANS_FONT="$(find /usr/share/fonts -type f -iname 'DejaVuSans.ttf' | head -n 1)"
+          test -n "$FONT"
+          test -n "$SANS_FONT"
           echo "DEVANAGARI_FONT=$FONT" >> "$GITHUB_ENV"
+          echo "SANS_FONT=$SANS_FONT" >> "$GITHUB_ENV"
           echo "Using Devanagari font: $FONT"
+          echo "Using Latin fallback font: $SANS_FONT"
 
       - name: Render 60-second synthetic Hindi video and measure resources
         shell: bash
@@ -38,7 +43,7 @@ jobs:
             ffmpeg -hide_banner -y \
               -f lavfi -i "testsrc2=size=1280x720:rate=24:duration=60" \
               -f lavfi -i "sine=frequency=440:sample_rate=48000:duration=60" \
-              -vf "drawtext=fontfile='$DEVANAGARI_FONT':text='नमस्ते भारत':fontcolor=white:fontsize=76:box=1:boxcolor=0x17243A@0.82:boxborderw=28:x='(w-text_w)/2+22*sin(t*0.8)':y='(h-text_h)/2',drawtext=fontfile='$DEVANAGARI_FONT':text='SYNTHETIC FONT TEST':fontcolor=white:fontsize=28:x=(w-text_w)/2:y=h-100" \
+              -vf "drawtext=fontfile='$DEVANAGARI_FONT':text='नमस्ते भारत':fontcolor=white:fontsize=76:box=1:boxcolor=0x17243A@0.82:boxborderw=28:x='(w-text_w)/2+22*sin(t*0.8)':y='(h-text_h)/2',drawtext=fontfile='$SANS_FONT':text='SYNTHETIC FONT TEST':fontcolor=white:fontsize=28:x=(w-text_w)/2:y=h-100" \
               -map 0:v:0 -map 1:a:0 \
               -t 60 -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p \
               -r 24 -fps_mode cfr -c:a aac -b:a 128k -ar 48000 \
@@ -96,6 +101,7 @@ jobs:
               "sha256_present": bool(re.fullmatch(r"[0-9a-f]{64}", sha256)),
               "output_nonempty": size > 100_000,
               "devanagari_font_installed": Path(__import__("os").environ["DEVANAGARI_FONT"]).is_file(),
+              "latin_fallback_font_installed": Path(__import__("os").environ["SANS_FONT"]).is_file(),
           }
 
           time_parts = (out / "render-time.txt").read_text().strip().split()
@@ -124,6 +130,7 @@ jobs:
               "sha256": sha256,
               "output_size_bytes": size,
               "font": __import__("os").environ["DEVANAGARI_FONT"],
+              "latin_fallback_font": __import__("os").environ["SANS_FONT"],
               "content": "Synthetic Devanagari text and synthetic tone only.",
           }
           resource = {
