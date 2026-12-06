@@ -288,3 +288,16 @@ Measure render duration, output size, and hosted-runner resource use at five min
 - This test measures one 5-minute synthetic workload only; it does not establish 1–2 hour capacity or production reliability.
 - Do not proceed to Node/Sharp/private RME renderer integration until this result is recorded and a separate decision is registered in the private RME Master Register: single-worker policy versus disposable cloud runner.
 - User manually dispatches the workflow; no automatic run.
+
+### 5-minute synthetic cloud render — runtime result — 2026-12-07
+- Workflow: `.github/workflows/synthetic-5min-render.yml`; manual `workflow_dispatch`; GitHub-hosted Ubuntu.
+- Run ID: `47706461643`; run number 2; [GitHub Actions run](https://github.com/sanskaroot/root-media-cloud/actions/runs/47706461643).
+- Runtime commit: `8c0006980feb2f8e388f2e8846001362732f0ed4`.
+- Job `Render 5-minute synthetic Hindi video and QC`: completed successfully; all render, probe, strict QC, and artifact-upload steps succeeded.
+- Strict QC: **11/11 PASS** — 300.000 sec; 1280×720; 24 fps; 7,200 frames; 48 kHz audio; A/V start delta 0.000 sec; A/V duration delta 0.000 sec; zero detected black-frame events; valid SHA-256; non-empty MP4; preview frame created.
+- MP4: 77,143,359 bytes; SHA-256 `880587455d70f2d312a6c43a2f619de227c17253f661ae99e2af8085d1c1d08b`.
+- Hosted runner measurements: render elapsed 25.38 sec; CPU user 84.47 sec; CPU system 1.60 sec; reported CPU utilization 339%; peak RAM 226,472 KB (~221.2 MiB).
+- Artifact: `synthetic-hindi-5min-render`; artifact ID `16011571240`; ZIP size 77,302,039 bytes; digest `sha256:0c5ff556a318ea793eb032c5328cd6935adaa8ebd5fe93efea6d0d391bde407b`; expires 2026-12-13 21:52:23 UTC. [Download/view artifact from run](https://github.com/sanskaroot/root-media-cloud/actions/runs/47706461643).
+- Audio is a generated 440 Hz synthetic tone only, not human speech or TTS. User visual/listening review of this 5-minute MP4 has not yet been recorded; assistant has inspected the QC logs, not the downloaded video/preview image.
+- **Status: hosted runtime and strict technical QC — VERIFIED PASS (11/11). User media review — PENDING.** One five-minute synthetic test does not establish 1–2 hour production capacity or production readiness.
+
