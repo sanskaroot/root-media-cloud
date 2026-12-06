@@ -224,3 +224,17 @@ Build an isolated, free-first GitHub Actions proof of concept that renders and v
 - Synthetic output: two Devanagari scenes (including conjunct samples), 60-second 1280×720/24fps MP4, and 440Hz test tone. Preview frames at 5s and 40s; strict QC covers media properties, A/V alignment, black-frame scan, audio peak, SHA-256, and shaping-option availability. Artifact upload runs even when QC fails.
 - No laptop installation, secrets, paid services, private RME assets, BullRoot access, or real voice/content.
 - **Implementation status: COMMITTED ON FEATURE BRANCH; runtime status: NOT TESTED.** No workflow dispatch has been performed by the assistant. User must manually dispatch and review the artifact; do not call it PASS before runtime evidence and human visual/audio review.
+
+
+### Runtime verification — Hindi shaping diagnostic — 2026-12-07
+- Run: [Hindi Shaping Diagnostic — Synthetic 60s — SUCCESS](https://github.com/sanskaroot/root-media-cloud/actions/runs/47704566432)
+- Run ID: `47704566432`; event: `workflow_dispatch`; branch: `main`; head SHA: `1cb91238ef25ccd90a77506c62f529fb9cfc3095`.
+- Job: `Render synthetic Hindi shaping diagnostic and QC` — completed / success; all render, preview, QC, and artifact-upload steps succeeded.
+- Artifact: `synthetic-60s-hindi-shaping-diagnostic`; artifact ID: `16010886135`; ZIP size: 412,452 bytes; GitHub archive digest: `9916d4d7bee8265a10b7906f80de25fcf8ed5c8f5b10aa18484fe08fed858ddb`; expires 2026-12-13 21:33:45 UTC.
+- QC report: **PASS — all 11/11 checks true**: 60-second duration, 1280×720, 24 fps, audio present, A/V start and duration sync under 150ms, no black-frame events, no clipping, SHA-256 valid, drawtext text-shaping option available, and preview frames created.
+- Media probe: exactly 60.000 seconds; H.264 video; AAC mono audio at 48 kHz; 1,440 video frames. MP4 size: 1,106,055 bytes; SHA-256: `262f845b5159a01ef4fe983d32814006c7da367b9f9b3f0b699c57f5e7707111`.
+- Shaping evidence: FFmpeg 8.0.1 build configuration explicitly includes `--enable-libharfbuzz` and `--enable-libfribidi`; drawtext exposes `text_shaping` (default true); capability report says `drawtext_text_shaping_supported=true`.
+- Font: `/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf`.
+- Both extracted preview frames were independently inspected: Devanagari title and conjunct/diacritic sample text are legible with no visible missing-glyph boxes or obvious broken shaping.
+- Runner report: render time 2 seconds; 4 vCPU; approximately 15.7 GB RAM available; output 1.1 MB. These are hosted-runner measurements, not laptop measurements.
+- **Status: Hindi shaping diagnostic technical verification — VERIFIED PASS.** Assistant visual inspection of both preview frames — PASS. User's own viewing/listening confirmation remains separate and is not claimed. This synthetic diagnostic does not prove production lesson rendering, voice integration, long-form production, or all Hindi fonts/text combinations.
