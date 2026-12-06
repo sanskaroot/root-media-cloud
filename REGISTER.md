@@ -191,3 +191,25 @@ Build an isolated, free-first GitHub Actions proof of concept that renders and v
 - Independently computed MP4 SHA-256: `5ba27d40abc253b878caa1ff0c949cfaeb770686e2eb1e9124d982193a03672a`.
 - QC reports two scenes; workflow and artifact are synthetic-only, with no private voice or assets.
 - **Status:** Phase 2 runtime technical checks — **VERIFIED PASS**. User's personal watch/listen and visual acceptance remains **PENDING**; do not claim full user acceptance until confirmed.
+
+
+## Hindi shaping diagnostic — registered before implementation — 2026-12-07
+**Purpose:** A separate synthetic-only diagnostic for Devanagari shaping support in the GitHub-hosted FFmpeg runner. This is not another production renderer and does not replace the already-verified 60-second baseline.
+
+### Scope and acceptance gates
+- Add a separate manual-only workflow at `.github/workflows/synthetic-60s-render.yml` on a feature branch; do not change the existing Hindi 60s workflow or default branch directly.
+- Use GitHub-hosted Ubuntu only. Install FFmpeg and Noto Hindi fonts on the runner; install nothing on the user's laptop.
+- Log FFmpeg/FFprobe/Node versions, FFmpeg build configuration, drawtext shaping-option availability, HarfBuzz-related build evidence, installed Devanagari fonts, and runner CPU/RAM.
+- Render exactly 60 seconds of synthetic 1280×720, 24 fps content with two scenes, synthetic Devanagari strings (including conjunct/diacritic samples), and a 440 Hz synthetic tone. No private voice, lesson script, or production asset.
+- Extract preview frames at 5s and 40s for user visual review.
+- QC must check duration, resolution, frame rate, audio stream, A/V start and duration alignment, black-frame scan, audio peak/clipping threshold, output non-empty, and SHA-256. Do not mask FFmpeg scan failures with `|| true`.
+- Upload MP4, preview PNGs, version/build logs, QC report, resource report, and SHA-256 as one artifact, even when QC fails, so diagnostics remain inspectable.
+- Manual `workflow_dispatch` only; no secrets, external services, deployment, public publishing, paid services, or access to private RME/BullRoot.
+- Runtime status remains **PENDING** until user manually dispatches the workflow and technical artifacts are inspected. Visual Hindi shaping acceptance remains pending until user opens both preview frames and the MP4.
+
+### Implementation boundary
+- This is a diagnostic of the hosted FFmpeg text-shaping capability, not proof that all Devanagari fonts/strings or the future RME production pipeline will work.
+- If the runner's FFmpeg drawtext lacks the shaping option or HarfBuzz-related support, record that explicitly; preserve the artifact and report the limitation rather than silently claiming success.
+- No Node/Sharp compatibility implementation is included in this task; Node version is logged only.
+- Keep all future changes on a feature branch and merge only with explicit user approval.
+
