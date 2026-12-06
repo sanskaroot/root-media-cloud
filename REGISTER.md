@@ -55,7 +55,7 @@ Build an isolated, free-first GitHub Actions proof of concept that renders and v
 - 2026-12-07: Manual-only synthetic FFmpeg workflow committed in `38904f41a718824ab4ffd04c41504e70d3808170`.
 - 2026-12-07: User manually dispatched workflow. GitHub Actions run #1 completed successfully; job, ffprobe validation, and artifact upload verified.
 
-## Phase 2 — Implementation committed; runtime verification pending
+## Phase 2 — Runtime technical verification PASS; user media review pending
 **Goal:** Prove a repeatable, scene-based synthetic video pipeline in GitHub-hosted cloud compute before introducing any real lesson content.
 
 ### Planned scope
@@ -67,11 +67,11 @@ Build an isolated, free-first GitHub Actions proof of concept that renders and v
 - Keep all code/assets synthetic and publicly safe.
 
 ### Phase 2 acceptance criteria
-1. Manual-only trigger; GitHub-hosted runner; no secrets or external services. **Workflow definition verified; runtime pending.**
-2. Render produces a multi-scene MP4 with at least two distinct scenes and an audio stream. **Pending user-dispatched run.**
-3. QC fails closed if required streams, dimensions, frame rate, duration, or output file are invalid. **Code implemented; runtime pending.**
-4. Artifact contains the MP4 and QC report. **Pending user-dispatched run.**
-5. Run evidence and commit SHA are appended here after user dispatches the workflow and the run is verified.
+1. Manual-only trigger; GitHub-hosted runner; no secrets or external services. **RUNTIME PASS — `workflow_dispatch`, GitHub-hosted runner.**
+2. Render produces a multi-scene MP4 with at least two distinct scenes and an audio stream. **TECHNICAL PASS — 12-second MP4; QC records two scenes; H.264 video and AAC audio independently confirmed.**
+3. QC validates required streams, dimensions, frame rate, duration, and output file. **RUNTIME PASS — all 7/7 QC checks true.**
+4. Artifact contains the MP4 and QC report. **RUNTIME PASS — both files downloaded and inspected.**
+5. Run evidence and commit SHA are recorded below. **PASS.**
 
 ### Explicit exclusions
 - No private Suraj voice samples, Panini/Sonex audio, lesson scripts, copyrighted source assets, customer data, RME production assets, or credentials.
@@ -156,7 +156,7 @@ Build an isolated, free-first GitHub Actions proof of concept that renders and v
 - No dependency installation or build steps on the user's laptop.
 
 ### Ordered acceptance gates
-1. **Phase 2 runtime verification — NEXT:** user manually dispatches the existing [scene-render workflow](https://github.com/sanskaroot/root-media-cloud/actions/workflows/scene-render.yml); verify successful run, inspect MP4 and QC artifact, and record run/artifact evidence. Existing Phase 2 implementation is committed but not yet runtime-verified.
+1. **Phase 2 runtime technical verification — PASS:** manual run #1 completed successfully; MP4 and QC artifact were downloaded and independently inspected. User's own watch/listen review remains pending; complete that before treating Phase 2 as fully accepted.
 2. **Phase 3 Hindi visual test — already runtime verified as part of Phases 3–5:** run #2 verified both Devanagari and Latin fallback fonts, with visual frame inspection and no missing-glyph boxes.
 3. **Phase 4 60-second baseline — already verified:** 1280×720, 24 fps synthetic MP4 with audio.
 4. **Automated QC — already verified:** duration, resolution, frame rate, audio, A/V sync, black-frame scan, SHA-256.
@@ -176,3 +176,18 @@ Build an isolated, free-first GitHub Actions proof of concept that renders and v
 - User opens and watches/listens to the MP4 to verify Hindi legibility and audio/video synchronization.
 - Assistant independently inspects available workflow evidence and records technical results, but must not claim the user personally watched/listened unless the user confirms.
 - A workflow's SUCCESS status alone is insufficient for visual/audio acceptance.
+
+
+### Phase 2 runtime evidence — technical verification — 2026-12-07
+- Workflow: [Synthetic Scene Render Test](https://github.com/sanskaroot/root-media-cloud/actions/workflows/scene-render.yml)
+- Run: [Run #1 — SUCCESS](https://github.com/sanskaroot/root-media-cloud/actions/runs/47703735015)
+- Run ID: `47703735015`; event: `workflow_dispatch`; branch: `main`.
+- Run head SHA: `c639873715f053d8672362a66a6c7f687b521fd5`.
+- Job: `Render multi-scene synthetic MP4 and run QC` — completed / success; all six steps succeeded.
+- Artifact: `root-media-cloud-scene-render`; artifact ID: `16010497020`; ZIP size: 326,887 bytes; GitHub archive digest: `6461ef1a95f3741fa13f9acff5c502391b0968e57e29aa1bd7939bb3ca93441f`.
+- Artifact contents: `root-media-cloud-scene-demo.mp4` and `qc-report.json`.
+- QC report: **PASS — all 7/7 checks true** (video/audio streams, 1280×720, 24 fps, 12-second duration, output size).
+- Independent MP4 probe: H.264 1280×720 at 24 fps; AAC mono audio at 48 kHz; duration 12.000 seconds; file size 338,591 bytes.
+- Independently computed MP4 SHA-256: `5ba27d40abc253b878caa1ff0c949cfaeb770686e2eb1e9124d982193a03672a`.
+- QC reports two scenes; workflow and artifact are synthetic-only, with no private voice or assets.
+- **Status:** Phase 2 runtime technical checks — **VERIFIED PASS**. User's personal watch/listen and visual acceptance remains **PENDING**; do not claim full user acceptance until confirmed.
