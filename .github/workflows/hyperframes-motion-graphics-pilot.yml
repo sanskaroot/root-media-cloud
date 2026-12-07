@@ -32,7 +32,7 @@ jobs:
           node --version
           npm --version
           npx --yes hyperframes@0.10.18 --version
-          npx --yes hyperframes@0.10.18 info --json | tee hyperframes-info.json
+          (cd motion-graphics/hyperframes-pilot && npx --yes hyperframes@0.10.18 info --json) | tee hyperframes-info.json
       - name: Install pinned GSAP runtime locally
         run: npm install --prefix motion-graphics/hyperframes-pilot --no-save --no-package-lock gsap@3.14.2
       - name: Lint composition
