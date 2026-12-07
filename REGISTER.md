@@ -474,9 +474,8 @@ Introduce HyperFrames as an editable HTML/CSS/SVG/GSAP motion-graphics authoring
 ### Remediation scope
 - Work only in public repository `sanskaroot/root-media-cloud`, feature branch `fix/hyperframes-font-cli-remediation`.
 - Keep all existing workflows and completed video artifacts untouched.
-- Install Ubuntu package `fonts-noto-core` on the GitHub-hosted runner only; verify font discovery with `fc-match` / `fc-list` before lint/render.
-- Declare a deterministic Devanagari-first font stack in the composition CSS; retain generic sans-serif fallback. Do not add private fonts, voice files, or other user assets.
-- Correct CLI environment discovery by running the HyperFrames environment/info diagnostic from repository root, treating it as diagnostic-only; do not let a nonessential info flag block render. Keep pinned CLI `0.10.18`.
+- Use the HyperFrames-supported Google Fonts resolution path for `Noto Sans Devanagari` (the lint log explicitly recommends Google Fonts or captured WOFF2); declare a deterministic Devanagari-first font stack. Do not depend on unbundled OS fonts or add private fonts, voice files, or other user assets.
+- Correct CLI composition discovery by running the `info --json` diagnostic from inside `motion-graphics/hyperframes-pilot`, then place its output at the workspace root. Keep pinned CLI `0.10.18`.
 - Keep manual `workflow_dispatch`, Ubuntu hosted runner, least-privilege permissions, one render worker, synthetic/original SVG assets only, and three-day artifact retention.
 - Preserve 1280×720, 24 fps, H.264/yuv420p, 10–15 second target, sampled-frame motion check, ffprobe report, and SHA-256.
 - Run the workflow only after this remediation PR is merged and the user manually dispatches it.
