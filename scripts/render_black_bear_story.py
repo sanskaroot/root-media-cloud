@@ -87,10 +87,9 @@ duration = float(probe["format"]["duration"])
 if duration < 60:
     raise SystemExit(f"Unexpectedly short narration: {duration:.2f}s")
 # Transcript time anchors, scaled only if the actual recording differs.
-anchors = [0,35,116,224,280,346,457,493,598,653]
+anchors = [0,35,116,224,280,346,457,598,653]
 scale = duration / anchors[-1]
 bounds = [a*scale for a in anchors]
-bounds.append(duration)
 segments = []
 for i, (title, kind, subtitle) in enumerate(SCENES):
     start, end = bounds[i], bounds[i+1]
@@ -99,10 +98,10 @@ for i, (title, kind, subtitle) in enumerate(SCENES):
     png = ASSETS / f"scene-{i+1:02d}.png"
     svg.write_text(svg_scene(title, subtitle, kind, i), encoding="utf-8")
     run(["rsvg-convert","-w",str(W),"-h",str(H),"-o",str(png),str(svg)])
-    frames = max(1, round(segdur*24))
+    frames = max(1, round(end*24) - round(start*24))
     mp4 = OUT / f"segment-{i+1:02d}.mp4"
-    run(["ffmpeg","-hide_banner","-loglevel","error","-y","-loop","1","-i",str(png),
-         "-vf",f"zoompan=z='min(zoom+0.00035,1.06)':d={frames}:s=1280x720:fps=24,format=yuv420p",
+    run(["ffmpeg","-hide_banner","-loglevel","error","-y","-loop","1","-framerate","24","-i",str(png),
+         "-vf","zoompan=z='min(zoom+0.00035,1.06)':d=1:s=1280x720:fps=24,format=yuv420p",
          "-frames:v",str(frames),"-an","-c:v","libx264","-preset","veryfast","-crf","20",str(mp4)])
     segments.append(mp4)
 concat = OUT / "segments.txt"
