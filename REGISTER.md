@@ -342,3 +342,59 @@ Measure whether a longer 15-minute synthetic render remains stable on a GitHub-h
 - PR #4 opened: https://github.com/sanskaroot/root-media-cloud/pull/4
 - **Status: implementation prepared; PR open and not merged.** No workflow run has been started. Merge/review is required before manual dispatch.
 
+
+
+## Next production direction — human Hindi voice + normal video — 2026-12-07
+**Status: REGISTERED; implementation not started.**
+
+### User requirement
+- User approved the Suraj / Panini human-voice direction.
+- Next meaningful output must be a normal video, not a synthetic test pattern with a sustained 440 Hz tone.
+- Narration must be intelligible human Hindi speech; the tone-only test track is explicitly disallowed as narration.
+- Visuals must be normal topic-relevant video content: designed title/section cards, relevant images or diagrams, readable Hindi typography, and scene changes appropriate to the script. No claim of live-action footage unless actual footage is used.
+- Use the Suraj / Panini voice asset only after the exact approved source file and usage rights are confirmed. Do not substitute Piper Rohan or any unapproved voice.
+- User must approve the script/storyboard and review the rendered MP4 before production acceptance.
+
+### Safe execution boundary
+- Public `root-media-cloud` remains synthetic-only. Do not upload the user's voice, voice references, real scripts, JAIIB content, or private production assets to this public repository or its Actions artifacts/logs.
+- Do not add secrets, tokens, private storage URLs, paid API keys, RME/BullRoot code, or private credentials.
+- The next real-voice test must use an approved private path (existing private RME workflow or separately approved private storage/runner). The current public GitHub Actions workflow cannot be treated as a safe destination for private voice assets.
+- No paid TTS/model/API, cloud account, billing, upgrade, or new secret without explicit user approval.
+- RME Worker development remains frozen. Do not rebuild or change the private RME repository for this task.
+- Goose is not installed or approved for production execution yet; do not assume it can access private voice assets.
+
+### Proposed first production pilot
+- Start with a short 60–90 second normal-video pilot, not a 30-minute render. Validate the complete human-voice and visual pipeline first; scale duration only after user acceptance.
+- Format: 16:9 landscape, 1080p target if the selected renderer can support it without paid services; otherwise record the actual supported resolution before approval.
+- Hindi narration: approved Suraj / Panini source only; speech throughout; no synthetic tone as a substitute. Background music is optional and must not mask speech.
+- Visuals: topic-relevant scenes, clean Hindi title cards, diagrams/images where useful, consistent premium Sanskaroot styling, no garbled glyphs or unrelated text.
+- QC: MP4 integrity; codec; resolution/FPS/duration; audio stream and intelligible speech; clipping/loudness check; A/V sync; black-frame scan; Hindi glyph/matra visual inspection; scene timing; asset completeness; SHA-256.
+- User reviews the complete MP4 and confirms voice and visuals separately.
+
+### Acceptance criteria
+1. Exact Suraj / Panini voice source and permission/usage status are identified before rendering.
+2. A private, non-public asset path is confirmed; no private voice or real lesson material enters the public repository or public artifacts.
+3. User approves the short Hindi script and storyboard/scene plan before render.
+4. Rendered MP4 contains actual human Hindi narration and normal topic-relevant visuals; no 440 Hz test tone in place of speech.
+5. Automated technical QC passes and SHA-256 is recorded.
+6. Assistant inspects available frames and QC evidence; user personally reviews the complete MP4.
+7. Record render time, runner/device, tool versions, output size, QC evidence, MP4 SHA-256, and separate user acceptance for voice and visuals.
+8. Only after this pilot is accepted may a longer 5/15/30-minute production test be registered.
+
+### Current blockers / not yet verified
+- Exact approved voice file and its current location are not verified in this task.
+- Usage rights for the selected Panini/Sonex voice output are not verified.
+- A safe private cloud asset/storage route is not yet configured or verified.
+- Human-speech rendering, speech intelligibility, and normal-video production are NOT TESTED by the previous synthetic tone workflows.
+- 30-minute real-voice production capacity is NOT VERIFIED.
+
+### Next action
+- Identify the approved Suraj / Panini source asset and verify its permitted use and safe private location. Until then, do not run a real-voice render or put voice data in the public test repository.
+
+
+### Voice-source clarification — 2026-12-07
+- Prior conversation records the user's preferred Panini TTS output as `panini-tts (3).wav`, selected for the JAIIB text at 1.5x. This is an AI-generated voice-clone/TTS output, not a live human recording.
+- A previously approved 1.3x master was also recorded as `Suraj-Sonex-Approved-Voice-TTS-1.3x-20261129.wav`; do not silently substitute it for the user's later 1.5x preference.
+- For this pilot, interpret “insani awaaz” as natural, human-sounding Hindi speech using the user's preferred Suraj/Panini cloned voice, unless the user later explicitly requests a live human recording.
+- The exact file must still be located and verified in the private workspace before use. No voice file is uploaded to this public repository.
+- No explicit commercial/redistribution rights statement was found in the prior discussion; usage-rights status remains unverified and must not be represented as cleared.
