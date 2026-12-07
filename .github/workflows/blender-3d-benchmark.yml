@@ -1,0 +1,69 @@
+name: Blender 3D Lion and Rabbit Benchmark
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: blender-3d-benchmark-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install runner tools
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg python3
+          ffmpeg -version | head -n 1
+      - name: Download pinned Blender 5.2.5 LTS
+        run: |
+          set -euo pipefail
+          URL="https://download.blender.org/release/Blender5.2/blender-5.2.5-linux-x64.tar.xz"
+          curl --fail --location --retry 3 "$URL" -o /tmp/blender.tar.xz
+          mkdir -p "$RUNNER_TEMP/blender"
+          tar -xf /tmp/blender.tar.xz -C "$RUNNER_TEMP/blender" --strip-components=1
+          "$RUNNER_TEMP/blender/blender" --version | head -n 2
+      - name: Render editable Blender scene
+        env:
+          BLENDER_OUTPUT_DIR: ${{ github.workspace }}/out
+        run: |
+          set -euo pipefail
+          mkdir -p "$BLENDER_OUTPUT_DIR/frames"
+          /usr/bin/time -v "$RUNNER_TEMP/blender/blender"             --background --factory-startup             --python motion-graphics/blender-benchmark/create_scene.py             2>&1 | tee "$BLENDER_OUTPUT_DIR/blender-render.log"
+          test -s "$BLENDER_OUTPUT_DIR/blender-lion-rabbit-benchmark.blend"
+          test "$(find "$BLENDER_OUTPUT_DIR/frames" -maxdepth 1 -name 'frame_*.png' | wc -l)" -eq 240
+      - name: Encode MP4 and run strict QC
+        run: |
+          set -euo pipefail
+          ffmpeg -hide_banner -y -framerate 24 -i "out/frames/frame_%04d.png"             -an -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p             -movflags +faststart out/blender-lion-rabbit-benchmark.mp4
+          ffprobe -v error -show_streams -show_format -of json             out/blender-lion-rabbit-benchmark.mp4 > out/ffprobe.json
+          python3 - <<'PY'
+          import json, os, hashlib
+          p='out/blender-lion-rabbit-benchmark.mp4'
+          d=json.load(open('out/ffprobe.json'))
+          v=next((s for s in d['streams'] if s['codec_type']=='video'),None)
+          assert v, 'missing video stream'
+          assert (v.get('width'),v.get('height'))==(1280,720), v
+          assert v.get('r_frame_rate')=='24/1', v.get('r_frame_rate')
+          assert v.get('codec_name')=='h264', v.get('codec_name')
+          assert v.get('pix_fmt')=='yuv420p', v.get('pix_fmt')
+          duration=float(d['format']['duration'])
+          assert 9.9 <= duration <= 10.1, duration
+          assert os.path.getsize(p)>100000, 'unexpectedly small MP4'
+          h=hashlib.sha256(open(p,'rb').read()).hexdigest()
+          report={'result':'PASS','duration_seconds':duration,'width':1280,'height':720,'fps':'24/1','codec':'h264','pix_fmt':'yuv420p','audio':'not included in this silent visual benchmark','mp4_bytes':os.path.getsize(p),'mp4_sha256':h,'rendered_frames':240}
+          json.dump(report,open('out/qc-report.json','w'),indent=2)
+          print(json.dumps(report,indent=2))
+          PY
+      - name: Upload benchmark evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: blender-3d-lion-rabbit-benchmark
+          path: out/
+          if-no-files-found: warn
+          retention-days: 3
