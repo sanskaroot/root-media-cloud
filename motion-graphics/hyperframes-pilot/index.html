@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HyperFrames Motion Graphics Pilot</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#24180f}
+  #root{position:relative;width:1280px;height:720px;overflow:hidden;background:#24180f;color:#fff4df;font-family:Arial,"Noto Sans Devanagari",sans-serif}
+  .scene{position:absolute;inset:0;overflow:hidden}
+  .sky{position:absolute;inset:0;background:linear-gradient(145deg,#432b1c 0%,#8c4d26 48%,#d18a42 100%)}
+  .sun{position:absolute;width:170px;height:170px;border-radius:50%;right:150px;top:95px;background:#ffd58a;box-shadow:0 0 70px #ffcf75aa}
+  .hill{position:absolute;left:-8%;right:-8%;bottom:-190px;height:430px;border-radius:50% 50% 0 0;background:#553b27;transform:rotate(-5deg)}
+  .hill.back{bottom:-240px;left:30%;background:#76502d;transform:rotate(7deg)}
+  .ground{position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(#9a642f,#57371f)}
+  .title{position:absolute;left:90px;top:95px;font-size:70px;line-height:1.15;font-weight:800;letter-spacing:-1px;color:#fff2d5;text-shadow:0 5px 0 #5b321e,0 12px 28px #1d100c88}
+  .subtitle{position:absolute;left:96px;top:280px;font-size:26px;color:#ffe0a8;letter-spacing:5px;font-weight:700}
+  .rule{position:absolute;left:96px;top:340px;width:410px;height:7px;border-radius:8px;background:#f5b84f;transform-origin:left}
+  .bear{position:absolute;width:300px;height:330px;left:760px;top:300px;transform-origin:50% 85%;filter:drop-shadow(0 18px 14px #24150b66)}
+  .bear .body{fill:#5b3525;stroke:#2b1b14;stroke-width:8}
+  .bear .muzzle{fill:#c88c5c;stroke:#2b1b14;stroke-width:6}
+  .bear .ear{fill:#5b3525;stroke:#2b1b14;stroke-width:8}
+  .bear .inner{fill:#d99a73}
+  .bear .limb{fill:#4a2b20;stroke:#2b1b14;stroke-width:7;stroke-linecap:round}
+  .spark{position:absolute;width:18px;height:18px;background:#ffe2a0;border-radius:50%;box-shadow:0 0 22px #ffe2a0}
+  .end-card{position:absolute;left:0;right:0;bottom:0;height:160px;background:#24180feF;display:flex;align-items:center;padding:0 96px;gap:26px}
+  .end-mark{width:14px;height:72px;background:#f2b34e;border-radius:12px}
+  .end-copy{font-size:34px;font-weight:800;color:#fff1d5}
+  .end-small{font-size:19px;color:#e8c99d;letter-spacing:2px;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="root" data-start="0" data-width="1280" data-height="720" data-duration="12">
+  <div class="scene" id="scene">
+    <div class="sky"></div><div class="sun" id="sun"></div>
+    <div class="hill back"></div><div class="hill"></div><div class="ground"></div>
+    <div class="title" id="title">कहानी में जान डालो</div>
+    <div class="subtitle" id="subtitle">MOTION • STORY • MAGIC</div>
+    <div class="rule" id="rule"></div>
+    <svg class="bear" id="bear" viewBox="0 0 300 330" role="img" aria-label="Friendly animated bear mascot">
+      <ellipse cx="150" cy="296" rx="88" ry="17" fill="#2b1b14" opacity=".28"/>
+      <g id="bearBody">
+        <path class="limb" id="legL" d="M112 235 Q88 270 96 295 L130 298 Q143 270 144 244"/>
+        <path class="limb" id="legR" d="M174 238 Q192 268 185 296 L218 300 Q231 268 205 235"/>
+        <ellipse class="body" cx="153" cy="183" rx="88" ry="105"/>
+        <path class="limb" id="armL" d="M82 160 Q43 175 52 220"/>
+        <path class="limb" id="armR" d="M222 160 Q260 178 248 218"/>
+        <circle class="ear" cx="91" cy="62" r="36"/><circle class="inner" cx="91" cy="62" r="17"/>
+        <circle class="ear" cx="211" cy="62" r="36"/><circle class="inner" cx="211" cy="62" r="17"/>
+        <ellipse class="body" cx="151" cy="116" rx="91" ry="82"/>
+        <ellipse class="muzzle" cx="151" cy="145" rx="54" ry="37"/>
+        <ellipse cx="151" cy="130" rx="17" ry="12" fill="#251710"/>
+        <circle cx="119" cy="103" r="8" fill="#1b120e"/><circle cx="184" cy="103" r="8" fill="#1b120e"/>
+        <circle cx="122" cy="100" r="2.5" fill="#fff"/><circle cx="187" cy="100" r="2.5" fill="#fff"/>
+        <path d="M151 142 Q148 159 135 160 M151 159 Q164 160 169 151" fill="none" stroke="#4a2b20" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="151" cy="205" rx="43" ry="55" fill="#bd8355" opacity=".7"/>
+      </g>
+    </svg>
+    <div class="spark" id="spark1" style="left:650px;top:180px"></div>
+    <div class="spark" id="spark2" style="left:710px;top:250px;width:11px;height:11px"></div>
+    <div class="end-card" id="endCard">
+      <div class="end-mark"></div>
+      <div><div class="end-copy">हर फ्रेम में गति, हर कहानी में जादू</div><div class="end-small">SANSKAROOT • HYPERFRAMES PILOT</div></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({paused:true});
+    tl.from("#title",{opacity:0,y:70,rotate:-3,duration:1.1,ease:"back.out(1.6)"},0.25);
+    tl.from("#subtitle",{opacity:0,x:-70,duration:.8,ease:"power3.out"},.8);
+    tl.from("#rule",{scaleX:0,duration:.8,ease:"power2.out"},1.25);
+    tl.from("#sun",{scale:.25,opacity:0,duration:1.4,ease:"elastic.out(1,.6)"},.15);
+    tl.from("#bear",{x:340,y:80,rotation:12,scale:.72,opacity:0,duration:1.8,ease:"power3.out"},1.4);
+    tl.to("#bear",{x:-170,duration:3.2,ease:"sine.inOut"},4.0);
+    tl.to("#bearBody",{rotation:4,duration:.22,yoyo:true,repeat:7,ease:"sine.inOut"},2.2);
+    tl.to("#legL",{rotation:28,duration:.18,yoyo:true,repeat:17,transformOrigin:"top center",ease:"sine.inOut"},4.0);
+    tl.to("#legR",{rotation:-28,duration:.18,yoyo:true,repeat:17,transformOrigin:"top center",ease:"sine.inOut"},4.18);
+    tl.to("#armL",{rotation:-22,duration:.22,yoyo:true,repeat:13,transformOrigin:"top right"},4.0);
+    tl.to("#armR",{rotation:22,duration:.22,yoyo:true,repeat:13,transformOrigin:"top left"},4.0);
+    tl.to("#scene",{scale:1.09,x:-35,y:-12,duration:3.5,ease:"sine.inOut"},5.0);
+    tl.to("#spark1",{y:-70,x:45,opacity:0,duration:1.4,ease:"power2.out"},5.2);
+    tl.to("#spark2",{y:55,x:-35,opacity:0,duration:1.2,ease:"power2.out"},5.5);
+    tl.to("#title",{x:-30,opacity:.3,duration:.8},7.2);
+    tl.from("#endCard",{y:180,duration:1.0,ease:"power3.out"},8.0);
+    tl.from(".end-mark",{scaleY:0,transformOrigin:"bottom",duration:.6,ease:"back.out(2)"},8.35);
+    tl.from(".end-copy",{opacity:0,x:60,duration:.7,ease:"power3.out"},8.45);
+    tl.from(".end-small",{opacity:0,y:20,duration:.6},8.8);
+    window.__timelines["root"] = tl;
+  </script>
+</div>
+</body>
+</html>
