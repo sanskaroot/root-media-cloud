@@ -1,0 +1,96 @@
+name: Black Bear and Elephant Uncle — Real Voice Story Render
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: black-bear-elephant-story-render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout registered production branch
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install rendering dependencies
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install --yes ffmpeg librsvg2-bin fonts-noto-core fonts-dejavu-core
+          fc-cache -f
+      - name: Download and verify the approved narration
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --retry-delay 2 \
+            'https://github.com/sanskaroot/root-media-cloud/releases/download/Suraj-asset/Voice.261204_210908.m4a' \
+            --output source.m4a
+          echo '9c73445c0a904278b30816b62de49774c65bdf443a83c23d8a8c1627eea921db  source.m4a' | sha256sum --check -
+          ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,sample_rate,channels -of json source.m4a > output-source-probe.json
+          cat output-source-probe.json
+      - name: Render full story with original narration
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p output
+          python3 scripts/render_black_bear_story.py
+      - name: Technical QC, black-frame scan, and hashes
+        shell: bash
+        run: |
+          set -euo pipefail
+          VIDEO=output/kala-bhalu-haathi-uncle.mp4
+          ffprobe -v error -show_entries format=duration,size:stream=index,codec_type,codec_name,width,height,avg_frame_rate,sample_rate,channels,start_time,duration -of json "$VIDEO" > output/probe.json
+          ffmpeg -hide_banner -i "$VIDEO" -vf "blackdetect=d=0.1:pix_th=0.10" -an -f null - 2> output/blackdetect.log
+          sha256sum "$VIDEO" | awk '{print $1}' > output/video-sha256.txt
+          python3 - <<'PY'
+          import json,re
+          from pathlib import Path
+          p=json.loads(Path("output/probe.json").read_text())
+          ss=p.get("streams",[])
+          v=next((x for x in ss if x.get("codec_type")=="video"),None)
+          a=next((x for x in ss if x.get("codec_type")=="audio"),None)
+          d=float(p.get("format",{}).get("duration",0))
+          source=json.loads(Path("output-source-probe.json").read_text())
+          sd=float(source.get("format",{}).get("duration",0))
+          black=Path("output/blackdetect.log").read_text(errors="replace")
+          sha=Path("output/video-sha256.txt").read_text().strip()
+          checks={
+            "video_stream":v is not None,
+            "audio_stream":a is not None,
+            "h264":bool(v and v.get("codec_name")=="h264"),
+            "aac":bool(a and a.get("codec_name")=="aac"),
+            "1280x720":bool(v and v.get("width")==1280 and v.get("height")==720),
+            "24fps":bool(v and v.get("avg_frame_rate")=="24/1"),
+            "full_narration_duration_within_1s":abs(d-sd)<=1.0,
+            "no_blackdetect_events":not re.search(r"black_(?:start|end):",black),
+            "sha256_valid":bool(re.fullmatch(r"[0-9a-f]{64}",sha)),
+            "eight_scenes":len(json.loads(Path("output/timeline.json").read_text())["scenes"])==8
+          }
+          report={"result":"PASS" if all(checks.values()) else "FAIL","checks":checks,
+            "source_duration_seconds":sd,"output_duration_seconds":d,
+            "video":v,"audio":a,"output_size_bytes":Path("output/kala-bhalu-haathi-uncle.mp4").stat().st_size,
+            "video_sha256":sha,"human_visual_review":"PENDING"}
+          Path("output/qc-report.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n")
+          print(json.dumps(report,indent=2,ensure_ascii=False))
+          if not all(checks.values()): raise SystemExit("QC failed")
+          PY
+      - name: Upload rendered story and production evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: kala-bhalu-haathi-uncle-story
+          path: |
+            output/kala-bhalu-haathi-uncle.mp4
+            output/qc-report.json
+            output/probe.json
+            output/blackdetect.log
+            output/video-sha256.txt
+            output/timeline.json
+            output/scenes/
+          if-no-files-found: error
+          retention-days: 7
