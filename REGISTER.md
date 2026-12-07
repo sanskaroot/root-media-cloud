@@ -492,3 +492,13 @@ Introduce HyperFrames as an editable HTML/CSS/SVG/GSAP motion-graphics authoring
 No laptop install, no paid service/API, no secrets, no real voice/recording, no private RME/BullRoot access, no publishing, and no changes to existing finished videos. Code changes alone are not a PASS.
 
 **Status at registration:** Remediation registered; implementation and runtime verification pending.
+
+
+### Remediation implementation — committed; runtime pending — 2026-12-07
+- Feature branch: `fix/hyperframes-font-cli-remediation`, based on the current `main`.
+- Register-first commit: `b30d7f06fbfd479ba6938d2b11f0723d4f323ad2`.
+- Evidence-based refinement: the first run's lint error specifically requires a captured WOFF2 `@font-face` or Google Fonts resolution; merely installing an OS font is insufficient for this renderer. The composition now imports Google Fonts Noto Sans Devanagari and places it first in the font stack.
+- Corrected the CLI info invocation to run from inside the composition directory, where `index.html` exists, while writing diagnostic output to the workspace root.
+- Implementation commits: `ac39a285053a7f53fce511134bb44a2e75d1cbd9` (register refinement), `25d93a2f3ccb1e3e7d22114c31a606d2ef75dbb8` (Hindi font), `438a34aefa1544b6a07117c8b6a11bd1482d4df6` (CLI info working directory).
+- Existing renderer, composition motion, QC, manual-only trigger, worker count, and artifact policy remain unchanged.
+- **Status:** implementation committed; no new runtime run yet. Lint, actual render, frame inspection, and artifact QC remain pending.
