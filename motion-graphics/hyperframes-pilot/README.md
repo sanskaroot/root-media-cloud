@@ -7,7 +7,7 @@ A synthetic-only, editable 12-second 1280×720 / 24 fps motion-graphics composit
 Requires Node.js >=22.19 and FFmpeg. The GitHub Actions workflow installs the pinned CLI without installing anything on the user's laptop.
 
 ```bash
-npx --yes hyperframes@0.10.18 lint ./motion-graphics/hyperframes-pilot --strict
+npm install --prefix motion-graphics/hyperframes-pilot --no-save --no-package-lock gsap@3.14.2\nnpx --yes hyperframes@0.10.18 lint ./motion-graphics/hyperframes-pilot
 npx --yes hyperframes@0.10.18 render ./motion-graphics/hyperframes-pilot --output renders/hyperframes-motion-pilot.mp4 --fps 24 --quality draft --workers 1
 ```
 
