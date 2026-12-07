@@ -466,3 +466,30 @@ Introduce HyperFrames as an editable HTML/CSS/SVG/GSAP motion-graphics authoring
 - QC plan in workflow: strict HyperFrames lint; render at 24 fps with one worker; ffprobe checks 10–15 seconds, 1280×720, 24 fps, H.264/yuv420p; sampled-frame difference check; MP4 SHA-256; editable source and evidence artifact retained 3 days.
 - Synthetic assets only. No real voice, user recording, private assets, secrets, paid APIs, external storage, deployment, or auto-publish.
 - **Current status: implementation code committed to feature branch; runtime installation/render/QC NOT YET VERIFIED.** The user must review and merge the implementation PR, then manually dispatch the workflow. No laptop install has been performed.
+
+
+## HyperFrames pilot remediation — registered before implementation — 2026-12-07
+**Trigger:** First manual run failed before MP4 render. The log identified two independent blockers: missing Noto Devanagari font face for Hindi text, and the CLI `info --json` invocation was executed from a project-relative context where it could not resolve its expected project root.
+
+### Remediation scope
+- Work only in public repository `sanskaroot/root-media-cloud`, feature branch `fix/hyperframes-font-cli-remediation`.
+- Keep all existing workflows and completed video artifacts untouched.
+- Install Ubuntu package `fonts-noto-core` on the GitHub-hosted runner only; verify font discovery with `fc-match` / `fc-list` before lint/render.
+- Declare a deterministic Devanagari-first font stack in the composition CSS; retain generic sans-serif fallback. Do not add private fonts, voice files, or other user assets.
+- Correct CLI environment discovery by running the HyperFrames environment/info diagnostic from repository root, treating it as diagnostic-only; do not let a nonessential info flag block render. Keep pinned CLI `0.10.18`.
+- Keep manual `workflow_dispatch`, Ubuntu hosted runner, least-privilege permissions, one render worker, synthetic/original SVG assets only, and three-day artifact retention.
+- Preserve 1280×720, 24 fps, H.264/yuv420p, 10–15 second target, sampled-frame motion check, ffprobe report, and SHA-256.
+- Run the workflow only after this remediation PR is merged and the user manually dispatches it.
+
+### Acceptance / reporting gates
+1. Workflow log proves Noto Devanagari font is installed and discoverable.
+2. HyperFrames CLI version is exactly `0.10.18`; diagnostic command runs from repository root and does not block rendering.
+3. Composition lint passes.
+4. MP4 render completes; ffprobe and motion QC all pass.
+5. Inspect extracted frames for correctly shaped Hindi text and visible character/camera motion; inspect artifact contents.
+6. User reviews the MP4 before final acceptance.
+
+### Boundaries
+No laptop install, no paid service/API, no secrets, no real voice/recording, no private RME/BullRoot access, no publishing, and no changes to existing finished videos. Code changes alone are not a PASS.
+
+**Status at registration:** Remediation registered; implementation and runtime verification pending.
