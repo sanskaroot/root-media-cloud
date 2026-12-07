@@ -390,3 +390,11 @@ Measure whether a longer 15-minute synthetic render remains stable on a GitHub-h
 
 ### Next action
 - Identify the approved Suraj / Panini source asset and verify its permitted use and safe private location. Until then, do not run a real-voice render or put voice data in the public test repository.
+
+
+### Voice-source clarification — 2026-12-07
+- Prior conversation records the user's preferred Panini TTS output as `panini-tts (3).wav`, selected for the JAIIB text at 1.5x. This is an AI-generated voice-clone/TTS output, not a live human recording.
+- A previously approved 1.3x master was also recorded as `Suraj-Sonex-Approved-Voice-TTS-1.3x-20261129.wav`; do not silently substitute it for the user's later 1.5x preference.
+- For this pilot, interpret “insani awaaz” as natural, human-sounding Hindi speech using the user's preferred Suraj/Panini cloned voice, unless the user later explicitly requests a live human recording.
+- The exact file must still be located and verified in the private workspace before use. No voice file is uploaded to this public repository.
+- No explicit commercial/redistribution rights statement was found in the prior discussion; usage-rights status remains unverified and must not be represented as cleared.
