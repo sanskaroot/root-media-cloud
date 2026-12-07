@@ -502,3 +502,49 @@ No laptop install, no paid service/API, no secrets, no real voice/recording, no 
 - Implementation commits: `ac39a285053a7f53fce511134bb44a2e75d1cbd9` (register refinement), `25d93a2f3ccb1e3e7d22114c31a606d2ef75dbb8` (Hindi font), `438a34aefa1544b6a07117c8b6a11bd1482d4df6` (CLI info working directory).
 - Existing renderer, composition motion, QC, manual-only trigger, worker count, and artifact policy remain unchanged.
 - **Status:** implementation committed; no new runtime run yet. Lint, actual render, frame inspection, and artifact QC remain pending.
+
+
+## HyperFrames Benchmark v1 — accepted baseline; v2 improvement registered — 2026-12-07
+
+**User decision:** The user reviewed the HyperFrames motion-graphics pilot and said it was good. Preserve that exact pilot as the accepted visual/technical benchmark (Benchmark v1). Build a better iteration without overwriting or deleting the benchmark artifact/source.
+
+### Benchmark v1 evidence (preserve)
+- Workflow run: [#47835881618 — SUCCESS](https://github.com/sanskaroot/root-media-cloud/actions/runs/47835881618)
+- Merge commit: `624f3bda2b2e87a8a2d42c222aa917da0ac05f06`
+- HyperFrames CLI `0.10.18`; GSAP `3.14.2`; Node `22.19.0`; GitHub-hosted Ubuntu; manual dispatch only; one worker.
+- Output: 12.0 seconds, 1280×720, 24 fps, H.264; render elapsed 7.4 seconds; output 1.0 MB.
+- Motion QC: sampled-frame changes passed. This verifies visible frame change, not character anatomy, motion naturalness, Hindi typography, or story quality.
+- MP4 SHA-256: `d40f7a20bd8fbd0424644594438cf0c4234333404c0cd80fb3f299e6b0aa0204`
+- Artifact: [hyperframes-motion-graphics-pilot](https://github.com/sanskaroot/root-media-cloud/actions/runs/47835881618/artifacts/16066418433), 3-day retention; expires 2026-12-10.
+- User feedback: “Accha bana hai” — visual pilot accepted as a good baseline. This is not approval to replace RME's production renderer or to publish content.
+
+### Benchmark v2 — improvement scope (registered; implementation pending)
+**Goal:** Create a visibly stronger, original 12–15 second motion-graphics sample using the same HyperFrames lane, preserving v1 unchanged.
+
+Priorities:
+1. Replace the single mascot/title-card demonstration with a coherent mini-storyboard of 3 connected shots and purposeful scene transitions.
+2. Improve character animation quality: clearer anticipation, squash/stretch used sparingly, independent head/torso/limb motion, foot contact/grounding, blink/eye direction, and readable emotional poses. Avoid obviously sliding limbs or floating feet.
+3. Improve camera language: deliberate establishing shot, motivated push/pan, and controlled framing; no constant zoom.
+4. Improve Hindi typography: correct Devanagari shaping, safe margins, line breaks, contrast, hierarchy, and timed kinetic emphasis; no clipped or crowded text.
+5. Improve environment depth through foreground/midground/background parallax, restrained lighting/particles, and consistent visual style.
+6. Add sound design only from original/synthetic generated effects if technically available at zero cost; no external copyrighted music, paid APIs, or user voice recording in this synthetic benchmark.
+7. Add stronger QC: ffprobe format/codec/fps/dimensions/duration, audio stream if intentionally added, black-frame scan, sampled-frame motion, plus extracted frame evidence at scene boundaries and mid-action. Keep visual quality review separate from automated QC.
+8. Preserve editability and reproducibility: pinned HyperFrames/GSAP versions, manual-only workflow, GitHub-hosted runner, concurrency one, least privilege, short artifact retention.
+
+### Safety and scope boundaries
+- Work only in public repository `sanskaroot/root-media-cloud`, on feature branch `feat/hyperframes-benchmark-v2`.
+- Keep v1 composition, workflow, run, artifact, and source unchanged.
+- Synthetic/original assets only; do not include private voice recordings, personal scripts, customer data, private RME assets, credentials, or tokens.
+- No laptop installation or heavy local rendering. No paid APIs/services, billing, new credentials, auto-publishing, YouTube/social uploads, or external storage.
+- Do not modify private ROOT Media Engine or BullRoot. HyperFrames remains a separate cloud authoring/render pilot; FFmpeg remains the existing final encode/QC tool.
+- Do not start a long-form production or re-render the approved bear-and-elephant story as part of this benchmark.
+
+### Acceptance gates
+1. Register this scope before implementation. **REGISTERED**
+2. Implement v2 on the named feature branch; preserve v1 unchanged.
+3. HyperFrames lint passes; render completes on GitHub-hosted Ubuntu.
+4. Technical QC verifies 1280×720, 24 fps, H.264/yuv420p, target duration, non-empty output, visible motion, and black-frame scan; verify audio only if deliberately added.
+5. Inspect representative extracted frames and the complete MP4 for typography, character consistency, animation quality, transitions, and story flow.
+6. User reviews v2. Do not call it final GREEN or replace v1 benchmark until the user accepts it.
+
+**Current status:** Benchmark v1 accepted by user. Benchmark v2 scope registered on feature branch; implementation and runtime verification pending.
