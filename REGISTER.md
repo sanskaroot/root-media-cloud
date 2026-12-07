@@ -342,3 +342,63 @@ Measure whether a longer 15-minute synthetic render remains stable on a GitHub-h
 - PR #4 opened: https://github.com/sanskaroot/root-media-cloud/pull/4
 - **Status: implementation prepared; PR open and not merged.** No workflow run has been started. Merge/review is required before manual dispatch.
 
+
+
+## Production job — “काला भालू और हाथी अंकल” — 2026-12-07
+**Status: REGISTERED; render implementation not started.**
+
+### User-authorized source inputs
+- User supplied the complete Hindi story transcript in this conversation and explicitly instructed the assistant to make the timeline, create visuals, render the video, and upload the result.
+- Narration source: public GitHub Release tag `Suraj-asset`, release title `Suraj1`.
+- Exact asset: `Voice.261204_210908.m4a` (12,272,071 bytes).
+- Direct source: https://github.com/sanskaroot/root-media-cloud/releases/download/Suraj-asset/Voice.261204_210908.m4a
+- Recorded source SHA-256: `9c73445c0a904278b30816b62de49774c65bdf443a83c23d8a8c1627eea921db`.
+- The user explicitly authorizes this exact published Release asset as input for this story job. Do not substitute another voice or synthetic tone.
+- Workflow must download the fixed Release URL, verify the exact SHA-256 before decoding, and fail closed on mismatch. Do not print audio contents or expose additional source data in logs.
+
+### Story and timeline plan
+- Title: **काला भालू और हाथी अंकल**.
+- Audience: Hindi-speaking children; warm, friendly, family-safe forest story.
+- Story beats: (1) dense forest and friendship; (2) elephant uncle cleans tusks with a neem twig; (3) bear asks how to clean smaller teeth; (4) elephant explains regular dental care and gives a twig; (5) bear shares the lesson with family and neighbours; (6) bear teaches classmates and teacher; (7) morning/night routine and peaceful sleep; (8) closing lesson and next-story sign-off.
+- Timeline must be aligned to actual narration after the runner downloads and probes the source. The supplied transcript timestamps are approximate editorial anchors; do not hard-code scene boundaries until source duration and speech timing are measured.
+- Preserve the narrator's original speech. Do not rewrite or synthesize replacement narration. Minor visual-only trims/fades are allowed only if they do not cut speech.
+- Create original, consistent black-bear and elephant-uncle visual assets; warm premium Sanskaroot saffron/cream/gold palette; forest/village/school/home settings; animated scene changes and character motion rather than a still-image slideshow.
+- Educational accuracy: show a soft children's toothbrush and age-appropriate fluoride toothpaste as the recommended routine; neem datun can be shown as the story's traditional object but must not be presented as a proven substitute for brushing with fluoride toothpaste. Show adult supervision for young children.
+
+### Render target and workflow constraints
+- First full-story render, using the exact supplied narration; no arbitrary 60–90 second truncation.
+- Landscape 16:9, 1280×720, 24 fps (matching the already-tested public runner profile), H.264, yuv420p, AAC audio. Probe source and choose output duration from source; preserve full narration.
+- Background music optional and omitted by default; narration must remain clear. No 440 Hz test tone.
+- GitHub Actions manual `workflow_dispatch` only; standard hosted runner; one job/concurrency; pinned third-party actions; no arbitrary URL/path/command inputs; strict shell mode; no secrets or paid services.
+- Download only the fixed approved Release asset. Do not upload the original M4A as a workflow artifact. Rendered MP4 and QC/preview files may be uploaded as short-retention Actions artifacts for the user's review.
+- No auto-publish to YouTube, Telegram, public social media, or external storage. User's request to upload means upload the finished render artifact to the designated GitHub Actions run for review; public release publishing remains a separate action.
+
+### QC and evidence
+- Verify source SHA-256, audio stream, measured duration, MP4 integrity, H.264/AAC, 1280×720, 24 fps, A/V alignment, no black frames, narration peak/clipping, all planned scenes represented, Hindi glyph/matra readability, preview frames, and output SHA-256.
+- Record workflow run URL/ID, commit SHA, artifact ID/digest/expiry, source SHA, MP4 SHA, output size, render time, tool versions, QC report, and blockers.
+- Assistant must inspect extracted preview frames and technical evidence. User must review the full MP4 before acceptance.
+- Do not claim the audio has been downloaded/listened to or that the video is complete until the workflow run and artifact have actually been inspected.
+
+### Execution boundary and approval
+- User has explicitly authorized use of the above Release asset and creation of original visuals/video for this story.
+- Register-first workflow remains in force: this register update must be reviewed/merged before implementation. No direct push to `main`.
+- No changes to private RME, BullRoot, credentials, or laptop; no paid model/API/hosting/billing.
+- Current status: story transcript received; Release metadata and checksum known; binary audio has not yet been downloaded or decoded in this chat. Audio probe, exact timeline, rendering, and runtime QC remain NOT VERIFIED.
+
+
+### Editorial timeline from the supplied transcript — provisional anchors
+| Approx. time | Narration beat | Planned visual action |
+|---|---|---|
+| 00:00–00:35 | Story opening; dense forest; bear and elephant friendship | Establishing forest aerial/pan; reveal both characters walking together |
+| 00:35–01:56 | Elephant uncle cleans tusks with neem twig; bear asks how | Elephant demonstrates gently; bear looks curious and points to his smaller teeth |
+| 01:56–03:44 | Elephant explains neem twig and regular cleaning; honey/sweets discussion | Close-ups of twig, tusks and bear's teeth; honey pot visual; friendly explanation |
+| 03:44–04:40 | Morning/evening brushing advice | Split day/night transition; bear listens and nods |
+| 04:40–05:46 | Bear promises to follow the lesson; elephant says he is simply sharing what he knows | Bear receives the twig; respectful, warm two-shot; avoid worship/deification imagery |
+| 05:46–07:37 | Bear shares the lesson with family and neighbours | Home scene; bear shows family; neighbour montage with friendly reactions |
+| 07:37–08:13 | Others praise bear; he explains he learned from elephant uncle | Village path; bear humbly credits elephant; message card: learn and share |
+| 08:13–09:58 | Bear teaches at school; night brushing and peaceful sleep | Classroom scene; bear speaks to classmates; evening home routine; mother tucks him in |
+| 09:58–10:53 | Morning routine becomes a habit | Sunrise; bear brushes before starting the day; family smiles |
+| 10:53–end | Closing moral and next-part sign-off | Both friends together; clear moral end card and gentle fade |
+
+- These are provisional editorial ranges derived from the transcript's speaker timestamps, not verified audio cuts. The runner must probe the M4A and align scene boundaries to speech before final render. The final scene must continue to the actual audio end, including the sign-off.
+- Speaker 2 fragments in the transcript appear to be incidental/overlapping speech-recognition fragments; do not invent additional characters or dialogue from them. Preserve the original audio as recorded.
