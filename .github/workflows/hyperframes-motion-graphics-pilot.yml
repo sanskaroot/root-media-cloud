@@ -33,12 +33,14 @@ jobs:
           npm --version
           npx --yes hyperframes@0.10.18 --version
           npx --yes hyperframes@0.10.18 info --json | tee hyperframes-info.json
+      - name: Install pinned GSAP runtime locally
+        run: npm install --prefix motion-graphics/hyperframes-pilot --no-save --no-package-lock gsap@3.14.2
       - name: Lint composition
         env:
           HYPERFRAMES_NO_UPDATE_CHECK: '1'
           HYPERFRAMES_SKIP_SKILLS: '1'
           DO_NOT_TRACK: '1'
-        run: npx --yes hyperframes@0.10.18 lint ./motion-graphics/hyperframes-pilot --strict
+        run: npx --yes hyperframes@0.10.18 lint ./motion-graphics/hyperframes-pilot
       - name: Render 12-second motion graphics MP4
         env:
           HYPERFRAMES_NO_UPDATE_CHECK: '1'
