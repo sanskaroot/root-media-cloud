@@ -384,3 +384,21 @@ Measure whether a longer 15-minute synthetic render remains stable on a GitHub-h
 - Register-first workflow remains in force: this register update must be reviewed/merged before implementation. No direct push to `main`.
 - No changes to private RME, BullRoot, credentials, or laptop; no paid model/API/hosting/billing.
 - Current status: story transcript received; Release metadata and checksum known; binary audio has not yet been downloaded or decoded in this chat. Audio probe, exact timeline, rendering, and runtime QC remain NOT VERIFIED.
+
+
+### Editorial timeline from the supplied transcript — provisional anchors
+| Approx. time | Narration beat | Planned visual action |
+|---|---|---|
+| 00:00–00:35 | Story opening; dense forest; bear and elephant friendship | Establishing forest aerial/pan; reveal both characters walking together |
+| 00:35–01:56 | Elephant uncle cleans tusks with neem twig; bear asks how | Elephant demonstrates gently; bear looks curious and points to his smaller teeth |
+| 01:56–03:44 | Elephant explains neem twig and regular cleaning; honey/sweets discussion | Close-ups of twig, tusks and bear's teeth; honey pot visual; friendly explanation |
+| 03:44–04:40 | Morning/evening brushing advice | Split day/night transition; bear listens and nods |
+| 04:40–05:46 | Bear promises to follow the lesson; elephant says he is simply sharing what he knows | Bear receives the twig; respectful, warm two-shot; avoid worship/deification imagery |
+| 05:46–07:37 | Bear shares the lesson with family and neighbours | Home scene; bear shows family; neighbour montage with friendly reactions |
+| 07:37–08:13 | Others praise bear; he explains he learned from elephant uncle | Village path; bear humbly credits elephant; message card: learn and share |
+| 08:13–09:58 | Bear teaches at school; night brushing and peaceful sleep | Classroom scene; bear speaks to classmates; evening home routine; mother tucks him in |
+| 09:58–10:53 | Morning routine becomes a habit | Sunrise; bear brushes before starting the day; family smiles |
+| 10:53–end | Closing moral and next-part sign-off | Both friends together; clear moral end card and gentle fade |
+
+- These are provisional editorial ranges derived from the transcript's speaker timestamps, not verified audio cuts. The runner must probe the M4A and align scene boundaries to speech before final render. The final scene must continue to the actual audio end, including the sign-off.
+- Speaker 2 fragments in the transcript appear to be incidental/overlapping speech-recognition fragments; do not invent additional characters or dialogue from them. Preserve the original audio as recorded.
