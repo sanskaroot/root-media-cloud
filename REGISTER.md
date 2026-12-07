@@ -456,3 +456,13 @@ Introduce HyperFrames as an editable HTML/CSS/SVG/GSAP motion-graphics authoring
 - CLI install/runtime requirements: https://www.npmjs.com/package/hyperframes
 - Composition canvas and seekable animation model: https://hyperframes.heygen.com/concepts/compositions
 - Baseline CLI version checked: 0.10.18 (2026-12-07).
+
+
+### Implementation PR prepared — 2026-12-07
+- Implementation branch: `feat/hyperframes-motion-graphics-pilot`, created from the merged main branch after PR #8 (base commit `3d08b813c0b5db55aa37296f50ee8205419ff3b0`).
+- Added `.github/workflows/hyperframes-motion-graphics-pilot.yml`: manual-only GitHub Actions workflow, least-privilege `contents: read`, concurrency one, Ubuntu hosted runner, Node 22.19.0, FFmpeg, and HyperFrames CLI pinned to `0.10.18`.
+- Added `motion-graphics/hyperframes-pilot/index.html`: original vector bear composition, layered parallax environment, kinetic Hindi typography, GSAP character/limb animation, transition and camera push; 1280×720 canvas, 12-second timeline.
+- Added project README with reproducible lint/render commands.
+- QC plan in workflow: strict HyperFrames lint; render at 24 fps with one worker; ffprobe checks 10–15 seconds, 1280×720, 24 fps, H.264/yuv420p; sampled-frame difference check; MP4 SHA-256; editable source and evidence artifact retained 3 days.
+- Synthetic assets only. No real voice, user recording, private assets, secrets, paid APIs, external storage, deployment, or auto-publish.
+- **Current status: implementation code committed to feature branch; runtime installation/render/QC NOT YET VERIFIED.** The user must review and merge the implementation PR, then manually dispatch the workflow. No laptop install has been performed.
