@@ -402,3 +402,57 @@ Measure whether a longer 15-minute synthetic render remains stable on a GitHub-h
 
 - These are provisional editorial ranges derived from the transcript's speaker timestamps, not verified audio cuts. The runner must probe the M4A and align scene boundaries to speech before final render. The final scene must continue to the actual audio end, including the sign-off.
 - Speaker 2 fragments in the transcript appear to be incidental/overlapping speech-recognition fragments; do not invent additional characters or dialogue from them. Preserve the original audio as recorded.
+
+
+## Next registered task — HyperFrames motion-graphics pipeline pilot — 2026-12-07
+**Status: REGISTERED FIRST; implementation pending.**
+
+### Objective
+Introduce HyperFrames as an editable HTML/CSS/SVG/GSAP motion-graphics authoring and rendering path for ROOT Media Cloud. This is a new motion-graphics lane; it does not replace the existing FFmpeg-based renderer or modify finished videos.
+
+### Why this is next
+- The full-length “काला भालू और हाथी अंकल” story is technically rendered and user-approved, but its first version uses lightweight SVG scenes with camera zoom rather than character animation.
+- The next quality step is real timeline-based motion: animated characters and props, kinetic Hindi titles, scene transitions, parallax/camera moves, and reusable scene components.
+- The previously registered human-voice/normal-video pilot PR #5 remains separate and open; do not silently merge or rewrite that PR as part of this task.
+
+### Technology and installation plan
+- Upstream: https://github.com/heygen-com/hyperframes (Apache-2.0).
+- Pin the CLI version for reproducibility; current research baseline is `hyperframes@0.10.18`, not an unpinned global install.
+- Use a GitHub-hosted Ubuntu runner with Node.js >=22.19 and FFmpeg. Install/run project-locally via `npx --yes hyperframes@0.10.18`; do not install heavy dependencies on the user's Celeron laptop.
+- Use HyperFrames CLI and its HTML composition model with GSAP seekable timelines. The composition canvas must be explicitly 1280×720 at 24 fps; verify actual rendered MP4 metadata rather than assuming defaults.
+- Start with the core workflow and only the required motion-graphics registry blocks; avoid unnecessary skills, model/API connections, cloud render services, or paid features.
+
+### Pilot scope
+- Add a separate manual-only GitHub Actions workflow on a feature branch; do not alter existing FFmpeg/story/synthetic workflows.
+- Build a 10–15 second synthetic motion-graphics proof: multiple independently animated layers, a moving character/mascot or vector subject, animated title/kinetic text, at least one purposeful transition, and a camera/parallax move. Avoid a still-image slideshow.
+- Use original SVG/CSS assets and GSAP animations; no external image-generation service, paid API, private voice, or personal recording in this first smoke test.
+- Produce editable HTML/CSS/JS source, timeline/scene manifest, MP4, ffprobe report, render logs, and SHA-256. Keep generated outputs as short-retention Actions artifacts, not Git history.
+- Record CLI/Node/FFmpeg versions, install outcome, render duration, runner resource use where available, artifact size, and exact commit/run identifiers.
+
+### Acceptance gates
+1. Register-only commit/PR is reviewed and merged before implementation.
+2. Feature-branch implementation pins HyperFrames CLI and Node runtime, with manual `workflow_dispatch` only and least-privilege permissions.
+3. HyperFrames project passes CLI validation/lint/check (using commands supported by the pinned version) and renders on GitHub-hosted Ubuntu.
+4. MP4 probe confirms 1280×720, 24 fps, H.264/yuv420p, audio presence only if the test composition intentionally includes audio, and expected 10–15 second duration.
+5. Evidence confirms visible motion across frames, not merely a static composition; inspect representative frames and the rendered MP4 before calling the pilot accepted.
+6. User reviews the artifact. Automated render success alone is not final GREEN.
+
+### Safety, cost, and execution boundaries
+- Free-first: no paid plans, paid cloud rendering, paid API, new secrets/credentials, or billing.
+- Manual dispatch only; no automatic production runs or auto-publishing.
+- No access to or changes in private ROOT Media Engine or BullRoot repositories.
+- No destructive actions, no changes to main except approved merge, and no touching/deleting previously finished video artifacts.
+- Public test repo receives synthetic/original demo assets only; production voice recordings and private scripts stay out of this pilot.
+- Keep workers/concurrency at one. Do not run local heavy rendering on the Celeron laptop.
+- HyperFrames is an additional motion-graphics authoring/render lane; FFmpeg remains the existing final encode/verification tool and current production path until comparative runtime evidence and explicit approval support a change.
+
+### Explicitly deferred
+- Re-rendering the approved bear-and-elephant story with HyperFrames until the synthetic pilot passes and the user approves a story-specific implementation.
+- 30-minute or longer real-voice production, AI-generated photorealistic video, external storage, deployment, and any paid model/provider.
+- Replacing the existing FFmpeg renderer or integrating HyperFrames into private RME.
+
+### Source references checked
+- HyperFrames upstream repository and Apache-2.0 license: https://github.com/heygen-com/hyperframes
+- CLI install/runtime requirements: https://www.npmjs.com/package/hyperframes
+- Composition canvas and seekable animation model: https://hyperframes.heygen.com/concepts/compositions
+- Baseline CLI version checked: 0.10.18 (2026-12-07).
