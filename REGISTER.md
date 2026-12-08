@@ -559,3 +559,12 @@ Priorities:
 6. User reviews v2. Do not call it final GREEN or replace v1 benchmark until the user accepts it.
 
 **Current status:** Benchmark v1 accepted by user. Benchmark v2 scope registered on feature branch; implementation and runtime verification pending.
+
+
+## Sanskaroot Production Library — tool adoption roadmap — 2026-12-08
+- Register-only roadmap: `register/PRODUCTION_LIBRARY_TOOL_ADOPTION_ROADMAP.md`.
+- Feature branch: `register/production-library-tool-roadmap`; base main commit: `416a2d366c14f0fec7f7ef021c8991d19ed83e22`.
+- Ordered path: verify HyperFrames v2 runtime → isolated FFmpeg built-in effects → whisper.cpp Hindi feasibility → reuse existing GSAP in HyperFrames → isolated Lottie asset test → later Manim finance/JAIIB test → Motion Canvas only if HyperFrames proves insufficient.
+- Remotion excluded until official current license/business terms are reviewed and user explicitly approves.
+- One tool at a time; official install/license/runner audit before each implementation. No new tool installation or production workflow change in this registration.
+- Production-house goal: reusable templates, scene components, transitions, typography, captions, sound handling and QC library, with HyperFrames + FFmpeg as default and Blender optional/shot-specific.
