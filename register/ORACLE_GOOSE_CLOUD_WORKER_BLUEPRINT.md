@@ -84,11 +84,15 @@ Mandatory controls:
 
 ## 7. Repository and permission model
 
-Initial pilot allowlist:
-- Public repository `sanskaroot/root-media-cloud` only.
-- No access to private `root-media-engine`, BullRoot, broker accounts, trading systems, or private media repositories during the initial pilot.
-- Do not grant broad account-wide PAT permissions. Prefer a GitHub App or fine-grained token scoped to the one repository, with the minimum required permissions.
-- Begin with read-only repository access and a no-write smoke test.
+Repository access plan — two projects, phased activation:
+- Target repositories after their individual approval gates:
+  1. Public `sanskaroot/root-media-cloud` — production-library, motion-graphics, benchmark, and video-workflow development.
+  2. `sanskaroot/bullroot` — BullRoot application, backend/frontend, strategy tooling, paper-mode workflows, tests, and integration development.
+- The initial Goose pilot remains limited to read-only access to `sanskaroot/root-media-cloud`. Do not activate BullRoot access in the first pilot.
+- BullRoot access is a separate later stage requiring the user to approve the exact repository identity and GitHub App/fine-grained permission set. Do not assume that approval is granted merely because BullRoot is named as a target project in this blueprint.
+- No access to private `root-media-engine`, broker accounts, live trading systems, or private media repositories unless a later register entry and explicit approval authorize it.
+- Do not grant broad account-wide PAT permissions. Prefer a GitHub App or fine-grained token scoped to the specific approved repository, with minimum permissions.
+- Begin each repository with read-only access and a no-write smoke test.
 - If write access is separately approved, restrict it to contents/branch/PR operations required for feature branches. Do not grant administration, Actions secrets, environments, billing, or repository settings permissions.
 - Protect `main`; Goose must not push directly to `main`, merge PRs, bypass branch protection, or change repository settings.
 - No force-push, reset, branch deletion, release deletion, artifact deletion, or history rewrite.
@@ -167,9 +171,16 @@ Initial pilot allowlist:
 
 **Gate:** branch restriction, PR flow, and permission boundaries are verified. User approves any broader use.
 
-### Stage 5 — future integrations (not authorized)
-- Private RME access, BullRoot access, multi-repository access, MCP tool write actions, scheduled autonomy, live data, trading, production deployment, and publishing are all excluded.
-- Each requires its own threat review, register entry, and explicit approval.
+### Stage 5 — BullRoot repository onboarding (planned; separate approval required)
+- After the root-media-cloud read-only and controlled feature-branch pilots pass, prepare a separate BullRoot access review.
+- Verify the exact `sanskaroot/bullroot` repository visibility and permissions; use a repository-scoped GitHub App/fine-grained identity.
+- Start BullRoot with read-only inspection, then separately approve feature-branch code/test/PR access.
+- Restrict BullRoot tasks to development, code review, automated tests, and PAPER-mode validation. No broker credentials, live orders, trading execution, production deployment, or auto-merge.
+- Keep BullRoot and root-media-cloud task workspaces, credentials, logs, and permissions logically separated even when they share the same Oracle VM.
+- Each access expansion requires explicit user approval and recorded security evidence.
+
+### Stage 6 — future integrations (not authorized)
+- Private RME access, additional repositories, MCP tool write actions, scheduled autonomy, live data, trading, production deployment, and publishing remain excluded unless a later register entry and explicit approval authorize them.
 
 ## 11. Test and evidence plan
 
