@@ -592,3 +592,12 @@ Priorities:
 - Goose runtime and LLM/model provider are separate: Oracle Free compute does not make model inference free. No paid API, provider credential, or token billing is authorized.
 - Staged gates: official OCI/Goose/ARM feasibility → free-only VM provisioning → isolated Goose runtime → read-only GitHub pilot → separately approved feature-branch pilot.
 - **Current status: REGISTERED / IMPLEMENTATION NOT STARTED.** No VM, IP, Goose install, model connection, or paid resource has been created or activated. Register PR must be reviewed/merged before implementation.
+
+
+## Oracle Goose Cloud Worker — provisioning update — 2026-12-09
+- Blueprint: `register/ORACLE_GOOSE_CLOUD_WORKER_BLUEPRINT.md` on `register/oracle-goose-cloud-worker` (PR #20 remains open; not merged).
+- OCI instance `instance-20261209-0004` is **RUNNING**; Create work request **SUCCEEDED (100%)**. Work request accepted 2026-12-08 18:36:46 UTC and finished 18:37:32 UTC.
+- Ephemeral public IPv4 was assigned; address intentionally excluded from this public register. No Reserved/Static IP requested.
+- This proves VM provisioning only. Exact shape/OCPU/RAM, Ubuntu architecture, boot volume, Always Free eligibility and cost estimate still need verification. SSH, ingress hardening, Docker, Goose, model provider and GitHub access are not yet installed/configured/tested.
+- **Status: PARTIAL — VM RUNNING; secure access/runtime pending.** No paid upgrade or Pay As You Go action authorized; do not report GREEN from provisioning alone.
+- Next: verify Instance Details and cost eligibility; inspect subnet/NSG ingress; establish secure SSH/private administration; then install Docker and pinned Goose only after the checks pass.
