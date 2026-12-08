@@ -72,6 +72,7 @@ Disable or revise only this new workflow on the feature branch if the check fail
 - IMPLEMENTED workflow commit: `043888b612c2c456fb8d0bc6045dbfd487843b46`.
 - Version-evidence hardening commit: `454da341d63bb0865be96e95ffd0534794e47f8b`.
 - Files: `.github/workflows/goose-cli-bootstrap.yml`; this task register; `REGISTER.md`.
+- Draft implementation PR: [#21](https://github.com/sanskaroot/root-media-cloud/pull/21), stacked on PR #20; do not merge.
 - Static source review: manual-only trigger; `ubuntu-24.04`; `contents: read`; concurrency one; 10-minute timeout; installer script pinned to Goose tag `v1.62.0`; `GOOSE_VERSION=v1.62.0`; `CONFIGURE=false`; CLI version/help and binary SHA capture; compact JSON runner report; three-day evidence artifact.
 - Upstream Goose LICENSE at `v1.62.0` verified as Apache-2.0.
 - No provider, model, key, inference request, `goose run`, GitHub write token, repository checkout, code-editing task, PR creation by the workflow, deployment or publishing.
