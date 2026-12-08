@@ -609,7 +609,7 @@ Priorities:
 - Scope: manual-only, standard hosted Ubuntu runner; install and verify pinned Goose CLI v1.62.0 without configuring a model or running an agent task.
 - Permissions: `contents: read` only. No provider key, inference, write token, private repository access, auto-commit, PR, deployment or publishing.
 - Runtime dispatch requires the user's separate explicit authorization; code/static validation is not runtime PASS.
-- **Status: REGISTERED / IMPLEMENTATION PENDING / RUNTIME NOT DISPATCHED.**
+- **Status: IMPLEMENTED ON FEATURE BRANCH / RUNTIME NOT DISPATCHED / PR #21 OPEN AS DRAFT.**
 
 
 ### Goose CLI bootstrap — implementation recorded 2026-12-09
@@ -619,5 +619,6 @@ Priorities:
 - Pins the official Goose installer source to tag `v1.62.0` and sets `GOOSE_VERSION=v1.62.0`, `CONFIGURE=false`; verifies CLI version/help, captures executable SHA-256 and runner CPU/RAM/disk/OS facts, uploads a 3-day evidence artifact.
 - Goose v1.62.0 upstream LICENSE verified Apache-2.0.
 - No provider/model/key, inference request, `goose run`, GitHub write token, code-editing task, private repository access, deploy or publish.
-- Implementation commits: workflow `043888b612c2c456fb8d0bc6045dbfd487843b46`; version evidence hardening `454da341d63bb0865be96e95ffd0534794e47f8b`; task result `50fc7ddc920d6cf0b6952b98325ab71067a76299`.
+- Implementation commits: workflow `043888b612c2c456fb8d0bc6045dbfd487843b46`; version evidence hardening `454da341d63bb0865be96e95ffd0534794e47f8b`; task result `50fc7ddc920d6cf0b6952b98325ab71067a76299`; project index `4cc9c7f0de00316b3ef36b584cd6dd98e12d278c`.
+- Draft implementation PR: [#21](https://github.com/sanskaroot/root-media-cloud/pull/21), based on PR #20 branch.
 - **Status: PARTIAL — IMPLEMENTED ON FEATURE BRANCH; static source review only; workflow runtime NOT VERIFIED.** Do not dispatch until user explicitly authorizes the run. Do not merge this stacked PR until PR #19/#20 dependency chain is resolved and user approves.
