@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HyperFrames Benchmark v2 — Sher aur Khargosh</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap');
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101b20}
+#root{position:relative;width:1280px;height:720px;overflow:hidden;background:#101b20;color:#fff7e8;font-family:"Noto Sans Devanagari",Arial,sans-serif}
+.shot{position:absolute;inset:0;overflow:hidden;opacity:0;visibility:hidden}
+.shot.active{opacity:1;visibility:visible}
+.sky{position:absolute;inset:0;background:linear-gradient(180deg,#183c4b 0%,#47745e 57%,#d59b55 100%)}
+.sun{position:absolute;right:160px;top:75px;width:138px;height:138px;border-radius:50%;background:#ffe4a0;box-shadow:0 0 75px #ffdc8b88}
+.far-hill{position:absolute;left:-10%;right:-10%;bottom:135px;height:300px;background:#426d54;border-radius:50% 50% 0 0}
+.near-hill{position:absolute;left:-8%;right:-8%;bottom:45px;height:255px;background:#284e3e;border-radius:50% 50% 0 0}
+.ground{position:absolute;left:0;right:0;bottom:0;height:100px;background:linear-gradient(#8e7144,#5e4c32)}
+.tree{position:absolute;bottom:110px;width:155px;height:320px}
+.tree:before{content:"";position:absolute;left:68px;bottom:0;width:24px;height:210px;background:#60452e;border-radius:10px}
+.tree:after{content:"";position:absolute;left:0;top:0;width:155px;height:180px;border-radius:48%;background:#24533e;box-shadow:28px 42px 0 -12px #326848,-25px 55px 0 -8px #2b6046}
+.tree.t1{left:65px;transform:scale(.9)}.tree.t2{right:60px;transform:scale(1.2)}
+.story-label{position:absolute;left:78px;top:54px;padding:12px 20px;border:1px solid #fff4d655;border-radius:30px;background:#102a2b88;color:#fce8bd;font-size:18px;letter-spacing:2px;font-weight:700}
+.headline{position:absolute;left:78px;top:112px;width:650px;font-size:58px;line-height:1.23;font-weight:800;color:#fff4dc;text-shadow:0 4px 0 #17362f,0 12px 28px #10251c99}
+.subline{position:absolute;left:82px;top:270px;font-size:25px;color:#ffdf9d;font-weight:600}
+.lion{position:absolute;left:650px;top:270px;width:390px;height:390px;transform-origin:55% 90%;filter:drop-shadow(0 18px 16px #14251b88)}
+.rabbit{position:absolute;left:365px;top:425px;width:180px;height:210px;transform-origin:50% 100%;filter:drop-shadow(0 12px 9px #14251b66)}
+.leg,.arm{transform-box:fill-box;transform-origin:50% 10%}
+.eye{transform-box:fill-box;transform-origin:center}
+.particle{position:absolute;width:10px;height:10px;border-radius:50%;background:#ffe9b5;box-shadow:0 0 16px #ffe9b5}
+.well{position:absolute;left:760px;bottom:60px;width:340px;height:165px;border:18px solid #b38a59;border-bottom-width:28px;border-radius:50% 50% 18px 18px;background:radial-gradient(ellipse at 50% 30%,#a6d0c4,#234d54 75%);box-shadow:inset 0 10px 25px #102c35,0 18px 24px #15251c88}
+.well:before{content:"";position:absolute;left:-18px;right:-18px;top:-23px;height:42px;border:14px solid #d1aa72;border-radius:50%;background:#a9d0c5}
+.reflection{position:absolute;left:862px;bottom:135px;width:135px;height:70px;border-radius:50%;background:#e8b56d88;filter:blur(3px);opacity:0}
+.caption{position:absolute;left:78px;bottom:70px;max-width:690px;font-size:34px;line-height:1.35;font-weight:800;color:#fff5dc;text-shadow:0 3px 12px #17271e}
+.scene-well .sky{background:linear-gradient(180deg,#1b3946,#63836a 65%,#d1a064)}
+.scene-well .far-hill{background:#3d6750}
+.scene-well .near-hill{background:#244a3a}
+.end-panel{position:absolute;left:0;right:0;bottom:0;height:190px;background:linear-gradient(90deg,#142f2bF2,#1c4138F2);border-top:2px solid #e7bd77;display:flex;align-items:center;padding:0 78px;gap:24px;transform:translateY(220px)}
+.end-accent{width:12px;height:94px;background:#efbd6d;border-radius:8px}
+.end-title{font-size:42px;font-weight:800;color:#fff2d5}
+.end-sub{margin-top:8px;font-size:19px;letter-spacing:2px;color:#eacb9c}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="root" data-start="0" data-width="1280" data-height="720" data-duration="15">
+<section class="shot scene-forest" id="shot1">
+ <div class="sky"></div><div class="sun" id="sun"></div><div class="far-hill" id="far1"></div><div class="near-hill" id="near1"></div><div class="ground"></div><div class="tree t1"></div><div class="tree t2"></div>
+ <div class="story-label">पंचतंत्र की सीख</div>
+ <div class="headline" id="openingTitle">जंगल में था<br>एक घमंडी शेर</div>
+ <div class="subline" id="openingSub">और एक नन्हा, समझदार खरगोश</div>
+ <svg class="lion" id="lion1" viewBox="0 0 390 390" aria-label="Friendly golden lion">
+  <g id="lionTail"><path d="M285 250 Q355 240 342 175 Q337 150 360 145" fill="none" stroke="#b96d2d" stroke-width="19" stroke-linecap="round"/><ellipse cx="362" cy="141" rx="20" ry="25" fill="#8b4825"/></g>
+  <g id="lionBody"><ellipse cx="190" cy="260" rx="115" ry="88" fill="#d89a42" stroke="#75431f" stroke-width="8"/>
+   <g id="lionLegs"><path class="leg" d="M115 290 Q95 330 103 360 L145 360 L153 300" fill="#c98235" stroke="#75431f" stroke-width="8"/><path class="leg" d="M220 300 Q218 335 225 360 L270 360 L268 285" fill="#c98235" stroke="#75431f" stroke-width="8"/></g>
+   <path d="M112 178 Q65 145 75 110" fill="none" stroke="#d89a42" stroke-width="28" stroke-linecap="round"/>
+  </g>
+  <g id="lionHead"><circle cx="190" cy="145" r="105" fill="#a85e2b" stroke="#683b21" stroke-width="9"/>
+   <g fill="#c98238" stroke="#75431f" stroke-width="5"><circle cx="112" cy="92" r="28"/><circle cx="148" cy="58" r="30"/><circle cx="190" cy="45" r="31"/><circle cx="232" cy="58" r="30"/><circle cx="269" cy="93" r="28"/><circle cx="282" cy="140" r="28"/><circle cx="260" cy="190" r="27"/><circle cx="220" cy="220" r="26"/><circle cx="160" cy="220" r="26"/><circle cx="118" cy="190" r="27"/><circle cx="98" cy="145" r="28"/></g>
+   <ellipse cx="190" cy="148" rx="75" ry="72" fill="#e6ad5f" stroke="#75431f" stroke-width="6"/>
+   <ellipse cx="190" cy="179" rx="53" ry="35" fill="#f5d39a"/>
+   <ellipse cx="190" cy="157" rx="18" ry="13" fill="#42271c"/>
+   <g id="lionEyes"><ellipse class="eye" cx="160" cy="128" rx="9" ry="13" fill="#241a14"/><ellipse class="eye" cx="220" cy="128" rx="9" ry="13" fill="#241a14"/><circle cx="163" cy="124" r="3" fill="#fff"/></g>
+   <path d="M190 170 Q185 192 170 192 M190 192 Q205 192 210 181" fill="none" stroke="#75431f" stroke-width="5" stroke-linecap="round"/>
+  </g>
+ </svg>
+ <svg class="rabbit" id="rabbit1" viewBox="0 0 180 210" aria-label="Small friendly rabbit">
+  <g id="rabbitEars"><path d="M70 85 Q35 0 58 8 Q82 18 88 82" fill="#f4e8d3" stroke="#8a7560" stroke-width="5"/><path d="M105 82 Q112 -5 132 10 Q146 28 120 90" fill="#f4e8d3" stroke="#8a7560" stroke-width="5"/><path d="M60 28 Q70 50 76 75" fill="none" stroke="#e5a0a0" stroke-width="9"/><path d="M130 29 Q126 55 117 77" fill="none" stroke="#e5a0a0" stroke-width="9"/></g>
+  <ellipse cx="90" cy="150" rx="48" ry="53" fill="#f4e8d3" stroke="#8a7560" stroke-width="6"/>
+  <circle cx="90" cy="91" r="47" fill="#fff2df" stroke="#8a7560" stroke-width="6"/>
+  <ellipse cx="90" cy="111" rx="24" ry="17" fill="#f0d7c5"/><circle cx="90" cy="103" r="7" fill="#bd7778"/>
+  <g id="rabbitEyes"><circle cx="73" cy="83" r="6" fill="#30231f"/><circle cx="107" cy="83" r="6" fill="#30231f"/><circle cx="75" cy="81" r="2" fill="#fff"/></g>
+  <path d="M90 111 Q84 124 75 120 M90 124 Q100 126 105 118" fill="none" stroke="#8a7560" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="90" cy="195" rx="24" ry="10" fill="#fff2df" stroke="#8a7560" stroke-width="4"/>
+ </svg>
+ <div class="particle" id="p1" style="left:560px;top:190px"></div><div class="particle" id="p2" style="left:620px;top:245px"></div>
+</section>
+<section class="shot scene-well" id="shot2">
+ <div class="sky"></div><div class="sun" style="right:110px;top:55px;opacity:.7"></div><div class="far-hill"></div><div class="near-hill"></div><div class="ground"></div>
+ <div class="story-label">खरगोश की तरकीब</div>
+ <div class="headline" id="wellTitle">“शेर जी, कुएँ में<br>एक और शेर है!”</div>
+ <div class="subline" id="wellSub">खरगोश ने शेर को कुएँ तक बुलाया</div>
+ <div class="well" id="well"></div><div class="reflection" id="reflection"></div>
+ <svg class="lion" id="lion2" viewBox="0 0 390 390" aria-label="Lion looking into a well">
+  <g id="lion2Body"><ellipse cx="190" cy="260" rx="115" ry="88" fill="#d89a42" stroke="#75431f" stroke-width="8"/><path d="M115 290 Q95 330 103 360 L145 360 L153 300" fill="#c98235" stroke="#75431f" stroke-width="8"/><path d="M220 300 Q218 335 225 360 L270 360 L268 285" fill="#c98235" stroke="#75431f" stroke-width="8"/></g>
+  <g id="lion2Head" transform="rotate(22 190 150)"><circle cx="190" cy="145" r="105" fill="#a85e2b" stroke="#683b21" stroke-width="9"/><g fill="#c98238" stroke="#75431f" stroke-width="5"><circle cx="112" cy="92" r="28"/><circle cx="148" cy="58" r="30"/><circle cx="190" cy="45" r="31"/><circle cx="232" cy="58" r="30"/><circle cx="269" cy="93" r="28"/><circle cx="282" cy="140" r="28"/><circle cx="260" cy="190" r="27"/><circle cx="220" cy="220" r="26"/><circle cx="160" cy="220" r="26"/><circle cx="118" cy="190" r="27"/><circle cx="98" cy="145" r="28"/></g><ellipse cx="190" cy="148" rx="75" ry="72" fill="#e6ad5f" stroke="#75431f" stroke-width="6"/><ellipse cx="190" cy="179" rx="53" ry="35" fill="#f5d39a"/><ellipse cx="190" cy="157" rx="18" ry="13" fill="#42271c"/><g id="lion2Eyes"><ellipse cx="160" cy="128" rx="9" ry="13" fill="#241a14"/><ellipse cx="220" cy="128" rx="9" ry="13" fill="#241a14"/></g></g>
+ </svg>
+ <svg class="rabbit" id="rabbit2" viewBox="0 0 180 210" aria-label="Rabbit pointing toward the well">
+  <g id="rabbit2Ears"><path d="M70 85 Q35 0 58 8 Q82 18 88 82" fill="#f4e8d3" stroke="#8a7560" stroke-width="5"/><path d="M105 82 Q112 -5 132 10 Q146 28 120 90" fill="#f4e8d3" stroke="#8a7560" stroke-width="5"/></g>
+  <ellipse cx="90" cy="150" rx="48" ry="53" fill="#f4e8d3" stroke="#8a7560" stroke-width="6"/><circle cx="90" cy="91" r="47" fill="#fff2df" stroke="#8a7560" stroke-width="6"/><ellipse cx="90" cy="111" rx="24" ry="17" fill="#f0d7c5"/><circle cx="90" cy="103" r="7" fill="#bd7778"/><circle cx="73" cy="83" r="6" fill="#30231f"/><circle cx="107" cy="83" r="6" fill="#30231f"/>
+  <path id="rabbitPointArm" d="M125 145 Q160 126 178 108" fill="none" stroke="#fff2df" stroke-width="17" stroke-linecap="round"/>
+ </svg>
+ <div class="caption" id="wellCaption">“जरा नीचे देखिए!”</div>
+</section>
+<section class="shot scene-end" id="shot3">
+ <div class="sky"></div><div class="sun" style="right:190px;top:80px"></div><div class="far-hill"></div><div class="near-hill"></div><div class="ground"></div>
+ <div class="story-label">सीख</div>
+ <div class="headline" id="endHeading">बुद्धि, बल से<br>बड़ी होती है</div>
+ <div class="subline" id="endSub">समझदारी से बड़ी मुश्किल भी हल होती है।</div>
+ <svg class="lion" id="lion3" viewBox="0 0 390 390" aria-label="Calm lion">
+  <ellipse cx="190" cy="260" rx="115" ry="88" fill="#d89a42" stroke="#75431f" stroke-width="8"/><circle cx="190" cy="145" r="105" fill="#a85e2b" stroke="#683b21" stroke-width="9"/><g fill="#c98238" stroke="#75431f" stroke-width="5"><circle cx="112" cy="92" r="28"/><circle cx="148" cy="58" r="30"/><circle cx="190" cy="45" r="31"/><circle cx="232" cy="58" r="30"/><circle cx="269" cy="93" r="28"/><circle cx="282" cy="140" r="28"/><circle cx="260" cy="190" r="27"/><circle cx="220" cy="220" r="26"/><circle cx="160" cy="220" r="26"/><circle cx="118" cy="190" r="27"/><circle cx="98" cy="145" r="28"/></g><ellipse cx="190" cy="148" rx="75" ry="72" fill="#e6ad5f" stroke="#75431f" stroke-width="6"/><ellipse cx="190" cy="179" rx="53" ry="35" fill="#f5d39a"/><ellipse cx="190" cy="157" rx="18" ry="13" fill="#42271c"/><path d="M190 170 Q185 192 170 192 M190 192 Q205 192 210 181" fill="none" stroke="#75431f" stroke-width="5" stroke-linecap="round"/>
+ </svg>
+ <svg class="rabbit" id="rabbit3" viewBox="0 0 180 210" aria-label="Smiling rabbit"><path d="M70 85 Q35 0 58 8 Q82 18 88 82" fill="#f4e8d3" stroke="#8a7560" stroke-width="5"/><path d="M105 82 Q112 -5 132 10 Q146 28 120 90" fill="#f4e8d3" stroke="#8a7560" stroke-width="5"/><ellipse cx="90" cy="150" rx="48" ry="53" fill="#f4e8d3" stroke="#8a7560" stroke-width="6"/><circle cx="90" cy="91" r="47" fill="#fff2df" stroke="#8a7560" stroke-width="6"/><ellipse cx="90" cy="111" rx="24" ry="17" fill="#f0d7c5"/><circle cx="90" cy="103" r="7" fill="#bd7778"/><circle cx="73" cy="83" r="6" fill="#30231f"/><circle cx="107" cy="83" r="6" fill="#30231f"/></svg>
+ <div class="end-panel" id="endPanel"><div class="end-accent" id="endAccent"></div><div><div class="end-title" id="moral">छोटा हो या बड़ा—बुद्धि सबसे बड़ी ताकत है।</div><div class="end-sub">SANSKAROOT • MOTION STORY BENCHMARK V2</div></div></div>
+</section>
+<script src="./node_modules/gsap/dist/gsap.min.js"></script>
+<script>
+window.__timelines=window.__timelines||{};
+const tl=gsap.timeline({paused:true});
+const show=(id)=>tl.set(id,{autoAlpha:1});
+const hide=(id)=>tl.set(id,{autoAlpha:0});
+show("#shot1");
+tl.from("#sun",{scale:.4,opacity:0,duration:1.2,ease:"power2.out"},0);
+tl.from("#far1",{y:80,duration:1.4,ease:"power2.out"},0);
+tl.from("#near1",{y:100,duration:1.3,ease:"power2.out"},0);
+tl.from("#openingTitle",{x:-90,opacity:0,duration:1.0,ease:"power3.out"},.25);
+tl.from("#openingSub",{y:28,opacity:0,duration:.7},.85);
+tl.from("#lion1",{x:230,y:70,rotation:10,scale:.8,opacity:0,duration:1.4,ease:"back.out(1.4)"},1.0);
+tl.from("#rabbit1",{y:150,rotation:-12,opacity:0,duration:.8,ease:"back.out(1.7)"},2.2);
+tl.to("#lionHead",{rotation:-7,transformOrigin:"50% 80%",duration:.35,yoyo:true,repeat:3,ease:"sine.inOut"},3.1);
+tl.to("#rabbit1",{y:-24,duration:.24,repeat:3,yoyo:true,ease:"power1.inOut"},3.3);
+tl.to("#lionTail",{rotation:18,transformOrigin:"10% 80%",duration:.35,repeat:3,yoyo:true},3.2);
+tl.to("#shot1",{scale:1.035,x:-18,duration:1.1,ease:"sine.inOut"},3.7);
+tl.to("#shot1",{autoAlpha:0,duration:.35},4.85);
+show("#shot2");
+tl.from("#wellTitle",{x:-70,opacity:0,duration:.75,ease:"power3.out"},5.05);
+tl.from("#wellSub",{y:25,opacity:0,duration:.55},5.55);
+tl.from("#well",{y:130,scale:.8,opacity:0,duration:1,ease:"back.out(1.3)"},5.2);
+tl.from("#lion2",{x:210,y:-10,rotation:16,opacity:0,duration:1.1,ease:"power3.out"},5.6);
+tl.from("#rabbit2",{x:-130,y:60,opacity:0,duration:.8,ease:"back.out(1.5)"},6.1);
+tl.to("#lion2Head",{rotation:24,transformOrigin:"50% 80%",duration:.7,ease:"power2.inOut"},7.0);
+tl.to("#reflection",{opacity:.8,scale:1.2,duration:.5,ease:"power2.out"},7.55);
+tl.from("#wellCaption",{y:25,opacity:0,duration:.55},7.65);
+tl.to("#rabbitPointArm",{rotation:-10,transformOrigin:"0% 50%",duration:.35,yoyo:true,repeat:3},7.6);
+tl.to("#lion2",{y:28,scale:1.04,duration:.7,ease:"power1.inOut"},8.0);
+tl.to("#shot2",{scale:1.045,x:-12,y:-8,duration:1.0,ease:"sine.inOut"},8.4);
+tl.to("#shot2",{autoAlpha:0,duration:.35},9.55);
+show("#shot3");
+tl.from("#endHeading",{x:-70,opacity:0,duration:.8,ease:"power3.out"},9.75);
+tl.from("#endSub",{y:20,opacity:0,duration:.55},10.25);
+tl.from("#lion3",{x:180,y:40,opacity:0,scale:.8,duration:1,ease:"back.out(1.2)"},10.0);
+tl.from("#rabbit3",{x:-120,y:80,opacity:0,duration:.8,ease:"back.out(1.5)"},10.6);
+tl.to("#rabbit3",{y:-15,duration:.28,repeat:3,yoyo:true,ease:"power1.inOut"},11.6);
+tl.to("#lion3",{rotation:-3,transformOrigin:"50% 90%",duration:.4,yoyo:true,repeat:1},11.6);
+tl.to("#endPanel",{y:0,duration:.9,ease:"power3.out"},12.3);
+tl.from("#endAccent",{scaleY:0,transformOrigin:"bottom",duration:.5,ease:"back.out(2)"},12.65);
+tl.from("#moral",{x:35,opacity:0,duration:.55,ease:"power2.out"},12.75);
+window.__timelines.root=tl;
+</script>
+</div>
+</body>
+</html>
