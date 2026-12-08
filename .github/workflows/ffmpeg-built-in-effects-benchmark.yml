@@ -1,0 +1,49 @@
+name: FFmpeg Built-in Effects Benchmark
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ffmpeg-built-in-effects-benchmark
+  cancel-in-progress: false
+
+jobs:
+  benchmark:
+    name: Render and QC isolated effects sample
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Ensure Devanagari diagnostic font is available
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v fc-match >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends fontconfig
+          fi
+          if ! fc-match -f '%{family}' 'Noto Sans Devanagari' | grep -qi 'Noto'; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends fonts-noto-core
+          fi
+          fc-cache -f
+          fc-match -f '%{family}|%{file}\n' 'Noto Sans Devanagari' | tee font-devanagari.txt
+          fc-match -f '%{family}|%{file}\n' 'DejaVu Sans' | tee font-latin.txt
+
+      - name: Run FFmpeg built-in effects benchmark
+        shell: bash
+        run: bash motion-graphics/ffmpeg-effects-benchmark/run.sh
+
+      - name: Upload benchmark evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ffmpeg-built-in-effects-benchmark
+          path: output/ffmpeg-effects-benchmark/
+          if-no-files-found: warn
+          retention-days: 3

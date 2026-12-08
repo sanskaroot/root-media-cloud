@@ -568,3 +568,10 @@ Priorities:
 - Remotion excluded until official current license/business terms are reviewed and user explicitly approves.
 - One tool at a time; official install/license/runner audit before each implementation. No new tool installation or production workflow change in this registration.
 - Production-house goal: reusable templates, scene components, transitions, typography, captions, sound handling and QC library, with HyperFrames + FFmpeg as default and Blender optional/shot-specific.
+
+## FFmpeg built-in effects benchmark — registered and implementation in progress — 2026-12-08
+- Detailed register: `register/FFMPEG_BUILTIN_EFFECTS_BENCHMARK.md`.
+- Register-first commit: `838721ff585e8e355295b4b271909388c8b37c8d` on feature branch `feat/ffmpeg-built-in-effects-benchmark`.
+- Exact test: synthetic 10.6s, 1280×720/24fps; `zoompan`, two `xfade` transitions, `drawtext` (including Devanagari diagnostic), and `overlay`.
+- Official references checked: https://ffmpeg.org/ffmpeg-filters.html and https://ffmpeg.org/legal.html. FFmpeg's general license is LGPL 2.1-or-later with optional GPL components; actual runner build flags will be captured.
+- Runtime remains **NOT VERIFIED** until the workflow is manually dispatched and the artifact is inspected. No FFmpeg install/upgrade, local laptop render, paid service, private asset, RME/BullRoot change, or publishing.
