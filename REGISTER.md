@@ -621,4 +621,18 @@ Priorities:
 - No provider/model/key, inference request, `goose run`, GitHub write token, code-editing task, private repository access, deploy or publish.
 - Implementation commits: workflow `043888b612c2c456fb8d0bc6045dbfd487843b46`; version evidence hardening `454da341d63bb0865be96e95ffd0534794e47f8b`; task result `50fc7ddc920d6cf0b6952b98325ab71067a76299`; project index `4cc9c7f0de00316b3ef36b584cd6dd98e12d278c`.
 - Draft implementation PR: [#21](https://github.com/sanskaroot/root-media-cloud/pull/21), based on PR #20 branch.
-- **Status: PARTIAL — IMPLEMENTED ON FEATURE BRANCH; static source review only; workflow runtime NOT VERIFIED.** Do not dispatch until user explicitly authorizes the run. Do not merge this stacked PR until PR #19/#20 dependency chain is resolved and user approves.
+- **Historical status at initial implementation:** PARTIAL — feature branch implementation; runtime not yet verified. The dependency chain was subsequently merged with user approval; see the runtime evidence below.
+
+
+### Goose CLI bootstrap — runtime verification — 2026-12-09
+- PR dependency chain merged with user approval: #19 → #20 → #21. PR #21 merged into `main` at merge commit `932cefa947bd10343e2bff9112211b32defdb0ae`; PR #21 is no longer draft and is merged.
+- Workflow: [Goose CLI Bootstrap Verification](https://github.com/sanskaroot/root-media-cloud/actions/workflows/goose-cli-bootstrap.yml).
+- Runtime: [Run #1 — SUCCESS](https://github.com/sanskaroot/root-media-cloud/actions/runs/48154502601); run ID `48154502601`; event `workflow_dispatch`; branch `main`; head SHA `932cefa947bd10343e2bff9112211b32defdb0ae`.
+- Job `Install and verify pinned Goose CLI (no model)`: completed / success. All five job steps completed successfully, including install, evidence capture, and artifact upload.
+- Verified CLI version: `1.62.0`; `goose --help` succeeded; executable path `/home/runner/.local/bin/goose`.
+- Goose binary SHA-256: `54b4f426fedde1014af114039cda457bb0cd78ef844d06812de5ff266875a373`.
+- Runner: GitHub-hosted Ubuntu Linux x86_64; 4 CPUs; reported RAM 16,078,396 KB; root disk 154,894,188,544 bytes total, 94,231,752,704 bytes free after install.
+- Artifact: `goose-cli-bootstrap-evidence-48154502601`; artifact ID `16211289159`; size 1,718 bytes; GitHub archive digest `sha256:60747820289519a18aafe2ebd62c7282f8813ccc3001b5e6c0712966e6714901`; expires 2026-12-11 20:30:32 UTC. ZIP downloaded and inspected; it contains version, help output, executable path, binary SHA-256, and JSON runner report.
+- JSON evidence explicitly reports `result: PASS`, `model_provider_configured: false`, `inference_requested: false`, and `goose_agent_task_executed: false`.
+- **REGISTERED / IMPLEMENTED / RUNTIME VERIFIED PASS** for the bounded Goose CLI installation/bootstrap check only.
+- **Not verified / not authorized:** provider/model connection, inference, Goose agent task, repository coding access, autonomous execution, Oracle VM deployment, or BullRoot operation. No API key or paid provider was configured; no Goose task was executed.
