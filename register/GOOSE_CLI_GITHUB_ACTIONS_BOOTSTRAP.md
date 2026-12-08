@@ -115,7 +115,8 @@ Disable or revise only this new workflow on the feature branch if the check fail
 
 ### SHA
 - Main merge commit: `932cefa947bd10343e2bff9112211b32defdb0ae`.
-- Register evidence commit: recorded in the project register update immediately following this task result.
+- Project register evidence commit: `bb3834154b7d66201a40cfdf5065980187f5d202`.
+- This task-register runtime-result commit: `98152ba839cd19a021d8bfd6a554285d8dd4023e`.
 
 ### FINAL STATUS / BLOCKERS
 - **GREEN / VERIFIED PASS:** Goose CLI v1.62.0 installs and reports version/help successfully on the GitHub-hosted Ubuntu runner; evidence artifact uploaded and inspected.
