@@ -1,7 +1,7 @@
 # Oracle Cloud Goose Worker — Blueprint Register
 
 **Date:** 2026-12-08  
-**Status:** REGISTERED — design and implementation plan only; Oracle provisioning and Goose installation not started.  
+**Status:** REGISTERED — Oracle VM provisioned and RUNNING; secure access, Goose installation, and runtime verification pending.  
 **Repository:** `sanskaroot/root-media-cloud`  
 **Branch:** `register/oracle-goose-cloud-worker`  
 **Target hosting:** Oracle Cloud Infrastructure (OCI) Always Free resources, if currently available and eligible.  
@@ -126,7 +126,7 @@ Repository access plan — two projects, phased activation:
 
 ## 10. Implementation stages and acceptance gates
 
-### Stage 0 — official feasibility review (not started)
+### Stage 0 — official feasibility review (PARTIAL; remaining checks pending)
 - Check current Oracle Always Free eligibility and official quotas.
 - Check region/availability-domain capacity without provisioning paid resources.
 - Check ARM64 compatibility for Ubuntu, Goose, Docker, and required dependencies.
@@ -136,7 +136,7 @@ Repository access plan — two projects, phased activation:
 
 **Gate:** proceed only if all selected resources are explicitly free eligible and the user approves any required account/credential step.
 
-### Stage 1 — VM provisioning (not started)
+### Stage 1 — VM provisioning (OCI reports Create Succeeded; instance RUNNING; security/cost verification pending)
 - Confirm existing tenancy and eligible region.
 - Create one dedicated VM using a free-eligible shape only.
 - Use ordinary ephemeral networking; no Reserved/Static IP.
@@ -145,7 +145,7 @@ Repository access plan — two projects, phased activation:
 
 **Gate:** VM is reachable through the approved private administration path and no paid resource is present.
 
-### Stage 2 — secure runtime setup (not started)
+### Stage 2 — secure runtime setup (NOT STARTED)
 - Apply OS updates and create non-root worker account.
 - Install Docker using official packages/instructions.
 - Deploy pinned Goose runtime with container isolation.
@@ -154,7 +154,7 @@ Repository access plan — two projects, phased activation:
 
 **Gate:** service health and local CLI smoke test pass; no broad host access or public unauthenticated control endpoint.
 
-### Stage 3 — GitHub read-only pilot (not started)
+### Stage 3 — GitHub read-only pilot (NOT STARTED)
 - Connect only to `sanskaroot/root-media-cloud` using a narrowly scoped read-only identity.
 - Read `REGISTER.md` and one selected task register.
 - Ask Goose to produce a plan/review report without editing files.
@@ -224,4 +224,10 @@ Rollback means stop the service/container and revoke the specific GitHub identit
 
 ## 14. Current status
 
-**REGISTERED — DESIGN ONLY.** No OCI VM has been created, no IP has been allocated, Goose has not been installed, no model provider has been connected, and no paid service or credential has been activated. Implementation begins only after the register PR is reviewed/merged and Stage 0 feasibility evidence is collected.
+**PARTIAL — VM PROVISIONED / RUNNING; Goose not installed.** OCI reports instance `instance-20261209-0004` as RUNNING and its Create work request as SUCCEEDED (100%). The instance has an ephemeral public IPv4; the address is intentionally not recorded in this public repository. Exact shape, OCPU/RAM, OS architecture, boot volume, Always Free eligibility, and cost estimate still require console verification. SSH connectivity, ingress hardening, Docker, Goose, model provider, and GitHub access have not been configured or tested. No paid upgrade or Pay As You Go action was authorized. Do not claim GREEN from VM creation alone.
+
+### Activity log — 2026-12-09
+- OCI instance creation completed successfully; instance state: RUNNING.
+- Work request: Create instance — SUCCEEDED, 100%; accepted 2026-12-08 18:36:46 UTC, started 18:36:52 UTC, finished 18:37:32 UTC.
+- Public IPv4 was assigned dynamically; deliberately omitted from this public register for operational security.
+- Next gate: verify shape/image/storage/free eligibility/cost, then SSH reachability and network security before installing Docker or Goose. Implementation begins only after the register PR is reviewed/merged and Stage 0 feasibility evidence is collected.
