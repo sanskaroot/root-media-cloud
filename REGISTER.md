@@ -601,3 +601,12 @@ Priorities:
 - This proves VM provisioning only. Exact shape/OCPU/RAM, Ubuntu architecture, boot volume, Always Free eligibility and cost estimate still need verification. SSH, ingress hardening, Docker, Goose, model provider and GitHub access are not yet installed/configured/tested.
 - **Status: PARTIAL — VM RUNNING; secure access/runtime pending.** No paid upgrade or Pay As You Go action authorized; do not report GREEN from provisioning alone.
 - Next: verify Instance Details and cost eligibility; inspect subnet/NSG ingress; establish secure SSH/private administration; then install Docker and pinned Goose only after the checks pass.
+
+
+## Goose CLI GitHub Actions bootstrap — registered 2026-12-09
+- Task register: `register/GOOSE_CLI_GITHUB_ACTIONS_BOOTSTRAP.md`.
+- Feature branch: `feat/goose-cli-bootstrap`, stacked on Goose Blueprint PR #20 head; PR #20 remains dependent on PR #19.
+- Scope: manual-only, standard hosted Ubuntu runner; install and verify pinned Goose CLI v1.62.0 without configuring a model or running an agent task.
+- Permissions: `contents: read` only. No provider key, inference, write token, private repository access, auto-commit, PR, deployment or publishing.
+- Runtime dispatch requires the user's separate explicit authorization; code/static validation is not runtime PASS.
+- **Status: REGISTERED / IMPLEMENTATION PENDING / RUNTIME NOT DISPATCHED.**
