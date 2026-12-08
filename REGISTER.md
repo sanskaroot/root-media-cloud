@@ -568,3 +568,13 @@ Priorities:
 - Remotion excluded until official current license/business terms are reviewed and user explicitly approves.
 - One tool at a time; official install/license/runner audit before each implementation. No new tool installation or production workflow change in this registration.
 - Production-house goal: reusable templates, scene components, transitions, typography, captions, sound handling and QC library, with HyperFrames + FFmpeg as default and Blender optional/shot-specific.
+
+
+## ROOT Media Engine — full production system blueprint — 2026-12-08
+- **Master blueprint:** `register/ROOT_MEDIA_ENGINE_PRODUCTION_BLUEPRINT.md`.
+- **Branch:** `register/rme-production-engine-blueprint`.
+- Records the complete production architecture and ordered implementation strategy: HyperFrames + GSAP default authoring/motion lane; FFmpeg/FFprobe final encode/audio/probe/QC backbone; Blender only for justified 3D shots; whisper.cpp Hindi caption feasibility; Lottie asset lane; later Manim finance/JAIIB; Motion Canvas contingency; Remotion excluded pending official business/license review.
+- Includes accepted HyperFrames v1/v2 and Blender benchmark evidence, current FFmpeg effects PR #18 gate, Production Library module blueprint, end-to-end automation sequence, output/resource defaults, official license and asset provenance checks, register-first task template, implementation/verification protocol, mandatory reporting format, security and repository boundaries.
+- Explicitly records that this blueprint lives in this requested `root-media-cloud` register. It does not authorize direct edits to the separate private `root-media-engine` or BullRoot repositories.
+- Current status: **ROADMAP REGISTERED / IMPLEMENTATION PARTIAL**. PR #18 remains a separate open implementation PR; no runtime PASS is claimed. No production workflows or renderer were changed by this register-only update.
+- Register document commit: `5aca945ceab0d02be27d59f67742f16a6960fef7`.
