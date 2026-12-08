@@ -578,3 +578,17 @@ Priorities:
 - Explicitly records that this blueprint lives in this requested `root-media-cloud` register. It does not authorize direct edits to the separate private `root-media-engine` or BullRoot repositories.
 - Current status: **ROADMAP REGISTERED / IMPLEMENTATION PARTIAL**. PR #18 remains a separate open implementation PR; no runtime PASS is claimed. No production workflows or renderer were changed by this register-only update.
 - Register document commit: `5aca945ceab0d02be27d59f67742f16a6960fef7`.
+
+
+## Oracle Cloud Goose Worker — cloud execution blueprint — 2026-12-08
+
+- **Blueprint:** `register/ORACLE_GOOSE_CLOUD_WORKER_BLUEPRINT.md`.
+- **Branch:** `register/oracle-goose-cloud-worker`.
+- Records the user's decision to host Goose on a dedicated Oracle Cloud VM so agent execution does not depend on the laptop.
+- Uses OCI Always Free resources only if current eligibility, region capacity, ARM64 compatibility, and console cost estimate are verified. Target spend is ₹0; no paid upgrade or Pay As You Go resources are authorized.
+- **No Static/Reserved Public IP is required.** The plan uses ordinary ephemeral networking only if needed, with outbound GitHub HTTPS and private/tunnel-based administration preferred.
+- Requires a VM separate from BullRoot and production services; Docker isolation, non-root execution, closed-by-default inbound access, pinned Goose runtime, and minimal GitHub repository permissions.
+- Initial repository allowlist is only `sanskaroot/root-media-cloud`; start read-only. Feature-branch write/PR access is a later separately approved gate. No direct main push/merge, private RME/BullRoot access, broker credentials, live trading, deployment, or auto-publishing.
+- Goose runtime and LLM/model provider are separate: Oracle Free compute does not make model inference free. No paid API, provider credential, or token billing is authorized.
+- Staged gates: official OCI/Goose/ARM feasibility → free-only VM provisioning → isolated Goose runtime → read-only GitHub pilot → separately approved feature-branch pilot.
+- **Current status: REGISTERED / IMPLEMENTATION NOT STARTED.** No VM, IP, Goose install, model connection, or paid resource has been created or activated. Register PR must be reviewed/merged before implementation.
