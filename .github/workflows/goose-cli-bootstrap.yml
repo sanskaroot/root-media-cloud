@@ -57,7 +57,9 @@ jobs:
 
           version = subprocess.run(
               ["goose", "--version"], check=True, capture_output=True, text=True
-          ).stdout.strip()
+          ).stdout.strip() or subprocess.run(
+              ["goose", "--version"], check=True, capture_output=True, text=True
+          ).stderr.strip()
           digest = subprocess.run(
               ["sha256sum", binary], check=True, capture_output=True, text=True
           ).stdout.split()[0]
