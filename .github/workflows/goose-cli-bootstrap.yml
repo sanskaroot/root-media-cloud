@@ -1,0 +1,106 @@
+name: Goose CLI Bootstrap Verification
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: goose-cli-bootstrap
+  cancel-in-progress: false
+
+jobs:
+  bootstrap:
+    name: Install and verify pinned Goose CLI (no model)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    steps:
+      - name: Install pinned Goose CLI v1.62.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.local/bin" evidence
+          curl --proto '=https' --tlsv1.2 -fsSL \
+            "https://raw.githubusercontent.com/aaif-goose/goose/v1.62.0/download_cli.sh" \
+            | env GOOSE_VERSION="v1.62.0" CONFIGURE="false" GOOSE_BIN_DIR="$HOME/.local/bin" bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.local/bin:$PATH"
+          goose_version="$(goose --version 2>&1)"
+          printf '%s\n' "$goose_version"
+          case "$goose_version" in
+            *"1.62.0"*) ;;
+            *) echo "Expected Goose v1.62.0, got: $goose_version" >&2; exit 1 ;;
+          esac
+          goose --help > evidence/goose-help.txt
+          goose_bin="$(command -v goose)"
+          sha256sum "$goose_bin" | tee evidence/goose-binary.sha256
+          printf '%s\n' "$goose_version" > evidence/goose-version.txt
+          printf '%s\n' "$goose_bin" > evidence/goose-path.txt
+
+      - name: Capture runner and Goose evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          import platform
+          import shutil
+          import subprocess
+          from pathlib import Path
+
+          binary = shutil.which("goose")
+          if not binary:
+              raise SystemExit("Goose executable is not on PATH")
+
+          version = subprocess.run(
+              ["goose", "--version"], check=True, capture_output=True, text=True
+          ).stdout.strip() or subprocess.run(
+              ["goose", "--version"], check=True, capture_output=True, text=True
+          ).stderr.strip()
+          digest = subprocess.run(
+              ["sha256sum", binary], check=True, capture_output=True, text=True
+          ).stdout.split()[0]
+
+          memory_kb = None
+          meminfo = Path("/proc/meminfo")
+          if meminfo.exists():
+              for line in meminfo.read_text().splitlines():
+                  if line.startswith("MemTotal:"):
+                      memory_kb = int(line.split()[1])
+                      break
+
+          disk = shutil.disk_usage("/")
+          report = {
+              "result": "PASS",
+              "goose_version": version,
+              "goose_binary": binary,
+              "goose_binary_sha256": digest,
+              "runner_os": platform.platform(),
+              "runner_architecture": platform.machine(),
+              "runner_cpu_count": os.cpu_count(),
+              "runner_memory_total_kb": memory_kb,
+              "runner_root_disk_total_bytes": disk.total,
+              "runner_root_disk_free_bytes_after_install": disk.free,
+              "workflow_run_id": os.environ.get("GITHUB_RUN_ID"),
+              "workflow_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+              "workflow_ref": os.environ.get("GITHUB_REF"),
+              "model_provider_configured": False,
+              "inference_requested": False,
+              "goose_agent_task_executed": False,
+          }
+          Path("evidence/goose-bootstrap-report.json").write_text(
+              json.dumps(report, indent=2) + "\n"
+          )
+          print(json.dumps(report, indent=2))
+          PY
+
+      - name: Upload bootstrap evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: goose-cli-bootstrap-evidence-${{ github.run_id }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 3
