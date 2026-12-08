@@ -122,3 +122,37 @@ Disable or revise only this new workflow on the feature branch if the check fail
 - **GREEN / VERIFIED PASS:** Goose CLI v1.62.0 installs and reports version/help successfully on the GitHub-hosted Ubuntu runner; evidence artifact uploaded and inspected.
 - **NOT VERIFIED / NOT AUTHORIZED:** provider connection, model inference, Goose task execution, code editing, Oracle VM deployment, BullRoot operator integration.
 - No paid provider or billing was started. Any provider selection, key creation, or Goose execution requires a separate register entry and explicit approval.
+
+
+## 10. Phase 2 provider preference and controlled agent-test gate — 2026-12-09
+
+### REGISTERED
+- User-approved provider order for Root Media Cloud: Groq primary candidate; Google Gemini backup candidate. OpenRouter free models are contingency only.
+- This preference applies only to Root Media Cloud; it does not alter the separate BullRoot Goose provider plan.
+- Before implementation, verify Goose v1.62.0 provider support, model/tool-call compatibility, current free-tier quota, account eligibility and data-use terms.
+
+### IMPLEMENTATION / INTEGRATION
+- Provider configuration: NOT STARTED.
+- API key/secret creation: NOT STARTED; no credential is authorized yet.
+- Inference and Goose agent task: NOT STARTED.
+- Repository write access, deployment and publishing: NOT AUTHORIZED.
+
+### SECURITY & EXECUTION-BOUNDARY EVIDENCE
+- No API key, provider secret, inference request, Goose session or agent task has been created/run for this phase.
+- No paid billing, payment method, account upgrade or paid model is authorized.
+- Credentials must never enter this public repository, workflow source, artifacts, logs or chat. Any later GitHub Actions secret requires a separate explicit approval of the exact secret and workflow scope.
+- Keep provider smoke tests manual-only, harmless, bounded and least-privilege. Provider connectivity does not grant repository write access.
+- No access to private ROOT Media Engine, BullRoot, broker systems, Oracle BullRoot VM or private assets.
+
+### TEST EVIDENCE
+- Prior CLI bootstrap PASS remains limited to Goose v1.62.0 installation/version/help and artifact capture: workflow run 48154502601.
+- No Phase 2 provider or agent runtime test has been performed.
+
+### SHA / REGISTER CROSS-REFERENCE
+- Project register update: REGISTER.md commit 051787f43a78310e7b81d1e154406bba5cf6b866.
+- This section records planning only; it does not claim provider integration or runtime PASS.
+
+### BLOCKERS / NEXT GATE
+- Verify official provider/model compatibility and live free-tier conditions.
+- Present exact model, secret storage and bounded workflow plan before requesting approval to create/configure any credential.
+- Obtain separate approval before provider smoke-test dispatch and again before any Goose agent task dispatch.
