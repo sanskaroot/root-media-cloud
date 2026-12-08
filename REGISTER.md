@@ -637,3 +637,34 @@ Priorities:
 - Task register runtime evidence: `register/GOOSE_CLI_GITHUB_ACTIONS_BOOTSTRAP.md`; result commit `98152ba839cd19a021d8bfd6a554285d8dd4023e`; follow-up reference correction commit `24ef03b5affdd0c2a0f06b1529963d2557aa4006`.
 - **REGISTERED / IMPLEMENTED / RUNTIME VERIFIED PASS** for the bounded Goose CLI installation/bootstrap check only.
 - **Not verified / not authorized:** provider/model connection, inference, Goose agent task, repository coding access, autonomous execution, Oracle VM deployment, or BullRoot operation. No API key or paid provider was configured; no Goose task was executed.
+
+
+## Phase 2 — Goose free-provider selection and controlled integration gate — 2026-12-09
+
+**Status: PROVIDER PLAN REGISTERED / IMPLEMENTATION NOT STARTED.**
+
+### User-approved provider order
+- Primary candidate: **Groq** (free-tier account, subject to current account eligibility and quota verification).
+- Backup candidate: **Google Gemini** (free tier, subject to current account eligibility, quota and data-use review).
+- OpenRouter free models remain a contingency only; do not configure unless separately reviewed and approved.
+- This provider preference is for Root Media Cloud only. It does not inherit or change the separate BullRoot Goose provider plan.
+
+### Next bounded stages
+1. Verify current official provider support in Goose v1.62.0, model/tool-call compatibility, free-tier limits, signup eligibility and data-retention terms.
+2. Before creating or storing any credential, present the exact provider, model, quota and secret-storage plan for explicit approval.
+3. If approved, add a separately scoped, manual-only provider smoke test. Keep secrets out of logs, artifacts, public files and prompts.
+4. Run only a harmless, bounded Goose agent task after a separate explicit dispatch approval; capture inspectable evidence and verify the execution boundary.
+5. Only after successful evidence consider a separate feature-branch GitHub read/write pilot. No main push, auto-merge, deployment or publishing.
+
+### Security, cost and execution boundaries
+- No API key has been created or configured; no inference request or Goose agent task has been run in this phase.
+- No paid billing, payment method, paid model, account upgrade or new credential is authorized.
+- Do not place credentials in this public repository, workflow YAML, artifacts, logs, issue comments or chat. Use GitHub Actions secrets only after explicit approval of the exact secret and workflow scope.
+- Keep GitHub Actions manual-only and least-privilege. Provider connectivity does not itself authorize repository write access.
+- Do not access private ROOT Media Engine, BullRoot, broker systems, Oracle BullRoot VM or private assets.
+- Re-check provider limits and terms at implementation time; free tiers and model availability can change.
+
+### Evidence and gate
+- Existing Goose CLI bootstrap remains independently **VERIFIED PASS** for install/version/help only: run 48154502601, head SHA 932cefa947bd10343e2bff9112211b32defdb0ae.
+- Provider connection, inference, agent execution, repository write access and deployment remain **NOT STARTED / NOT VERIFIED**.
+- Register-first approval recorded: user replied “Ok” to Groq as primary and Gemini as backup for the Root Media Cloud provider evaluation plan.
