@@ -1,7 +1,7 @@
 # Goose CLI GitHub Actions Bootstrap — Task Register
 
 **Date:** 2026-12-09  
-**Status:** REGISTERED / IMPLEMENTATION PENDING  
+**Status:** REGISTERED / IMPLEMENTED ON FEATURE BRANCH / RUNTIME NOT VERIFIED  
 **Repository:** `sanskaroot/root-media-cloud` (PUBLIC)  
 **Feature branch:** `feat/goose-cli-bootstrap`  
 **Base:** Goose Blueprint PR #20 head `5108bc2e2c2c721739a527e30a13062328cd9c20`  
@@ -22,7 +22,7 @@ This is an infrastructure/bootstrap check only. It is not a coding-agent run.
 - Official source: https://github.com/aaif-goose/goose
 - Official install script: https://github.com/aaif-goose/goose/blob/main/download_cli.sh
 - Release: https://github.com/aaif-goose/goose/releases/tag/v1.62.0
-- Goose project license: Apache-2.0 (verify the upstream LICENSE file during implementation).
+- Goose project license: Apache-2.0; upstream LICENSE at tag v1.62.0 was inspected.
 
 ## 3. Implementation scope
 
@@ -65,13 +65,19 @@ The repository is public. Workflow inputs/logs/artifacts must contain no private
 
 Disable or revise only this new workflow on the feature branch if the check fails. Preserve logs and diagnostic evidence. Do not delete branches, existing artifacts, workflows, accepted renders or prior benchmark work.
 
-## 8. Result record — PENDING
+## 8. Result record — implementation committed; runtime pending
 
-- REGISTER commit: pending
-- IMPLEMENTED files: pending
-- Static validation: pending
-- Runtime workflow run: NOT DISPATCHED / NOT VERIFIED
-- Artifact / SHA-256: pending
-- SECURITY & EXECUTION-BOUNDARY EVIDENCE: pending review
-- Status: REGISTERED / IMPLEMENTATION PENDING
-- Blocker: PR #20 → PR #19 dependency chain; no user-authorized runtime dispatch yet.
+- REGISTER-first commit (index update): `3879606fcf06000bc061fa605c183b6a26e1c68f`.
+- Task register commit: `22f2c42753c073e222b3fcdc607e3baa1cf4f960`.
+- IMPLEMENTED workflow commit: `043888b612c2c456fb8d0bc6045dbfd487843b46`.
+- Version-evidence hardening commit: `454da341d63bb0865be96e95ffd0534794e47f8b`.
+- Files: `.github/workflows/goose-cli-bootstrap.yml`; this task register; `REGISTER.md`.
+- Static source review: manual-only trigger; `ubuntu-24.04`; `contents: read`; concurrency one; 10-minute timeout; installer script pinned to Goose tag `v1.62.0`; `GOOSE_VERSION=v1.62.0`; `CONFIGURE=false`; CLI version/help and binary SHA capture; compact JSON runner report; three-day evidence artifact.
+- Upstream Goose LICENSE at `v1.62.0` verified as Apache-2.0.
+- No provider, model, key, inference request, `goose run`, GitHub write token, repository checkout, code-editing task, PR creation by the workflow, deployment or publishing.
+- Static source review only; YAML/action execution has not yet been validated by a workflow run.
+- Runtime workflow run: NOT DISPATCHED / NOT VERIFIED. User authorization required before manual dispatch.
+- SECURITY & EXECUTION-BOUNDARY EVIDENCE: source-level review completed; runtime evidence pending.
+- Status: **PARTIAL — IMPLEMENTED ON FEATURE BRANCH; RUNTIME NOT VERIFIED.**
+- Blocker: PR #20 → PR #19 dependency chain; no user-authorized runtime dispatch or provider selection.
+
