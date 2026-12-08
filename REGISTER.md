@@ -504,6 +504,17 @@ No laptop install, no paid service/API, no secrets, no real voice/recording, no 
 - **Status:** implementation committed; no new runtime run yet. Lint, actual render, frame inspection, and artifact QC remain pending.
 
 
+## Blender 3D benchmark — implementation PR prepared — 2026-12-07
+- Register-only PR #12 merged before implementation; merge commit: `8c96d52a872d883c54272d6944a0007959d57682`.
+- Implementation branch: `feat/blender-3d-benchmark-pilot`.
+- Added `.github/workflows/blender-3d-benchmark.yml`: manual-only workflow, Ubuntu 24.04 hosted runner, least-privilege `contents: read`, one concurrency group, 45-minute job timeout, pinned Blender 5.2.5 LTS download, FFmpeg encoding/QC, three-day artifact.
+- Added `motion-graphics/blender-benchmark/create_scene.py`: procedural stylized 3D lion and rabbit, forest clearing, trees, stone well, key lighting, animated characters and camera; Cycles CPU, 8 samples, 4 threads; 240 frames at 1280×720/24fps.
+- Added `motion-graphics/blender-benchmark/README.md`.
+- Implementation commits: scene `378e93a8f5c483c5cf739adf68cd4286c67896f7`; workflow `debf7eef8574487186e44ccb65bfbba9cfc20807`; README `06effbc0eebbc57d06aa2b25647fb3072c92f31f`.
+- Implementation PR: [#13](https://github.com/sanskaroot/root-media-cloud/pull/13).
+- **Status:** code committed to feature branch; PR open and not merged. Blender download/install, headless render, ffprobe QC, frame inspection, artifact upload, and user review are NOT VERIFIED. No workflow run has been dispatched.
+- No local install; no voice/private assets; no paid services; no changes to existing HyperFrames/FFmpeg workflows, RME, BullRoot, or finished video artifacts.
+
 ## HyperFrames Benchmark v1 — accepted baseline; v2 improvement registered — 2026-12-07
 
 **User decision:** The user reviewed the HyperFrames motion-graphics pilot and said it was good. Preserve that exact pilot as the accepted visual/technical benchmark (Benchmark v1). Build a better iteration without overwriting or deleting the benchmark artifact/source.
