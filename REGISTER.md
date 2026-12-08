@@ -634,5 +634,6 @@ Priorities:
 - Runner: GitHub-hosted Ubuntu Linux x86_64; 4 CPUs; reported RAM 16,078,396 KB; root disk 154,894,188,544 bytes total, 94,231,752,704 bytes free after install.
 - Artifact: `goose-cli-bootstrap-evidence-48154502601`; artifact ID `16211289159`; size 1,718 bytes; GitHub archive digest `sha256:60747820289519a18aafe2ebd62c7282f8813ccc3001b5e6c0712966e6714901`; expires 2026-12-11 20:30:32 UTC. ZIP downloaded and inspected; it contains version, help output, executable path, binary SHA-256, and JSON runner report.
 - JSON evidence explicitly reports `result: PASS`, `model_provider_configured: false`, `inference_requested: false`, and `goose_agent_task_executed: false`.
+- Task register runtime evidence: `register/GOOSE_CLI_GITHUB_ACTIONS_BOOTSTRAP.md`; result commit `98152ba839cd19a021d8bfd6a554285d8dd4023e`; follow-up reference correction commit `24ef03b5affdd0c2a0f06b1529963d2557aa4006`.
 - **REGISTERED / IMPLEMENTED / RUNTIME VERIFIED PASS** for the bounded Goose CLI installation/bootstrap check only.
 - **Not verified / not authorized:** provider/model connection, inference, Goose agent task, repository coding access, autonomous execution, Oracle VM deployment, or BullRoot operation. No API key or paid provider was configured; no Goose task was executed.
