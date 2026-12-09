@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sanskaroot Production Script",
+  "description": "A versioned, rights-aware script contract derived from an approved Production Brief and intended for later scene and shot planning.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "channel",
+    "title",
+    "logline",
+    "language",
+    "audience",
+    "target_duration_seconds",
+    "learning_goal",
+    "scenes",
+    "rights_declaration",
+    "review_state"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "channel": {
+      "type": "string",
+      "enum": [
+        "sanskar-root-kids",
+        "suraj-singh-gyaan"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120
+    },
+    "logline": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 300
+    },
+    "language": {
+      "type": "string",
+      "enum": [
+        "hi-IN",
+        "en-IN"
+      ]
+    },
+    "audience": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "age_min",
+        "age_max"
+      ],
+      "properties": {
+        "age_min": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18
+        },
+        "age_max": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18
+        }
+      }
+    },
+    "target_duration_seconds": {
+      "type": "integer",
+      "minimum": 15,
+      "maximum": 900
+    },
+    "learning_goal": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 240
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "scene_number",
+          "duration_seconds",
+          "setting",
+          "visual_direction",
+          "narration",
+          "dialogue",
+          "on_screen_text",
+          "audio_cues"
+        ],
+        "properties": {
+          "scene_number": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "duration_seconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 180
+          },
+          "setting": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 160
+          },
+          "visual_direction": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 1000
+          },
+          "narration": {
+            "type": "string",
+            "maxLength": 3000
+          },
+          "dialogue": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "speaker",
+                "text"
+              ],
+              "properties": {
+                "speaker": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 60
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000
+                }
+              }
+            }
+          },
+          "on_screen_text": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "string",
+              "maxLength": 160
+            }
+          },
+          "audio_cues": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "description"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "sfx",
+                    "music"
+                  ]
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 2,
+                  "maxLength": 240
+                },
+                "asset_reference": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "rights_declaration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "script_is_original_or_licensed",
+        "audio_visual_assets_rights_cleared",
+        "notes"
+      ],
+      "properties": {
+        "script_is_original_or_licensed": {
+          "type": "boolean"
+        },
+        "audio_visual_assets_rights_cleared": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000
+        }
+      }
+    },
+    "review_state": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "pending_review",
+        "approved"
+      ]
+    }
+  }
+}
