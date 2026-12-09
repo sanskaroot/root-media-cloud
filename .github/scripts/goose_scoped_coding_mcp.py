@@ -116,8 +116,8 @@ def write_task_output(content: str) -> str:
     if hasattr(os, "O_NOFOLLOW"):
         flags |= os.O_NOFOLLOW
     fd = os.open(target, flags, 0o600)
-    with os.fdopen(fd, "w", encoding="utf-8", newline="\\n") as stream:
-        stream.write(content.rstrip() + "\\n")
+    with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as stream:
+        stream.write(content.rstrip() + "\n")
         stream.flush()
         os.fsync(stream.fileno())
     return "TASK_OUTPUT_WRITTEN"
@@ -212,7 +212,7 @@ def main() -> int:
             message = json.loads(raw.decode("utf-8"))
             response = handle_message(message)
             if response is not None:
-                sys.stdout.write(json.dumps(response, ensure_ascii=False, separators=(",", ":")) + "\\n")
+                sys.stdout.write(json.dumps(response, ensure_ascii=False, separators=(",", ":")) + "\n")
                 sys.stdout.flush()
         except Exception:
             continue
