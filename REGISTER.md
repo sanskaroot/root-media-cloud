@@ -1134,3 +1134,15 @@ Priorities:
 - Three changed files: workflow and both registers. PR metadata: 5 commits, 154 additions, 0 deletions; mergeable=false at creation.
 - No merge or workflow dispatch. Goose CLI runtime inference remains pending.
 - **STATUS: DRAFT PR CREATED / MERGE NOT AUTHORIZED / WORKFLOW NOT DISPATCHED.**
+
+
+### Phase 2G PR #27 merge closure — 2026-12-09
+- PR #27: https://github.com/sanskaroot/root-media-cloud/pull/27 — CLOSED / MERGED to `main` after explicit user approval.
+- Squash merge commit: `86a999aaf78488c250711f376f77d67584cc24d0`.
+- Merged head SHA: `36d68496aae1666c0aeab218c3e19f649c5d58a8`.
+- Main-branch workflow read-back PASS; blob SHA `cf13a3f4cdab34663ee0fc5fa35d7adc57975f42`.
+- Manual-only bounded Goose CLI v1.62.0 + Groq inference workflow is now present on main.
+- Static checks: YAML parse, Bash syntax for both steps, embedded Python AST, and main read-back PASS. actionlint NOT RUN.
+- No workflow dispatch performed by this merge. Goose CLI inference runtime remains NOT VERIFIED; separate user authorization required for manual dispatch.
+- No new credentials/secret changes, billing, Goose coding task, MCP, repo workspace access, private repo, RME, BullRoot, deployment or publishing.
+- **STATUS: MERGED / MAIN READ-BACK PASS / STATIC VALIDATION PASS / GOOSE INFERENCE RUNTIME PENDING.**
