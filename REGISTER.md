@@ -1365,3 +1365,8 @@ Priorities:
 - Pilot remains bounded: existing Groq secret only inside proxy-start step; Goose gets dummy token; MCP extension container network-disabled/read-only/no capabilities; separate trusted PR creator; docs-only fixed target; one run, max 4 turns, timeout caps; no production deploy, publishing, paid services or new credentials.
 - Verify actual Goose provider handshake, same-process environment canary, task marker, isolated artifact validation, cleanup and created PR. If any security canary fails, stop and report BLOCKED; do not retry automatically.
 - Status: PR #35 MERGED / PREFLIGHT GREEN / ONE-TIME PILOT TRIGGER IMPLEMENTATION IN PROGRESS / LIVE GOOSE RUN NOT YET STARTED.
+
+- Implemented guarded one-time trigger on feature branch `feat/dispatch-one-time-goose-pilot`: push to main only when the dedicated marker path `.github/goose/dispatch-first-pilot.once` changes; job additionally requires commit title marker `[GOOSE-PILOT-ONCE]`. Existing manual `workflow_dispatch` retained. No `pull_request_target`, no broad push trigger, no permissions expansion.
+- Added marker file with no secrets or private data. This branch/PR does not itself execute the credential-bearing workflow; it only runs the secret-free preflight on pull_request. The Goose job can run only after this guarded change is merged to main.
+- Workflow change commit: `c3cf4dbd6063f2ba25d59761d261e9d9acd822d8`; marker commit: `e8c974bc2f65b26e9b8ea0b6fb8dfe70db65b6ab`.
+- Status: REGISTERED / ONE-TIME GUARDED TRIGGER IMPLEMENTED / PR PREFLIGHT PENDING / GOOSE RUN NOT YET STARTED.
