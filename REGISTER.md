@@ -1427,3 +1427,5 @@ Priorities:
 - Added offline runtime regression test proving field removal and preservation of role/content/tool_calls/temperature. Test commit `09ee45856457da06382f568bbe945264305c5419`.
 - Corrected runner executable path preflight assertion already passed on PR #39 Run #48329669284. This branch needs fresh secret-free preflight before one corrected pilot.
 - Status: PROVIDER ERROR NORMALIZATION IMPLEMENTED / OFFLINE TEST ADDED / PR PREFLIGHT PENDING / CORRECTED PILOT NOT YET RUN.
+
+- One corrected-run marker update is included on this branch at commit `35ebc776c66972b1cacef2ba9c711885e42e7d7c`; it will trigger only after merge to main and only through existing path + commit-title guard. No PR-event secrets.
