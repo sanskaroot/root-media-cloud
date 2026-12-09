@@ -192,3 +192,9 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Keep the existing Goose pilot workflow restricted to manual dispatch on main; it remains separately gated and is not part of this trigger change.
 - After implementation, validate YAML/actionlint and rely on the PR-triggered run for runtime evidence. No Goose pilot dispatch or Groq request is authorized by this change.
 - **Status: REGISTERED / IMPLEMENTATION PENDING / GOOSE PILOT BLOCKED.**
+
+- Implemented: added `pull_request: branches: [main]` while retaining `workflow_dispatch` in `.github/workflows/goose-restricted-worker-preflight-tests.yml` (commit `b5568c4f41c6f97ab9297afc6a8d0ca2e595091e`). No `pull_request_target` was added.
+- Static read-back: workflow still declares only `permissions: contents: read`; its steps are test/inspection/actionlint only and contain no secrets-context reference, proxy startup, Goose run, or Groq request.
+- Runtime status: the PR-triggered GitHub Actions run is pending; do not mark the new branch preflight GREEN until its exact head SHA and job logs are inspected.
+- Goose pilot remains BLOCKED; mutable Docker image tag remains unresolved; no Groq request or Goose dispatch was made.
+- **Status: REGISTERED / IMPLEMENTED / STATIC READ-BACK PASS / PR-HEAD PREFLIGHT PENDING / GOOSE PILOT BLOCKED.**
