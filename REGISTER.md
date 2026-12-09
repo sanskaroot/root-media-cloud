@@ -1471,3 +1471,13 @@ Priorities:
 - Status: LEGACY ALIAS FIX IMPLEMENTED / OFFLINE TEST UPDATED / PR PREFLIGHT PENDING.
 
 - Final compact-context pilot marker updated at commit `750c34410efc27930f2c6e837af08868e1aba444`; only merge to main triggers one bounded run.
+
+## 2026-12-09 — First Goose documentation-only pilot completed
+- Run #48332096596 on main SHA `577dfbffeea9d5584d8d8b4cd1051abd26cb3149`.
+- Goose CLI v1.62.0 install: PASS; restricted MCP tests: PASS; pinned Docker image digest verified; container assertions PASS (network=none, read-only root, CapDrop ALL, non-root UID); container credential absence PASS; proxy health PASS.
+- Goose task: SUCCESS; same-process environment canary PASS; proxy reached Groq and returned successful responses; task completion marker present; fixed note independently validated by MCP; artifact uploaded.
+- Pilot note SHA-256: `689daf4130ae66ffafc13c22816d308f120f1cba2fc64684c29ada50566b7bd2`.
+- Artifact `goose-worker-pilot-48332096596`, 851 bytes ZIP, SHA-256 `988a14a3cac7fa2b421ee81cd5bf6320a74607f7d9910f233265c5537f8cdfb2`, retention 1 day (expires 2026-12-10T15:06:57Z).
+- Separate trusted artifact-validation job downloaded the artifact and verified its hash, but PR creation failed HTTP 403 on POST /pulls. Artifact was manually downloaded and inspected; note is valid. Manual PR will be created using the connected GitHub integration; no auto-merge.
+- No shell access, no GitHub write token in Goose container, no private repos, deployment or publishing. Real Groq key remained scoped to proxy process; Goose received dummy token only.
+- Status: GOOSE DOCUMENTATION TASK GREEN / ARTIFACT VALIDATED / AUTOMATED PR CREATION BLOCKED BY GITHUB 403 / MANUAL FEATURE-PR PREPARATION IN PROGRESS.
