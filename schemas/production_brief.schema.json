@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sanskaroot Production Brief",
+  "description": "A rights-aware, review-gated brief for planning one Sanskaroot video production.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "channel",
+    "audience",
+    "language",
+    "target_duration_seconds",
+    "topic",
+    "learning_goal",
+    "tone",
+    "prohibited_content",
+    "rights_declaration",
+    "approval_state"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0",
+      "description": "Semantic version of this production brief contract."
+    },
+    "channel": {
+      "type": "string",
+      "enum": [
+        "sanskar-root-kids",
+        "suraj-singh-gyaan"
+      ],
+      "description": "Sanskaroot channel that owns the planned content."
+    },
+    "audience": {
+      "type": "object",
+      "description": "Intended audience age band. age_min must be less than or equal to age_max; consumers must enforce this cross-field rule.",
+      "additionalProperties": false,
+      "required": [
+        "age_min",
+        "age_max"
+      ],
+      "properties": {
+        "age_min": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18,
+          "description": "Minimum intended audience age in years."
+        },
+        "age_max": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18,
+          "description": "Maximum intended audience age in years."
+        }
+      }
+    },
+    "language": {
+      "type": "string",
+      "enum": [
+        "hi-IN",
+        "en-IN"
+      ],
+      "description": "Primary language and locale for narration and on-screen content."
+    },
+    "target_duration_seconds": {
+      "type": "integer",
+      "minimum": 15,
+      "maximum": 900,
+      "description": "Target finished-video duration in seconds."
+    },
+    "topic": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 160,
+      "description": "Concise subject of the planned production."
+    },
+    "learning_goal": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 240,
+      "description": "What the intended audience should understand, learn, or remember."
+    },
+    "tone": {
+      "type": "string",
+      "enum": [
+        "warm",
+        "playful",
+        "calm",
+        "adventurous",
+        "educational"
+      ],
+      "description": "Primary emotional and presentation tone."
+    },
+    "prohibited_content": {
+      "type": "array",
+      "maxItems": 20,
+      "description": "Content, themes, or treatments that must not appear in this production.",
+      "items": {
+        "type": "string",
+        "maxLength": 120,
+        "description": "One prohibited item or treatment."
+      }
+    },
+    "rights_declaration": {
+      "type": "object",
+      "description": "Rights and clearance declarations for the script and every production asset.",
+      "additionalProperties": false,
+      "required": [
+        "script_is_original",
+        "all_assets_rights_cleared",
+        "notes"
+      ],
+      "properties": {
+        "script_is_original": {
+          "type": "boolean",
+          "description": "Whether the submitted script is original or appropriately licensed."
+        },
+        "all_assets_rights_cleared": {
+          "type": "boolean",
+          "description": "Whether all planned audio, visual, font, and other assets have documented rights clearance."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Optional details about ownership, licences, attribution, or outstanding rights checks."
+        }
+      }
+    },
+    "approval_state": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "pending_review",
+        "approved"
+      ],
+      "description": "Workflow approval state; approved content still requires applicable production and publishing controls."
+    }
+  }
+}
