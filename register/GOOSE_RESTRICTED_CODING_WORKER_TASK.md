@@ -274,3 +274,18 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Status: REGISTERED / FIX IMPLEMENTED / REGRESSION CHECK ADDED / PR PREFLIGHT PENDING.
 
 - Corrected-run marker file update commit: `16d03c1e9fea35684f87d168f37b06993bc09c18`. It triggers only after merge to main; no credential-bearing run on PR event.
+
+## 25. Groq reasoning_content incompatibility (2026-12-09)
+- Corrected launcher run #48329828413 reached Groq: proxy saw HTTP 200 first, then four HTTP 400 responses.
+- Goose error: `messages.2` assistant property `reasoning_content` unsupported. Goose/GPT-OSS history includes this provider-specific field in subsequent requests; Groq OpenAI-compatible endpoint rejects it.
+- Fix the trusted loopback proxy only: strip `reasoning_content` from each message dict in parsed request JSON before forwarding. Preserve all other message fields, tool_calls, request settings and upstream response bytes.
+- Add fake-upstream offline tests for field removal and preservation of all unrelated content. Never log prompts, bodies, headers or credentials.
+- After secret-free preflight passes, perform at most one corrected bounded pilot, then inspect. No blind retries.
+- Status: ROOT CAUSE CONFIRMED / GROQ REACHED / FIX REGISTERED BEFORE IMPLEMENTATION.
+
+- Implemented in `fix/groq-reasoning-content-compat`: proxy strips only message-level `reasoning_content` before upstream request serialization; preserves role, content, tool_calls and request options. Commit `f7f440f93b512f39c2eadf8e886606234286ab4f`.
+- Added offline runtime test for exact removal/preservation behavior. Commit `09ee45856457da06382f568bbe945264305c5419`.
+- Fresh secret-free preflight required; then one corrected documentation-only pilot may be triggered.
+- Status: REGISTERED / IMPLEMENTED / OFFLINE TEST ADDED / PR PREFLIGHT PENDING.
+
+- One corrected-run marker update commit: `35ebc776c66972b1cacef2ba9c711885e42e7d7c`; only main-branch merge triggers the bounded pilot.

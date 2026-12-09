@@ -116,6 +116,26 @@ class ProxyRuntimeTests(unittest.TestCase):
         self.assertEqual(json.loads(raw)["model"], MODULE.MODEL)
         self.assertEqual(headers["Accept"], "application/json")
 
+    def test_strips_reasoning_content_but_preserves_message_and_tool_fields(self):
+        payload = {
+            "model": MODULE.MODEL,
+            "messages": [{
+                "role": "assistant",
+                "content": "synthetic answer",
+                "reasoning_content": "synthetic hidden reasoning",
+                "tool_calls": [{"id": "call_test", "type": "function", "function": {"name": "read_context_file", "arguments": "{}"}}],
+            }],
+            "temperature": 0.2,
+        }
+        response = self.post(body=payload)
+        self.assertEqual(response.status, 200)
+        forwarded = json.loads(FakeHTTPSConnection.calls[0][4])
+        message = forwarded["messages"][0]
+        self.assertNotIn("reasoning_content", message)
+        self.assertEqual(message["role"], "assistant")
+        self.assertEqual(message["content"], "synthetic answer")
+        self.assertEqual(message["tool_calls"], payload["messages"][0]["tool_calls"])
+        self.assertEqual(forwarded["temperature"], 0.2)
     def test_streaming_response_is_forwarded_as_sse(self):
         FakeHTTPSConnection.response = FakeResponse(
             content_type="text/event-stream",

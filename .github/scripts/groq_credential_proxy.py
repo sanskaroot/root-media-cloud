@@ -23,12 +23,20 @@ class H(BaseHTTPRequestHandler):
    n=int(self.headers.get("Content-Length","0"))
    if n<=0 or n>LIMIT: return self.reply(413,b"bad size")
    raw=self.rfile.read(n); obj=validate(self.path,self.headers.get("Authorization",""),raw)
+   upstream_raw=raw
+   messages=obj.get("messages")
+   changed=False
+   if isinstance(messages,list):
+    for message in messages:
+     if isinstance(message,dict) and "reasoning_content" in message:
+      message.pop("reasoning_content",None); changed=True
+   if changed: upstream_raw=json.dumps(obj,separators=(",",":"),ensure_ascii=False).encode("utf-8")
   except PermissionError: return self.reply(401,b"unauthorized")
   except Exception: return self.reply(400,b"invalid request")
   conn=HTTPSConnection(UPSTREAM,timeout=90)
   try:
    print("PROXY_UPSTREAM_REQUEST_STARTED",flush=True)
-   conn.request("POST",UP_PATH,body=raw,headers={"Authorization":"Bearer "+KEY,"Content-Type":"application/json","Accept":"text/event-stream" if obj.get("stream") else "application/json","User-Agent":"root-media-cloud-proxy/1.0"})
+   conn.request("POST",UP_PATH,body=upstream_raw,headers={"Authorization":"Bearer "+KEY,"Content-Type":"application/json","Accept":"text/event-stream" if obj.get("stream") else "application/json","User-Agent":"root-media-cloud-proxy/1.0"})
    res=conn.getresponse(); print("PROXY_UPSTREAM_RESPONSE_STATUS="+str(res.status),flush=True); self.send_response(res.status); self.send_header("Content-Type",res.getheader("Content-Type","application/json")); self.send_header("Cache-Control","no-store"); self.send_header("Connection","close"); self.end_headers()
    read_chunk=getattr(res,"read1",res.read)
    while True:

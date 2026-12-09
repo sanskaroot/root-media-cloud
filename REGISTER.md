@@ -1413,3 +1413,19 @@ Priorities:
 - Status: ROOT CAUSE FIX IMPLEMENTED / REGRESSION ASSERTION ADDED / PR PREFLIGHT PENDING / CORRECTED PILOT NOT YET RUN.
 
 - Corrected-run marker updated in the same feature branch at commit `16d03c1e9fea35684f87d168f37b06993bc09c18`; main-only marker path and commit-title guard will launch exactly one corrected run after merge. The PR event itself remains secret-free.
+
+## 2026-12-09 — Groq reasoning_content compatibility failure
+- Corrected launcher run #48329828413 successfully started Goose and reached Groq. Proxy lifecycle markers: first upstream response HTTP 200, followed by four HTTP 400 responses.
+- Goose surfaced Groq 400: `messages.2` assistant property `reasoning_content` is unsupported.
+- Diagnosis: Goose/GPT-OSS conversation history carries the provider-specific `reasoning_content` field into subsequent OpenAI-compatible requests; Groq endpoint rejects it on later turns.
+- Implement a narrowly scoped request normalization in the trusted loopback proxy: remove only `reasoning_content` from each message object before JSON serialization/upstream forwarding. Preserve role/content/tool_calls/other message fields and all response bytes. Never log prompt, body, credentials or headers.
+- Add offline fake-upstream tests proving reasoning_content is removed while other fields are preserved, plus requests without the field remain semantically unchanged.
+- Re-run secret-free preflight; then one bounded corrected pilot. Existing first response HTTP 200 means the API was reached; further retry can make additional requests. No more than one corrected run before inspect.
+- Status: PROVIDER REACHED / INITIAL HTTP 200 / FOLLOW-UP 400 ROOT CAUSE CONFIRMED / NORMALIZATION FIX REGISTERED BEFORE IMPLEMENTATION.
+
+- Implemented request normalization in proxy: only `reasoning_content` is removed from message dicts when present; all other message fields, tool_calls and request options are preserved. Proxy commit `f7f440f93b512f39c2eadf8e886606234286ab4f`.
+- Added offline runtime regression test proving field removal and preservation of role/content/tool_calls/temperature. Test commit `09ee45856457da06382f568bbe945264305c5419`.
+- Corrected runner executable path preflight assertion already passed on PR #39 Run #48329669284. This branch needs fresh secret-free preflight before one corrected pilot.
+- Status: PROVIDER ERROR NORMALIZATION IMPLEMENTED / OFFLINE TEST ADDED / PR PREFLIGHT PENDING / CORRECTED PILOT NOT YET RUN.
+
+- One corrected-run marker update is included on this branch at commit `35ebc776c66972b1cacef2ba9c711885e42e7d7c`; it will trigger only after merge to main and only through existing path + commit-title guard. No PR-event secrets.
