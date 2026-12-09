@@ -1439,3 +1439,9 @@ Priorities:
 - Add tests for the new allowlist, brief size, and tool inventory. Update recipe instructions to read one brief only.
 - After secret-free preflight passes, arm one corrected documentation-only run. No paid upgrade or further blind retry.
 - Status: PROVIDER FIELD NORMALIZATION PASS (2x HTTP 200) / CONTEXT SIZE + TPM ROOT CAUSE CONFIRMED / COMPACT CONTEXT FIX REGISTERED BEFORE IMPLEMENTATION.
+
+- Implemented compact context brief `register/GOOSE_DOCUMENTATION_PILOT_BRIEF.md` (<4KB), sole allowlisted read `PILOT_BRIEF`; full master plan and append-heavy task register remain in Git but are not injected into model context.
+- Updated MCP allowlist and tests to reject old `MASTER_PLAN`/`WORKER_TASK` names; recipe now reads only one brief.
+- Reduced model response max_tokens from 2048 to 768 in custom provider and clean Goose environment. Existing max turns/timeout and safety isolation remain unchanged.
+- Commits: brief `0d23dcd976d7d5570afa476d316b51eeb948d7b3`; MCP `271e1e9429979a275ff80dae7da1ce7c8dee1753`; recipe `abe0cdb74667669067f67ffb55d76d2a38438cdd`; MCP tests `5e703a066de7b7db80748629cdaf4e763c3f7fbc`; token budget `7107808f68ada9dce0b00c9aae48962361388612`.
+- Status: COMPACT CONTEXT IMPLEMENTED / OFFLINE TESTS UPDATED / TOKEN BUDGET REDUCED / PR PREFLIGHT PENDING.
