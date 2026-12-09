@@ -597,3 +597,13 @@ Disable or revise only this new workflow on the feature branch if the check fail
 - No workflow dispatch, secret/settings changes, new credentials, billing, Goose task, artifacts, deployment or publishing.
 - **STATUS: MERGED / IMPLEMENTED / MAIN READ-BACK PASS / SYNTHETIC TESTS PASS / FULL VALIDATION AND RUNTIME PENDING.**
 - Separate user authorization remains required for manual workflow dispatch.
+
+
+### Phase 2F post-merge Groq runtime verification — 2026-12-09
+- Manual GitHub Actions run #8: https://github.com/sanskaroot/root-media-cloud/actions/runs/48207564768 — COMPLETED / SUCCESS.
+- Run ID `48207564768`; job ID `147975227880`; main SHA `2fd49eb1ad562004a498b361e25dcf176d7d7fe9`.
+- Groq returned HTTP 200 using expected `openai/gpt-oss-120b`; finish_reason=stop; content non-empty; reasoning present; exact harmless marker matched.
+- Usage: 83 prompt / 23 completion / 6 reasoning / 106 total tokens. Provider connectivity PASS.
+- Goose agent task executed=false. This is a provider smoke test only; Goose provider/session/tools and repo coding access remain untested.
+- Project register runtime closure commit: `06dc45ce903ff1f1bf0ab0836bff8a6b99edb2e8`.
+- **STATUS: GROQ PROVIDER CONNECTIVITY AND FIXED SMOKE TEST GREEN; GOOSE RUNTIME NOT YET TESTED.**
