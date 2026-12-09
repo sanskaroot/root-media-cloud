@@ -757,3 +757,58 @@ Priorities:
 - **WORKFLOW BLOB SHA:** `71378ddabce6c38687b366da0de4921e84e31538`.
 - **REGISTER UPDATE COMMIT:** pending task-register update; recorded after write.
 - **STATUS:** IMPLEMENTED / STATICALLY INSPECTED / NOT RUNTIME VERIFIED. Next gate is separate user approval to dispatch this exact smoke-test workflow. Do not dispatch automatically.
+
+
+## Phase 2C — Groq HTTP 403 safe error diagnostics — 2026-12-09
+
+### REGISTERED BEFORE IMPLEMENTATION
+- User approved a diagnostics-only change and opening a PR; this does not authorize PR merge or workflow dispatch.
+- Scope: Root Media Cloud public repository only; feature branch feature/groq-403-safe-error-diagnostics.
+- Modify only the existing manual Groq provider smoke-test workflow to expose allowlisted Groq error metadata on failure: HTTP status, error.code, error.type, and a bounded/sanitized error.message.
+- Parse the HTTPError response body in memory. Never print the raw response body, request headers, Authorization value, API key, environment values, or response fields outside the allowlist.
+- Sanitize message text for bearer/API-key-like strings and cap output length. If JSON parsing or expected fields fail, print a generic diagnostic marker only.
+- Preserve fixed endpoint, fixed model, fixed harmless prompt, low output cap, timeout, workflow_dispatch-only trigger, contents: read, one-run concurrency, and five-minute job timeout.
+- No new secrets, credentials, model/provider changes, paid billing, Goose CLI, agent task, tools/extensions, checkout, repo writes from workflow, artifacts, deployment, publishing, or private repository access.
+- Workflow remains manually dispatched by the user; do not dispatch automatically. PR must remain unmerged until separate explicit approval.
+
+### ACCEPTANCE / SECURITY GATES
+1. Only .github/workflows/groq-provider-smoke-test.yml changes in implementation.
+2. On HTTP failure, output only status and allowlisted sanitized error fields; no raw body or headers.
+3. On success, preserve existing bounded connectivity-only output and no Goose task execution.
+4. Static review confirms no credential logging or expanded execution permissions.
+5. No runtime/API request is made by this change. Runtime error diagnosis remains pending user-authorized manual dispatch after PR merge.
+
+### STATUS
+- REGISTERED — IMPLEMENTATION PENDING.
+- SHA and test evidence will be recorded after implementation and read-back verification.
+
+
+### Phase 2C implementation result — safe Groq error diagnostics
+- **IMPLEMENTED:** updated only .github/workflows/groq-provider-smoke-test.yml on feature/groq-403-safe-error-diagnostics.
+- On HTTPError, reads at most 65,536 response bytes in memory, parses JSON, and prints only HTTP status plus allowlisted error.code, error.type, and sanitized error.message.
+- Message sanitization removes control characters, redacts Bearer values, common Groq/API-key token prefixes and API-key/Authorization assignments, collapses whitespace, and caps output at 240 characters. Malformed/unexpected JSON falls back to a generic diagnostic message.
+- Raw response body, request headers, Authorization header, API key, environment values and arbitrary response fields are not printed or persisted.
+- Existing fixed endpoint/model/prompt, max_tokens 24, temperature 0, 20-second request timeout, workflow_dispatch-only trigger, contents: read, single concurrency slot and 5-minute timeout are preserved.
+
+### TEST EVIDENCE
+- GitHub read-back verified final workflow blob SHA 981d423accadb1fdb879f741b50db1a20b17f316.
+- Python syntax compilation of the embedded request/error-handling script: PASS.
+- Synthetic error-payload test: PASS; confirmed bearer/Groq/API-key-like values are redacted and message output is bounded.
+- YAML parse and structural assertions: PASS; manual-only workflow_dispatch, contents: read and five-minute job timeout confirmed.
+- actionlint: NOT RUN. GitHub Actions runtime: NOT RUN. Groq API request: NOT SENT. Actual 403 code/message: NOT YET KNOWN.
+
+### SECURITY & EXECUTION-BOUNDARY EVIDENCE
+- Workflow still has no checkout, no Goose CLI/session/task, no tools/extensions, no repository write permissions, no artifacts, no deployment and no publishing.
+- No secret was read, modified, printed or persisted. No new credential, paid service, billing or account change.
+- Workflow was not dispatched. PR merge remains separately gated by explicit user approval.
+
+### SHA / STATUS
+- Register-first project-register commit: 9a343964bce1fa8026b98a1e3ece297030d5aac9.
+- Workflow implementation commit: ce78ebeb138474c94418446b2707fcb8f9b38a27.
+- Regex hardening commit: ef18848c43bb0f33df91edcd68b0a1a5be1a1ad7.
+- Final workflow blob SHA: 981d423accadb1fdb879f741b50db1a20b17f316.
+- Task-register result update commit: e72220a71fe59f089f1d070baffd0444d2e94681.
+- Draft PR #23: https://github.com/sanskaroot/root-media-cloud/pull/23; verified OPEN / DRAFT / UNMERGED. GitHub PR head advances with subsequent register-only commits on the same feature branch.
+- **STATUS: IMPLEMENTED / STATIC CHECKS PASS / RUNTIME NOT VERIFIED.**
+
+- Draft PR opened: [#23 — Add safe Groq HTTP error diagnostics](https://github.com/sanskaroot/root-media-cloud/pull/23); branch feature/groq-403-safe-error-diagnostics → main; PR remains OPEN / DRAFT / UNMERGED. PR head at creation: e72220a71fe59f089f1d070baffd0444d2e94681.

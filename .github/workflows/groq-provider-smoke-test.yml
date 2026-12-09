@@ -61,8 +61,48 @@ jobs:
                   status = response.status
                   body = json.loads(response.read().decode("utf-8"))
           except urllib.error.HTTPError as exc:
-              # Do not print response bodies or request headers; keep credentials out of logs.
-              print(f"Groq API returned HTTP {exc.code}.")
+              # Parse a bounded response in memory; never print raw body or request headers.
+              raw_error = exc.read(65536)
+              exc.close()
+              error_code = "unavailable"
+              error_type = "unavailable"
+              error_message = "Groq rejected the request; no safe error details were available."
+              try:
+                  parsed = json.loads(raw_error.decode("utf-8"))
+                  error = parsed.get("error") if isinstance(parsed, dict) else None
+                  if isinstance(error, dict):
+                      candidate_code = error.get("code")
+                      candidate_type = error.get("type")
+                      candidate_message = error.get("message")
+                      import re
+                      if isinstance(candidate_code, str) and re.fullmatch(r"[A-Za-z0-9_.-]{1,80}", candidate_code):
+                          error_code = candidate_code
+                      if isinstance(candidate_type, str) and re.fullmatch(r"[A-Za-z0-9_.-]{1,80}", candidate_type):
+                          error_type = candidate_type
+                      if isinstance(candidate_message, str):
+                          message = "".join(
+                              char for char in candidate_message
+                              if char.isprintable() or char.isspace()
+                          )
+                          message = re.sub(
+                              r"(?i)\bBearer\s+[^\s,;]+|\b(?:gsk_|sk-)[A-Za-z0-9_-]{8,}",
+                              "[REDACTED]",
+                              message
+                          )
+                          message = re.sub(
+                              r"(?i)(api[_ -]?key|authorization)\s*[:=]\s*[^\s,;]+",
+                              r"\1=[REDACTED]",
+                              message
+                          )
+                          message = " ".join(message.split())[:240]
+                          if message:
+                              error_message = message
+              except (UnicodeDecodeError, json.JSONDecodeError, AttributeError, TypeError):
+                  pass
+              print(f"Groq API HTTP status: {exc.code}")
+              print(f"Groq error.code: {error_code}")
+              print(f"Groq error.type: {error_type}")
+              print(f"Groq error.message: {error_message}")
               raise SystemExit(1)
           except urllib.error.URLError as exc:
               print(f"Groq API connection failed: {type(exc.reason).__name__}.")
