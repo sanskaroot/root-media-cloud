@@ -1220,3 +1220,30 @@ Priorities:
 - Feature branch: `register/sanskaroot-production-house-goose-master-plan`.
 - Plan document commit: `3795a4c79253dd50fc1fdf01e4f52fffdd58f165`.
 - Registration status: **REGISTERED / MASTER PLAN CREATED / IMPLEMENTATION NOT STARTED**. Next step is the separate Goose coding-worker foundation; only after that pilot passes may sequential capability work begin.
+
+
+## Goose restricted coding worker foundation — task registered — 2026-12-09
+- Parent master plan: `register/SANSKAROOT_PRODUCTION_HOUSE_GOOSE_MASTER_PLAN.md`, merged through PR #30.
+- Task specification: `register/GOOSE_RESTRICTED_CODING_WORKER_TASK.md`.
+- Task branch: `feat/goose-restricted-coding-worker-foundation`.
+- Objective: implement and prove a manual-only, single-task Goose worker for a harmless documentation-only pilot; this is not Production House feature implementation or video production.
+- Mandatory architecture: Goose receives only a purpose-built restricted MCP extension; no built-in developer/shell/filesystem tools. MCP exposes only path-allowlisted file operations and a small fixed validation-command allowlist. No arbitrary shell, network, Git, environment or credential tools.
+- Security: no GitHub write token in Goose/MCP; trusted diff/path validation and a separate trusted PR-creation step only after validation. Model-key exposure to agent tools must be ruled out; otherwise stop BLOCKED. No main push, merge, auto-merge, destructive Git, deployment or publishing.
+- Required tests include path traversal/symlink escape, forbidden paths, malformed inputs, file-size caps, command allowlist, subprocess environment sanitization, timeouts/output caps, secret/log redaction and main-unchanged verification.
+- Existing Goose CLI v1.62.0 + Groq inference Run #16 remains inference-only evidence; repository coding, restricted MCP and PR creation are NOT VERIFIED.
+- Registration commit for task specification: `8dbd98332dac2a5197a299fa0692f06fc6ba7338`.
+- **Initial registration status:** REGISTERED / IMPLEMENTATION NOT STARTED / DISPATCH NOT AUTHORIZED / RUNTIME NOT VERIFIED. See the progress section below for current status.
+
+
+### Goose worker foundation progress — 2026-12-09
+- Implementation branch: `feat/goose-restricted-coding-worker-foundation`.
+- Implemented fixed-path restricted MCP server and Python security tests; fixed target creation uses exclusive create to prevent overwriting.
+- Implemented explicit Goose recipe, manual-only workflow, isolated network-disabled Docker extension container, and separate trusted artifact-validation/PR-creation job.
+- Added Node validator tests and preflight execution in the Goose job.
+- Goose v1.62.0 Docker documentation was checked: `--container` runs configured extensions inside the specified container. The recipe exposes only the restricted stdio extension; no built-in developer/shell/filesystem extension is listed.
+- Groq key is present only in the Goose host process for model inference; workflow does not pass it to the extension container. This boundary is code-inspected, not runtime-proven.
+- **TEST STATUS: NOT RUN. SECURITY STATUS: NOT VERIFIED. GITHUB ACTIONS DISPATCH: NOT AUTHORIZED.**
+- **Overall: PARTIAL IMPLEMENTATION; runtime verification and human review required.**
+- Draft implementation PR: https://github.com/sanskaroot/root-media-cloud/pull/31; unmerged and awaiting human review.
+- Current test inventory: 13 Python test methods + 7 Node validator assertions, code-inspected only; not executed. No workflow run or Goose agent task run.
+- Goose execution caps: 4 turns, 2,048 tokens per response, 3 identical tool-call repetitions, 240-second command timeout; 20-minute job timeout. Independent note validation runs inside the isolated container.
