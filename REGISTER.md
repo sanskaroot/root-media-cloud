@@ -1533,3 +1533,9 @@ Priorities:
 - Do not dispatch the schema worker until corrected and secret-free preflight/actionlint pass.
 - No secret read, Groq request, or worker run occurred during this audit.
 - Status: REGISTERED / BLOCKER FOUND / FIX PENDING.
+
+## 2026-12-09 — Schema worker shell expansion audit
+- Before arming the Production Brief Schema worker, source review found escaped shell parameter expansions in the workflow. The Groq-key presence check could test a literal string instead of the actual key; cleanup expression should also use normal shell expansion.
+- Do not dispatch the schema worker until corrected and secret-free preflight/actionlint pass.
+- No secret read, Groq request, or worker run occurred during this audit.
+- Status: REGISTERED / BLOCKER FOUND / FIX PENDING.
