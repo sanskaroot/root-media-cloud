@@ -1644,3 +1644,16 @@ Priorities:
 - Cross-field constraints such as contiguous numbering, source-script ID matching, and aggregate duration reconciliation remain consumer-level validations and are not claimed as JSON Schema guarantees.
 - Commits: schema `2c9a6237e1bb552aa967d8ce956b81c407e63844`; tests `455d984b498d90c82c924728724aafdb962de401`; workflow `d5b277ec08d969e7df87e7ecdecd3330cc197afd`.
 - Status: REGISTERED / IMPLEMENTED / EXACT-BRANCH PREFLIGHT PENDING / NOT MERGED.
+
+
+## 2026-12-09 — Register Asset Library / Asset Manifest Schema v1
+- Objective: define a versioned, rights-aware metadata contract for reusable production assets referenced by Scene Plan / Shot Plan; this is a metadata manifest only, not a hosted asset store.
+- Allowed paths: `schemas/asset_manifest.schema.json`, `tests/test_asset_manifest_schema_samples.py`, `.github/workflows/goose-restricted-worker-preflight-tests.yml`, `REGISTER.md`.
+- Manifest concepts: schema version, manifest ID, channel, asset records with stable asset ID/version/type, descriptive title/tags, provenance/source type, creator or rights owner, license/rights basis, original/derived status, content hash where applicable, opaque location reference (never an embedded URL or binary), optional character/style consistency key, approval/review state, and rights notes.
+- Security/privacy: synthetic sample metadata only; no actual media, private voice recordings, user/customer data, credentials, arbitrary filesystem paths, public/private storage URLs, or asset binaries. Location references must be opaque IDs, not fetchable URLs or paths. No remote schema references or executable content.
+- Validation: Draft 2020-12; strict root/nested objects; bounded strings/arrays; supported asset types and provenance/approval enums; SHA-256 format when a content hash is supplied; one valid synthetic sample plus invalid required-field, enum, hash, missing-rights, unknown-root/nested-property cases. Document cross-record uniqueness and referenced-asset existence as consumer-level checks.
+- Reuse existing pinned `jsonschema==4.23.0`; no new dependency. Add the schema suite to the existing secret-free PR preflight.
+- Acceptance: exact-branch workflow must pass all schema suites, restricted MCP and trusted validator tests, credential-placement check, secret-free scan and actionlint. Review PR before merge; no automatic merge.
+- Explicit exclusions: no asset binaries/storage service, upload/download, rendering, publishing, deployment, private repository access, new credentials, paid APIs/services, or changes to accepted benchmarks.
+- Rollback: close PR; leave main unchanged and retain this register entry.
+- Status: REGISTERED / IMPLEMENTATION NOT STARTED.
