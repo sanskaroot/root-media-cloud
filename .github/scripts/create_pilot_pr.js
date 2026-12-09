@@ -23,31 +23,35 @@ function fail(message) {
   process.exit(1);
 }
 
+function rejectArtifact(message) {
+  throw new Error(message);
+}
+
 function validateArtifact(filePath) {
   const absolute = path.resolve(filePath);
   const stat = fs.lstatSync(absolute);
-  if (!stat.isFile() || stat.isSymbolicLink()) fail("Pilot artifact is not a regular file.");
-  if (stat.size < 100 || stat.size > MAX_BYTES) fail("Pilot artifact size is outside the permitted range.");
+  if (!stat.isFile() || stat.isSymbolicLink()) rejectArtifact("Pilot artifact is not a regular file.");
+  if (stat.size < 100 || stat.size > MAX_BYTES) rejectArtifact("Pilot artifact size is outside the permitted range.");
   const content = fs.readFileSync(absolute, "utf8");
-  if (content.includes("\0")) fail("Pilot artifact contains invalid control data.");
-  if (/[\x00-\x08\x0B\x0C\x0E-\x1F]/.test(content)) fail("Pilot artifact contains unsupported control characters.");
+  if (content.includes("\\0")) rejectArtifact("Pilot artifact contains invalid control data.");
+  if (/[\\x00-\\x08\\x0B\\x0C\\x0E-\\x1F]/.test(content)) rejectArtifact("Pilot artifact contains unsupported control characters.");
   for (const heading of REQUIRED_HEADINGS) {
-    if (!content.includes(heading)) fail("Pilot artifact is missing a required heading.");
+    if (!content.includes(heading)) rejectArtifact("Pilot artifact is missing a required heading.");
   }
   const forbidden = [
-    /GROQ_API_KEY\s*[:=]/,
-    /\bgh[pousr]_[A-Za-z0-9]{20,}\b/,
-    /\bgithub_pat_[A-Za-z0-9_]{20,}\b/,
-    /Bearer\s+[A-Za-z0-9._~+/-]{16,}/,
-    /https?:\/\//i,
+    /GROQ_API_KEY\\s*[:=]/i,
+    /\\bgh[pousr]_[A-Za-z0-9]{20,}\\b/,
+    /\\bgithub_pat_[A-Za-z0-9_]{20,}\\b/,
+    /Bearer\\s+[A-Za-z0-9._~+/-]{16,}/i,
+    /https?:\\/\\//i,
     /<script/i,
-    /!\[[^\]]*\]\(/,
-    /\[[^\]]+\]\(/,
+    /!\\[[^\\]]*\\]\\(/,
+    /\\[[^\\]]+\\]\\(/,
   ];
   if (forbidden.some((pattern) => pattern.test(content))) {
     rejectArtifact("Pilot artifact contains a disallowed link, markup or credential-like pattern.");
   }
-  return content.endsWith("\n") ? content : content + "\n";
+  return content.endsWith("\\n") ? content : content + "\\n";
 }
 
 async function main() {
