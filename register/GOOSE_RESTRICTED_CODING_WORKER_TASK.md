@@ -287,3 +287,5 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Added offline runtime test for exact removal/preservation behavior. Commit `09ee45856457da06382f568bbe945264305c5419`.
 - Fresh secret-free preflight required; then one corrected documentation-only pilot may be triggered.
 - Status: REGISTERED / IMPLEMENTED / OFFLINE TEST ADDED / PR PREFLIGHT PENDING.
+
+- One corrected-run marker update commit: `35ebc776c66972b1cacef2ba9c711885e42e7d7c`; only main-branch merge triggers the bounded pilot.
