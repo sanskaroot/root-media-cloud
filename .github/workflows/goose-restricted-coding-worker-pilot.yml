@@ -149,7 +149,9 @@ jobs:
         run: |
           if [ -n "${CONTAINER_ID:-}" ]; then
             docker rm -f "$CONTAINER_ID" >/dev/null 2>&1 || true
-          if [ -f "$RUNNER_TEMP/groq-proxy.pid" ]; then kill "$(cat "$RUNNER_TEMP/groq-proxy.pid")" 2>/dev/null || true; fi
+          fi
+          if [ -f "$RUNNER_TEMP/groq-proxy.pid" ]; then
+            kill "$(cat "$RUNNER_TEMP/groq-proxy.pid")" 2>/dev/null || true
           fi
 
   create-pilot-pr:
