@@ -607,3 +607,32 @@ Disable or revise only this new workflow on the feature branch if the check fail
 - Goose agent task executed=false. This is a provider smoke test only; Goose provider/session/tools and repo coding access remain untested.
 - Project register runtime closure commit: `06dc45ce903ff1f1bf0ab0836bff8a6b99edb2e8`.
 - **STATUS: GROQ PROVIDER CONNECTIVITY AND FIXED SMOKE TEST GREEN; GOOSE RUNTIME NOT YET TESTED.**
+
+
+## Phase 2G — Goose CLI Groq inference smoke test (registered before implementation)
+- Feature branch: `feature/goose-cli-groq-inference-smoke-test` from `main`.
+- Goal: test actual Goose CLI v1.62.0 provider inference using the already-working `GROQ_API_KEY` Actions secret and `openai/gpt-oss-120b`.
+- Official v1.62.0 docs confirm Groq provider uses `GROQ_API_KEY`; CLI supports `goose run --provider groq --model ... --no-session`.
+- Workflow: separate manual-only Actions workflow; install pinned Goose CLI with CONFIGURE=false; one fixed harmless marker prompt; no checkout, extensions, built-in tools, workspace, artifacts or repository access; contents:read only.
+- Capture CLI output in a temporary file; expose only exit status and marker-match Boolean; never print raw output or secrets. Telemetry disabled and execution bounded.
+- No agent task against project code, MCP, GitHub writes, deployment, publishing, private repository, RME or BullRoot.
+- Both registers first; implement, validate and create draft PR. No merge or dispatch approval included.
+- Current gate status: direct Groq API PASS; Goose CLI binary bootstrap PASS; Goose CLI inference NOT TESTED.
+
+
+### Phase 2G implementation result — Goose CLI Groq inference workflow
+- Workflow: `.github/workflows/goose-groq-inference-smoke-test.yml`; implementation commit `1e3ace7a3ab5a0f4384959e0366329fc70f0b271`; blob `cf13a3f4cdab34663ee0fc5fa35d7adc57975f42`.
+- Pinned Goose CLI v1.62.0; documented Groq provider/model flags; existing `GROQ_API_KEY` secret; harmless marker prompt; no-session; 90-second timeout; one turn; telemetry off.
+- Explicit empty extensions map; no checkout, workspace/repository files, tools, MCP, artifact or repo write permission. Temporary output is deleted; logs contain only exit code and marker Boolean.
+- Static validation: YAML parse PASS (PyYAML YAML-1.1 `on` key caveat), bash -n PASS for both steps, embedded Python AST PASS, GitHub read-back PASS.
+- actionlint/full runtime NOT RUN. Goose CLI inference pending manual dispatch and separate user authorization.
+- No merge, dispatch, new credentials, billing, code task, deployment or publishing.
+- **STATUS: IMPLEMENTED / STATIC VALIDATION PASS / RUNTIME PENDING.**
+
+
+### Phase 2G PR #27 review gate
+- Draft PR #27: https://github.com/sanskaroot/root-media-cloud/pull/27 — OPEN / DRAFT / UNMERGED.
+- Head SHA at creation `51168fd1fa604fdccaaa779851263d4833f43cb0`; base SHA `15177428c05ea6295a08abdeabf6a6bc7f9b65c4`.
+- 3 changed files; 5 commits; 154 additions; 0 deletions. No merge or dispatch.
+- Goose CLI runtime inference remains pending; requires separate manual dispatch approval.
+- **STATUS: DRAFT PR CREATED / MERGE NOT AUTHORIZED / RUNTIME NOT VERIFIED.**

@@ -1081,3 +1081,56 @@ Priorities:
 - Usage: prompt_tokens=83, completion_tokens=23, reasoning_tokens=6, total_tokens=106. Exact harmless marker matched. `PROVIDER_CONNECTIVITY: PASS`.
 - `GOOSE_AGENT_TASK_EXECUTED: false`; no Goose agent/task was run. Secret value was not printed or exposed.
 - **STATUS: GROQ PROVIDER CONNECTIVITY AND FIXED SMOKE-TEST RESPONSE GREEN.** This proves the GitHub Actions secret was accepted for this request and the Groq endpoint/model responded successfully; it does not yet prove Goose provider configuration/session, Goose tools, or repository coding execution.
+
+
+## Phase 2G — Goose CLI Groq inference smoke test (registered before implementation)
+**Goal:** Verify that the pinned Goose CLI v1.62.0 itself can invoke the already-verified Groq provider and return one fixed harmless text marker.
+
+### Scope and safety boundaries
+- Repository: public `sanskaroot/root-media-cloud` only; branch `feature/goose-cli-groq-inference-smoke-test`.
+- Add a separate manual-only GitHub Actions workflow; do not change existing bootstrap or direct Groq HTTP smoke-test workflows.
+- Install pinned Goose CLI v1.62.0 using the already-verified bootstrap method (`CONFIGURE=false`).
+- Use existing Actions secret `GROQ_API_KEY` only as a process environment variable; never print, persist, upload, or expose it. No new key/secret creation or rotation.
+- Use documented Goose CLI flags `goose run --provider groq --model openai/gpt-oss-120b --no-session` and the fixed harmless prompt/marker `ROOT_MEDIA_CLOUD_GOOSE_OK`.
+- Fresh ephemeral hosted runner, no repository checkout, no configured extensions, no built-in tools, no workspace/repository files, no artifacts. One bounded inference only; telemetry disabled; short timeout.
+- Capture Goose stdout/stderr privately in a temporary file and log only process exit status and Boolean marker match. Never dump raw CLI output or errors that might contain sensitive data.
+- No Goose task against project code, no MCP, no GitHub write permission, no tools/extensions, no repository coding, no deployment, publishing, private repo/RME/BullRoot access.
+- Manual `workflow_dispatch` only. User dispatch permission is a separate gate; implementation/PR creation does not authorize dispatch or merge.
+
+### Evidence basis
+- Prior Groq direct API smoke test passed on 2026-12-09: HTTP 200, expected GPT-OSS 120B model, non-empty content, exact marker matched.
+- Goose v1.62.0 official provider docs list `GROQ_API_KEY`; Goose Groq provider definition lists model `openai/gpt-oss-120b`.
+- Goose v1.62.0 CLI docs document `goose run --provider ... --model ... -t ...` and `--no-session`.
+- References: https://github.com/aaif-goose/goose/blob/v1.62.0/documentation/docs/getting-started/providers.md ; https://github.com/aaif-goose/goose/blob/v1.62.0/documentation/docs/guides/running-tasks.md ; https://github.com/aaif-goose/goose/blob/v1.62.0/documentation/docs/guides/config-files.md .
+
+### Acceptance criteria
+1. Both registers updated before workflow implementation.
+2. Workflow is manual-only, contents:read, pinned Goose v1.62.0, one fixed harmless inference, no extensions/tools/checkout/artifact.
+3. Python/YAML/structural validation and GitHub read-back.
+4. Runtime PASS only if Goose process exits 0 and fixed marker is found in captured output; otherwise report exact safe failure category without raw output.
+5. Create draft PR only. Merge and manual workflow dispatch remain separate explicit approval gates.
+
+### Initial status
+- Direct Groq API connectivity: PASS (Run #8).
+- Goose CLI installation/version/help: PASS (earlier bootstrap Run #1).
+- Goose CLI provider inference: NOT YET TESTED.
+- This phase does not authorize dispatch, merge, Goose coding tasks, MCP/tool access, new credentials, billing, deployment or publishing.
+
+
+### Phase 2G implementation result — Goose CLI Groq inference workflow
+- Workflow added: `.github/workflows/goose-groq-inference-smoke-test.yml`; implementation commit: `1e3ace7a3ab5a0f4384959e0366329fc70f0b271`; workflow blob SHA: `cf13a3f4cdab34663ee0fc5fa35d7adc57975f42`.
+- Pinned Goose CLI v1.62.0 installation reuses the verified installer with `CONFIGURE=false`; provider/model selected using documented CLI flags `--provider groq --model openai/gpt-oss-120b`.
+- Uses existing Actions secret `GROQ_API_KEY`; one fixed harmless prompt, `--no-session`, 90-second command timeout, one max turn, telemetry disabled, fresh HOME/config with `extensions: {}`.
+- No checkout, no repository files/workspace, no built-in or external extensions/tools, no artifact, no repository write permission. Captured output is stored temporarily and deleted; logs expose only exit code and marker Boolean.
+- Static validation: PyYAML parse PASS (noting YAML 1.1 interprets key `on` as boolean); `bash -n` PASS for both run steps; embedded Python AST PASS. GitHub read-back PASS.
+- Full actionlint and GitHub Actions runtime: NOT RUN. Goose inference remains NOT VERIFIED pending separately authorized manual dispatch.
+- No merge, dispatch, new secret/key, billing, Goose coding task, MCP, private repository, RME, BullRoot, deployment or publishing.
+- **STATUS: REGISTERED / IMPLEMENTED / STATIC VALIDATION PASS / RUNTIME PENDING.**
+
+
+### Phase 2G PR #27 review gate
+- Draft PR #27: https://github.com/sanskaroot/root-media-cloud/pull/27 — OPEN / DRAFT / UNMERGED; base `main`.
+- PR head SHA at creation: `51168fd1fa604fdccaaa779851263d4833f43cb0`; base SHA: `15177428c05ea6295a08abdeabf6a6bc7f9b65c4`.
+- Three changed files: workflow and both registers. PR metadata: 5 commits, 154 additions, 0 deletions; mergeable=false at creation.
+- No merge or workflow dispatch. Goose CLI runtime inference remains pending.
+- **STATUS: DRAFT PR CREATED / MERGE NOT AUTHORIZED / WORKFLOW NOT DISPATCHED.**
