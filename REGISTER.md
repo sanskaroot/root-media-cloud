@@ -1481,3 +1481,7 @@ Priorities:
 - Separate trusted artifact-validation job downloaded the artifact and verified its hash, but PR creation failed HTTP 403 on POST /pulls. Artifact was manually downloaded and inspected; note is valid. Manual PR will be created using the connected GitHub integration; no auto-merge.
 - No shell access, no GitHub write token in Goose container, no private repos, deployment or publishing. Real Groq key remained scoped to proxy process; Goose received dummy token only.
 - Status: GOOSE DOCUMENTATION TASK GREEN / ARTIFACT VALIDATED / AUTOMATED PR CREATION BLOCKED BY GITHUB 403 / MANUAL FEATURE-PR PREPARATION IN PROGRESS.
+
+- Manually committed the validated Goose artifact as `docs/goose-worker-pilot/AGENT_PILOT.md` on branch `pilot/goose-documentation-run-48332096596`, commit `aaa7404af1a22f6bf0821c11861f816b74120f70`.
+- Human clarity correction: wording now distinguishes the agent's lack of direct network/API tools from model inference brokered separately by the loopback proxy. The artifact remains documentation-only; no other capability was added.
+- Manual feature PR preparation uses the connected GitHub integration because the workflow's GitHub token was denied POST /pulls (403). No merge.
