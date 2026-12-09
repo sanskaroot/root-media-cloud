@@ -668,3 +668,13 @@ Disable or revise only this new workflow on the feature branch if the check fail
 - YAML parser/actionlint and shell execution validation NOT RUN; runtime NOT RUN.
 - PR creation pending. No merge or workflow dispatch; no secret/settings changes, billing, agent task, deployment or publishing.
 - **STATUS: IMPLEMENTED / STATIC ASSERTIONS PASS / PR PENDING / RUNTIME NOT VERIFIED.**
+
+
+### Phase 2H PR #29 merge closure — 2026-12-09
+- PR #29 merged to `main` after explicit user approval: https://github.com/sanskaroot/root-media-cloud/pull/29.
+- Squash merge SHA: `69c89835ba15ef2d745634b864172e38cd08f913`; PR head SHA: `1be6a89a37ec145c826583b7d4fe6e435baca354`.
+- PR diff reviewed: workflow HOME fix plus both register files; no review comments/threads; GitHub mergeable=true before merge.
+- Workflow removes invalid job-level `runner.temp`; initial setup writes HOME via `$GITHUB_ENV` so subsequent steps inherit it.
+- Static assertions PASS; YAML/actionlint and shell runtime NOT RUN. Manual workflow dispatch NOT performed; runtime inference remains NOT VERIFIED.
+- No secrets/settings, credentials, billing, agent task, tools/MCP, deployment or publishing changes.
+- **STATUS: MERGED / STATIC ASSERTIONS PASS / MAIN READ-BACK PENDING / RUNTIME PENDING.**
