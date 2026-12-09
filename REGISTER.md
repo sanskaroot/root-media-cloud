@@ -1675,3 +1675,8 @@ Priorities:
 - Exclusions: no FFmpeg/HyperFrames execution, no artifact upload, no actual rendering, no production publishing/deployment, no private repository access, no paid services or credentials.
 - Rollback: close PR; main remains unchanged.
 - Status: REGISTERED / IMPLEMENTATION NOT STARTED.
+
+- Implementation: added strict Draft 2020-12 `schemas/render_task.schema.json` and `schemas/qc_report.schema.json`, synthetic fixtures and 10 validation tests; wired both into the existing secret-free preflight. Reuses pinned jsonschema 4.23.0. Render task is metadata only, one worker, bounded runtime/output/duration and opaque references; no arbitrary command or path fields. QC contract records media probe facts, per-check outcomes, issues and optional artifact hash.
+- Runtime requirements not claimed as schema guarantees: validate cross-document refs against approved script/scene/asset records; ensure task approval is actually authorized; probe actual rendered bytes with ffprobe; compute hash from the artifact; reconcile QC status with check outcomes. Schema-valid QC JSON alone does not prove the video passed.
+- Commits: register-first `37ff29e822e68fa06391cd4b1b5cc2363405b28f`; render schema `0ab17d9a1b98cd282f52501317ab1649486eee95`; QC schema `c77f45aee86ee2b38c1ec5aaecb16b648e0ea3d8`; tests `0ba7019f7946f8d23378775fc224fa2706f314e8`; workflow `78f9b0bf3526f2c304d474cc6f5a8c16d45f872e`.
+- Status: REGISTERED / IMPLEMENTED / EXACT-BRANCH PREFLIGHT PENDING / NOT MERGED.
