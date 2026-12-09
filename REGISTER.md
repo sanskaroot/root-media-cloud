@@ -1447,3 +1447,9 @@ Priorities:
 - Status: COMPACT CONTEXT IMPLEMENTED / OFFLINE TESTS UPDATED / TOKEN BUDGET REDUCED / PR PREFLIGHT PENDING.
 
 - Compact-context pilot marker updated at commit `021b498abac025e3964ceb13d91d5cf758ed92b1`; it triggers only after merge to main via existing path + commit-title guard. No Goose run on PR event.
+
+## 2026-12-09 — Compact-context PR preflight test fixture failure
+- Run #48330981068 on PR #41: proxy static/runtime suite passed (8/8), but restricted MCP suite failed one symlink test because its fixture still referenced the removed WORKER_TASK path.
+- This is a test-fixture mismatch from the new single-file allowlist, not an MCP implementation/security failure. Correct the fixture to symlink the sole PILOT_BRIEF path, then rerun preflight.
+- Goose workflow was not triggered by the PR; no secret, Groq request or Goose task used.
+- Status: COMPACT CONTEXT IMPLEMENTED / PROXY TESTS PASS / MCP 12 PASS 1 FIXTURE ERROR / FIX REGISTERED BEFORE IMPLEMENTATION.
