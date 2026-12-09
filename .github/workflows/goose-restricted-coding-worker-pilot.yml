@@ -137,18 +137,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 - <<'PY'
-          import importlib.util
-          from pathlib import Path
-
-          script = Path(".github/scripts/goose_restricted_mcp.py").resolve()
-          spec = importlib.util.spec_from_file_location("restricted_mcp", script)
-          module = importlib.util.module_from_spec(spec)
-          assert spec and spec.loader
-          spec.loader.exec_module(module)
-          result = module.validate_pilot_note()
-          print(result)
-          PY
+          docker exec "$CONTAINER_ID" python3 -c 'import importlib.util; p="/workspace/.github/scripts/goose_restricted_mcp.py"; s=importlib.util.spec_from_file_location("restricted_mcp",p); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); print(m.validate_pilot_note())'
           ARTIFACT_DIR="$RUNNER_TEMP/goose-pilot-artifact"
           mkdir -p "$ARTIFACT_DIR"
           cp "$CLEAN_WORKSPACE/docs/goose-worker-pilot/AGENT_PILOT.md" "$ARTIFACT_DIR/AGENT_PILOT.md"
