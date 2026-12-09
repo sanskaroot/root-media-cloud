@@ -658,3 +658,13 @@ Disable or revise only this new workflow on the feature branch if the check fail
 - Validation plan: YAML parse/structure and expression-placement audit; shell syntax checks; branch read-back and PR diff review.
 - Create PR only. No merge, workflow dispatch, secret/settings change, new credential, billing, agent task, deployment or publishing is authorized by this registration.
 - **Status: REGISTERED / IMPLEMENTATION PENDING / RUNTIME NOT VERIFIED.**
+
+
+### Phase 2H implementation result — 2026-12-09
+- Register-first commits: project register `779d8a2c7886f719ca28944d53854e2bf996a128`; task register `c312204d6d7767df7a315d9c77e35ede08aa295a`.
+- Workflow commits: `104bfd7793291bb7615c0e2777e4aa7b281d522d` and newline-escaping correction `f6e8fba5ae89453715dacd2a0cbe3c6e64e42a51`; final blob `5b6cc25d2b620f406f0878bf1107b9b8c5be9f81`.
+- Job-level `HOME: ${{ runner.temp }}` removed. New first step creates the job-specific home directory and persists `HOME` through `$GITHUB_ENV` for later steps.
+- Audited the entire workflow: no remaining `runner.*` expressions. Static assertions passed for HOME persistence, manual-only trigger, contents:read, no checkout, and empty extensions.
+- YAML parser/actionlint and shell execution validation NOT RUN; runtime NOT RUN.
+- PR creation pending. No merge or workflow dispatch; no secret/settings changes, billing, agent task, deployment or publishing.
+- **STATUS: IMPLEMENTED / STATIC ASSERTIONS PASS / PR PENDING / RUNTIME NOT VERIFIED.**
