@@ -1395,3 +1395,6 @@ Priorities:
 - Arm exactly one diagnostic retry by updating the dedicated marker file; trigger remains restricted to main + marker path + `[GOOSE-PILOT-ONCE]` commit title. No general push trigger and no automatic retry loop.
 - After this retry, do not repeat again without reviewing logs and fixing the identified cause.
 - Status: DIAGNOSTICS MERGED / PREFLIGHT GREEN / ONE CONTROLLED DIAGNOSTIC RETRY REGISTERED / RETRY TRIGGER PENDING.
+
+- Retry marker updated on `chore/arm-goose-diagnostics-retry`, commit `7a8b9e6c465c27237adbfe40717633924e5fc67f`. This branch only arms the marker; the credential-bearing workflow cannot run until the marker change is merged to main.
+- Status: RETRY MARKER IMPLEMENTED / PR PREFLIGHT PENDING / GOOSE RETRY NOT YET TRIGGERED.
