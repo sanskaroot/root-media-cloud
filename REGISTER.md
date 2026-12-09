@@ -1325,3 +1325,14 @@ Priorities:
 - SHAs were resolved from the corresponding official actions v4 Git refs before editing.
 - Remaining blocker: Docker extension image still uses python:3.12-slim mutable tag; full digest not yet verified/pinned. No pilot until resolved or explicitly accepted in a separate approval.
 - GitHub-hosted preflight on this branch is still pending; no Goose task or Groq API request has been made.
+
+
+## 2026-12-09 — Automatic secret-free Goose preflight on PRs
+- REGISTERED before implementation on `fix/goose-proxy-runtime-audit`.
+- User approved adding `pull_request: branches: [main]` to `.github/workflows/goose-restricted-worker-preflight-tests.yml`, retaining `workflow_dispatch`.
+- Security constraints: no `pull_request_target`; `permissions: contents: read`; no secrets, Groq request, Goose invocation, proxy startup, PR write, deployment or publishing in the preflight job.
+- The credential-bearing Goose pilot workflow remains manual-only and is not given a PR trigger.
+- GitHub Actions Run #5 (`48326299447`) ran on `main`, not the PR #35 head; it does not validate the proxy runtime tests on the feature branch.
+- Next verification: PR #35 should automatically trigger this secret-free workflow against its head commit; inspect every job step and exact SHA.
+- Docker image `python:3.12-slim` remains a mutable-tag blocker for the Goose pilot; digest pinning is separate and still required.
+- **Status: REGISTERED / IMPLEMENTATION PENDING / PR-HEAD PREFLIGHT PENDING / GOOSE PILOT BLOCKED.**
