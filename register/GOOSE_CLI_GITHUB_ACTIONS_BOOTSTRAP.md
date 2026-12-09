@@ -646,3 +646,25 @@ Disable or revise only this new workflow on the feature branch if the check fail
 - No dispatch performed during merge. Goose CLI inference runtime NOT VERIFIED; manual dispatch needs separate user approval.
 - No credentials, billing, MCP/tools, repo coding, private repos, RME/BullRoot, deployment or publishing.
 - **STATUS: MERGED / STATIC VALIDATION PASS / RUNTIME PENDING.**
+
+
+## Phase 2H — Startup failure correction — 2026-12-09
+
+- Registered before implementation on feature branch `fix/goose-actions-startup-home-context` from `main`.
+- Evidence: manual run #12 (`48209540493`) ended `startup_failure`, with zero jobs and no runner logs. Workflow inspection found unsupported `runner.temp` usage inside `jobs.goose-inference.env`.
+- Planned correction: remove job-level `HOME`; add an initial setup step to create `$RUNNER_TEMP/goose-home` and append `HOME=$RUNNER_TEMP/goose-home` to `$GITHUB_ENV`. This persists across later steps in the same job.
+- Audit the entire YAML for other `runner.*` references in workflow/job-level `env`, `if`, and other keys; ensure each expression is used only in an allowed context location.
+- Preserve all current manual-only, read-only, no-tools/no-workspace, bounded execution and secret-suppression boundaries.
+- Validation plan: YAML parse/structure and expression-placement audit; shell syntax checks; branch read-back and PR diff review.
+- Create PR only. No merge, workflow dispatch, secret/settings change, new credential, billing, agent task, deployment or publishing is authorized by this registration.
+- **Status: REGISTERED / IMPLEMENTATION PENDING / RUNTIME NOT VERIFIED.**
+
+
+### Phase 2H implementation result — 2026-12-09
+- Register-first commits: project register `779d8a2c7886f719ca28944d53854e2bf996a128`; task register `c312204d6d7767df7a315d9c77e35ede08aa295a`.
+- Workflow commits: `104bfd7793291bb7615c0e2777e4aa7b281d522d` and newline-escaping correction `f6e8fba5ae89453715dacd2a0cbe3c6e64e42a51`; final blob `5b6cc25d2b620f406f0878bf1107b9b8c5be9f81`.
+- Job-level `HOME: ${{ runner.temp }}` removed. New first step creates the job-specific home directory and persists `HOME` through `$GITHUB_ENV` for later steps.
+- Audited the entire workflow: no remaining `runner.*` expressions. Static assertions passed for HOME persistence, manual-only trigger, contents:read, no checkout, and empty extensions.
+- YAML parser/actionlint and shell execution validation NOT RUN; runtime NOT RUN.
+- PR creation pending. No merge or workflow dispatch; no secret/settings changes, billing, agent task, deployment or publishing.
+- **STATUS: IMPLEMENTED / STATIC ASSERTIONS PASS / PR PENDING / RUNTIME NOT VERIFIED.**

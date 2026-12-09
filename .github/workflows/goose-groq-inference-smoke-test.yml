@@ -16,10 +16,16 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     env:
-      HOME: ${{ runner.temp }}/goose-home
       GOOSE_TELEMETRY_ENABLED: "false"
       GOOSE_MAX_TURNS: "1"
     steps:
+      - name: Set job HOME directory
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/goose-home"
+          printf 'HOME=%s\n' "$RUNNER_TEMP/goose-home" >> "$GITHUB_ENV"
+
       - name: Install pinned Goose CLI v1.62.0
         shell: bash
         run: |

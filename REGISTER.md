@@ -1146,3 +1146,41 @@ Priorities:
 - No workflow dispatch performed by this merge. Goose CLI inference runtime remains NOT VERIFIED; separate user authorization required for manual dispatch.
 - No new credentials/secret changes, billing, Goose coding task, MCP, repo workspace access, private repo, RME, BullRoot, deployment or publishing.
 - **STATUS: MERGED / MAIN READ-BACK PASS / STATIC VALIDATION PASS / GOOSE INFERENCE RUNTIME PENDING.**
+
+
+## Phase 2H — Goose inference workflow startup validation fix (registered before implementation)
+
+### Problem evidence
+- Manual run #12: [GitHub Actions run 48209540493](https://github.com/sanskaroot/root-media-cloud/actions/runs/48209540493) ended with `startup_failure`, created zero jobs, and produced no runner logs.
+- The workflow currently places `HOME: ${{ runner.temp }}/goose-home` under `jobs.goose-inference.env`. GitHub's contexts reference does not permit the `runner` context in `jobs.<job_id>.env`; this is the high-confidence workflow-admission defect matching the observed startup failure.
+- Same-repository control workflows (Goose CLI bootstrap and Groq provider smoke test) ran successfully shortly before run #12; global Actions disablement is therefore not the leading explanation.
+
+### Registered fix and acceptance
+- Feature branch: `fix/goose-actions-startup-home-context` from `main`; no direct main-branch changes.
+- Remove the unsupported job-level `HOME: ${{ runner.temp }}/goose-home` expression.
+- Add an initial Bash setup step that creates `$RUNNER_TEMP/goose-home` and writes `HOME=$RUNNER_TEMP/goose-home` to `$GITHUB_ENV`, so HOME persists for every later step in the job.
+- Inspect the entire workflow for any other `runner.*` context use in workflow/job-level keys, including `env` and `if`; retain only context uses allowed at their specific YAML locations.
+- Preserve manual-only `workflow_dispatch`, `contents: read`, pinned Goose v1.62.0, Groq model, bounded one-turn/no-session inference, empty extensions, no tools/repository workspace, safe output suppression, and existing secret boundary.
+- Validate YAML structure and GitHub Actions expression placement; run shell syntax/static checks where available; read back and inspect the exact PR diff.
+- Open a PR to `main` for independent review. **Do not merge and do not dispatch** without separate explicit approval.
+
+### Scope / security boundaries
+- No changes to Actions settings, secrets, API keys, Groq project/model limits, billing, credentials, or permissions.
+- No Goose agent task, tools/MCP, repo coding, artifact, deployment, publishing, private repo, BullRoot, or Root Media Engine access.
+- Runtime inference remains NOT VERIFIED until a post-merge manual dispatch is separately authorized and inspected.
+
+### Status at registration
+- REGISTERED on feature branch before implementation.
+- Workflow fix, static validation, PR creation: PENDING.
+- Merge and manual workflow dispatch: NOT AUTHORIZED.
+
+
+### Phase 2H implementation result — HOME context startup fix
+- Register-first commits on feature branch: project register `779d8a2c7886f719ca28944d53854e2bf996a128`; task register `c312204d6d7767df7a315d9c77e35ede08aa295a`.
+- Workflow fix commits: `104bfd7793291bb7615c0e2777e4aa7b281d522d` (remove job-level unsupported `runner.temp` expression and add setup step), followed by `f6e8fba5ae89453715dacd2a0cbe3c6e64e42a51` (correct newline escaping in the `GITHUB_ENV` write).
+- Final workflow blob SHA: `5b6cc25d2b620f406f0878bf1107b9b8c5be9f81`.
+- Final setup creates `$RUNNER_TEMP/goose-home` and writes `HOME=$RUNNER_TEMP/goose-home` to `$GITHUB_ENV`, making HOME available to every subsequent step in the job.
+- Full workflow scan: no remaining `runner.*` expressions. Static assertions PASS: job-level HOME expression absent; HOME persistence setup present; manual-only trigger; contents:read; no checkout; extensions disabled.
+- YAML parser/actionlint and execution-level shell validation: NOT RUN in this environment. GitHub Actions runtime: NOT RUN.
+- No secret/settings/API-key/billing changes, workflow dispatch, Goose agent task, artifacts, deployment, publishing, private repository, BullRoot or RME access.
+- **STATUS: IMPLEMENTED / LIMITED STATIC ASSERTIONS PASS / YAML-ACTIONLINT AND RUNTIME NOT VERIFIED / PR PENDING.**
