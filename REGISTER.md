@@ -1247,3 +1247,12 @@ Priorities:
 - Draft implementation PR: https://github.com/sanskaroot/root-media-cloud/pull/31; unmerged and awaiting human review.
 - Current test inventory: 13 Python test methods + 7 Node validator assertions, code-inspected only; not executed. No workflow run or Goose agent task run.
 - Goose execution caps: 4 turns, 2,048 tokens per response, 3 identical tool-call repetitions, 240-second command timeout; 20-minute job timeout. Independent note validation runs inside the isolated container.
+
+
+## Goose credential-isolation audit — 2026-12-09
+- Audited PR #31 merge on `main` (SHA `cad5637fe71444173cac5d02bcd0144cb5e9698a`).
+- Confirmed least-privilege job split: Goose job `contents: read`; separate trusted PR job `contents: write` + `pull-requests: write`.
+- Found critical credential-boundary defect: the Goose task step directly receives `secrets.GROQ_API_KEY` in its `env`. No proxy/dummy-token or canary exists.
+- Goose pilot dispatch is BLOCKED. No Actions dispatch or Groq API call performed for this audit.
+- Next: implement and verify a loopback credential proxy with dummy token, environment/log canary, and tests; then add a separate secret-free test-only workflow (Python, Node, YAML placement check, actionlint). Only after those gates pass request separate approval for the Goose pilot.
+- **STATUS: BLOCKED — credential isolation not established; tests/actionlint/canary NOT RUN.**
