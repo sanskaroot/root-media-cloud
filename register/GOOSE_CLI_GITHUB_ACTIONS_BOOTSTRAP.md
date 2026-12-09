@@ -297,3 +297,43 @@ Disable or revise only this new workflow on the feature branch if the check fail
 - Project register registration commit: 9a343964bce1fa8026b98a1e3ece297030d5aac9.
 - Project register blob SHA: 52750c272601cf6c5d1f01fb76f970f42ebeb01f.
 - Task-register result and implementation SHAs: pending.
+
+
+### Phase 2C implementation result — 2026-12-09
+
+#### REGISTERED
+- Project register updated before implementation: commit 9a343964bce1fa8026b98a1e3ece297030d5aac9; blob 52750c272601cf6c5d1f01fb76f970f42ebeb01f.
+- This task was approved for diagnostics-only implementation and PR creation. No merge or workflow dispatch approval was included.
+
+#### IMPLEMENTED / INTEGRATED
+- Feature branch: feature/groq-403-safe-error-diagnostics, based on main commit cb8ef7d72a05b0a5cc840d06ad406e0e90cc5bd9.
+- Changed only .github/workflows/groq-provider-smoke-test.yml.
+- HTTPError response handling reads at most 65,536 bytes in memory, parses JSON, and emits only HTTP status plus error.code, error.type and sanitized error.message.
+- Sanitization strips control characters, redacts Bearer values, common Groq/API-key prefixes and API-key/Authorization assignments, collapses whitespace and caps the message at 240 characters. Invalid JSON or unexpected structures produce a generic safe diagnostic.
+- Raw body, headers, Authorization, API key, environment values and arbitrary response fields are never logged or persisted.
+- Fixed endpoint, model, harmless prompt, max_tokens=24, temperature=0, request timeout=20 seconds, workflow_dispatch-only trigger, contents: read, concurrency one and job timeout five minutes preserved.
+
+#### TEST EVIDENCE
+- Final workflow read back from GitHub; blob SHA 981d423accadb1fdb879f741b50db1a20b17f316.
+- Embedded Python script syntax compilation: PASS.
+- Synthetic error payload redaction/bounds test: PASS.
+- YAML parsing and structural assertions: PASS (manual-only trigger, contents: read, five-minute job timeout).
+- actionlint: NOT RUN.
+- GitHub Actions workflow runtime: NOT RUN.
+- Groq API request: NOT SENT; actual 403 error code/message remain NOT VERIFIED.
+
+#### SECURITY & EXECUTION-BOUNDARY EVIDENCE
+- No workflow dispatch, no Goose CLI/session/task, no tools/extensions, no checkout, no repository write permission, no artifact, deployment or publishing.
+- No secret value read, changed, printed or persisted. No new credentials, billing, paid plan, private repo, RME or BullRoot access.
+- PR is to be opened as draft and must remain unmerged pending separate explicit user approval.
+
+#### SHA
+- Project register registration commit: 9a343964bce1fa8026b98a1e3ece297030d5aac9.
+- Workflow implementation commit: ce78ebeb138474c94418446b2707fcb8f9b38a27.
+- Regex hardening commit: ef18848c43bb0f33df91edcd68b0a1a5be1a1ad7.
+- Project register implementation-evidence commit: e6b50828838067f91de061d88998e15898192803.
+- Task-register result commit and PR: pending.
+
+#### STATUS / BLOCKERS
+- **PARTIAL — IMPLEMENTED; STATIC CHECKS PASS; RUNTIME NOT VERIFIED.**
+- Blocker: draft PR review and separate merge approval; after merge, user must manually dispatch the workflow to retrieve the actual Groq error metadata.
