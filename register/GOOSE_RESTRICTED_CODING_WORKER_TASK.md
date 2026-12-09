@@ -135,3 +135,16 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Implemented: changed the proxy readiness polling loop variable from `attempt` to `_` in `.github/workflows/goose-restricted-coding-worker-pilot.yml` (commit `fdd403a18bcfe241b09eeb26c94fdafc8bc556ba`). This is a lint-only change; retry count and timeout behavior are unchanged.
 - Verification: static read-back only so far; preflight rerun pending. Do not report actionlint PASS until the new run log confirms it.
 - Status: **REGISTERED / IMPLEMENTED / RUNTIME PREFLIGHT PENDING / GOOSE PILOT BLOCKED**.
+
+
+## 12. Proxy runtime and execution-boundary audit — registered before implementation (2026-12-09)
+- Branch: `fix/goose-proxy-runtime-audit`; base main SHA: `9d4c23c3199135c53a2187059afdd5b914958d32`.
+- Preflight evidence: Run #3 `48320250926` SUCCESS; Python 19/19, Node validator 6 assertions, credential placement PASS, secret-free workflow PASS, actionlint PASS. This is not live proxy/provider evidence.
+- Source finding: the current workflow cleanup nests proxy termination inside the container-ID condition. Split container cleanup and proxy PID cleanup into independent guarded blocks.
+- Goose v1.62.0 documentation describes `--container` as running configured extensions inside the specified container; Goose CLI/provider remains on the host. Thus localhost provider traffic should reach the host loopback proxy, while the MCP server is confined to the no-network container. This is documentation-backed architecture, not runtime proof.
+- Custom provider JSON supports OpenAI-compatible API endpoint URLs and environment-selected API keys; actual Goose v1.62.0 compatibility remains untested.
+- Planned implementation: add offline HTTP-handler runtime tests using a fake upstream only; do not send a Groq request or use the Actions Groq secret. Test loopback health, dummy-token rejection/acceptance, exact route/model allowlist, request-size limits, fixed upstream host/path, auth header substitution, JSON forwarding, SSE streaming forwarding, response status/body and no request logging.
+- Planned workflow validation: run the secret-free preflight only after implementation is committed to this feature branch. Do not dispatch the Goose worker pilot.
+- Security review must also inspect process environment separation, Goose host/container process boundary, proxy bind address, cleanup on all exit paths, and logs/output redaction.
+- **Authorization boundary:** user approved continuation of security audit only. No live Groq API request, no Goose task dispatch, no PR merge, no new credential, no paid service, no deployment/publishing.
+- **Status: REGISTERED / IMPLEMENTATION PENDING / RUNTIME TESTS NOT RUN / GOOSE PILOT BLOCKED.**
