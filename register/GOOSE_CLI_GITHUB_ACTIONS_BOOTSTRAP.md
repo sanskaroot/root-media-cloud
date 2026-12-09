@@ -511,3 +511,11 @@ Disable or revise only this new workflow on the feature branch if the check fail
 - Three changed files: Groq smoke-test workflow and both registers. GitHub initially reported mergeable=false at creation; no merge attempted.
 - No workflow dispatch. Runtime / Cloudflare diagnosis remains NOT VERIFIED.
 - **Status: DRAFT PR CREATED / MERGE NOT AUTHORIZED / WORKFLOW NOT DISPATCHED.**
+
+
+### PR #25 code-review correction
+- Review found that initial diagnostics printed any four-digit generic edge code, whereas registered scope specified a Boolean Cloudflare 1010 detection only.
+- Corrected workflow to emit only `Cloudflare 1010 pattern detected: true/false`; no arbitrary edge-code number is logged.
+- Correction commit: `0ed7aebfff9695c226eb6b336207f16d78ef6084`; workflow blob SHA: `f2d52ad5ac821c72d7dc242d1a776c9ef9f66978`.
+- Project register records the correction. PR #25 head advanced; re-check metadata/diff before any merge decision.
+- No YAML/actionlint/full runtime validation and no GitHub Actions workflow dispatch. No secret or project settings changed.
