@@ -965,3 +965,17 @@ Priorities:
 - Implementation/tests/PR: PENDING.
 - Runtime / Cloudflare diagnosis: NOT VERIFIED.
 - **No merge or workflow run is authorized by this registration.**
+
+
+### Phase 2E implementation result — Cloudflare/User-Agent diagnostic patch
+- Workflow implementation commit: `273bed89091b1c850ca9c444d34337cb6f9bbd3d`.
+- Workflow blob SHA: `330d25eba87d08b62633d1c6220431bc46f9760b`.
+- Added explicit `User-Agent: root-media-cloud-smoke-test/1.0` and `Accept: application/json` to the existing urllib request.
+- HTTPError handling now reports a sanitized Server header, CF-Ray header presence, and only an exact generic `error code: NNNN` match (numeric code only); raw response body remains suppressed.
+- Existing 65,536-byte body cap, secret handling, fixed endpoint/model/prompt, manual-only trigger and execution boundaries preserved.
+- Synthetic exact-pattern tests: PASS (1010, other four-digit code, arbitrary text, JSON-shaped text, empty body); invalid UTF-8 handling checked.
+- Representative embedded Python syntax check: PASS. GitHub branch read-back and structural assertions: PASS (User-Agent, Accept, Server/CF-Ray metadata, exact pattern, no raw body print, workflow_dispatch, contents: read, fixed model).
+- Full workflow YAML parser/actionlint: NOT RUN. Full embedded Python script compilation: NOT RUN. GitHub Actions runtime / Groq API: NOT RUN; no dispatch.
+- Security: no secret value read/changed/printed; no new credentials, project/limit changes, billing, Goose task, artifacts, deployment or publishing.
+- **STATUS: IMPLEMENTED / LIMITED SYNTHETIC CHECKS PASS / FULL YAML AND RUNTIME NOT VERIFIED.**
+- PR creation: pending; merge and workflow dispatch require separate approval.
