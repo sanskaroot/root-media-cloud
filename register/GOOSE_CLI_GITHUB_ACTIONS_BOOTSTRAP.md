@@ -341,3 +341,36 @@ Disable or revise only this new workflow on the feature branch if the check fail
 - Draft PR: https://github.com/sanskaroot/root-media-cloud/pull/23 (PR #23), OPEN / DRAFT / UNMERGED; branch feature/groq-403-safe-error-diagnostics → main. PR head at creation: e72220a71fe59f089f1d070baffd0444d2e94681. No merge or workflow dispatch was performed.
 
 - PR #23 was verified OPEN / DRAFT / UNMERGED after creation; later commits on this feature branch are register-only cross-reference updates. No merge or workflow dispatch was performed.
+
+
+## 10. Groq 403 safe diagnostics — PR #23 merge and closure (2026-12-09)
+
+### REGISTERED / IMPLEMENTED
+- PR #23: https://github.com/sanskaroot/root-media-cloud/pull/23 — CLOSED / MERGED after explicit user approval.
+- Squash merge commit on `main`: `2dc8657c5a662413f6ad005119ad330b5e6639b4`.
+- Merged PR head: `9965d521dde4053a945ed74855f0494ad705cfe5`.
+- Both project register and this task register were updated before implementation on the feature branch; this closure record corrects the prior draft/unmerged status and records final evidence.
+
+### TEST EVIDENCE
+- Embedded Python syntax: PASS.
+- Synthetic redaction and bounded-output checks: PASS.
+- YAML parse and workflow structural checks: PASS.
+- GitHub PR check-runs: none configured/reported; actionlint NOT RUN.
+- Main-branch read-back: workflow and both register files fetched after merge.
+- Workflow runtime / Groq API: NOT RUN after diagnostics update. No actual 403 code has yet been observed.
+
+### SECURITY & EXECUTION-BOUNDARY EVIDENCE
+- Only HTTP status, allowlisted `error.code`, `error.type`, and sanitized `error.message` (maximum 240 characters) are printed.
+- Raw response body, request headers, Authorization, API key, environment values and arbitrary response fields are not logged.
+- Manual `workflow_dispatch` remains the only trigger; `contents: read`; fixed endpoint/model/prompt; bounded timeout and concurrency.
+- No secret changes, new credentials, paid billing, Goose task, deployment or publishing.
+
+### SHA
+- PR merge commit: `2dc8657c5a662413f6ad005119ad330b5e6639b4`.
+- PR head: `9965d521dde4053a945ed74855f0494ad705cfe5`.
+- Project register closure commit: `4c841a01b0cd663af112db985ef8677f12383958`.
+- Task register closure commit: pending.
+
+### STATUS / BLOCKERS
+- **MERGED / IMPLEMENTED / STATIC CHECKS PASS / RUNTIME PENDING.**
+- Next gate: user manually dispatches the Groq Provider Smoke Test workflow; then inspect the allowlisted real error fields. No workflow dispatch was performed as part of this merge.
