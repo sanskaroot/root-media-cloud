@@ -668,3 +668,51 @@ Priorities:
 - Existing Goose CLI bootstrap remains independently **VERIFIED PASS** for install/version/help only: run 48154502601, head SHA 932cefa947bd10343e2bff9112211b32defdb0ae.
 - Provider connection, inference, agent execution, repository write access and deployment remain **NOT STARTED / NOT VERIFIED**.
 - Register-first approval recorded: user replied “Ok” to Groq as primary and Gemini as backup for the Root Media Cloud provider evaluation plan.
+
+
+## Phase 2A — Provider compatibility and free-tier research — 2026-12-09
+
+**Status: TECHNICAL RESEARCH VERIFIED / CREDENTIAL AND RUNTIME TEST PENDING.**
+
+### Pinned Goose v1.62.0 compatibility evidence
+- Inspected the exact `v1.62.0` source, not only the current main-branch docs.
+- Groq is a bundled declarative OpenAI-compatible provider at `crates/oi-kit-providers/src/declarative/definitions/groq.json`; it reads `GROQ_API_KEY` and uses `https://api.groq.com/openai/v1/chat/completions`.
+- The pinned Groq catalog includes `openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `qwen/qwen3.8-27b`, and `openai/gpt-oss-safeguard-20b`.
+- Google Gemini is a native provider in the pinned source (`crates/oi-kit-providers/src/google.rs` and `crates/goose/src/providers/google_def.rs`); it reads `GOOGLE_API_KEY` and defaults to `https://generativelanguage.googleapis.com`. Model discovery is fetched dynamically from Google's model endpoint.
+- Therefore neither provider requires custom Goose source-code integration. Reuse the existing provider implementations.
+
+### Primary recommendation — Groq
+- Recommended first model: `openai/gpt-oss-120b`.
+- Groq's official tool-use documentation explicitly lists this model as supporting local/remote tool use and built-in tools.
+- Groq's current Free Plan limits page lists this model at 30 RPM, 1,000 RPD, 8K TPM and 200K TPD. Limits are organization-level; exact account limits must still be checked in the user's Groq Console before test.
+- Free-plan figures are not Developer-plan figures. Do not enable billing or upgrade to Developer plan.
+
+### Backup recommendation — Google Gemini
+- Candidate: Gemini Flash model selected from the pinned Goose provider's live model catalogue; `gemini-2.5-flash` is listed as Free of charge on Google's current pricing page at research time.
+- Google's free-tier RPM/TPM/RPD quotas are account/project-specific and must be read from AI Studio; do not promise a fixed quota.
+- IMPORTANT DATA TERMS: Google states free-tier prompts and outputs may be used to improve its products. Never send confidential/private repository content, credentials, private assets or personal data through the free tier.
+
+### Bounded integration design (not yet implemented)
+1. First create a Groq provider connectivity smoke-test workflow that only validates a minimal, fixed, non-sensitive response; no Goose tools/extensions, no repository checkout beyond workflow source, no code changes, no agent task and no write token.
+2. Use a GitHub Actions repository secret named `GROQ_API_KEY` only after the user explicitly approves creating the key and storing that exact secret. Never expose it in logs, artifacts, workflow inputs, repository files or chat.
+3. Keep the workflow `workflow_dispatch` only, `permissions: contents: read`, concurrency 1, short timeout, fixed model and tiny token budget. Do not allow arbitrary prompts/model overrides.
+4. Provider smoke-test dispatch requires separate explicit user approval. A successful API response proves provider connectivity only.
+5. A separate harmless Goose agent task and a separate feature-branch repository-write pilot each require their own register entry and explicit approval.
+6. Gemini fallback remains unconfigured until Groq failure or a separately approved backup test; do not create both keys pre-emptively.
+
+### Security / cost / execution boundaries
+- No key or secret created, stored or configured; no API request, inference, Goose session or agent task executed.
+- No billing, payment method, upgrade, paid service, VM, private repository or production system touched.
+- Provider support is source-verified, but runtime connectivity and model tool-call behaviour in this specific workflow remain NOT VERIFIED.
+
+### Evidence sources
+- Goose v1.62.0 pinned source: `crates/oi-kit-providers/src/declarative/definitions/groq.json`; `crates/goose/src/providers/google_def.rs`; `crates/oi-kit-providers/src/google.rs`; `documentation/docs/getting-started/providers.md`.
+- Groq official free limits: https://console.groq.com/docs/rate-limits
+- Groq official tool-use model support: https://console.groq.com/docs/tool-use/overview
+- Google official pricing and free-tier data-use column: https://ai.google.dev/gemini-api/docs/pricing
+- Google AI Studio key management: https://aistudio.google.com/apikey
+
+### Gate / result
+- **RESEARCH PASS:** both providers are supported by the exact pinned Goose v1.62.0 source; Groq GPT-OSS 120B has documented tool-use support and visible Free Plan limits.
+- **NOT STARTED:** provider key, Actions secret, smoke-test workflow, inference, Goose agent task, repository-write access.
+- **Next approval needed:** create a Groq API key and add it to this public repository's GitHub Actions Secrets as `GROQ_API_KEY`, for the bounded smoke test only. No agent task or repository write permission is included.
