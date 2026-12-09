@@ -1195,3 +1195,13 @@ Priorities:
 - No manual workflow dispatch was executed by the GitHub connector (no dispatch action is available in this connection). User can manually dispatch the workflow from Actions after review; runtime remains pending.
 - No secret, Actions setting, credential, billing, deployment, publishing or Goose agent task changes.
 - **STATUS: MERGED / MAIN READ-BACK PENDING / STATIC ASSERTIONS PASS / RUNTIME NOT VERIFIED.**
+
+
+## Phase 2G/2H — Goose CLI Groq inference runtime verification — 2026-12-09
+- Manual workflow run #16: https://github.com/sanskaroot/root-media-cloud/actions/runs/48213460804 — COMPLETED / SUCCESS.
+- Run ID: `48213460804`; event: `workflow_dispatch`; branch: `main`; head SHA: `a20ca029361d4177dc074ac49ca2e168150ea82c`.
+- Job ID: `147995284069`; all five steps completed successfully, including HOME setup through `$GITHUB_ENV`, pinned Goose CLI v1.62.0 installation, and one bounded inference.
+- Runtime log evidence: Goose CLI exit code 0; expected marker present=true; `GOOSE_CLI_INFERENCE: PASS`.
+- Existing Actions secret was present (value masked); no key value was exposed. Goose used provider `groq`, model `openai/gpt-oss-120b`, one fixed harmless prompt, `--no-session`, empty extensions, one turn, 90-second timeout, telemetry disabled.
+- Execution boundary: no extensions/tools/MCP, no repository workspace/code task, no artifact, no repository write, no deployment or publishing. This proves Goose CLI provider inference only, not Goose coding/agent task execution.
+- **STATUS: GOOSE CLI + GROQ INFERENCE VERIFIED PASS. Agent task / repository coding access NOT TESTED and remains a separate approval gate.**
