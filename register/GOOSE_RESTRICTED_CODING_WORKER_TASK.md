@@ -81,7 +81,11 @@ Stop and report BLOCKED if Goose requires unrestricted shell to work, credential
 - Added a manual-only workflow with a read-only Goose job, single concurrency, pinned Goose v1.62.0, network-disabled/read-only Docker extension container, and a separate trusted PR job with write permissions.
 - Goose v1.62.0 official Docker documentation confirms `--container` runs configured extensions inside an existing container. The recipe explicitly lists only the restricted stdio extension; no built-in developer/shell/filesystem extension is enabled. The model key remains in the Goose host process for inference and is not passed to the extension container by the workflow; this still requires runtime negative verification.
 - Workflow and tests have NOT been run in GitHub Actions. No runtime security-boundary evidence yet. The GitHub write token is only declared in the separate trusted PR job by code inspection; runtime isolation is NOT VERIFIED.
+- Test inventory currently contains 13 Python test methods and 7 Node validator assertions; counts are code-inspected, NOT executed.
 - Repository coding by Goose, file writes by Goose, feature-branch PR creation: NOT TESTED.
+- Draft implementation PR: https://github.com/sanskaroot/root-media-cloud/pull/31
+- Current PR head SHA: `21dbf041275af70fbfa08ba3486792ecaa276836`; base `main` SHA: `6b5a69c214ffbe90b7f52040ed97ab5c3a9dfe1d`.
+- PR is draft and unmerged; no workflow dispatch or merge has been performed.
 - Dispatch: NOT AUTHORIZED by this task registration.
 - Merge: NOT AUTHORIZED.
 - **STATUS: PARTIAL IMPLEMENTATION / STATIC EVIDENCE ONLY / RUNTIME AND SECURITY NOT VERIFIED.**
