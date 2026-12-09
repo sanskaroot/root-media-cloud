@@ -858,3 +858,39 @@ Priorities:
 - PR: PENDING.
 - Runtime: NOT VERIFIED; user manually dispatches only after separate merge approval.
 - **No workflow run is authorized by this registration.**
+
+
+### Phase 2D implementation result — safe response-format diagnostics (2026-12-09)
+
+#### REGISTERED
+- Project register registration commit: `8d2ba49efd528f33d7fc49c0ee9fc72ee72ed13a`.
+- Task-register registration commit: `a01b9b3a62cf5dd684fb0da191803d191db74ddc`.
+- Register-first sequence completed before workflow implementation.
+
+#### IMPLEMENTED / INTEGRATED
+- Feature branch: `feature/groq-response-format-diagnostics`.
+- Updated only `.github/workflows/groq-provider-smoke-test.yml` in implementation.
+- HTTPError diagnostics now emit HTTP status, sanitized Content-Type, numeric Content-Length when valid, bytes read, oversized flag, UTF-8 parse status, JSON parse status, and allowlisted top-level/error key names.
+- Response content and arbitrary JSON values are never printed. Body read is capped at 65,537 bytes to detect a body larger than 65,536 bytes; oversized bodies are not decoded or parsed.
+- Fixed endpoint/model/prompt, output cap, timeout, manual-only trigger, contents: read, concurrency one and five-minute timeout remain unchanged.
+
+#### TEST EVIDENCE
+- Python parser logic AST/syntax validation: PASS.
+- Synthetic cases: nested Groq JSON error, HTML/non-JSON, malformed JSON, unexpected JSON shape, empty body, oversized body — all six exercised; structural metadata only returned.
+- GitHub read-back: workflow fetched from feature branch; blob SHA `55bf3f1e364277582e4651cd897cc2635c602c8a`.
+- Full workflow YAML parser / actionlint: NOT RUN.
+- GitHub Actions runtime / Groq request: NOT RUN. No dispatch performed.
+
+#### SECURITY & EXECUTION-BOUNDARY EVIDENCE
+- Only allowlisted response metadata and key names are printed; no response values/body text, arbitrary headers, request headers, Authorization, API key or environment values.
+- No secret mutation, key creation/rotation, model change, paid billing, Goose CLI/session/task, repository write permission in workflow, artifacts, deployment, publishing, private repository, BullRoot or RME access.
+- Manual workflow_dispatch remains the only trigger; user must manually dispatch only after separately approving merge.
+
+#### SHA / STATUS
+- Project register registration commit: `8d2ba49efd528f33d7fc49c0ee9fc72ee72ed13a`.
+- Task-register registration commit: `a01b9b3a62cf5dd684fb0da191803d191db74ddc`.
+- Workflow implementation commit: `f09a8eecd1d3e01db0090d304476a9bd0eb3cb3d`.
+- Workflow blob SHA: `55bf3f1e364277582e4651cd897cc2635c602c8a`.
+- Result-register commits: pending.
+- **STATUS: IMPLEMENTED / SYNTHETIC DIAGNOSTIC CASES PASS / YAML AND RUNTIME NOT VERIFIED.**
+- Next gate: open draft PR to main; do not merge or dispatch without separate user approval.
