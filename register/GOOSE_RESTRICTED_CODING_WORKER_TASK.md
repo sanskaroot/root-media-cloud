@@ -114,3 +114,11 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Status: **IMPLEMENTED ON PR BRANCH / STATIC REVIEW PENDING / RUNTIME NOT VERIFIED / PILOT NOT DISPATCHED**.
 
 - Follow-up static review found incorrectly double-escaped JavaScript validator patterns; corrected them in commit `b2e4ac40c48a4f4376752d7ee874dcafd88ebc75`. Existing Node test cases cover key-shaped values and URL rejection, but tests have not yet been executed. Proxy runtime, custom-provider endpoint compatibility, actionlint, and workflow canary remain unverified; do not dispatch Goose pilot.
+
+
+## Preflight test-harness corrections — 2026-12-09
+- Corrected the static credential-placement assertion to require the exact fixed dummy variable/value `GOOSE_PROXY_API_KEY`, not the nonexistent `GOOSE_API_KEY` name.
+- Replaced the self-matching grep secret scan with a source scan that constructs the forbidden token at runtime, so the checker does not match its own source text.
+- These are workflow-test corrections only; no secrets are referenced or used by this test workflow.
+- Runtime tests/actionlint remain pending; no workflow has been dispatched.
+- Status: **CORRECTED ON FEATURE BRANCH / PREFLIGHT NOT RUN / GOOSE PILOT BLOCKED**.
