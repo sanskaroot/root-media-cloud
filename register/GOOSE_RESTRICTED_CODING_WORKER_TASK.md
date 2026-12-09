@@ -328,3 +328,5 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Tests verify aliases resolve to the same brief and arbitrary names reject. Test commit `26e95706ccfe8e0ac98b15ccb63e4d0561a4b16f`.
 - Recipe explains alias behavior. Commit `446c106e4f7ef795c3eeba5b89dc75c2e61ae60a`.
 - Status: REGISTERED / IMPLEMENTED / PR PREFLIGHT PENDING.
+
+- Final pilot marker commit: `750c34410efc27930f2c6e837af08868e1aba444`; main-only marker trigger will launch one final corrected run after preflight and merge.
