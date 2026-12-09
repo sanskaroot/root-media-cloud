@@ -1445,3 +1445,5 @@ Priorities:
 - Reduced model response max_tokens from 2048 to 768 in custom provider and clean Goose environment. Existing max turns/timeout and safety isolation remain unchanged.
 - Commits: brief `0d23dcd976d7d5570afa476d316b51eeb948d7b3`; MCP `271e1e9429979a275ff80dae7da1ce7c8dee1753`; recipe `abe0cdb74667669067f67ffb55d76d2a38438cdd`; MCP tests `5e703a066de7b7db80748629cdaf4e763c3f7fbc`; token budget `7107808f68ada9dce0b00c9aae48962361388612`.
 - Status: COMPACT CONTEXT IMPLEMENTED / OFFLINE TESTS UPDATED / TOKEN BUDGET REDUCED / PR PREFLIGHT PENDING.
+
+- Compact-context pilot marker updated at commit `021b498abac025e3964ceb13d91d5cf758ed92b1`; it triggers only after merge to main via existing path + commit-title guard. No Goose run on PR event.
