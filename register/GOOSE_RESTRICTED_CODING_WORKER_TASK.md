@@ -375,3 +375,8 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - The launcher passes runner-installed `$HOME/.local/bin/goose` as `GOOSE_BIN` through the clean environment; `os.execve` uses that exact path. Preflight asserts both.
 - No secret-bearing Goose workflow run on PR event. No Groq request used for this patch.
 - Status: REGISTERED / IMPLEMENTED / PR PREFLIGHT PENDING / CORRECTED PILOT NOT YET ARMED.
+
+- Implementation now applied on latest-main reconciliation branch `fix/goose-cli-path-reconciled`: explicit `GOOSE_BIN="$HOME/.local/bin/goose"` is passed into the clean Goose launcher and `os.execve` uses `os.environ["GOOSE_BIN"]`; preflight asserts both handoff and use.
+- Readback checks: {"gooseBinEnv":true,"gooseExecve":true,"preflightChecksBin":true,"schemaWorkerPreserved":true}.
+- Production Brief Schema worker and the existing one-time trigger files were preserved from latest main.
+- Pending: branch preflight workflow run and PR review/merge. No corrected Goose pilot dispatched yet.
