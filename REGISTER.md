@@ -1575,3 +1575,11 @@ Priorities:
 - Success requires Goose task completion, same-process credential canary, fixed schema output artifact, independent validator PASS, and recorded SHA-256. If it fails, stop and diagnose before another retry.
 - No paid upgrade, new credentials, production render, private assets, deployment, publishing, or private repository access.
 - Status: PR #55 PREFLIGHT PASS / MERGED / ONE RETRY AUTHORIZED / GOOSE RERUN PENDING.
+
+
+## 2026-12-09 — Goose schema retry failure; deterministic implementation route
+- Bounded Goose Run #48341676645: offline MCP/validator tests, container setup, proxy startup and same-process credential canary passed; Groq returned HTTP 200 twice. Goose again failed before invoking the structured writer with `Failed to parse tool call arguments as JSON`; no schema output artifact was created and independent validator was skipped.
+- This confirms the remaining failure is in model-generated tool-call serialization, not Groq connectivity or the writer's structured-input implementation. Stop further blind Goose retries.
+- Preserve the fixed scope: create only `schemas/production_brief.schema.json`, Draft 2020-12, strict root/nested objects, specified fields/enums/ranges, no remote references or personal data.
+- Deterministic fallback: implement the exact registered schema directly on a feature branch, run the repository's independent validator and schema tests, then open a review PR. Goose remains a bounded orchestration experiment; no permissions or credentials are expanded.
+- Status: GOOSE RUN #4 FAILED AT TOOL-CALL PARSING / NO ARTIFACT / DETERMINISTIC SCHEMA IMPLEMENTATION REGISTERED BEFORE WORK.
