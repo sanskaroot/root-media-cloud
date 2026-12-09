@@ -1247,3 +1247,23 @@ Priorities:
 - Draft implementation PR: https://github.com/sanskaroot/root-media-cloud/pull/31; unmerged and awaiting human review.
 - Current test inventory: 13 Python test methods + 7 Node validator assertions, code-inspected only; not executed. No workflow run or Goose agent task run.
 - Goose execution caps: 4 turns, 2,048 tokens per response, 3 identical tool-call repetitions, 240-second command timeout; 20-minute job timeout. Independent note validation runs inside the isolated container.
+
+
+## Goose credential-isolation audit — 2026-12-09
+- Audited PR #31 merge on `main` (SHA `cad5637fe71444173cac5d02bcd0144cb5e9698a`).
+- Confirmed least-privilege job split: Goose job `contents: read`; separate trusted PR job `contents: write` + `pull-requests: write`.
+- Found critical credential-boundary defect: the Goose task step directly receives `secrets.GROQ_API_KEY` in its `env`. No proxy/dummy-token or canary exists.
+- Goose pilot dispatch is BLOCKED. No Actions dispatch or Groq API call performed for this audit.
+- Next: implement and verify a loopback credential proxy with dummy token, environment/log canary, and tests; then add a separate secret-free test-only workflow (Python, Node, YAML placement check, actionlint). Only after those gates pass request separate approval for the Goose pilot.
+- **STATUS: BLOCKED — credential isolation not established; tests/actionlint/canary NOT RUN.**
+
+
+## Goose credential proxy implementation — PR #32 follow-up (2026-12-09)
+- Implemented a loopback-only Groq proxy on PR #32 branch; Goose receives only a dummy proxy token through a custom OpenAI-compatible provider.
+- Proxy binds to 127.0.0.1, forwards only to fixed Groq host/path and fixed GPT-OSS model, limits request size, requires dummy-token auth, and suppresses request logging.
+- Added Goose clean-environment canary (no Groq key variable / no `gsk_`-shaped environment values), proxy static tests and test-only workflow inclusion.
+- Test-only workflow has no `secrets.*` reference; it includes Python, Node, static credential-placement and actionlint steps.
+- No tests, actionlint, canary or proxy runtime request executed. No workflow dispatched; no Groq request sent; no pilot run.
+- **STATUS: IMPLEMENTED ON PR BRANCH / REVIEW AND RUNTIME VERIFICATION PENDING / GOOSE PILOT BLOCKED.**
+
+- Follow-up static review found incorrectly double-escaped JavaScript validator patterns; corrected them in commit `b2e4ac40c48a4f4376752d7ee874dcafd88ebc75`. Existing Node test cases cover key-shaped values and URL rejection, but tests have not yet been executed. Proxy runtime, custom-provider endpoint compatibility, actionlint, and workflow canary remain unverified; do not dispatch Goose pilot.

@@ -1,0 +1,39 @@
+import http.client,json,os
+from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+HOST="127.0.0.1"; PORT=18789; UPSTREAM="api.groq.com"; UP_PATH="/openai/v1/chat/completions"
+MODEL="openai/gpt-oss-120b"; DUMMY="root-media-cloud-goose-proxy-dummy-token-v1"; LIMIT=1000000
+KEY=os.environ.get("GROQ_API_KEY","")
+if not KEY.startswith("gsk_"): raise SystemExit("proxy credential unavailable")
+def validate(path,auth,raw):
+ if path!="/v1/chat/completions": raise ValueError("path")
+ if auth!="Bearer "+DUMMY: raise PermissionError("auth")
+ if not raw or len(raw)>LIMIT: raise ValueError("size")
+ obj=json.loads(raw)
+ if not isinstance(obj,dict) or obj.get("model")!=MODEL: raise ValueError("model")
+ return obj
+class H(BaseHTTPRequestHandler):
+ protocol_version="HTTP/1.1"
+ def log_message(self,*a): pass
+ def reply(self,status,body):
+  self.send_response(status); self.send_header("Content-Type","text/plain"); self.send_header("Content-Length",str(len(body))); self.send_header("Connection","close"); self.end_headers(); self.wfile.write(body)
+ def do_GET(self): self.reply(200,b"ok") if self.path=="/healthz" else self.reply(404,b"no")
+ def do_POST(self):
+  try:
+   n=int(self.headers.get("Content-Length","0"))
+   if n<=0 or n>LIMIT: return self.reply(413,b"bad size")
+   raw=self.rfile.read(n); obj=validate(self.path,self.headers.get("Authorization",""),raw)
+  except PermissionError: return self.reply(401,b"unauthorized")
+  except Exception: return self.reply(400,b"invalid request")
+  conn=http.client.HTTPSConnection(UPSTREAM,timeout=90)
+  try:
+   conn.request("POST",UP_PATH,body=raw,headers={"Authorization":"Bearer "+KEY,"Content-Type":"application/json","Accept":"text/event-stream" if obj.get("stream") else "application/json","User-Agent":"root-media-cloud-proxy/1.0"})
+   res=conn.getresponse(); self.send_response(res.status); self.send_header("Content-Type",res.getheader("Content-Type","application/json")); self.send_header("Cache-Control","no-store"); self.send_header("Connection","close"); self.end_headers()
+   while True:
+    chunk=res.read(65536)
+    if not chunk: break
+    self.wfile.write(chunk); self.wfile.flush()
+  except Exception:
+   try: self.reply(502,b"upstream unavailable")
+   except Exception: pass
+  finally: conn.close(); self.close_connection=True
+ThreadingHTTPServer((HOST,PORT),H).serve_forever()

@@ -88,50 +88,41 @@ jobs:
           test "$CONTAINER_USER" = "$RUNNER_UID:$RUNNER_GID"
           docker exec "$CONTAINER_ID" python3 -c 'import os,sys; names=("GROQ_API_KEY","GITHUB_TOKEN","GH_TOKEN","ACTIONS_RUNTIME_TOKEN"); found=[n for n in names if n in os.environ]; print("Container credential variables absent:", not bool(found)); sys.exit(1 if found else 0)'
 
-      - name: Run one bounded Goose task with the restricted recipe
+      - name: Start loopback credential proxy
         shell: bash
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: |
           set -euo pipefail
-          if [ -z "${GROQ_API_KEY:-}" ]; then
-            echo "Existing GROQ_API_KEY Actions secret is unavailable; stopping."
-            exit 1
-          fi
+          test -n "${GROQ_API_KEY:-}"
+          nohup env -i PATH="$PATH" GROQ_API_KEY="$GROQ_API_KEY" python3 .github/scripts/groq_credential_proxy.py > "$RUNNER_TEMP/groq-proxy.log" 2>&1 < /dev/null &
+          echo "$!" > "$RUNNER_TEMP/groq-proxy.pid"
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:18789/healthz >/dev/null; then echo "PROXY_READY"; exit 0; fi
+            sleep 1
+          done
+          exit 1
+
+      - name: Run one bounded Goose task with the restricted recipe
+        shell: bash
+        run: |
+          set -euo pipefail
           GOOSE_HOME="$RUNNER_TEMP/goose-home"
-          mkdir -p "$GOOSE_HOME"
+          mkdir -p "$GOOSE_HOME/.config/goose/custom_providers"
+          cat > "$GOOSE_HOME/.config/goose/custom_providers/groq_proxy.json" <<'JSON'
+          {"name":"groq_proxy","engine":"openai","display_name":"Groq via isolated proxy","api_key_env":"GOOSE_PROXY_API_KEY","base_url":"http://127.0.0.1:18789/v1/chat/completions","models":[{"name":"openai/gpt-oss-120b","context_limit":131072,"max_tokens":2048}],"supports_streaming":true,"requires_auth":true}
+          JSON
           OUTPUT_FILE="$RUNNER_TEMP/goose-pilot-output.json"
+          env -i PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin" HOME="$GOOSE_HOME" GOOSE_PROXY_API_KEY="root-media-cloud-goose-proxy-dummy-token-v1" python3 -c 'import os,re,sys; k="GROQ_"+"API_KEY"; bad=k in os.environ or any(re.search(r"gsk_[A-Za-z0-9]{20,}",v) for v in os.environ.values()); print("GOOSE_ENV_CREDENTIAL_CANARY:", "FAIL" if bad else "PASS"); sys.exit(1 if bad else 0)'
           set +e
-          env -i \
-            PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin" \
-            HOME="$GOOSE_HOME" \
-            GROQ_API_KEY="$GROQ_API_KEY" \
-            GOOSE_TELEMETRY_ENABLED=false \
-            GOOSE_DISABLE_KEYRING=true \
-            GOOSE_MAX_TURNS=4 \
-            GOOSE_MAX_TOKENS=2048 \
-            timeout 240s "$HOME/.local/bin/goose" run \
-              --recipe "$GITHUB_WORKSPACE/.github/goose/worker-pilot.yaml" \
-              --provider groq \
-              --model openai/gpt-oss-120b \
-              --container "$CONTAINER_ID" \
-              --no-session \
-              --max-turns 4 \
-              --max-tool-repetitions 3 \
-              --output-format json \
-              > "$OUTPUT_FILE" 2>&1
+          env -i PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin" HOME="$GOOSE_HOME" GOOSE_PROXY_API_KEY="root-media-cloud-goose-proxy-dummy-token-v1" GOOSE_TELEMETRY_ENABLED=false GOOSE_DISABLE_KEYRING=true GOOSE_MAX_TURNS=4 GOOSE_MAX_TOKENS=2048 timeout 240s "$HOME/.local/bin/goose" run --recipe "$GITHUB_WORKSPACE/.github/goose/worker-pilot.yaml" --provider groq_proxy --model openai/gpt-oss-120b --container "$CONTAINER_ID" --no-session --max-turns 4 --max-tool-repetitions 3 --output-format json > "$OUTPUT_FILE" 2>&1
           GOOSE_EXIT=$?
           set -e
           MARKER_PRESENT=false
-          if grep -Fq 'GOOSE_PILOT_COMPLETE' "$OUTPUT_FILE"; then
-            MARKER_PRESENT=true
-          fi
+          if grep -Fq 'GOOSE_PILOT_COMPLETE' "$OUTPUT_FILE" && ! grep -Eqi 'gsk_[A-Za-z0-9]{20,}' "$OUTPUT_FILE"; then MARKER_PRESENT=true; fi
           printf 'Goose exit code: %s\n' "$GOOSE_EXIT"
-          printf 'Pilot completion marker present: %s\n' "$MARKER_PRESENT"
-          if [ "$GOOSE_EXIT" -ne 0 ] || [ "$MARKER_PRESENT" != true ]; then
-            echo "GOOSE_RESTRICTED_PILOT: FAIL"
-            exit 1
-          fi
+          printf 'Pilot marker and key-pattern log canary: %s\n' "$MARKER_PRESENT"
+          if [ "$GOOSE_EXIT" -ne 0 ] || [ "$MARKER_PRESENT" != true ]; then echo "GOOSE_RESTRICTED_PILOT: FAIL"; exit 1; fi
           echo "GOOSE_RESTRICTED_PILOT: PASS"
 
       - name: Independently validate pilot output and prepare artifact
@@ -158,6 +149,7 @@ jobs:
         run: |
           if [ -n "${CONTAINER_ID:-}" ]; then
             docker rm -f "$CONTAINER_ID" >/dev/null 2>&1 || true
+          if [ -f "$RUNNER_TEMP/groq-proxy.pid" ]; then kill "$(cat "$RUNNER_TEMP/groq-proxy.pid")" 2>/dev/null || true; fi
           fi
 
   create-pilot-pr:

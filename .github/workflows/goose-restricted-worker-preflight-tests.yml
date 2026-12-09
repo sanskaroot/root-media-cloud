@@ -1,0 +1,80 @@
+name: Goose Restricted Worker — Secret-Free Preflight Tests
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: goose-restricted-worker-preflight
+  cancel-in-progress: false
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+
+      - name: Run restricted MCP Python tests
+        run: |
+          set -euo pipefail
+          python -m py_compile .github/scripts/goose_restricted_mcp.py .github/scripts/groq_credential_proxy.py
+          python -m unittest discover -s tests -p 'test_groq_credential_proxy_static.py' -v
+          python -m unittest discover -s tests -p 'test_goose_restricted_mcp.py' -v
+
+      - name: Run trusted PR validator Node tests
+        run: |
+          set -euo pipefail
+          node --check .github/scripts/create_pilot_pr.js
+          node tests/test_goose_pilot_pr_validator.js
+
+      - name: Verify Goose credential placement (must fail closed)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path(".github/workflows/goose-restricted-coding-worker-pilot.yml")
+          s = p.read_text()
+          steps = re.split(r"(?m)^      - name: ", s)
+          goose = [x for x in steps if "Run one bounded Goose task" in x]
+          proxy = [x for x in steps if "credential proxy" in x.lower()]
+          if len(goose) != 1:
+              raise SystemExit("FAIL: Goose task step not uniquely identified")
+          if "GROQ_API_KEY" in goose[0] or "secrets.GROQ_API_KEY" in goose[0]:
+              raise SystemExit("FAIL: real Groq key is exposed to Goose step")
+          if len(proxy) != 1 or "GROQ_API_KEY" not in proxy[0]:
+              raise SystemExit("FAIL: exactly one explicit credential-proxy step is required")
+          if "GOOSE_API_KEY" not in goose[0]:
+              raise SystemExit("FAIL: Goose must receive only the dummy proxy token")
+          print("CREDENTIAL_PLACEMENT_STATIC_CHECK: PASS")
+          PY
+
+      - name: Verify this test workflow is secret-free
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -nE 'secrets\.' .github/workflows/goose-restricted-worker-preflight-tests.yml; then
+            echo "FAIL: secrets context reference found in test-only workflow"
+            exit 1
+          fi
+          echo "TEST_WORKFLOW_SECRET_FREE: PASS"
+
+      - name: Run actionlint
+        shell: bash
+        run: |
+          set -euo pipefail
+          go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.7

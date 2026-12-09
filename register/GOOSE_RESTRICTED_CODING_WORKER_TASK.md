@@ -94,3 +94,23 @@ Stop and report BLOCKED if Goose requires unrestricted shell to work, credential
 ## 8. Required report
 
 REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTION-BOUNDARY EVIDENCE; exact workflow run URL/ID; changed paths; PR URL; SHA; BLOCKERS. Mark GREEN only after actual runtime and security-boundary evidence.
+
+
+## 9. PR #31 merge audit — credential isolation BLOCKED (2026-12-09)
+- PR #31 merge SHA: `cad5637fe71444173cac5d02bcd0144cb5e9698a`.
+- Main read-back confirms `permissions: {}`; `goose-agent` has `contents: read`; separate `create-pilot-pr` job has `contents: write` and `pull-requests: write`.
+- **CRITICAL BLOCKER:** the Goose task step directly maps `GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}` into its environment. No credential proxy or dummy-token boundary is present in the current workflow.
+- Goose pilot MUST NOT be dispatched. Existing tests/workflow must not be run until the credential boundary is corrected and reviewed.
+- Python/Node tests, actionlint, static key-placement check and canary: NOT RUN.
+- Current status: **MERGED FOUNDATION / CREDENTIAL ISOLATION BLOCKED / RUNTIME NOT VERIFIED / PILOT NOT DISPATCHED**.
+
+
+## 10. Credential proxy implementation — PR #32 follow-up (2026-12-09)
+- Added `.github/scripts/groq_credential_proxy.py`: loopback-only listener at 127.0.0.1:18789; fixed Groq upstream host/path; fixed model allowlist; request-size cap; dummy-token authentication; suppressed request logging; upstream key loaded only by proxy process.
+- Goose provider configuration uses a custom OpenAI-compatible provider pointed at localhost and receives only `GOOSE_PROXY_API_KEY` with a non-Groq dummy token. Goose step no longer maps the Actions Groq secret directly.
+- Added a Goose clean-environment canary that checks absence of the Groq key variable and any `gsk_`-shaped values, and emits only PASS/FAIL.
+- Added static proxy policy tests and included them in the secret-free preflight workflow. Preflight includes Python/Node tests, key-placement check and actionlint.
+- **NOT VERIFIED:** tests not executed, actionlint not executed, proxy runtime/upstream request not tested, no env canary runtime result. Goose pilot remains BLOCKED pending review, test-only workflow PASS and separately approved canary run.
+- Status: **IMPLEMENTED ON PR BRANCH / STATIC REVIEW PENDING / RUNTIME NOT VERIFIED / PILOT NOT DISPATCHED**.
+
+- Follow-up static review found incorrectly double-escaped JavaScript validator patterns; corrected them in commit `b2e4ac40c48a4f4376752d7ee874dcafd88ebc75`. Existing Node test cases cover key-shaped values and URL rejection, but tests have not yet been executed. Proxy runtime, custom-provider endpoint compatibility, actionlint, and workflow canary remain unverified; do not dispatch Goose pilot.
