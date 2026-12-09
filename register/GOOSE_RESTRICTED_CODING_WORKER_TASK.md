@@ -289,3 +289,12 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Status: REGISTERED / IMPLEMENTED / OFFLINE TEST ADDED / PR PREFLIGHT PENDING.
 
 - One corrected-run marker update commit: `35ebc776c66972b1cacef2ba9c711885e42e7d7c`; only main-branch merge triggers the bounded pilot.
+
+## 26. Pilot context-size and Groq TPM budget (2026-12-09)
+- Run #48330412306 proxy markers: HTTP 200 twice then HTTP 429 four times; reasoning_content normalization appears successful.
+- Goose tool result: `context file exceeds size limit` because the append-heavy worker task register exceeds the MCP server's 32,000-byte cap.
+- Groq reports TPM limit 8,000, used 5,556, requested 5,902, retry-after about 26 seconds. Do not upgrade to Dev Tier or enable billing.
+- Replace full-doc context reads in the pilot with one concise, versioned synthetic-only pilot context brief under 4KB. Keep full master plan/task register in Git but do not inject the entire files into model context.
+- Reduce output token budget to 512–768 and cap to two model turns if Goose supports it while preserving required read/write/validate MCP calls.
+- Add tests for brief allowlist, size and tool inventory; update recipe. After preflight, run one corrected pilot only.
+- Status: ROOT CAUSE CONFIRMED / PROVIDER NORMALIZATION PASS / COMPACT CONTEXT FIX REGISTERED BEFORE IMPLEMENTATION.
