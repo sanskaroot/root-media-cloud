@@ -86,7 +86,7 @@ jobs:
               json_status = "not_checked"
               top_level_keys = []
               error_keys = []
-              cloudflare_error_code = "unavailable"
+              cloudflare_1010_detected = False
               if not oversized:
                   try:
                       decoded = raw_error.decode("utf-8")
@@ -97,8 +97,8 @@ jobs:
                   if utf8_status == "valid":
                       # Detect only the exact generic edge-error shape; never print body text.
                       edge_match = re.fullmatch(r"error code: ([0-9]{4})", decoded.strip())
-                      if edge_match:
-                          cloudflare_error_code = edge_match.group(1)
+                      if edge_match and edge_match.group(1) == "1010":
+                          cloudflare_1010_detected = True
                       try:
                           parsed = json.loads(decoded)
                           json_status = "valid"
@@ -126,7 +126,7 @@ jobs:
               print(f"Groq API HTTP status: {exc.code}")
               print(f"Response Server header (sanitized): {server_header}")
               print(f"Cloudflare CF-Ray header present: {str(cf_ray_present).lower()}")
-              print(f"Exact generic edge error code: {cloudflare_error_code}")
+              print(f"Cloudflare 1010 pattern detected: {str(cloudflare_1010_detected).lower()}")
               print(f"Groq response Content-Type: {content_type}")
               print(f"Groq response Content-Length: {content_length}")
               print(f"Groq response bytes read: {response_bytes}")
