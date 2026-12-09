@@ -812,3 +812,17 @@ Priorities:
 - **STATUS: IMPLEMENTED / STATIC CHECKS PASS / RUNTIME NOT VERIFIED.**
 
 - Draft PR opened: [#23 — Add safe Groq HTTP error diagnostics](https://github.com/sanskaroot/root-media-cloud/pull/23); branch feature/groq-403-safe-error-diagnostics → main; PR remains OPEN / DRAFT / UNMERGED. PR head at creation: e72220a71fe59f089f1d070baffd0444d2e94681.
+
+
+## Groq 403 safe diagnostics — PR #23 merged (2026-12-09)
+
+- PR: https://github.com/sanskaroot/root-media-cloud/pull/23 — CLOSED / MERGED after explicit user approval.
+- Squash merge commit on `main`: `2dc8657c5a662413f6ad005119ad330b5e6639b4`.
+- PR head merged: `9965d521dde4053a945ed74855f0494ad705cfe5`.
+- Workflow: `.github/workflows/groq-provider-smoke-test.yml`; now parses bounded Groq error JSON in memory and prints only allowlisted `error.code`, `error.type`, and sanitized `error.message` (max 240 chars), plus HTTP status. Raw body, request headers, Authorization and API key are not logged.
+- Read-back verification: workflow and both register files fetched from `main` after merge.
+- Static verification carried from PR: embedded Python syntax PASS; synthetic redaction/bounds test PASS; YAML parse/structural checks PASS.
+- CI/check-runs: none configured/reported for PR head; actionlint NOT RUN.
+- Runtime: NOT VERIFIED. No Groq request or workflow dispatch has been made after this change. User must manually dispatch the workflow to obtain the real 403 metadata.
+- Security/execution boundary: no secret mutation, credential creation, paid billing, Goose agent task, repository write token in workflow, deployment, or publishing.
+- Status: **MERGED / IMPLEMENTED / STATIC CHECKS PASS / RUNTIME PENDING**.
