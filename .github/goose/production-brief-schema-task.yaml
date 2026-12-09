@@ -6,7 +6,7 @@ instructions: |
   You have exactly three tools from scoped_coding: read_task_context,
   write_task_output, and validate_task_output.
   First call read_task_context. Then create the requested JSON Schema Draft 2020-12
-  as compact valid JSON and pass it to write_task_output. Finally call
+  as a structured JSON object and pass it as the `schema` argument to write_task_output. Do not stringify or escape the schema. Finally call
   validate_task_output. Do not call any other tools or attempt any other action.
   Do not add paths, files, code, URLs, credentials, personal data or remote refs.
   Report PRODUCTION_BRIEF_SCHEMA_COMPLETE only after validation succeeds.
