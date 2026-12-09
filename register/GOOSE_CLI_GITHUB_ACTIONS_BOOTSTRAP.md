@@ -490,3 +490,16 @@ Disable or revise only this new workflow on the feature branch if the check fail
 - Workflow patch/tests/PR: PENDING.
 - Runtime / Cloudflare diagnosis: NOT VERIFIED.
 - **Merge and workflow dispatch are NOT authorized by this registration.**
+
+
+### Phase 2E implementation result — Cloudflare/User-Agent diagnostic patch
+- Project register implementation-evidence commit: `7dca90f4144dc92474433fd34a22a66d1ddb3d52`.
+- Workflow implementation commit: `273bed89091b1c850ca9c444d34337cb6f9bbd3d`; blob SHA `330d25eba87d08b62633d1c6220431bc46f9760b`.
+- Request now includes explicit `User-Agent: root-media-cloud-smoke-test/1.0` and `Accept: application/json`.
+- HTTPError diagnostics expose only sanitized Server metadata, CF-Ray presence, and exact generic four-digit edge error code when matched. Raw body is never printed; bounded read remains unchanged.
+- Synthetic pattern tests: PASS (1010, alternate four-digit code, arbitrary text, JSON-shaped text, empty body); invalid UTF-8 branch checked. Representative Python syntax: PASS.
+- Feature-branch read-back and structural assertions: PASS. Full workflow YAML parser/actionlint and full embedded-script compilation: NOT RUN.
+- GitHub Actions / Groq runtime: NOT RUN. No workflow dispatched.
+- Security boundary: no API key read/changed/logged, no new credentials, project/limit changes, paid billing, Goose task, artifacts, deployment, publishing, private repo, BullRoot or RME access.
+- **STATUS: IMPLEMENTED / LIMITED SYNTHETIC CHECKS PASS / RUNTIME NOT VERIFIED.**
+- PR creation and review gate: pending; no merge or workflow dispatch authorized.
