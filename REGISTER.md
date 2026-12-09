@@ -781,3 +781,31 @@ Priorities:
 ### STATUS
 - REGISTERED — IMPLEMENTATION PENDING.
 - SHA and test evidence will be recorded after implementation and read-back verification.
+
+
+### Phase 2C implementation result — safe Groq error diagnostics
+- **IMPLEMENTED:** updated only .github/workflows/groq-provider-smoke-test.yml on feature/groq-403-safe-error-diagnostics.
+- On HTTPError, reads at most 65,536 response bytes in memory, parses JSON, and prints only HTTP status plus allowlisted error.code, error.type, and sanitized error.message.
+- Message sanitization removes control characters, redacts Bearer values, common Groq/API-key token prefixes and API-key/Authorization assignments, collapses whitespace, and caps output at 240 characters. Malformed/unexpected JSON falls back to a generic diagnostic message.
+- Raw response body, request headers, Authorization header, API key, environment values and arbitrary response fields are not printed or persisted.
+- Existing fixed endpoint/model/prompt, max_tokens 24, temperature 0, 20-second request timeout, workflow_dispatch-only trigger, contents: read, single concurrency slot and 5-minute timeout are preserved.
+
+### TEST EVIDENCE
+- GitHub read-back verified final workflow blob SHA 981d423accadb1fdb879f741b50db1a20b17f316.
+- Python syntax compilation of the embedded request/error-handling script: PASS.
+- Synthetic error-payload test: PASS; confirmed bearer/Groq/API-key-like values are redacted and message output is bounded.
+- YAML parse and structural assertions: PASS; manual-only workflow_dispatch, contents: read and five-minute job timeout confirmed.
+- actionlint: NOT RUN. GitHub Actions runtime: NOT RUN. Groq API request: NOT SENT. Actual 403 code/message: NOT YET KNOWN.
+
+### SECURITY & EXECUTION-BOUNDARY EVIDENCE
+- Workflow still has no checkout, no Goose CLI/session/task, no tools/extensions, no repository write permissions, no artifacts, no deployment and no publishing.
+- No secret was read, modified, printed or persisted. No new credential, paid service, billing or account change.
+- Workflow was not dispatched. PR merge remains separately gated by explicit user approval.
+
+### SHA / STATUS
+- Register-first project-register commit: 9a343964bce1fa8026b98a1e3ece297030d5aac9.
+- Workflow implementation commit: ce78ebeb138474c94418446b2707fcb8f9b38a27.
+- Regex hardening commit: ef18848c43bb0f33df91edcd68b0a1a5be1a1ad7.
+- Final workflow blob SHA: 981d423accadb1fdb879f741b50db1a20b17f316.
+- Task-register implementation/result update and PR number: pending.
+- **STATUS: IMPLEMENTED / STATIC CHECKS PASS / RUNTIME NOT VERIFIED.**
