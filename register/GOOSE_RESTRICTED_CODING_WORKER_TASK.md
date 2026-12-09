@@ -361,3 +361,5 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Workflow was generated with escaped `\${{ github.sha }}` text instead of the actual GitHub expression `${{ github.sha }}`. Remove literal backslashes before all `${{ ... }}` placeholders in this workflow.
 - Failure occurred before tests, proxy startup or Groq request; no credential was used.
 - Status: REGISTERED / ROOT CAUSE CONFIRMED / FIX PENDING.
+
+- Corrected six GitHub expression placeholders in the schema worker workflow; commit `68401d7ed9b7ac04b819159917ffb36d9416db74`.
