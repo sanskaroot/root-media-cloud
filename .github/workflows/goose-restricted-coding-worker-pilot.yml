@@ -135,7 +135,22 @@ jobs:
           if grep -Fq 'GOOSE_PILOT_COMPLETE' "$OUTPUT_FILE" && ! grep -Eqi 'gsk_[A-Za-z0-9]{20,}' "$OUTPUT_FILE"; then MARKER_PRESENT=true; fi
           printf 'Goose exit code: %s\n' "$GOOSE_EXIT"
           printf 'Pilot marker and key-pattern log canary: %s\n' "$MARKER_PRESENT"
-          if [ "$GOOSE_EXIT" -ne 0 ] || [ "$MARKER_PRESENT" != true ]; then echo "GOOSE_RESTRICTED_PILOT: FAIL"; exit 1; fi
+          if [ "$GOOSE_EXIT" -ne 0 ] || [ "$MARKER_PRESENT" != true ]; then
+            echo "GOOSE_RESTRICTED_PILOT: FAIL"
+            echo "GOOSE_DIAGNOSTIC_BEGIN (bounded + redacted)"
+            python3 - "$OUTPUT_FILE" <<'PY'
+          import pathlib,re,sys
+          data=pathlib.Path(sys.argv[1]).read_text(errors="replace")
+          data=re.sub(r"gsk_[A-Za-z0-9]{8,}","[REDACTED_GROQ_TOKEN]",data)
+          data=re.sub(r"(?i)(authorization\s*[:=]\s*bearer\s+)[^\s\"']+",r"\1[REDACTED]",data)
+          print(data[-12000:])
+          PY
+            echo "GOOSE_DIAGNOSTIC_END"
+            echo "PROXY_LIFECYCLE_DIAGNOSTICS_BEGIN"
+            if [ -f "$RUNNER_TEMP/groq-proxy.log" ]; then tail -n 30 "$RUNNER_TEMP/groq-proxy.log"; fi
+            echo "PROXY_LIFECYCLE_DIAGNOSTICS_END"
+            exit 1
+          fi
           echo "GOOSE_RESTRICTED_PILOT: PASS"
 
       - name: Independently validate pilot output and prepare artifact
