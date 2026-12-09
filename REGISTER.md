@@ -809,3 +809,5 @@ Priorities:
 - Final workflow blob SHA: 981d423accadb1fdb879f741b50db1a20b17f316.
 - Task-register implementation/result update and PR number: pending.
 - **STATUS: IMPLEMENTED / STATIC CHECKS PASS / RUNTIME NOT VERIFIED.**
+
+- Draft PR opened: [#23 — Add safe Groq HTTP error diagnostics](https://github.com/sanskaroot/root-media-cloud/pull/23); branch feature/groq-403-safe-error-diagnostics → main; PR remains OPEN / DRAFT / UNMERGED. PR head at creation: e72220a71fe59f089f1d070baffd0444d2e94681.
