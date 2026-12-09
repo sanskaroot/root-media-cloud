@@ -1281,4 +1281,4 @@ Priorities:
 - Last secret-free preflight run `48289801342`: Python 19/19, Node 6 assertions, credential placement and secret-free checks PASS; actionlint failed only on ShellCheck `SC2034` for unused `attempt` in the proxy readiness loop.
 - Planned minimal change: rename the unused loop variable to `_`; retain 30 bounded readiness attempts and all security/credential behavior.
 - Next verification: rerun manual secret-free preflight; inspect actionlint and full job logs. Goose task dispatch remains prohibited until test gates pass and proxy/canary runtime security is separately proven.
-- **STATUS: REGISTERED / IMPLEMENTATION PENDING / GOOSE PILOT BLOCKED.**
+- **STATUS: REGISTERED / IMPLEMENTED / PREFLIGHT RERUN PENDING / GOOSE PILOT BLOCKED.**
