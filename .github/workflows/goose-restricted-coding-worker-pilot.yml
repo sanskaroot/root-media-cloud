@@ -75,9 +75,15 @@ jobs:
           printf 'CONTAINER_ID=%s\n' "$CONTAINER_ID" >> "$GITHUB_ENV"
           printf 'CLEAN_WORKSPACE=%s\n' "$CLEAN_WORKSPACE" >> "$GITHUB_ENV"
           printf 'Container image ID: %s\n' "$IMAGE_ID"
-          INSPECT="$(docker inspect --format '{{.HostConfig.NetworkMode}}|{{.HostConfig.ReadonlyRootfs}}|{{json .HostConfig.CapDrop}}|{{.Config.User}}' "$CONTAINER_ID")"
-          printf 'Container boundary: %s\n' "$INSPECT"
-          test "$INSPECT" = "none|true|[\\"ALL\\"]|$RUNNER_UID:$RUNNER_GID"
+          NETWORK_MODE="$(docker inspect --format '{{.HostConfig.NetworkMode}}' "$CONTAINER_ID")"
+          READONLY_ROOT="$(docker inspect --format '{{.HostConfig.ReadonlyRootfs}}' "$CONTAINER_ID")"
+          CAP_DROP="$(docker inspect --format '{{json .HostConfig.CapDrop}}' "$CONTAINER_ID")"
+          CONTAINER_USER="$(docker inspect --format '{{.Config.User}}' "$CONTAINER_ID")"
+          printf 'Container network=%s readonly_root=%s cap_drop=%s user=%s\n' "$NETWORK_MODE" "$READONLY_ROOT" "$CAP_DROP" "$CONTAINER_USER"
+          test "$NETWORK_MODE" = "none"
+          test "$READONLY_ROOT" = "true"
+          test "$CAP_DROP" = '["ALL"]'
+          test "$CONTAINER_USER" = "$RUNNER_UID:$RUNNER_GID"
           docker exec "$CONTAINER_ID" python3 -c 'import os,sys; names=("GROQ_API_KEY","GITHUB_TOKEN","GH_TOKEN","ACTIONS_RUNTIME_TOKEN"); found=[n for n in names if n in os.environ]; print("Container credential variables absent:", not bool(found)); sys.exit(1 if found else 0)'
 
       - name: Run one bounded Goose task with the restricted recipe
