@@ -6,7 +6,7 @@ from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = json.loads((ROOT / "schemas" / "script.schema.json").read_text(encoding="utf-8"))
-VALID = {
+VALID = json.loads(r'''{
     "schema_version": "1.0.0",
     "channel": "sanskar-root-kids",
     "title": "The Honest Rabbit",
@@ -63,7 +63,7 @@ VALID = {
         "notes": "Original script and planned assets are cleared for use."
     },
     "review_state": "draft"
-}
+}''')
 
 class ProductionScriptSchemaSamples(unittest.TestCase):
     @classmethod
