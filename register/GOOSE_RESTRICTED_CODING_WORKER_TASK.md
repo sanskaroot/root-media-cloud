@@ -330,3 +330,28 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Status: REGISTERED / IMPLEMENTED / PR PREFLIGHT PENDING.
 
 - Final pilot marker commit: `750c34410efc27930f2c6e837af08868e1aba444`; main-only marker trigger will launch one final corrected run after preflight and merge.
+
+## 32. Phase 2 — scoped coding worker and Production Brief schema task (2026-12-09)
+- Docs-only Goose pilot Run #48332096596: agent job PASS; same-process env canary PASS; network-disabled/read-only/no-capabilities/non-root extension container PASS; fixed note write and independent validation PASS; artifact uploaded and inspected. PR #43 open, unmerged.
+- New separate coding worker is required; do not broaden docs-only MCP into arbitrary file access.
+- First coding task is exactly one file: `schemas/production_brief.schema.json` (JSON Schema Draft 2020-12) covering channel, audience/age band, language, duration, topic, learning goal, tone, prohibited content, rights declaration and approval state.
+- Goose receives a task-specific MCP server with only read-task-context, write-exact-output-file-once and validate-output tools. No arbitrary paths, shell, subprocess, network, Git, GitHub token or private repositories.
+- Separate trusted validator downloads untrusted JSON artifact and validates structure/required fields/size/no remote refs/no credentials, computes SHA. No write token in validation job. PR opened manually through GitHub integration due workflow GITHUB_TOKEN POST /pulls 403.
+- Status: REGISTERED / DOCS PILOT GREEN / CODING WORKER IMPLEMENTATION PENDING.
+
+## 33. Scoped Goose coding worker v1 — Production Brief schema (2026-12-09)
+- Registered task brief `register/GOOSE_PRODUCTION_BRIEF_SCHEMA_TASK.md`.
+- Added separate MCP server with exactly 3 tools: fixed task context read, create-once write to `schemas/production_brief.schema.json`, fixed output validator. No arbitrary path argument, shell, subprocess, network, Git or environment access.
+- Added MCP tests and independent trusted artifact validator/tests.
+- Added recipe `.github/goose/production-brief-schema-task.yaml`.
+- Added worker workflow with manual trigger + one-time marker-path/main commit-title guard; agent job read-only permissions, real Groq key only in proxy-start, dummy token to Goose, pinned Docker image, network=none/read-only/CapDrop ALL/non-root, 1200 token cap, 240-second task timeout. Separate contents:read validator job, no write token or secrets.
+- Secret-free preflight workflow now compiles/tests new server and validator and runs actionlint.
+- Key commits: MCP `51ceb4ed063ab2c9dec6a8cc276f9cc73252c9e5`; tests `18e306c20b146961a8ff05950dd7f252def5c096`; independent validator `d215033310e5102fb2094f94d46e2059d11c2f95`; workflow `2c3be7805767be2a29c2e6363ead73f1813ee13d`; preflight `85c02bf7a72d9f4998404cbc4b6b01a28210dd4d`; marker `438ee19529a1a0c74a616d5209b73863027013d3`.
+- Status: REGISTERED / IMPLEMENTED / PR PREFLIGHT PENDING / GOOSE TASK NOT DISPATCHED.
+
+## 34. Schema validator test input type correction (2026-12-09)
+- PR #44 preflight Run #48333529901: scoped MCP tests passed; independent validator unit tests failed because `validate()` decoded bytes while tests passed str.
+- Adjust validator to accept bytes or str, normalizing to UTF-8 text and enforcing the same size cap. This is a test/validator interface fix only; no Goose run, Groq request or secret use occurred.
+- Status: REGISTERED / ROOT CAUSE CONFIRMED / FIX PENDING.
+
+- Validator now accepts bytes or str with the same checks; commit `c117d007043c8e4ea5ecb985aadc553b5211f8c8`.

@@ -32,10 +32,12 @@ jobs:
       - name: Run restricted MCP Python tests
         run: |
           set -euo pipefail
-          python -m py_compile .github/scripts/goose_restricted_mcp.py .github/scripts/groq_credential_proxy.py
+          python -m py_compile .github/scripts/goose_restricted_mcp.py .github/scripts/goose_scoped_coding_mcp.py .github/scripts/validate_production_brief_schema.py .github/scripts/groq_credential_proxy.py
           python -m unittest discover -s tests -p 'test_groq_credential_proxy_static.py' -v
           python -m unittest discover -s tests -p 'test_groq_credential_proxy_runtime.py' -v
           python -m unittest discover -s tests -p 'test_goose_restricted_mcp.py' -v
+          python -m unittest discover -s tests -p 'test_goose_scoped_coding_mcp.py' -v
+          python -m unittest discover -s tests -p 'test_production_brief_schema_validator.py' -v
 
       - name: Run trusted PR validator Node tests
         run: |
