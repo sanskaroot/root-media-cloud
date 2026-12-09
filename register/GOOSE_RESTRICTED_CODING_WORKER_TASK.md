@@ -382,3 +382,12 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Arm exactly one corrected documentation-only pilot via the existing marker path. Main push trigger remains path-filtered to `.github/goose/dispatch-first-pilot.once` and requires commit-title marker `[GOOSE-PILOT-ONCE]`.
 - Merge of marker PR will start the single run. No additional retry unless output is inspected and a new fix is registered.
 - Status: REGISTERED / FIX MERGED / PREFLIGHT GREEN / ONE CORRECTED PILOT ARMED / RUN PENDING.
+
+## 27. First successful Goose restricted documentation pilot (2026-12-09)
+- Run #48335329210: Goose agent job SUCCESS, exit 0, same-process env canary PASS, restricted pilot marker PASS.
+- MCP fixed-path note creation and independent in-container validation PASS.
+- Artifact SHA-256: `e571e6d3041bd92ceb95a0b569dbd24a169867940ed2d79439380102d5aa7706`.
+- Agent container verified network=none, read-only root, CapDrop ALL, non-root; no GitHub write token or shell tools exposed to Goose.
+- Trusted job created branch `goose/worker-pilot-48335329210-1` but GitHub returned 403 only on POST /pulls. No workflow permissions were expanded. Connected GitHub integration created PR #51 for human review.
+- Evidence is limited to one bounded documentation task; it does not prove general code-writing or full Production House capability.
+- Status: GOOSE DOC PILOT PASS / PR #51 OPEN / PRODUCTION HOUSE BUILD NOT STARTED.

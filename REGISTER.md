@@ -1527,3 +1527,14 @@ Priorities:
 - After marker PR's secret-free preflight passes, squash merge title must include `[GOOSE-PILOT-ONCE]` to satisfy the workflow guard and start one run.
 - No further retries after this run without inspecting output. No production render, private asset, publishing, deployment, paid service or new credential.
 - Status: FIX MERGED / PREFLIGHT GREEN / ONE CORRECTED PILOT ARMED VIA PR / GOOSE RUN NOT YET STARTED.
+
+## 2026-12-09 — First successful Goose restricted documentation pilot
+- Workflow run #48335329210: Goose agent job SUCCESS; trusted PR job FAILED only at GitHub POST /pulls with HTTP 403.
+- Goose exit code 0; `GOOSE_SAME_PROCESS_ENV_CANARY: PASS`; `GOOSE_RESTRICTED_PILOT: PASS`.
+- Fixed-output MCP write and independent in-container validation passed.
+- Output SHA-256: `e571e6d3041bd92ceb95a0b569dbd24a169867940ed2d79439380102d5aa7706`.
+- Workflow-created feature branch `goose/worker-pilot-48335329210-1`; connected GitHub integration opened PR #51: https://github.com/sanskaroot/root-media-cloud/pull/51.
+- Trusted workflow token successfully created the Git commit/ref but repository Actions setting rejected PR creation (HTTP 403). No permission scope was broadened; PR opened separately through connected GitHub integration.
+- Credential canary passed for Goose process; actual bounded Goose task executed successfully. Agent container remained network=none, read-only root, CapDrop ALL, non-root; Goose had only restricted MCP tools.
+- This is a documentation-only capability proof. It does not prove general repository coding, arbitrary tool access, or Production House completion.
+- Status: GOOSE DOCUMENTATION PILOT PASS / PR #51 OPEN FOR HUMAN REVIEW / PRODUCTION HOUSE BUILD NOT STARTED.
