@@ -1565,3 +1565,13 @@ Priorities:
 - Status: RUN DIAGNOSED / NO OUTPUT ARTIFACT / FIX REGISTERED BEFORE IMPLEMENTATION.
 
 - Structured-input correction implemented on this branch: `write_task_output` now accepts a structured `schema` object and serializes it inside the fixed-path MCP server; Goose recipe/task brief instructs object input; MCP regression test exercises the exact JSON-RPC tool-call shape. Commits: MCP `e119e2eb3199291fdbe2d4a8cf4c6871577503b2`, recipe `07df75544f8553f8854f23dbf99753fef33a1e1e`, test `74ab425accfe0a17ca3c5bee4e6ff8cacc2dd1ee`. Exact-branch secret-free preflight pending; no second Goose run yet.
+
+
+## 2026-12-09 — Structured schema writer fix merged; one bounded retry authorized
+- PR #55 merged after exact-head secret-free preflight Run #48341209875 completed SUCCESS.
+- Squash merge commit: `27da278bc1d03c734e25fb0e00d91b6f7ac27af3`.
+- Merged change: fixed MCP writer accepts a structured JSON object under `schema`, serializes it inside the trusted server, and retains fixed-path/create-once/validation controls; recipe and exact JSON-RPC regression test updated.
+- Authorize exactly one bounded retry of the Production Brief schema task using the existing one-time marker path and exact `[GOOSE-SCHEMA-ONCE]` commit-title guard. No broad push trigger or permission expansion.
+- Success requires Goose task completion, same-process credential canary, fixed schema output artifact, independent validator PASS, and recorded SHA-256. If it fails, stop and diagnose before another retry.
+- No paid upgrade, new credentials, production render, private assets, deployment, publishing, or private repository access.
+- Status: PR #55 PREFLIGHT PASS / MERGED / ONE RETRY AUTHORIZED / GOOSE RERUN PENDING.
