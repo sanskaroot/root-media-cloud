@@ -1575,3 +1575,20 @@ Priorities:
 - Success requires Goose task completion, same-process credential canary, fixed schema output artifact, independent validator PASS, and recorded SHA-256. If it fails, stop and diagnose before another retry.
 - No paid upgrade, new credentials, production render, private assets, deployment, publishing, or private repository access.
 - Status: PR #55 PREFLIGHT PASS / MERGED / ONE RETRY AUTHORIZED / GOOSE RERUN PENDING.
+
+
+## 2026-12-09 — Goose schema retry failure; deterministic implementation route
+- Bounded Goose Run #48341676645: offline MCP/validator tests, container setup, proxy startup and same-process credential canary passed; Groq returned HTTP 200 twice. Goose again failed before invoking the structured writer with `Failed to parse tool call arguments as JSON`; no schema output artifact was created and independent validator was skipped.
+- This confirms the remaining failure is in model-generated tool-call serialization, not Groq connectivity or the writer's structured-input implementation. Stop further blind Goose retries.
+- Preserve the fixed scope: create only `schemas/production_brief.schema.json`, Draft 2020-12, strict root/nested objects, specified fields/enums/ranges, no remote references or personal data.
+- Deterministic fallback: implement the exact registered schema directly on a feature branch, run the repository's independent validator and schema tests, then open a review PR. Goose remains a bounded orchestration experiment; no permissions or credentials are expanded.
+- Status: GOOSE RUN #4 FAILED AT TOOL-CALL PARSING / NO ARTIFACT / DETERMINISTIC SCHEMA IMPLEMENTATION REGISTERED BEFORE WORK.
+
+
+## 2026-12-09 — Production Brief schema validation gates added
+- Added a pinned JSON Schema validator dependency (`jsonschema==4.23.0`) to the existing secret-free `pull_request` preflight workflow; this workflow runs against PR head commits targeting main.
+- Added Draft 2020-12 `check_schema` plus one valid sample and invalid samples for missing required field, invalid enum, duration maximum, age maximum, missing rights declaration, extra root property, and extra nested audience/rights properties.
+- Schema validator is independent of the Goose writer and validates the checked-in schema file directly.
+- No `$ref` is used in the schema; root, audience and rights declaration objects explicitly reject additional properties.
+- Exact PR-head runtime evidence is still pending; do not merge until the workflow run for the current head SHA is inspected and passes.
+- Status: REGISTERED / TESTS + PR PREFLIGHT IMPLEMENTED / RUNTIME VERIFICATION PENDING.
