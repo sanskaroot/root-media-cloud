@@ -431,3 +431,32 @@ Disable or revise only this new workflow on the feature branch if the check fail
 - YAML parser/actionlint: NOT RUN. Workflow runtime/Groq request: NOT RUN.
 - No dispatch, merge, secret change, new credential, billing, Goose task, deployment or publishing.
 - **Status: DRAFT PR READY FOR REVIEW / MERGE NOT AUTHORIZED / RUNTIME NOT VERIFIED.**
+
+
+## 12. Phase 2D — PR #24 merge closure (2026-12-09)
+
+### REGISTERED / IMPLEMENTED
+- PR #24: https://github.com/sanskaroot/root-media-cloud/pull/24 — CLOSED / MERGED after explicit user approval.
+- Squash merge commit: `d055bf2dfaaca06a7d3eea32c838378fd987d852`.
+- Merged head SHA: `8aa180c163383834840d420ec9070e2898ea0c6c`.
+- Workflow and both registers were read back from `main`; workflow blob SHA `55bf3f1e364277582e4651cd897cc2635c602c8a`.
+- Project register closure commit: `f4ed9bdccc2095b97edd7a3c6c1fe94144e9db47`.
+
+### TEST EVIDENCE
+- Python parser logic syntax validation: PASS.
+- Six synthetic response-format cases: PASS.
+- Full YAML parser/actionlint: NOT RUN.
+- GitHub Actions runtime/Groq API: NOT RUN after merge.
+
+### SECURITY & EXECUTION-BOUNDARY EVIDENCE
+- Manual `workflow_dispatch` only; `contents: read`; bounded response read; no raw response content, API key, Authorization or unrestricted headers logged.
+- No secret modification, new credentials, key rotation, billing, Goose task, deployment or publishing.
+- Merge permission did not authorize a workflow run. No dispatch performed.
+
+### SHA / STATUS
+- PR #24 merge commit: `d055bf2dfaaca06a7d3eea32c838378fd987d852`.
+- Merged head: `8aa180c163383834840d420ec9070e2898ea0c6c`.
+- Project register closure commit: `f4ed9bdccc2095b97edd7a3c6c1fe94144e9db47`.
+- Task register closure commit: pending.
+- **STATUS: MERGED / IMPLEMENTED / SYNTHETIC TESTS PASS / YAML AND RUNTIME NOT VERIFIED.**
+- Next action requires user to manually dispatch the workflow; this task did not dispatch it.
