@@ -87,7 +87,7 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: |
           set -euo pipefail
-          test -n "\${GROQ_API_KEY:-}"
+          test -n "${GROQ_API_KEY:-}"
           nohup env -i PATH="$PATH" GROQ_API_KEY="$GROQ_API_KEY" python3 .github/scripts/groq_credential_proxy.py > "$RUNNER_TEMP/groq-proxy.log" 2>&1 < /dev/null &
           echo "$!" > "$RUNNER_TEMP/groq-proxy.pid"
           for _ in $(seq 1 30); do
@@ -161,7 +161,7 @@ jobs:
         if: always()
         shell: bash
         run: |
-          if [ -n "\${CONTAINER_ID:-}" ]; then docker rm -f "$CONTAINER_ID" >/dev/null 2>&1 || true; fi
+          if [ -n "${CONTAINER_ID:-}" ]; then docker rm -f "$CONTAINER_ID" >/dev/null 2>&1 || true; fi
           if [ -f "$RUNNER_TEMP/groq-proxy.pid" ]; then kill "$(cat "$RUNNER_TEMP/groq-proxy.pid")" 2>/dev/null || true; fi
 
   validate-artifact:
