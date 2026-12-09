@@ -987,3 +987,11 @@ Priorities:
 - PR contains three files: workflow and both registers. GitHub initially reported mergeable=false at creation; no merge attempted. Review PR checks/status before any future merge decision.
 - No workflow dispatch. Runtime / Cloudflare diagnosis remains NOT VERIFIED.
 - **Status: DRAFT PR CREATED / MERGE NOT AUTHORIZED / WORKFLOW NOT DISPATCHED.**
+
+
+### PR #25 code-review correction
+- Review identified a scope mismatch: initial diagnostic printed any four-digit generic edge code, while the registered acceptance scope called for reporting only Cloudflare 1010 detection.
+- Corrected workflow to emit only `Cloudflare 1010 pattern detected: true/false`; it no longer prints any arbitrary four-digit code.
+- Correction commit: `0ed7aebfff9695c226eb6b336207f16d78ef6084`; workflow blob SHA: `f2d52ad5ac821c72d7dc242d1a776c9ef9f66978`.
+- PR #25 head is updated by this feature-branch commit. Re-fetch PR metadata/diff before any merge decision.
+- Review status: code-scope mismatch corrected; no YAML/actionlint or full runtime validation. CI status checks absent. No workflow dispatch.
