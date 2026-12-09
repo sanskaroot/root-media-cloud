@@ -282,3 +282,8 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Add fake-upstream offline tests for field removal and preservation of all unrelated content. Never log prompts, bodies, headers or credentials.
 - After secret-free preflight passes, perform at most one corrected bounded pilot, then inspect. No blind retries.
 - Status: ROOT CAUSE CONFIRMED / GROQ REACHED / FIX REGISTERED BEFORE IMPLEMENTATION.
+
+- Implemented in `fix/groq-reasoning-content-compat`: proxy strips only message-level `reasoning_content` before upstream request serialization; preserves role, content, tool_calls and request options. Commit `f7f440f93b512f39c2eadf8e886606234286ab4f`.
+- Added offline runtime test for exact removal/preservation behavior. Commit `09ee45856457da06382f568bbe945264305c5419`.
+- Fresh secret-free preflight required; then one corrected documentation-only pilot may be triggered.
+- Status: REGISTERED / IMPLEMENTED / OFFLINE TEST ADDED / PR PREFLIGHT PENDING.
