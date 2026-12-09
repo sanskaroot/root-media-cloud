@@ -1,6 +1,10 @@
 name: Goose Restricted Coding Worker — Documentation Pilot
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - .github/goose/dispatch-first-pilot.once
   workflow_dispatch:
 
 permissions: {}
@@ -11,7 +15,7 @@ concurrency:
 
 jobs:
   goose-agent:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[GOOSE-PILOT-ONCE]'))
     name: Run bounded Goose pilot without GitHub write access
     runs-on: ubuntu-24.04
     timeout-minutes: 20
