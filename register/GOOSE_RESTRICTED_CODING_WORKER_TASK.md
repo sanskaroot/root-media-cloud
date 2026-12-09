@@ -240,3 +240,10 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Before any retry, add sanitized diagnostics: redact token-shaped strings and emit only a bounded Goose output tail; add payload-free proxy markers for upstream request-start and response status. Never log API key, Authorization header, prompt, request body or completion body.
 - No blind retries; the first attempt's provider/API usage is unknown. Keep pilot in FAILED / ROOT CAUSE UNKNOWN until logs identify the issue.
 - Status: FAILURE REGISTERED / SECURITY PRECHECKS PASS / DIAGNOSTIC FIX PENDING / RETRY HELD.
+
+## 22. Sanitized diagnostics for Goose pilot invocation failure (2026-12-09)
+- On `fix/goose-pilot-diagnostics`, added payload-free proxy markers for upstream request start, response status and exception class. No request/response bodies, key, Authorization header or prompt are logged.
+- Added failure-only bounded output diagnostics: max last 12,000 characters, redact gsk_-shaped tokens and Bearer values; print only the last 30 lines of proxy lifecycle log.
+- Secret-free PR preflight/actionlint pending. This change does not itself trigger the credential-bearing pilot.
+- First attempt's API request status remains UNKNOWN; no blind retry. If needed, authorize one separate diagnostics run after PR preflight passes.
+- Status: REGISTERED / IMPLEMENTED / PR PREFLIGHT PENDING / FIRST PILOT FAILED / ROOT CAUSE UNKNOWN.
