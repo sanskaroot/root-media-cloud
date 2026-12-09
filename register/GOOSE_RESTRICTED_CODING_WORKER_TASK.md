@@ -148,3 +148,16 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Security review must also inspect process environment separation, Goose host/container process boundary, proxy bind address, cleanup on all exit paths, and logs/output redaction.
 - **Authorization boundary:** user approved continuation of security audit only. No live Groq API request, no Goose task dispatch, no PR merge, no new credential, no paid service, no deployment/publishing.
 - **Status: REGISTERED / IMPLEMENTATION PENDING / RUNTIME TESTS NOT RUN / GOOSE PILOT BLOCKED.**
+
+
+## 13. Proxy runtime audit — implementation evidence (2026-12-09)
+- Corrected workflow cleanup: Docker container removal and proxy PID termination are independent guarded operations.
+- Proxy uses an injectable HTTPS transport symbol for offline testing and HTTPResponse.read1() when available to forward SSE chunks incrementally.
+- Added tests/test_groq_credential_proxy_runtime.py, exercising the actual HTTP handler on a local ephemeral loopback port with a fake HTTPS upstream.
+- Local test result: 7/7 PASS — health endpoint, dummy-token rejection, path rejection, model rejection, fixed upstream host/path and key substitution, JSON response forwarding, SSE chunk forwarding, and oversized Content-Length rejection.
+- No request was sent to api.groq.com; no real Groq key or GitHub Actions secret was used in the local test.
+- Updated the secret-free preflight workflow to run this runtime suite and require the canary to os.execve Goose in the same process with the exact environment that was checked.
+- Goose v1.62.0 docs state --container runs configured extensions inside the specified Docker container; Goose CLI remains on host. The extension container is --network none; the host CLI reaches the host-loopback proxy. This is architecture evidence from official documentation, not a live Goose execution.
+- NOT VERIFIED: GitHub preflight after these changes; actual Goose v1.62.0 custom-provider handshake through proxy; live proxy health/start/cleanup on hosted runner; live credential canary; real Groq response. No live Groq request has been made.
+- NOT AUTHORIZED / NOT DONE: Goose task dispatch, PR merge, deployment, publishing, paid services, new credentials.
+- Current status: IMPLEMENTED / LOCAL PROXY RUNTIME TESTS 7/7 PASS / GITHUB PREFLIGHT PENDING / GOOSE PILOT BLOCKED.
