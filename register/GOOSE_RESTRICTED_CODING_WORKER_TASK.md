@@ -389,3 +389,6 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Correct these to normal shell expansions before any schema-worker dispatch; then require secret-free preflight and actionlint.
 - No Groq request or secret-bearing worker run occurred during this audit.
 - Status: REGISTERED / BLOCKER FOUND / FIX PENDING.
+
+- Fix implemented on feature branch: Groq key presence check and container cleanup now use normal shell parameter expansion; verified no escaped dollar-brace shell expressions remain in the schema worker workflow. Workflow commit `7948a3c4e7dffff926b101d818b4496300e92f9e`.
+- Secret-free preflight pending; schema worker remains untriggered.
