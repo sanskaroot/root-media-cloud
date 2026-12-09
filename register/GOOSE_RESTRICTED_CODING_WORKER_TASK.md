@@ -330,3 +330,11 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Status: REGISTERED / IMPLEMENTED / PR PREFLIGHT PENDING.
 
 - Final pilot marker commit: `750c34410efc27930f2c6e837af08868e1aba444`; main-only marker trigger will launch one final corrected run after preflight and merge.
+
+## 32. Phase 2 — scoped coding worker and Production Brief schema task (2026-12-09)
+- Docs-only Goose pilot Run #48332096596: agent job PASS; same-process env canary PASS; network-disabled/read-only/no-capabilities/non-root extension container PASS; fixed note write and independent validation PASS; artifact uploaded and inspected. PR #43 open, unmerged.
+- New separate coding worker is required; do not broaden docs-only MCP into arbitrary file access.
+- First coding task is exactly one file: `schemas/production_brief.schema.json` (JSON Schema Draft 2020-12) covering channel, audience/age band, language, duration, topic, learning goal, tone, prohibited content, rights declaration and approval state.
+- Goose receives a task-specific MCP server with only read-task-context, write-exact-output-file-once and validate-output tools. No arbitrary paths, shell, subprocess, network, Git, GitHub token or private repositories.
+- Separate trusted validator downloads untrusted JSON artifact and validates structure/required fields/size/no remote refs/no credentials, computes SHA. No write token in validation job. PR opened manually through GitHub integration due workflow GITHUB_TOKEN POST /pulls 403.
+- Status: REGISTERED / DOCS PILOT GREEN / CODING WORKER IMPLEMENTATION PENDING.
