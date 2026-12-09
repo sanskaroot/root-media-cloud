@@ -305,3 +305,5 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Recipe updated to read one compact brief. Provider and clean Goose environment max output tokens reduced from 2048 to 768; max-turn/time/concurrency controls unchanged.
 - Commits: brief `0d23dcd976d7d5570afa476d316b51eeb948d7b3`; MCP `271e1e9429979a275ff80dae7da1ce7c8dee1753`; recipe `abe0cdb74667669067f67ffb55d76d2a38438cdd`; tests `5e703a066de7b7db80748629cdaf4e763c3f7fbc`; workflow `7107808f68ada9dce0b00c9aae48962361388612`.
 - Status: REGISTERED / IMPLEMENTED / OFFLINE TESTS UPDATED / SECRET-FREE PR PREFLIGHT PENDING.
+
+- Compact-context one-time pilot marker commit: `021b498abac025e3964ceb13d91d5cf758ed92b1`; only main-branch merge launches the corrected run.
