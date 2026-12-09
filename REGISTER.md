@@ -1429,3 +1429,13 @@ Priorities:
 - Status: PROVIDER ERROR NORMALIZATION IMPLEMENTED / OFFLINE TEST ADDED / PR PREFLIGHT PENDING / CORRECTED PILOT NOT YET RUN.
 
 - One corrected-run marker update is included on this branch at commit `35ebc776c66972b1cacef2ba9c711885e42e7d7c`; it will trigger only after merge to main and only through existing path + commit-title guard. No PR-event secrets.
+
+## 2026-12-09 — Goose pilot context-size and Groq TPM budget
+- Run #48330412306 confirms reasoning_content normalization worked: proxy lifecycle shows HTTP 200 twice, then HTTP 429 four times.
+- Goose output also shows restricted MCP tool error `context file exceeds size limit`; the task register has grown beyond the MCP 32,000-byte read cap.
+- Groq Free/On-Demand response reports TPM limit 8,000; used 5,556 and requested 5,902, retry-after ~26 seconds. Do not upgrade to paid/Dev tier.
+- Fix by providing a concise, versioned, synthetic-only pilot context brief (<4KB) as the sole allowlisted read. Do not pass the full master plan or append-heavy task register into model context. Keep full source docs in Git for human governance.
+- Reduce pilot inference budget: 2 model turns if compatible with the 3 required MCP calls, 512–768 max output tokens, one fixed task, one worker, existing 240s timeout. If 2 turns insufficient, tune only after evidence.
+- Add tests for the new allowlist, brief size, and tool inventory. Update recipe instructions to read one brief only.
+- After secret-free preflight passes, arm one corrected documentation-only run. No paid upgrade or further blind retry.
+- Status: PROVIDER FIELD NORMALIZATION PASS (2x HTTP 200) / CONTEXT SIZE + TPM ROOT CAUSE CONFIRMED / COMPACT CONTEXT FIX REGISTERED BEFORE IMPLEMENTATION.
