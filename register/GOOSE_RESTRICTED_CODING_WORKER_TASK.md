@@ -370,3 +370,5 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - First worker Run #48333851615 failed at checkout due literal backslashes before GitHub expression placeholders; fixed and merged.
 - Next action: update only dedicated marker file `.github/goose/dispatch-production-brief-schema.once` via a marker-title PR, then one bounded worker run on main. PR event itself remains secret-free.
 - Status: REGISTERED / PREFLIGHT GREEN / CHECKOUT FIX MERGED / ONE-TIME RUN PENDING.
+
+- One-time schema marker commit: `57be568424e1e42d5ef0e744f0f62860874450a9`; merge with marker title triggers one run on main.
