@@ -1453,3 +1453,5 @@ Priorities:
 - This is a test-fixture mismatch from the new single-file allowlist, not an MCP implementation/security failure. Correct the fixture to symlink the sole PILOT_BRIEF path, then rerun preflight.
 - Goose workflow was not triggered by the PR; no secret, Groq request or Goose task used.
 - Status: COMPACT CONTEXT IMPLEMENTED / PROXY TESTS PASS / MCP 12 PASS 1 FIXTURE ERROR / FIX REGISTERED BEFORE IMPLEMENTATION.
+
+- Fixed symlink test fixture to replace the sole PILOT_BRIEF file with a symlink and assert the allowlisted read rejects it. Commit `4802a8c5319c0b44c44c082d159ec7d2be0d073f`.
