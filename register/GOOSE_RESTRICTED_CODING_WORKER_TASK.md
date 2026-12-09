@@ -131,3 +131,7 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Planned change: replace the unused loop variable with `_`; preserve the 30-second bounded readiness poll and all credential/security behavior.
 - After change: rerun secret-free preflight and inspect exact logs. Do not dispatch Goose pilot unless actionlint and all checks pass, and credential proxy/canary runtime boundary is separately proven.
 - Status: **REGISTERED / IMPLEMENTATION PENDING / GOOSE PILOT BLOCKED**.
+
+- Implemented: changed the proxy readiness polling loop variable from `attempt` to `_` in `.github/workflows/goose-restricted-coding-worker-pilot.yml` (commit `fdd403a18bcfe241b09eeb26c94fdafc8bc556ba`). This is a lint-only change; retry count and timeout behavior are unchanged.
+- Verification: static read-back only so far; preflight rerun pending. Do not report actionlint PASS until the new run log confirms it.
+- Status: **REGISTERED / IMPLEMENTED / RUNTIME PREFLIGHT PENDING / GOOSE PILOT BLOCKED**.
