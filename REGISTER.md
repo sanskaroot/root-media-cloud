@@ -1282,3 +1282,14 @@ Priorities:
 - Planned minimal change: rename the unused loop variable to `_`; retain 30 bounded readiness attempts and all security/credential behavior.
 - Next verification: rerun manual secret-free preflight; inspect actionlint and full job logs. Goose task dispatch remains prohibited until test gates pass and proxy/canary runtime security is separately proven.
 - **STATUS: REGISTERED / IMPLEMENTED / PREFLIGHT RERUN PENDING / GOOSE PILOT BLOCKED.**
+
+
+## Goose proxy runtime and credential-boundary audit — 2026-12-09
+- PR #34 merged to main: `9d4c23c3199135c53a2187059afdd5b914958d32`; secret-free preflight Run #3 `48320250926` succeeded on main at that SHA.
+- Verified from the run logs: proxy policy Python tests 6/6; restricted MCP Python tests 13/13; Node PR-validator assertions 6/6; credential-placement static check PASS; secret-free test-workflow check PASS; actionlint PASS.
+- These results validate unit/static checks only. They do not prove a live proxy request, Goose provider connectivity, or runtime credential isolation.
+- Source audit found the cleanup step nests proxy termination inside the Docker-container condition. This can leave the proxy process running if container creation failed; fix cleanup as two independent guarded operations.
+- Official Goose CLI documentation states `--container` runs configured extensions inside the specified Docker container. The Goose CLI/model-provider process remains on the runner host; therefore its localhost custom-provider endpoint can reach the host-loopback proxy. The restricted MCP extension itself runs inside the network-disabled container. Source: https://github.com/aaif-goose/goose/blob/v1.62.0/documentation/docs/tutorials/goose-in-docker.md
+- Custom provider documentation confirms OpenAI-compatible custom providers accept a full API endpoint URL and an environment-selected API key. This supports the configured endpoint shape but does not replace an actual Goose compatibility test. Source: https://github.com/aaif-goose/goose/blob/v1.62.0/documentation/docs/getting-started/providers.md
+- Registered next task on `fix/goose-proxy-runtime-audit`: correct cleanup; add offline HTTP-handler runtime tests with a fake upstream (no Groq network call/key); validate health, dummy auth, fixed path/model, request limits, fixed upstream and streaming/non-streaming forwarding; inspect Goose host/container boundary and provider configuration.
+- **Current gate: PREFLIGHT VERIFIED PASS / PROXY RUNTIME TESTS NOT YET RUN / LIVE PROVIDER COMPATIBILITY NOT VERIFIED / CREDENTIAL CANARY ONLY STATIC-SOURCE REVIEW / GOOSE PILOT BLOCKED.**
