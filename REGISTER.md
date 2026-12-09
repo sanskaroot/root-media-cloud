@@ -1305,3 +1305,14 @@ Priorities:
 - Goose v1.62.0 documentation confirms --container applies to extensions; Goose CLI/provider remains on host. The provider's localhost request can reach the host-loopback proxy; the MCP extension runs in the no-network container. Documentation: https://github.com/aaif-goose/goose/blob/v1.62.0/documentation/docs/tutorials/goose-in-docker.md
 - Custom provider documentation supports a full OpenAI-compatible endpoint URL: https://github.com/aaif-goose/goose/blob/v1.62.0/documentation/docs/getting-started/providers.md. Actual CLI compatibility remains unverified until a controlled Goose inference test.
 - STATUS: IMPLEMENTED ON FEATURE BRANCH / LOCAL PROXY RUNTIME TESTS 7/7 PASS / GITHUB PREFLIGHT PENDING / LIVE GROQ REQUEST NOT MADE / GOOSE PILOT NOT DISPATCHED.
+
+
+### Workflow action supply-chain check — registered before implementation — 2026-12-09
+- Source audit found the Goose worker workflow still references checkout/upload-artifact/download-artifact through mutable v4 tags.
+- Verified current upstream v4 tag targets through the official actions repositories:
+  - actions/checkout v4: 11d5960a326750d5838078e36cf38b85af677262
+  - actions/upload-artifact v4: ea165f8d65b6e75b540449e92b4886f43607fa02
+  - actions/download-artifact v4: d3f86a106a0bac45b974a628896c90dbdf5c8093
+- Register the minimal hardening task: replace mutable major tags with these exact verified commit SHAs; no workflow behavior change intended.
+- Remaining supply-chain review item: python:3.12-slim is still a mutable Docker tag; pinning an image digest or explicitly accepting that risk is required before the Goose pilot.
+- Status: REGISTERED / ACTION PINNING IMPLEMENTATION PENDING / GOOSE PILOT BLOCKED.
