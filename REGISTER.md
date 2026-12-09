@@ -1379,3 +1379,10 @@ Priorities:
 - Implement sanitized failure diagnostics: redact any gsk_-shaped token before emitting only a bounded tail of Goose output; add payload-free proxy lifecycle markers for upstream request-start and response status, never log headers, body, key, prompt or completion.
 - Preserve cleanup and all existing isolation. Any subsequent run must be separately guarded and must not be mistaken for successful pilot unless same-process canary, provider handshake, task marker, artifact validation and PR creation pass.
 - Status: FIRST PILOT EXECUTED / GOOSE INVOCATION FAILED / ISOLATION PRECHECKS PASS / ROOT CAUSE UNKNOWN / RETRY HELD PENDING DIAGNOSTICS.
+
+## 2026-12-09 — Goose pilot failure diagnostics implemented
+- Added payload-free proxy markers: upstream request started, upstream response status, exception class only. No request/response body, Authorization header, key or prompt logged.
+- Added failure-only Goose output diagnostics: last 12,000 characters, token-shaped `gsk_` values redacted, Bearer credential values redacted; prints bounded proxy lifecycle markers.
+- Changes are on `fix/goose-pilot-diagnostics`; they do not trigger the credential-bearing pilot. Secret-free PR preflight and actionlint must pass first.
+- The first pilot's API request status remains UNKNOWN because the first attempt did not surface its captured output or proxy log. One diagnostic retry, if needed, is a separately guarded run; no automatic retries.
+- Status: DIAGNOSTIC FIX IMPLEMENTED / PR PREFLIGHT PENDING / FIRST PILOT FAILED / ROOT CAUSE UNKNOWN.
