@@ -1507,3 +1507,12 @@ Priorities:
 - Status: CHECKOUT EXPRESSION BUG DIAGNOSED / FIX REGISTERED BEFORE IMPLEMENTATION.
 
 - Removed literal backslashes before all six GitHub expression placeholders in the schema worker workflow; `ref`, secrets, run ID, and artifact paths now use actual `${{ ... }}` expressions. Commit `68401d7ed9b7ac04b819159917ffb36d9416db74`.
+
+## 2026-12-09 — Schema worker workflow expression fix merged; one-time run marker
+- PR #45 merged SHA `960cd4905d48c6c24161111637dc09d73d501fc8`.
+- PR #45 secret-free preflight Run #48334189094: SUCCESS; new scoped MCP tests, validator tests, credential placement, secret-free workflow and actionlint passed.
+- First schema worker Run #48333851615 failed before tests/proxy due invalid refspec; literal backslashes before GitHub expressions were removed.
+- Arm exactly one schema task run by updating dedicated marker file `.github/goose/dispatch-production-brief-schema.once` in a separate PR with commit title `[GOOSE-SCHEMA-ONCE]`. PR event remains secret-free; only main push to marker path triggers the worker.
+- Status: WORKER IMPLEMENTED / PREFLIGHT GREEN / CHECKOUT FIX MERGED / ONE-TIME RUN MARKER PENDING.
+
+- One-time schema run marker updated in feature branch at commit `57be568424e1e42d5ef0e744f0f62860874450a9`; it will trigger only after merge to main through marker-path + `[GOOSE-SCHEMA-ONCE]` commit-title guard.

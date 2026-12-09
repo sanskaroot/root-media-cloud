@@ -363,3 +363,12 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Status: REGISTERED / ROOT CAUSE CONFIRMED / FIX PENDING.
 
 - Corrected six GitHub expression placeholders in the schema worker workflow; commit `68401d7ed9b7ac04b819159917ffb36d9416db74`.
+
+## 36. Schema worker workflow expression fix and one-time run (2026-12-09)
+- PR #45 merged SHA `960cd4905d48c6c24161111637dc09d73d501fc8`.
+- PR #45 preflight Run #48334189094: SUCCESS, including new scoped MCP and validator tests, credential placement, secret-free workflow scan and actionlint.
+- First worker Run #48333851615 failed at checkout due literal backslashes before GitHub expression placeholders; fixed and merged.
+- Next action: update only dedicated marker file `.github/goose/dispatch-production-brief-schema.once` via a marker-title PR, then one bounded worker run on main. PR event itself remains secret-free.
+- Status: REGISTERED / PREFLIGHT GREEN / CHECKOUT FIX MERGED / ONE-TIME RUN PENDING.
+
+- One-time schema marker commit: `57be568424e1e42d5ef0e744f0f62860874450a9`; merge with marker title triggers one run on main.
