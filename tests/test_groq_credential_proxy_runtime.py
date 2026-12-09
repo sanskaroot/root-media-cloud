@@ -131,15 +131,15 @@ class ProxyRuntimeTests(unittest.TestCase):
     def test_oversized_request_is_rejected_before_upstream(self):
         with socket.create_connection(("127.0.0.1", self.server.server_address[1]), timeout=3) as client:
             client.sendall(
-                ("POST /v1/chat/completions HTTP/1.1\\r\\n"
-                 "Host: localhost\\r\\n"
-                 "Authorization: Bearer " + MODULE.DUMMY + "\\r\\n"
-                 "Content-Type: application/json\\r\\n"
-                 "Content-Length: " + str(MODULE.LIMIT + 1) + "\\r\\n"
-                 "Connection: close\\r\\n\\r\\n").encode("ascii")
+                ("POST /v1/chat/completions HTTP/1.1\r\n"
+                 "Host: localhost\r\n"
+                 "Authorization: Bearer " + MODULE.DUMMY + "\r\n"
+                 "Content-Type: application/json\r\n"
+                 "Content-Length: " + str(MODULE.LIMIT + 1) + "\r\n"
+                 "Connection: close\r\n\r\n").encode("ascii")
             )
             response = client.recv(4096)
-        self.assertIn(b"413", response.split(b"\\r\\n", 1)[0])
+        self.assertIn(b"413", response.split(b"\r\n", 1)[0])
         self.assertEqual(FakeHTTPSConnection.calls, [])
 
 if __name__ == "__main__":
