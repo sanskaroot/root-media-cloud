@@ -161,3 +161,14 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - NOT VERIFIED: GitHub preflight after these changes; actual Goose v1.62.0 custom-provider handshake through proxy; live proxy health/start/cleanup on hosted runner; live credential canary; real Groq response. No live Groq request has been made.
 - NOT AUTHORIZED / NOT DONE: Goose task dispatch, PR merge, deployment, publishing, paid services, new credentials.
 - Current status: IMPLEMENTED / LOCAL PROXY RUNTIME TESTS 7/7 PASS / GITHUB PREFLIGHT PENDING / GOOSE PILOT BLOCKED.
+
+
+## 14. Workflow action pinning — registered before implementation (2026-12-09)
+- Audit found mutable major-version tags in the Goose worker workflow: actions/checkout@v4, actions/upload-artifact@v4, actions/download-artifact@v4.
+- Verified current official v4 tag targets:
+  - checkout: 11d5960a326750d5838078e36cf38b85af677262
+  - upload-artifact: ea165f8d65b6e75b540449e92b4886f43607fa02
+  - download-artifact: d3f86a106a0bac45b974a628896c90dbdf5c8093
+- Implement only exact SHA pinning; preserve workflow behavior.
+- Separate remaining blocker: python:3.12-slim image is referenced by mutable tag. Before pilot, pin an official digest and verify its architecture/base or record a user-approved risk exception.
+- Status: REGISTERED / IMPLEMENTATION PENDING / GOOSE PILOT BLOCKED.
