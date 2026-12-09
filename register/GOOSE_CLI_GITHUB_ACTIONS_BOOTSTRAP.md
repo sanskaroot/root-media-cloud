@@ -420,3 +420,14 @@ Disable or revise only this new workflow on the feature branch if the check fail
 - Task register result commit: pending.
 - **Status: IMPLEMENTED / SYNTHETIC CASES PASS / YAML AND RUNTIME NOT VERIFIED.**
 - Draft PR and review: pending; merge and workflow dispatch require separate approval.
+
+
+### PR #24 review gate / final register evidence
+- Draft PR: https://github.com/sanskaroot/root-media-cloud/pull/24 — OPEN / DRAFT / UNMERGED; base `main`.
+- PR head SHA at creation: `9159f55f2049903314d42ccadd369444a6234ba4`; later register-only commits advance the branch head.
+- Project register PR-record commit: `b7ecd15c492d3ee4e54e88ff20baafdc4699e4a0`.
+- This task-register PR-record commit: pending.
+- PR read-back confirmed draft=true, merged=false, three changed files. Both registers and workflow fetched from the feature branch.
+- YAML parser/actionlint: NOT RUN. Workflow runtime/Groq request: NOT RUN.
+- No dispatch, merge, secret change, new credential, billing, Goose task, deployment or publishing.
+- **Status: DRAFT PR READY FOR REVIEW / MERGE NOT AUTHORIZED / RUNTIME NOT VERIFIED.**
