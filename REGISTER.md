@@ -1173,3 +1173,14 @@ Priorities:
 - REGISTERED on feature branch before implementation.
 - Workflow fix, static validation, PR creation: PENDING.
 - Merge and manual workflow dispatch: NOT AUTHORIZED.
+
+
+### Phase 2H implementation result — HOME context startup fix
+- Register-first commits on feature branch: project register `779d8a2c7886f719ca28944d53854e2bf996a128`; task register `c312204d6d7767df7a315d9c77e35ede08aa295a`.
+- Workflow fix commits: `104bfd7793291bb7615c0e2777e4aa7b281d522d` (remove job-level unsupported `runner.temp` expression and add setup step), followed by `f6e8fba5ae89453715dacd2a0cbe3c6e64e42a51` (correct newline escaping in the `GITHUB_ENV` write).
+- Final workflow blob SHA: `5b6cc25d2b620f406f0878bf1107b9b8c5be9f81`.
+- Final setup creates `$RUNNER_TEMP/goose-home` and writes `HOME=$RUNNER_TEMP/goose-home` to `$GITHUB_ENV`, making HOME available to every subsequent step in the job.
+- Full workflow scan: no remaining `runner.*` expressions. Static assertions PASS: job-level HOME expression absent; HOME persistence setup present; manual-only trigger; contents:read; no checkout; extensions disabled.
+- YAML parser/actionlint and execution-level shell validation: NOT RUN in this environment. GitHub Actions runtime: NOT RUN.
+- No secret/settings/API-key/billing changes, workflow dispatch, Goose agent task, artifacts, deployment, publishing, private repository, BullRoot or RME access.
+- **STATUS: IMPLEMENTED / LIMITED STATIC ASSERTIONS PASS / YAML-ACTIONLINT AND RUNTIME NOT VERIFIED / PR PENDING.**
