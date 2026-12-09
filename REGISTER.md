@@ -1429,3 +1429,29 @@ Priorities:
 - Status: PROVIDER ERROR NORMALIZATION IMPLEMENTED / OFFLINE TEST ADDED / PR PREFLIGHT PENDING / CORRECTED PILOT NOT YET RUN.
 
 - One corrected-run marker update is included on this branch at commit `35ebc776c66972b1cacef2ba9c711885e42e7d7c`; it will trigger only after merge to main and only through existing path + commit-title guard. No PR-event secrets.
+
+## 2026-12-09 — Goose pilot context-size and Groq TPM budget
+- Run #48330412306 confirms reasoning_content normalization worked: proxy lifecycle shows HTTP 200 twice, then HTTP 429 four times.
+- Goose output also shows restricted MCP tool error `context file exceeds size limit`; the task register has grown beyond the MCP 32,000-byte read cap.
+- Groq Free/On-Demand response reports TPM limit 8,000; used 5,556 and requested 5,902, retry-after ~26 seconds. Do not upgrade to paid/Dev tier.
+- Fix by providing a concise, versioned, synthetic-only pilot context brief (<4KB) as the sole allowlisted read. Do not pass the full master plan or append-heavy task register into model context. Keep full source docs in Git for human governance.
+- Reduce pilot inference budget: 2 model turns if compatible with the 3 required MCP calls, 512–768 max output tokens, one fixed task, one worker, existing 240s timeout. If 2 turns insufficient, tune only after evidence.
+- Add tests for the new allowlist, brief size, and tool inventory. Update recipe instructions to read one brief only.
+- After secret-free preflight passes, arm one corrected documentation-only run. No paid upgrade or further blind retry.
+- Status: PROVIDER FIELD NORMALIZATION PASS (2x HTTP 200) / CONTEXT SIZE + TPM ROOT CAUSE CONFIRMED / COMPACT CONTEXT FIX REGISTERED BEFORE IMPLEMENTATION.
+
+- Implemented compact context brief `register/GOOSE_DOCUMENTATION_PILOT_BRIEF.md` (<4KB), sole allowlisted read `PILOT_BRIEF`; full master plan and append-heavy task register remain in Git but are not injected into model context.
+- Updated MCP allowlist and tests to reject old `MASTER_PLAN`/`WORKER_TASK` names; recipe now reads only one brief.
+- Reduced model response max_tokens from 2048 to 768 in custom provider and clean Goose environment. Existing max turns/timeout and safety isolation remain unchanged.
+- Commits: brief `0d23dcd976d7d5570afa476d316b51eeb948d7b3`; MCP `271e1e9429979a275ff80dae7da1ce7c8dee1753`; recipe `abe0cdb74667669067f67ffb55d76d2a38438cdd`; MCP tests `5e703a066de7b7db80748629cdaf4e763c3f7fbc`; token budget `7107808f68ada9dce0b00c9aae48962361388612`.
+- Status: COMPACT CONTEXT IMPLEMENTED / OFFLINE TESTS UPDATED / TOKEN BUDGET REDUCED / PR PREFLIGHT PENDING.
+
+- Compact-context pilot marker updated at commit `021b498abac025e3964ceb13d91d5cf758ed92b1`; it triggers only after merge to main via existing path + commit-title guard. No Goose run on PR event.
+
+## 2026-12-09 — Compact-context PR preflight test fixture failure
+- Run #48330981068 on PR #41: proxy static/runtime suite passed (8/8), but restricted MCP suite failed one symlink test because its fixture still referenced the removed WORKER_TASK path.
+- This is a test-fixture mismatch from the new single-file allowlist, not an MCP implementation/security failure. Correct the fixture to symlink the sole PILOT_BRIEF path, then rerun preflight.
+- Goose workflow was not triggered by the PR; no secret, Groq request or Goose task used.
+- Status: COMPACT CONTEXT IMPLEMENTED / PROXY TESTS PASS / MCP 12 PASS 1 FIXTURE ERROR / FIX REGISTERED BEFORE IMPLEMENTATION.
+
+- Fixed symlink test fixture to replace the sole PILOT_BRIEF file with a symlink and assert the allowlisted read rejects it. Commit `4802a8c5319c0b44c44c082d159ec7d2be0d073f`.

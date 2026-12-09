@@ -114,7 +114,7 @@ jobs:
           GOOSE_HOME="$RUNNER_TEMP/goose-home"
           mkdir -p "$GOOSE_HOME/.config/goose/custom_providers"
           cat > "$GOOSE_HOME/.config/goose/custom_providers/groq_proxy.json" <<'JSON'
-          {"name":"groq_proxy","engine":"openai","display_name":"Groq via isolated proxy","api_key_env":"GOOSE_PROXY_API_KEY","base_url":"http://127.0.0.1:18789/v1/chat/completions","models":[{"name":"openai/gpt-oss-120b","context_limit":131072,"max_tokens":2048}],"supports_streaming":true,"requires_auth":true}
+          {"name":"groq_proxy","engine":"openai","display_name":"Groq via isolated proxy","api_key_env":"GOOSE_PROXY_API_KEY","base_url":"http://127.0.0.1:18789/v1/chat/completions","models":[{"name":"openai/gpt-oss-120b","context_limit":131072,"max_tokens":768}],"supports_streaming":true,"requires_auth":true}
           JSON
           OUTPUT_FILE="$RUNNER_TEMP/goose-pilot-output.json"
           set +e
@@ -125,7 +125,7 @@ jobs:
             GOOSE_TELEMETRY_ENABLED=false \
             GOOSE_DISABLE_KEYRING=true \
             GOOSE_MAX_TURNS=4 \
-            GOOSE_MAX_TOKENS=2048 \
+            GOOSE_MAX_TOKENS=768 \
             GOOSE_RECIPE_PATH="$GITHUB_WORKSPACE/.github/goose/worker-pilot.yaml" \
             GOOSE_CONTAINER_ID="$CONTAINER_ID" \
             GOOSE_BIN="$HOME/.local/bin/goose" \
