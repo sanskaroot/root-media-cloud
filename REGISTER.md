@@ -1406,3 +1406,8 @@ Priorities:
 - Fix: pass the absolute runner-installed binary path as explicit `GOOSE_BIN` in the sanitized environment and execute `os.execve(os.environ["GOOSE_BIN"], ...)`. Extend secret-free preflight static check to enforce this path handoff.
 - After preflight passes, trigger one corrected documentation-only pilot through the same marker-only main push guard. No blind retries beyond this corrected run.
 - Status: ROOT CAUSE CONFIRMED / NO GROQ REQUEST IN DIAGNOSTIC RETRY / FIX REGISTERED BEFORE IMPLEMENTATION.
+
+- Implemented executable-path fix: Goose runner binary path is passed explicitly as `GOOSE_BIN="$HOME/.local/bin/goose"` through the sanitized environment; launcher uses `os.environ["GOOSE_BIN"]`, independent of Goose config HOME. Workflow commit `fc312bb2149127faca1bba6a0f190a4ebe3fadc8`.
+- Added secret-free preflight assertion requiring both the explicit GOOSE_BIN handoff and execve use. Preflight commit `492fa0da123fdb7c176c8de3037cc701c7467f91`.
+- One corrected run remains after PR checks pass; marker update is included only to arm that single main-branch run. No auto retry loop.
+- Status: ROOT CAUSE FIX IMPLEMENTED / REGRESSION ASSERTION ADDED / PR PREFLIGHT PENDING / CORRECTED PILOT NOT YET RUN.
