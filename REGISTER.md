@@ -1520,3 +1520,10 @@ Priorities:
 - Exact behavior: launcher receives runner-installed `$HOME/.local/bin/goose` as `GOOSE_BIN`; clean-env Python canary then execs that exact path. Preflight enforces both handoff and use.
 - No Goose execution on PR event; no secrets or Groq request used by this patch.
 - Status: REGISTERED / IMPLEMENTED / PR PREFLIGHT PENDING / CORRECTED GOOSE RUN NOT YET ARMED.
+
+## 2026-12-09 — Arm one corrected Goose documentation-only pilot
+- PR #48 merged executable-path fix as `eaacf21a78cd03279cde8d7e27d9b8e5817c82a5`; PR #48 exact-head secret-free preflight Run #48334944088: SUCCESS (Python, Node validator, credential placement, secret-free scan, actionlint).
+- Arm exactly one corrected documentation-only Goose run by changing only the existing marker path. Main workflow push trigger is restricted to that path and the commit title marker `[GOOSE-PILOT-ONCE]`; no general push event.
+- After marker PR's secret-free preflight passes, squash merge title must include `[GOOSE-PILOT-ONCE]` to satisfy the workflow guard and start one run.
+- No further retries after this run without inspecting output. No production render, private asset, publishing, deployment, paid service or new credential.
+- Status: FIX MERGED / PREFLIGHT GREEN / ONE CORRECTED PILOT ARMED VIA PR / GOOSE RUN NOT YET STARTED.

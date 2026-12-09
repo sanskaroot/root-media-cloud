@@ -375,3 +375,10 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - The launcher passes runner-installed `$HOME/.local/bin/goose` as `GOOSE_BIN` through the clean environment; `os.execve` uses that exact path. Preflight asserts both.
 - No secret-bearing Goose workflow run on PR event. No Groq request used for this patch.
 - Status: REGISTERED / IMPLEMENTED / PR PREFLIGHT PENDING / CORRECTED PILOT NOT YET ARMED.
+
+## 26. One corrected Goose pilot armed after executable path fix (2026-12-09)
+- PR #48 merged SHA `eaacf21a78cd03279cde8d7e27d9b8e5817c82a5`.
+- Exact-head secret-free preflight Run #48334944088: SUCCESS; Python, Node, credential placement, secret-free workflow scan and actionlint passed.
+- Arm exactly one corrected documentation-only pilot via the existing marker path. Main push trigger remains path-filtered to `.github/goose/dispatch-first-pilot.once` and requires commit-title marker `[GOOSE-PILOT-ONCE]`.
+- Merge of marker PR will start the single run. No additional retry unless output is inspected and a new fix is registered.
+- Status: REGISTERED / FIX MERGED / PREFLIGHT GREEN / ONE CORRECTED PILOT ARMED / RUN PENDING.

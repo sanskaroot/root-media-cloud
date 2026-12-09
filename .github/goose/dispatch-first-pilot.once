@@ -10,3 +10,5 @@ Provider compatibility correction arm: strip Groq-unsupported reasoning_content 
 Compact context retry arm: sole PILOT_BRIEF context and 768 max output tokens; one bounded run after preflight.
 
 Final pilot arm: legacy context labels resolve only to the compact brief; one bounded documentation-only attempt after PR preflight.
+
+Corrected Goose CLI path run: one bounded documentation-only pilot, after PR #48 executable-path fix.
