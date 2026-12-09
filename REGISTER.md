@@ -935,3 +935,33 @@ Priorities:
 - Task register closure commit: pending.
 - **STATUS: MERGED / IMPLEMENTED / SYNTHETIC TESTS PASS / YAML AND RUNTIME NOT VERIFIED.**
 - Next gate: user manually dispatches the Groq Provider Smoke Test workflow; inspect its safe metadata. No dispatch was performed.
+
+
+## Phase 2E — Groq HTTP 403 Cloudflare/User-Agent diagnostic (2026-12-09)
+
+### REGISTERED BEFORE IMPLEMENTATION
+- User authorized a diagnostics-only patch on a feature branch and creation of a PR. This does not authorize PR merge or workflow dispatch.
+- Latest observed Groq smoke-test response: HTTP 403, Content-Type `text/plain; charset=UTF-8`, Content-Length 17, valid UTF-8, invalid JSON.
+- Claude proposed Cloudflare Error 1010 / browser-signature filtering because the workflow uses Python `urllib.request` without an explicit User-Agent. This is a strong hypothesis, NOT yet confirmed; the exact response body has not been inspected.
+- Actual workflow inspected on `main`: `.github/workflows/groq-provider-smoke-test.yml`; request is built with `urllib.request.Request` and only Authorization and Content-Type headers.
+
+### REGISTERED SCOPE
+- Feature branch: `feature/groq-cloudflare-1010-user-agent`; base: `main`.
+- Modify only the existing Groq smoke-test workflow and the two GitHub registers.
+- Add a stable, descriptive User-Agent: `root-media-cloud-smoke-test/1.0`.
+- On HTTPError, safely inspect only allowlisted response metadata: sanitized `Server` value and presence/absence of `CF-Ray`; detect whether the bounded response matches the exact generic pattern `error code: [0-9]{4}` after UTF-8 decoding/strip, and report only a Boolean plus parsed numeric code if it is exactly 1010. Never print raw response body.
+- Preserve existing response-size cap, no-body-logging policy, secret redaction, endpoint/model/prompt, output cap, timeouts, manual-only trigger, `contents: read`, concurrency and job timeout.
+- No secret changes, key creation/rotation, project/limit changes, paid billing, Goose tasks, artifacts, deployment, publishing, private repo access, BullRoot or RME access.
+
+### ACCEPTANCE / TEST PLAN
+1. Register both files before workflow implementation.
+2. Add explicit User-Agent and safe Cloudflare metadata/pattern diagnostics.
+3. Synthetic tests cover exact 1010 pattern, other error codes, arbitrary text, malformed UTF-8, empty and oversized bodies; assert raw body and secrets never appear in output.
+4. Validate embedded Python syntax and workflow YAML/structure where tooling permits; read back workflow and inspect diff.
+5. Open a draft PR to main and leave it unmerged. No workflow dispatch as part of this task.
+
+### CURRENT STATUS
+- Registration: IN PROGRESS.
+- Implementation/tests/PR: PENDING.
+- Runtime / Cloudflare diagnosis: NOT VERIFIED.
+- **No merge or workflow run is authorized by this registration.**
