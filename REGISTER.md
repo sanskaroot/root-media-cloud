@@ -1422,3 +1422,8 @@ Priorities:
 - Add offline fake-upstream tests proving reasoning_content is removed while other fields are preserved, plus requests without the field remain semantically unchanged.
 - Re-run secret-free preflight; then one bounded corrected pilot. Existing first response HTTP 200 means the API was reached; further retry can make additional requests. No more than one corrected run before inspect.
 - Status: PROVIDER REACHED / INITIAL HTTP 200 / FOLLOW-UP 400 ROOT CAUSE CONFIRMED / NORMALIZATION FIX REGISTERED BEFORE IMPLEMENTATION.
+
+- Implemented request normalization in proxy: only `reasoning_content` is removed from message dicts when present; all other message fields, tool_calls and request options are preserved. Proxy commit `f7f440f93b512f39c2eadf8e886606234286ab4f`.
+- Added offline runtime regression test proving field removal and preservation of role/content/tool_calls/temperature. Test commit `09ee45856457da06382f568bbe945264305c5419`.
+- Corrected runner executable path preflight assertion already passed on PR #39 Run #48329669284. This branch needs fresh secret-free preflight before one corrected pilot.
+- Status: PROVIDER ERROR NORMALIZATION IMPLEMENTED / OFFLINE TEST ADDED / PR PREFLIGHT PENDING / CORRECTED PILOT NOT YET RUN.
