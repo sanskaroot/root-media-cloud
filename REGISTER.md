@@ -1657,3 +1657,8 @@ Priorities:
 - Explicit exclusions: no asset binaries/storage service, upload/download, rendering, publishing, deployment, private repository access, new credentials, paid APIs/services, or changes to accepted benchmarks.
 - Rollback: close PR; leave main unchanged and retain this register entry.
 - Status: REGISTERED / IMPLEMENTATION NOT STARTED.
+
+- Implementation: added `schemas/asset_manifest.schema.json` (Draft 2020-12), a synthetic-only valid manifest plus 11 schema tests, and a dedicated test step in the existing secret-free PR preflight. Reused pinned `jsonschema==4.23.0`; no new dependency. The schema rejects unknown fields and fetchable URLs/filesystem paths in location references; only opaque asset references are permitted.
+- Consumer-level requirements still needed: enforce unique asset IDs within a manifest, resolve every Scene Plan asset reference against an approved manifest/version, and independently verify content hashes against bytes inside a future private asset pipeline. This metadata-only schema does not provide storage or prove that rights declarations are true.
+- Commits: register-first `0ee6e055b14242d0baeebe6746136e6c6765a3ff`; schema `aaaee01a141438edf88ecf3449999dbce70cc42e`; tests `e9a3b98dd867fdf06dfe89a85994b693b06ea2bb`; workflow `8e1903ef0ed3d9d2c40244ba196ba818d9de43b5`.
+- Status: REGISTERED / IMPLEMENTED / EXACT-BRANCH PREFLIGHT PENDING / NOT MERGED.
