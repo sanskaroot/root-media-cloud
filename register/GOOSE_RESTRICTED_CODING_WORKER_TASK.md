@@ -1,7 +1,7 @@
 # Goose Restricted Coding Worker — Task Register
 
 **Date:** 2026-12-09  
-**Status:** REGISTERED — implementation not started.  
+**Status:** REGISTERED — implementation partially committed; static/runtime verification and security proof pending.  
 **Repository:** `sanskaroot/root-media-cloud` only.  
 **Branch:** `feat/goose-restricted-coding-worker-foundation`  
 **Parent plan:** `register/SANSKAROOT_PRODUCTION_HOUSE_GOOSE_MASTER_PLAN.md`  
@@ -74,11 +74,17 @@ Stop and report BLOCKED if Goose requires unrestricted shell to work, credential
 
 - Goose CLI v1.62.0 installation/version/help: verified previously.
 - Goose CLI + Groq fixed harmless inference: GitHub Actions Run #16 succeeded; this proves inference only.
-- Repository coding, extension tool execution, restricted MCP, file writes, tests, branch creation and PR creation: NOT TESTED.
-- Security architecture: requirements registered; implementation and runtime evidence pending.
+- Implemented on the feature branch: fixed-path stdio MCP server; fixed context-file allowlist; exclusive creation of one fixed pilot Markdown file; deterministic content validation; no subprocess/network/Git/environment access in the MCP server.
+- Added Python tests for path traversal, symlinks, fixed path allowlist, file size, credential-like content, overwrite refusal, protocol/tool inventory, unknown tools, and absence of process/network/environment access.
+- Added a trusted Node-side artifact validator and separate PR creator. It validates the fixed output, rejects links/credential patterns and refuses to overwrite an existing main-branch target.
+- Added Node tests for valid output, credential/link rejection, missing headings, oversize files and symlink rejection.
+- Added a manual-only workflow with a read-only Goose job, single concurrency, pinned Goose v1.62.0, network-disabled/read-only Docker extension container, and a separate trusted PR job with write permissions.
+- Goose v1.62.0 official Docker documentation confirms `--container` runs configured extensions inside an existing container. The recipe explicitly lists only the restricted stdio extension; no built-in developer/shell/filesystem extension is enabled. The model key remains in the Goose host process for inference and is not passed to the extension container by the workflow; this still requires runtime negative verification.
+- Workflow and tests have NOT been run in GitHub Actions. No runtime security-boundary evidence yet. The GitHub write token is only declared in the separate trusted PR job by code inspection; runtime isolation is NOT VERIFIED.
+- Repository coding by Goose, file writes by Goose, feature-branch PR creation: NOT TESTED.
 - Dispatch: NOT AUTHORIZED by this task registration.
 - Merge: NOT AUTHORIZED.
-- **STATUS: REGISTERED / IMPLEMENTATION NOT STARTED / RUNTIME NOT VERIFIED.**
+- **STATUS: PARTIAL IMPLEMENTATION / STATIC EVIDENCE ONLY / RUNTIME AND SECURITY NOT VERIFIED.**
 
 ## 8. Required report
 
