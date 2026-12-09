@@ -18,11 +18,8 @@ class RestrictedMcpTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
         (self.root / "register").mkdir()
-        (self.root / "register" / "SANSKAROOT_PRODUCTION_HOUSE_GOOSE_MASTER_PLAN.md").write_text(
-            "# Master plan\n", encoding="utf-8"
-        )
-        (self.root / "register" / "GOOSE_RESTRICTED_CODING_WORKER_TASK.md").write_text(
-            "# Worker task\n", encoding="utf-8"
+        (self.root / "register" / "GOOSE_DOCUMENTATION_PILOT_BRIEF.md").write_text(
+            "# Compact pilot brief\n", encoding="utf-8"
         )
         self.patch_root = patch.object(mcp, "WORKSPACE_ROOT", self.root)
         self.patch_root.start()
@@ -32,11 +29,13 @@ class RestrictedMcpTests(unittest.TestCase):
         self.temp.cleanup()
 
     def test_only_named_context_files_are_readable(self):
-        self.assertEqual(mcp.read_context_file("MASTER_PLAN"), "# Master plan\n")
+        self.assertEqual(mcp.read_context_file("PILOT_BRIEF"), "# Compact pilot brief\n")
         with self.assertRaises(ValueError):
             mcp.read_context_file("../../etc/passwd")
         with self.assertRaises(ValueError):
-            mcp.read_context_file("REGISTER")
+            mcp.read_context_file("MASTER_PLAN")
+        with self.assertRaises(ValueError):
+            mcp.read_context_file("WORKER_TASK")
 
     def test_context_symlink_is_rejected(self):
         source = self.root / "register" / "SANSKAROOT_PRODUCTION_HOUSE_GOOSE_MASTER_PLAN.md"
