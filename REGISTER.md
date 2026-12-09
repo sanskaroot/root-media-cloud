@@ -904,3 +904,34 @@ Priorities:
 - PR read-back confirmed draft=true, merged=false, 3 changed files. Both register files and workflow fetched from feature branch.
 - No YAML parser/actionlint, workflow dispatch, or Groq runtime request performed.
 - **Status: DRAFT PR READY FOR USER REVIEW / MERGE NOT AUTHORIZED / RUNTIME NOT VERIFIED.**
+
+
+## Phase 2D closure — PR #24 merged (2026-12-09)
+
+### REGISTERED / IMPLEMENTED / INTEGRATED
+- User explicitly approved merging PR #24.
+- PR: https://github.com/sanskaroot/root-media-cloud/pull/24 — CLOSED / MERGED.
+- Squash merge commit: `d055bf2dfaaca06a7d3eea32c838378fd987d852`.
+- Merged head SHA: `8aa180c163383834840d420ec9070e2898ea0c6c`.
+- Feature branch: `feature/groq-response-format-diagnostics`.
+- Workflow `.github/workflows/groq-provider-smoke-test.yml` and both register updates are present on `main`; post-merge read-back confirmed workflow blob SHA `55bf3f1e364277582e4651cd897cc2635c602c8a`.
+
+### TEST EVIDENCE
+- Python parser logic syntax validation: PASS.
+- Six synthetic response-format cases: PASS.
+- Full YAML parser/actionlint: NOT RUN.
+- GitHub Actions runtime / Groq API: NOT RUN after merge.
+- No actual diagnostic metadata from a fresh run is available yet.
+
+### SECURITY & EXECUTION-BOUNDARY EVIDENCE
+- Workflow remains manual `workflow_dispatch` only, with `contents: read`, fixed endpoint/model/prompt, bounded response read and no raw response content logging.
+- No API key/secret change, key creation/rotation, paid billing, Goose agent task, deployment or publishing.
+- **Merge approval did not authorize workflow dispatch. No workflow run was started.**
+
+### SHA / STATUS
+- PR #24 merge commit: `d055bf2dfaaca06a7d3eea32c838378fd987d852`.
+- Merged PR head: `8aa180c163383834840d420ec9070e2898ea0c6c`.
+- Project register closure commit: pending.
+- Task register closure commit: pending.
+- **STATUS: MERGED / IMPLEMENTED / SYNTHETIC TESTS PASS / YAML AND RUNTIME NOT VERIFIED.**
+- Next gate: user manually dispatches the Groq Provider Smoke Test workflow; inspect its safe metadata. No dispatch was performed.
