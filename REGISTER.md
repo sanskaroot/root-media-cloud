@@ -1232,7 +1232,7 @@ Priorities:
 - Required tests include path traversal/symlink escape, forbidden paths, malformed inputs, file-size caps, command allowlist, subprocess environment sanitization, timeouts/output caps, secret/log redaction and main-unchanged verification.
 - Existing Goose CLI v1.62.0 + Groq inference Run #16 remains inference-only evidence; repository coding, restricted MCP and PR creation are NOT VERIFIED.
 - Registration commit for task specification: `8dbd98332dac2a5197a299fa0692f06fc6ba7338`.
-- **STATUS: REGISTERED / IMPLEMENTATION NOT STARTED / DISPATCH NOT AUTHORIZED / RUNTIME NOT VERIFIED.**
+- **Initial registration status:** REGISTERED / IMPLEMENTATION NOT STARTED / DISPATCH NOT AUTHORIZED / RUNTIME NOT VERIFIED. See the progress section below for current status.
 
 
 ### Goose worker foundation progress — 2026-12-09
