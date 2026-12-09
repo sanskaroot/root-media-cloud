@@ -2,3 +2,5 @@ One-time trigger marker for the scoped Goose Production Brief JSON Schema task.
 This marker does not authorize any other task or production action.
 
 Armed once for the bounded Production Brief Schema task; no repeat or other task is authorized.
+
+Retry 1: structured MCP schema-object writer fix merged as 27da278bc1d03c734e25fb0e00d91b6f7ac27af3. This is the single authorized retry; stop after this run.
