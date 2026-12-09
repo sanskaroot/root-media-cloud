@@ -1617,3 +1617,30 @@ Priorities:
 - Script contract includes ordered scene records, narration/dialogue, visual direction, on-screen text, SFX/music cues, rights declaration and review state. Scene numbering sequence/total-duration reconciliation and audience age_min <= age_max remain consumer-level cross-field checks and are not falsely claimed as schema-enforced.
 - Commits: register `2c5e3805ed555a4d181c169095005624427dcbee`; schema `42cad435a7fc5ea51a1f1dc11c81ce9a9b024283`; tests `3efe28235a5de4b0b7f2af7f5d57ceffa5e5da97` (fixture correction `004e5c34cdf7908ee7d048cf464a7c8cb07f5304`); workflow `64e374391fcc25946dc24d0ba3b6922107cb3a88`.
 - Status: REGISTERED / IMPLEMENTED / EXACT-BRANCH PREFLIGHT PENDING / NOT MERGED.
+
+
+## 2026-12-09 — Production Script Schema v1 verified and merged
+- PR #58 merged to main as `8ff388b27d324032e41c59b0bb8828cdba419b43`.
+- Exact PR-head preflight Run #48345533211 completed SUCCESS. Both Production Brief and Production Script schema sample suites passed; restricted MCP tests, trusted Node validator, credential placement, secret-free workflow scan and actionlint also passed.
+- Exact tested PR head: `c6335e9e9d4def4f39e3d783e4ebe92fd12b0b4f`.
+- No Goose execution, secret exposure, new permission, private asset, deployment, publishing or paid service.
+- Status: REGISTERED / IMPLEMENTED / EXACT-HEAD RUNTIME PREFLIGHT PASS / MERGED.
+
+## 2026-12-09 — Register Scene Plan / Shot Plan Schema v1
+- Objective: define the versioned production plan contract between approved Script and render-ready shot tasks.
+- Allowed paths: `schemas/scene_plan.schema.json`, `tests/test_scene_plan_schema_samples.py`, `.github/workflows/goose-restricted-worker-preflight-tests.yml`, `REGISTER.md`.
+- Required concepts: source script version and channel, canvas/render profile, ordered scenes and shots, per-shot duration, setting, composition, camera movement, character actions/expressions, visual assets as rights-tracked references (no binaries), on-screen text, narration/dialogue timing references, SFX/music cues, transition, and review state.
+- Strict Draft 2020-12; root and nested objects reject unknown properties; bounded arrays/strings/durations; no remote refs, executable code, or embedded assets.
+- Cross-field rules such as unique contiguous shot numbering, scene-duration sum, and shot references matching source-script scene IDs must be documented as consumer validation requirements if not expressible in JSON Schema.
+- Reuse pinned `jsonschema==4.23.0`; no new dependency. Add one valid sample and invalid cases for required fields, enums, duration bounds, unknown properties, missing rights metadata and invalid nested shot structure.
+- Security: synthetic sample only; no private script/assets, secrets, external service, paid API, production render, upload or publish.
+- Acceptance: exact-branch secret-free PR preflight passes all schema, unit, credential-boundary and actionlint checks; then review and merge only after evidence.
+- Rollback: close PR; main remains untouched.
+- Status: REGISTERED / IMPLEMENTATION NOT STARTED.
+
+
+- Implementation: added `schemas/scene_plan.schema.json` (Draft 2020-12), a Hindi-inclusive valid sample and 10 schema tests, and wired the suite into the existing secret-free PR preflight. Reused `jsonschema==4.23.0`; no new dependency.
+- Contract covers render profile (including one worker), ordered scene/shot records, duration bounds, composition, camera movement, character actions/expressions, visual asset references, on-screen text, audio cues, transitions, rights declaration and review state.
+- Cross-field constraints such as contiguous numbering, source-script ID matching, and aggregate duration reconciliation remain consumer-level validations and are not claimed as JSON Schema guarantees.
+- Commits: schema `2c9a6237e1bb552aa967d8ce956b81c407e63844`; tests `455d984b498d90c82c924728724aafdb962de401`; workflow `d5b277ec08d969e7df87e7ecdecd3330cc197afd`.
+- Status: REGISTERED / IMPLEMENTED / EXACT-BRANCH PREFLIGHT PENDING / NOT MERGED.

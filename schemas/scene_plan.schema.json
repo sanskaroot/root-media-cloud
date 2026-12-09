@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sanskaroot Scene and Shot Plan",
+  "description": "Versioned rights-aware scene and shot plan derived from an approved Production Script.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "source_script_version", "channel", "render_profile", "scenes", "rights_declaration", "review_state"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "1.0.0"},
+    "source_script_version": {"type": "string", "minLength": 1, "maxLength": 40},
+    "channel": {"type": "string", "enum": ["sanskar-root-kids", "suraj-singh-gyaan"]},
+    "render_profile": {
+      "type": "object", "additionalProperties": false,
+      "required": ["width", "height", "fps", "video_codec", "pixel_format", "worker_count"],
+      "properties": {
+        "width": {"type": "integer", "enum": [1280, 1920]},
+        "height": {"type": "integer", "enum": [720, 1080]},
+        "fps": {"type": "integer", "enum": [24, 25, 30]},
+        "video_codec": {"type": "string", "enum": ["h264"]},
+        "pixel_format": {"type": "string", "const": "yuv420p"},
+        "worker_count": {"type": "integer", "const": 1}
+      }
+    },
+    "scenes": {
+      "type": "array", "minItems": 1, "maxItems": 30,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["scene_number", "scene_id", "shots"],
+        "properties": {
+          "scene_number": {"type": "integer", "minimum": 1, "maximum": 30},
+          "scene_id": {"type": "string", "pattern": "^scene-[0-9]{2}$"},
+          "shots": {
+            "type": "array", "minItems": 1, "maxItems": 30,
+            "items": {
+              "type": "object", "additionalProperties": false,
+              "required": ["shot_number", "shot_id", "duration_seconds", "setting", "composition", "camera_movement", "character_actions", "visual_asset_refs", "on_screen_text", "audio_cues", "transition"],
+              "properties": {
+                "shot_number": {"type": "integer", "minimum": 1, "maximum": 300},
+                "shot_id": {"type": "string", "pattern": "^shot-[0-9]{3}$"},
+                "duration_seconds": {"type": "number", "exclusiveMinimum": 0, "maximum": 180},
+                "setting": {"type": "string", "minLength": 2, "maxLength": 160},
+                "composition": {"type": "string", "enum": ["wide", "medium", "close_up", "extreme_close_up", "over_shoulder", "top_down"]},
+                "camera_movement": {"type": "string", "enum": ["static", "pan_left", "pan_right", "tilt_up", "tilt_down", "push_in", "pull_out", "tracking", "zoom_in", "zoom_out"]},
+                "character_actions": {
+                  "type": "array", "maxItems": 20,
+                  "items": {
+                    "type": "object", "additionalProperties": false,
+                    "required": ["character_id", "action", "expression"],
+                    "properties": {
+                      "character_id": {"type": "string", "minLength": 1, "maxLength": 80},
+                      "action": {"type": "string", "minLength": 2, "maxLength": 240},
+                      "expression": {"type": "string", "enum": ["neutral", "happy", "sad", "surprised", "angry", "curious", "afraid", "determined", "calm"]}
+                    }
+                  }
+                },
+                "visual_asset_refs": {"type": "array", "maxItems": 30, "items": {"type": "string", "minLength": 1, "maxLength": 200}},
+                "on_screen_text": {"type": "array", "maxItems": 10, "items": {"type": "string", "maxLength": 160}},
+                "audio_cues": {
+                  "type": "array", "maxItems": 20,
+                  "items": {
+                    "type": "object", "additionalProperties": false,
+                    "required": ["kind", "description"],
+                    "properties": {
+                      "kind": {"type": "string", "enum": ["sfx", "music", "narration", "dialogue"]},
+                      "description": {"type": "string", "minLength": 2, "maxLength": 240},
+                      "asset_reference": {"type": "string", "maxLength": 200}
+                    }
+                  }
+                },
+                "transition": {"type": "string", "enum": ["cut", "fade", "dissolve", "wipe_left", "wipe_right", "zoom"]}
+              }
+            }
+          }
+        }
+      }
+    },
+    "rights_declaration": {
+      "type": "object", "additionalProperties": false,
+      "required": ["all_referenced_assets_rights_cleared", "notes"],
+      "properties": {
+        "all_referenced_assets_rights_cleared": {"type": "boolean"},
+        "notes": {"type": "string", "maxLength": 1000}
+      }
+    },
+    "review_state": {"type": "string", "enum": ["draft", "pending_review", "approved"]}
+  }
+}
