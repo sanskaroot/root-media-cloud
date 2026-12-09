@@ -1,6 +1,7 @@
 import importlib.util
 import json
 import os
+import socket
 import threading
 import urllib.error
 import urllib.request
@@ -20,6 +21,8 @@ class FakeResponse:
     def getheader(self, name, default=None):
         return self._content_type if name.lower() == "content-type" else default
     def read(self, amount=-1):
+        raise AssertionError("proxy should use incremental read1 for streaming")
+    def read1(self, amount=-1):
         return self._chunks.pop(0) if self._chunks else b""
 
 class FakeHTTPSConnection:
@@ -126,17 +129,17 @@ class ProxyRuntimeTests(unittest.TestCase):
         self.assertEqual(response.headers.get("Content-Type"), "text/event-stream")
 
     def test_oversized_request_is_rejected_before_upstream(self):
-        request = urllib.request.Request(
-            self.base + "/v1/chat/completions",
-            data=b"x" * (MODULE.LIMIT + 1),
-            headers={"Authorization": "Bearer " + MODULE.DUMMY, "Content-Type": "application/json"},
-            method="POST",
-        )
-        try:
-            urllib.request.urlopen(request, timeout=3)
-            self.fail("oversized request unexpectedly succeeded")
-        except urllib.error.HTTPError as error:
-            self.assertEqual(error.code, 413)
+        with socket.create_connection(("127.0.0.1", self.server.server_address[1]), timeout=3) as client:
+            client.sendall(
+                ("POST /v1/chat/completions HTTP/1.1\\r\\n"
+                 "Host: localhost\\r\\n"
+                 "Authorization: Bearer " + MODULE.DUMMY + "\\r\\n"
+                 "Content-Type: application/json\\r\\n"
+                 "Content-Length: " + str(MODULE.LIMIT + 1) + "\\r\\n"
+                 "Connection: close\\r\\n\\r\\n").encode("ascii")
+            )
+            response = client.recv(4096)
+        self.assertIn(b"413", response.split(b"\\r\\n", 1)[0])
         self.assertEqual(FakeHTTPSConnection.calls, [])
 
 if __name__ == "__main__":
