@@ -58,8 +58,8 @@ jobs:
               raise SystemExit("FAIL: real Groq key is exposed to Goose step")
           if len(proxy) != 1 or "GROQ_API_KEY" not in proxy[0]:
               raise SystemExit("FAIL: exactly one explicit credential-proxy step is required")
-          if "GOOSE_API_KEY" not in goose[0]:
-              raise SystemExit("FAIL: Goose must receive only the dummy proxy token")
+          if 'GOOSE_PROXY_API_KEY="root-media-cloud-goose-proxy-dummy-token-v1"' not in goose[0]:
+              raise SystemExit("FAIL: Goose must receive the fixed dummy proxy token")
           print("CREDENTIAL_PLACEMENT_STATIC_CHECK: PASS")
           PY
 
