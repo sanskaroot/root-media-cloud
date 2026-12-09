@@ -181,3 +181,14 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Verified those commit targets against official actions Git refs before changing the workflow.
 - Remaining blocker: python:3.12-slim remains a mutable Docker tag. Full digest not yet resolved/pinned. Do not dispatch the Goose pilot until this is addressed or a separate explicit risk acceptance is obtained.
 - GitHub-hosted preflight for this branch has not yet run; no live Groq request or Goose task dispatch.
+
+
+## 16. Automatic secret-free PR preflight — registered before implementation (2026-12-09)
+- User approved adding a `pull_request` trigger to the secret-free preflight workflow, retaining `workflow_dispatch` for manual reruns.
+- Scope is limited to `.github/workflows/goose-restricted-worker-preflight-tests.yml`; do not add a PR trigger to the credential-bearing Goose pilot workflow.
+- Trigger policy: `pull_request: branches: [main]` plus `workflow_dispatch`; use `permissions: contents: read` only.
+- PR workflow executes only Python/Node tests, static credential-placement checks, secret-free workflow scan and actionlint. It must not start the credential proxy, read Actions secrets, call Groq, invoke Goose, create a PR, deploy or publish.
+- Do not use `pull_request_target`. The preflight is safe for fork PRs because it has no secret references and read-only permissions.
+- Keep the existing Goose pilot workflow restricted to manual dispatch on main; it remains separately gated and is not part of this trigger change.
+- After implementation, validate YAML/actionlint and rely on the PR-triggered run for runtime evidence. No Goose pilot dispatch or Groq request is authorized by this change.
+- **Status: REGISTERED / IMPLEMENTATION PENDING / GOOSE PILOT BLOCKED.**
