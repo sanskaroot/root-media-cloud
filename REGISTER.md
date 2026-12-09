@@ -1267,3 +1267,10 @@ Priorities:
 - **STATUS: IMPLEMENTED ON PR BRANCH / REVIEW AND RUNTIME VERIFICATION PENDING / GOOSE PILOT BLOCKED.**
 
 - Follow-up static review found incorrectly double-escaped JavaScript validator patterns; corrected them in commit `b2e4ac40c48a4f4376752d7ee874dcafd88ebc75`. Existing Node test cases cover key-shaped values and URL rejection, but tests have not yet been executed. Proxy runtime, custom-provider endpoint compatibility, actionlint, and workflow canary remain unverified; do not dispatch Goose pilot.
+
+
+## Goose preflight self-check corrections — 2026-12-09
+- Post-merge review found two fail-closed test-harness defects: the secret-free scan matched its own literal grep pattern, and the credential-placement assertion checked `GOOSE_API_KEY` instead of the actual `GOOSE_PROXY_API_KEY` dummy-token variable.
+- Registered a small follow-up feature branch to correct the test harness before any dispatch.
+- No test workflow dispatched; no secrets or Groq API requests used.
+- Status: **REGISTERED / TEST-HARNESS CORRECTION IN PROGRESS / PREFLIGHT NOT RUN**.
