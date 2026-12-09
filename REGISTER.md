@@ -1481,3 +1481,14 @@ Priorities:
 - Trusted validator job has contents:read only, downloads artifact, validates JSON structure/required fields/size/no remote refs/no credentials, computes SHA-256 and uploads evidence. It does not create PR because GitHub Actions GITHUB_TOKEN received HTTP 403 on POST /pulls; use connected GitHub integration for the PR.
 - No new credentials, paid tier, billing, external paid service, deployment, publishing, private repository or private asset access. No auto-merge.
 - Status: DOCS PILOT GREEN / SCOPED CODING WORKER TASK REGISTERED / IMPLEMENTATION PENDING.
+
+## 2026-12-09 — Scoped Goose coding worker v1 implemented (Production Brief schema)
+- Task brief: `register/GOOSE_PRODUCTION_BRIEF_SCHEMA_TASK.md` (fixed, under 6KB).
+- New MCP server `.github/scripts/goose_scoped_coding_mcp.py`: exactly three tools (read fixed task brief, create only `schemas/production_brief.schema.json` once, validate fixed output); no arbitrary path argument, shell, subprocess, network, Git or environment access.
+- Offline security/validation tests: `tests/test_goose_scoped_coding_mcp.py`; independent trusted validator: `.github/scripts/validate_production_brief_schema.py` and tests `tests/test_production_brief_schema_validator.py`.
+- Recipe: `.github/goose/production-brief-schema-task.yaml`.
+- Workflow: `.github/workflows/goose-production-brief-schema-worker.yml`, manual-only plus one-time main marker path and exact commit-title guard; agent job contents:read, proxy-only real key, Goose dummy token, network-disabled/read-only/CapDrop ALL/non-root container, one worker, 1200 output-token cap, 240s task timeout. Second validator job contents:read only, no secrets/write token, downloads and validates artifact.
+- Preflight workflow updated to run new Python compile/tests and actionlint. Marker `.github/goose/dispatch-production-brief-schema.once` added; PR event does not execute credential-bearing worker.
+- Key commits: MCP `51ceb4ed063ab2c9dec6a8cc276f9cc73252c9e5`; tests `18e306c20b146961a8ff05950dd7f252def5c096`; independent validator `d215033310e5102fb2094f94d46e2059d11c2f95`; workflow `2c3be7805767be2a29c2e6363ead73f1813ee13d`; preflight `85c02bf7a72d9f4998404cbc4b6b01a28210dd4d`; marker `438ee19529a1a0c74a616d5209b73863027013d3`.
+- No Goose task execution yet; secret-free PR preflight pending. No production render, paid service, new credential, deployment or publishing.
+- Status: REGISTERED / IMPLEMENTED / RUNTIME TESTS PENDING.
