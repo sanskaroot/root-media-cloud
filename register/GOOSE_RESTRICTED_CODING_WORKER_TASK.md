@@ -353,3 +353,5 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - PR #44 preflight Run #48333529901: scoped MCP tests passed; independent validator unit tests failed because `validate()` decoded bytes while tests passed str.
 - Adjust validator to accept bytes or str, normalizing to UTF-8 text and enforcing the same size cap. This is a test/validator interface fix only; no Goose run, Groq request or secret use occurred.
 - Status: REGISTERED / ROOT CAUSE CONFIRMED / FIX PENDING.
+
+- Validator now accepts bytes or str with the same checks; commit `c117d007043c8e4ea5ecb985aadc553b5211f8c8`.
