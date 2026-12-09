@@ -38,6 +38,9 @@ jobs:
       - name: Validate Production Script schema and sample scripts
         run: python -m unittest discover -s tests -p 'test_script_schema_samples.py' -v
 
+      - name: Validate Scene Plan schema and sample plans
+        run: python -m unittest discover -s tests -p 'test_scene_plan_schema_samples.py' -v
+
       - name: Run restricted MCP Python tests
         run: |
           set -euo pipefail
