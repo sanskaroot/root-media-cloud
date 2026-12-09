@@ -1347,3 +1347,11 @@ Priorities:
 - Correct the test fixture to send actual CRLF bytes, rerun the exact runtime suite and PR preflight, then inspect all job steps.
 - No Groq secret, live Groq request, Goose task dispatch, merge, deployment or publishing is authorized by this correction.
 - Status: FAILURE DIAGNOSED / REGISTER UPDATED BEFORE FIX / RUNTIME CORRECTION PENDING.
+
+## 2026-12-09 — Oversized-request test repair and Docker image digest pin
+- Failure diagnosis registered: malformed CRLF framing in the test fixture, confirmed from PR #35 job logs.
+- Docker Official Image page identifies the multi-platform index digest for `python:3.12-slim` as `sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016`; use the index digest (not a single-platform child manifest) to keep runner architecture selection deterministic while pinning the exact published image index.
+- Proposed pilot workflow pin: `python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016` consistently for pull, inspect and create.
+- Implementation must be followed by secret-free PR preflight. Image pull/runtime verification still required on GitHub-hosted runner.
+- No real Groq request, Actions secret access in tests, Goose dispatch, PR merge, deployment or publishing.
+- Status: DIAGNOSIS REGISTERED / CRLF FIX IMPLEMENTED / DIGEST SOURCE VERIFIED / WORKFLOW PIN IMPLEMENTATION PENDING.
