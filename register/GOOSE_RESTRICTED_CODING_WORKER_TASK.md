@@ -172,3 +172,12 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Implement only exact SHA pinning; preserve workflow behavior.
 - Separate remaining blocker: python:3.12-slim image is referenced by mutable tag. Before pilot, pin an official digest and verify its architecture/base or record a user-approved risk exception.
 - Status: REGISTERED / IMPLEMENTATION PENDING / GOOSE PILOT BLOCKED.
+
+
+## 15. Workflow action SHA pinning — implemented (2026-12-09)
+- Replaced both actions/checkout@v4 references with actions/checkout@11d5960a326750d5838078e36cf38b85af677262.
+- Replaced actions/upload-artifact@v4 with actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02.
+- Replaced actions/download-artifact@v4 with actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093.
+- Verified those commit targets against official actions Git refs before changing the workflow.
+- Remaining blocker: python:3.12-slim remains a mutable Docker tag. Full digest not yet resolved/pinned. Do not dispatch the Goose pilot until this is addressed or a separate explicit risk acceptance is obtained.
+- GitHub-hosted preflight for this branch has not yet run; no live Groq request or Goose task dispatch.
