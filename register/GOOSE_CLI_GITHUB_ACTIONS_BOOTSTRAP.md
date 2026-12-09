@@ -261,3 +261,39 @@ Disable or revise only this new workflow on the feature branch if the check fail
 #### STATUS / NEXT GATE
 - **IMPLEMENTED / STATICALLY INSPECTED / NOT RUNTIME VERIFIED.**
 - Next action only after separate user approval: dispatch the fixed manual smoke-test workflow.
+
+
+## 13. Phase 2C — Groq HTTP 403 safe error diagnostics — 2026-12-09
+
+### REGISTERED BEFORE IMPLEMENTATION
+- User approved a diagnostics-only workflow change and opening a PR. Approval does not include merging the PR or dispatching the workflow.
+- Repository: public sanskaroot/root-media-cloud. Feature branch: feature/groq-403-safe-error-diagnostics. Base: main at cb8ef7d72a05b0a5cc840d06ad406e0e90cc5bd9.
+- Existing workflow: .github/workflows/groq-provider-smoke-test.yml.
+- Existing issue: latest user-reported run #4 returned HTTP 403. Existing workflow intentionally suppresses HTTP response body, so actual Groq error code/message are unavailable.
+
+### IMPLEMENTATION SCOPE
+- On HTTPError, read the response body in memory and parse JSON only; do not dump raw body.
+- Print only HTTP status and allowlisted fields error.code, error.type, and error.message.
+- Sanitize message for API-key/bearer-token patterns and control characters; cap message length (maximum 240 characters). If JSON parsing or allowlisted fields fail, print a generic message without body contents.
+- Never log request headers, Authorization, API key, environment values, full response body, or arbitrary response fields.
+- Preserve endpoint https://api.groq.com/openai/v1/chat/completions, model openai/gpt-oss-120b, fixed harmless prompt, max_tokens 24, temperature 0, 20-second request timeout, manual workflow_dispatch only, contents: read, concurrency one, and five-minute job timeout.
+- No new secrets, credential changes, provider/model changes, billing, Goose CLI, Goose session/task, tools/extensions, repository checkout, artifact, deployment, publishing, private repo access, or BullRoot/RME work.
+
+### ACCEPTANCE GATES
+1. Only the existing Groq workflow file changes in implementation.
+2. Static inspection confirms error body is parsed in memory and raw body/headers/secrets are never logged or persisted.
+3. Only the allowlisted fields are emitted, with message sanitization and length cap.
+4. Existing success path and connectivity-only semantics remain unchanged.
+5. Workflow remains manual-only; no run is dispatched as part of this PR.
+6. Open a PR targeting main and leave it unmerged pending separate explicit user approval.
+
+### TEST / STATUS AT REGISTRATION
+- Register update must be committed before implementation.
+- Implementation, static verification, and PR: PENDING.
+- Runtime diagnostics: NOT VERIFIED; user must manually dispatch after separately approving PR merge.
+- Goose agent task: NOT EXECUTED and not in scope.
+
+### RESULT RECORD
+- Project register registration commit: 9a343964bce1fa8026b98a1e3ece297030d5aac9.
+- Project register blob SHA: 52750c272601cf6c5d1f01fb76f970f42ebeb01f.
+- Task-register result and implementation SHAs: pending.
