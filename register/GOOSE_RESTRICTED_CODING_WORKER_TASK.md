@@ -122,3 +122,16 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - These are workflow-test corrections only; no secrets are referenced or used by this test workflow.
 - Runtime tests/actionlint remain pending; no workflow has been dispatched.
 - Status: **CORRECTED ON FEATURE BRANCH / PREFLIGHT NOT RUN / GOOSE PILOT BLOCKED**.
+
+
+## 11. Preflight actionlint warning correction — 2026-12-09
+- Previous secret-free preflight run `48289801342` passed Python proxy/MCP tests (19/19), Node validator assertions (6/6), credential-placement static check, and secret-free workflow check.
+- The only failing gate was actionlint/ShellCheck `SC2034` for the unused `attempt` loop variable in `.github/workflows/goose-restricted-coding-worker-pilot.yml` while polling proxy readiness.
+- Registered this focused fix before implementation on branch `fix/goose-preflight-actionlint-loop-warning`.
+- Planned change: replace the unused loop variable with `_`; preserve the 30-second bounded readiness poll and all credential/security behavior.
+- After change: rerun secret-free preflight and inspect exact logs. Do not dispatch Goose pilot unless actionlint and all checks pass, and credential proxy/canary runtime boundary is separately proven.
+- Status: **REGISTERED / IMPLEMENTATION PENDING / GOOSE PILOT BLOCKED**.
+
+- Implemented: changed the proxy readiness polling loop variable from `attempt` to `_` in `.github/workflows/goose-restricted-coding-worker-pilot.yml` (commit `fdd403a18bcfe241b09eeb26c94fdafc8bc556ba`). This is a lint-only change; retry count and timeout behavior are unchanged.
+- Verification: static read-back only so far; preflight rerun pending. Do not report actionlint PASS until the new run log confirms it.
+- Status: **REGISTERED / IMPLEMENTED / RUNTIME PREFLIGHT PENDING / GOOSE PILOT BLOCKED**.
