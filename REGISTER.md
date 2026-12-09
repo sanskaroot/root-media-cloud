@@ -1060,3 +1060,15 @@ Priorities:
 - Three changed files: workflow and both registers. PR metadata reports five commits, 141 additions, 7 deletions; initial mergeable=false.
 - Workflow and both registers were read back from the feature branch before PR creation. No merge or workflow dispatch.
 - **STATUS: DRAFT PR CREATED / MERGE NOT AUTHORIZED / RUNTIME NOT VERIFIED.**
+
+
+### Phase 2F PR #26 merge closure — 2026-12-09
+- PR #26: https://github.com/sanskaroot/root-media-cloud/pull/26 — CLOSED / MERGED to `main` after explicit user approval.
+- Squash merge commit: `c67b60100e1cf4aefc86d2191d6eb8a9c62df059`.
+- Merged head SHA: `d9c526d78f233cd4f9e0b4d7b0cf7d2974a13b86`.
+- Main-branch workflow read-back blob SHA: `0659b71d988afa2ba907947fa905aa5ce5972111`; verified `max_completion_tokens: 512`, `reasoning_effort: low`, finish_reason/message-key/content-empty/reasoning-presence/usage diagnostics, and absence of deprecated `max_tokens: 24`.
+- Groq official docs checked: GPT-OSS 120B supports reasoning_effort low/medium/high; max_completion_tokens is supported and max_tokens deprecated. Sources: https://console.groq.com/docs/reasoning and https://console.groq.com/docs/api-reference.
+- Synthetic response tests: 4/4 PASS. Full embedded Python compilation and YAML/actionlint: NOT RUN. Runtime/Groq request after merge: NOT RUN.
+- Both registers fetched from main before closure update. No secrets/settings changes, credentials, billing, Goose agent/task, artifacts, deployment or publishing.
+- **STATUS: MERGED / IMPLEMENTED / MAIN READ-BACK PASS / SYNTHETIC TESTS PASS / FULL VALIDATION AND RUNTIME PENDING.**
+- Next gate: separate user authorization is required for manual GitHub Actions workflow dispatch. Merge permission did not authorize a run.
