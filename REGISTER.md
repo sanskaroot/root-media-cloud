@@ -1520,3 +1520,8 @@ Priorities:
 - Exact behavior: launcher receives runner-installed `$HOME/.local/bin/goose` as `GOOSE_BIN`; clean-env Python canary then execs that exact path. Preflight enforces both handoff and use.
 - No Goose execution on PR event; no secrets or Groq request used by this patch.
 - Status: REGISTERED / IMPLEMENTED / PR PREFLIGHT PENDING / CORRECTED GOOSE RUN NOT YET ARMED.
+
+- Implementation now applied on latest-main reconciliation branch `fix/goose-cli-path-reconciled`: explicit `GOOSE_BIN="$HOME/.local/bin/goose"` is passed into the clean Goose launcher and `os.execve` uses `os.environ["GOOSE_BIN"]`; preflight asserts both handoff and use.
+- Readback checks: {"gooseBinEnv":true,"gooseExecve":true,"preflightChecksBin":true,"schemaWorkerPreserved":true}.
+- Production Brief Schema worker and the existing one-time trigger files were preserved from latest main.
+- Pending: branch preflight workflow run and PR review/merge. No corrected Goose pilot dispatched yet.
