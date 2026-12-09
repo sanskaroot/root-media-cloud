@@ -198,3 +198,11 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Runtime status: the PR-triggered GitHub Actions run is pending; do not mark the new branch preflight GREEN until its exact head SHA and job logs are inspected.
 - Goose pilot remains BLOCKED; mutable Docker image tag remains unresolved; no Groq request or Goose dispatch was made.
 - **Status: REGISTERED / IMPLEMENTED / STATIC READ-BACK PASS / PR-HEAD PREFLIGHT PENDING / GOOSE PILOT BLOCKED.**
+
+
+## 17. PR #35 automatic preflight failure — diagnosis registered before correction (2026-12-09)
+- PR #35 pull_request runs `48327011025` and `48327047235` both checked out the PR merge ref on the feature branch and failed at `test_oversized_request_is_rejected_before_upstream`.
+- Logs show the raw socket test fixture uses escaped literal backslash sequences in its HTTP header terminator. It therefore does not send valid CRLF framing and times out waiting for a response.
+- Correct only the test fixture framing to emit actual CRLF bytes. Re-run the runtime suite and all secret-free preflight checks.
+- Do not use Actions secrets, start the proxy, call Groq, run Goose, merge PR #35, deploy or publish as part of this correction.
+- Status: REGISTERED / DIAGNOSIS CONFIRMED FROM JOB LOGS / FIX PENDING.
