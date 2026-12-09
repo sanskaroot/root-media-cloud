@@ -1316,3 +1316,12 @@ Priorities:
 - Register the minimal hardening task: replace mutable major tags with these exact verified commit SHAs; no workflow behavior change intended.
 - Remaining supply-chain review item: python:3.12-slim is still a mutable Docker tag; pinning an image digest or explicitly accepting that risk is required before the Goose pilot.
 - Status: REGISTERED / ACTION PINNING IMPLEMENTATION PENDING / GOOSE PILOT BLOCKED.
+
+
+### Workflow action SHA pinning — implemented — 2026-12-09
+- Pinned both checkout uses to actions/checkout SHA 11d5960a326750d5838078e36cf38b85af677262.
+- Pinned upload-artifact to ea165f8d65b6e75b540449e92b4886f43607fa02.
+- Pinned download-artifact to d3f86a106a0bac45b974a628896c90dbdf5c8093.
+- SHAs were resolved from the corresponding official actions v4 Git refs before editing.
+- Remaining blocker: Docker extension image still uses python:3.12-slim mutable tag; full digest not yet verified/pinned. No pilot until resolved or explicitly accepted in a separate approval.
+- GitHub-hosted preflight on this branch is still pending; no Goose task or Groq API request has been made.
