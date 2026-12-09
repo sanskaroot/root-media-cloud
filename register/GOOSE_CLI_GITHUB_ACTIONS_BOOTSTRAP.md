@@ -339,3 +339,5 @@ Disable or revise only this new workflow on the feature branch if the check fail
 - Blocker: draft PR review and separate merge approval; after merge, user must manually dispatch the workflow to retrieve the actual Groq error metadata.
 
 - Draft PR: https://github.com/sanskaroot/root-media-cloud/pull/23 (PR #23), OPEN / DRAFT / UNMERGED; branch feature/groq-403-safe-error-diagnostics → main. PR head at creation: e72220a71fe59f089f1d070baffd0444d2e94681. No merge or workflow dispatch was performed.
+
+- Final PR #23 head after register cross-reference updates: d7e6a52de71af03badc3cc00631ba14c1b7035ca; verified open, draft=true, merged=false. Final task-register commit: d7e6a52de71af03badc3cc00631ba14c1b7035ca.
