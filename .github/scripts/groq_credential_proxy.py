@@ -29,8 +29,9 @@ class H(BaseHTTPRequestHandler):
   try:
    conn.request("POST",UP_PATH,body=raw,headers={"Authorization":"Bearer "+KEY,"Content-Type":"application/json","Accept":"text/event-stream" if obj.get("stream") else "application/json","User-Agent":"root-media-cloud-proxy/1.0"})
    res=conn.getresponse(); self.send_response(res.status); self.send_header("Content-Type",res.getheader("Content-Type","application/json")); self.send_header("Cache-Control","no-store"); self.send_header("Connection","close"); self.end_headers()
+   read_chunk=getattr(res,"read1",res.read)
    while True:
-    chunk=res.read(65536)
+    chunk=read_chunk(65536)
     if not chunk: break
     self.wfile.write(chunk); self.wfile.flush()
   except Exception:
