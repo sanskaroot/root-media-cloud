@@ -138,11 +138,11 @@ TOOLS = [
     },
     {
         "name": "write_task_output",
-        "description": "Create only schemas/production_brief.schema.json once. Content must be a strict Draft 2020-12 JSON Schema; no path argument is accepted.",
+        "description": "Create only schemas/production_brief.schema.json once. Pass the complete JSON Schema as a structured object in the schema argument; do not stringify it. No path argument is accepted.",
         "inputSchema": {
             "type": "object",
-            "properties": {"content": {"type": "string", "maxLength": 12000}},
-            "required": ["content"],
+            "properties": {"schema": {"type": "object", "additionalProperties": True}},
+            "required": ["schema"],
             "additionalProperties": False,
         },
     },
@@ -159,8 +159,8 @@ def _tool_call(name: str, args: dict[str, Any]) -> dict[str, Any]:
         raise ValueError("arguments must be an object")
     if name == "read_task_context" and not args:
         result = read_task_context()
-    elif name == "write_task_output" and set(args) == {"content"}:
-        result = write_task_output(args["content"])
+    elif name == "write_task_output" and set(args) == {"schema"} and isinstance(args["schema"], dict):
+        result = write_task_output(json.dumps(args["schema"], ensure_ascii=False, separators=(",", ":")) )
     elif name == "validate_task_output" and not args:
         result = validate_task_output()
     else:
