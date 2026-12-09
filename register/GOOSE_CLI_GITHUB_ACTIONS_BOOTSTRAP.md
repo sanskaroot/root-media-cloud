@@ -646,3 +646,15 @@ Disable or revise only this new workflow on the feature branch if the check fail
 - No dispatch performed during merge. Goose CLI inference runtime NOT VERIFIED; manual dispatch needs separate user approval.
 - No credentials, billing, MCP/tools, repo coding, private repos, RME/BullRoot, deployment or publishing.
 - **STATUS: MERGED / STATIC VALIDATION PASS / RUNTIME PENDING.**
+
+
+## Phase 2H — Startup failure correction — 2026-12-09
+
+- Registered before implementation on feature branch `fix/goose-actions-startup-home-context` from `main`.
+- Evidence: manual run #12 (`48209540493`) ended `startup_failure`, with zero jobs and no runner logs. Workflow inspection found unsupported `runner.temp` usage inside `jobs.goose-inference.env`.
+- Planned correction: remove job-level `HOME`; add an initial setup step to create `$RUNNER_TEMP/goose-home` and append `HOME=$RUNNER_TEMP/goose-home` to `$GITHUB_ENV`. This persists across later steps in the same job.
+- Audit the entire YAML for other `runner.*` references in workflow/job-level `env`, `if`, and other keys; ensure each expression is used only in an allowed context location.
+- Preserve all current manual-only, read-only, no-tools/no-workspace, bounded execution and secret-suppression boundaries.
+- Validation plan: YAML parse/structure and expression-placement audit; shell syntax checks; branch read-back and PR diff review.
+- Create PR only. No merge, workflow dispatch, secret/settings change, new credential, billing, agent task, deployment or publishing is authorized by this registration.
+- **Status: REGISTERED / IMPLEMENTATION PENDING / RUNTIME NOT VERIFIED.**
