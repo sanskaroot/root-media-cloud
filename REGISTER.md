@@ -1115,3 +1115,14 @@ Priorities:
 - Goose CLI installation/version/help: PASS (earlier bootstrap Run #1).
 - Goose CLI provider inference: NOT YET TESTED.
 - This phase does not authorize dispatch, merge, Goose coding tasks, MCP/tool access, new credentials, billing, deployment or publishing.
+
+
+### Phase 2G implementation result — Goose CLI Groq inference workflow
+- Workflow added: `.github/workflows/goose-groq-inference-smoke-test.yml`; implementation commit: `1e3ace7a3ab5a0f4384959e0366329fc70f0b271`; workflow blob SHA: `cf13a3f4cdab34663ee0fc5fa35d7adc57975f42`.
+- Pinned Goose CLI v1.62.0 installation reuses the verified installer with `CONFIGURE=false`; provider/model selected using documented CLI flags `--provider groq --model openai/gpt-oss-120b`.
+- Uses existing Actions secret `GROQ_API_KEY`; one fixed harmless prompt, `--no-session`, 90-second command timeout, one max turn, telemetry disabled, fresh HOME/config with `extensions: {}`.
+- No checkout, no repository files/workspace, no built-in or external extensions/tools, no artifact, no repository write permission. Captured output is stored temporarily and deleted; logs expose only exit code and marker Boolean.
+- Static validation: PyYAML parse PASS (noting YAML 1.1 interprets key `on` as boolean); `bash -n` PASS for both run steps; embedded Python AST PASS. GitHub read-back PASS.
+- Full actionlint and GitHub Actions runtime: NOT RUN. Goose inference remains NOT VERIFIED pending separately authorized manual dispatch.
+- No merge, dispatch, new secret/key, billing, Goose coding task, MCP, private repository, RME, BullRoot, deployment or publishing.
+- **STATUS: REGISTERED / IMPLEMENTED / STATIC VALIDATION PASS / RUNTIME PENDING.**
