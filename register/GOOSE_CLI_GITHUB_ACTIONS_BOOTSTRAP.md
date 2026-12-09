@@ -228,3 +228,36 @@ Disable or revise only this new workflow on the feature branch if the check fail
 - Register project file update: pending commit SHA (recorded after write).
 - This task register update: pending commit SHA (recorded after write).
 - Blocker: workflow must be implemented and statically reviewed; then obtain separate user approval before dispatch.
+
+
+### Phase 2B implementation update — 2026-12-09
+
+#### IMPLEMENTED
+- Added `.github/workflows/groq-provider-smoke-test.yml` on `feature/groq-provider-smoke-test`.
+- Manual-only `workflow_dispatch`; fixed model `openai/gpt-oss-120b`; fixed harmless prompt; max output 24 tokens; API timeout 20 seconds; job timeout 5 minutes.
+- `permissions: contents: read`; concurrency limited to one run; no checkout step, Goose CLI invocation, tools/extensions, artifacts, repo writes, deployment or publishing.
+- Reads `GROQ_API_KEY` from GitHub Actions secrets and exposes it only as the request process environment variable. The workflow does not echo it or persist it.
+- HTTP failures print status only; response bodies and request headers are not logged.
+
+#### TEST EVIDENCE
+- Workflow file fetched back from GitHub after creation; contents and blob SHA verified.
+- Static inspection confirms manual-only trigger, least-privilege permission, fixed request, low output cap and absence of an agent execution path.
+- Automated YAML/actionlint validation: NOT RUN.
+- Workflow dispatch: NOT RUN.
+- Groq API connectivity/inference: NOT TESTED.
+- Secret presence: USER-REPORTED only; GitHub secret values are not readable through this integration.
+
+#### SECURITY & EXECUTION-BOUNDARY EVIDENCE
+- No provider request has been sent. No Goose agent task, repository write, private repo access, deployment or publishing occurred.
+- No billing, payment method, upgrade, paid plan, Oracle VM or BullRoot runtime touched.
+- Dispatch requires separate explicit user approval. A PASS will prove only provider connectivity, not Goose agent execution.
+
+#### SHA / REGISTER CROSS-REFERENCE
+- Workflow implementation commit: `93487ca8c59c2c9af40f158d53c0c550bccbc332`.
+- Workflow blob SHA: `71378ddabce6c38687b366da0de4921e84e31538`.
+- Project register implementation-evidence commit: `09442559e2f37f4e46f0aa8da58e1b32e8e33a53`.
+- This task-register update commit: pending; record after write.
+
+#### STATUS / NEXT GATE
+- **IMPLEMENTED / STATICALLY INSPECTED / NOT RUNTIME VERIFIED.**
+- Next action only after separate user approval: dispatch the fixed manual smoke-test workflow.
