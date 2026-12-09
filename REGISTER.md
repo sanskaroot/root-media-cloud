@@ -1386,3 +1386,12 @@ Priorities:
 - Changes are on `fix/goose-pilot-diagnostics`; they do not trigger the credential-bearing pilot. Secret-free PR preflight and actionlint must pass first.
 - The first pilot's API request status remains UNKNOWN because the first attempt did not surface its captured output or proxy log. One diagnostic retry, if needed, is a separately guarded run; no automatic retries.
 - Status: DIAGNOSTIC FIX IMPLEMENTED / PR PREFLIGHT PENDING / FIRST PILOT FAILED / ROOT CAUSE UNKNOWN.
+
+## 2026-12-09 — Diagnostics merged; one controlled Goose retry
+- PR #37 diagnostics merged as `ef99b076f6c32e7eac5c6a950ff994958ff91e10`.
+- PR #37 secret-free preflight Run #48328945817 on exact head `b5708ef4cca113531bc43393b6810488a8cc9ac1`: SUCCESS, including actionlint.
+- First Goose pilot Run #48328620834 failed at Goose invocation; isolation, pinned Docker image, container credential absence, and proxy health passed. Provider request outcome unknown because original output was not surfaced.
+- Diagnostic instrumentation now redacts token-shaped values, limits Goose error output to 12,000 chars, and emits payload-free proxy lifecycle markers only.
+- Arm exactly one diagnostic retry by updating the dedicated marker file; trigger remains restricted to main + marker path + `[GOOSE-PILOT-ONCE]` commit title. No general push trigger and no automatic retry loop.
+- After this retry, do not repeat again without reviewing logs and fixing the identified cause.
+- Status: DIAGNOSTICS MERGED / PREFLIGHT GREEN / ONE CONTROLLED DIAGNOSTIC RETRY REGISTERED / RETRY TRIGGER PENDING.
