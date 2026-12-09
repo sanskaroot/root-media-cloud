@@ -1072,3 +1072,12 @@ Priorities:
 - Both registers fetched from main before closure update. No secrets/settings changes, credentials, billing, Goose agent/task, artifacts, deployment or publishing.
 - **STATUS: MERGED / IMPLEMENTED / MAIN READ-BACK PASS / SYNTHETIC TESTS PASS / FULL VALIDATION AND RUNTIME PENDING.**
 - Next gate: separate user authorization is required for manual GitHub Actions workflow dispatch. Merge permission did not authorize a run.
+
+
+### Phase 2F post-merge Groq runtime verification — 2026-12-09
+- Manual GitHub Actions run #8: https://github.com/sanskaroot/root-media-cloud/actions/runs/48207564768 — COMPLETED / SUCCESS.
+- Run ID `48207564768`; job ID `147975227880`; branch `main`; workflow SHA `2fd49eb1ad562004a498b361e25dcf176d7d7fe9`.
+- Live Groq API response: HTTP 200; returned model expected (`openai/gpt-oss-120b)); `finish_reason=stop`; message keys `content, reasoning, role`; content empty=false; reasoning present=true.
+- Usage: prompt_tokens=83, completion_tokens=23, reasoning_tokens=6, total_tokens=106. Exact harmless marker matched. `PROVIDER_CONNECTIVITY: PASS`.
+- `GOOSE_AGENT_TASK_EXECUTED: false`; no Goose agent/task was run. Secret value was not printed or exposed.
+- **STATUS: GROQ PROVIDER CONNECTIVITY AND FIXED SMOKE-TEST RESPONSE GREEN.** This proves the GitHub Actions secret was accepted for this request and the Groq endpoint/model responded successfully; it does not yet prove Goose provider configuration/session, Goose tools, or repository coding execution.
