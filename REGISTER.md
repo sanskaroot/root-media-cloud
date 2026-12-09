@@ -716,3 +716,30 @@ Priorities:
 - **RESEARCH PASS:** both providers are supported by the exact pinned Goose v1.62.0 source; Groq GPT-OSS 120B has documented tool-use support and visible Free Plan limits.
 - **NOT STARTED:** provider key, Actions secret, smoke-test workflow, inference, Goose agent task, repository-write access.
 - **Next approval needed:** create a Groq API key and add it to this public repository's GitHub Actions Secrets as `GROQ_API_KEY`, for the bounded smoke test only. No agent task or repository write permission is included.
+
+
+## Phase 2B — Groq provider smoke-test workflow — 2026-12-09
+
+### REGISTERED / USER APPROVAL
+- User reports that the Groq API key has been created and saved in GitHub Actions repository secrets as `GROQ_API_KEY`. Secret presence/value cannot be read through this workflow and is not independently verified; GitHub masks secret values.
+- User previously approved creating the Groq key and storing this exact Actions secret for the bounded provider smoke test.
+- Implementation is limited to a manual-only provider connectivity test for Root Media Cloud. No Goose agent task or repository-write pilot is included.
+
+### IMPLEMENTATION PLAN
+- Add a separate `workflow_dispatch`-only workflow using fixed model `openai/gpt-oss-120b`, fixed harmless prompt, minimal output cap, `contents: read`, one concurrency slot and short timeout.
+- Pass `GROQ_API_KEY` only through the process environment; never print it, put it in inputs/artifacts, or persist it.
+- Do not invoke Goose CLI, tools/extensions, repository editing, private repositories, deployment or publishing.
+- Workflow dispatch is a separate approval gate and will not be performed until the user explicitly approves after implementation.
+
+### TEST / SECURITY EVIDENCE
+- Secret configured: USER-REPORTED; not independently inspectable.
+- Workflow implementation and static validation: PENDING.
+- Provider API response: NOT TESTED; no inference request dispatched.
+- Goose agent task: NOT EXECUTED.
+- No billing, paid plan, payment method, upgrade, private repo access or production system authorized.
+
+### STATUS / NEXT GATE
+- **REGISTERED:** bounded smoke-test scope and user-reported secret setup.
+- **NOT YET IMPLEMENTED:** workflow file.
+- **NOT RUN:** provider connectivity test.
+- Next gate after implementation: user approval to manually dispatch the fixed smoke test. A successful response proves connectivity only, not Goose agent execution.
