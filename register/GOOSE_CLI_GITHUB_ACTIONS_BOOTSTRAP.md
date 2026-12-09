@@ -584,3 +584,16 @@ Disable or revise only this new workflow on the feature branch if the check fail
 - Three changed files; initial PR metadata reports five commits, 141 additions, 7 deletions, mergeable=false.
 - No merge or workflow dispatch. Runtime/root-cause confirmation remains pending.
 - **STATUS: DRAFT PR CREATED / MERGE NOT AUTHORIZED / RUNTIME NOT VERIFIED.**
+
+
+### Phase 2F PR #26 merge closure — 2026-12-09
+- PR #26: https://github.com/sanskaroot/root-media-cloud/pull/26 — CLOSED / MERGED to `main` after explicit user approval.
+- Squash merge commit: `c67b60100e1cf4aefc86d2191d6eb8a9c62df059`.
+- Merged head SHA: `d9c526d78f233cd4f9e0b4d7b0cf7d2974a13b86`.
+- Main workflow read-back blob SHA: `0659b71d988afa2ba907947fa905aa5ce5972111`; completion-token budget, low reasoning effort and safe response diagnostics verified.
+- Official Groq docs confirm `max_completion_tokens` and GPT-OSS `reasoning_effort: low`; `max_tokens` is deprecated. Sources: https://console.groq.com/docs/api-reference and https://console.groq.com/docs/reasoning.
+- Synthetic response cases 4/4 PASS. Full embedded script compilation, YAML/actionlint and runtime: NOT RUN.
+- Project-register closure commit: `17d9b19730e8adda234fc1aad87e47fc69aa8deb`.
+- No workflow dispatch, secret/settings changes, new credentials, billing, Goose task, artifacts, deployment or publishing.
+- **STATUS: MERGED / IMPLEMENTED / MAIN READ-BACK PASS / SYNTHETIC TESTS PASS / FULL VALIDATION AND RUNTIME PENDING.**
+- Separate user authorization remains required for manual workflow dispatch.
