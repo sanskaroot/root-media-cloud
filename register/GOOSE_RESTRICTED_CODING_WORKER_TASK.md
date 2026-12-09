@@ -259,3 +259,11 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 
 - Retry marker file updated in the controlled branch at commit `7a8b9e6c465c27237adbfe40717633924e5fc67f`; no Goose execution occurs on the PR event. Main-branch merge is required to trigger the single retry.
 - Status: MARKER IMPLEMENTED / PR PREFLIGHT PENDING / RETRY NOT TRIGGERED.
+
+## 24. Goose executable path failure — root cause and fix plan (2026-12-09)
+- Diagnostic retry Run #48329294118 failed before Goose started with `FileNotFoundError: /home/runner/work/_temp/goose-home/.local/bin/goose`.
+- Goose v1.62.0 was installed at the runner's original `$HOME/.local/bin/goose`, but launcher incorrectly derived executable path from the isolated Goose config HOME.
+- Proxy lifecycle diagnostics contained no `PROXY_UPSTREAM_REQUEST_STARTED`; the diagnostic retry made no Groq upstream request. The first run used same broken launcher path but lacked lifecycle markers, so do not claim first-run API status as verified.
+- Fix by passing the runner's absolute binary path in clean env as `GOOSE_BIN`, and use `os.execve(os.environ["GOOSE_BIN"], args, os.environ)`. Add static preflight assertions to prevent regression.
+- Run one corrected documentation-only pilot only after preflight PASS; no further blind retries.
+- Status: REGISTERED / ROOT CAUSE CONFIRMED FOR RETRY / FIX PENDING.
