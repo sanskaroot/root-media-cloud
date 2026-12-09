@@ -1637,3 +1637,10 @@ Priorities:
 - Acceptance: exact-branch secret-free PR preflight passes all schema, unit, credential-boundary and actionlint checks; then review and merge only after evidence.
 - Rollback: close PR; main remains untouched.
 - Status: REGISTERED / IMPLEMENTATION NOT STARTED.
+
+
+- Implementation: added `schemas/scene_plan.schema.json` (Draft 2020-12), a Hindi-inclusive valid sample and 10 schema tests, and wired the suite into the existing secret-free PR preflight. Reused `jsonschema==4.23.0`; no new dependency.
+- Contract covers render profile (including one worker), ordered scene/shot records, duration bounds, composition, camera movement, character actions/expressions, visual asset references, on-screen text, audio cues, transitions, rights declaration and review state.
+- Cross-field constraints such as contiguous numbering, source-script ID matching, and aggregate duration reconciliation remain consumer-level validations and are not claimed as JSON Schema guarantees.
+- Commits: schema `2c9a6237e1bb552aa967d8ce956b81c407e63844`; tests `455d984b498d90c82c924728724aafdb962de401`; workflow `d5b277ec08d969e7df87e7ecdecd3330cc197afd`.
+- Status: REGISTERED / IMPLEMENTED / EXACT-BRANCH PREFLIGHT PENDING / NOT MERGED.
