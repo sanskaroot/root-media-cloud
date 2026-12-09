@@ -646,3 +646,20 @@ Disable or revise only this new workflow on the feature branch if the check fail
 - No dispatch performed during merge. Goose CLI inference runtime NOT VERIFIED; manual dispatch needs separate user approval.
 - No credentials, billing, MCP/tools, repo coding, private repos, RME/BullRoot, deployment or publishing.
 - **STATUS: MERGED / STATIC VALIDATION PASS / RUNTIME PENDING.**
+
+
+## Phase 2H — Token-budget discipline for future ROOT Media Engine work (2026-12-09)
+
+### USER REQUIREMENT / REGISTERED POLICY
+When Goose is later assigned ROOT Media Engine work, operate economically with model tokens so the available daily quota supports sustained production throughput. Required rules:
+1. Brief plan, then execute; no verbose preambles or repeated status narration.
+2. Read only relevant files/ranges; avoid re-reading unchanged files and repeating completed diagnostics.
+3. Reuse verified context/evidence; batch related independent changes safely and prefer targeted diffs.
+4. Use low reasoning for routine work; escalate only for architecture, ambiguity, security, failures or production-risk decisions.
+5. Apply bounded task/turn/output budgets and stop conditions; record token usage where measurable.
+6. Never sacrifice tests, QC, security or correctness to reduce tokens; maximize verified production output, not raw token savings.
+7. Respect Groq account quotas/rate limits; no all-day guarantee, paid fallback, provider switch or billing without approval.
+
+### SCOPE / SECURITY
+- This is a future RME operating policy only. It does not authorize access to private root-media-engine, repository write permissions, MCP/tools, credentials, deployment, publishing or any agent task.
+- Current Phase 2G remains a one-turn harmless Goose inference smoke test with no extensions/tools/workspace/repository access.
