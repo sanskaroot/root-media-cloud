@@ -1497,3 +1497,5 @@ Priorities:
 - PR #44 preflight Run #48333529901: scoped MCP tests passed; independent validator tests exposed an interface mismatch because `validate()` accepts bytes from the trusted CLI but unit tests pass JSON strings.
 - Fix validator to accept either UTF-8 bytes or str, preserving the same size/secret/structure checks. No Goose workflow was dispatched; no Groq secret/API request used.
 - Status: TEST INTERFACE FAILURE DIAGNOSED / FIX REGISTERED BEFORE IMPLEMENTATION.
+
+- Fixed validator interface to accept UTF-8 bytes (trusted artifact CLI) and str (unit tests), with identical size/security checks. Commit `c117d007043c8e4ea5ecb985aadc553b5211f8c8`.
