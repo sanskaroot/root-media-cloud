@@ -1146,3 +1146,23 @@ Priorities:
 - No workflow dispatch performed by this merge. Goose CLI inference runtime remains NOT VERIFIED; separate user authorization required for manual dispatch.
 - No new credentials/secret changes, billing, Goose coding task, MCP, repo workspace access, private repo, RME, BullRoot, deployment or publishing.
 - **STATUS: MERGED / MAIN READ-BACK PASS / STATIC VALIDATION PASS / GOOSE INFERENCE RUNTIME PENDING.**
+
+
+## Phase 2H — Token-budget discipline for future ROOT Media Engine work (2026-12-09)
+
+### REGISTERED BEFORE IMPLEMENTATION
+- User directs that Goose, when later assigned ROOT Media Engine production work, must conserve model tokens to maximize useful work across the day while maintaining output quality, QC and security.
+- This applies to future RME work only; it does not expand current Goose permissions or authorize private RME repository access, code changes, MCP/tools, deployment or publishing.
+
+### REQUIRED OPERATING POLICY
+- Plan briefly, then execute; avoid repeated summaries, redundant file reads, duplicate diagnostics and unnecessary model/API calls.
+- Retrieve only relevant files and bounded context; reuse verified findings and cached evidence within the task.
+- Batch related small changes; prefer targeted diffs and deterministic local/static checks before expensive model reasoning.
+- Use low reasoning and concise outputs for routine work; escalate reasoning only for ambiguity, architecture, security, failures or production-risk decisions.
+- Set per-task token/turn/output budgets and stop conditions; report usage when measurable. Never trade away tests, QC, security review or correctness merely to save tokens.
+- Prioritize production throughput by batching independent work safely, while respecting the user's one-worker/laptop constraints and preserving finished videos.
+- Monitor actual Groq account quota/rate limits; do not promise all-day availability or exceed configured limits. Fail closed and ask before paid fallback/provider changes.
+
+### ACCEPTANCE / BOUNDARY
+- This is a future operating instruction, not evidence of current Goose RME capability or a live RME integration.
+- No RME private repo access, credentials, provider changes, workflow dispatch, agent task, deployment or publishing is authorized by this registration.
