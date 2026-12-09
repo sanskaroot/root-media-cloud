@@ -112,3 +112,5 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Added static proxy policy tests and included them in the secret-free preflight workflow. Preflight includes Python/Node tests, key-placement check and actionlint.
 - **NOT VERIFIED:** tests not executed, actionlint not executed, proxy runtime/upstream request not tested, no env canary runtime result. Goose pilot remains BLOCKED pending review, test-only workflow PASS and separately approved canary run.
 - Status: **IMPLEMENTED ON PR BRANCH / STATIC REVIEW PENDING / RUNTIME NOT VERIFIED / PILOT NOT DISPATCHED**.
+
+- Follow-up static review found incorrectly double-escaped JavaScript validator patterns; corrected them in commit `b2e4ac40c48a4f4376752d7ee874dcafd88ebc75`. Existing Node test cases cover key-shaped values and URL rejection, but tests have not yet been executed. Proxy runtime, custom-provider endpoint compatibility, actionlint, and workflow canary remain unverified; do not dispatch Goose pilot.
