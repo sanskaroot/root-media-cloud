@@ -636,3 +636,13 @@ Disable or revise only this new workflow on the feature branch if the check fail
 - 3 changed files; 5 commits; 154 additions; 0 deletions. No merge or dispatch.
 - Goose CLI runtime inference remains pending; requires separate manual dispatch approval.
 - **STATUS: DRAFT PR CREATED / MERGE NOT AUTHORIZED / RUNTIME NOT VERIFIED.**
+
+
+### Phase 2G PR #27 merge closure — 2026-12-09
+- PR #27 CLOSED / MERGED after explicit approval: https://github.com/sanskaroot/root-media-cloud/pull/27.
+- Squash merge commit `86a999aaf78488c250711f376f77d67584cc24d0`; merged head `36d68496aae1666c0aeab218c3e19f649c5d58a8`.
+- Main workflow read-back PASS; blob `cf13a3f4cdab34663ee0fc5fa35d7adc57975f42`.
+- Static YAML/Bash/Python syntax checks PASS; actionlint NOT RUN.
+- No dispatch performed during merge. Goose CLI inference runtime NOT VERIFIED; manual dispatch needs separate user approval.
+- No credentials, billing, MCP/tools, repo coding, private repos, RME/BullRoot, deployment or publishing.
+- **STATUS: MERGED / STATIC VALIDATION PASS / RUNTIME PENDING.**
