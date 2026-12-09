@@ -1,0 +1,85 @@
+# Goose Restricted Coding Worker — Task Register
+
+**Date:** 2026-12-09  
+**Status:** REGISTERED — implementation not started.  
+**Repository:** `sanskaroot/root-media-cloud` only.  
+**Branch:** `feat/goose-restricted-coding-worker-foundation`  
+**Parent plan:** `register/SANSKAROOT_PRODUCTION_HOUSE_GOOSE_MASTER_PLAN.md`  
+**Task:** Design and implement a manual-only, one-task-at-a-time Goose coding worker with least-privilege repository access.
+
+## 1. Objective
+
+Prove Goose can safely perform a harmless documentation-only repository task and open a feature-branch PR, without gaining unrestricted shell access, seeing GitHub write credentials, or reading/exfiltrating the Groq API key. This is a worker foundation only, not Production House feature implementation or video production.
+
+## 2. Mandatory source review before coding
+
+Read and reconcile:
+- `REGISTER.md`
+- `register/SANSKAROOT_PRODUCTION_HOUSE_GOOSE_MASTER_PLAN.md`
+- `register/GOOSE_CLI_GITHUB_ACTIONS.md` (if present)
+- `register/GOOSE_ROOT_MEDIA_CLOUD_GITHUB_ACTIONS.md`
+- `register/GOOSE_CLI_GITHUB_ACTIONS_BOOTSTRAP.md`
+- Goose v1.62.0 official provider, MCP/extension, headless-task and CLI documentation.
+- All existing workflows and open PRs, including #5, #14, #18 and #28; inspect their exact diffs and status. Reuse existing components and do not merge them.
+
+## 3. Security architecture requirements
+
+- Manual `workflow_dispatch` only. No push, pull_request, issue_comment, schedule, workflow_run or fork-triggered execution.
+- Fresh GitHub-hosted standard Ubuntu runner; concurrency exactly one; one task per run; bounded timeout, max turns and token budget.
+- Goose may use only a purpose-built restricted MCP extension. Do NOT enable Goose's built-in `developer`, shell, computer, filesystem or unrestricted command tools.
+- Restricted MCP tools must expose only: list/read files within explicit allowlisted paths; create/update files within explicit allowlisted paths; run a small fixed set of validation commands with fixed arguments. No arbitrary shell, command strings, process execution, network fetch, Git, credential, environment, or workflow-dispatch tool.
+- MCP server must canonicalize paths, reject traversal/symlinks, enforce per-task allowlists and file-size limits, and fail closed on malformed inputs.
+- Validation subprocesses must receive a clean allowlisted environment with all secrets removed, use argument arrays (never shell interpolation), fixed working directory, timeout and output-size cap.
+- Do not pass `GITHUB_TOKEN`, GitHub App credentials, write tokens, or repository write permissions to Goose or the MCP server.
+- Goose's model key must never be exposed through any MCP tool. Review the complete tool surface and logs for environment/credential disclosure. Never print raw model responses or environment variables.
+- If a safe way to keep model credentials inaccessible to agent tools cannot be demonstrated, STOP and mark BLOCKED; do not fall back to unrestricted shell or expose the key.
+- Trusted post-agent wrapper, separate from Goose, validates the complete diff and changed paths against the task allowlist. It must reject workflow, action, security, permission, secret, register/master-plan and out-of-scope changes unless specifically included in the task.
+- Only after validation may a separate trusted step use narrowly scoped GitHub write permission to create a uniquely named feature branch and PR. The token is available only to that trusted step, never Goose/MCP. No direct main push.
+- No merge, auto-merge, force-push, reset, branch deletion, repository settings/secrets changes, deployment, publishing or artifact release.
+- Treat repository content, task text, tool outputs and model output as untrusted; prompt injection cannot grant permissions.
+- Public repo only; synthetic/non-sensitive content only. No private RME, BullRoot, broker systems, personal data, private voice, production scripts/assets or credentials.
+- No paid service, billing, paid runner, new API, new credentials or account creation.
+
+## 4. Implementation sequence
+
+1. Inspect source docs, current workflows, existing PRs and exact Goose v1.62.0 extension/tool interfaces.
+2. Write a security threat model and tool-permission matrix before implementation.
+3. Prototype the restricted MCP server locally in the runner context with synthetic fixtures and no credentials.
+4. Unit-test path traversal, symlink escape, disallowed paths, malformed requests, file-size limits, command allowlist, subprocess environment sanitization, timeout and output caps.
+5. Add a manual-only workflow with contents:read for checkout and no write token in the Goose job.
+6. Implement the trusted diff/path validator and separate PR-creation step. Obtain write permission only in that separate step, scoped to contents/pull-requests as narrowly as GitHub supports.
+7. Run a harmless task that adds/edits only one designated documentation fixture on a feature branch. No workflow or register changes in the pilot.
+8. Inspect logs, tool calls, environment boundary, diff, tests and PR. Verify main is unchanged.
+9. Update both registers with actual run IDs, tests, security evidence, SHA and blockers.
+10. Open a PR for human review. Do not merge or dispatch another task without separate approval.
+
+## 5. Acceptance criteria
+
+- Workflow is manual-only, single-concurrency, bounded and uses a fresh standard hosted runner.
+- Goose v1.62.0 is pinned; exact official extension/tool behavior is verified against v1.62.0 docs.
+- Goose has no built-in developer/shell/filesystem tool and no GitHub write token.
+- Restricted MCP tool inventory is exact, documented and tested; no arbitrary shell/network/process tools.
+- Secret isolation is proven by code inspection and negative tests; the model key is never returned by any tool or log.
+- Path allowlist and diff validator fail closed; workflow/security/credential paths are blocked by default.
+- GitHub write credential appears only in the separate trusted PR step; it cannot be read by Goose or MCP.
+- Documentation-only pilot produces a feature branch and PR; main remains unchanged.
+- Static tests are not runtime PASS. Runtime PASS requires an actual manual Actions run and inspected logs/diff/PR.
+- No production feature or video is created in this task.
+
+## 6. Stop conditions
+
+Stop and report BLOCKED if Goose requires unrestricted shell to work, credentials can be read through tools/processes, network isolation cannot be demonstrated, GitHub permissions cannot be sufficiently scoped, path/diff validation can be bypassed, or any unexpected private data, cost, quota or billing issue appears.
+
+## 7. Current evidence and status
+
+- Goose CLI v1.62.0 installation/version/help: verified previously.
+- Goose CLI + Groq fixed harmless inference: GitHub Actions Run #16 succeeded; this proves inference only.
+- Repository coding, extension tool execution, restricted MCP, file writes, tests, branch creation and PR creation: NOT TESTED.
+- Security architecture: requirements registered; implementation and runtime evidence pending.
+- Dispatch: NOT AUTHORIZED by this task registration.
+- Merge: NOT AUTHORIZED.
+- **STATUS: REGISTERED / IMPLEMENTATION NOT STARTED / RUNTIME NOT VERIFIED.**
+
+## 8. Required report
+
+REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTION-BOUNDARY EVIDENCE; exact workflow run URL/ID; changed paths; PR URL; SHA; BLOCKERS. Mark GREEN only after actual runtime and security-boundary evidence.
