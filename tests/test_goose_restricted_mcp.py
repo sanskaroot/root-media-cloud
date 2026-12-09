@@ -59,6 +59,14 @@ class RestrictedMcpTests(unittest.TestCase):
         self.assertTrue(target.is_file())
         self.assertEqual(target.read_text(encoding="utf-8"), note)
 
+    def test_write_refuses_to_overwrite_existing_pilot(self):
+        target = self.root / mcp.PILOT_RELATIVE_PATH
+        target.parent.mkdir(parents=True)
+        target.write_text("existing content", encoding="utf-8")
+        with self.assertRaises(FileExistsError):
+            mcp.write_pilot_note("# Goose Worker Pilot Note")
+        self.assertEqual(target.read_text(encoding="utf-8"), "existing content")
+
     def test_write_rejects_oversize_and_credential_like_content(self):
         with self.assertRaises(ValueError):
             mcp.write_pilot_note("x" * (mcp.MAX_NOTE_BYTES + 1))
