@@ -19,7 +19,7 @@ jobs:
       contents: read
     steps:
       - name: Checkout trusted main source
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
@@ -145,7 +145,7 @@ jobs:
           sha256sum "$ARTIFACT_DIR/AGENT_PILOT.md" | awk '{print "Pilot note SHA-256: " $1}'
 
       - name: Upload documentation-only pilot artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: goose-worker-pilot-${{ github.run_id }}
           path: ${{ runner.temp }}/goose-pilot-artifact/AGENT_PILOT.md
@@ -173,14 +173,14 @@ jobs:
       pull-requests: write
     steps:
       - name: Checkout trusted workflow source
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.sha }}
           path: trusted
           persist-credentials: false
 
       - name: Download documentation-only artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: goose-worker-pilot-${{ github.run_id }}
           path: candidate
