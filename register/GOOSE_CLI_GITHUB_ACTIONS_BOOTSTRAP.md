@@ -374,3 +374,60 @@ Disable or revise only this new workflow on the feature branch if the check fail
 ### STATUS / BLOCKERS
 - **MERGED / IMPLEMENTED / STATIC CHECKS PASS / RUNTIME PENDING.**
 - Next gate: user manually dispatches the Groq Provider Smoke Test workflow; then inspect the allowlisted real error fields. No workflow dispatch was performed as part of this merge.
+
+
+## 11. Phase 2D — Groq 403 response-format diagnostics (2026-12-09)
+
+### REGISTERED BEFORE IMPLEMENTATION
+- Latest observed manual Workflow Run #5: `48203475911`; result HTTP 403.
+- The safe parser reported `error.code/type: unavailable` and a generic fallback. This means the expected nested JSON fields were not extracted; it does not establish invalid credentials or the exact permission cause.
+- User approved proceeding with another diagnostics-only Feature Branch and PR. This approval does not include merge or workflow dispatch.
+- Feature branch: `feature/groq-response-format-diagnostics`; base `main`.
+- Project register was updated first in commit `8d2ba49efd528f33d7fc49c0ee9fc72ee72ed13a`.
+
+### SCOPE / SECURITY
+- Modify only the existing Groq smoke-test workflow and both registers.
+- Add allowlisted response metadata: HTTP status, Content-Type, Content-Length when present, response byte count, UTF-8/JSON parse outcome, top-level JSON key names and nested error key names.
+- For non-JSON/HTML, malformed JSON, unexpected shapes, empty or oversized bodies, emit bounded structural metadata only.
+- Never print raw response body, HTML/text body content, arbitrary values, Authorization, API key, environment values or unrestricted headers.
+- Preserve manual-only trigger, `contents: read`, fixed endpoint/model/prompt, low output cap, short timeout, concurrency one and five-minute job timeout.
+- No secret mutation, key rotation/creation, model change, paid billing, Goose agent, repo write permission, artifacts, deployment, publishing, private repo, BullRoot or RME access.
+
+### ACCEPTANCE / TEST PLAN
+1. Python syntax compilation PASS.
+2. Synthetic cases for valid nested JSON, HTML/non-JSON, malformed JSON, unexpected shape, empty and oversized body; verify no raw body/value leakage.
+3. YAML parse and structural assertions PASS.
+4. Workflow read-back and diff inspection PASS.
+5. Open draft PR to main; leave unmerged. No workflow dispatch as part of this task.
+
+### STATUS / BLOCKERS
+- Register-first: project register commit `8d2ba49efd528f33d7fc49c0ee9fc72ee72ed13a`; task-register registration commit pending.
+- Implementation/static checks/PR: PENDING.
+- Runtime: NOT VERIFIED; after separate merge approval, user manually dispatches.
+- No workflow run is authorized by this registration.
+
+
+### Phase 2D implementation result
+- Project register implementation-evidence commit: `bbe4883bd2f10f5152f9f707f598ab9b57de6195`.
+- Workflow implementation commit: `f09a8eecd1d3e01db0090d304476a9bd0eb3cb3d`; blob `55bf3f1e364277582e4651cd897cc2635c602c8a`.
+- Python parser logic syntax validation: PASS.
+- Six synthetic response cases exercised: nested JSON error, HTML/non-JSON, malformed JSON, unexpected JSON shape, empty body, oversized body. All produced structural metadata only; response values/body content were not included in diagnostic results.
+- Workflow read-back from branch: PASS.
+- Full workflow YAML parser and actionlint: NOT RUN.
+- GitHub Actions runtime / Groq API: NOT RUN; no dispatch performed.
+- Security boundary: no response body/value text, API key, Authorization, environment values or unrestricted headers logged; no secret change, new credential, billing, Goose task, deployment or publishing.
+- Project register result commit: `bbe4883bd2f10f5152f9f707f598ab9b57de6195`.
+- Task register result commit: pending.
+- **Status: IMPLEMENTED / SYNTHETIC CASES PASS / YAML AND RUNTIME NOT VERIFIED.**
+- Draft PR and review: pending; merge and workflow dispatch require separate approval.
+
+
+### PR #24 review gate / final register evidence
+- Draft PR: https://github.com/sanskaroot/root-media-cloud/pull/24 — OPEN / DRAFT / UNMERGED; base `main`.
+- PR head SHA at creation: `9159f55f2049903314d42ccadd369444a6234ba4`; later register-only commits advance the branch head.
+- Project register PR-record commit: `b7ecd15c492d3ee4e54e88ff20baafdc4699e4a0`.
+- This task-register PR-record commit: pending.
+- PR read-back confirmed draft=true, merged=false, three changed files. Both registers and workflow fetched from the feature branch.
+- YAML parser/actionlint: NOT RUN. Workflow runtime/Groq request: NOT RUN.
+- No dispatch, merge, secret change, new credential, billing, Goose task, deployment or publishing.
+- **Status: DRAFT PR READY FOR REVIEW / MERGE NOT AUTHORIZED / RUNTIME NOT VERIFIED.**

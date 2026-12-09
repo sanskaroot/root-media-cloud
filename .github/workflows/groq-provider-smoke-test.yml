@@ -61,48 +61,69 @@ jobs:
                   status = response.status
                   body = json.loads(response.read().decode("utf-8"))
           except urllib.error.HTTPError as exc:
-              # Parse a bounded response in memory; never print raw body or request headers.
-              raw_error = exc.read(65536)
-              exc.close()
-              error_code = "unavailable"
-              error_type = "unavailable"
-              error_message = "Groq rejected the request; no safe error details were available."
-              try:
-                  parsed = json.loads(raw_error.decode("utf-8"))
-                  error = parsed.get("error") if isinstance(parsed, dict) else None
-                  if isinstance(error, dict):
-                      candidate_code = error.get("code")
-                      candidate_type = error.get("type")
-                      candidate_message = error.get("message")
-                      import re
-                      if isinstance(candidate_code, str) and re.fullmatch(r"[A-Za-z0-9_.-]{1,80}", candidate_code):
-                          error_code = candidate_code
-                      if isinstance(candidate_type, str) and re.fullmatch(r"[A-Za-z0-9_.-]{1,80}", candidate_type):
-                          error_type = candidate_type
-                      if isinstance(candidate_message, str):
-                          message = "".join(
-                              char for char in candidate_message
-                              if char.isprintable() or char.isspace()
-                          )
-                          message = re.sub(
-                              r"(?i)\bBearer\s+[^\s,;]+|\b(?:gsk_|sk-)[A-Za-z0-9_-]{8,}",
-                              "[REDACTED]",
-                              message
-                          )
-                          message = re.sub(
-                              r"(?i)(api[_ -]?key|authorization)\s*[:=]\s*[^\s,;]+",
-                              r"\1=[REDACTED]",
-                              message
-                          )
-                          message = " ".join(message.split())[:240]
-                          if message:
-                              error_message = message
-              except (UnicodeDecodeError, json.JSONDecodeError, AttributeError, TypeError):
-                  pass
+              # Emit response structure only; never print response content or arbitrary values.
+              import re
+
+              allowed_header = lambda value, limit=120: (
+                  re.sub(r"[^A-Za-z0-9._/+;= -]", "", str(value))[:limit]
+                  if value is not None else "unavailable"
+              )
+              content_type = allowed_header(exc.headers.get("Content-Type"))
+              raw_length = exc.headers.get("Content-Length")
+              content_length = (
+                  str(raw_length) if isinstance(raw_length, str) and re.fullmatch(r"[0-9]{1,12}", raw_length)
+                  else "unavailable"
+              )
+              raw_error = exc.read(65537)
+              response_bytes = len(raw_error)
+              oversized = response_bytes > 65536
+              if oversized:
+                  raw_error = raw_error[:65536]
+
+              utf8_status = "not_checked"
+              json_status = "not_checked"
+              top_level_keys = []
+              error_keys = []
+              if not oversized:
+                  try:
+                      decoded = raw_error.decode("utf-8")
+                      utf8_status = "valid"
+                  except UnicodeDecodeError:
+                      decoded = ""
+                      utf8_status = "invalid"
+                  if utf8_status == "valid":
+                      try:
+                          parsed = json.loads(decoded)
+                          json_status = "valid"
+                          if isinstance(parsed, dict):
+                              top_level_keys = sorted(
+                                  key for key in parsed
+                                  if isinstance(key, str) and re.fullmatch(r"[A-Za-z0-9_.-]{1,64}", key)
+                              )[:20]
+                              error_obj = parsed.get("error")
+                              if isinstance(error_obj, dict):
+                                  error_keys = sorted(
+                                      key for key in error_obj
+                                      if isinstance(key, str) and re.fullmatch(r"[A-Za-z0-9_.-]{1,64}", key)
+                                  )[:20]
+                          else:
+                              json_status = "valid_non_object"
+                      except json.JSONDecodeError:
+                          json_status = "invalid"
+              else:
+                  utf8_status = "not_checked_oversized"
+                  json_status = "not_checked_oversized"
+
               print(f"Groq API HTTP status: {exc.code}")
-              print(f"Groq error.code: {error_code}")
-              print(f"Groq error.type: {error_type}")
-              print(f"Groq error.message: {error_message}")
+              print(f"Groq response Content-Type: {content_type}")
+              print(f"Groq response Content-Length: {content_length}")
+              print(f"Groq response bytes read: {response_bytes}")
+              print(f"Groq response body oversized: {str(oversized).lower()}")
+              print(f"Groq response UTF-8: {utf8_status}")
+              print(f"Groq response JSON: {json_status}")
+              print(f"Groq response top-level keys: {','.join(top_level_keys) if top_level_keys else 'none'}")
+              print(f"Groq response error keys: {','.join(error_keys) if error_keys else 'none'}")
+              exc.close()
               raise SystemExit(1)
           except urllib.error.URLError as exc:
               print(f"Groq API connection failed: {type(exc.reason).__name__}.")
