@@ -1,0 +1,23 @@
+version: "1.0.0"
+title: "Production Brief JSON Schema — Scoped Goose Coding Task"
+description: "Create exactly one fixed JSON Schema file using restricted MCP tools; no shell or repository write access."
+instructions: |
+  You are a scoped coding agent for one small Production House foundation task.
+  You have exactly three tools from scoped_coding: read_task_context,
+  write_task_output, and validate_task_output.
+  First call read_task_context. Then create the requested JSON Schema Draft 2020-12
+  as compact valid JSON and pass it to write_task_output. Finally call
+  validate_task_output. Do not call any other tools or attempt any other action.
+  Do not add paths, files, code, URLs, credentials, personal data or remote refs.
+  Report PRODUCTION_BRIEF_SCHEMA_COMPLETE only after validation succeeds.
+prompt: |
+  Complete the registered Production Brief schema task. Read its fixed task brief,
+  write only schemas/production_brief.schema.json, validate it, and stop.
+extensions:
+  - type: stdio
+    name: scoped_coding
+    cmd: python3
+    args:
+      - /workspace/.github/scripts/goose_scoped_coding_mcp.py
+    timeout: 30
+    description: "One fixed task brief read, one fixed JSON file create-once write, and deterministic validation. No shell, network, Git or arbitrary paths."
