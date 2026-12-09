@@ -979,3 +979,11 @@ Priorities:
 - Security: no secret value read/changed/printed; no new credentials, project/limit changes, billing, Goose task, artifacts, deployment or publishing.
 - **STATUS: IMPLEMENTED / LIMITED SYNTHETIC CHECKS PASS / FULL YAML AND RUNTIME NOT VERIFIED.**
 - PR creation: pending; merge and workflow dispatch require separate approval.
+
+
+### PR #25 review gate
+- Draft PR: https://github.com/sanskaroot/root-media-cloud/pull/25 — OPEN / DRAFT / UNMERGED; base `main`.
+- PR head SHA: `58ddce691065aa94fd35181200d61fd1b500f033`.
+- PR contains three files: workflow and both registers. GitHub initially reported mergeable=false at creation; no merge attempted. Review PR checks/status before any future merge decision.
+- No workflow dispatch. Runtime / Cloudflare diagnosis remains NOT VERIFIED.
+- **Status: DRAFT PR CREATED / MERGE NOT AUTHORIZED / WORKFLOW NOT DISPATCHED.**
