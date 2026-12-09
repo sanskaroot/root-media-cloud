@@ -194,13 +194,19 @@ def handle_message(message: dict[str, Any]) -> dict[str, Any] | None:
         try:
             result = _tool_call(params.get("name"), params.get("arguments") or {})
             return {"jsonrpc": "2.0", "id": request_id, "result": result}
-        except Exception as exc:
-            # Never return stack traces, filesystem paths or environment details.
-            return {
-                "jsonrpc": "2.0",
-                "id": request_id,
-                "result": {"isError": True, "content": [{"type": "text", "text": str(exc)}]},
-            }
+        except FileExistsError:
+            error_text = "pilot note already exists; overwrite refused"
+        except ValueError as exc:
+            # These messages are fixed by this module and contain no user paths.
+            error_text = str(exc)
+        except Exception:
+            # Never return exception strings, stack traces, paths or environment details.
+            error_text = "restricted tool operation failed"
+        return {
+            "jsonrpc": "2.0",
+            "id": request_id,
+            "result": {"isError": True, "content": [{"type": "text", "text": error_text}]},
+        }
     if request_id is not None:
         return {
             "jsonrpc": "2.0",
