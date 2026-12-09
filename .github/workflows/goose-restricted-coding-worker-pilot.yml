@@ -30,6 +30,8 @@ jobs:
           set -euo pipefail
           python3 -m unittest discover -s tests -p 'test_goose_restricted_mcp.py' -v
           python3 -m py_compile .github/scripts/goose_restricted_mcp.py
+          node --check .github/scripts/create_pilot_pr.js
+          node tests/test_goose_pilot_pr_validator.js
 
       - name: Install pinned Goose CLI v1.62.0
         shell: bash
