@@ -93,6 +93,7 @@ class RestrictedMcpTests(unittest.TestCase):
         )
         mcp.write_pilot_note(note)
         self.assertEqual(mcp.validate_pilot_note(), "GOOSE_PILOT_VALIDATION_PASS")
+        (self.root / mcp.PILOT_RELATIVE_PATH).unlink()
         mcp.write_pilot_note(note + "<script>alert(1)</script>\n")
         with self.assertRaises(ValueError):
             mcp.validate_pilot_note()
