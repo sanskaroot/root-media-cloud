@@ -156,3 +156,44 @@ Disable or revise only this new workflow on the feature branch if the check fail
 - Verify official provider/model compatibility and live free-tier conditions.
 - Present exact model, secret storage and bounded workflow plan before requesting approval to create/configure any credential.
 - Obtain separate approval before provider smoke-test dispatch and again before any Goose agent task dispatch.
+
+
+## 11. Phase 2A — Pinned provider compatibility and free-tier research — 2026-12-09
+
+### REGISTERED / RESEARCHED
+- Exact Goose v1.62.0 source inspected. Groq is a bundled declarative provider using `GROQ_API_KEY` and the OpenAI-compatible Groq chat-completions endpoint. Its pinned model list includes `openai/gpt-oss-120b`.
+- Exact Goose v1.62.0 source inspected. Google Gemini is a native provider using `GOOGLE_API_KEY`; it discovers models dynamically from Google's model API.
+- No custom provider implementation is required for either service.
+
+### IMPLEMENTATION / INTEGRATION
+- Primary recommendation: Groq `openai/gpt-oss-120b`; official Groq docs list tool-use support.
+- Official Groq Free Plan table currently lists 30 RPM, 1,000 RPD, 8K TPM and 200K TPD for this model. These are organization-level published limits; verify the user's own Console before use.
+- Backup: Google Gemini Flash model from Goose's live catalogue. Google's pricing page currently lists `gemini-2.5-flash` as free of charge, but exact RPM/TPM/RPD is project-specific in AI Studio.
+- Google free-tier prompts/outputs may be used to improve Google products. No private/confidential content is allowed in the planned backup test.
+- No provider code, workflow, key or secret has been implemented/configured in this research stage.
+
+### SECURITY & EXECUTION-BOUNDARY EVIDENCE
+- No key/secret, inference request, Goose session or agent task created or executed.
+- No billing, paid plan, upgrade, private repository access, deployment or publishing.
+- Proposed first test is a manual-only fixed-prompt provider connectivity smoke test with `contents: read`, one concurrency slot, short timeout, fixed model and low output cap. It will not invoke Goose tools/extensions, change repository content or execute an agent task.
+- Store a credential only as GitHub Actions repository secret `GROQ_API_KEY` after separate explicit approval. Never place it in source, artifacts, logs, workflow inputs or chat.
+- Agent-task execution and repository-write pilot are separate approval gates.
+
+### TEST EVIDENCE
+- Source compatibility: VERIFIED against pinned Goose tag v1.62.0 files `crates/oi-kit-providers/src/declarative/definitions/groq.json`, `crates/goose/src/providers/google_def.rs`, `crates/oi-kit-providers/src/google.rs`, and `documentation/docs/getting-started/providers.md`.
+- Tool-use support: official Groq model documentation lists `openai/gpt-oss-120b` as supporting tool use.
+- Runtime provider connection: NOT TESTED (no key/inference).
+
+### SOURCES
+- https://console.groq.com/docs/rate-limits
+- https://console.groq.com/docs/tool-use/overview
+- https://ai.google.dev/gemini-api/docs/pricing
+- https://aistudio.google.com/apikey
+
+### SHA / CROSS-REFERENCE
+- Project register research update commit: 1d6f25d185f542422a52d1442ce63f7ee2222e86.
+
+### STATUS / BLOCKER
+- **RESEARCH PASS** for pinned provider compatibility and documented free-plan model limits.
+- **PARTIAL / NOT RUNTIME VERIFIED** for provider connection and all agent behaviour.
+- Next gate: explicit approval to create a Groq API key and store it as GitHub Actions repository secret `GROQ_API_KEY` for the fixed smoke test only. This does not authorize dispatch, agent task execution or repository write access.
