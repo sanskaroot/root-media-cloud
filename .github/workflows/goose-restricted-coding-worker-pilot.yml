@@ -54,8 +54,8 @@ jobs:
           mkdir -p "$CLEAN_WORKSPACE"
           git archive HEAD | tar -x -C "$CLEAN_WORKSPACE"
           test ! -e "$CLEAN_WORKSPACE/.git"
-          docker pull python:3.12-slim
-          IMAGE_ID="$(docker image inspect python:3.12-slim --format '{{.Id}}')"
+          docker pull python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+          IMAGE_ID="$(docker image inspect python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 --format '{{.Id}}')"
           RUNNER_UID="$(id -u)"
           RUNNER_GID="$(id -g)"
           CONTAINER_ID="$(docker create \
@@ -72,7 +72,7 @@ jobs:
             --env PYTHONDONTWRITEBYTECODE=1 \
             --tmpfs /tmp:rw,noexec,nosuid,size=32m \
             --mount "type=bind,source=$CLEAN_WORKSPACE,target=/workspace" \
-            python:3.12-slim sleep infinity)"
+            python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 sleep infinity)"
           docker start "$CONTAINER_ID" >/dev/null
           printf 'CONTAINER_ID=%s\n' "$CONTAINER_ID" >> "$GITHUB_ENV"
           printf 'CLEAN_WORKSPACE=%s\n' "$CLEAN_WORKSPACE" >> "$GITHUB_ENV"
