@@ -1592,3 +1592,22 @@ Priorities:
 - No `$ref` is used in the schema; root, audience and rights declaration objects explicitly reject additional properties.
 - Exact PR-head runtime evidence is still pending; do not merge until the workflow run for the current head SHA is inspected and passes.
 - Status: REGISTERED / TESTS + PR PREFLIGHT IMPLEMENTED / RUNTIME VERIFICATION PENDING.
+
+
+## 2026-12-09 — Production Brief schema v1 verified and merged
+- PR #56 merged to main as `44cf1a2660caf64ed222d6f0758173637d0e76e4`; exact PR-head workflow Run #48343905880 completed SUCCESS.
+- Exact head `7aebc7542a3f31fbde7a3239568905a1942ebfb9`: Draft 2020-12 schema check plus 10 valid/invalid sample tests passed; restricted MCP 13, scoped MCP 9, Groq proxy static 6 + runtime 8, existing schema validator 6, Node validator, credential placement, secret-free workflow scan and actionlint all passed.
+- Production Brief schema is now on main at `schemas/production_brief.schema.json`; root/audience/rights objects reject unknown properties. Audience age_min <= age_max remains a consumer-enforced cross-field rule, not a JSON Schema assertion.
+- Security boundary unchanged: no Goose task run for deterministic fallback, no new secret/permission, no private repository, production asset, publishing, deployment or paid service.
+- Status: REGISTERED / IMPLEMENTED / PR #56 MERGED / EXACT-HEAD RUNTIME PREFLIGHT PASS.
+
+## 2026-12-09 — Register next Production Library contract: Script Schema v1
+- Objective: define the versioned, rights-aware script contract that follows Production Brief and feeds later scene/shot planning.
+- Allowed paths: `schemas/script.schema.json`, `tests/test_script_schema_samples.py`, `.github/workflows/goose-restricted-worker-preflight-tests.yml`, `REGISTER.md`.
+- Forbidden: private repositories, real/private scripts or voice assets, production rendering, publishing/upload, deployment, credentials/secrets, paid services, changes to accepted benchmarks or unrelated workflows.
+- Contract scope: JSON Schema Draft 2020-12; strict root and nested objects; channel and locale alignment with Production Brief; title, logline, audience fit, target duration, narration language, ordered scenes; scene narration/dialogue, visual direction, on-screen text and SFX/music cues; rights/provenance and review state. No remote refs, arbitrary code, or asset binaries.
+- Validation: check_schema; one valid sample; invalid samples for missing required fields, invalid enums, duplicate/invalid scene order or duration bounds where expressible, unknown root/nested fields, and missing rights metadata. Keep cross-field constraints explicitly documented if JSON Schema cannot express them cleanly.
+- Dependency: reuse existing pinned `jsonschema==4.23.0` preflight install; no new package.
+- Acceptance: exact-branch PR preflight passes, schema/sample tests pass, security scan remains secret-free, and PR is reviewed before merge. No automatic merge.
+- Rollback: close PR and leave main untouched; preserve register evidence.
+- Status: REGISTERED / IMPLEMENTATION NOT STARTED.
