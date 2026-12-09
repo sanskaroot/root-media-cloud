@@ -188,6 +188,4 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p candidate
-          cp candidate/production_brief.schema.json candidate/production_brief.schema.json
           python3 .github/scripts/validate_production_brief_schema.py
