@@ -2,3 +2,5 @@ One-time authorization marker for the bounded documentation-only Goose pilot.
 This file exists only to trigger the guarded main-branch pilot workflow once.
 
 Diagnostic retry arm: one additional bounded documentation-only Goose invocation after PR #37 diagnostics merge.
+
+Corrected launcher retry arm: explicit GOOSE_BIN absolute path; one bounded documentation-only run after preflight.
