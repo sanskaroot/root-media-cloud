@@ -206,3 +206,10 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Correct only the test fixture framing to emit actual CRLF bytes. Re-run the runtime suite and all secret-free preflight checks.
 - Do not use Actions secrets, start the proxy, call Groq, run Goose, merge PR #35, deploy or publish as part of this correction.
 - Status: REGISTERED / DIAGNOSIS CONFIRMED FROM JOB LOGS / FIX PENDING.
+
+## 18. CRLF test fix and image digest pin — registered before workflow change (2026-12-09)
+- The failing raw HTTP fixture was sending literal escaped characters rather than CRLF; corrected in the runtime test file.
+- Docker Official Image page reports multi-platform index digest `sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016` for `python:3.12-slim`.
+- Pin this exact index digest consistently for Docker pull, inspect and container creation; then rely on PR-hosted preflight to verify the actual image pull and all tests.
+- No Groq secret/API request, Goose dispatch, PR merge, deployment or publishing.
+- Status: REGISTERED / TEST FIX IMPLEMENTED / DIGEST VERIFIED FROM OFFICIAL DOCKER HUB / WORKFLOW PIN PENDING.
