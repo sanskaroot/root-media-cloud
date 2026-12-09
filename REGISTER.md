@@ -1233,3 +1233,14 @@ Priorities:
 - Existing Goose CLI v1.62.0 + Groq inference Run #16 remains inference-only evidence; repository coding, restricted MCP and PR creation are NOT VERIFIED.
 - Registration commit for task specification: `8dbd98332dac2a5197a299fa0692f06fc6ba7338`.
 - **STATUS: REGISTERED / IMPLEMENTATION NOT STARTED / DISPATCH NOT AUTHORIZED / RUNTIME NOT VERIFIED.**
+
+
+### Goose worker foundation progress — 2026-12-09
+- Implementation branch: `feat/goose-restricted-coding-worker-foundation`.
+- Implemented fixed-path restricted MCP server and Python security tests; fixed target creation uses exclusive create to prevent overwriting.
+- Implemented explicit Goose recipe, manual-only workflow, isolated network-disabled Docker extension container, and separate trusted artifact-validation/PR-creation job.
+- Added Node validator tests and preflight execution in the Goose job.
+- Goose v1.62.0 Docker documentation was checked: `--container` runs configured extensions inside the specified container. The recipe exposes only the restricted stdio extension; no built-in developer/shell/filesystem extension is listed.
+- Groq key is present only in the Goose host process for model inference; workflow does not pass it to the extension container. This boundary is code-inspected, not runtime-proven.
+- **TEST STATUS: NOT RUN. SECURITY STATUS: NOT VERIFIED. GITHUB ACTIONS DISPATCH: NOT AUTHORIZED.**
+- **Overall: PARTIAL IMPLEMENTATION; runtime verification and human review required.**
