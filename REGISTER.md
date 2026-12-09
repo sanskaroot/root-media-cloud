@@ -1205,3 +1205,18 @@ Priorities:
 - Existing Actions secret was present (value masked); no key value was exposed. Goose used provider `groq`, model `openai/gpt-oss-120b`, one fixed harmless prompt, `--no-session`, empty extensions, one turn, 90-second timeout, telemetry disabled.
 - Execution boundary: no extensions/tools/MCP, no repository workspace/code task, no artifact, no repository write, no deployment or publishing. This proves Goose CLI provider inference only, not Goose coding/agent task execution.
 - **STATUS: GOOSE CLI + GROQ INFERENCE VERIFIED PASS. Agent task / repository coding access NOT TESTED and remains a separate approval gate.**
+
+
+## Sanskaroot Production House — Goose master build plan — 2026-12-09
+- Registered the full end-to-end Production House blueprint in `register/SANSKAROOT_PRODUCTION_HOUSE_GOOSE_MASTER_PLAN.md`.
+- Scope: reusable Sanskaroot Production House, first channel Sanskar Root Kids; source-of-truth reconciliation, Goose coding-worker foundation, Story Engine, Storyboard/Shot Planner, Production Library/Asset Ledger, HyperFrames/GSAP animation, optional shot-specific Blender, narration/audio, optional ASR/captions, FFmpeg/FFprobe render/QC, review/delivery and separate publishing gate.
+- Preserves accepted HyperFrames and Blender benchmarks; requires inspection/reuse of existing PR #18 and other open PRs rather than duplicate implementation.
+- Tool adoption is sequential: official docs and licence audit → pinned install only if needed → isolated runtime test → evidence and human review → adoption decision. No bulk blind installation.
+- Production defaults for initial cloud tests: 1280×720, 24fps, H.264/yuv420p, AAC when audio is present, one worker; HyperFrames + GSAP is the 2D default, FFmpeg/FFprobe final pipeline, Blender only for justified 3D shots.
+- Hindi narration candidate: Piper `hi_IN-rohan-medium`, subject to model/source/licence and CPU feasibility verification. No paid/cloud TTS or private voice uploads to the public repository. ASR/captions remain opt-in.
+- First pilot target after foundations: original 60–90 second Sanskar Root Kids story, 2D-first, meaningful character/camera motion, Hindi narration and SFX; user review required. A second distinct pilot is required to prove template reuse.
+- Goose CLI v1.62.0 + Groq inference Run #16 is verified, but repository coding/tools/write access is NOT yet proven. The coding worker is a separate first implementation task; harmless documentation-only pilot and PR review required before any production coding.
+- Safety: public repo uses synthetic/original non-sensitive content only; no private repo/BullRoot access, no secrets exposed to Goose, no direct main push, no merge/auto-merge, no destructive operations, no deployment, no auto-publishing, no paid services or new credentials without separate approval.
+- Feature branch: `register/sanskaroot-production-house-goose-master-plan`.
+- Plan document commit: `3795a4c79253dd50fc1fdf01e4f52fffdd58f165`.
+- Registration status: **REGISTERED / MASTER PLAN CREATED / IMPLEMENTATION NOT STARTED**. Next step is the separate Goose coding-worker foundation; only after that pilot passes may sequential capability work begin.
