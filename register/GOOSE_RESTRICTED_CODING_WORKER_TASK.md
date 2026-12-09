@@ -307,3 +307,9 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Status: REGISTERED / IMPLEMENTED / OFFLINE TESTS UPDATED / SECRET-FREE PR PREFLIGHT PENDING.
 
 - Compact-context one-time pilot marker commit: `021b498abac025e3964ceb13d91d5cf758ed92b1`; only main-branch merge launches the corrected run.
+
+## 28. Compact-context symlink test fixture correction (2026-12-09)
+- PR #41 preflight Run #48330981068: proxy static/runtime tests PASS 8/8; restricted MCP suite 12 PASS / 1 ERROR.
+- Failure: symlink test still unlinks removed `GOOSE_RESTRICTED_CODING_WORKER_TASK.md` instead of replacing the new sole `GOOSE_DOCUMENTATION_PILOT_BRIEF.md` allowlisted file with a symlink.
+- Update test fixture only, preserving symlink rejection behavior; rerun full secret-free preflight. No Goose invocation, Groq API request or Actions secret used by PR preflight.
+- Status: REGISTERED / TEST FIXTURE FAILURE DIAGNOSED / FIX PENDING.
