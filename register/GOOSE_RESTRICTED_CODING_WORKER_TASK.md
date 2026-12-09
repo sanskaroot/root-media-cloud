@@ -313,3 +313,5 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Failure: symlink test still unlinks removed `GOOSE_RESTRICTED_CODING_WORKER_TASK.md` instead of replacing the new sole `GOOSE_DOCUMENTATION_PILOT_BRIEF.md` allowlisted file with a symlink.
 - Update test fixture only, preserving symlink rejection behavior; rerun full secret-free preflight. No Goose invocation, Groq API request or Actions secret used by PR preflight.
 - Status: REGISTERED / TEST FIXTURE FAILURE DIAGNOSED / FIX PENDING.
+
+- Symlink test fixture corrected in commit `4802a8c5319c0b44c44c082d159ec7d2be0d073f`; it now tests symlink rejection for the sole PILOT_BRIEF path.
