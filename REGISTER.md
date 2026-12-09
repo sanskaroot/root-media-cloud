@@ -1527,3 +1527,9 @@ Priorities:
 - After marker PR's secret-free preflight passes, squash merge title must include `[GOOSE-PILOT-ONCE]` to satisfy the workflow guard and start one run.
 - No further retries after this run without inspecting output. No production render, private asset, publishing, deployment, paid service or new credential.
 - Status: FIX MERGED / PREFLIGHT GREEN / ONE CORRECTED PILOT ARMED VIA PR / GOOSE RUN NOT YET STARTED.
+
+## 2026-12-09 — Schema worker shell expansion audit
+- Before arming the Production Brief Schema worker, source review found escaped shell expansions in the workflow: `\${GROQ_API_KEY:-}` and `\${CONTAINER_ID:-}`. The former can turn the secret-presence check into a literal non-empty string instead of checking the actual key; cleanup expression should also use normal shell expansion.
+- Do not dispatch the schema worker until corrected and secret-free preflight/actionlint pass.
+- No secret read, Groq request, or worker run occurred during this audit.
+- Status: REGISTERED / BLOCKER FOUND / FIX PENDING.
