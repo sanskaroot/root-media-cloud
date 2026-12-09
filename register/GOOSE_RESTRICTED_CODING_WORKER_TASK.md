@@ -298,3 +298,10 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Reduce output token budget to 512–768 and cap to two model turns if Goose supports it while preserving required read/write/validate MCP calls.
 - Add tests for brief allowlist, size and tool inventory; update recipe. After preflight, run one corrected pilot only.
 - Status: ROOT CAUSE CONFIRMED / PROVIDER NORMALIZATION PASS / COMPACT CONTEXT FIX REGISTERED BEFORE IMPLEMENTATION.
+
+## 27. Compact context and reduced token budget (2026-12-09)
+- Added `register/GOOSE_DOCUMENTATION_PILOT_BRIEF.md` (<4KB) as the sole allowlisted context read. Full master plan and append-heavy task register remain source of truth in Git but are not passed wholesale to model.
+- MCP allowlist now exposes only `PILOT_BRIEF`; unit tests reject old `MASTER_PLAN` and `WORKER_TASK` names.
+- Recipe updated to read one compact brief. Provider and clean Goose environment max output tokens reduced from 2048 to 768; max-turn/time/concurrency controls unchanged.
+- Commits: brief `0d23dcd976d7d5570afa476d316b51eeb948d7b3`; MCP `271e1e9429979a275ff80dae7da1ce7c8dee1753`; recipe `abe0cdb74667669067f67ffb55d76d2a38438cdd`; tests `5e703a066de7b7db80748629cdaf4e763c3f7fbc`; workflow `7107808f68ada9dce0b00c9aae48962361388612`.
+- Status: REGISTERED / IMPLEMENTED / OFFLINE TESTS UPDATED / SECRET-FREE PR PREFLIGHT PENDING.
