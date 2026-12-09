@@ -1547,3 +1547,11 @@ Priorities:
 - Status: REGISTERED / CLEAN RECONCILIATION BRANCH / FIX PENDING.
 
 - Applied the shell expansion correction on latest main: key presence and container cleanup now use normal shell variable expansion. Workflow commit `d872e3ed6b39bf354a08d2763071d4ba8620a49d`; no escaped dollar-brace expressions remain. Exact-branch secret-free preflight pending; schema worker not dispatched.
+
+
+## 2026-12-09 — Arm one bounded Production Brief Schema Goose task
+- PR #54 merged as `0a731969a6b8fc1fc5daef924fe322c9e508eae6` after exact-head secret-free preflight Run #48336327516 completed SUCCESS: scoped MCP Python tests, trusted validator Node tests, credential-placement check, secret-free workflow scan and actionlint all passed.
+- Schema worker shell correction is now on main: Groq key presence and Docker cleanup use real shell parameter expansion, not escaped literals.
+- Next action: change only the existing `.github/goose/dispatch-production-brief-schema.once` marker with the exact `[GOOSE-SCHEMA-ONCE]` commit-title guard to launch one bounded schema task. This will use the already-configured Groq proxy secret in Actions; no key is exposed to Goose, which receives only the dummy proxy token.
+- Scope: Goose may create only `schemas/production_brief.schema.json`; independent validator job remains read-only and validates the artifact. No production render, private assets, deployment, publishing, paid service or new credential.
+- Status: SHELL FIX MERGED / PREFLIGHT PASS / ONE SCHEMA TASK ARMED NEXT / TASK RESULT PENDING.
