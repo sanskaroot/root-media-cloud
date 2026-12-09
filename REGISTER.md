@@ -1336,3 +1336,6 @@ Priorities:
 - Next verification: PR #35 should automatically trigger this secret-free workflow against its head commit; inspect every job step and exact SHA.
 - Docker image `python:3.12-slim` remains a mutable-tag blocker for the Goose pilot; digest pinning is separate and still required.
 - **Status: REGISTERED / IMPLEMENTATION PENDING / PR-HEAD PREFLIGHT PENDING / GOOSE PILOT BLOCKED.**
+
+- Implemented in commit `b5568c4f41c6f97ab9297afc6a8d0ca2e595091e`: preflight workflow now runs on `pull_request` targeting `main` and still supports `workflow_dispatch`; no `pull_request_target`.
+- Static read-back confirms `contents: read` and no secret references or credential-bearing execution in the preflight workflow. PR-triggered runtime result is pending; Goose pilot remains blocked.
