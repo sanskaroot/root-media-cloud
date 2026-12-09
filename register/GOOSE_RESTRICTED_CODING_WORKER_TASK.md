@@ -363,3 +363,10 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Status: REGISTERED / ROOT CAUSE CONFIRMED / FIX PENDING.
 
 - Corrected six GitHub expression placeholders in the schema worker workflow; commit `68401d7ed9b7ac04b819159917ffb36d9416db74`.
+
+## 25. Reconcile Goose executable path fix against latest main (2026-12-09)
+- PR #47 branch diverged from latest main (9 ahead / 6 behind) due intervening Production Brief Schema work; GitHub marked PR mergeable=false / dirty. It was not merged.
+- Created `fix/goose-cli-path-reconciled` from latest main to preserve all intervening work.
+- Reapply only explicit `GOOSE_BIN="$HOME/.local/bin/goose"` handoff and `os.execve(os.environ["GOOSE_BIN"],...)`, plus secret-free preflight assertion.
+- Root cause evidence: diagnostic Run #48329294118 failed with FileNotFoundError under isolated config HOME; no proxy upstream request marker.
+- Status: REGISTERED / NEW RECONCILIATION BRANCH / IMPLEMENTATION PENDING.
