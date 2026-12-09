@@ -460,3 +460,33 @@ Disable or revise only this new workflow on the feature branch if the check fail
 - Task register closure commit: pending.
 - **STATUS: MERGED / IMPLEMENTED / SYNTHETIC TESTS PASS / YAML AND RUNTIME NOT VERIFIED.**
 - Next action requires user to manually dispatch the workflow; this task did not dispatch it.
+
+
+## Phase 2E — Groq HTTP 403 Cloudflare/User-Agent diagnostic (2026-12-09)
+
+### REGISTERED BEFORE IMPLEMENTATION
+- User authorized a diagnostics-only feature-branch patch and PR creation; merge and workflow dispatch are separate approval gates.
+- Main-branch workflow was inspected directly. It uses Python `urllib.request.Request` and currently supplies Authorization and Content-Type only; there is no explicit User-Agent.
+- Latest run #6 returned HTTP 403, Content-Type `text/plain; charset=UTF-8`, Content-Length 17, valid UTF-8 and invalid JSON.
+- Claude's Cloudflare Error 1010/browser-signature explanation is plausible and consistent with these observations, but remains an unverified hypothesis until a safe pattern/header diagnostic is run.
+
+### SCOPE / SECURITY
+- Feature branch: `feature/groq-cloudflare-1010-user-agent` from `main`.
+- Change only `.github/workflows/groq-provider-smoke-test.yml` plus project/task registers.
+- Add `User-Agent: root-media-cloud-smoke-test/1.0`.
+- On HTTPError, emit only allowlisted/sanitized Server metadata, whether CF-Ray is present, and a Boolean/numeric-code result for an exact bounded `error code: NNNN` body pattern. Never print raw response body, arbitrary response text, Authorization, API key, environment values, or unrestricted headers.
+- Preserve the existing 65,536-byte response cap and all current execution boundaries: manual workflow_dispatch only, contents: read, fixed endpoint/model/prompt, bounded output/timeouts, concurrency one, no Goose agent, no artifact, no deployment/publishing.
+- No secret/project/limit changes, new credentials, paid billing, private repository, BullRoot or RME access.
+
+### ACCEPTANCE / TEST PLAN
+1. Both registers committed before implementation.
+2. Embedded Python syntax validation and synthetic tests for 1010, non-1010 error-code, arbitrary text, invalid UTF-8, empty and oversized bodies.
+3. Assert diagnostic output contains no response body or secret values.
+4. YAML/structural validation where tooling permits; read-back and diff inspection.
+5. Open draft PR to main; leave unmerged. No workflow dispatch.
+
+### STATUS
+- Register-first update: IN PROGRESS.
+- Workflow patch/tests/PR: PENDING.
+- Runtime / Cloudflare diagnosis: NOT VERIFIED.
+- **Merge and workflow dispatch are NOT authorized by this registration.**
