@@ -82,7 +82,7 @@ def write_pilot_note(content: str) -> str:
     target.parent.mkdir(parents=True, exist_ok=True)
     # Re-check every path component after directory creation and use O_NOFOLLOW.
     target = _safe_regular_file(PILOT_RELATIVE_PATH, must_exist=False)
-    flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL
     if hasattr(os, "O_NOFOLLOW"):
         flags |= os.O_NOFOLLOW
     fd = os.open(target, flags, 0o600)
