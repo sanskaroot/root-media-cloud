@@ -503,3 +503,11 @@ Disable or revise only this new workflow on the feature branch if the check fail
 - Security boundary: no API key read/changed/logged, no new credentials, project/limit changes, paid billing, Goose task, artifacts, deployment, publishing, private repo, BullRoot or RME access.
 - **STATUS: IMPLEMENTED / LIMITED SYNTHETIC CHECKS PASS / RUNTIME NOT VERIFIED.**
 - PR creation and review gate: pending; no merge or workflow dispatch authorized.
+
+
+### PR #25 review gate
+- Draft PR: https://github.com/sanskaroot/root-media-cloud/pull/25 — OPEN / DRAFT / UNMERGED; base `main`.
+- PR head at creation: `58ddce691065aa94fd35181200d61fd1b500f033`; register-only follow-up commit is recorded in project register.
+- Three changed files: Groq smoke-test workflow and both registers. GitHub initially reported mergeable=false at creation; no merge attempted.
+- No workflow dispatch. Runtime / Cloudflare diagnosis remains NOT VERIFIED.
+- **Status: DRAFT PR CREATED / MERGE NOT AUTHORIZED / WORKFLOW NOT DISPATCHED.**
