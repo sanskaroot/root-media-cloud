@@ -607,3 +607,14 @@ Disable or revise only this new workflow on the feature branch if the check fail
 - Goose agent task executed=false. This is a provider smoke test only; Goose provider/session/tools and repo coding access remain untested.
 - Project register runtime closure commit: `06dc45ce903ff1f1bf0ab0836bff8a6b99edb2e8`.
 - **STATUS: GROQ PROVIDER CONNECTIVITY AND FIXED SMOKE TEST GREEN; GOOSE RUNTIME NOT YET TESTED.**
+
+
+## Phase 2G — Goose CLI Groq inference smoke test (registered before implementation)
+- Feature branch: `feature/goose-cli-groq-inference-smoke-test` from `main`.
+- Goal: test actual Goose CLI v1.62.0 provider inference using the already-working `GROQ_API_KEY` Actions secret and `openai/gpt-oss-120b`.
+- Official v1.62.0 docs confirm Groq provider uses `GROQ_API_KEY`; CLI supports `goose run --provider groq --model ... --no-session`.
+- Workflow: separate manual-only Actions workflow; install pinned Goose CLI with CONFIGURE=false; one fixed harmless marker prompt; no checkout, extensions, built-in tools, workspace, artifacts or repository access; contents:read only.
+- Capture CLI output in a temporary file; expose only exit status and marker-match Boolean; never print raw output or secrets. Telemetry disabled and execution bounded.
+- No agent task against project code, MCP, GitHub writes, deployment, publishing, private repository, RME or BullRoot.
+- Both registers first; implement, validate and create draft PR. No merge or dispatch approval included.
+- Current gate status: direct Groq API PASS; Goose CLI binary bootstrap PASS; Goose CLI inference NOT TESTED.
