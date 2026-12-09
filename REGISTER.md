@@ -1220,3 +1220,16 @@ Priorities:
 - Feature branch: `register/sanskaroot-production-house-goose-master-plan`.
 - Plan document commit: `3795a4c79253dd50fc1fdf01e4f52fffdd58f165`.
 - Registration status: **REGISTERED / MASTER PLAN CREATED / IMPLEMENTATION NOT STARTED**. Next step is the separate Goose coding-worker foundation; only after that pilot passes may sequential capability work begin.
+
+
+## Goose restricted coding worker foundation — task registered — 2026-12-09
+- Parent master plan: `register/SANSKAROOT_PRODUCTION_HOUSE_GOOSE_MASTER_PLAN.md`, merged through PR #30.
+- Task specification: `register/GOOSE_RESTRICTED_CODING_WORKER_TASK.md`.
+- Task branch: `feat/goose-restricted-coding-worker-foundation`.
+- Objective: implement and prove a manual-only, single-task Goose worker for a harmless documentation-only pilot; this is not Production House feature implementation or video production.
+- Mandatory architecture: Goose receives only a purpose-built restricted MCP extension; no built-in developer/shell/filesystem tools. MCP exposes only path-allowlisted file operations and a small fixed validation-command allowlist. No arbitrary shell, network, Git, environment or credential tools.
+- Security: no GitHub write token in Goose/MCP; trusted diff/path validation and a separate trusted PR-creation step only after validation. Model-key exposure to agent tools must be ruled out; otherwise stop BLOCKED. No main push, merge, auto-merge, destructive Git, deployment or publishing.
+- Required tests include path traversal/symlink escape, forbidden paths, malformed inputs, file-size caps, command allowlist, subprocess environment sanitization, timeouts/output caps, secret/log redaction and main-unchanged verification.
+- Existing Goose CLI v1.62.0 + Groq inference Run #16 remains inference-only evidence; repository coding, restricted MCP and PR creation are NOT VERIFIED.
+- Registration commit for task specification: `8dbd98332dac2a5197a299fa0692f06fc6ba7338`.
+- **STATUS: REGISTERED / IMPLEMENTATION NOT STARTED / DISPATCH NOT AUTHORIZED / RUNTIME NOT VERIFIED.**
