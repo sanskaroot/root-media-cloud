@@ -370,3 +370,8 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Reapply only explicit `GOOSE_BIN="$HOME/.local/bin/goose"` handoff and `os.execve(os.environ["GOOSE_BIN"],...)`, plus secret-free preflight assertion.
 - Root cause evidence: diagnostic Run #48329294118 failed with FileNotFoundError under isolated config HOME; no proxy upstream request marker.
 - Status: REGISTERED / NEW RECONCILIATION BRANCH / IMPLEMENTATION PENDING.
+
+- Reconciled fix implemented on top of latest main: workflow commit `db0b3f890a7dffe00500c15748c76ed4a6be3fbb`; secret-free preflight assertion commit `98120eec2b8515c747ef9bbea35c0cc08d8944dc`.
+- The launcher passes runner-installed `$HOME/.local/bin/goose` as `GOOSE_BIN` through the clean environment; `os.execve` uses that exact path. Preflight asserts both.
+- No secret-bearing Goose workflow run on PR event. No Groq request used for this patch.
+- Status: REGISTERED / IMPLEMENTED / PR PREFLIGHT PENDING / CORRECTED PILOT NOT YET ARMED.
