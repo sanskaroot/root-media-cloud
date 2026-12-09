@@ -65,6 +65,8 @@ jobs:
               raise SystemExit("FAIL: Goose must receive the fixed dummy proxy token")
           if "os.execve(" not in goose[0] or "GOOSE_SAME_PROCESS_ENV_CANARY" not in goose[0]:
               raise SystemExit("FAIL: credential canary must exec Goose with the exact checked environment")
+          if 'GOOSE_BIN="$HOME/.local/bin/goose"' not in goose[0] or 'os.environ["GOOSE_BIN"]' not in goose[0]:
+              raise SystemExit("FAIL: Goose executable must use the absolute runner-installed binary path")
           print("CREDENTIAL_PLACEMENT_STATIC_CHECK: PASS")
           PY
 

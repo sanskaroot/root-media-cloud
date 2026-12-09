@@ -1398,3 +1398,18 @@ Priorities:
 
 - Retry marker updated on `chore/arm-goose-diagnostics-retry`, commit `7a8b9e6c465c27237adbfe40717633924e5fc67f`. This branch only arms the marker; the credential-bearing workflow cannot run until the marker change is merged to main.
 - Status: RETRY MARKER IMPLEMENTED / PR PREFLIGHT PENDING / GOOSE RETRY NOT YET TRIGGERED.
+
+## 2026-12-09 — Goose executable path root cause and correction
+- Diagnostic retry Run #48329294118 reached the restricted task launcher but failed before Goose process start: `FileNotFoundError: /home/runner/work/_temp/goose-home/.local/bin/goose`.
+- Goose CLI was installed at runner `$HOME/.local/bin/goose`; the launcher incorrectly constructed the binary path under the isolated Goose config HOME (`$RUNNER_TEMP/goose-home`).
+- Proxy lifecycle log had no `PROXY_UPSTREAM_REQUEST_STARTED` marker, confirming this diagnostic retry made no Groq upstream request. The first run had the same launcher code; no upstream marker was available then, so first-run API status remains unverified but is highly likely not reached.
+- Fix: pass the absolute runner-installed binary path as explicit `GOOSE_BIN` in the sanitized environment and execute `os.execve(os.environ["GOOSE_BIN"], ...)`. Extend secret-free preflight static check to enforce this path handoff.
+- After preflight passes, trigger one corrected documentation-only pilot through the same marker-only main push guard. No blind retries beyond this corrected run.
+- Status: ROOT CAUSE CONFIRMED / NO GROQ REQUEST IN DIAGNOSTIC RETRY / FIX REGISTERED BEFORE IMPLEMENTATION.
+
+- Implemented executable-path fix: Goose runner binary path is passed explicitly as `GOOSE_BIN="$HOME/.local/bin/goose"` through the sanitized environment; launcher uses `os.environ["GOOSE_BIN"]`, independent of Goose config HOME. Workflow commit `fc312bb2149127faca1bba6a0f190a4ebe3fadc8`.
+- Added secret-free preflight assertion requiring both the explicit GOOSE_BIN handoff and execve use. Preflight commit `492fa0da123fdb7c176c8de3037cc701c7467f91`.
+- One corrected run remains after PR checks pass; marker update is included only to arm that single main-branch run. No auto retry loop.
+- Status: ROOT CAUSE FIX IMPLEMENTED / REGRESSION ASSERTION ADDED / PR PREFLIGHT PENDING / CORRECTED PILOT NOT YET RUN.
+
+- Corrected-run marker updated in the same feature branch at commit `16d03c1e9fea35684f87d168f37b06993bc09c18`; main-only marker path and commit-title guard will launch exactly one corrected run after merge. The PR event itself remains secret-free.

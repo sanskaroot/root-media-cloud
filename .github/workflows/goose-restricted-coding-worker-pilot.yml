@@ -128,7 +128,8 @@ jobs:
             GOOSE_MAX_TOKENS=2048 \
             GOOSE_RECIPE_PATH="$GITHUB_WORKSPACE/.github/goose/worker-pilot.yaml" \
             GOOSE_CONTAINER_ID="$CONTAINER_ID" \
-            python3 -c 'import os,re,sys; k="GROQ_"+"API_KEY"; bad=k in os.environ or any(re.search(r"gsk_[A-Za-z0-9]{20,}",v) for v in os.environ.values()); print("GOOSE_SAME_PROCESS_ENV_CANARY:", "FAIL" if bad else "PASS", file=sys.stderr, flush=True); sys.exit(1) if bad else None; exe=os.path.join(os.environ["HOME"],".local/bin/goose"); args=[exe,"run","--recipe",os.environ["GOOSE_RECIPE_PATH"],"--provider","groq_proxy","--model","openai/gpt-oss-120b","--container",os.environ["GOOSE_CONTAINER_ID"],"--no-session","--max-turns","4","--max-tool-repetitions","3","--output-format","json"]; os.execve(exe,args,os.environ)' > "$OUTPUT_FILE" 2>&1
+            GOOSE_BIN="$HOME/.local/bin/goose" \
+            python3 -c 'import os,re,sys; k="GROQ_"+"API_KEY"; bad=k in os.environ or any(re.search(r"gsk_[A-Za-z0-9]{20,}",v) for v in os.environ.values()); print("GOOSE_SAME_PROCESS_ENV_CANARY:", "FAIL" if bad else "PASS", file=sys.stderr, flush=True); sys.exit(1) if bad else None; exe=os.environ["GOOSE_BIN"]; args=[exe,"run","--recipe",os.environ["GOOSE_RECIPE_PATH"],"--provider","groq_proxy","--model","openai/gpt-oss-120b","--container",os.environ["GOOSE_CONTAINER_ID"],"--no-session","--max-turns","4","--max-tool-repetitions","3","--output-format","json"]; os.execve(exe,args,os.environ)' > "$OUTPUT_FILE" 2>&1
           GOOSE_EXIT=$?
           set -e
           MARKER_PRESENT=false
