@@ -1662,3 +1662,16 @@ Priorities:
 - Consumer-level requirements still needed: enforce unique asset IDs within a manifest, resolve every Scene Plan asset reference against an approved manifest/version, and independently verify content hashes against bytes inside a future private asset pipeline. This metadata-only schema does not provide storage or prove that rights declarations are true.
 - Commits: register-first `0ee6e055b14242d0baeebe6746136e6c6765a3ff`; schema `aaaee01a141438edf88ecf3449999dbce70cc42e`; tests `e9a3b98dd867fdf06dfe89a85994b693b06ea2bb`; workflow `8e1903ef0ed3d9d2c40244ba196ba818d9de43b5`.
 - Status: REGISTERED / IMPLEMENTED / EXACT-BRANCH PREFLIGHT PENDING / NOT MERGED.
+
+
+## 2026-12-09 — Register Render Task Manifest + QC Contract v1
+- Objective: define the handoff contract from approved Scene Plan / Asset Manifest into a deterministic, bounded render task, plus a machine-readable QC report contract. Metadata and validation only; no renderer execution in this phase.
+- Allowed paths: `schemas/render_task.schema.json`, `schemas/qc_report.schema.json`, `tests/test_render_task_qc_schema_samples.py`, `.github/workflows/goose-restricted-worker-preflight-tests.yml`, `REGISTER.md`.
+- Render task fields: task ID/version, source script and scene-plan refs, channel, explicit render profile (1280x720 or 1920x1080, 24/25/30 fps, H.264/yuv420p, worker_count=1), approved asset-manifest reference, output intent as opaque ID, approval gate, and bounded resource/time limits. No arbitrary command, shell, URL, filesystem path, credential or environment injection fields.
+- QC report fields: task ID, status, media probe facts (container/video/audio codecs, dimensions, fps, duration), checks with measured/expected values and pass/fail, bounded issue list, artifact SHA-256, and review state. A schema-valid report does not itself prove media quality; future QC must inspect actual rendered bytes.
+- Security: synthetic fixtures only; no binaries, private assets, voice recordings, secrets, storage URLs, paid APIs, deployment, upload or publish. No new dependency; reuse pinned jsonschema 4.23.0.
+- Validation: Draft 2020-12; strict root/nested properties; enumerated codec/profile/state fields; bounded durations, issue/check arrays and resource caps; valid fixtures and invalid unknown-field, path/URL injection, worker_count, codec, hash and required-field cases. Document referential integrity and actual media probing as consumer/runtime checks.
+- Acceptance: exact-branch secret-free preflight passes all prior schemas, both new suites, restricted MCP/Node tests, credential-placement, secret-free scan and actionlint. Merge only after run fully succeeds.
+- Exclusions: no FFmpeg/HyperFrames execution, no artifact upload, no actual rendering, no production publishing/deployment, no private repository access, no paid services or credentials.
+- Rollback: close PR; main remains unchanged.
+- Status: REGISTERED / IMPLEMENTATION NOT STARTED.
