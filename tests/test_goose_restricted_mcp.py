@@ -38,12 +38,13 @@ class RestrictedMcpTests(unittest.TestCase):
             mcp.read_context_file("WORKER_TASK")
 
     def test_context_symlink_is_rejected(self):
-        source = self.root / "register" / "SANSKAROOT_PRODUCTION_HOUSE_GOOSE_MASTER_PLAN.md"
-        link = self.root / "register" / "GOOSE_RESTRICTED_CODING_WORKER_TASK.md"
+        source = self.root / "register" / "outside.md"
+        source.write_text("# Outside\n", encoding="utf-8")
+        link = self.root / "register" / "GOOSE_DOCUMENTATION_PILOT_BRIEF.md"
         link.unlink()
         link.symlink_to(source)
         with self.assertRaises(ValueError):
-            mcp.read_context_file("WORKER_TASK")
+            mcp.read_context_file("PILOT_BRIEF")
 
     def test_write_is_limited_to_fixed_pilot_file(self):
         note = (
