@@ -1469,3 +1469,5 @@ Priorities:
 - Recipe explicitly documents legacy alias behavior. Recipe commit `446c106e4f7ef795c3eeba5b89dc75c2e61ae60a`.
 - One final corrected-run marker update will be included; no automatic retry loop.
 - Status: LEGACY ALIAS FIX IMPLEMENTED / OFFLINE TEST UPDATED / PR PREFLIGHT PENDING.
+
+- Final compact-context pilot marker updated at commit `750c34410efc27930f2c6e837af08868e1aba444`; only merge to main triggers one bounded run.
