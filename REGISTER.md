@@ -1514,3 +1514,5 @@ Priorities:
 - First schema worker Run #48333851615 failed before tests/proxy due invalid refspec; literal backslashes before GitHub expressions were removed.
 - Arm exactly one schema task run by updating dedicated marker file `.github/goose/dispatch-production-brief-schema.once` in a separate PR with commit title `[GOOSE-SCHEMA-ONCE]`. PR event remains secret-free; only main push to marker path triggers the worker.
 - Status: WORKER IMPLEMENTED / PREFLIGHT GREEN / CHECKOUT FIX MERGED / ONE-TIME RUN MARKER PENDING.
+
+- One-time schema run marker updated in feature branch at commit `57be568424e1e42d5ef0e744f0f62860874450a9`; it will trigger only after merge to main through marker-path + `[GOOSE-SCHEMA-ONCE]` commit-title guard.
