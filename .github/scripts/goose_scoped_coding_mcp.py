@@ -25,11 +25,11 @@ REQUIRED = {
     "prohibited_content", "rights_declaration", "approval_state",
 }
 SECRET_PATTERNS = (
-    re.compile(r"(?i)\\bgh[pousr]_[A-Za-z0-9]{20,}\\b"),
-    re.compile(r"(?i)\\bgithub_pat_[A-Za-z0-9_]{20,}\\b"),
-    re.compile(r"(?i)\\bgsk_[A-Za-z0-9]{16,}\\b"),
-    re.compile(r"(?i)\\bBearer\\s+[A-Za-z0-9._~+/-]{16,}"),
-    re.compile(r"(?i)GROQ_API_KEY\\s*[:=]"),
+    re.compile(r"(?i)\bgh[pousr]_[A-Za-z0-9]{20,}\b"),
+    re.compile(r"(?i)\bgithub_pat_[A-Za-z0-9_]{20,}\b"),
+    re.compile(r"(?i)\bgsk_[A-Za-z0-9]{16,}\b"),
+    re.compile(r"(?i)\bBearer\s+[A-Za-z0-9._~+/-]{16,}"),
+    re.compile(r"(?i)GROQ_API_KEY\s*[:=]"),
 )
 
 
