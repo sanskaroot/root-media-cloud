@@ -44,7 +44,8 @@ jobs:
                       "content": "Reply with exactly: ROOT_MEDIA_CLOUD_GROQ_OK"
                   }
               ],
-              "max_tokens": 24,
+              "max_completion_tokens": 512,
+              "reasoning_effort": "low",
               "temperature": 0
           }
           request = urllib.request.Request(
@@ -141,15 +142,58 @@ jobs:
               print(f"Groq API connection failed: {type(exc.reason).__name__}.")
               raise SystemExit(1)
 
-          choices = body.get("choices") or []
-          message = (choices[0].get("message") or {}) if choices else {}
-          answer = message.get("content")
-          if not isinstance(answer, str) or not answer.strip():
-              raise SystemExit("Groq returned no text response.")
+          import re
 
+          choices = body.get("choices")
+          choice = choices[0] if isinstance(choices, list) and choices and isinstance(choices[0], dict) else {}
+          message = choice.get("message")
+          message = message if isinstance(message, dict) else {}
+          finish_reason_raw = choice.get("finish_reason")
+          finish_reason = (
+              finish_reason_raw
+              if isinstance(finish_reason_raw, str) and finish_reason_raw in {
+                  "stop", "length", "tool_calls", "function_call", "content_filter"
+              }
+              else "unavailable_or_unrecognized"
+          )
+          message_keys = sorted(
+              key for key in message
+              if isinstance(key, str) and re.fullmatch(r"[A-Za-z0-9_.-]{1,64}", key)
+          )[:20]
+          answer = message.get("content")
+          content_empty = not isinstance(answer, str) or not answer.strip()
+          reasoning_value = message.get("reasoning")
+          has_reasoning = bool(reasoning_value)
+
+          usage = body.get("usage")
+          usage = usage if isinstance(usage, dict) else {}
+          usage_summary = {
+              key: usage[key]
+              for key in ("prompt_tokens", "completion_tokens", "total_tokens")
+              if isinstance(usage.get(key), int) and not isinstance(usage.get(key), bool)
+          }
+          completion_details = usage.get("completion_tokens_details")
+          if isinstance(completion_details, dict):
+              reasoning_tokens = completion_details.get("reasoning_tokens")
+              if isinstance(reasoning_tokens, int) and not isinstance(reasoning_tokens, bool):
+                  usage_summary["reasoning_tokens"] = reasoning_tokens
+
+          marker_match = (
+              isinstance(answer, str)
+              and answer.strip() == "ROOT_MEDIA_CLOUD_GROQ_OK"
+          )
           print(f"Groq API HTTP status: {status}")
-          print(f"Model returned: {body.get('model', 'unknown')}")
-          print(f"Fixed-prompt response: {answer.strip()[:240]}")
+          print(f"Model returned: {body.get('model') == 'openai/gpt-oss-120b' and 'expected' or 'unexpected'}")
+          print(f"finish_reason: {finish_reason}")
+          print(f"message keys: {message_keys}")
+          print(f"content empty: {str(content_empty).lower()}")
+          print(f"has reasoning: {str(has_reasoning).lower()}")
+          print(f"usage: {json.dumps(usage_summary, sort_keys=True)}")
+          print(f"expected marker present: {str(marker_match).lower()}")
+          if content_empty:
+              raise SystemExit("Groq returned no text response; safe diagnostics recorded.")
+          if not marker_match:
+              raise SystemExit("Groq response did not match the fixed smoke-test marker.")
           print("PROVIDER_CONNECTIVITY: PASS")
           print("GOOSE_AGENT_TASK_EXECUTED: false")
           PY

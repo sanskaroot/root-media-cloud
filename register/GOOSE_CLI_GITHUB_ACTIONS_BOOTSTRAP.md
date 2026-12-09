@@ -531,3 +531,56 @@ Disable or revise only this new workflow on the feature branch if the check fail
 - No workflow dispatched; no secret/project/limit/billing changes; no Goose agent task, deployment or publishing.
 - **STATUS: MERGED / IMPLEMENTED / MAIN READ-BACK PASS / RUNTIME NOT VERIFIED.**
 - Next gate: user approval is required before a manual GitHub Actions workflow dispatch.
+
+
+## Phase 2F — Groq GPT-OSS empty-content/token-budget diagnostics (2026-12-09)
+
+### REGISTERED BEFORE IMPLEMENTATION
+- Run #7 (`48206800755`) completed HTTP request without HTTPError, but workflow failed because assistant `message.content` was empty or absent. Root cause remains unverified.
+- Existing request had `max_tokens: 24`; diagnostics did not expose finish_reason, message keys, reasoning presence or usage.
+- Official Groq API docs confirm GPT-OSS 120B supports `reasoning_effort: low|medium|high`; `max_tokens` is deprecated in favor of `max_completion_tokens`. References: https://console.groq.com/docs/api-reference and https://console.groq.com/docs/reasoning.
+- User approved a diagnostics feature branch and draft PR with a larger token budget. No merge or dispatch permission is included.
+
+### SCOPE / SECURITY
+- Branch: `feature/groq-gpt-oss-token-diagnostics` from `main`.
+- Change the Groq smoke-test workflow and both registers only.
+- Use `max_completion_tokens: 512` and documented `reasoning_effort: low`.
+- Log only finish_reason, sorted message key names, content-empty Boolean, reasoning-present Boolean, and allowlisted numeric usage counters. Never print content, reasoning text, raw JSON, API key, Authorization, environment values or arbitrary fields.
+- Preserve manual-only dispatch, contents:read, fixed endpoint/model/prompt, explicit User-Agent/Accept, safe HTTPError diagnostics, bounded timeout/concurrency, and no Goose task.
+- Success requires HTTP 200 and exact harmless marker in non-empty assistant content. Empty content remains failure after diagnostics.
+- No secrets/settings changes, new credentials, billing, Goose agent/task, artifacts, deployment, publishing, private repository, BullRoot or RME access.
+
+### ACCEPTANCE / TEST PLAN
+1. Both registers committed before workflow changes.
+2. Python syntax plus synthetic response cases for populated/empty content, reasoning, finish_reason=length, and usage present/missing.
+3. Confirm no response content, reasoning text, raw body or secrets leak to logs.
+4. YAML/structural validation where available and GitHub read-back.
+5. Open a draft PR to main; do not merge or dispatch.
+
+### STATUS
+- Project-register registration commit: `7c2d19d54d9172358dab9487dba2c1c78eb974d2`.
+- Task-register registration commit: pending.
+- Workflow implementation, tests and PR: PENDING.
+- Runtime/root-cause confirmation: NOT VERIFIED.
+- Merge and workflow dispatch remain separate approval gates.
+
+
+### Phase 2F implementation result — Groq GPT-OSS response diagnostics
+- Project register registration commit: `7c2d19d54d9172358dab9487dba2c1c78eb974d2`.
+- Task-register registration commit: `2fc2770f9c70ec83f08aa1df2c256f74dc4da1cd`.
+- Workflow implementation commit: `c8e0622a836f1bb5c131cba201c0ed90b6579797`; workflow blob SHA `0659b71d988afa2ba907947fa905aa5ce5972111`.
+- Replaced deprecated `max_tokens: 24` with `max_completion_tokens: 512`; added documented `reasoning_effort: low` for GPT-OSS 120B.
+- Safe diagnostics: allowlisted finish_reason, sorted message key names, content-empty Boolean, reasoning-present Boolean, numeric usage counters and exact-marker Boolean. No response content, reasoning text, raw JSON or secrets printed.
+- Strict PASS requires HTTP 200 and exact fixed marker in non-empty assistant content; empty/missing content remains failure after diagnostics.
+- Synthetic response cases: PASS (normal, empty/length, reasoning-only, missing fields; 4/4). Full embedded script compile, YAML parser/actionlint and live runtime: NOT RUN.
+- No workflow dispatch, merge, secret/settings changes, new credentials, billing, Goose task, artifact, deployment or publishing.
+- **STATUS: IMPLEMENTED / SYNTHETIC TESTS PASS / FULL VALIDATION AND RUNTIME PENDING.**
+- PR creation: pending. Merge and dispatch remain separate explicit approval gates.
+
+
+### Phase 2F PR #26 review gate
+- Draft PR #26: https://github.com/sanskaroot/root-media-cloud/pull/26 — OPEN / DRAFT / UNMERGED; base `main`.
+- PR head at creation: `f94f16a0eadb23a71321899fd583e053908cd1e6`; base `34dab941be8af3df33d11cf65c73cad3328f730b`.
+- Three changed files; initial PR metadata reports five commits, 141 additions, 7 deletions, mergeable=false.
+- No merge or workflow dispatch. Runtime/root-cause confirmation remains pending.
+- **STATUS: DRAFT PR CREATED / MERGE NOT AUTHORIZED / RUNTIME NOT VERIFIED.**
