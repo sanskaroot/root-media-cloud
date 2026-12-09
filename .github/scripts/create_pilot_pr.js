@@ -42,6 +42,7 @@ function validateArtifact(filePath) {
     /GROQ_API_KEY\\s*[:=]/i,
     /\\bgh[pousr]_[A-Za-z0-9]{20,}\\b/,
     /\\bgithub_pat_[A-Za-z0-9_]{20,}\\b/,
+    /\\bgsk_[A-Za-z0-9]{20,}\\b/i,
     /Bearer\\s+[A-Za-z0-9._~+/-]{16,}/i,
     /https?:\\/\\//i,
     /<script/i,
@@ -90,6 +91,7 @@ async function main() {
   const baseTree = baseCommit.tree && baseCommit.tree.sha;
   if (!baseTree) fail("Could not resolve main tree SHA.");
   const treeSnapshot = await api("GET", `/repos/${owner}/${repo}/git/trees/${baseTree}?recursive=1`);
+  if (treeSnapshot.truncated) fail("Main tree response was truncated; refusing to create a PR without a complete path check.");
   if ((treeSnapshot.tree || []).some((entry) => entry.path === TARGET_PATH)) {
     fail("The fixed pilot target already exists on main; refusing to overwrite it.");
   }
