@@ -256,3 +256,6 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - One controlled diagnostic retry is registered via a single update to the existing marker path. Trigger remains main-only, marker-path-only, and commit-title guarded. No retry loop.
 - Review this retry's logs and determine whether the first attempt reached Groq; do not run further retries without a root-cause fix and fresh review.
 - Status: REGISTERED / DIAGNOSTICS MERGED / PREFLIGHT GREEN / ONE RETRY ARMED PENDING PR.
+
+- Retry marker file updated in the controlled branch at commit `7a8b9e6c465c27237adbfe40717633924e5fc67f`; no Goose execution occurs on the PR event. Main-branch merge is required to trigger the single retry.
+- Status: MARKER IMPLEMENTED / PR PREFLIGHT PENDING / RETRY NOT TRIGGERED.
