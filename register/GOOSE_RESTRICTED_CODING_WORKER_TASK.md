@@ -397,3 +397,5 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - PR #53 became conflicted after the Goose pilot evidence register merged. No merge attempted; reapply the minimal workflow correction on a fresh latest-main branch.
 - Fix escaped shell parameter expansions in the Groq key-presence check and container cleanup. No secret or Groq request used.
 - Status: REGISTERED / CLEAN RECONCILIATION BRANCH / FIX PENDING.
+
+- Applied the shell expansion correction on latest main: key presence and container cleanup now use normal shell variable expansion. Workflow commit `d872e3ed6b39bf354a08d2763071d4ba8620a49d`; no escaped dollar-brace expressions remain. Exact-branch secret-free preflight pending; schema worker not dispatched.
