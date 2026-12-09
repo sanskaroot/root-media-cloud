@@ -355,3 +355,9 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Status: REGISTERED / ROOT CAUSE CONFIRMED / FIX PENDING.
 
 - Validator now accepts bytes or str with the same checks; commit `c117d007043c8e4ea5ecb985aadc553b5211f8c8`.
+
+## 35. Schema worker checkout ref expression correction (2026-12-09)
+- Run #48333851615 failed during checkout with invalid refspec containing a literal backslash before the GitHub SHA.
+- Workflow was generated with escaped `\${{ github.sha }}` text instead of the actual GitHub expression `${{ github.sha }}`. Remove literal backslashes before all `${{ ... }}` placeholders in this workflow.
+- Failure occurred before tests, proxy startup or Groq request; no credential was used.
+- Status: REGISTERED / ROOT CAUSE CONFIRMED / FIX PENDING.
