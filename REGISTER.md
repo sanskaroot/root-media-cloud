@@ -1555,3 +1555,13 @@ Priorities:
 - Next action: change only the existing `.github/goose/dispatch-production-brief-schema.once` marker with the exact `[GOOSE-SCHEMA-ONCE]` commit-title guard to launch one bounded schema task. This will use the already-configured Groq proxy secret in Actions; no key is exposed to Goose, which receives only the dummy proxy token.
 - Scope: Goose may create only `schemas/production_brief.schema.json`; independent validator job remains read-only and validates the artifact. No production render, private assets, deployment, publishing, paid service or new credential.
 - Status: SHELL FIX MERGED / PREFLIGHT PASS / ONE SCHEMA TASK ARMED NEXT / TASK RESULT PENDING.
+
+
+## 2026-12-09 — Schema worker structured MCP input fix
+- Goose schema run #48339092657: checkout, offline MCP/validator tests, isolated container, loopback proxy and same-process credential canary passed; Goose reached Groq (HTTP 200 x2) but failed before write because the model-generated `write_task_output` tool-call arguments were malformed JSON. No schema artifact was created; validator/upload were skipped.
+- Root cause: the MCP tool required a large JSON document encoded as a string argument, forcing extensive quote escaping in model tool-call JSON. This is an interface-design failure, not provider connectivity or credential isolation.
+- Fix plan: change the fixed write tool to accept a structured JSON object (`schema`) and serialize it inside the trusted MCP server; preserve exact fixed path, create-once semantics, size/secret/schema checks, no arbitrary paths. Update recipe and regression tests; run secret-free preflight before one bounded retry.
+- No repeat Goose run until the structured-input fix passes preflight. No paid upgrade, new credential, deployment, publishing or private assets.
+- Status: RUN DIAGNOSED / NO OUTPUT ARTIFACT / FIX REGISTERED BEFORE IMPLEMENTATION.
+
+- Structured-input correction implemented on this branch: `write_task_output` now accepts a structured `schema` object and serializes it inside the fixed-path MCP server; Goose recipe/task brief instructs object input; MCP regression test exercises the exact JSON-RPC tool-call shape. Commits: MCP `e119e2eb3199291fdbe2d4a8cf4c6871577503b2`, recipe `07df75544f8553f8854f23dbf99753fef33a1e1e`, test `74ab425accfe0a17ca3c5bee4e6ff8cacc2dd1ee`. Exact-branch secret-free preflight pending; no second Goose run yet.

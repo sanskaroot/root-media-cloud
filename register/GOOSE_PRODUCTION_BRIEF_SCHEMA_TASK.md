@@ -21,3 +21,11 @@ Each nested object must set `additionalProperties:false` and declare its require
 
 ## Output and safety
 The only write tool creates the fixed file once. Do not request paths or write additional files. No shell, commands, network, Git, GitHub, deployment or publishing. After writing, call the validator. Report completion only if it passes.
+
+
+## Tool-call formatting guidance
+Call `write_task_output` with one structured JSON object argument named `schema` containing the complete schema object. Do not stringify the schema and do not send a large escaped JSON string. The MCP server serializes the object safely to the fixed output file.
+
+
+## Structured writer interface implementation
+The MCP `write_task_output` tool now accepts a structured object argument named `schema`. The server serializes it to JSON internally before applying the existing strict schema, secret, size, fixed-path and create-once checks. Do not send a `content` string.

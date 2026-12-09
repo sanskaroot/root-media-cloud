@@ -97,6 +97,14 @@ class ScopedCodingMcpTests(unittest.TestCase):
         tools = mcp.handle_message({"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
         names = {x["name"] for x in tools["result"]["tools"]}
         self.assertEqual(names, {"read_task_context", "write_task_output", "validate_task_output"})
+        writer = next(x for x in tools["result"]["tools"] if x["name"] == "write_task_output")
+        self.assertEqual(writer["inputSchema"]["required"], ["schema"])
+        self.assertEqual(writer["inputSchema"]["properties"]["schema"]["type"], "object")
+        good = mcp.handle_message({
+            "jsonrpc": "2.0", "id": 3, "method": "tools/call",
+            "params": {"name": "write_task_output", "arguments": {"schema": VALID}},
+        })
+        self.assertFalse(good["result"].get("isError", False))
         bad = mcp.handle_message({
             "jsonrpc": "2.0", "id": 2, "method": "tools/call",
             "params": {"name": "write_task_output", "arguments": {"path": "../../tmp/x", "content": "{}"}},
