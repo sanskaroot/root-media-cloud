@@ -826,3 +826,35 @@ Priorities:
 - Runtime: NOT VERIFIED. No Groq request or workflow dispatch has been made after this change. User must manually dispatch the workflow to obtain the real 403 metadata.
 - Security/execution boundary: no secret mutation, credential creation, paid billing, Goose agent task, repository write token in workflow, deployment, or publishing.
 - Status: **MERGED / IMPLEMENTED / STATIC CHECKS PASS / RUNTIME PENDING**.
+
+
+## Phase 2D — Groq 403 response-format diagnostics — REGISTERED BEFORE IMPLEMENTATION (2026-12-09)
+
+### PROBLEM / EVIDENCE
+- Latest manual Workflow Run #5: https://github.com/sanskaroot/root-media-cloud/actions/runs/48203475911.
+- Result: HTTP 403; diagnostics printed `error.code: unavailable`, `error.type: unavailable`, and generic fallback message.
+- This proves the current parser did not obtain the expected nested JSON error fields; it does NOT prove the API key is invalid or identify the permission cause.
+- The bounded response parser reads at most 65,536 bytes and never logs raw body/headers. The next diagnostic must identify response format without exposing response content.
+
+### REGISTERED SCOPE
+- Feature branch: `feature/groq-response-format-diagnostics`; base `main`.
+- Update only `.github/workflows/groq-provider-smoke-test.yml` plus the two GitHub registers.
+- Add safe metadata: HTTP status, Content-Type, Content-Length (if present), response byte count, UTF-8/JSON parse outcome, top-level JSON key names, and nested error key names.
+- For non-JSON or unexpected structures, print only bounded structural metadata; never print HTML, raw body, arbitrary values, request/response headers beyond the allowlisted content metadata, Authorization, API key, environment variables, or full response body.
+- Preserve manual-only workflow_dispatch, contents: read, fixed Groq endpoint/model/prompt, max_tokens 24, temperature 0, 20-second request timeout, concurrency one, five-minute job timeout.
+- No key rotation/creation, secret edits, model changes, paid billing, Goose CLI/session/task, repository write permission in workflow, artifacts, deployment, publishing, private repo access, or BullRoot/RME work.
+
+### ACCEPTANCE / TEST PLAN
+1. Embedded Python syntax compilation PASS.
+2. Synthetic test cases: valid nested Groq JSON error, non-JSON/HTML body, malformed JSON, unexpected JSON shape, empty body, and oversized body; verify output contains only allowlisted metadata and no body values.
+3. YAML parse and structural assertions PASS.
+4. Read back workflow from feature branch and inspect diff.
+5. Open a draft PR to main; do not merge or dispatch without separate user approval.
+
+### CURRENT STATUS / BLOCKERS
+- Register-first update: IN PROGRESS.
+- Workflow implementation: PENDING.
+- Static checks: PENDING.
+- PR: PENDING.
+- Runtime: NOT VERIFIED; user manually dispatches only after separate merge approval.
+- **No workflow run is authorized by this registration.**
