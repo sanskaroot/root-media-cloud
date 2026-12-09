@@ -1592,3 +1592,43 @@ Priorities:
 - No `$ref` is used in the schema; root, audience and rights declaration objects explicitly reject additional properties.
 - Exact PR-head runtime evidence is still pending; do not merge until the workflow run for the current head SHA is inspected and passes.
 - Status: REGISTERED / TESTS + PR PREFLIGHT IMPLEMENTED / RUNTIME VERIFICATION PENDING.
+
+
+## 2026-12-09 — Production Brief schema v1 merged and verified
+- PR #56 merged by squash into `main`; merge commit: `44cf1a2660caf64ed222d6f0758173637d0e76e4`.
+- Exact PR head `7aebc7542a3f31fbde7a3239568905a1942ebfb9` passed secret-free preflight Run #48343905880: https://github.com/sanskaroot/root-media-cloud/actions/runs/48343905880.
+- Job `tests` completed SUCCESS. Verified schema validation/sample workflow step, restricted MCP tests (9), independent Goose validator tests (6), trusted PR validator (6 assertions), credential placement static check, secret-free workflow check, and actionlint. All job steps succeeded.
+- Security boundary: this was a secret-free PR preflight; no Groq key was provided to the workflow, no Goose task dispatched, no production assets, private repositories, deployment or publishing involved.
+- Status: PRODUCTION BRIEF SCHEMA V1 MERGED / EXACT-HEAD PREFLIGHT PASS. This verifies schema contract and tests, not the full Production House pipeline.
+
+## Next registered task — Script Schema v1
+**Status:** REGISTERED; implementation pending this registration PR.
+
+### Objective
+Define a strict, versioned JSON Schema for the structured script/story output consumed by the future storyboard and shot planner. This is the next small foundation schema after the merged Production Brief schema; it does not implement story generation or invoke an LLM.
+
+### Allowed scope
+- Add only `schemas/script.schema.json` and focused schema sample tests, plus the existing secret-free PR preflight workflow only if an additional test command is required.
+- Reuse pinned `jsonschema==4.23.0` and the existing Draft 2020-12 validation approach.
+- Require schema version, title, language, target audience band, estimated duration, story premise, learning goal/moral, tone, and ordered scene beats.
+- Each scene beat must have a stable ID, order, purpose, estimated duration, narration/dialogue text, visual intent, and transition cue. Bound string lengths, array counts and duration ranges; reject unknown properties at root and nested levels.
+- Keep script content original and child-appropriate; include a field for rights/originality declaration and prohibit external references, executable markup, credentials and personal data.
+- Add one valid sample and negative samples for missing required data, invalid enum/range, duplicate/invalid scene ordering where expressible, missing rights declaration, and extra root/nested properties.
+- Keep the schema deterministic and data-only; no model/provider calls, no story text from private user assets, no media downloads.
+
+### Acceptance criteria
+1. This task registration is merged before implementation begins.
+2. Draft 2020-12 meta-schema validation passes.
+3. Valid sample is accepted; every invalid sample is rejected for the intended reason.
+4. Existing Production Brief tests and restricted-worker security tests remain passing.
+5. Exact PR-head secret-free preflight succeeds; report exact run ID, job steps, test counts and head SHA before merge.
+6. No private assets, credentials, paid services, production render, deployment, or publishing.
+
+### Execution boundaries
+- Public repository `sanskaroot/root-media-cloud` only; synthetic/test fixtures only.
+- Feature branch and PR; no direct main writes, no force-push/reset/deletion, no automatic production workflow.
+- Do not expand Goose permissions or retry the failing Goose schema tool-call workflow; deterministic implementation only.
+- Keep all existing schemas, workflows, benchmark artifacts and finished media unchanged.
+
+### Rollback
+Close the implementation PR without merging if schema semantics or tests fail; preserve the merged Production Brief schema and its tests unchanged.
