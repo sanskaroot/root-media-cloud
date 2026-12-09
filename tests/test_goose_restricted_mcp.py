@@ -1,11 +1,16 @@
 import ast
-import json
+import importlib.util
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from scripts import goose_restricted_mcp as mcp
+ROOT = Path(__file__).resolve().parents[1]
+MCP_PATH = ROOT / ".github" / "scripts" / "goose_restricted_mcp.py"
+SPEC = importlib.util.spec_from_file_location("goose_restricted_mcp", MCP_PATH)
+mcp = importlib.util.module_from_spec(SPEC)
+assert SPEC and SPEC.loader
+SPEC.loader.exec_module(mcp)
 
 
 class RestrictedMcpTests(unittest.TestCase):
