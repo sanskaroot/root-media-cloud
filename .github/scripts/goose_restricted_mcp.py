@@ -128,7 +128,7 @@ TOOLS = [
     },
     {
         "name": "write_pilot_note",
-        "description": "Create or replace only the fixed documentation pilot file. Content is limited to 6000 UTF-8 bytes and credential-like strings are rejected.",
+        "description": "Create only the fixed documentation pilot file; existing files are never overwritten. Content is limited to 6000 UTF-8 bytes and credential-like strings are rejected.",
         "inputSchema": {
             "type": "object",
             "properties": {"content": {"type": "string", "maxLength": 6000}},
