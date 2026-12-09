@@ -1339,3 +1339,11 @@ Priorities:
 
 - Implemented in commit `b5568c4f41c6f97ab9297afc6a8d0ca2e595091e`: preflight workflow now runs on `pull_request` targeting `main` and still supports `workflow_dispatch`; no `pull_request_target`.
 - Static read-back confirms `contents: read` and no secret references or credential-bearing execution in the preflight workflow. PR-triggered runtime result is pending; Goose pilot remains blocked.
+
+
+## 2026-12-09 — PR #35 automatic preflight failure diagnosis and correction
+- PR-triggered runs #48327011025 and #48327047235 executed on `fix/goose-proxy-runtime-audit`; both failed in the oversized-request runtime test, not because the proxy accepted an oversized request.
+- Job logs show the raw-socket test sent literal backslash-r/backslash-n sequences instead of HTTP CRLF delimiters, so the test server never parsed the request and the client timed out.
+- Correct the test fixture to send actual CRLF bytes, rerun the exact runtime suite and PR preflight, then inspect all job steps.
+- No Groq secret, live Groq request, Goose task dispatch, merge, deployment or publishing is authorized by this correction.
+- Status: FAILURE DIAGNOSED / REGISTER UPDATED BEFORE FIX / RUNTIME CORRECTION PENDING.
