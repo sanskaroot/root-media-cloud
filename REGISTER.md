@@ -743,3 +743,17 @@ Priorities:
 - **NOT YET IMPLEMENTED:** workflow file.
 - **NOT RUN:** provider connectivity test.
 - Next gate after implementation: user approval to manually dispatch the fixed smoke test. A successful response proves connectivity only, not Goose agent execution.
+
+
+### Phase 2B implementation update — 2026-12-09
+- **IMPLEMENTED:** `.github/workflows/groq-provider-smoke-test.yml` on feature branch `feature/groq-provider-smoke-test`.
+- Workflow is `workflow_dispatch` only; `contents: read`; concurrency 1; 5-minute job timeout; no checkout, Goose CLI, tools/extensions, artifacts, repository writes or deployment.
+- Sends one fixed harmless prompt to Groq `openai/gpt-oss-120b`, max_tokens 24, with the key read only from Actions secret `GROQ_API_KEY` and passed via process environment.
+- Error handling does not print HTTP response bodies or request headers; no secret is printed or persisted.
+- **STATIC REVIEW:** workflow content read back from GitHub; manual-only trigger, fixed endpoint/model/prompt, least-privilege permissions and no agent execution path confirmed by inspection. Automated YAML/actionlint validation and runtime execution have not been performed.
+- **TEST EVIDENCE:** no provider API request; no workflow run; provider connectivity NOT VERIFIED.
+- **SECURITY / EXECUTION BOUNDARY:** secret setup remains user-reported; secret value not accessible for inspection. No inference dispatched, no Goose agent task, no repository write access, no billing/upgrade, no private repo or production access.
+- **IMPLEMENTATION COMMIT:** `93487ca8c59c2c9af40f158d53c0c550bccbc332`.
+- **WORKFLOW BLOB SHA:** `71378ddabce6c38687b366da0de4921e84e31538`.
+- **REGISTER UPDATE COMMIT:** pending task-register update; recorded after write.
+- **STATUS:** IMPLEMENTED / STATICALLY INSPECTED / NOT RUNTIME VERIFIED. Next gate is separate user approval to dispatch this exact smoke-test workflow. Do not dispatch automatically.
