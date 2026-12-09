@@ -1041,3 +1041,14 @@ Priorities:
 - Workflow implementation/tests/PR: PENDING.
 - Root cause and runtime after patch: NOT VERIFIED.
 - Merge and workflow dispatch remain separate approval gates.
+
+
+### Phase 2F implementation evidence — GPT-OSS empty-content diagnostics
+- Workflow implementation commit: `c8e0622a836f1bb5c131cba201c0ed90b6579797`; workflow blob SHA `0659b71d988afa2ba907947fa905aa5ce5972111`.
+- Request now uses `max_completion_tokens: 512` (replacing deprecated `max_tokens: 24`) and documented `reasoning_effort: low`.
+- HTTP-200 response diagnostics emit only allowlisted finish_reason, sanitized message key names, Boolean content-empty, Boolean reasoning-present, numeric usage counters and expected-marker Boolean. Response content/reasoning text and raw JSON are not printed.
+- Success remains strict: HTTP 200 plus exact fixed marker in non-empty assistant content. Empty content is diagnosed then fails closed.
+- Synthetic response tests: PASS (normal content, empty content with finish_reason=length, reasoning-only, and missing fields; 4/4). Verified usage counters and reasoning token count are numeric-only; no content/reasoning text returned by diagnostics.
+- Full embedded workflow Python syntax compilation, full YAML parser/actionlint: NOT RUN. GitHub Actions runtime: NOT RUN. No workflow dispatch.
+- Security boundary: no secret/project/limit changes, new credentials, billing, Goose agent/task, artifact, deployment, publishing, private repo, BullRoot or RME access.
+- **STATUS: IMPLEMENTED / SYNTHETIC RESPONSE TESTS PASS / FULL WORKFLOW VALIDATION AND RUNTIME PENDING.**
