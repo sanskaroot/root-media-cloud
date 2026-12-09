@@ -44,6 +44,9 @@ jobs:
       - name: Validate Asset Manifest schema and sample manifests
         run: python -m unittest discover -s tests -p 'test_asset_manifest_schema_samples.py' -v
 
+      - name: Validate Render Task and QC schemas and sample contracts
+        run: python -m unittest discover -s tests -p 'test_render_task_qc_schema_samples.py' -v
+
       - name: Run restricted MCP Python tests
         run: |
           set -euo pipefail
