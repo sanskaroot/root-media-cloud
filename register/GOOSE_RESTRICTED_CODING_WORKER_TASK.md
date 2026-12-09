@@ -315,3 +315,18 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Status: REGISTERED / TEST FIXTURE FAILURE DIAGNOSED / FIX PENDING.
 
 - Symlink test fixture corrected in commit `4802a8c5319c0b44c44c082d159ec7d2be0d073f`; it now tests symlink rejection for the sole PILOT_BRIEF path.
+
+## 29. Goose compact-context alias mismatch (2026-12-09)
+- Run #48331409348 used the compact-context workflow and 768 output-token cap. Goose nevertheless called `WORKER_TASK`, `MASTER_PLAN`, and lowercase `master_plan`; MCP rejected them as not allowlisted. Proxy received HTTP 200 x4, so no Groq quota/provider failure.
+- Add compatibility aliases `PILOT_BRIEF`, `MASTER_PLAN`, `WORKER_TASK` (case-insensitive) all resolving to the exact same compact brief path. Do not restore access to full master plan/task register. Update schema/tool description/recipe and tests.
+- No retry loop; after secret-free preflight passes, one final bounded documentation-only pilot. No paid tier upgrade.
+- Status: REGISTERED / ROOT CAUSE CONFIRMED / ALIAS FIX PENDING.
+
+## 30. Compact context alias compatibility (2026-12-09)
+- Run #48331409348 showed Goose continued to call legacy names `WORKER_TASK`, `MASTER_PLAN`, lowercase `master_plan`; proxy saw HTTP 200 x4, so no provider error.
+- MCP now accepts these names case-insensitively as aliases for the exact same compact brief path; full master plan/task register remain inaccessible. MCP commit `ef57f6f137d6bef25f1625ad41b51fd574696c1b`.
+- Tests verify aliases resolve to the same brief and arbitrary names reject. Test commit `26e95706ccfe8e0ac98b15ccb63e4d0561a4b16f`.
+- Recipe explains alias behavior. Commit `446c106e4f7ef795c3eeba5b89dc75c2e61ae60a`.
+- Status: REGISTERED / IMPLEMENTED / PR PREFLIGHT PENDING.
+
+- Final pilot marker commit: `750c34410efc27930f2c6e837af08868e1aba444`; main-only marker trigger will launch one final corrected run after preflight and merge.

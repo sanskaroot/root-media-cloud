@@ -20,9 +20,8 @@ MAX_CONTEXT_BYTES = 32_000
 MAX_NOTE_BYTES = 6_000
 PILOT_RELATIVE_PATH = Path("docs/goose-worker-pilot/AGENT_PILOT.md")
 
-CONTEXT_FILES = {
-    "PILOT_BRIEF": Path("register/GOOSE_DOCUMENTATION_PILOT_BRIEF.md"),
-}
+CONTEXT_FILE = Path("register/GOOSE_DOCUMENTATION_PILOT_BRIEF.md")
+CONTEXT_NAMES = {"PILOT_BRIEF", "MASTER_PLAN", "WORKER_TASK"}
 
 SECRET_PATTERNS = (
     re.compile(r"(?i)\bgh[pousr]_[A-Za-z0-9]{20,}\b"),
@@ -60,9 +59,11 @@ def _safe_regular_file(path: Path, *, must_exist: bool) -> Path:
 
 
 def read_context_file(name: str) -> str:
-    if name not in CONTEXT_FILES:
+    if not isinstance(name, str) or name.strip().upper() not in CONTEXT_NAMES:
         raise ValueError("context file is not allowlisted")
-    path = _safe_regular_file(CONTEXT_FILES[name], must_exist=True)
+    # Legacy labels are aliases only; every accepted name resolves to this one
+    # compact brief. Full master-plan and worker-register paths are never read.
+    path = _safe_regular_file(CONTEXT_FILE, must_exist=True)
     data = path.read_bytes()
     if len(data) > MAX_CONTEXT_BYTES:
         raise ValueError("context file exceeds size limit")
@@ -117,7 +118,7 @@ def validate_pilot_note() -> str:
 TOOLS = [
     {
         "name": "read_context_file",
-        "description": "Read one of two fixed, public project context documents. No arbitrary paths are accepted.",
+        "description": "Read the one fixed compact pilot brief. PILOT_BRIEF, MASTER_PLAN and WORKER_TASK are aliases for this same file; no other paths are accepted.",
         "inputSchema": {
             "type": "object",
             "properties": {"name": {"type": "string", "enum": ["MASTER_PLAN", "WORKER_TASK"]}},

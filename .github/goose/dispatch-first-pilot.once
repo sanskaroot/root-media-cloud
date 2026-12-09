@@ -8,3 +8,5 @@ Corrected launcher retry arm: explicit GOOSE_BIN absolute path; one bounded docu
 Provider compatibility correction arm: strip Groq-unsupported reasoning_content from follow-up messages; one bounded documentation-only pilot after preflight.
 
 Compact context retry arm: sole PILOT_BRIEF context and 768 max output tokens; one bounded run after preflight.
+
+Final pilot arm: legacy context labels resolve only to the compact brief; one bounded documentation-only attempt after PR preflight.

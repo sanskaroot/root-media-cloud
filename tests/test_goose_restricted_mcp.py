@@ -29,13 +29,15 @@ class RestrictedMcpTests(unittest.TestCase):
         self.temp.cleanup()
 
     def test_only_named_context_files_are_readable(self):
-        self.assertEqual(mcp.read_context_file("PILOT_BRIEF"), "# Compact pilot brief\n")
+        expected = "# Compact pilot brief\n"
+        self.assertEqual(mcp.read_context_file("PILOT_BRIEF"), expected)
+        self.assertEqual(mcp.read_context_file("MASTER_PLAN"), expected)
+        self.assertEqual(mcp.read_context_file("WORKER_TASK"), expected)
+        self.assertEqual(mcp.read_context_file("master_plan"), expected)
         with self.assertRaises(ValueError):
             mcp.read_context_file("../../etc/passwd")
         with self.assertRaises(ValueError):
-            mcp.read_context_file("MASTER_PLAN")
-        with self.assertRaises(ValueError):
-            mcp.read_context_file("WORKER_TASK")
+            mcp.read_context_file("REGISTER")
 
     def test_context_symlink_is_rejected(self):
         source = self.root / "register" / "outside.md"

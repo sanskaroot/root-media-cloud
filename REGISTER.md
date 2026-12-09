@@ -1455,3 +1455,19 @@ Priorities:
 - Status: COMPACT CONTEXT IMPLEMENTED / PROXY TESTS PASS / MCP 12 PASS 1 FIXTURE ERROR / FIX REGISTERED BEFORE IMPLEMENTATION.
 
 - Fixed symlink test fixture to replace the sole PILOT_BRIEF file with a symlink and assert the allowlisted read rejects it. Commit `4802a8c5319c0b44c44c082d159ec7d2be0d073f`.
+
+## 2026-12-09 — Goose pilot stale context-name compatibility
+- Run #48331409348 used the compact brief and 768-token budget, but Goose still attempted legacy names `WORKER_TASK`, `MASTER_PLAN`, then lowercase `master_plan` despite the updated recipe. The MCP server rejected each as not allowlisted; proxy saw HTTP 200 x4, no provider/quota error.
+- This indicates recipe/model instruction mismatch or stale name priors, not a filesystem issue. Preserve the strict single-file boundary while adding backward-compatible aliases that all resolve to the same compact brief.
+- Normalize name case; accept `PILOT_BRIEF`, `MASTER_PLAN`, `WORKER_TASK` as aliases for the single fixed path `register/GOOSE_DOCUMENTATION_PILOT_BRIEF.md`. Never re-enable reads of full master plan or task register. Add tests proving aliases return only compact brief and arbitrary names are rejected.
+- Update tool description/schema and recipe to explicitly say all legacy aliases resolve to the compact brief only.
+- No automatic retry loop; after secret-free preflight passes, one final bounded documentation-only pilot. No paid upgrade.
+- Status: COMPACT CONTEXT + 768 TOKENS IN PLACE / PROVIDER 200x4 / LEGACY NAME MISMATCH CONFIRMED / ALIAS FIX REGISTERED BEFORE IMPLEMENTATION.
+
+- Implemented case-insensitive legacy aliases `PILOT_BRIEF`, `MASTER_PLAN`, `WORKER_TASK`, all mapped to the one fixed compact brief path; full master plan and task register remain inaccessible to MCP. MCP commit `ef57f6f137d6bef25f1625ad41b51fd574696c1b`.
+- Updated tests to verify all aliases (including lowercase) return the same brief and arbitrary names are rejected. Test commit `26e95706ccfe8e0ac98b15ccb63e4d0561a4b16f`.
+- Recipe explicitly documents legacy alias behavior. Recipe commit `446c106e4f7ef795c3eeba5b89dc75c2e61ae60a`.
+- One final corrected-run marker update will be included; no automatic retry loop.
+- Status: LEGACY ALIAS FIX IMPLEMENTED / OFFLINE TEST UPDATED / PR PREFLIGHT PENDING.
+
+- Final compact-context pilot marker updated at commit `750c34410efc27930f2c6e837af08868e1aba444`; only merge to main triggers one bounded run.
