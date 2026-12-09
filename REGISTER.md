@@ -1411,3 +1411,5 @@ Priorities:
 - Added secret-free preflight assertion requiring both the explicit GOOSE_BIN handoff and execve use. Preflight commit `492fa0da123fdb7c176c8de3037cc701c7467f91`.
 - One corrected run remains after PR checks pass; marker update is included only to arm that single main-branch run. No auto retry loop.
 - Status: ROOT CAUSE FIX IMPLEMENTED / REGRESSION ASSERTION ADDED / PR PREFLIGHT PENDING / CORRECTED PILOT NOT YET RUN.
+
+- Corrected-run marker updated in the same feature branch at commit `16d03c1e9fea35684f87d168f37b06993bc09c18`; main-only marker path and commit-title guard will launch exactly one corrected run after merge. The PR event itself remains secret-free.
