@@ -391,3 +391,11 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Trusted job created branch `goose/worker-pilot-48335329210-1` but GitHub returned 403 only on POST /pulls. No workflow permissions were expanded. Connected GitHub integration created PR #51 for human review.
 - Evidence is limited to one bounded documentation task; it does not prove general code-writing or full Production House capability.
 - Status: GOOSE DOC PILOT PASS / PR #51 OPEN / PRODUCTION HOUSE BUILD NOT STARTED.
+
+
+## 29. Reconcile schema worker shell expansion fix on latest main (2026-12-09)
+- PR #53 became conflicted after the Goose pilot evidence register merged. No merge attempted; reapply the minimal workflow correction on a fresh latest-main branch.
+- Fix escaped shell parameter expansions in the Groq key-presence check and container cleanup. No secret or Groq request used.
+- Status: REGISTERED / CLEAN RECONCILIATION BRANCH / FIX PENDING.
+
+- Applied the shell expansion correction on latest main: key presence and container cleanup now use normal shell variable expansion. Workflow commit `d872e3ed6b39bf354a08d2763071d4ba8620a49d`; no escaped dollar-brace expressions remain. Exact-branch secret-free preflight pending; schema worker not dispatched.

@@ -1538,3 +1538,12 @@ Priorities:
 - Credential canary passed for Goose process; actual bounded Goose task executed successfully. Agent container remained network=none, read-only root, CapDrop ALL, non-root; Goose had only restricted MCP tools.
 - This is a documentation-only capability proof. It does not prove general repository coding, arbitrary tool access, or Production House completion.
 - Status: GOOSE DOCUMENTATION PILOT PASS / PR #51 OPEN FOR HUMAN REVIEW / PRODUCTION HOUSE BUILD NOT STARTED.
+
+
+## 2026-12-09 — Reconcile schema worker shell expansion fix on latest main
+- Prior PR #53 branch became conflicted after the successful Goose pilot register update merged to main. No merge attempted; create a clean branch from current main and reapply only the shell expansion correction.
+- Static issue: shell checks for Groq key presence and container cleanup contained escaped parameter expansions. They must expand actual shell variables.
+- No secret read, Groq request, or schema worker dispatch during this correction.
+- Status: REGISTERED / CLEAN RECONCILIATION BRANCH / FIX PENDING.
+
+- Applied the shell expansion correction on latest main: key presence and container cleanup now use normal shell variable expansion. Workflow commit `d872e3ed6b39bf354a08d2763071d4ba8620a49d`; no escaped dollar-brace expressions remain. Exact-branch secret-free preflight pending; schema worker not dispatched.
