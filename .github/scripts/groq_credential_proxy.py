@@ -1,4 +1,5 @@
 import http.client,json,os
+HTTPSConnection=http.client.HTTPSConnection
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 HOST="127.0.0.1"; PORT=18789; UPSTREAM="api.groq.com"; UP_PATH="/openai/v1/chat/completions"
 MODEL="openai/gpt-oss-120b"; DUMMY="root-media-cloud-goose-proxy-dummy-token-v1"; LIMIT=1000000
@@ -24,12 +25,13 @@ class H(BaseHTTPRequestHandler):
    raw=self.rfile.read(n); obj=validate(self.path,self.headers.get("Authorization",""),raw)
   except PermissionError: return self.reply(401,b"unauthorized")
   except Exception: return self.reply(400,b"invalid request")
-  conn=http.client.HTTPSConnection(UPSTREAM,timeout=90)
+  conn=HTTPSConnection(UPSTREAM,timeout=90)
   try:
    conn.request("POST",UP_PATH,body=raw,headers={"Authorization":"Bearer "+KEY,"Content-Type":"application/json","Accept":"text/event-stream" if obj.get("stream") else "application/json","User-Agent":"root-media-cloud-proxy/1.0"})
    res=conn.getresponse(); self.send_response(res.status); self.send_header("Content-Type",res.getheader("Content-Type","application/json")); self.send_header("Cache-Control","no-store"); self.send_header("Connection","close"); self.end_headers()
+   read_chunk=getattr(res,"read1",res.read)
    while True:
-    chunk=res.read(65536)
+    chunk=read_chunk(65536)
     if not chunk: break
     self.wfile.write(chunk); self.wfile.flush()
   except Exception:

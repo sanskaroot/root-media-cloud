@@ -135,3 +135,81 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Implemented: changed the proxy readiness polling loop variable from `attempt` to `_` in `.github/workflows/goose-restricted-coding-worker-pilot.yml` (commit `fdd403a18bcfe241b09eeb26c94fdafc8bc556ba`). This is a lint-only change; retry count and timeout behavior are unchanged.
 - Verification: static read-back only so far; preflight rerun pending. Do not report actionlint PASS until the new run log confirms it.
 - Status: **REGISTERED / IMPLEMENTED / RUNTIME PREFLIGHT PENDING / GOOSE PILOT BLOCKED**.
+
+
+## 12. Proxy runtime and execution-boundary audit — registered before implementation (2026-12-09)
+- Branch: `fix/goose-proxy-runtime-audit`; base main SHA: `9d4c23c3199135c53a2187059afdd5b914958d32`.
+- Preflight evidence: Run #3 `48320250926` SUCCESS; Python 19/19, Node validator 6 assertions, credential placement PASS, secret-free workflow PASS, actionlint PASS. This is not live proxy/provider evidence.
+- Source finding: the current workflow cleanup nests proxy termination inside the container-ID condition. Split container cleanup and proxy PID cleanup into independent guarded blocks.
+- Goose v1.62.0 documentation describes `--container` as running configured extensions inside the specified container; Goose CLI/provider remains on the host. Thus localhost provider traffic should reach the host loopback proxy, while the MCP server is confined to the no-network container. This is documentation-backed architecture, not runtime proof.
+- Custom provider JSON supports OpenAI-compatible API endpoint URLs and environment-selected API keys; actual Goose v1.62.0 compatibility remains untested.
+- Planned implementation: add offline HTTP-handler runtime tests using a fake upstream only; do not send a Groq request or use the Actions Groq secret. Test loopback health, dummy-token rejection/acceptance, exact route/model allowlist, request-size limits, fixed upstream host/path, auth header substitution, JSON forwarding, SSE streaming forwarding, response status/body and no request logging.
+- Planned workflow validation: run the secret-free preflight only after implementation is committed to this feature branch. Do not dispatch the Goose worker pilot.
+- Security review must also inspect process environment separation, Goose host/container process boundary, proxy bind address, cleanup on all exit paths, and logs/output redaction.
+- **Authorization boundary:** user approved continuation of security audit only. No live Groq API request, no Goose task dispatch, no PR merge, no new credential, no paid service, no deployment/publishing.
+- **Status: REGISTERED / IMPLEMENTATION PENDING / RUNTIME TESTS NOT RUN / GOOSE PILOT BLOCKED.**
+
+
+## 13. Proxy runtime audit — implementation evidence (2026-12-09)
+- Corrected workflow cleanup: Docker container removal and proxy PID termination are independent guarded operations.
+- Proxy uses an injectable HTTPS transport symbol for offline testing and HTTPResponse.read1() when available to forward SSE chunks incrementally.
+- Added tests/test_groq_credential_proxy_runtime.py, exercising the actual HTTP handler on a local ephemeral loopback port with a fake HTTPS upstream.
+- Local test result: 7/7 PASS — health endpoint, dummy-token rejection, path rejection, model rejection, fixed upstream host/path and key substitution, JSON response forwarding, SSE chunk forwarding, and oversized Content-Length rejection.
+- No request was sent to api.groq.com; no real Groq key or GitHub Actions secret was used in the local test.
+- Updated the secret-free preflight workflow to run this runtime suite and require the canary to os.execve Goose in the same process with the exact environment that was checked.
+- Goose v1.62.0 docs state --container runs configured extensions inside the specified Docker container; Goose CLI remains on host. The extension container is --network none; the host CLI reaches the host-loopback proxy. This is architecture evidence from official documentation, not a live Goose execution.
+- NOT VERIFIED: GitHub preflight after these changes; actual Goose v1.62.0 custom-provider handshake through proxy; live proxy health/start/cleanup on hosted runner; live credential canary; real Groq response. No live Groq request has been made.
+- NOT AUTHORIZED / NOT DONE: Goose task dispatch, PR merge, deployment, publishing, paid services, new credentials.
+- Current status: IMPLEMENTED / LOCAL PROXY RUNTIME TESTS 7/7 PASS / GITHUB PREFLIGHT PENDING / GOOSE PILOT BLOCKED.
+
+
+## 14. Workflow action pinning — registered before implementation (2026-12-09)
+- Audit found mutable major-version tags in the Goose worker workflow: actions/checkout@v4, actions/upload-artifact@v4, actions/download-artifact@v4.
+- Verified current official v4 tag targets:
+  - checkout: 11d5960a326750d5838078e36cf38b85af677262
+  - upload-artifact: ea165f8d65b6e75b540449e92b4886f43607fa02
+  - download-artifact: d3f86a106a0bac45b974a628896c90dbdf5c8093
+- Implement only exact SHA pinning; preserve workflow behavior.
+- Separate remaining blocker: python:3.12-slim image is referenced by mutable tag. Before pilot, pin an official digest and verify its architecture/base or record a user-approved risk exception.
+- Status: REGISTERED / IMPLEMENTATION PENDING / GOOSE PILOT BLOCKED.
+
+
+## 15. Workflow action SHA pinning — implemented (2026-12-09)
+- Replaced both actions/checkout@v4 references with actions/checkout@11d5960a326750d5838078e36cf38b85af677262.
+- Replaced actions/upload-artifact@v4 with actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02.
+- Replaced actions/download-artifact@v4 with actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093.
+- Verified those commit targets against official actions Git refs before changing the workflow.
+- Remaining blocker: python:3.12-slim remains a mutable Docker tag. Full digest not yet resolved/pinned. Do not dispatch the Goose pilot until this is addressed or a separate explicit risk acceptance is obtained.
+- GitHub-hosted preflight for this branch has not yet run; no live Groq request or Goose task dispatch.
+
+
+## 16. Automatic secret-free PR preflight — registered before implementation (2026-12-09)
+- User approved adding a `pull_request` trigger to the secret-free preflight workflow, retaining `workflow_dispatch` for manual reruns.
+- Scope is limited to `.github/workflows/goose-restricted-worker-preflight-tests.yml`; do not add a PR trigger to the credential-bearing Goose pilot workflow.
+- Trigger policy: `pull_request: branches: [main]` plus `workflow_dispatch`; use `permissions: contents: read` only.
+- PR workflow executes only Python/Node tests, static credential-placement checks, secret-free workflow scan and actionlint. It must not start the credential proxy, read Actions secrets, call Groq, invoke Goose, create a PR, deploy or publish.
+- Do not use `pull_request_target`. The preflight is safe for fork PRs because it has no secret references and read-only permissions.
+- Keep the existing Goose pilot workflow restricted to manual dispatch on main; it remains separately gated and is not part of this trigger change.
+- After implementation, validate YAML/actionlint and rely on the PR-triggered run for runtime evidence. No Goose pilot dispatch or Groq request is authorized by this change.
+- **Status: REGISTERED / IMPLEMENTATION PENDING / GOOSE PILOT BLOCKED.**
+
+- Implemented: added `pull_request: branches: [main]` while retaining `workflow_dispatch` in `.github/workflows/goose-restricted-worker-preflight-tests.yml` (commit `b5568c4f41c6f97ab9297afc6a8d0ca2e595091e`). No `pull_request_target` was added.
+- Static read-back: workflow still declares only `permissions: contents: read`; its steps are test/inspection/actionlint only and contain no secrets-context reference, proxy startup, Goose run, or Groq request.
+- Runtime status: the PR-triggered GitHub Actions run is pending; do not mark the new branch preflight GREEN until its exact head SHA and job logs are inspected.
+- Goose pilot remains BLOCKED; mutable Docker image tag remains unresolved; no Groq request or Goose dispatch was made.
+- **Status: REGISTERED / IMPLEMENTED / STATIC READ-BACK PASS / PR-HEAD PREFLIGHT PENDING / GOOSE PILOT BLOCKED.**
+
+
+## 17. PR #35 automatic preflight failure — diagnosis registered before correction (2026-12-09)
+- PR #35 pull_request runs `48327011025` and `48327047235` both checked out the PR merge ref on the feature branch and failed at `test_oversized_request_is_rejected_before_upstream`.
+- Logs show the raw socket test fixture uses escaped literal backslash sequences in its HTTP header terminator. It therefore does not send valid CRLF framing and times out waiting for a response.
+- Correct only the test fixture framing to emit actual CRLF bytes. Re-run the runtime suite and all secret-free preflight checks.
+- Do not use Actions secrets, start the proxy, call Groq, run Goose, merge PR #35, deploy or publish as part of this correction.
+- Status: REGISTERED / DIAGNOSIS CONFIRMED FROM JOB LOGS / FIX PENDING.
+
+## 18. CRLF test fix and image digest pin — registered before workflow change (2026-12-09)
+- The failing raw HTTP fixture was sending literal escaped characters rather than CRLF; corrected in the runtime test file.
+- Docker Official Image page reports multi-platform index digest `sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016` for `python:3.12-slim`.
+- Pin this exact index digest consistently for Docker pull, inspect and container creation; then rely on PR-hosted preflight to verify the actual image pull and all tests.
+- No Groq secret/API request, Goose dispatch, PR merge, deployment or publishing.
+- Status: REGISTERED / TEST FIX IMPLEMENTED / DIGEST VERIFIED FROM OFFICIAL DOCKER HUB / WORKFLOW PIN PENDING.

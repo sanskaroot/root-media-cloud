@@ -1,6 +1,8 @@
 name: Goose Restricted Worker — Secret-Free Preflight Tests
 
 on:
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -32,6 +34,7 @@ jobs:
           set -euo pipefail
           python -m py_compile .github/scripts/goose_restricted_mcp.py .github/scripts/groq_credential_proxy.py
           python -m unittest discover -s tests -p 'test_groq_credential_proxy_static.py' -v
+          python -m unittest discover -s tests -p 'test_groq_credential_proxy_runtime.py' -v
           python -m unittest discover -s tests -p 'test_goose_restricted_mcp.py' -v
 
       - name: Run trusted PR validator Node tests
@@ -60,6 +63,8 @@ jobs:
               raise SystemExit("FAIL: exactly one explicit credential-proxy step is required")
           if 'GOOSE_PROXY_API_KEY="root-media-cloud-goose-proxy-dummy-token-v1"' not in goose[0]:
               raise SystemExit("FAIL: Goose must receive the fixed dummy proxy token")
+          if "os.execve(" not in goose[0] or "GOOSE_SAME_PROCESS_ENV_CANARY" not in goose[0]:
+              raise SystemExit("FAIL: credential canary must exec Goose with the exact checked environment")
           print("CREDENTIAL_PLACEMENT_STATIC_CHECK: PASS")
           PY
 
