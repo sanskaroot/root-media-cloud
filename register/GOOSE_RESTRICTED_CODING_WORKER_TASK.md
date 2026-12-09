@@ -315,3 +315,9 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Status: REGISTERED / TEST FIXTURE FAILURE DIAGNOSED / FIX PENDING.
 
 - Symlink test fixture corrected in commit `4802a8c5319c0b44c44c082d159ec7d2be0d073f`; it now tests symlink rejection for the sole PILOT_BRIEF path.
+
+## 29. Goose compact-context alias mismatch (2026-12-09)
+- Run #48331409348 used the compact-context workflow and 768 output-token cap. Goose nevertheless called `WORKER_TASK`, `MASTER_PLAN`, and lowercase `master_plan`; MCP rejected them as not allowlisted. Proxy received HTTP 200 x4, so no Groq quota/provider failure.
+- Add compatibility aliases `PILOT_BRIEF`, `MASTER_PLAN`, `WORKER_TASK` (case-insensitive) all resolving to the exact same compact brief path. Do not restore access to full master plan/task register. Update schema/tool description/recipe and tests.
+- No retry loop; after secret-free preflight passes, one final bounded documentation-only pilot. No paid tier upgrade.
+- Status: REGISTERED / ROOT CAUSE CONFIRMED / ALIAS FIX PENDING.
