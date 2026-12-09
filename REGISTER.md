@@ -1265,3 +1265,5 @@ Priorities:
 - Test-only workflow has no `secrets.*` reference; it includes Python, Node, static credential-placement and actionlint steps.
 - No tests, actionlint, canary or proxy runtime request executed. No workflow dispatched; no Groq request sent; no pilot run.
 - **STATUS: IMPLEMENTED ON PR BRANCH / REVIEW AND RUNTIME VERIFICATION PENDING / GOOSE PILOT BLOCKED.**
+
+- Follow-up static review found incorrectly double-escaped JavaScript validator patterns; corrected them in commit `b2e4ac40c48a4f4376752d7ee874dcafd88ebc75`. Existing Node test cases cover key-shaped values and URL rejection, but tests have not yet been executed. Proxy runtime, custom-provider endpoint compatibility, actionlint, and workflow canary remain unverified; do not dispatch Goose pilot.
