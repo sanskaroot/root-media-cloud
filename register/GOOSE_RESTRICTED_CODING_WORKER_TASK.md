@@ -86,7 +86,6 @@ Stop and report BLOCKED if Goose requires unrestricted shell to work, credential
 - Independent output validation runs inside the same network-disabled container/workspace as the MCP server, not on the host.
 - Repository coding by Goose, file writes by Goose, feature-branch PR creation: NOT TESTED.
 - Draft implementation PR: https://github.com/sanskaroot/root-media-cloud/pull/31
-- Current PR head SHA: `21dbf041275af70fbfa08ba3486792ecaa276836`; base `main` SHA: `6b5a69c214ffbe90b7f52040ed97ab5c3a9dfe1d`.
 - PR is draft and unmerged; no workflow dispatch or merge has been performed.
 - Dispatch: NOT AUTHORIZED by this task registration.
 - Merge: NOT AUTHORIZED.
