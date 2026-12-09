@@ -1463,3 +1463,9 @@ Priorities:
 - Update tool description/schema and recipe to explicitly say all legacy aliases resolve to the compact brief only.
 - No automatic retry loop; after secret-free preflight passes, one final bounded documentation-only pilot. No paid upgrade.
 - Status: COMPACT CONTEXT + 768 TOKENS IN PLACE / PROVIDER 200x4 / LEGACY NAME MISMATCH CONFIRMED / ALIAS FIX REGISTERED BEFORE IMPLEMENTATION.
+
+- Implemented case-insensitive legacy aliases `PILOT_BRIEF`, `MASTER_PLAN`, `WORKER_TASK`, all mapped to the one fixed compact brief path; full master plan and task register remain inaccessible to MCP. MCP commit `ef57f6f137d6bef25f1625ad41b51fd574696c1b`.
+- Updated tests to verify all aliases (including lowercase) return the same brief and arbitrary names are rejected. Test commit `26e95706ccfe8e0ac98b15ccb63e4d0561a4b16f`.
+- Recipe explicitly documents legacy alias behavior. Recipe commit `446c106e4f7ef795c3eeba5b89dc75c2e61ae60a`.
+- One final corrected-run marker update will be included; no automatic retry loop.
+- Status: LEGACY ALIAS FIX IMPLEMENTED / OFFLINE TEST UPDATED / PR PREFLIGHT PENDING.
