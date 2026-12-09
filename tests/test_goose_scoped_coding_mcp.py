@@ -88,6 +88,7 @@ class ScopedCodingMcpTests(unittest.TestCase):
         source = self.root / "register" / "outside.md"
         source.write_text("outside", encoding="utf-8")
         target = self.root / mcp.TASK_CONTEXT
+        target.unlink()
         target.symlink_to(source)
         with self.assertRaises(ValueError):
             mcp.read_task_context()
