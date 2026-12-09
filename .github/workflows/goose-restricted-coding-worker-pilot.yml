@@ -109,6 +109,7 @@ jobs:
             GOOSE_TELEMETRY_ENABLED=false \
             GOOSE_DISABLE_KEYRING=true \
             GOOSE_MAX_TURNS=4 \
+            GOOSE_MAX_TOKENS=2048 \
             timeout 240s "$HOME/.local/bin/goose" run \
               --recipe "$GITHUB_WORKSPACE/.github/goose/worker-pilot.yaml" \
               --provider groq \
