@@ -67,11 +67,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if grep -nE 'secrets\.' .github/workflows/goose-restricted-worker-preflight-tests.yml; then
-            echo "FAIL: secrets context reference found in test-only workflow"
-            exit 1
-          fi
-          echo "TEST_WORKFLOW_SECRET_FREE: PASS"
+          python - <<'PY'
+          from pathlib import Path
+          source = Path(".github/workflows/goose-restricted-worker-preflight-tests.yml").read_text()
+          secret_reference = "secrets" + "."
+          if secret_reference in source:
+              raise SystemExit("FAIL: secrets context reference found in test-only workflow")
+          print("TEST_WORKFLOW_SECRET_FREE: PASS")
+          PY
 
       - name: Run actionlint
         shell: bash
