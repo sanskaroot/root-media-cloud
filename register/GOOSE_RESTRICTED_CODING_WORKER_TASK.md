@@ -213,3 +213,14 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Pin this exact index digest consistently for Docker pull, inspect and container creation; then rely on PR-hosted preflight to verify the actual image pull and all tests.
 - No Groq secret/API request, Goose dispatch, PR merge, deployment or publishing.
 - Status: REGISTERED / TEST FIX IMPLEMENTED / DIGEST VERIFIED FROM OFFICIAL DOCKER HUB / WORKFLOW PIN PENDING.
+
+## 19. PR #35 merged; one-time documentation-only Goose pilot (2026-12-09)
+- PR #35 squash merge: `301f1ccfdc33e4c885a361106a5341a41fcdd550`.
+- Verified PR-head Run #48327525487 at SHA `a2bf29c84d6f7277a1c8d9718aa47e38ea2c246f`: SUCCESS. Runtime proxy suite, static proxy tests, restricted MCP suite, Node validator, credential-placement static check, secret-free workflow check and actionlint all completed successfully.
+- Docker extension image pinned to official multi-platform index digest `sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016`.
+- User gave explicit broad authorization to proceed with Goose bounded pilot.
+- Since available GitHub connection cannot dispatch workflow_dispatch, use a single-purpose push trigger filtered to a dedicated one-time marker file and guarded by exact marker commit title; retain manual workflow_dispatch. Do not create a general push trigger.
+- Preserve all existing safety controls: only main; Goose host process receives dummy proxy token, real Groq key only in proxy-start step; extension container has no network, read-only root, dropped capabilities and resource caps; no built-in developer/shell tools; fixed docs-only output; 4 turns/2048 tokens/240 sec; separate trusted validator/PR creator.
+- No deployment, publication, paid API/service or new credentials. One bounded Groq inference through existing key is authorized solely for this documentation pilot; stop if account/provider rejects or any canary fails.
+- Verify run logs, provider handshake, same-process env canary, fixed artifact, SHA-256, PR creation and cleanup before declaring success.
+- Status: REGISTERED / PR #35 MERGED / PREFLIGHT GREEN / ONE-TIME TRIGGER CHANGE PENDING / GOOSE PILOT NOT YET RUN.
