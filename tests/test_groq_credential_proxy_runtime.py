@@ -16,7 +16,7 @@ class FakeResponse:
     def __init__(self, status=200, content_type="application/json", chunks=None):
         self.status = status
         self._content_type = content_type
-        self._chunks = list(chunks or [b'{"ok":true}'])
+        self._chunks = list(chunks if chunks is not None else [b'{"ok":true}'])
     def getheader(self, name, default=None):
         return self._content_type if name.lower() == "content-type" else default
     def read(self, amount=-1):
@@ -28,16 +28,14 @@ class FakeHTTPSConnection:
     def __init__(self, host, timeout=None):
         self.host = host
         self.timeout = timeout
-        self.request_data = None
     def request(self, method, path, body=None, headers=None):
-        self.request_data = (method, path, body, dict(headers or {}))
-        type(self).calls.append((self.host, self.timeout, self.request_data))
+        type(self).calls.append((self.host, self.timeout, method, path, body, dict(headers or {})))
     def getresponse(self):
         return type(self).response
     def close(self):
         pass
 
-# Import the production handler without starting its fixed-port listener.
+# Import the production handler without opening its fixed-port listener.
 with patch.dict(os.environ, {"GROQ_API_KEY": "gsk_test_runtime"}):
     with patch("http.server.ThreadingHTTPServer") as server_factory:
         server_factory.return_value.serve_forever.return_value = None
@@ -80,7 +78,7 @@ class ProxyRuntimeTests(unittest.TestCase):
         except urllib.error.HTTPError as error:
             return error
 
-    def test_health_endpoint_is_local_and_healthy(self):
+    def test_health_endpoint_is_healthy_without_upstream(self):
         with urllib.request.urlopen(self.base + "/healthz", timeout=3) as response:
             self.assertEqual(response.status, 200)
             self.assertEqual(response.read(), b"ok")
@@ -104,12 +102,10 @@ class ProxyRuntimeTests(unittest.TestCase):
     def test_forwards_only_fixed_upstream_and_replaces_auth(self):
         FakeHTTPSConnection.response = FakeResponse(chunks=[b'{"choices":[]}'])
         response = self.post()
-        body = response.read()
         self.assertEqual(response.status, 200)
-        self.assertEqual(body, b'{"choices":[]}')
+        self.assertEqual(response.read(), b'{"choices":[]}')
         self.assertEqual(len(FakeHTTPSConnection.calls), 1)
-        host, timeout, request = FakeHTTPSConnection.calls[0]
-        method, path, raw, headers = request
+        host, timeout, method, path, raw, headers = FakeHTTPSConnection.calls[0]
         self.assertEqual(host, "api.groq.com")
         self.assertEqual(method, "POST")
         self.assertEqual(path, "/openai/v1/chat/completions")
@@ -120,30 +116,27 @@ class ProxyRuntimeTests(unittest.TestCase):
     def test_streaming_response_is_forwarded_as_sse(self):
         FakeHTTPSConnection.response = FakeResponse(
             content_type="text/event-stream",
-            chunks=[b"data: {\\"delta\\":1}\\n\\n", b"data: [DONE]\\n\\n"],
+            chunks=[b"data: delta\n\n", b"data: [DONE]\n\n"],
         )
         response = self.post(body={"model": MODULE.MODEL, "messages": [], "stream": True})
         body = response.read()
         self.assertEqual(response.status, 200)
         self.assertIn(b"data: [DONE]", body)
-        headers = FakeHTTPSConnection.calls[0][2][3]
-        self.assertEqual(headers["Accept"], "text/event-stream")
+        self.assertEqual(FakeHTTPSConnection.calls[0][5]["Accept"], "text/event-stream")
         self.assertEqual(response.headers.get("Content-Type"), "text/event-stream")
 
-    def test_oversized_request_is_rejected(self):
+    def test_oversized_request_is_rejected_before_upstream(self):
         request = urllib.request.Request(
             self.base + "/v1/chat/completions",
             data=b"x" * (MODULE.LIMIT + 1),
             headers={"Authorization": "Bearer " + MODULE.DUMMY, "Content-Type": "application/json"},
             method="POST",
         )
-        response = urllib.request.urlopen(request, timeout=3) if False else None
         try:
             urllib.request.urlopen(request, timeout=3)
+            self.fail("oversized request unexpectedly succeeded")
         except urllib.error.HTTPError as error:
-            response = error
-        self.assertIsNotNone(response)
-        self.assertEqual(response.code, 413)
+            self.assertEqual(error.code, 413)
         self.assertEqual(FakeHTTPSConnection.calls, [])
 
 if __name__ == "__main__":
