@@ -34,7 +34,7 @@ try {
   fs.writeFileSync(file, valid.replace("No shell", "No shell. See https://example.invalid"));
   assert.throws(() => validateArtifact(file), /disallowed link, markup or credential-like pattern/);
 
-  fs.writeFileSync(file, "# Incomplete\n");
+  fs.writeFileSync(file, "# Goose Worker Pilot Note\n" + "x".repeat(150));
   assert.throws(() => validateArtifact(file), /missing a required heading/);
 
   fs.writeFileSync(file, "x".repeat(6001));
