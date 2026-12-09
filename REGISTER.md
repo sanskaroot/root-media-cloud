@@ -1293,3 +1293,15 @@ Priorities:
 - Custom provider documentation confirms OpenAI-compatible custom providers accept a full API endpoint URL and an environment-selected API key. This supports the configured endpoint shape but does not replace an actual Goose compatibility test. Source: https://github.com/aaif-goose/goose/blob/v1.62.0/documentation/docs/getting-started/providers.md
 - Registered next task on `fix/goose-proxy-runtime-audit`: correct cleanup; add offline HTTP-handler runtime tests with a fake upstream (no Groq network call/key); validate health, dummy auth, fixed path/model, request limits, fixed upstream and streaming/non-streaming forwarding; inspect Goose host/container boundary and provider configuration.
 - **Current gate: PREFLIGHT VERIFIED PASS / PROXY RUNTIME TESTS NOT YET RUN / LIVE PROVIDER COMPATIBILITY NOT VERIFIED / CREDENTIAL CANARY ONLY STATIC-SOURCE REVIEW / GOOSE PILOT BLOCKED.**
+
+
+### Proxy runtime audit — implementation and local verification — 2026-12-09
+- Corrected .github/workflows/goose-restricted-coding-worker-pilot.yml cleanup so Docker container removal and proxy PID termination are independent always-run cleanup operations.
+- Added a transport seam and incremental read1() forwarding so SSE responses are flushed as chunks rather than waiting for a full 64 KiB read().
+- Added tests/test_groq_credential_proxy_runtime.py with a real local HTTP listener and fake upstream transport; no Groq host connection and no Actions secret used.
+- Runtime tests cover local health, invalid dummy token, rejected route, rejected model, fixed upstream host/path, proxy credential substitution, JSON forwarding, SSE chunk forwarding and oversized request rejection.
+- Updated the secret-free preflight workflow to run the runtime suite and added a static assertion that the canary and Goose share the exact same process environment via os.execve.
+- Local isolated runtime test result: 7/7 PASS (Python 3.13 local container; fake upstream only). This is local test evidence, not GitHub-hosted preflight or live Groq/Goose runtime evidence.
+- Goose v1.62.0 documentation confirms --container applies to extensions; Goose CLI/provider remains on host. The provider's localhost request can reach the host-loopback proxy; the MCP extension runs in the no-network container. Documentation: https://github.com/aaif-goose/goose/blob/v1.62.0/documentation/docs/tutorials/goose-in-docker.md
+- Custom provider documentation supports a full OpenAI-compatible endpoint URL: https://github.com/aaif-goose/goose/blob/v1.62.0/documentation/docs/getting-started/providers.md. Actual CLI compatibility remains unverified until a controlled Goose inference test.
+- STATUS: IMPLEMENTED ON FEATURE BRANCH / LOCAL PROXY RUNTIME TESTS 7/7 PASS / GITHUB PREFLIGHT PENDING / LIVE GROQ REQUEST NOT MADE / GOOSE PILOT NOT DISPATCHED.
