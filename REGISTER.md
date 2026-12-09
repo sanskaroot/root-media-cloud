@@ -1256,3 +1256,12 @@ Priorities:
 - Goose pilot dispatch is BLOCKED. No Actions dispatch or Groq API call performed for this audit.
 - Next: implement and verify a loopback credential proxy with dummy token, environment/log canary, and tests; then add a separate secret-free test-only workflow (Python, Node, YAML placement check, actionlint). Only after those gates pass request separate approval for the Goose pilot.
 - **STATUS: BLOCKED — credential isolation not established; tests/actionlint/canary NOT RUN.**
+
+
+## Goose credential proxy implementation — PR #32 follow-up (2026-12-09)
+- Implemented a loopback-only Groq proxy on PR #32 branch; Goose receives only a dummy proxy token through a custom OpenAI-compatible provider.
+- Proxy binds to 127.0.0.1, forwards only to fixed Groq host/path and fixed GPT-OSS model, limits request size, requires dummy-token auth, and suppresses request logging.
+- Added Goose clean-environment canary (no Groq key variable / no `gsk_`-shaped environment values), proxy static tests and test-only workflow inclusion.
+- Test-only workflow has no `secrets.*` reference; it includes Python, Node, static credential-placement and actionlint steps.
+- No tests, actionlint, canary or proxy runtime request executed. No workflow dispatched; no Groq request sent; no pilot run.
+- **STATUS: IMPLEMENTED ON PR BRANCH / REVIEW AND RUNTIME VERIFICATION PENDING / GOOSE PILOT BLOCKED.**
