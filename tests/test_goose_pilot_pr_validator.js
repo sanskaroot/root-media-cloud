@@ -31,6 +31,9 @@ try {
   fs.writeFileSync(file, valid.replace("No shell", "GROQ_API_KEY=example; no shell"));
   assert.throws(() => validateArtifact(file), /disallowed link, markup or credential-like pattern/);
 
+  fs.writeFileSync(file, valid.replace("No shell", "gsk_ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890"));
+  assert.throws(() => validateArtifact(file), /disallowed link, markup or credential-like pattern/);
+
   fs.writeFileSync(file, valid.replace("No shell", "No shell. See https://example.invalid"));
   assert.throws(() => validateArtifact(file), /disallowed link, markup or credential-like pattern/);
 
