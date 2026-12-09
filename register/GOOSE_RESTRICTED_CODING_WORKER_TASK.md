@@ -382,3 +382,10 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Arm exactly one corrected documentation-only pilot via the existing marker path. Main push trigger remains path-filtered to `.github/goose/dispatch-first-pilot.once` and requires commit-title marker `[GOOSE-PILOT-ONCE]`.
 - Merge of marker PR will start the single run. No additional retry unless output is inspected and a new fix is registered.
 - Status: REGISTERED / FIX MERGED / PREFLIGHT GREEN / ONE CORRECTED PILOT ARMED / RUN PENDING.
+
+
+## 28. Schema worker shell expansion audit (2026-12-09)
+- Static review found literal backslash escapes before shell parameter expansions for the Groq key and container ID in the schema worker workflow.
+- Correct these to normal shell expansions before any schema-worker dispatch; then require secret-free preflight and actionlint.
+- No Groq request or secret-bearing worker run occurred during this audit.
+- Status: REGISTERED / BLOCKER FOUND / FIX PENDING.
