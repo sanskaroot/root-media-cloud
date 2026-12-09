@@ -1184,3 +1184,14 @@ Priorities:
 - YAML parser/actionlint and execution-level shell validation: NOT RUN in this environment. GitHub Actions runtime: NOT RUN.
 - No secret/settings/API-key/billing changes, workflow dispatch, Goose agent task, artifacts, deployment, publishing, private repository, BullRoot or RME access.
 - **STATUS: IMPLEMENTED / LIMITED STATIC ASSERTIONS PASS / YAML-ACTIONLINT AND RUNTIME NOT VERIFIED / PR PENDING.**
+
+
+### Phase 2H PR #29 merge closure — 2026-12-09
+- PR #29 [Fix Goose inference workflow startup HOME context](https://github.com/sanskaroot/root-media-cloud/pull/29) marked ready for review; GitHub reported mergeable=true after refresh.
+- Reviewed exact PR diff: only workflow HOME setup and the two register records changed. No reviewer comments or unresolved review threads were present.
+- Squash-merged after explicit user approval. Merge commit: `69c89835ba15ef2d745634b864172e38cd08f913`; PR head: `1be6a89a37ec145c826583b7d4fe6e435baca354`.
+- Workflow change removes unsupported job-level `runner.temp`; first step sets HOME using `$RUNNER_TEMP` and `$GITHUB_ENV` for all subsequent steps.
+- Static expression/boundary assertions PASS. YAML/actionlint, shell runtime and post-merge workflow runtime remain NOT VERIFIED.
+- No manual workflow dispatch was executed by the GitHub connector (no dispatch action is available in this connection). User can manually dispatch the workflow from Actions after review; runtime remains pending.
+- No secret, Actions setting, credential, billing, deployment, publishing or Goose agent task changes.
+- **STATUS: MERGED / MAIN READ-BACK PENDING / STATIC ASSERTIONS PASS / RUNTIME NOT VERIFIED.**
