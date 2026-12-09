@@ -272,3 +272,5 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Secret-free preflight now statically requires the explicit absolute binary path handoff and use; commit `492fa0da123fdb7c176c8de3037cc701c7467f91`.
 - One corrected run is armed after preflight; no automatic retry loop.
 - Status: REGISTERED / FIX IMPLEMENTED / REGRESSION CHECK ADDED / PR PREFLIGHT PENDING.
+
+- Corrected-run marker file update commit: `16d03c1e9fea35684f87d168f37b06993bc09c18`. It triggers only after merge to main; no credential-bearing run on PR event.
