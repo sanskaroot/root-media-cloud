@@ -1507,3 +1507,11 @@ Priorities:
 - Status: CHECKOUT EXPRESSION BUG DIAGNOSED / FIX REGISTERED BEFORE IMPLEMENTATION.
 
 - Removed literal backslashes before all six GitHub expression placeholders in the schema worker workflow; `ref`, secrets, run ID, and artifact paths now use actual `${{ ... }}` expressions. Commit `68401d7ed9b7ac04b819159917ffb36d9416db74`.
+
+## 2026-12-09 — Reconcile Goose executable path fix against latest main
+- Previous PR #47 branch diverged from main (9 ahead / 6 behind) after parallel Production Brief Schema work landed; PR #47 reported merge conflict. No merge attempted and no main history overwritten.
+- New branch `fix/goose-cli-path-reconciled` created from latest main to preserve all current schema-worker work.
+- Reapply only the narrow Goose binary path fix and preflight regression assertion onto latest main; keep unrelated main changes intact.
+- Source root cause evidence: diagnostic Run #48329294118 failed with FileNotFoundError for Goose under isolated config HOME; no proxy upstream request marker.
+- After patch, run secret-free preflight and actionlint; only then arm the one corrected Goose pilot.
+- Status: REGISTERED / RECONCILIATION BRANCH CREATED / PATCH PENDING.
