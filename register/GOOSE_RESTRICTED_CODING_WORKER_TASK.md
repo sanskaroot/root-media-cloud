@@ -247,3 +247,12 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Secret-free PR preflight/actionlint pending. This change does not itself trigger the credential-bearing pilot.
 - First attempt's API request status remains UNKNOWN; no blind retry. If needed, authorize one separate diagnostics run after PR preflight passes.
 - Status: REGISTERED / IMPLEMENTED / PR PREFLIGHT PENDING / FIRST PILOT FAILED / ROOT CAUSE UNKNOWN.
+
+## 23. Diagnostics merged; one controlled retry (2026-12-09)
+- PR #37 merged SHA: `ef99b076f6c32e7eac5c6a950ff994958ff91e10`.
+- Secret-free preflight Run #48328945817 on PR head `b5708ef4cca113531bc43393b6810488a8cc9ac1`: SUCCESS; Python, Node, credential placement, secret-free scan and actionlint all passed.
+- First Goose run #48328620834 failed at invocation; the prior attempt's Groq upstream request status remains unknown.
+- Diagnostics merged: redacted bounded Goose output and payload-free proxy lifecycle markers; no key/header/body/prompt logging.
+- One controlled diagnostic retry is registered via a single update to the existing marker path. Trigger remains main-only, marker-path-only, and commit-title guarded. No retry loop.
+- Review this retry's logs and determine whether the first attempt reached Groq; do not run further retries without a root-cause fix and fresh review.
+- Status: REGISTERED / DIAGNOSTICS MERGED / PREFLIGHT GREEN / ONE RETRY ARMED PENDING PR.
