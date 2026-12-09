@@ -757,3 +757,27 @@ Priorities:
 - **WORKFLOW BLOB SHA:** `71378ddabce6c38687b366da0de4921e84e31538`.
 - **REGISTER UPDATE COMMIT:** pending task-register update; recorded after write.
 - **STATUS:** IMPLEMENTED / STATICALLY INSPECTED / NOT RUNTIME VERIFIED. Next gate is separate user approval to dispatch this exact smoke-test workflow. Do not dispatch automatically.
+
+
+## Phase 2C — Groq HTTP 403 safe error diagnostics — 2026-12-09
+
+### REGISTERED BEFORE IMPLEMENTATION
+- User approved a diagnostics-only change and opening a PR; this does not authorize PR merge or workflow dispatch.
+- Scope: Root Media Cloud public repository only; feature branch feature/groq-403-safe-error-diagnostics.
+- Modify only the existing manual Groq provider smoke-test workflow to expose allowlisted Groq error metadata on failure: HTTP status, error.code, error.type, and a bounded/sanitized error.message.
+- Parse the HTTPError response body in memory. Never print the raw response body, request headers, Authorization value, API key, environment values, or response fields outside the allowlist.
+- Sanitize message text for bearer/API-key-like strings and cap output length. If JSON parsing or expected fields fail, print a generic diagnostic marker only.
+- Preserve fixed endpoint, fixed model, fixed harmless prompt, low output cap, timeout, workflow_dispatch-only trigger, contents: read, one-run concurrency, and five-minute job timeout.
+- No new secrets, credentials, model/provider changes, paid billing, Goose CLI, agent task, tools/extensions, checkout, repo writes from workflow, artifacts, deployment, publishing, or private repository access.
+- Workflow remains manually dispatched by the user; do not dispatch automatically. PR must remain unmerged until separate explicit approval.
+
+### ACCEPTANCE / SECURITY GATES
+1. Only .github/workflows/groq-provider-smoke-test.yml changes in implementation.
+2. On HTTP failure, output only status and allowlisted sanitized error fields; no raw body or headers.
+3. On success, preserve existing bounded connectivity-only output and no Goose task execution.
+4. Static review confirms no credential logging or expanded execution permissions.
+5. No runtime/API request is made by this change. Runtime error diagnosis remains pending user-authorized manual dispatch after PR merge.
+
+### STATUS
+- REGISTERED — IMPLEMENTATION PENDING.
+- SHA and test evidence will be recorded after implementation and read-back verification.
