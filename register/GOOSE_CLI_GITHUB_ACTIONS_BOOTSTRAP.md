@@ -197,3 +197,34 @@ Disable or revise only this new workflow on the feature branch if the check fail
 - **RESEARCH PASS** for pinned provider compatibility and documented free-plan model limits.
 - **PARTIAL / NOT RUNTIME VERIFIED** for provider connection and all agent behaviour.
 - Next gate: explicit approval to create a Groq API key and store it as GitHub Actions repository secret `GROQ_API_KEY` for the fixed smoke test only. This does not authorize dispatch, agent task execution or repository write access.
+
+
+## 12. Phase 2B — Groq provider smoke-test workflow — 2026-12-09
+
+### REGISTERED
+- User reports creating a Groq API key and adding it to repository Actions secrets as `GROQ_API_KEY`; the secret value/presence is not readable to this integration and remains USER-REPORTED, not independently verified.
+- User approval previously covered this exact secret and a bounded provider connectivity smoke test only.
+- Work is scoped to Root Media Cloud; no BullRoot provider choice or permission changes.
+
+### IMPLEMENTATION
+- Feature branch: `feature/groq-provider-smoke-test`.
+- Planned workflow: manual-only `workflow_dispatch`; fixed harmless prompt; fixed model `openai/gpt-oss-120b`; low output cap; `permissions: contents: read`; concurrency 1; short timeout.
+- API key will be passed only as the `GROQ_API_KEY` environment secret. It must not appear in source, inputs, artifacts or logs.
+- No Goose CLI invocation, tools/extensions, repository writes, private repo access, deployment or publishing.
+- Workflow dispatch requires a separate explicit approval after implementation.
+
+### TEST EVIDENCE
+- Secret setup: USER-REPORTED; not independently verifiable from GitHub Actions secret APIs.
+- Workflow static checks: PENDING.
+- Provider API inference: NOT RUN.
+- Goose agent task: NOT RUN.
+
+### SECURITY & EXECUTION-BOUNDARY EVIDENCE
+- No API request has been made in this phase.
+- No billing, paid plan, payment method, account upgrade, private repo, Oracle VM or production system touched.
+- A smoke-test PASS will establish provider connectivity only; agent-task execution and repository-write pilot remain separate approvals.
+
+### SHA / BLOCKERS
+- Register project file update: pending commit SHA (recorded after write).
+- This task register update: pending commit SHA (recorded after write).
+- Blocker: workflow must be implemented and statically reviewed; then obtain separate user approval before dispatch.
