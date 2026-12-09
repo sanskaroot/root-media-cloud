@@ -45,7 +45,7 @@ function validateArtifact(filePath) {
     /\[[^\]]+\]\(/,
   ];
   if (forbidden.some((pattern) => pattern.test(content))) {
-    fail("Pilot artifact contains a disallowed link, markup or credential-like pattern.");
+    rejectArtifact("Pilot artifact contains a disallowed link, markup or credential-like pattern.");
   }
   return content.endsWith("\n") ? content : content + "\n";
 }
@@ -85,6 +85,10 @@ async function main() {
   const baseCommit = await api("GET", `/repos/${owner}/${repo}/git/commits/${baseSha}`);
   const baseTree = baseCommit.tree && baseCommit.tree.sha;
   if (!baseTree) fail("Could not resolve main tree SHA.");
+  const treeSnapshot = await api("GET", `/repos/${owner}/${repo}/git/trees/${baseTree}?recursive=1`);
+  if ((treeSnapshot.tree || []).some((entry) => entry.path === TARGET_PATH)) {
+    fail("The fixed pilot target already exists on main; refusing to overwrite it.");
+  }
 
   const blob = await api("POST", `/repos/${owner}/${repo}/git/blobs`, {
     content,
@@ -128,4 +132,8 @@ async function main() {
   process.stdout.write("PILOT_PR_URL=" + pr.html_url + "\n");
 }
 
-main().catch(() => fail("Trusted PR creation failed; sensitive response details were suppressed."));
+module.exports = { validateArtifact };
+
+if (require.main === module) {
+  main().catch(() => fail("Trusted PR creation failed; sensitive response details were suppressed."));
+}
