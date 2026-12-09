@@ -94,3 +94,12 @@ Stop and report BLOCKED if Goose requires unrestricted shell to work, credential
 ## 8. Required report
 
 REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTION-BOUNDARY EVIDENCE; exact workflow run URL/ID; changed paths; PR URL; SHA; BLOCKERS. Mark GREEN only after actual runtime and security-boundary evidence.
+
+
+## 9. PR #31 merge audit — credential isolation BLOCKED (2026-12-09)
+- PR #31 merge SHA: `cad5637fe71444173cac5d02bcd0144cb5e9698a`.
+- Main read-back confirms `permissions: {}`; `goose-agent` has `contents: read`; separate `create-pilot-pr` job has `contents: write` and `pull-requests: write`.
+- **CRITICAL BLOCKER:** the Goose task step directly maps `GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}` into its environment. No credential proxy or dummy-token boundary is present in the current workflow.
+- Goose pilot MUST NOT be dispatched. Existing tests/workflow must not be run until the credential boundary is corrected and reviewed.
+- Python/Node tests, actionlint, static key-placement check and canary: NOT RUN.
+- Current status: **MERGED FOUNDATION / CREDENTIAL ISOLATION BLOCKED / RUNTIME NOT VERIFIED / PILOT NOT DISPATCHED**.
