@@ -54,7 +54,7 @@ jobs:
           proxy = [x for x in steps if "credential proxy" in x.lower()]
           if len(goose) != 1:
               raise SystemExit("FAIL: Goose task step not uniquely identified")
-          if "GROQ_API_KEY" in goose[0] or "secrets.GROQ_API_KEY" in goose[0]:
+          if "GROQ_API_KEY" in goose[0] or ("secrets" + ".GROQ_API_KEY") in goose[0]:
               raise SystemExit("FAIL: real Groq key is exposed to Goose step")
           if len(proxy) != 1 or "GROQ_API_KEY" not in proxy[0]:
               raise SystemExit("FAIL: exactly one explicit credential-proxy step is required")
