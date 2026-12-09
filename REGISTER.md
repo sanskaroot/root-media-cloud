@@ -1546,3 +1546,6 @@ Priorities:
 - Do not dispatch the schema worker until corrected and secret-free preflight/actionlint pass.
 - No secret read, Groq request, or worker run occurred during this audit.
 - Status: REGISTERED / BLOCKER FOUND / FIX PENDING.
+
+- Fix implemented on feature branch: Groq key presence check and container cleanup now use normal shell parameter expansion; verified no escaped dollar-brace shell expressions remain in the schema worker workflow. Workflow commit `7948a3c4e7dffff926b101d818b4496300e92f9e`.
+- Secret-free preflight pending; schema worker remains untriggered.
