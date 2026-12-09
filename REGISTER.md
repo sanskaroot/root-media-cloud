@@ -1246,3 +1246,4 @@ Priorities:
 - **Overall: PARTIAL IMPLEMENTATION; runtime verification and human review required.**
 - Draft implementation PR: https://github.com/sanskaroot/root-media-cloud/pull/31 (head `21dbf041275af70fbfa08ba3486792ecaa276836`, base main `6b5a69c214ffbe90b7f52040ed97ab5c3a9dfe1d)); unmerged.
 - Current test inventory: 13 Python test methods + 7 Node validator assertions, code-inspected only; not executed. No workflow run or Goose agent task run.
+- Goose execution caps: 4 turns, 2,048 tokens per response, 3 identical tool-call repetitions, 240-second command timeout; 20-minute job timeout. Independent note validation runs inside the isolated container.
