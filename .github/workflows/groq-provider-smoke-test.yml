@@ -52,7 +52,9 @@ jobs:
               data=json.dumps(payload).encode("utf-8"),
               headers={
                   "Authorization": f"Bearer {api_key}",
-                  "Content-Type": "application/json"
+                  "Content-Type": "application/json",
+                  "Accept": "application/json",
+                  "User-Agent": "root-media-cloud-smoke-test/1.0"
               },
               method="POST"
           )
@@ -84,6 +86,7 @@ jobs:
               json_status = "not_checked"
               top_level_keys = []
               error_keys = []
+              cloudflare_1010_detected = False
               if not oversized:
                   try:
                       decoded = raw_error.decode("utf-8")
@@ -92,6 +95,10 @@ jobs:
                       decoded = ""
                       utf8_status = "invalid"
                   if utf8_status == "valid":
+                      # Detect only the exact generic edge-error shape; never print body text.
+                      edge_match = re.fullmatch(r"error code: ([0-9]{4})", decoded.strip())
+                      if edge_match and edge_match.group(1) == "1010":
+                          cloudflare_1010_detected = True
                       try:
                           parsed = json.loads(decoded)
                           json_status = "valid"
@@ -114,7 +121,12 @@ jobs:
                   utf8_status = "not_checked_oversized"
                   json_status = "not_checked_oversized"
 
+              server_header = allowed_header(exc.headers.get("Server"))
+              cf_ray_present = "cf-ray" in {key.lower() for key in exc.headers.keys()}
               print(f"Groq API HTTP status: {exc.code}")
+              print(f"Response Server header (sanitized): {server_header}")
+              print(f"Cloudflare CF-Ray header present: {str(cf_ray_present).lower()}")
+              print(f"Cloudflare 1010 pattern detected: {str(cloudflare_1010_detected).lower()}")
               print(f"Groq response Content-Type: {content_type}")
               print(f"Groq response Content-Length: {content_length}")
               print(f"Groq response bytes read: {response_bytes}")

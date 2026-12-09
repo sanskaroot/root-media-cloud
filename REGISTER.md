@@ -935,3 +935,63 @@ Priorities:
 - Task register closure commit: pending.
 - **STATUS: MERGED / IMPLEMENTED / SYNTHETIC TESTS PASS / YAML AND RUNTIME NOT VERIFIED.**
 - Next gate: user manually dispatches the Groq Provider Smoke Test workflow; inspect its safe metadata. No dispatch was performed.
+
+
+## Phase 2E — Groq HTTP 403 Cloudflare/User-Agent diagnostic (2026-12-09)
+
+### REGISTERED BEFORE IMPLEMENTATION
+- User authorized a diagnostics-only patch on a feature branch and creation of a PR. This does not authorize PR merge or workflow dispatch.
+- Latest observed Groq smoke-test response: HTTP 403, Content-Type `text/plain; charset=UTF-8`, Content-Length 17, valid UTF-8, invalid JSON.
+- Claude proposed Cloudflare Error 1010 / browser-signature filtering because the workflow uses Python `urllib.request` without an explicit User-Agent. This is a strong hypothesis, NOT yet confirmed; the exact response body has not been inspected.
+- Actual workflow inspected on `main`: `.github/workflows/groq-provider-smoke-test.yml`; request is built with `urllib.request.Request` and only Authorization and Content-Type headers.
+
+### REGISTERED SCOPE
+- Feature branch: `feature/groq-cloudflare-1010-user-agent`; base: `main`.
+- Modify only the existing Groq smoke-test workflow and the two GitHub registers.
+- Add a stable, descriptive User-Agent: `root-media-cloud-smoke-test/1.0`.
+- On HTTPError, safely inspect only allowlisted response metadata: sanitized `Server` value and presence/absence of `CF-Ray`; detect whether the bounded response matches the exact generic pattern `error code: [0-9]{4}` after UTF-8 decoding/strip, and report only a Boolean plus parsed numeric code if it is exactly 1010. Never print raw response body.
+- Preserve existing response-size cap, no-body-logging policy, secret redaction, endpoint/model/prompt, output cap, timeouts, manual-only trigger, `contents: read`, concurrency and job timeout.
+- No secret changes, key creation/rotation, project/limit changes, paid billing, Goose tasks, artifacts, deployment, publishing, private repo access, BullRoot or RME access.
+
+### ACCEPTANCE / TEST PLAN
+1. Register both files before workflow implementation.
+2. Add explicit User-Agent and safe Cloudflare metadata/pattern diagnostics.
+3. Synthetic tests cover exact 1010 pattern, other error codes, arbitrary text, malformed UTF-8, empty and oversized bodies; assert raw body and secrets never appear in output.
+4. Validate embedded Python syntax and workflow YAML/structure where tooling permits; read back workflow and inspect diff.
+5. Open a draft PR to main and leave it unmerged. No workflow dispatch as part of this task.
+
+### CURRENT STATUS
+- Registration: IN PROGRESS.
+- Implementation/tests/PR: PENDING.
+- Runtime / Cloudflare diagnosis: NOT VERIFIED.
+- **No merge or workflow run is authorized by this registration.**
+
+
+### Phase 2E implementation result — Cloudflare/User-Agent diagnostic patch
+- Workflow implementation commit: `273bed89091b1c850ca9c444d34337cb6f9bbd3d`.
+- Workflow blob SHA: `330d25eba87d08b62633d1c6220431bc46f9760b`.
+- Added explicit `User-Agent: root-media-cloud-smoke-test/1.0` and `Accept: application/json` to the existing urllib request.
+- HTTPError handling now reports a sanitized Server header, CF-Ray header presence, and only an exact generic `error code: NNNN` match (numeric code only); raw response body remains suppressed.
+- Existing 65,536-byte body cap, secret handling, fixed endpoint/model/prompt, manual-only trigger and execution boundaries preserved.
+- Synthetic exact-pattern tests: PASS (1010, other four-digit code, arbitrary text, JSON-shaped text, empty body); invalid UTF-8 handling checked.
+- Representative embedded Python syntax check: PASS. GitHub branch read-back and structural assertions: PASS (User-Agent, Accept, Server/CF-Ray metadata, exact pattern, no raw body print, workflow_dispatch, contents: read, fixed model).
+- Full workflow YAML parser/actionlint: NOT RUN. Full embedded Python script compilation: NOT RUN. GitHub Actions runtime / Groq API: NOT RUN; no dispatch.
+- Security: no secret value read/changed/printed; no new credentials, project/limit changes, billing, Goose task, artifacts, deployment or publishing.
+- **STATUS: IMPLEMENTED / LIMITED SYNTHETIC CHECKS PASS / FULL YAML AND RUNTIME NOT VERIFIED.**
+- PR creation: pending; merge and workflow dispatch require separate approval.
+
+
+### PR #25 review gate
+- Draft PR: https://github.com/sanskaroot/root-media-cloud/pull/25 — OPEN / DRAFT / UNMERGED; base `main`.
+- PR head SHA: `58ddce691065aa94fd35181200d61fd1b500f033`.
+- PR contains three files: workflow and both registers. GitHub initially reported mergeable=false at creation; no merge attempted. Review PR checks/status before any future merge decision.
+- No workflow dispatch. Runtime / Cloudflare diagnosis remains NOT VERIFIED.
+- **Status: DRAFT PR CREATED / MERGE NOT AUTHORIZED / WORKFLOW NOT DISPATCHED.**
+
+
+### PR #25 code-review correction
+- Review identified a scope mismatch: initial diagnostic printed any four-digit generic edge code, while the registered acceptance scope called for reporting only Cloudflare 1010 detection.
+- Corrected workflow to emit only `Cloudflare 1010 pattern detected: true/false`; it no longer prints any arbitrary four-digit code.
+- Correction commit: `0ed7aebfff9695c226eb6b336207f16d78ef6084`; workflow blob SHA: `f2d52ad5ac821c72d7dc242d1a776c9ef9f66978`.
+- PR #25 head is updated by this feature-branch commit. Re-fetch PR metadata/diff before any merge decision.
+- Review status: code-scope mismatch corrected; no YAML/actionlint or full runtime validation. CI status checks absent. No workflow dispatch.
