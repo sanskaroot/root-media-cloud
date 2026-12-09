@@ -267,3 +267,8 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Fix by passing the runner's absolute binary path in clean env as `GOOSE_BIN`, and use `os.execve(os.environ["GOOSE_BIN"], args, os.environ)`. Add static preflight assertions to prevent regression.
 - Run one corrected documentation-only pilot only after preflight PASS; no further blind retries.
 - Status: REGISTERED / ROOT CAUSE CONFIRMED FOR RETRY / FIX PENDING.
+
+- Implemented on `fix/goose-cli-executable-path`: pass `GOOSE_BIN="$HOME/.local/bin/goose"` in the clean environment and call `os.execve(os.environ["GOOSE_BIN"],...)`; workflow commit `fc312bb2149127faca1bba6a0f190a4ebe3fadc8`.
+- Secret-free preflight now statically requires the explicit absolute binary path handoff and use; commit `492fa0da123fdb7c176c8de3037cc701c7467f91`.
+- One corrected run is armed after preflight; no automatic retry loop.
+- Status: REGISTERED / FIX IMPLEMENTED / REGRESSION CHECK ADDED / PR PREFLIGHT PENDING.
