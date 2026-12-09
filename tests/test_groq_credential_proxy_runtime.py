@@ -59,7 +59,7 @@ class ProxyRuntimeTests(unittest.TestCase):
     def setUp(self):
         FakeHTTPSConnection.calls = []
         FakeHTTPSConnection.response = FakeResponse()
-        self.connection_patch = patch.object(MODULE.http.client, "HTTPSConnection", FakeHTTPSConnection)
+        self.connection_patch = patch.object(MODULE, "HTTPSConnection", FakeHTTPSConnection)
         self.connection_patch.start()
 
     def tearDown(self):
