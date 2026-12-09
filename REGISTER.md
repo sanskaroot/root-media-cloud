@@ -995,3 +995,15 @@ Priorities:
 - Correction commit: `0ed7aebfff9695c226eb6b336207f16d78ef6084`; workflow blob SHA: `f2d52ad5ac821c72d7dc242d1a776c9ef9f66978`.
 - PR #25 head is updated by this feature-branch commit. Re-fetch PR metadata/diff before any merge decision.
 - Review status: code-scope mismatch corrected; no YAML/actionlint or full runtime validation. CI status checks absent. No workflow dispatch.
+
+
+### PR #25 merge closure — 2026-12-09
+- PR #25: https://github.com/sanskaroot/root-media-cloud/pull/25 — CLOSED / MERGED to `main` with explicit user approval.
+- Squash merge commit: `76a91fbe2991c0699e744a3833c82385fef13e87`.
+- Merged workflow blob SHA: `f2d52ad5ac821c72d7dc242d1a776c9ef9f66978`.
+- Main-branch read-back verified the explicit User-Agent, Accept header, sanitized Server metadata, CF-Ray presence, and Boolean-only Cloudflare 1010 detection. Raw response body remains suppressed.
+- Both registers were fetched from main before this closure update and include the Phase 2E scope, implementation, correction and PR history.
+- Static/synthetic evidence only: representative Python syntax and synthetic pattern checks PASS; full YAML/actionlint and full embedded-script compilation NOT RUN. No GitHub Actions runtime test yet.
+- No workflow dispatched; no secret/project/limit/billing changes; no Goose agent task, deployment or publishing.
+- **STATUS: MERGED / IMPLEMENTED / MAIN READ-BACK PASS / RUNTIME NOT VERIFIED.**
+- Next gate: user approval is required before a manual GitHub Actions workflow dispatch.
