@@ -1611,3 +1611,9 @@ Priorities:
 - Acceptance: exact-branch PR preflight passes, schema/sample tests pass, security scan remains secret-free, and PR is reviewed before merge. No automatic merge.
 - Rollback: close PR and leave main untouched; preserve register evidence.
 - Status: REGISTERED / IMPLEMENTATION NOT STARTED.
+
+
+- Implementation: added `schemas/script.schema.json` (Draft 2020-12), valid/invalid sample suite in `tests/test_script_schema_samples.py`, and a separate exact test invocation in the existing secret-free PR preflight. Reused the already pinned `jsonschema==4.23.0`; no new dependency.
+- Script contract includes ordered scene records, narration/dialogue, visual direction, on-screen text, SFX/music cues, rights declaration and review state. Scene numbering sequence/total-duration reconciliation and audience age_min <= age_max remain consumer-level cross-field checks and are not falsely claimed as schema-enforced.
+- Commits: register `2c5e3805ed555a4d181c169095005624427dcbee`; schema `42cad435a7fc5ea51a1f1dc11c81ce9a9b024283`; tests `3efe28235a5de4b0b7f2af7f5d57ceffa5e5da97` (fixture correction `004e5c34cdf7908ee7d048cf464a7c8cb07f5304`); workflow `64e374391fcc25946dc24d0ba3b6922107cb3a88`.
+- Status: REGISTERED / IMPLEMENTED / EXACT-BRANCH PREFLIGHT PENDING / NOT MERGED.
