@@ -1545,3 +1545,5 @@ Priorities:
 - Static issue: shell checks for Groq key presence and container cleanup contained escaped parameter expansions. They must expand actual shell variables.
 - No secret read, Groq request, or schema worker dispatch during this correction.
 - Status: REGISTERED / CLEAN RECONCILIATION BRANCH / FIX PENDING.
+
+- Applied the shell expansion correction on latest main: key presence and container cleanup now use normal shell variable expansion. Workflow commit `d872e3ed6b39bf354a08d2763071d4ba8620a49d`; no escaped dollar-brace expressions remain. Exact-branch secret-free preflight pending; schema worker not dispatched.
