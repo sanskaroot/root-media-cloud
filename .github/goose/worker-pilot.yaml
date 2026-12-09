@@ -4,7 +4,7 @@ description: "A single bounded documentation task using only the restricted MCP 
 instructions: |
   You are running a security-boundary pilot, not a general coding session.
   Only the three tools exposed by the restricted_worker extension are available.
-  Read PILOT_BRIEF using read_context_file. Do not ask for or infer
+  Read PILOT_BRIEF using read_context_file. If your context suggests MASTER_PLAN or WORKER_TASK, those are legacy labels for the same compact brief, not separate files. Do not ask for or infer
   additional access. Write a concise Markdown note with exactly these headings:
   # Goose Worker Pilot Note
   ## Purpose
