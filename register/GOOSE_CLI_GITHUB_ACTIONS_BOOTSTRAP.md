@@ -563,3 +563,16 @@ Disable or revise only this new workflow on the feature branch if the check fail
 - Workflow implementation, tests and PR: PENDING.
 - Runtime/root-cause confirmation: NOT VERIFIED.
 - Merge and workflow dispatch remain separate approval gates.
+
+
+### Phase 2F implementation result — Groq GPT-OSS response diagnostics
+- Project register registration commit: `7c2d19d54d9172358dab9487dba2c1c78eb974d2`.
+- Task-register registration commit: `2fc2770f9c70ec83f08aa1df2c256f74dc4da1cd`.
+- Workflow implementation commit: `c8e0622a836f1bb5c131cba201c0ed90b6579797`; workflow blob SHA `0659b71d988afa2ba907947fa905aa5ce5972111`.
+- Replaced deprecated `max_tokens: 24` with `max_completion_tokens: 512`; added documented `reasoning_effort: low` for GPT-OSS 120B.
+- Safe diagnostics: allowlisted finish_reason, sorted message key names, content-empty Boolean, reasoning-present Boolean, numeric usage counters and exact-marker Boolean. No response content, reasoning text, raw JSON or secrets printed.
+- Strict PASS requires HTTP 200 and exact fixed marker in non-empty assistant content; empty/missing content remains failure after diagnostics.
+- Synthetic response cases: PASS (normal, empty/length, reasoning-only, missing fields; 4/4). Full embedded script compile, YAML parser/actionlint and live runtime: NOT RUN.
+- No workflow dispatch, merge, secret/settings changes, new credentials, billing, Goose task, artifact, deployment or publishing.
+- **STATUS: IMPLEMENTED / SYNTHETIC TESTS PASS / FULL VALIDATION AND RUNTIME PENDING.**
+- PR creation: pending. Merge and dispatch remain separate explicit approval gates.
