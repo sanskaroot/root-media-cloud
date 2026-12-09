@@ -35,10 +35,10 @@ function validateArtifact(filePath) {
     if (!content.includes(heading)) fail("Pilot artifact is missing a required heading.");
   }
   const forbidden = [
-    /(?i)GROQ_API_KEY\s*[:=]/,
+    /GROQ_API_KEY\s*[:=]/,
     /\bgh[pousr]_[A-Za-z0-9]{20,}\b/,
     /\bgithub_pat_[A-Za-z0-9_]{20,}\b/,
-    /(?i)Bearer\s+[A-Za-z0-9._~+/-]{16,}/,
+    /Bearer\s+[A-Za-z0-9._~+/-]{16,}/,
     /https?:\/\//i,
     /<script/i,
     /!\[[^\]]*\]\(/,
