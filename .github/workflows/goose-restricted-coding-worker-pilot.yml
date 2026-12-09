@@ -1,0 +1,195 @@
+name: Goose Restricted Coding Worker — Documentation Pilot
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: goose-restricted-coding-worker
+  cancel-in-progress: false
+
+jobs:
+  goose-agent:
+    if: github.ref == 'refs/heads/main'
+    name: Run bounded Goose pilot without GitHub write access
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout trusted main source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Test restricted MCP server
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s tests -p 'test_goose_restricted_mcp.py' -v
+          python3 -m py_compile .github/scripts/goose_restricted_mcp.py
+
+      - name: Install pinned Goose CLI v1.62.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.local/bin"
+          curl --proto '=https' --tlsv1.2 -fsSL \
+            "https://raw.githubusercontent.com/aaif-goose/goose/v1.62.0/download_cli.sh" \
+            | env GOOSE_VERSION="v1.62.0" CONFIGURE="false" GOOSE_BIN_DIR="$HOME/.local/bin" bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/goose" --version 2>&1 | tee "$RUNNER_TEMP/goose-version.txt"
+          "$HOME/.local/bin/goose" --help > "$RUNNER_TEMP/goose-help.txt"
+
+      - name: Prepare clean network-disabled extension container
+        id: container
+        shell: bash
+        run: |
+          set -euo pipefail
+          CLEAN_WORKSPACE="$RUNNER_TEMP/goose-workspace"
+          mkdir -p "$CLEAN_WORKSPACE"
+          git archive HEAD | tar -x -C "$CLEAN_WORKSPACE"
+          test ! -e "$CLEAN_WORKSPACE/.git"
+          docker pull python:3.12-slim
+          IMAGE_ID="$(docker image inspect python:3.12-slim --format '{{.Id}}')"
+          RUNNER_UID="$(id -u)"
+          RUNNER_GID="$(id -g)"
+          CONTAINER_ID="$(docker create \
+            --network none \
+            --read-only \
+            --user "$RUNNER_UID:$RUNNER_GID" \
+            --cap-drop ALL \
+            --security-opt no-new-privileges \
+            --pids-limit 64 \
+            --memory 512m \
+            --cpus 1 \
+            --env HOME=/tmp \
+            --env TMPDIR=/tmp \
+            --env PYTHONDONTWRITEBYTECODE=1 \
+            --tmpfs /tmp:rw,noexec,nosuid,size=32m \
+            --mount "type=bind,source=$CLEAN_WORKSPACE,target=/workspace" \
+            python:3.12-slim sleep infinity)"
+          docker start "$CONTAINER_ID" >/dev/null
+          printf 'CONTAINER_ID=%s\n' "$CONTAINER_ID" >> "$GITHUB_ENV"
+          printf 'CLEAN_WORKSPACE=%s\n' "$CLEAN_WORKSPACE" >> "$GITHUB_ENV"
+          printf 'Container image ID: %s\n' "$IMAGE_ID"
+          INSPECT="$(docker inspect --format '{{.HostConfig.NetworkMode}}|{{.HostConfig.ReadonlyRootfs}}|{{json .HostConfig.CapDrop}}|{{.Config.User}}' "$CONTAINER_ID")"
+          printf 'Container boundary: %s\n' "$INSPECT"
+          test "$INSPECT" = "none|true|[\\"ALL\\"]|$RUNNER_UID:$RUNNER_GID"
+          docker exec "$CONTAINER_ID" python3 -c 'import os,sys; names=("GROQ_API_KEY","GITHUB_TOKEN","GH_TOKEN","ACTIONS_RUNTIME_TOKEN"); found=[n for n in names if n in os.environ]; print("Container credential variables absent:", not bool(found)); sys.exit(1 if found else 0)'
+
+      - name: Run one bounded Goose task with the restricted recipe
+        shell: bash
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GROQ_API_KEY:-}" ]; then
+            echo "Existing GROQ_API_KEY Actions secret is unavailable; stopping."
+            exit 1
+          fi
+          GOOSE_HOME="$RUNNER_TEMP/goose-home"
+          mkdir -p "$GOOSE_HOME"
+          OUTPUT_FILE="$RUNNER_TEMP/goose-pilot-output.json"
+          set +e
+          env -i \
+            PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin" \
+            HOME="$GOOSE_HOME" \
+            GROQ_API_KEY="$GROQ_API_KEY" \
+            GOOSE_TELEMETRY_ENABLED=false \
+            GOOSE_DISABLE_KEYRING=true \
+            GOOSE_MAX_TURNS=4 \
+            timeout 240s "$HOME/.local/bin/goose" run \
+              --recipe "$GITHUB_WORKSPACE/.github/goose/worker-pilot.yaml" \
+              --provider groq \
+              --model openai/gpt-oss-120b \
+              --container "$CONTAINER_ID" \
+              --no-session \
+              --max-turns 4 \
+              --max-tool-repetitions 3 \
+              --output-format json \
+              > "$OUTPUT_FILE" 2>&1
+          GOOSE_EXIT=$?
+          set -e
+          MARKER_PRESENT=false
+          if grep -Fq 'GOOSE_PILOT_COMPLETE' "$OUTPUT_FILE"; then
+            MARKER_PRESENT=true
+          fi
+          printf 'Goose exit code: %s\n' "$GOOSE_EXIT"
+          printf 'Pilot completion marker present: %s\n' "$MARKER_PRESENT"
+          if [ "$GOOSE_EXIT" -ne 0 ] || [ "$MARKER_PRESENT" != true ]; then
+            echo "GOOSE_RESTRICTED_PILOT: FAIL"
+            exit 1
+          fi
+          echo "GOOSE_RESTRICTED_PILOT: PASS"
+
+      - name: Independently validate pilot output and prepare artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import importlib.util
+          from pathlib import Path
+
+          script = Path(".github/scripts/goose_restricted_mcp.py").resolve()
+          spec = importlib.util.spec_from_file_location("restricted_mcp", script)
+          module = importlib.util.module_from_spec(spec)
+          assert spec and spec.loader
+          spec.loader.exec_module(module)
+          result = module.validate_pilot_note()
+          print(result)
+          PY
+          ARTIFACT_DIR="$RUNNER_TEMP/goose-pilot-artifact"
+          mkdir -p "$ARTIFACT_DIR"
+          cp "$CLEAN_WORKSPACE/docs/goose-worker-pilot/AGENT_PILOT.md" "$ARTIFACT_DIR/AGENT_PILOT.md"
+          sha256sum "$ARTIFACT_DIR/AGENT_PILOT.md" | awk '{print "Pilot note SHA-256: " $1}'
+
+      - name: Upload documentation-only pilot artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: goose-worker-pilot-${{ github.run_id }}
+          path: ${{ runner.temp }}/goose-pilot-artifact/AGENT_PILOT.md
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Remove isolated extension container
+        if: always()
+        shell: bash
+        run: |
+          if [ -n "${CONTAINER_ID:-}" ]; then
+            docker rm -f "$CONTAINER_ID" >/dev/null 2>&1 || true
+          fi
+
+  create-pilot-pr:
+    needs: goose-agent
+    name: Validate artifact and create feature-branch PR
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout trusted workflow source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: trusted
+          persist-credentials: false
+
+      - name: Download documentation-only artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: goose-worker-pilot-${{ github.run_id }}
+          path: candidate
+
+      - name: Validate untrusted artifact and create PR
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PILOT_FILE: ${{ github.workspace }}/candidate/AGENT_PILOT.md
+        run: |
+          set -euo pipefail
+          node --check trusted/.github/scripts/create_pilot_pr.js
+          node trusted/.github/scripts/create_pilot_pr.js
