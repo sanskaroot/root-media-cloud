@@ -1515,3 +1515,8 @@ Priorities:
 - Source root cause evidence: diagnostic Run #48329294118 failed with FileNotFoundError for Goose under isolated config HOME; no proxy upstream request marker.
 - After patch, run secret-free preflight and actionlint; only then arm the one corrected Goose pilot.
 - Status: REGISTERED / RECONCILIATION BRANCH CREATED / PATCH PENDING.
+
+- Reconciled fix implemented on top of latest main without dropping Production Brief Schema changes. Worker workflow commit `db0b3f890a7dffe00500c15748c76ed4a6be3fbb`; secret-free preflight regression assertion commit `98120eec2b8515c747ef9bbea35c0cc08d8944dc`.
+- Exact behavior: launcher receives runner-installed `$HOME/.local/bin/goose` as `GOOSE_BIN`; clean-env Python canary then execs that exact path. Preflight enforces both handoff and use.
+- No Goose execution on PR event; no secrets or Groq request used by this patch.
+- Status: REGISTERED / IMPLEMENTED / PR PREFLIGHT PENDING / CORRECTED GOOSE RUN NOT YET ARMED.
