@@ -1499,3 +1499,9 @@ Priorities:
 - Status: TEST INTERFACE FAILURE DIAGNOSED / FIX REGISTERED BEFORE IMPLEMENTATION.
 
 - Fixed validator interface to accept UTF-8 bytes (trusted artifact CLI) and str (unit tests), with identical size/security checks. Commit `c117d007043c8e4ea5ecb985aadc553b5211f8c8`.
+
+## 2026-12-09 — Schema worker checkout ref expression fix
+- First schema worker Run #48333851615 failed at checkout before tests, proxy startup or Groq request.
+- Job log shows invalid refspec beginning with literal backslash before the SHA: the generated workflow contained `\${{ github.sha }}` instead of GitHub expression `${{ github.sha }}`.
+- Remove the accidental literal backslashes from all GitHub expression placeholders in the new schema workflow; no runtime task or secret was used.
+- Status: CHECKOUT EXPRESSION BUG DIAGNOSED / FIX REGISTERED BEFORE IMPLEMENTATION.
