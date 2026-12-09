@@ -24,10 +24,17 @@ SECRET_PATTERNS = (
 )
 
 
-def validate(data: bytes) -> dict[str, Any]:
-    if not data or len(data) > MAX_BYTES:
+def validate(data: bytes | str) -> dict[str, Any]:
+    if isinstance(data, str):
+        text = data
+        raw = data.encode("utf-8")
+    elif isinstance(data, bytes):
+        raw = data
+        text = data.decode("utf-8")
+    else:
+        raise ValueError("artifact must be UTF-8 bytes or text")
+    if not raw or len(raw) > MAX_BYTES:
         raise ValueError("artifact size outside allowed range")
-    text = data.decode("utf-8")
     if any(pattern.search(text) for pattern in SECRET_PATTERNS):
         raise ValueError("credential-like content rejected")
     schema = json.loads(text)
