@@ -224,3 +224,11 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - No deployment, publication, paid API/service or new credentials. One bounded Groq inference through existing key is authorized solely for this documentation pilot; stop if account/provider rejects or any canary fails.
 - Verify run logs, provider handshake, same-process env canary, fixed artifact, SHA-256, PR creation and cleanup before declaring success.
 - Status: REGISTERED / PR #35 MERGED / PREFLIGHT GREEN / ONE-TIME TRIGGER CHANGE PENDING / GOOSE PILOT NOT YET RUN.
+
+## 20. Guarded one-time pilot trigger implementation (2026-12-09)
+- Feature branch: `feat/dispatch-one-time-goose-pilot`.
+- Registered first: this change adds a push trigger only for `.github/goose/dispatch-first-pilot.once`, restricted to main; job-level condition also requires commit message marker `[GOOSE-PILOT-ONCE]`. Existing manual `workflow_dispatch` remains.
+- No `pull_request_target`, no general push trigger, no permissions expansion. PR validation remains secret-free; Goose workflow is not run by pull_request.
+- Workflow change commit: `c3cf4dbd6063f2ba25d59761d261e9d9acd822d8`; marker commit: `e8c974bc2f65b26e9b8ea0b6fb8dfe70db65b6ab`.
+- PR preflight and actionlint pending. After merge to main, the marker-path push will invoke one bounded documentation-only pilot; verify actual run, credential canary, proxy handshake, artifact validation, PR creation and cleanup.
+- Status: REGISTERED / IMPLEMENTED / PR PREFLIGHT PENDING / GOOSE RUN NOT YET STARTED.
