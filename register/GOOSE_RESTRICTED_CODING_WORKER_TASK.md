@@ -348,3 +348,8 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Secret-free preflight workflow now compiles/tests new server and validator and runs actionlint.
 - Key commits: MCP `51ceb4ed063ab2c9dec6a8cc276f9cc73252c9e5`; tests `18e306c20b146961a8ff05950dd7f252def5c096`; independent validator `d215033310e5102fb2094f94d46e2059d11c2f95`; workflow `2c3be7805767be2a29c2e6363ead73f1813ee13d`; preflight `85c02bf7a72d9f4998404cbc4b6b01a28210dd4d`; marker `438ee19529a1a0c74a616d5209b73863027013d3`.
 - Status: REGISTERED / IMPLEMENTED / PR PREFLIGHT PENDING / GOOSE TASK NOT DISPATCHED.
+
+## 34. Schema validator test input type correction (2026-12-09)
+- PR #44 preflight Run #48333529901: scoped MCP tests passed; independent validator unit tests failed because `validate()` decoded bytes while tests passed str.
+- Adjust validator to accept bytes or str, normalizing to UTF-8 text and enforcing the same size cap. This is a test/validator interface fix only; no Goose run, Groq request or secret use occurred.
+- Status: REGISTERED / ROOT CAUSE CONFIRMED / FIX PENDING.
