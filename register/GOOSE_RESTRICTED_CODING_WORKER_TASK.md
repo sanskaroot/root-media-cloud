@@ -330,3 +330,16 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Status: REGISTERED / IMPLEMENTED / PR PREFLIGHT PENDING.
 
 - Final pilot marker commit: `750c34410efc27930f2c6e837af08868e1aba444`; main-only marker trigger will launch one final corrected run after preflight and merge.
+
+## 31. First Goose documentation-only pilot — task success (2026-12-09)
+- Run #48332096596, main SHA `577dfbffeea9d5584d8d8b4cd1051abd26cb3149`.
+- PASS: Goose v1.62.0 installed; restricted MCP tests; pinned Docker image; network none/read-only/CapDrop ALL/non-root container assertions; container credential absence; proxy health; same-process env canary; bounded Goose task; completion marker; independent MCP validation; artifact upload; cleanup.
+- Goose note SHA-256: `689daf4130ae66ffafc13c22816d308f120f1cba2fc64684c29ada50566b7bd2`.
+- Artifact `goose-worker-pilot-48332096596`, 851 bytes ZIP, SHA-256 `988a14a3cac7fa2b421ee81cd5bf6320a74607f7d9910f233265c5537f8cdfb2`, 1-day retention (expires 2026-12-10T15:06:57Z).
+- Automated trusted PR-creation job failed HTTP 403 at GitHub POST /pulls after successful artifact validation/download. Artifact was retrieved and inspected; note content is valid. Prepare the feature PR through connected GitHub tools; do not merge it.
+- No Goose shell/GitHub write token, no direct network, no private repo access, no deployment/publishing. Real Groq key only in proxy; Goose dummy token only.
+- Status: GOOSE TASK GREEN / ARTIFACT VALIDATED / AUTOMATED PR CREATION BLOCKED / MANUAL FEATURE PR PENDING.
+
+- Manually added Goose artifact at `docs/goose-worker-pilot/AGENT_PILOT.md` on feature branch `pilot/goose-documentation-run-48332096596`, commit `aaa7404af1a22f6bf0821c11861f816b74120f70`.
+- Human clarity edit explicitly distinguishes no direct agent network/API tools from model inference through isolated loopback proxy; no capability expanded.
+- Automated workflow PR creation returned HTTP 403. Manual PR is prepared through connected GitHub integration; do not merge.
