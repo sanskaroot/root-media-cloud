@@ -618,3 +618,13 @@ Disable or revise only this new workflow on the feature branch if the check fail
 - No agent task against project code, MCP, GitHub writes, deployment, publishing, private repository, RME or BullRoot.
 - Both registers first; implement, validate and create draft PR. No merge or dispatch approval included.
 - Current gate status: direct Groq API PASS; Goose CLI binary bootstrap PASS; Goose CLI inference NOT TESTED.
+
+
+### Phase 2G implementation result — Goose CLI Groq inference workflow
+- Workflow: `.github/workflows/goose-groq-inference-smoke-test.yml`; implementation commit `1e3ace7a3ab5a0f4384959e0366329fc70f0b271`; blob `cf13a3f4cdab34663ee0fc5fa35d7adc57975f42`.
+- Pinned Goose CLI v1.62.0; documented Groq provider/model flags; existing `GROQ_API_KEY` secret; harmless marker prompt; no-session; 90-second timeout; one turn; telemetry off.
+- Explicit empty extensions map; no checkout, workspace/repository files, tools, MCP, artifact or repo write permission. Temporary output is deleted; logs contain only exit code and marker Boolean.
+- Static validation: YAML parse PASS (PyYAML YAML-1.1 `on` key caveat), bash -n PASS for both steps, embedded Python AST PASS, GitHub read-back PASS.
+- actionlint/full runtime NOT RUN. Goose CLI inference pending manual dispatch and separate user authorization.
+- No merge, dispatch, new credentials, billing, code task, deployment or publishing.
+- **STATUS: IMPLEMENTED / STATIC VALIDATION PASS / RUNTIME PENDING.**
