@@ -117,6 +117,19 @@ class RestrictedMcpTests(unittest.TestCase):
         })
         self.assertTrue(extra["result"]["isError"])
 
+    def test_tool_errors_do_not_leak_filesystem_paths(self):
+        target = self.root / mcp.PILOT_RELATIVE_PATH
+        target.parent.mkdir(parents=True)
+        target.write_text("existing", encoding="utf-8")
+        result = mcp.handle_message({
+            "jsonrpc": "2.0", "id": 5, "method": "tools/call",
+            "params": {"name": "write_pilot_note", "arguments": {"content": "# New note"}},
+        })
+        rendered = result["result"]["content"][0]["text"]
+        self.assertIn("overwrite refused", rendered)
+        self.assertNotIn(str(self.root), rendered)
+        self.assertNotIn("/workspace", rendered)
+
     def test_protocol_notifications_do_not_emit_responses(self):
         self.assertIsNone(mcp.handle_message({
             "jsonrpc": "2.0", "method": "notifications/initialized"
