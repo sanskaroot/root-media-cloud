@@ -1355,3 +1355,13 @@ Priorities:
 - Implementation must be followed by secret-free PR preflight. Image pull/runtime verification still required on GitHub-hosted runner.
 - No real Groq request, Actions secret access in tests, Goose dispatch, PR merge, deployment or publishing.
 - Status: DIAGNOSIS REGISTERED / CRLF FIX IMPLEMENTED / DIGEST SOURCE VERIFIED / WORKFLOW PIN IMPLEMENTATION PENDING.
+
+## 2026-12-09 — PR #35 merged; one-time bounded Goose pilot authorization
+- PR #35 was marked ready and squash-merged after user explicitly granted full execution permission.
+- Merge SHA: `301f1ccfdc33e4c885a361106a5341a41fcdd550`.
+- Exact PR-head preflight Run #48327525487 on SHA `a2bf29c84d6f7277a1c8d9718aa47e38ea2c246f`: SUCCESS. Python proxy runtime/static + restricted MCP tests, Node validator, credential-placement check, secret-free workflow check, and actionlint all passed.
+- Immutable Python extension image digest pinned in the worker workflow: `sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016`.
+- User authorized proceeding with Goose's bounded documentation-only pilot. GitHub connector has no workflow-dispatch write operation; implement a one-time push trigger scoped to a dedicated marker path and exact commit-message guard, preserving manual workflow_dispatch. Do not add pull_request_target or broaden workflow permissions.
+- Pilot remains bounded: existing Groq secret only inside proxy-start step; Goose gets dummy token; MCP extension container network-disabled/read-only/no capabilities; separate trusted PR creator; docs-only fixed target; one run, max 4 turns, timeout caps; no production deploy, publishing, paid services or new credentials.
+- Verify actual Goose provider handshake, same-process environment canary, task marker, isolated artifact validation, cleanup and created PR. If any security canary fails, stop and report BLOCKED; do not retry automatically.
+- Status: PR #35 MERGED / PREFLIGHT GREEN / ONE-TIME PILOT TRIGGER IMPLEMENTATION IN PROGRESS / LIVE GOOSE RUN NOT YET STARTED.
