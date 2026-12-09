@@ -232,3 +232,11 @@ REGISTERED; IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTI
 - Workflow change commit: `c3cf4dbd6063f2ba25d59761d261e9d9acd822d8`; marker commit: `e8c974bc2f65b26e9b8ea0b6fb8dfe70db65b6ab`.
 - PR preflight and actionlint pending. After merge to main, the marker-path push will invoke one bounded documentation-only pilot; verify actual run, credential canary, proxy handshake, artifact validation, PR creation and cleanup.
 - Status: REGISTERED / IMPLEMENTED / PR PREFLIGHT PENDING / GOOSE RUN NOT YET STARTED.
+
+## 21. First real Goose pilot failure — diagnostics required before retry (2026-12-09)
+- Run #48328620834 on main SHA `2793b788562181f34cf6c8f607181db6732e192f` failed at `Run one bounded Goose task with the restricted recipe`.
+- PASS before failure: restricted MCP tests; Goose CLI v1.62.0 install; immutable Docker image pull; Docker isolation assertions (network none, read-only root, CapDrop ALL, non-root UID); container credential absence canary; proxy health check.
+- Goose exited code 1; output was redirected to runner temp file and not surfaced. Proxy logs are intentionally quiet. We cannot yet say whether the provider handshake reached Groq or whether an upstream request occurred.
+- Before any retry, add sanitized diagnostics: redact token-shaped strings and emit only a bounded Goose output tail; add payload-free proxy markers for upstream request-start and response status. Never log API key, Authorization header, prompt, request body or completion body.
+- No blind retries; the first attempt's provider/API usage is unknown. Keep pilot in FAILED / ROOT CAUSE UNKNOWN until logs identify the issue.
+- Status: FAILURE REGISTERED / SECURITY PRECHECKS PASS / DIAGNOSTIC FIX PENDING / RETRY HELD.
