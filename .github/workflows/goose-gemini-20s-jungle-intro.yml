@@ -67,7 +67,11 @@ jobs:
         run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
 
   issue-guard:
-    if: github.event_name == 'issues'
+    if: >-
+      github.event_name == 'issues' &&
+      github.event.label.name == 'make-video' &&
+      github.event.sender.login == github.repository_owner &&
+      github.event.issue.user.login == github.repository_owner
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
