@@ -2062,3 +2062,35 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - CI evidence: Goose + Gemini preflight run [48545934141](https://github.com/sanskaroot/root-media-cloud/actions/runs/48545934141) completed SUCCESS on prior branch head `9d32e94caa3ec700a9ee58afcc3cc5c5b8761b07`; compile, offline tests and actionlint all passed. After the test-only deterministic extraction refinement, current head `b9405a98ddd8321a8089dc18c57002cc5a42147c` completed preflight run [48546101939](https://github.com/sanskaroot/root-media-cloud/actions/runs/48546101939) with SUCCESS; compile, all offline tests and actionlint passed.
 - On PR event, both `issue-guard` and `goose-render` were skipped; no Gemini API request, Goose run, render, MP4, artifact, merge, or publishing was performed.
 - **Current status: IMPLEMENTED / LATEST TESTED HEAD PREFLIGHT PASS / GEMINI RUNTIME NOT RUN / MP4 NOT RENDERED.**
+
+
+## NVIDIA provider switch and quota-observability gate — 2026-12-10
+
+**Status:** REGISTERED — implementation pending  
+**Branch:** `feat/goose-gemini-quota-guard-offline-tests`  
+**Base:** `main`; stacked on the open quota-guard PR #72 head.
+
+### Evidence motivating this change
+- Gemini scene-authoring run `48535319897` stopped with sanitized category `provider_rate_limit`; no scene was created and no render/QC ran.
+- Historical NVIDIA Goose acceptance run `48476985861` passed the direct NVIDIA native function-call check (HTTP 200) for `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`, but Goose exited 0 without creating its required marker file. Therefore NVIDIA native function calling is verified, but NVIDIA-through-Goose tool execution is NOT qualified.
+- NVIDIA official API docs define HTTP 429 as request rate limit exceeded and HTTP 402 as insufficient API credits. NVIDIA states hosted API rate limits vary by model and account/traffic; check the signed-in Build account for the actual allowance. Do not hardcode a universal RPM/TPM/RPD figure.
+
+### Registered implementation
+1. Keep Gemini disabled in this workflow. Switch the bounded Goose scene-authoring path to NVIDIA only, fixed model `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`, NVIDIA hosted endpoint `https://integrate.api.nvidia.com/v1/chat/completions`, and existing Actions secret reference `NVIDIA_API_KEY`.
+2. Require a manual `workflow_dispatch` with explicit `allow_nvidia_call=true` (default false). Issue-label events and PR CI must never invoke a provider.
+3. Replace the opaque provider gateway path with a local, loopback-only, OpenAI-compatible forwarding/diagnostic boundary where practical. Keep the real NVIDIA key only in the trusted runner-side process; Goose receives only an ephemeral dummy gateway credential. MCP container remains network-disabled and credential-free.
+4. Set all provider retry counts to zero; bound Goose turns, tool repetitions, output tokens, request timeout, and workflow concurrency. Stop on the first 429/402/auth/provider failure; no auto-retry, automatic failover, or duplicate tool execution.
+5. Emit safe per-run metrics: request count, success/failure count, HTTP status buckets, 429/402 counts, model identifier, usage token counts when returned, retry-after and available rate-limit headers (RPM/TPM/reset) when supplied, and a sanitized quota/error category. If NVIDIA does not return a particular metric/header, report UNKNOWN/NOT EXPOSED—not zero or unlimited. Never log API keys, authorization headers, prompts, tool arguments, full response bodies, or reasoning.
+6. Improve Goose failure diagnostics: exit code, output bytes, expected MCP tool-name observations, completion marker, created-file check, and allowlisted failure category. A native provider tool-call response alone is not an end-to-end Goose PASS.
+7. Add deterministic offline tests for the local gateway's request accounting, response/header extraction, 429/402/auth classification, secret redaction, no-retry behavior, and offline scene writer. PR CI may run only offline/static checks.
+8. After code and offline CI pass, perform one controlled NVIDIA provider-backed Goose scene-authoring run using the already configured `NVIDIA_API_KEY` secret. If scene authoring passes, continue to render and run ffprobe/QC; otherwise stop and report the sanitized failure. No repeat run without reviewing evidence.
+
+### Acceptance gates
+- This registration is committed before implementation.
+- PR/preflight tests pass without any provider call.
+- NVIDIA provider model and endpoint are fixed; no arbitrary model or prompt override.
+- One explicit manual provider run maximum for this attempt; retries=0 and bounded Goose turns/tool repetitions.
+- Real key remains outside Goose and the MCP container; no secret appears in logs/artifacts.
+- Quota fields distinguish observed values from unavailable fields.
+- Scene file independently exists and validates before render; MP4 artifact, ffprobe/QC report, representative frames and SHA-256 are required before claiming video completion.
+- No paid API, billing, new credential, account upgrade, merge, main push, publishing, deployment, or destructive Git action is authorized by this entry.
