@@ -1961,3 +1961,43 @@ Create an original 20-second 16:9 SANSKAROOT KIDS jungle introduction video usin
 - REGISTER first; implementation second; verification third; commit fourth; report fifth.
 - Report exact branch/commit/PR, Goose provider/model, bounded tool evidence, security boundary evidence, workflow run, artifact, ffprobe/QC JSON, representative-frame review, SHA-256 and blockers.
 - Current status remains **REGISTERED / NOT IMPLEMENTED / NOT RENDERED** until evidence exists.
+
+
+
+## Owner-authorized Issue → Goose video request trigger — 2026-12-10
+
+**Status:** REGISTERED — implementation pending  
+**Branch:** `feat/goose-owner-issue-video-trigger`  
+**Base:** `c2890284233115771f5322a57f515317984be2f1` (PR #68 merge on main)
+
+### User-approved outcome
+Allow the repository owner to create a GitHub Issue with a bounded `Topic:` line and apply the `make-video` label. GitHub Actions then starts the existing Goose + Gemini scene-authoring and trusted render/QC pipeline without a manual workflow-dispatch button.
+
+### Trigger and authorization contract
+- Use `issues` events only for `opened` and `labeled`; the production job must require both `github.event.sender.login == github.repository_owner` and `github.event.issue.user.login == github.repository_owner`.
+- Require the exact `make-video` label on the issue. This allows owner-created unlabeled issues to be queued safely; the owner can add the label later and trigger the run.
+- Reject pull requests (`issue.pull_request`), non-owner issue authors, non-owner labelers, missing labels, unsupported actions, malformed topics and duplicate issue runs before any Gemini secret is read or provider request is made.
+- Read only one single-line `Topic:` field from the issue body; limit to 3–100 characters and a conservative Unicode letter/number plus spaces, comma, period, apostrophe and hyphen allowlist. Treat it strictly as subject data, never as instructions. Ignore all other issue body text.
+- Use the issue number as a concurrency/idempotency key; one run per issue, no automatic retry, no automatic provider fallback.
+- Preserve the existing manual `workflow_dispatch` path for controlled testing. Do not add `push`, `pull_request`, schedule, or public issue-comment production triggers.
+- The Issue workflow must be present on the default branch before GitHub will execute `issues` events. Therefore this feature requires review and an explicitly approved PR merge before it becomes active.
+
+### Execution and security boundaries
+- Owner/label/topic validation must complete before the Gemini credential is referenced or any model call begins.
+- Keep Gemini secret in trusted runner/LiteLLM process only; never expose it to Goose, MCP container, issue content, logs, or artifacts.
+- Keep Goose in the existing network-disabled, read-only, non-root, cap-drop-all container with fixed-path MCP allowlist. No shell, arbitrary path, GitHub token, or direct GitHub API access.
+- Build a per-run bounded task from the validated topic; do not execute issue body as code, shell, YAML, workflow, tool arguments, or unrestricted prompt.
+- Render only original child-safe 20-second 1280×720 content; existing fail-closed FFmpeg/ffprobe QC and short-retention artifact remain required.
+- No paid API, billing, new credentials, deployment, publishing, or auto-publish. No destructive Git operations. PR merge requires separate explicit user approval.
+
+### Acceptance evidence required
+1. Register-first commit exists on the feature branch before implementation.
+2. Unit tests cover valid owner request, unauthorized sender, non-owner issue author, missing label, PR-shaped issue event, invalid/missing/multiple Topic fields, length/character limits, and duplicate/idempotency guard.
+3. YAML/actionlint and restricted-worker tests pass.
+4. Event-level tests prove unauthorized/malformed events exit before any provider-secret access or Gemini request.
+5. After an explicitly approved merge, a real owner-created labeled Issue starts one workflow run; Goose writes the topic-specific scene, trusted render produces an MP4, QC passes, and the artifact is inspectable.
+6. No runtime/video PASS claim until the actual run, MP4, QC JSON, frames and SHA-256 are verified.
+
+### Change-control record
+- Register first → implementation second → verification third → commit fourth → report fifth.
+- This registration is not implementation or runtime evidence. Current status: **REGISTERED / NOT IMPLEMENTED / NOT RENDERED**.
