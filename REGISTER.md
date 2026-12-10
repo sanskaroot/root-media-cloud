@@ -1788,3 +1788,9 @@ REGISTERED / GOOSE_RUN_ID / GOOSE_TASK_OUTPUT / IMPLEMENTED / TEST EVIDENCE / AC
 - Authorize one additional bounded attempt after this fix, using only `.github/goose/dispatch-vertical-slice-retry-03.once` on this feature branch and commit subject `[GOOSE-VERTICAL-SLICE-RETRY-03]`. No other retry is authorized by this entry.
 - If the same tool-discovery failure persists, stop; do not add shell, developer tools, arbitrary filesystem access, or GitHub credentials.
 
+### Concurrency isolation correction for retry #3 — 2026-12-10
+- The retry #3 marker push created run 48450019054, but GitHub canceled it before job creation because the Goose push and test-only PR run shared the same concurrency group.
+- The PR test-only preflight for the same head passed MCP tests, credential-placement checks, secret-free scan and actionlint. No Goose process started in the canceled push run.
+- Change the concurrency key to include `github.event_name`, so `pull_request` validation cannot replace/cancel the `push` Goose run. Keep `cancel-in-progress: false`.
+- Re-dispatch the same registered retry #3 once by changing the existing retry marker file and using the same exact marker commit subject. This is not a new model attempt; the prior run had no jobs.
+
