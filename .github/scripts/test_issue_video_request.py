@@ -13,10 +13,10 @@ def valid_event():
     return {
         "action": "labeled",
         "sender": {"login": "sanskaroot"},
+        "label": {"name": "make-video"},
         "issue": {
             "user": {"login": "sanskaroot"},
             "body": "Please make a short video.\nTopic: Panchatantra friendship",
-            "label": {"name": "make-video"},
             "labels": [{"name": "make-video"}],
         },
     }
@@ -35,6 +35,13 @@ class IssueVideoRequestTests(unittest.TestCase):
     def test_rejects_non_owner_issue_author(self):
         event = valid_event()
         event["issue"]["user"]["login"] = "someone-else"
+        with self.assertRaises(ValueError):
+            module.validate_issue_event(event, "sanskaroot")
+
+
+    def test_rejects_other_label_event(self):
+        event = valid_event()
+        event["label"]["name"] = "help wanted"
         with self.assertRaises(ValueError):
             module.validate_issue_event(event, "sanskaroot")
 
