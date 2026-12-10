@@ -47,6 +47,8 @@ def validate_issue_event(event: dict[str, Any], repository_owner: str) -> str:
     labels = {item.get("name") for item in issue.get("labels", []) if isinstance(item, dict)}
     if "make-video" not in labels:
         raise ValueError("required make-video label is missing")
+    if "video-attempted" in labels:
+        raise ValueError("this Issue already has a video attempt claim")
     body = issue.get("body")
     if not isinstance(body, str):
         raise ValueError("Issue body is missing")
