@@ -1920,7 +1920,7 @@ REGISTERED / GOOSE_RUN_ID / GOOSE_TASK_OUTPUT / IMPLEMENTED / TEST EVIDENCE / AC
 
 ## Goose + Gemini — 20-second SANSKAROOT KIDS Jungle Intro — 2026-12-10
 
-**Status:** REGISTERED — implementation pending  
+**Status:** IMPLEMENTED — offline preflight verified; provider execution not yet run  
 **Branch:** `feat/goose-gemini-20s-jungle-intro`  
 **Base:** `304575b7f5639d06467ba5e45cfae53f07b6352c`
 
@@ -2014,3 +2014,188 @@ Allow the repository owner to create a GitHub Issue with a bounded `Topic:` line
 - **One-time repository setup:** `make-video` is not currently present in the repository's label list. Before the first request, the owner must create that label once in GitHub Issues → Labels. Then create an Issue containing exactly one line such as `Topic: Panchatantra friendship`, and apply `make-video` after creating the Issue.
 - The Issue trigger will not execute until this workflow is merged into the repository's default branch. PR merge remains a separate explicit approval gate.
 - PR preflight and actionlint: **PASS** on head SHA `506f90ecbebaa0a3efd10acaa23aa75ea83b012e` (run `48529911567`). The `goose-render` job was correctly skipped on the PR event. No Issue-triggered Goose runtime, scene, MP4, QC or artifact PASS is claimed yet.
+
+
+
+## Gemini quota guard and offline Goose qualification — 2026-12-10
+
+**Status:** REGISTERED — implementation pending  
+**Branch:** `feat/goose-gemini-quota-guard-offline-tests`  
+**Base:** `main` (current default branch)
+
+### Problem evidence
+- Latest owner Issue run `48535319897` failed during Goose scene authoring with safe failure category `provider_rate_limit`; no scene file was created and render/QC/artifact steps were skipped.
+- The current workflow performs a separate Gemini native function-calling request before Goose, which can consume quota even when scene-authoring never starts.
+- The current `issues.labeled` trigger automatically enters the provider job after owner authorization; this is incompatible with the user's instruction to stop all Gemini calls until quota recovery and explicit approval.
+
+### Registered remediation
+1. Disable provider execution on Issue events. Keep Issue authorization/validation as a no-provider path; no Gemini secret access or provider call from Issue labeling.
+2. Add an explicit opt-in gate to manual workflow dispatch; default must be false. A real provider run must not start unless the user deliberately dispatches with the gate enabled after quota recovery.
+3. Remove the standalone Gemini native function-calling test from the production Goose path. It is not a substitute for Goose task completion and spends an additional provider request.
+4. Configure the LiteLLM Gemini deployment with provider retries disabled. Treat HTTP 429/resource-exhausted as terminal for the run; do not loop, fallback, or automatically re-dispatch.
+5. Bound Goose turns and tool repetitions. Record per-run request count, successful/failed requests and rate-limit events without recording prompt bodies, credentials, authorization headers, or gateway keys.
+6. Add deterministic offline tests that call the restricted MCP worker directly to exercise read-task, write-scene, create-once behavior, validation, invalid source rejection, and secret/network boundary checks. These tests must not import credentials or contact Gemini.
+7. Ensure dummy gateway credentials are not printed to workflow logs or persisted in artifacts.
+8. Do not run or re-run any provider workflow while implementing or testing this remediation.
+
+### Acceptance gates
+- Register update committed before implementation.
+- Unit tests prove offline scene-writing and validation without network/provider access.
+- Workflow static tests prove Issue events cannot start the provider job and manual provider opt-in defaults to false.
+- Workflow static tests prove provider retry count is zero and Goose turn/tool-call bounds are explicit.
+- Call accounting is emitted as counts only and never includes keys, headers, prompts, or response payloads.
+- CI/preflight may run without Gemini secrets or provider calls.
+- No actual Gemini run until quota recovery is confirmed and the user explicitly authorizes one controlled run.
+- No paid API, billing, new credential, merge, publishing, or destructive Git operation is authorized by this registration.
+
+### Change-control state
+REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA and final status to be appended only after they are actually verified.
+
+
+### Implementation progress — quota guard and offline qualification
+- Register-first commit: `942fec0fb9ab52028cd380bb9ef5e2d4ebdd7404`.
+- Workflow changes: Issue label events no longer enter the provider job; provider execution requires manual `workflow_dispatch` with `allow_gemini_call=true` (default false). The separate Gemini native function-calling smoke request was removed from the production path.
+- LiteLLM model config sets `num_retries: 0`; Goose is bounded to 3 turns and 1 repeated tool call. The local gateway key is generated ephemerally and is not printed. Sanitized gateway log counters report observed chat-completion requests and rate-limit events only.
+- Added offline worker tests for fixed task read, scene create, validation, create-once behavior, rejection of remote-source HTML, incomplete HTML, MCP response, and restricted import boundary.
+- Added workflow safety tests for opt-in default, Issue/provider separation, smoke-test removal, retry/turn bounds, and ephemeral gateway key.
+- Draft PR: [#72](https://github.com/sanskaroot/root-media-cloud/pull/72); branch head currently `b9405a98ddd8321a8089dc18c57002cc5a42147c`.
+- CI evidence: Goose + Gemini preflight run [48545934141](https://github.com/sanskaroot/root-media-cloud/actions/runs/48545934141) completed SUCCESS on prior branch head `9d32e94caa3ec700a9ee58afcc3cc5c5b8761b07`; compile, offline tests and actionlint all passed. After the test-only deterministic extraction refinement, current head `b9405a98ddd8321a8089dc18c57002cc5a42147c` completed preflight run [48546101939](https://github.com/sanskaroot/root-media-cloud/actions/runs/48546101939) with SUCCESS; compile, all offline tests and actionlint passed.
+- On PR event, both `issue-guard` and `goose-render` were skipped; no Gemini API request, Goose run, render, MP4, artifact, merge, or publishing was performed.
+- **Current status: IMPLEMENTED / LATEST TESTED HEAD PREFLIGHT PASS / GEMINI RUNTIME NOT RUN / MP4 NOT RENDERED.**
+
+
+## NVIDIA provider switch and quota-observability gate — 2026-12-10
+
+**Status:** REGISTERED — implementation pending  
+**Branch:** `feat/goose-gemini-quota-guard-offline-tests`  
+**Base:** `main`; stacked on the open quota-guard PR #72 head.
+
+### Evidence motivating this change
+- Gemini scene-authoring run `48535319897` stopped with sanitized category `provider_rate_limit`; no scene was created and no render/QC ran.
+- Historical NVIDIA Goose acceptance run `48476985861` passed the direct NVIDIA native function-call check (HTTP 200) for `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`, but Goose exited 0 without creating its required marker file. Therefore NVIDIA native function calling is verified, but NVIDIA-through-Goose tool execution is NOT qualified.
+- NVIDIA official API docs define HTTP 429 as request rate limit exceeded and HTTP 402 as insufficient API credits. NVIDIA states hosted API rate limits vary by model and account/traffic; check the signed-in Build account for the actual allowance. Do not hardcode a universal RPM/TPM/RPD figure.
+
+### Registered implementation
+1. Keep Gemini disabled in this workflow. Switch the bounded Goose scene-authoring path to NVIDIA only, fixed model `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`, NVIDIA hosted endpoint `https://integrate.api.nvidia.com/v1/chat/completions`, and existing Actions secret reference `NVIDIA_API_KEY`.
+2. Require a manual `workflow_dispatch` with explicit `allow_nvidia_call=true` (default false). Issue-label events and PR CI must never invoke a provider.
+3. Replace the opaque provider gateway path with a local, loopback-only, OpenAI-compatible forwarding/diagnostic boundary where practical. Keep the real NVIDIA key only in the trusted runner-side process; Goose receives only an ephemeral dummy gateway credential. MCP container remains network-disabled and credential-free.
+4. Set all provider retry counts to zero; bound Goose turns, tool repetitions, output tokens, request timeout, and workflow concurrency. Stop on the first 429/402/auth/provider failure; no auto-retry, automatic failover, or duplicate tool execution.
+5. Emit safe per-run metrics: request count, success/failure count, HTTP status buckets, 429/402 counts, model identifier, usage token counts when returned, retry-after and available rate-limit headers (RPM/TPM/reset) when supplied, and a sanitized quota/error category. If NVIDIA does not return a particular metric/header, report UNKNOWN/NOT EXPOSED—not zero or unlimited. Never log API keys, authorization headers, prompts, tool arguments, full response bodies, or reasoning.
+6. Improve Goose failure diagnostics: exit code, output bytes, expected MCP tool-name observations, completion marker, created-file check, and allowlisted failure category. A native provider tool-call response alone is not an end-to-end Goose PASS.
+7. Add deterministic offline tests for the local gateway's request accounting, response/header extraction, 429/402/auth classification, secret redaction, no-retry behavior, and offline scene writer. PR CI may run only offline/static checks.
+8. After code and offline CI pass, perform one controlled NVIDIA provider-backed Goose scene-authoring run using the already configured `NVIDIA_API_KEY` secret. If scene authoring passes, continue to render and run ffprobe/QC; otherwise stop and report the sanitized failure. No repeat run without reviewing evidence.
+
+### Acceptance gates
+- This registration is committed before implementation.
+- PR/preflight tests pass without any provider call.
+- NVIDIA provider model and endpoint are fixed; no arbitrary model or prompt override.
+- One explicit manual provider run maximum for this attempt; retries=0 and bounded Goose turns/tool repetitions.
+- Real key remains outside Goose and the MCP container; no secret appears in logs/artifacts.
+- Quota fields distinguish observed values from unavailable fields.
+- Scene file independently exists and validates before render; MP4 artifact, ffprobe/QC report, representative frames and SHA-256 are required before claiming video completion.
+- No paid API, billing, new credential, account upgrade, merge, main push, publishing, deployment, or destructive Git action is authorized by this entry.
+
+
+### NVIDIA switch implementation and offline verification — 2026-12-10
+
+**Status:** IMPLEMENTED ON FEATURE BRANCH / OFFLINE CI PASS / NVIDIA RUNTIME NOT DISPATCHED / MP4 NOT RENDERED
+
+- Register-first commit for this change: `e2a83ba07b5224766e5d8d60d6150b8784e4dcea`.
+- Added `scripts/nvidia_openai_proxy.py`: loopback-only OpenAI-compatible proxy to the fixed NVIDIA NIM endpoint/model; real `NVIDIA_API_KEY` stays in the trusted proxy process; Goose receives only an ephemeral masked local gateway key; proxy has no retry loop, serial request handling, first-upstream-failure latch, and hard per-run request cap.
+- Added bounded request settings: max 6 upstream requests per run, max 2,048 generated tokens per request, 75-second upstream timeout, Goose max 6 turns / 1 tool repetition. No standalone native API smoke call is repeated; the historical native function-call gate already passed.
+- Quota/status snapshot includes total/success/failed upstream requests, local rejections, HTTP status counts, 429 and 402 counts, returned usage-token total and whether usage was actually reported, last upstream status, sanitized error code/type/message, Retry-After, and allowlisted rate-limit headers. Missing provider metrics remain UNKNOWN/not exposed; no invented RPM/TPM/RPD.
+- Added offline proxy tests for 429/402/auth classification, safe error extraction, bearer/API-key redaction, rate-header allowlist, request/token cap and no-retry/failure-latch structure.
+- Updated workflow to NVIDIA-only model `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`, secret reference `NVIDIA_API_KEY`, and explicit manual `allow_nvidia_call=true` opt-in (default false). Gemini is not referenced as a provider secret or used by this workflow.
+- Goose output diagnostics check the fixed MCP tool sequence, scene file, validation and completion marker. A sanitized quota JSON artifact is uploaded even when the provider task fails. Render/ffprobe/QC still require scene authoring to pass.
+- PR #72 remains OPEN / DRAFT / NOT MERGED: https://github.com/sanskaroot/root-media-cloud/pull/72
+- Current feature branch head: `d01739e17f97bd223da83caffdbfaf8391c8d581`.
+- Workflow preflight run `48552188375`: SUCCESS on the above SHA. The restricted worker suite reported 28/28 PASS; NVIDIA proxy offline suite 5/5 PASS; task contract PASS; restricted worker static boundary PASS; Actionlint PASS.
+- In that PR run, `issue-guard` and `goose-render` were correctly SKIPPED. No NVIDIA API call, Goose runtime task, quota artifact, scene file, render, MP4 or QC was produced by preflight.
+- Security boundary: no key value read or printed; no new credential created; no secret exposed to Goose/MCP; no retries; no billing or paid provider; no merge/publish/deploy.
+- **BLOCKER:** this GitHub connection exposes read/write repository and run-inspection actions but no workflow-dispatch action. The workflow is still on the unmerged feature branch; provider dispatch must wait until the user explicitly approves merging PR #72 into `main`, then one manual dispatch with `allow_nvidia_call=true`. Do not merge or dispatch automatically.
+
+
+### Implementation and verification update — 2026-12-10
+- Added `scripts/nvidia_openai_proxy.py`: fixed NVIDIA NIM endpoint/model, loopback-only listener, ephemeral local gateway credential, no automatic retries, per-run request cap (6), output-token cap (2,048), upstream timeout (75s), first-upstream-failure latch, safe error redaction, HTTP status counts, 429/402 counts, token usage only when returned, allowlisted rate-limit/retry headers, and `UNKNOWN` when provider metrics are not exposed.
+- Added offline tests in `scripts/test_nvidia_openai_proxy.py` for status classification, safe error extraction, credential redaction, rate-header allowlist, and bounded/no-retry guards.
+- Reworked workflow to use only `secrets.NVIDIA_API_KEY` and fixed model `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`; no Gemini secret is passed. Provider run requires manual `workflow_dispatch` with `allow_nvidia_call=true`; default false. Issue and PR events cannot run provider calls.
+- Goose receives only an ephemeral local gateway credential; provider key remains in runner-side proxy. Goose is bounded to 6 turns and 1 tool repetition. The run reports provider status and safe quota telemetry; diagnostic artifact is uploaded even on failure.
+- Latest verified PR preflight run before the final one-line telemetry correction: `48552386008` on SHA `a6bdf042a44974496797c44cac7c867f01fc6a3c`; preflight success, actionlint success, `goose-render` skipped, no artifacts and no NVIDIA API call.
+- The workflow was subsequently corrected to report the configured 6-turn limit and include `usage_reported` in its status output. This last correction is commit `a571419dbd9c7c8a262db9cdf8b048188a366dcb`; fresh CI evidence for this exact SHA is pending.
+- Current state: no provider-backed Goose execution, no scene file, no MP4. NVIDIA key presence/project linkage and account-specific RPM/TPM/RPD remain unverified. The proxy records rate-limit headers if NVIDIA returns them; it does not invent daily quota figures.
+- No merge, main push, billing change, paid API, publishing, or deployment.
+
+
+## Decision — retain GitHub Actions video production; remove external agent/model providers — 2026-12-10
+
+### REGISTERED BEFORE IMPLEMENTATION
+- User explicitly directed removal of Goose, NVIDIA, Gemini and Groq after repeated failed/inefficient agent runs.
+- **Execution location remains GitHub:** continue the existing Git workflow (feature branch → commit → GitHub Actions render → QC → MP4/QC artifact). Do not move the production workflow to the user's laptop.
+- ChatGPT authors the original HTML/SVG/GSAP scene source and supporting deterministic scripts; source is committed to the feature branch. GitHub Actions runs local Python validation, HyperFrames and FFmpeg; no external model/provider inference is part of the render job.
+- Remove Goose CLI/MCP agent execution, Gemini/NVIDIA/Groq API calls, provider proxy/gateway, provider secret references and provider-dependent dispatch inputs from the active video workflow.
+- Keep HyperFrames/GSAP/FFmpeg, pinned dependencies, topic validation, fail-closed ffprobe/QC, frame evidence, SHA-256 and Actions artifact upload.
+- Preserve source history, old run logs and diagnostic scripts as deprecated historical evidence unless a later reviewed cleanup explicitly removes them. Do not delete/rotate GitHub secrets, API keys, provider accounts, billing settings, existing runs or historical branches.
+- Scope is this feature branch / PR #72 only. No merge to main, public publishing, paid service, deployment, private RME/BullRoot access or workflow dispatch until implementation and offline/static checks pass and the user separately authorizes a render.
+
+### ACCEPTANCE GATES
+1. Active workflow has no Goose/Gemini/NVIDIA/Groq invocation, secret reference, or provider network request.
+2. Bounded topic input is validated and used as subject data only; scene source is committed code, not generated by an external agent at runtime.
+3. Python source validation and HTML safety checks run before rendering.
+4. GitHub-hosted Actions performs HyperFrames/FFmpeg render, ffprobe checks, motion check, black-frame check, SHA-256 and artifact upload fail-closed.
+5. Offline/static tests assert provider/agent steps and secret references are absent.
+6. Read back changed files and record commit SHA; keep PR draft/unmerged and do not dispatch.
+
+### STATUS
+- REGISTERED — implementation pending.
+- GitHub Actions remains the production execution environment.
+- PR #72 remains draft/open/unmerged.
+- Provider secrets/accounts are explicitly out of scope for deletion.
+
+
+### IMPLEMENTATION RESULT — GitHub Actions provider-free scene pipeline — 2026-12-10
+
+#### REGISTERED
+- Register-first decision committed before implementation: `956bc5aaad40657bd6cfe025e8dfe30b2c5c2bcf`.
+- The approved execution location is GitHub Actions, not the user's laptop. Video production remains feature branch → Git commit → GitHub Actions render → QC → artifact.
+
+#### IMPLEMENTED / INTEGRATED
+- Added original 20-second 1280×720 HTML/SVG/GSAP jungle-friends composition at `motion-graphics/hyperframes-pilot/jungle-intro/index.html` (rabbit + lion, four timed visual beats, exact SANSKAROOT KIDS end title).
+- Added deterministic source validator `scripts/validate_jungle_scene.py` and offline regression suite `scripts/test_local_scene_pipeline.py`.
+- Added provider-free GitHub Actions workflow `.github/workflows/sanskaroot-kids-20s-video.yml`: Ubuntu 24.04, Node 22, pinned GSAP/HyperFrames, one render worker, FFmpeg H.264/yuv420p + AAC, ffprobe, motion/black-frame checks, SHA-256, preview frames and 3-day artifact retention.
+- Removed the former Goose/Gemini/NVIDIA video workflow and standalone Goose bootstrap/inference/tool-call/agent-worker, Groq smoke-test, and Gemini/NVIDIA smoke-test workflow definitions from this feature branch.
+- Audited all 11 remaining workflow definitions on the branch: no Goose, Gemini, NVIDIA, Groq, provider-secret, or provider-endpoint references found.
+- Historical scripts, previous Actions logs, provider credentials/secrets and accounts were preserved. No secret deletion/rotation, provider account action, paid service, or billing change.
+
+#### TEST EVIDENCE
+- Latest PR preflight run: https://github.com/sanskaroot/root-media-cloud/actions/runs/48587546306 — completed SUCCESS.
+- Scene source validation: PASS; committed scene size 7,169 bytes.
+- Offline scene tests: 3/3 PASS (committed source accepted; remote fetch and inline event handler rejected).
+- Workflow guard tests: 4/4 PASS (no provider names/secrets/endpoints/agent invocation; GitHub Actions + HyperFrames + FFmpeg/ffprobe retained).
+- actionlint: PASS.
+- Render job on PR event: SKIPPED by design. No provider API call was made. No MP4 artifact exists yet from this new workflow; runtime rendering/QC remains PENDING.
+
+#### SECURITY & EXECUTION-BOUNDARY EVIDENCE
+- Active render job permissions: `contents: read`; no provider secrets or credentials referenced.
+- No external model API, Goose CLI, MCP agent, provider proxy, automatic publish, or deployment.
+- No workflow_dispatch/render run has been triggered by this implementation.
+- PR #72 remains OPEN / DRAFT / UNMERGED; main branch unchanged by these implementation commits.
+
+#### SHA / STATUS
+- Register-first commit: `956bc5aaad40657bd6cfe025e8dfe30b2c5c2bcf`.
+- Scene source commit: `2a6b3b8b1adf8741aa7c303ddcda76fa8ad62d55`.
+- Validator commit: `dcabdc374bb468250d8a3294bacaa40b5cc78475`.
+- Offline tests commit: `870f866b8d688ec63dfd2602fdb0bc96c34ab933`.
+- Workflow guard tests commit: `4da30f7a4b28901a0bcb27ccc36c8b5402b8e02a`.
+- Provider-free workflow implementation commit: `9dfb24c4d96318aeab81c4c7b63b1a4ff5cdb9ed`; workflow blob SHA: `2c3bd2cc53f448de9bd20eb801a2c4792b2e0ae4`.
+- Retired old workflow commit: `b96282973da9df0b23864c71df4ac82f10e4d4f3`.
+- Retired remaining provider/agent workflows through commits: `3709c76514aeb4874c55e9dcf9fe433ac208589b`, `47b3bddb4b3532bb0645c3e2da33a1d2ba980509`, `aeee0c82f437797e61223a1e90942736a3dc9caa`, `b6d0388dda2ff6c1ddf353adc743469968372c01`, `586a8fe350032338574797c6097b19bc2e07c96b`, `5b8f922cb013ae260aa3e27f27070aae6edab339`, `b7bacf59214ff35240e8bcf8c2b51aef266dc9c9`, `78d24d67c07eb4fb07b07d75f7d0cd103a1ef8ce`.
+- Latest verified PR preflight head: `78d24d67c07eb4fb07b07d75f7d0cd103a1ef8ce`.
+- **STATUS: IMPLEMENTED / OFFLINE TESTS PASS / ACTIONLINT PASS / RENDER NOT RUN / MP4 NOT YET VERIFIED.**
+
+
+### Final source/workflow refinements — 2026-12-10
+- Removed the unused manual topic input; the committed jungle-friends composition is a fixed, reviewable source artifact.
+- Adjusted the closing title pulse so the GSAP timeline completes within the 20-second composition.
+- Final-code PR preflight: run https://github.com/sanskaroot/root-media-cloud/actions/runs/48587986519 — **SUCCESS** on code head `873734f2368f9d968b95e469b09e916810e905ed`.
+- Final-code scene validation PASS; offline tests 3/3 PASS; provider/workflow guards 4/4 PASS; actionlint PASS.
+- Render job SKIPPED because this was a pull-request preflight, not a manual render dispatch. MP4/QC artifact remains NOT GENERATED.
