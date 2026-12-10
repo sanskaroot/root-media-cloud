@@ -37,6 +37,10 @@ def validate(text: str) -> None:
         raise ValueError("exact end title missing")
     if not all(marker in text for marker in ('id="rabbit"', 'id="lion"', 'id="sparkles"')):
         raise ValueError("required original characters/effects missing")
+    # Keep SVG base positioning on outer groups; GSAP must animate inner wrappers.
+    for marker in ('<g id="rabbit" transform="translate(390 420)"><g id="rabbit-motion">', '<g id="lion" transform="translate(875 420)"><g id="lion-motion">', 'tl.from("#rabbit-motion"', 'tl.from("#lion-motion"'):
+        if marker not in text:
+            raise ValueError("character SVG base transform / GSAP motion wrapper boundary missing")
 
 def main() -> int:
     try:
