@@ -2050,3 +2050,15 @@ Allow the repository owner to create a GitHub Issue with a bounded `Topic:` line
 
 ### Change-control state
 REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA and final status to be appended only after they are actually verified.
+
+
+### Implementation progress — quota guard and offline qualification
+- Register-first commit: `942fec0fb9ab52028cd380bb9ef5e2d4ebdd7404`.
+- Workflow changes: Issue label events no longer enter the provider job; provider execution requires manual `workflow_dispatch` with `allow_gemini_call=true` (default false). The separate Gemini native function-calling smoke request was removed from the production path.
+- LiteLLM model config sets `num_retries: 0`; Goose is bounded to 3 turns and 1 repeated tool call. The local gateway key is generated ephemerally and is not printed. Sanitized gateway log counters report observed chat-completion requests and rate-limit events only.
+- Added offline worker tests for fixed task read, scene create, validation, create-once behavior, rejection of remote-source HTML, incomplete HTML, MCP response, and restricted import boundary.
+- Added workflow safety tests for opt-in default, Issue/provider separation, smoke-test removal, retry/turn bounds, and ephemeral gateway key.
+- Draft PR: [#72](https://github.com/sanskaroot/root-media-cloud/pull/72); branch head currently `b9405a98ddd8321a8089dc18c57002cc5a42147c`.
+- CI evidence: Goose + Gemini preflight run [48545934141](https://github.com/sanskaroot/root-media-cloud/actions/runs/48545934141) completed SUCCESS on prior branch head `9d32e94caa3ec700a9ee58afcc3cc5c5b8761b07`; compile, offline tests and actionlint all passed. Subsequent test-only deterministic extraction refinement is on the current head; its run `48546101939` is still in progress at time of this entry.
+- On PR event, both `issue-guard` and `goose-render` were skipped; no Gemini API request, Goose run, render, MP4, artifact, merge, or publishing was performed.
+- **Current status: IMPLEMENTED / PRIOR PREFLIGHT PASS / LATEST HEAD CI PENDING / GEMINI RUNTIME NOT RUN / MP4 NOT RENDERED.**
