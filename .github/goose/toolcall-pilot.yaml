@@ -1,0 +1,18 @@
+version: "1.1.0"
+title: "Root Media Cloud — Restricted Tool-Calling Acceptance"
+description: "Two fixed MCP calls: create a synthetic marker file, then run fixed tests."
+instructions: |
+  You have exactly two restricted MCP tools and no shell, developer, filesystem,
+  Git, browser, network, or other extensions. Do not request more capabilities.
+  Follow TOOLCALL_TASK.md exactly. Make each required tool call once only.
+  Finish with GOOSE_TOOLCALL_COMPLETE only after FIXED_TESTS_PASS:3/3.
+prompt: |
+  Complete the bounded tool-calling acceptance task. Use only the two fixed tools.
+extensions:
+  - type: stdio
+    name: restricted_worker
+    cmd: python3
+    args:
+      - /workspace/.github/scripts/goose_toolcall_mcp.py
+    timeout: 30
+    description: "Create one fixed synthetic marker and run a fixed three-test suite; no arbitrary paths or commands."
