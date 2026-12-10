@@ -45,6 +45,13 @@ class IssueVideoRequestTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             module.validate_issue_event(event, "sanskaroot")
 
+
+    def test_rejects_duplicate_video_attempt(self):
+        event = valid_event()
+        event["issue"]["labels"].append({"name": "video-attempted"})
+        with self.assertRaises(ValueError):
+            module.validate_issue_event(event, "sanskaroot")
+
     def test_rejects_missing_label(self):
         event = valid_event()
         event["issue"]["labels"] = []
