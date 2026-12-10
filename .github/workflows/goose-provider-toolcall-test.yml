@@ -1,0 +1,214 @@
+name: Goose Provider Tool-Calling Acceptance
+
+on:
+  workflow_dispatch:
+    inputs:
+      provider:
+        description: Select one provider for an isolated Goose tool-call test
+        required: true
+        type: choice
+        options:
+          - gemini
+          - nvidia
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/scripts/goose_toolcall_mcp.py"
+      - ".github/goose/toolcall-pilot.yaml"
+      - ".github/goose/tasks/TOOLCALL_TASK.md"
+      - "tests/test_goose_toolcall_worker.py"
+      - ".github/workflows/goose-provider-toolcall-test.yml"
+
+permissions: {}
+
+concurrency:
+  group: goose-provider-toolcall-${{ github.ref }}-${{ inputs.provider || 'preflight' }}
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Test fixed worker and security boundaries
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m py_compile .github/scripts/goose_toolcall_mcp.py
+          python3 -m unittest discover -s tests -p 'test_goose_toolcall_worker.py' -v
+          python3 - <<'PY'
+          import ast
+          from pathlib import Path
+          p=Path(".github/scripts/goose_toolcall_mcp.py")
+          tree=ast.parse(p.read_text())
+          imports=set()
+          for n in ast.walk(tree):
+            if isinstance(n,ast.Import): imports.update(a.name.split(".")[0] for a in n.names)
+            elif isinstance(n,ast.ImportFrom) and n.module: imports.add(n.module.split(".")[0])
+            elif isinstance(n,ast.Attribute) and isinstance(n.value,ast.Name):
+              if n.value.id=="os" and n.attr=="environ": raise SystemExit("worker must not inspect environment")
+          if imports & {"subprocess","socket","urllib","http","requests"}:
+            raise SystemExit("worker must not run commands or access network")
+          print("GOOSE_TOOLCALL_WORKER_SECURITY_STATIC: PASS")
+          PY
+      - name: Run actionlint
+        shell: bash
+        run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
+
+  goose-toolcall:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - name: Run worker regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m py_compile .github/scripts/goose_toolcall_mcp.py
+          python3 -m unittest discover -s tests -p 'test_goose_toolcall_worker.py' -v
+
+      - name: Install pinned Goose CLI v1.62.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.local/bin"
+          curl --proto '=https' --tlsv1.2 -fsSL "https://raw.githubusercontent.com/aaif-goose/goose/v1.62.0/download_cli.sh" | env GOOSE_VERSION="v1.62.0" CONFIGURE="false" GOOSE_BIN_DIR="$HOME/.local/bin" bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/goose" --version
+
+      - name: Install pinned LiteLLM gateway
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/litellm-venv"
+          "$RUNNER_TEMP/litellm-venv/bin/pip" install --disable-pip-version-check --no-cache-dir "litellm[proxy]==1.113.0"
+          "$RUNNER_TEMP/litellm-venv/bin/litellm" --version
+
+      - name: Prepare isolated network-disabled MCP container
+        shell: bash
+        run: |
+          set -euo pipefail
+          CLEAN_WORKSPACE="$RUNNER_TEMP/goose-toolcall-workspace"
+          mkdir -p "$CLEAN_WORKSPACE"
+          git archive HEAD | tar -x -C "$CLEAN_WORKSPACE"
+          test ! -e "$CLEAN_WORKSPACE/.git"
+          IMAGE="python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"
+          docker pull "$IMAGE"
+          UID_NOW="$(id -u)"; GID_NOW="$(id -g)"
+          CID="$(docker create --network none --read-only --user "$UID_NOW:$GID_NOW" --cap-drop ALL --security-opt no-new-privileges --pids-limit 32 --memory 256m --cpus 1 --env HOME=/tmp --env TMPDIR=/tmp --tmpfs /tmp:rw,noexec,nosuid,size=16m --mount "type=bind,source=$CLEAN_WORKSPACE,target=/workspace" "$IMAGE" sleep infinity)"
+          docker start "$CID" >/dev/null
+          printf 'CONTAINER_ID=%s\n' "$CID" >> "$GITHUB_ENV"
+          printf 'CLEAN_WORKSPACE=%s\n' "$CLEAN_WORKSPACE" >> "$GITHUB_ENV"
+          docker exec "$CID" python3 - <<'PY'
+          import os,sys
+          forbidden={"GEMINI_API_KEY","NVIDIA_API_KEY","GITHUB_TOKEN","GH_TOKEN","ACTIONS_RUNTIME_TOKEN","LITELLM_MASTER_KEY"}
+          found=forbidden.intersection(os.environ)
+          print("MCP_CONTAINER_CREDENTIAL_ISOLATION:", "FAIL" if found else "PASS")
+          sys.exit(bool(found))
+          PY
+
+      - name: Start loopback-only LiteLLM with selected provider credential
+        env:
+          PROVIDER: ${{ inputs.provider }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          CONFIG="$RUNNER_TEMP/litellm-config.yaml"
+          MASTER_KEY="sk-root-media-cloud-goose-toolcall-test-only-20261210"
+          if [ "$PROVIDER" = "gemini" ]; then
+            test -n "${GEMINI_API_KEY:-}"
+            MODEL="gemini-3-flash-preview"
+            PROVIDER_MODEL="gemini/gemini-3-flash-preview"
+            KEY_NAME="GEMINI_API_KEY"
+            KEY_VALUE="$GEMINI_API_KEY"
+          elif [ "$PROVIDER" = "nvidia" ]; then
+            test -n "${NVIDIA_API_KEY:-}"
+            MODEL="nvidia/llama-3.3-nemotron-super-49b-v1.5"
+            PROVIDER_MODEL="nvidia_nim/nvidia/llama-3.3-nemotron-super-49b-v1.5"
+            KEY_NAME="NVIDIA_NIM_API_KEY"
+            KEY_VALUE="$NVIDIA_API_KEY"
+          else
+            echo "Unsupported provider"; exit 1
+          fi
+          {
+            echo "model_list:"
+            echo "  - model_name: goose-toolcall"
+            echo "    litellm_params:"
+            echo "      model: $PROVIDER_MODEL"
+            echo "      api_key: os.environ/$KEY_NAME"
+            echo "general_settings:"
+            echo "  master_key: os.environ/LITELLM_MASTER_KEY"
+            echo "litellm_settings:"
+            echo "  set_verbose: false"
+            echo "  turn_off_message_logging: true"
+          } > "$CONFIG"
+          mkdir -p "$RUNNER_TEMP/litellm-logs"
+          nohup env -i PATH="$RUNNER_TEMP/litellm-venv/bin:/usr/local/bin:/usr/bin:/bin" HOME="$RUNNER_TEMP" "$KEY_NAME=$KEY_VALUE" LITELLM_MASTER_KEY="$MASTER_KEY" "$RUNNER_TEMP/litellm-venv/bin/litellm" --config "$CONFIG" --host 127.0.0.1 --port 4000 > "$RUNNER_TEMP/litellm-logs/proxy.log" 2>&1 < /dev/null &
+          echo "$!" > "$RUNNER_TEMP/litellm.pid"
+          printf 'GOOSE_MODEL=%s\n' "$MODEL" >> "$GITHUB_ENV"
+          printf 'LITELLM_MASTER_KEY=%s\n' "$MASTER_KEY" >> "$GITHUB_ENV"
+          for _ in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:4000/health/liveliness >/dev/null; then echo "LITELLM_LOOPBACK_READY"; exit 0; fi
+            sleep 1
+          done
+          echo "LITELLM_STARTUP_FAILED"; exit 1
+
+      - name: Run Goose bounded two-tool task
+        shell: bash
+        run: |
+          set -euo pipefail
+          GOOSE_HOME="$RUNNER_TEMP/goose-toolcall-home"
+          mkdir -p "$GOOSE_HOME/.config/goose/custom_providers"
+          cat > "$GOOSE_HOME/.config/goose/custom_providers/litellm_local.json" <<'JSON'
+          {"name":"litellm_local","engine":"openai","display_name":"LiteLLM loopback gateway","api_key_env":"GOOSE_LLM_API_KEY","base_url":"http://127.0.0.1:4000/v1/chat/completions","models":[{"name":"goose-toolcall","context_limit":65536,"max_tokens":800}],"supports_streaming":false,"requires_auth":true}
+          JSON
+          OUTPUT="$RUNNER_TEMP/goose-toolcall-output.json"
+          set +e
+          timeout 240s env -i PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin" HOME="$GOOSE_HOME" GOOSE_LLM_API_KEY="$LITELLM_MASTER_KEY" GOOSE_TELEMETRY_ENABLED=false GOOSE_DISABLE_KEYRING=true GOOSE_MAX_TURNS=5 GOOSE_MAX_TOKENS=800 GOOSE_RECIPE_PATH="$GITHUB_WORKSPACE/.github/goose/toolcall-pilot.yaml" GOOSE_CONTAINER_ID="$CONTAINER_ID" GOOSE_BIN="$HOME/.local/bin/goose" python3 -c 'import os,sys; bad={"GEMINI_API_KEY","NVIDIA_API_KEY","GITHUB_TOKEN","GH_TOKEN","LITELLM_MASTER_KEY"}.intersection(os.environ); print("GOOSE_PROCESS_CREDENTIAL_ISOLATION:", "FAIL" if bad else "PASS", file=sys.stderr, flush=True); sys.exit(1) if bad else None; exe=os.environ["GOOSE_BIN"]; args=[exe,"run","--recipe",os.environ["GOOSE_RECIPE_PATH"],"--provider","litellm_local","--model","goose-toolcall","--container",os.environ["GOOSE_CONTAINER_ID"],"--no-session","--max-turns","5","--max-tool-repetitions","2","--output-format","json"]; os.execve(exe,args,os.environ)' > "$OUTPUT" 2>&1
+          GOOSE_EXIT=$?
+          set -e
+          MARKER=false
+          if grep -Fq 'GOOSE_TOOLCALL_COMPLETE' "$OUTPUT" && [ -f "$CLEAN_WORKSPACE/.goose-toolcall-proof.txt" ]; then MARKER=true; fi
+          printf 'GOOSE_EXIT_CODE=%s\n' "$GOOSE_EXIT"
+          printf 'GOOSE_TOOLCALL_MARKER_AND_FILE=%s\n' "$MARKER"
+          if [ "$GOOSE_EXIT" -ne 0 ] || [ "$MARKER" != true ]; then
+            echo "GOOSE_PROVIDER_TOOLCALL: FAIL"
+            exit 1
+          fi
+          echo "GOOSE_PROVIDER_TOOLCALL: PASS"
+
+      - name: Independently verify fixed file and test suite
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(cat "$CLEAN_WORKSPACE/.goose-toolcall-proof.txt")" = "GOOSE_TOOLCALL_FILE_CREATED_V1"
+          python3 - <<'PY'
+          import hashlib
+          from pathlib import Path
+          p=Path(" .goose-toolcall-proof.txt".strip())
+          data=p.read_bytes()
+          assert data == b"GOOSE_TOOLCALL_FILE_CREATED_V1\n"
+          print("HOST_INDEPENDENT_FILE_CHECK: PASS")
+          print("PROOF_SHA256:",hashlib.sha256(data).hexdigest())
+          PY
+
+      - name: Stop LiteLLM and remove MCP container
+        if: always()
+        shell: bash
+        run: |
+          if [ -n "${CONTAINER_ID:-}" ]; then docker rm -f "$CONTAINER_ID" >/dev/null 2>&1 || true; fi
+          if [ -f "$RUNNER_TEMP/litellm.pid" ]; then kill "$(cat "$RUNNER_TEMP/litellm.pid")" 2>/dev/null || true; fi
