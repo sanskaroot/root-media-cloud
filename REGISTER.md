@@ -1700,3 +1700,131 @@ Priorities:
 - Updated only the existing secret-free PR preflight to compile and run this validator suite; reused pinned `jsonschema==4.23.0`. No new dependency or secret.
 - Implementation commits: validator `1a3a3a70c2da0c55a3ec067bc38afa6efcd8fb7b`; tests `d75e5f97bbdc34e748f17b435daf2dd7cf95120c`; preflight `3cf4a5e770c6060a36c03a67c4afa1fcf1570110`.
 - Status: REGISTERED FIRST / IMPLEMENTED / EXACT-HEAD PREFLIGHT PENDING / NOT MERGED. No actual video render or media QC is claimed.
+
+## 2026-12-10 — Register Goose code-worker + 10-second HyperFrames vertical slice
+
+**Status:** REGISTERED FIRST — implementation not started.
+**Branch:** `feat/goose-10s-hyperframes-vertical-slice`
+**Base SHA:** `bbaa0d23a65e96a457839290503757e4ee15981a`
+
+### Objective
+Enable one bounded Goose coding task through fixed, allowlisted MCP file tools, then use Goose-generated source files to build one real 10-second synthetic 2D scene with HyperFrames/GSAP, FFmpeg final encoding and independent ffprobe QC. The deliverable is a real MP4 plus machine-readable QC evidence; no mock output.
+
+### Task contract
+- Store the persistent task brief at `.github/goose/tasks/TASK.md`; Goose reads this file on every run.
+- Goose must read the master plan, relevant schemas, accepted HyperFrames v1/v2 benchmark sources and existing render workflow before editing.
+- One task, one worker, one feature branch, bounded turns/tokens/time, Groq via existing loopback credential proxy.
+- Use small per-file writes with strict JSON schemas and bounded content size. No blind retries on malformed tool arguments; fail with redacted diagnostics.
+- Goose produces candidate source/test files only. A separate trusted runner validates the exact path allowlist, applies the candidate in an isolated checkout, runs tests/render/QC, and only then may a separate trusted PR job create a feature-branch PR.
+
+### Allowed paths
+- `.github/goose/tasks/TASK.md` — persistent task instructions, fixed read-only to Goose.
+- `.github/goose/worker-pilot.yaml` — bounded task recipe only.
+- `.github/scripts/goose_restricted_mcp.py` — fixed-path read/write MCP tools and validation.
+- `motion-graphics/hyperframes-pilot/vertical-slice/**` — Goose-generated scene source/assets, synthetic only.
+- `tests/render/**` — focused tests for the vertical slice.
+- `tests/test_goose_restricted_mcp.py` — MCP allowlist/security regression tests.
+- `.github/workflows/goose-render-vertical-slice.yml` — trusted render/QC/PR workflow, authored outside the Goose container.
+- `REGISTER.md` — registration and evidence only.
+
+### Explicitly forbidden
+- Any path not listed above; no symlinks, traversal, arbitrary paths, overwrite outside the explicit allowlist, workflow edits by Goose, Git, shell, subprocess, network access, GitHub token, secret reads, environment inspection or credential proxy access.
+- No changes to accepted benchmarks, schemas, unrelated workflows, private `root-media-engine`, BullRoot, user laptop, or other repositories.
+- No private assets, voice recordings, personal data, secrets, copyrighted character designs, publishing, deployment, external storage or paid services.
+- No auto-merge, main push, destructive Git operations, branch deletion, or overwriting finished media.
+
+### Render target and acceptance
+- Synthetic/original 2D scene; 10 seconds ±0.5 seconds; 1280×720; 24 fps; H.264; yuv420p; AAC audio track.
+- HyperFrames + GSAP compose and animate the scene; FFmpeg performs final encode/mux; ffprobe inspects the actual MP4.
+- Automated checks: source/test validation; output exists and is non-empty; duration, width, height, frame rate, video codec, pixel format, audio codec/stream and size limit; QC JSON reconciles every mandatory check and fails closed.
+- Upload only synthetic MP4/QC/probe evidence as a one-day Actions artifact.
+- No actual production pilot or visual/human acceptance is claimed from this synthetic slice.
+
+### Security and execution boundary
+- Goose remains in the pinned, network-disabled, read-only-root, non-root, cap-dropped container with only the fixed MCP extension and bounded loopback model proxy.
+- The real Groq key stays only in the host-side proxy process. Goose receives the fixed dummy token; no GitHub token or Actions runtime token is mounted into its container.
+- Goose cannot invoke shell or arbitrary commands. Trusted runner performs dependency install, tests, rendering, ffprobe, artifact packaging and PR creation.
+- Candidate files are untrusted. Trusted validation rejects unexpected paths, symlinks, oversized files, credential patterns and malformed source before execution.
+- Workflow tests run on PRs for validation only; Goose is not automatically dispatched by arbitrary `pull_request` events. The one-time/manual protected dispatch gate remains separate.
+- Trusted PR job alone receives `contents: write` and `pull-requests: write`; no repository settings/secrets changes are authorized.
+
+### Acceptance / rollback
+- Exact-head workflow must prove the Goose task actually executed and wrote candidate source files, then independently pass tests, real HyperFrames render, FFmpeg encode and ffprobe QC.
+- PR must be feature-branch only and reviewed; never merge automatically.
+- On any failure, retain logs with secrets redacted, mark PARTIAL/BLOCKED, do not create a PR from invalid output, and leave main untouched.
+- Rollback is to close the feature PR; do not reset, force-push, delete branches or remove accepted artifacts.
+
+### Required report
+REGISTERED / GOOSE_RUN_ID / GOOSE_TASK_OUTPUT / IMPLEMENTED / TEST EVIDENCE / ACTUAL MP4 + QC / SECURITY & EXECUTION-BOUNDARY EVIDENCE / SHA / PR / BLOCKERS.
+
+### Workflow path clarification — 2026-12-10
+- Reuse and extend the already-existing `.github/workflows/goose-restricted-coding-worker-pilot.yml` as the manual Goose dispatch entry point. It already exists on the default branch, allowing a bounded `workflow_dispatch` against this feature-branch ref without first merging new workflow code to `main`.
+- Add this existing workflow path to the allowed list. It may be edited only by the trusted implementation on this feature branch; Goose itself cannot write workflow files.
+- Keep `pull_request` handling test-only; it must never dispatch Goose. The trusted render job is manual-only.
+
+### One-time branch-scoped Goose dispatch amendment — 2026-12-10
+- To avoid requiring a manual click while keeping execution bounded, authorize exactly one push-triggered run on `feat/goose-10s-hyperframes-vertical-slice`, only when the single marker path `.github/goose/dispatch-vertical-slice.once` changes and the commit subject contains `[GOOSE-VERTICAL-SLICE-ONCE]`.
+- The Goose job must additionally check the exact branch, push event, marker commit subject, and one-time marker file. PR events remain test-only; no arbitrary PR can dispatch Goose.
+- Add the one-time marker path to the registered task scope. No main-branch push, broad push trigger, schedule, issue event, or workflow_run trigger is authorized.
+- The marker is a trigger only; Goose still receives the same fixed TASK.md and fixed MCP tool surface. No additional permissions or capabilities are granted.
+
+### Goose context-budget remediation — 2026-12-10
+- Actual bounded Goose Run #12 (48449345039) reached the restricted worker and loopback Groq proxy, but failed before any source write or render.
+- Evidence: Groq openai/gpt-oss-120b on-demand TPM limit is 8,000; one request asked for 9,770 tokens. Subsequent compaction attempts returned 413/429. This is a context-size/rate-limit failure, not a malformed MCP JSON argument.
+- Before another attempt, reduce MCP reference output to concise, deterministic excerpts/summaries; remove the full benchmark HTML and nonessential schema reads from this small task. Keep the task file itself as the single persistent instruction source.
+- Limit the Goose response budget to 1,200 tokens and keep the generated scene source under 12,000 bytes. Do not upgrade Groq or add billing.
+- No source file was written, no HyperFrames render ran, no MP4/QC artifact exists. A new one-time marker/dispatch requires a separately registered and reviewed run; do not blindly rerun.
+
+### Explicit one-time retry authorization — Goose vertical slice run #2
+- Authorize one additional bounded Goose attempt after the context-budget remediation above.
+- Trigger only on exact feature branch `feat/goose-10s-hyperframes-vertical-slice`, only when `.github/goose/dispatch-vertical-slice-retry-02.once` changes and the commit subject contains `[GOOSE-VERTICAL-SLICE-RETRY-02]`.
+- This is one run only; no automatic retries or repeated marker commits. PR events remain test-only.
+- Acceptance remains: Goose writes and validates the fixed source, then trusted HyperFrames/FFmpeg/ffprobe steps produce a real 10-second MP4 and fail-closed QC. If Groq still rate-limits, stop and report BLOCKED; do not upgrade or add billing.
+
+### MCP tool-discovery remediation and one-time retry #3 — 2026-12-10
+- Goose Run #13 (`48449792397`) passed MCP Python tests, pinned Goose installation, isolated-container checks and proxy startup, but failed before any tool execution.
+- Exact error: `attempted to call tool 'read_task' which was not in request.tools`. No source write or render occurred.
+- Working hypothesis: Goose's provider adapter omitted zero-argument MCP tools from the model's advertised tool list. Convert `read_task` and `validate_scene_source` to require a fixed, non-user-selectable `task_id` enum/constant argument; validate it exactly server-side. Keep all paths fixed and preserve the same four-tool allowlist.
+- Authorize one additional bounded attempt after this fix, using only `.github/goose/dispatch-vertical-slice-retry-03.once` on this feature branch and commit subject `[GOOSE-VERTICAL-SLICE-RETRY-03]`. No other retry is authorized by this entry.
+- If the same tool-discovery failure persists, stop; do not add shell, developer tools, arbitrary filesystem access, or GitHub credentials.
+
+### Concurrency isolation correction for retry #3 — 2026-12-10
+- The retry #3 marker push created run 48450019054, but GitHub canceled it before job creation because the Goose push and test-only PR run shared the same concurrency group.
+- The PR test-only preflight for the same head passed MCP tests, credential-placement checks, secret-free scan and actionlint. No Goose process started in the canceled push run.
+- Change the concurrency key to include `github.event_name`, so `pull_request` validation cannot replace/cancel the `push` Goose run. Keep `cancel-in-progress: false`.
+- Re-dispatch the same registered retry #3 once by changing the existing retry marker file and using the same exact marker commit subject. This is not a new model attempt; the prior run had no jobs.
+
+### Goose MCP public-name correction and one-time retry #4 — 2026-12-10
+- Goose Run #14 (`48450145055`) passed setup but failed when the model invoked raw MCP name `read_task`; the provider rejected it as absent from `request.tools`. No source write or render occurred.
+- Correct model-facing name format for this Goose extension is `<extension_name>__<raw_tool_name>`; with extension `restricted_worker`, use `restricted_worker__read_task`, `restricted_worker__read_reference`, `restricted_worker__write_scene_source`, and `restricted_worker__validate_scene_source`. The MCP server still receives the original raw tool name after Goose routes the call.
+- The earlier prompt incorrectly instructed Goose to call raw names. Keep the fixed `task_id` arguments and exact server-side allowlist.
+- Authorize one additional bounded attempt after correcting the task and recipe tool names, triggered only by `.github/goose/dispatch-vertical-slice-retry-04.once` on this feature branch and commit subject `[GOOSE-VERTICAL-SLICE-RETRY-04]`. If it fails, stop and report the exact blocker; no more runs under this authorization.
+
+### Retry #4 preflight correction — 2026-12-10
+- Run 48450453385 stopped at the pre-Goose MCP regression test; Goose was skipped and no model request was sent.
+- Test evidence: 7/8 MCP tests passed; the new recipe-name assertion correctly caught two remaining raw-name references in the recipe prose (`write_scene_source` and `validate_scene_source`).
+- Correct the recipe prose to use the exact model-facing namespaced identifiers for all four tools. The fixed MCP server tool names remain raw internally.
+- Re-dispatch the already registered retry #4 once after the exact-name test and PR preflight pass. This does not authorize any additional model attempt beyond retry #4.
+
+
+
+### Gemini + NVIDIA free-provider integration — 2026-12-10
+- User confirmed that `GEMINI_API_KEY` and `NVIDIA_API_KEY` were added to this repository's GitHub Actions Secrets. Secret values must never be read, printed, copied into files, passed into Goose, or exposed in logs.
+- Objective: safely test Gemini AI Studio and NVIDIA hosted API endpoints as separate selectable providers for the existing bounded Goose vertical-slice task, before considering any OpenRouter purchase.
+- Register-first scope on the existing feature branch and PR #63: extend the trusted host-side loopback credential proxy to support explicit provider selection (Groq, Gemini, NVIDIA); Goose continues to receive only the fixed dummy bearer token and loopback endpoint. Credentials remain host-process-only.
+- Use official OpenAI-compatible API endpoints only after verifying current model IDs and request compatibility. Gemini: `https://generativelanguage.googleapis.com/v1beta/openai/`; NVIDIA: `https://integrate.api.nvidia.com/v1`. Do not assume identical tool-call behavior; test each provider independently.
+- Add manual workflow input for one provider per run; require the selected provider's secret, use a fixed allowlisted model ID, bounded request size/time/turns, and redacted error handling. No automatic provider retries/fan-out until separate tests prove safe and correct. No automatic paid-model fallback.
+- Run the existing secret-free preflight first. Then perform at most one explicitly bounded real Goose task per provider, only after the workflow change and provider-specific tests pass. A provider test must demonstrate Goose MCP tool discovery, task/reference reads, one fixed scene write, and deterministic validation. The trusted runner may render/QC only after Goose source validation passes.
+- Tests must use fake local upstreams; no real API calls in unit tests. Add checks for provider-to-host/model mapping, credential isolation, dummy-token auth, invalid provider/model rejection, response passthrough, and redaction. Keep secrets out of the isolated Goose container and all artifacts.
+- Exclusions: no OpenRouter purchase, no paid billing, no auto-recharge, no new credentials, no third-party proxy, no public publishing/deployment, no private repo access, no main push/merge, no branch deletion/reset/force-push.
+- Acceptance: exact-head PR preflight passes; each provider is separately proven by a real bounded Goose tool-call run; actual render/QC is reported separately. Mark PARTIAL/BLOCKED for any untested provider; do not infer API access from secret presence.
+- Rollback: revert only the feature-branch provider integration commit(s) or close PR #63; preserve existing Groq path and all accepted work.
+
+
+#### Staged provider validation amendment — 2026-12-10
+- Before changing the Goose model proxy, add a separate manual-only provider smoke workflow at `.github/workflows/free-provider-smoke.yml` on this same feature branch.
+- Input selects exactly one of `gemini` or `nvidia`; only that provider's corresponding GitHub Actions secret is mapped into the smoke-test process. Never expose secret values in step output, artifacts, diagnostics, or command-line arguments.
+- Smoke test performs one minimal authenticated inference request to the official hosted API endpoint and reports only provider, HTTP outcome, returned model identifier (if safe), latency, and a redacted error category. No model-list dump or prompt/data upload beyond a fixed harmless test string.
+- This is an API credential/connectivity test only, not proof of Goose compatibility, tool calling, quota headroom, or production suitability. Those require separate registered Goose tests.
+- Workflow is `workflow_dispatch` only, contents:read, no artifact upload, no auto-run on PR/push, no retries, no paid fallback. Existing Groq workflow remains unchanged.
+- Add the workflow path to the allowed paths for this staged validation. After exact-head preflight passes, user may manually dispatch Gemini and NVIDIA separately. Do not merge or change main without explicit approval.
