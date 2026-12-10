@@ -1700,3 +1700,60 @@ Priorities:
 - Updated only the existing secret-free PR preflight to compile and run this validator suite; reused pinned `jsonschema==4.23.0`. No new dependency or secret.
 - Implementation commits: validator `1a3a3a70c2da0c55a3ec067bc38afa6efcd8fb7b`; tests `d75e5f97bbdc34e748f17b435daf2dd7cf95120c`; preflight `3cf4a5e770c6060a36c03a67c4afa1fcf1570110`.
 - Status: REGISTERED FIRST / IMPLEMENTED / EXACT-HEAD PREFLIGHT PENDING / NOT MERGED. No actual video render or media QC is claimed.
+
+## 2026-12-10 — Register Goose code-worker + 10-second HyperFrames vertical slice
+
+**Status:** REGISTERED FIRST — implementation not started.
+**Branch:** `feat/goose-10s-hyperframes-vertical-slice`
+**Base SHA:** `bbaa0d23a65e96a457839290503757e4ee15981a`
+
+### Objective
+Enable one bounded Goose coding task through fixed, allowlisted MCP file tools, then use Goose-generated source files to build one real 10-second synthetic 2D scene with HyperFrames/GSAP, FFmpeg final encoding and independent ffprobe QC. The deliverable is a real MP4 plus machine-readable QC evidence; no mock output.
+
+### Task contract
+- Store the persistent task brief at `.github/goose/tasks/TASK.md`; Goose reads this file on every run.
+- Goose must read the master plan, relevant schemas, accepted HyperFrames v1/v2 benchmark sources and existing render workflow before editing.
+- One task, one worker, one feature branch, bounded turns/tokens/time, Groq via existing loopback credential proxy.
+- Use small per-file writes with strict JSON schemas and bounded content size. No blind retries on malformed tool arguments; fail with redacted diagnostics.
+- Goose produces candidate source/test files only. A separate trusted runner validates the exact path allowlist, applies the candidate in an isolated checkout, runs tests/render/QC, and only then may a separate trusted PR job create a feature-branch PR.
+
+### Allowed paths
+- `.github/goose/tasks/TASK.md` — persistent task instructions, fixed read-only to Goose.
+- `.github/goose/worker-pilot.yaml` — bounded task recipe only.
+- `.github/scripts/goose_restricted_mcp.py` — fixed-path read/write MCP tools and validation.
+- `motion-graphics/hyperframes-pilot/vertical-slice/**` — Goose-generated scene source/assets, synthetic only.
+- `tests/render/**` — focused tests for the vertical slice.
+- `tests/test_goose_restricted_mcp.py` — MCP allowlist/security regression tests.
+- `.github/workflows/goose-render-vertical-slice.yml` — trusted render/QC/PR workflow, authored outside the Goose container.
+- `REGISTER.md` — registration and evidence only.
+
+### Explicitly forbidden
+- Any path not listed above; no symlinks, traversal, arbitrary paths, overwrite outside the explicit allowlist, workflow edits by Goose, Git, shell, subprocess, network access, GitHub token, secret reads, environment inspection or credential proxy access.
+- No changes to accepted benchmarks, schemas, unrelated workflows, private `root-media-engine`, BullRoot, user laptop, or other repositories.
+- No private assets, voice recordings, personal data, secrets, copyrighted character designs, publishing, deployment, external storage or paid services.
+- No auto-merge, main push, destructive Git operations, branch deletion, or overwriting finished media.
+
+### Render target and acceptance
+- Synthetic/original 2D scene; 10 seconds ±0.5 seconds; 1280×720; 24 fps; H.264; yuv420p; AAC audio track.
+- HyperFrames + GSAP compose and animate the scene; FFmpeg performs final encode/mux; ffprobe inspects the actual MP4.
+- Automated checks: source/test validation; output exists and is non-empty; duration, width, height, frame rate, video codec, pixel format, audio codec/stream and size limit; QC JSON reconciles every mandatory check and fails closed.
+- Upload only synthetic MP4/QC/probe evidence as a one-day Actions artifact.
+- No actual production pilot or visual/human acceptance is claimed from this synthetic slice.
+
+### Security and execution boundary
+- Goose remains in the pinned, network-disabled, read-only-root, non-root, cap-dropped container with only the fixed MCP extension and bounded loopback model proxy.
+- The real Groq key stays only in the host-side proxy process. Goose receives the fixed dummy token; no GitHub token or Actions runtime token is mounted into its container.
+- Goose cannot invoke shell or arbitrary commands. Trusted runner performs dependency install, tests, rendering, ffprobe, artifact packaging and PR creation.
+- Candidate files are untrusted. Trusted validation rejects unexpected paths, symlinks, oversized files, credential patterns and malformed source before execution.
+- Workflow tests run on PRs for validation only; Goose is not automatically dispatched by arbitrary `pull_request` events. The one-time/manual protected dispatch gate remains separate.
+- Trusted PR job alone receives `contents: write` and `pull-requests: write`; no repository settings/secrets changes are authorized.
+
+### Acceptance / rollback
+- Exact-head workflow must prove the Goose task actually executed and wrote candidate source files, then independently pass tests, real HyperFrames render, FFmpeg encode and ffprobe QC.
+- PR must be feature-branch only and reviewed; never merge automatically.
+- On any failure, retain logs with secrets redacted, mark PARTIAL/BLOCKED, do not create a PR from invalid output, and leave main untouched.
+- Rollback is to close the feature PR; do not reset, force-push, delete branches or remove accepted artifacts.
+
+### Required report
+REGISTERED / GOOSE_RUN_ID / GOOSE_TASK_OUTPUT / IMPLEMENTED / TEST EVIDENCE / ACTUAL MP4 + QC / SECURITY & EXECUTION-BOUNDARY EVIDENCE / SHA / PR / BLOCKERS.
+
