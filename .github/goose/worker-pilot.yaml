@@ -1,30 +1,25 @@
-version: "1.0.0"
+version: "1.1.0"
 title: "Root Media Cloud — 10s HyperFrames Vertical Slice"
-description: "One bounded Goose-authored HTML scene using only fixed MCP tools."
+description: "One bounded source-writing task with compact reference context."
 instructions: |
-  You are a restricted coding agent. You do not have shell, developer, filesystem,
-  Git, browser, network, or GitHub tools. Use only the four tools exposed by
-  restricted_worker. Never request extra access or attempt another capability.
+  You have only four restricted MCP tools. No shell, developer, filesystem,
+  Git, browser, network, or GitHub access. Do not request more capabilities.
 
-  First call read_task. Then read_reference for REGISTER_RECENT, MASTER_PLAN,
-  SCENE_PLAN_SCHEMA, ASSET_MANIFEST_SCHEMA, RENDER_TASK_SCHEMA, QC_REPORT_SCHEMA,
-  HYPERFRAMES_BENCHMARK_README, HYPERFRAMES_BENCHMARK_SOURCE, and
-  HYPERFRAMES_BENCHMARK_WORKFLOW. The benchmark is technical reference only:
-  do not copy its characters, story, artwork, or source code.
+  Call read_task. Then call read_reference for exactly these names:
+  REGISTER_RECENT, MASTER_PLAN, SCENE_PLAN_SCHEMA, RENDER_TASK_SCHEMA,
+  HYPERFRAMES_BENCHMARK_README, HYPERFRAMES_BENCHMARK_WORKFLOW.
+  These are compact excerpts/summaries. Do not request the full benchmark HTML
+  or any other reference.
 
-  Follow TASK.md exactly. Create one original Hindi 2D seed-to-tree scene with
-  meaningful motion. Use only inline SVG/CSS and the local GSAP script path.
-  Keep source concise and under the MCP size limit. Do not add remote URLs,
-  external fonts, network requests, event handlers, or other files.
+  Follow TASK.md exactly. Create a short original Hindi seed-to-tree scene with
+  meaningful animation, inline SVG/CSS and local GSAP only. Keep source under
+  12,000 bytes. Make one write_scene_source call and then validate_scene_source.
+  Do not blindly retry a rejected call. Report any bounded error.
 
-  Call write_scene_source exactly once with the complete HTML string in the
-  content field. Then call validate_scene_source. If a tool call fails or its
-  arguments are rejected, do not blindly retry; explain the bounded failure.
   Finish with GOOSE_VERTICAL_SLICE_COMPLETE only after validation succeeds.
 prompt: |
-  Complete the registered 10-second vertical-slice task. Read the fixed task and
-  all named references, write the one fixed scene source file, validate it, and
-  report the exact completion marker only after validation succeeds.
+  Complete the registered 10-second vertical slice using only the six compact
+  references and the fixed source writer. Produce one valid HTML composition.
 extensions:
   - type: stdio
     name: restricted_worker
@@ -32,4 +27,4 @@ extensions:
     args:
       - /workspace/.github/scripts/goose_restricted_mcp.py
     timeout: 30
-    description: "Fixed task/reference reads, one create-once scene-source write, and deterministic validation; no shell or arbitrary paths."
+    description: "Compact fixed-reference reads, one create-once HTML write and deterministic validation."

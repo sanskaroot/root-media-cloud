@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Fixed-path MCP tools for the Root Media Cloud 10s Goose task.
+"""Fixed-path MCP tools for one bounded Root Media Cloud Goose task.
 
-No shell, subprocess, network, Git, environment inspection, or arbitrary path access.
+No shell, subprocess, network, Git, environment inspection, or arbitrary paths.
 """
 from __future__ import annotations
 
@@ -15,20 +15,17 @@ from typing import Any
 
 WORKSPACE_ROOT = Path("/workspace")
 MAX_LINE_BYTES = 1_000_000
-MAX_TASK_BYTES = 16_000
-MAX_REFERENCE_BYTES = 36_000
-MAX_SCENE_BYTES = 18_000
+MAX_TASK_BYTES = 7_000
+MAX_REFERENCE_BYTES = 9_000
+MAX_SCENE_BYTES = 12_000
 TASK_PATH = Path(".github/goose/tasks/TASK.md")
 SCENE_PATH = Path("motion-graphics/hyperframes-pilot/vertical-slice/index.html")
 REFERENCE_PATHS = {
     "REGISTER_RECENT": Path("REGISTER.md"),
     "MASTER_PLAN": Path("register/SANSKAROOT_PRODUCTION_HOUSE_GOOSE_MASTER_PLAN.md"),
     "SCENE_PLAN_SCHEMA": Path("schemas/scene_plan.schema.json"),
-    "ASSET_MANIFEST_SCHEMA": Path("schemas/asset_manifest.schema.json"),
     "RENDER_TASK_SCHEMA": Path("schemas/render_task.schema.json"),
-    "QC_REPORT_SCHEMA": Path("schemas/qc_report.schema.json"),
     "HYPERFRAMES_BENCHMARK_README": Path("motion-graphics/hyperframes-benchmark-v2/README.md"),
-    "HYPERFRAMES_BENCHMARK_SOURCE": Path("motion-graphics/hyperframes-benchmark-v2/index.html"),
     "HYPERFRAMES_BENCHMARK_WORKFLOW": Path(".github/workflows/hyperframes-motion-graphics-benchmark-v2.yml"),
 }
 SECRET_PATTERNS = (
@@ -86,46 +83,74 @@ def read_task() -> str:
     return data.decode("utf-8")
 
 
+def _section(lines: list[str], heading: str) -> list[str]:
+    start = next((i for i, line in enumerate(lines) if line.strip() == heading), None)
+    if start is None:
+        return []
+    end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith("## ") or lines[i].startswith("### ")), len(lines))
+    return lines[start:end]
+
+
+def _schema_summary(raw: str) -> str:
+    schema = json.loads(raw)
+    props = schema.get("properties", {})
+    summary = {
+        "$schema": schema.get("$schema"),
+        "type": schema.get("type"),
+        "additionalProperties": schema.get("additionalProperties"),
+        "required": schema.get("required", []),
+        "properties": {
+            key: {"type": value.get("type"), "description": str(value.get("description", ""))[:100]}
+            for key, value in props.items()
+        },
+    }
+    return json.dumps(summary, ensure_ascii=False, separators=(",", ":"))
+
+
 def read_reference(name: str) -> str:
     if not isinstance(name, str) or name not in REFERENCE_PATHS:
         raise ValueError("reference name is not allowlisted")
     path = _safe_file(REFERENCE_PATHS[name], must_exist=True)
-    data = path.read_bytes()
+    raw = path.read_text(encoding="utf-8")
     if name == "REGISTER_RECENT":
-        text = data.decode("utf-8").splitlines()
-        content = "\n".join(text[-100:]) + "\n"
+        content = "\n".join(raw.splitlines()[-18:]) + "\n"
+    elif name == "MASTER_PLAN":
+        lines = raw.splitlines()
+        selected = lines[:38]
+        selected += _section(lines, "### D. Animation / Scene Composer")
+        selected += _section(lines, "## 7. Global execution and security boundaries")
+        selected += _section(lines, "## 8. Required task execution protocol for Goose")
+        content = "\n".join(selected) + "\n"
+    elif name in {"SCENE_PLAN_SCHEMA", "RENDER_TASK_SCHEMA"}:
+        content = _schema_summary(raw)
+    elif name == "HYPERFRAMES_BENCHMARK_WORKFLOW":
+        terms = ("node-version", "hyperframes", "gsap", "render", "--fps", "--quality", "--workers", "ffmpeg")
+        selected = [line for line in raw.splitlines() if any(term in line.lower() for term in terms)]
+        content = "\n".join(selected[:28]) + "\n"
     else:
-        content = data.decode("utf-8")
+        content = raw
     if len(content.encode("utf-8")) > MAX_REFERENCE_BYTES:
-        raise ValueError("reference exceeds size limit")
+        content = content[:MAX_REFERENCE_BYTES]
     return content
 
 
 def _validate_scene(content: str) -> None:
     if not isinstance(content, str) or not content.strip():
         raise ValueError("scene source must be non-empty text")
-    raw = content.encode("utf-8")
-    if len(raw) > MAX_SCENE_BYTES:
+    if len(content.encode("utf-8")) > MAX_SCENE_BYTES:
         raise ValueError("scene source exceeds size limit")
     if any(pattern.search(content) for pattern in SECRET_PATTERNS):
         raise ValueError("credential-like content rejected")
     if any(pattern.search(content) for pattern in FORBIDDEN_SOURCE_PATTERNS):
         raise ValueError("remote or executable capability is forbidden")
     required = (
-        '<!doctype html',
-        'id="root"',
-        'data-composition-id="root"',
-        'data-start="0"',
-        'data-width="1280"',
-        'data-height="720"',
-        'data-duration="10"',
-        './node_modules/gsap/dist/gsap.min.js',
-        'gsap.timeline',
-        'window.__timelines.root',
+        "<!doctype html", 'id="root"', 'data-composition-id="root"',
+        'data-start="0"', 'data-width="1280"', 'data-height="720"',
+        'data-duration="10"', "./node_modules/gsap/dist/gsap.min.js",
+        "gsap.timeline", "window.__timelines.root",
     )
     lowered = content.lower()
-    missing = [item for item in required if item.lower() not in lowered]
-    if missing:
+    if any(marker.lower() not in lowered for marker in required):
         raise ValueError("required HyperFrames/GSAP markers missing")
     if "</html>" not in lowered or "</script>" not in lowered:
         raise ValueError("HTML document or script is incomplete")
@@ -154,36 +179,18 @@ def validate_scene_source() -> str:
 
 
 TOOLS = [
-    {
-        "name": "read_task",
-        "description": "Read the single fixed .github/goose/tasks/TASK.md file. No path argument is accepted.",
-        "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
-    },
+    {"name": "read_task", "description": "Read the one fixed TASK.md file; no path argument.", "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False}},
     {
         "name": "read_reference",
-        "description": "Read one named, fixed repository reference from the allowlist. No arbitrary path is accepted.",
-        "inputSchema": {
-            "type": "object",
-            "properties": {"name": {"type": "string", "enum": sorted(REFERENCE_PATHS)}},
-            "required": ["name"],
-            "additionalProperties": False,
-        },
+        "description": "Read a compact excerpt or summary of one fixed approved reference. No arbitrary path.",
+        "inputSchema": {"type": "object", "properties": {"name": {"type": "string", "enum": sorted(REFERENCE_PATHS)}}, "required": ["name"], "additionalProperties": False},
     },
     {
         "name": "write_scene_source",
-        "description": "Create the one fixed HyperFrames index.html exactly once. Supply complete HTML in content; no path argument and no overwrite.",
-        "inputSchema": {
-            "type": "object",
-            "properties": {"content": {"type": "string", "maxLength": MAX_SCENE_BYTES}},
-            "required": ["content"],
-            "additionalProperties": False,
-        },
+        "description": "Create the one fixed HTML scene exactly once. Pass the complete HTML string; no path argument or overwrite.",
+        "inputSchema": {"type": "object", "properties": {"content": {"type": "string", "maxLength": MAX_SCENE_BYTES}}, "required": ["content"], "additionalProperties": False},
     },
-    {
-        "name": "validate_scene_source",
-        "description": "Validate the fixed scene file's size, credential patterns, local-only dependencies and HyperFrames/GSAP markers. Runs no commands.",
-        "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
-    },
+    {"name": "validate_scene_source", "description": "Validate the fixed HTML source and security markers. Runs no commands.", "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False}},
 ]
 
 
@@ -206,22 +213,13 @@ def _tool_call(name: str, args: dict[str, Any]) -> dict[str, Any]:
 def handle_message(message: dict[str, Any]) -> dict[str, Any] | None:
     if not isinstance(message, dict) or message.get("jsonrpc") != "2.0":
         return None
-    method = message.get("method")
-    request_id = message.get("id")
+    method, request_id = message.get("method"), message.get("id")
     if method == "notifications/initialized":
         return None
     if method == "ping":
         return {"jsonrpc": "2.0", "id": request_id, "result": {}}
     if method == "initialize":
-        return {
-            "jsonrpc": "2.0",
-            "id": request_id,
-            "result": {
-                "protocolVersion": "2024-11-05",
-                "capabilities": {"tools": {}},
-                "serverInfo": {"name": "root-media-cloud-goose-render-worker", "version": "1.0.0"},
-            },
-        }
+        return {"jsonrpc": "2.0", "id": request_id, "result": {"protocolVersion": "2024-11-05", "capabilities": {"tools": {}}, "serverInfo": {"name": "root-media-cloud-goose-render-worker", "version": "1.1.0"}}}
     if method == "tools/list":
         return {"jsonrpc": "2.0", "id": request_id, "result": {"tools": TOOLS}}
     if method == "tools/call":
@@ -235,11 +233,7 @@ def handle_message(message: dict[str, Any]) -> dict[str, Any] | None:
             error = str(exc)
         except Exception:
             error = "restricted tool operation failed"
-        return {
-            "jsonrpc": "2.0",
-            "id": request_id,
-            "result": {"isError": True, "content": [{"type": "text", "text": error}]},
-        }
+        return {"jsonrpc": "2.0", "id": request_id, "result": {"isError": True, "content": [{"type": "text", "text": error}]}}
     if request_id is not None:
         return {"jsonrpc": "2.0", "id": request_id, "error": {"code": -32601, "message": "Method not found"}}
     return None
