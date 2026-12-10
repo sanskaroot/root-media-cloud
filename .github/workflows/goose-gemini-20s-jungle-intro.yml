@@ -120,7 +120,7 @@ jobs:
         run: |
           set -euo pipefail
           LABELS="$(gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE_NUMBER/labels" --jq '.[].name')"
-          if printf '%s\\n' "$LABELS" | grep -Fxq 'video-attempted'; then
+          if printf '%s\n' "$LABELS" | grep -Fxq 'video-attempted'; then
             echo "ISSUE_ALREADY_ATTEMPTED: BLOCKED"
             exit 1
           fi
