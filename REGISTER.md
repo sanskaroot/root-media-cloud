@@ -1895,3 +1895,11 @@ REGISTERED / GOOSE_RUN_ID / GOOSE_TASK_OUTPUT / IMPLEMENTED / TEST EVIDENCE / AC
 - Re-run code preflight and both provider-specific API smoke checks before the Goose tool-call acceptance runs. API text response alone is not tool-call evidence.
 - Keep separate manual dispatch; no new automatic push trigger, no retries, no mid-tool-call failover. Secrets remain in trusted runner process; synthetic-only tasks.
 - No paid APIs, OpenRouter, new credentials, private content, deployment, publishing, or destructive Git operations.
+
+
+### Native function-call acceptance gate added
+- The manual Goose provider workflow now first requires the selected provider's own API to return one exact function/tool call with fixed synthetic arguments.
+- Gemini check uses `gemini-3-flash-preview` native `generateContent` functionDeclarations.
+- NVIDIA check uses `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` native OpenAI-compatible `tools` + forced `tool_choice`.
+- Only after this direct API function-call check passes does the job start LiteLLM and invoke Goose's two restricted MCP tools.
+- No tool call is executed during native API qualification; it only checks the returned function name and exact synthetic argument. Goose remains the actor that must actually call the fixed MCP tools.
