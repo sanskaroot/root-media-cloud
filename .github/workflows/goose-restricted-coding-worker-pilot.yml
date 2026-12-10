@@ -148,7 +148,7 @@ jobs:
           done
           exit 1
 
-      - name: Run one bounded Goose coding task
+      - name: Run one bounded Goose task with the restricted recipe
         shell: bash
         run: |
           set -euo pipefail
