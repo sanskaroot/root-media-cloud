@@ -2191,3 +2191,11 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Retired remaining provider/agent workflows through commits: `3709c76514aeb4874c55e9dcf9fe433ac208589b`, `47b3bddb4b3532bb0645c3e2da33a1d2ba980509`, `aeee0c82f437797e61223a1e90942736a3dc9caa`, `b6d0388dda2ff6c1ddf353adc743469968372c01`, `586a8fe350032338574797c6097b19bc2e07c96b`, `5b8f922cb013ae260aa3e27f27070aae6edab339`, `b7bacf59214ff35240e8bcf8c2b51aef266dc9c9`, `78d24d67c07eb4fb07b07d75f7d0cd103a1ef8ce`.
 - Latest verified PR preflight head: `78d24d67c07eb4fb07b07d75f7d0cd103a1ef8ce`.
 - **STATUS: IMPLEMENTED / OFFLINE TESTS PASS / ACTIONLINT PASS / RENDER NOT RUN / MP4 NOT YET VERIFIED.**
+
+
+### Final source/workflow refinements — 2026-12-10
+- Removed the unused manual topic input; the committed jungle-friends composition is a fixed, reviewable source artifact.
+- Adjusted the closing title pulse so the GSAP timeline completes within the 20-second composition.
+- Final-code PR preflight: run https://github.com/sanskaroot/root-media-cloud/actions/runs/48587986519 — **SUCCESS** on code head `873734f2368f9d968b95e469b09e916810e905ed`.
+- Final-code scene validation PASS; offline tests 3/3 PASS; provider/workflow guards 4/4 PASS; actionlint PASS.
+- Render job SKIPPED because this was a pull-request preflight, not a manual render dispatch. MP4/QC artifact remains NOT GENERATED.
