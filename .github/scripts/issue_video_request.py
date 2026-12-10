@@ -44,6 +44,8 @@ def validate_issue_event(event: dict[str, Any], repository_owner: str) -> str:
         raise ValueError("only an owner-authored Issue labeled by the owner is accepted")
     if "pull_request" in issue:
         raise ValueError("pull requests are not video requests")
+    if issue.get("state") != "open":
+        raise ValueError("only open Issues can request a video")
     labels = {item.get("name") for item in issue.get("labels", []) if isinstance(item, dict)}
     if "make-video" not in labels:
         raise ValueError("required make-video label is missing")
