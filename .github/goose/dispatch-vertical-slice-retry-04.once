@@ -1,1 +1,2 @@
 one-time retry marker for Goose extension__tool naming correction; do not reuse.
+re-dispatch after recipe prompt matches the model-facing tool names.

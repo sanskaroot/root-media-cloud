@@ -13,7 +13,7 @@ instructions: |
 
   Follow TASK.md exactly. Create a short original Hindi seed-to-tree scene with
   meaningful animation, inline SVG/CSS and local GSAP only. Keep source under
-  12,000 bytes. Make one write_scene_source call and then validate_scene_source.
+  12,000 bytes. Make one restricted_worker__write_scene_source call, then call restricted_worker__validate_scene_source with task_id=root-media-cloud-10s-v1.
   Do not blindly retry a rejected call. Report any bounded error.
 
   Finish with GOOSE_VERTICAL_SLICE_COMPLETE only after validation succeeds.
