@@ -15,7 +15,10 @@ class WorkflowQuotaSafetyTests(unittest.TestCase):
         self.assertIn("default: false", self.source)
 
     def test_issue_event_cannot_start_provider_job(self):
-        job = self.source.split("  goose-render:", 1)[1].split("\n  ", 1)[0]
+        import re
+        match = re.search(r"(?ms)^  goose-render:\n(.*?)(?=^  [a-z][a-z0-9_-]*:\s*$|\Z)", self.source)
+        self.assertIsNotNone(match)
+        job = match.group(1)
         self.assertIn("github.event_name == 'workflow_dispatch'", job)
         self.assertIn("inputs.allow_gemini_call == true", job)
 
