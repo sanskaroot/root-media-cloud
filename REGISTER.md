@@ -1883,3 +1883,15 @@ REGISTERED / GOOSE_RUN_ID / GOOSE_TASK_OUTPUT / IMPLEMENTED / TEST EVIDENCE / AC
 - No paid API, OpenRouter credit, new credentials, billing, deployment, publishing, private repository access, or destructive Git operations.
 - No additional one-time Goose push trigger. Provider tests remain manual dispatch only.
 - This register entry is not implementation or runtime PASS evidence for Goose tool-calling.
+
+
+## Provider model qualification correction — 2026-12-10
+
+- Post-merge review of API smoke logs found the NVIDIA smoke selected `nvidia/llama-3.1-nemotron-safety-guard-8b-v3`. That proves text inference only and is not the intended general coding/tool-calling model.
+- The prior Goose tool-call workflow's NVIDIA target `nvidia/llama-3.3-nemotron-super-49b-v1.5` is unsuitable for hosted API routing: NVIDIA's hosted Super-49B endpoint reached end-of-life on 2026-08-26 (HTTP 410).
+- Replace the NVIDIA Goose acceptance target with `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`, whose NVIDIA model page currently lists Function Calling as supported and Free Endpoint as available. Route through LiteLLM `nvidia_nim/` provider prefix.
+- Update NVIDIA API smoke to explicitly test that same model, rather than selecting the first Nemotron model from catalog.
+- Gemini remains `gemini-3-flash-preview`; LiteLLM's Gemini provider supports tools and GEMINI_API_KEY.
+- Re-run code preflight and both provider-specific API smoke checks before the Goose tool-call acceptance runs. API text response alone is not tool-call evidence.
+- Keep separate manual dispatch; no new automatic push trigger, no retries, no mid-tool-call failover. Secrets remain in trusted runner process; synthetic-only tasks.
+- No paid APIs, OpenRouter, new credentials, private content, deployment, publishing, or destructive Git operations.
