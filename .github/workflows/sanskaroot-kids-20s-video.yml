@@ -2,12 +2,6 @@ name: SANSKAROOT KIDS — 20s GitHub Actions Video Render
 
 on:
   workflow_dispatch:
-    inputs:
-      topic:
-        description: "Video topic (currently this committed jungle-friends scene)"
-        required: false
-        default: "Original jungle animal friendship adventure"
-        type: string
   pull_request:
     branches: [main]
     paths:
