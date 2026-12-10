@@ -1800,3 +1800,9 @@ REGISTERED / GOOSE_RUN_ID / GOOSE_TASK_OUTPUT / IMPLEMENTED / TEST EVIDENCE / AC
 - The earlier prompt incorrectly instructed Goose to call raw names. Keep the fixed `task_id` arguments and exact server-side allowlist.
 - Authorize one additional bounded attempt after correcting the task and recipe tool names, triggered only by `.github/goose/dispatch-vertical-slice-retry-04.once` on this feature branch and commit subject `[GOOSE-VERTICAL-SLICE-RETRY-04]`. If it fails, stop and report the exact blocker; no more runs under this authorization.
 
+### Retry #4 preflight correction — 2026-12-10
+- Run 48450453385 stopped at the pre-Goose MCP regression test; Goose was skipped and no model request was sent.
+- Test evidence: 7/8 MCP tests passed; the new recipe-name assertion correctly caught two remaining raw-name references in the recipe prose (`write_scene_source` and `validate_scene_source`).
+- Correct the recipe prose to use the exact model-facing namespaced identifiers for all four tools. The fixed MCP server tool names remain raw internally.
+- Re-dispatch the already registered retry #4 once after the exact-name test and PR preflight pass. This does not authorize any additional model attempt beyond retry #4.
+
