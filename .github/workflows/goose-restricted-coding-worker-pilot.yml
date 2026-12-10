@@ -62,17 +62,18 @@ jobs:
           if imports & {"subprocess", "socket", "urllib", "http", "requests"}:
               raise SystemExit("restricted MCP imports/process/network boundary failed")
           workflow = Path(".github/workflows/goose-restricted-coding-worker-pilot.yml").read_text()
-          if "pull_request_target" in workflow or "secrets." in workflow.split("jobs:", 1)[0]:
+          header = workflow.split("\\njobs:", 1)[0]
+          if "pull_request_target" in header or "secrets." in header:
               raise SystemExit("unsafe trigger or top-level secret reference")
           if "GOOSE_VERTICAL_SLICE_COMPLETE" not in Path(".github/goose/worker-pilot.yaml").read_text():
               raise SystemExit("worker completion marker missing")
           print("PR_PREFLIGHT_SECURITY_STATIC: PASS")
+          PY
       - name: Run actionlint
         shell: bash
         run: |
           set -euo pipefail
           go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
-          PY
 
   goose-render:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/feat/goose-10s-hyperframes-vertical-slice'
