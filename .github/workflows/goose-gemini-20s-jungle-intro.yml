@@ -252,8 +252,8 @@ jobs:
           text=data.decode("utf-8",errors="ignore").lower()
           gateway=pathlib.Path(sys.argv[2]).read_text(errors="ignore") if pathlib.Path(sys.argv[2]).exists() else ""
           # Count request-start log records only; never emit log contents or payloads.
-          request_count=len(re.findall(r"(?:POST|post)\\s+/v1/chat/completions",gateway))
-          rate_count=len(re.findall(r"(?i)(?:429|rate.?limit|resource_exhausted)",text+"\\n"+gateway))
+          request_count=len(re.findall(r"(?:POST|post)\s+/v1/chat/completions",gateway))
+          rate_count=len(re.findall(r"(?i)(?:429|rate.?limit|resource_exhausted)",text+"\n"+gateway))
           print("GEMINI_REQUEST_COUNT_FROM_GATEWAY_LOG:",request_count)
           print("GEMINI_RATE_LIMIT_EVENT_COUNT:",rate_count)
           print("GOOSE_OUTPUT_BYTES:",len(data))
