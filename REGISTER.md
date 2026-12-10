@@ -1757,3 +1757,8 @@ Enable one bounded Goose coding task through fixed, allowlisted MCP file tools, 
 ### Required report
 REGISTERED / GOOSE_RUN_ID / GOOSE_TASK_OUTPUT / IMPLEMENTED / TEST EVIDENCE / ACTUAL MP4 + QC / SECURITY & EXECUTION-BOUNDARY EVIDENCE / SHA / PR / BLOCKERS.
 
+### Workflow path clarification — 2026-12-10
+- Reuse and extend the already-existing `.github/workflows/goose-restricted-coding-worker-pilot.yml` as the manual Goose dispatch entry point. It already exists on the default branch, allowing a bounded `workflow_dispatch` against this feature-branch ref without first merging new workflow code to `main`.
+- Add this existing workflow path to the allowed list. It may be edited only by the trusted implementation on this feature branch; Goose itself cannot write workflow files.
+- Keep `pull_request` handling test-only; it must never dispatch Goose. The trusted render job is manual-only.
+
