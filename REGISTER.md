@@ -1762,3 +1762,9 @@ REGISTERED / GOOSE_RUN_ID / GOOSE_TASK_OUTPUT / IMPLEMENTED / TEST EVIDENCE / AC
 - Add this existing workflow path to the allowed list. It may be edited only by the trusted implementation on this feature branch; Goose itself cannot write workflow files.
 - Keep `pull_request` handling test-only; it must never dispatch Goose. The trusted render job is manual-only.
 
+### One-time branch-scoped Goose dispatch amendment — 2026-12-10
+- To avoid requiring a manual click while keeping execution bounded, authorize exactly one push-triggered run on `feat/goose-10s-hyperframes-vertical-slice`, only when the single marker path `.github/goose/dispatch-vertical-slice.once` changes and the commit subject contains `[GOOSE-VERTICAL-SLICE-ONCE]`.
+- The Goose job must additionally check the exact branch, push event, marker commit subject, and one-time marker file. PR events remain test-only; no arbitrary PR can dispatch Goose.
+- Add the one-time marker path to the registered task scope. No main-branch push, broad push trigger, schedule, issue event, or workflow_run trigger is authorized.
+- The marker is a trigger only; Goose still receives the same fixed TASK.md and fixed MCP tool surface. No additional permissions or capabilities are granted.
+
