@@ -2094,3 +2094,22 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Quota fields distinguish observed values from unavailable fields.
 - Scene file independently exists and validates before render; MP4 artifact, ffprobe/QC report, representative frames and SHA-256 are required before claiming video completion.
 - No paid API, billing, new credential, account upgrade, merge, main push, publishing, deployment, or destructive Git action is authorized by this entry.
+
+
+### NVIDIA switch implementation and offline verification — 2026-12-10
+
+**Status:** IMPLEMENTED ON FEATURE BRANCH / OFFLINE CI PASS / NVIDIA RUNTIME NOT DISPATCHED / MP4 NOT RENDERED
+
+- Register-first commit for this change: `e2a83ba07b5224766e5d8d60d6150b8784e4dcea`.
+- Added `scripts/nvidia_openai_proxy.py`: loopback-only OpenAI-compatible proxy to the fixed NVIDIA NIM endpoint/model; real `NVIDIA_API_KEY` stays in the trusted proxy process; Goose receives only an ephemeral masked local gateway key; proxy has no retry loop, serial request handling, first-upstream-failure latch, and hard per-run request cap.
+- Added bounded request settings: max 6 upstream requests per run, max 2,048 generated tokens per request, 75-second upstream timeout, Goose max 6 turns / 1 tool repetition. No standalone native API smoke call is repeated; the historical native function-call gate already passed.
+- Quota/status snapshot includes total/success/failed upstream requests, local rejections, HTTP status counts, 429 and 402 counts, returned usage-token total and whether usage was actually reported, last upstream status, sanitized error code/type/message, Retry-After, and allowlisted rate-limit headers. Missing provider metrics remain UNKNOWN/not exposed; no invented RPM/TPM/RPD.
+- Added offline proxy tests for 429/402/auth classification, safe error extraction, bearer/API-key redaction, rate-header allowlist, request/token cap and no-retry/failure-latch structure.
+- Updated workflow to NVIDIA-only model `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`, secret reference `NVIDIA_API_KEY`, and explicit manual `allow_nvidia_call=true` opt-in (default false). Gemini is not referenced as a provider secret or used by this workflow.
+- Goose output diagnostics check the fixed MCP tool sequence, scene file, validation and completion marker. A sanitized quota JSON artifact is uploaded even when the provider task fails. Render/ffprobe/QC still require scene authoring to pass.
+- PR #72 remains OPEN / DRAFT / NOT MERGED: https://github.com/sanskaroot/root-media-cloud/pull/72
+- Current feature branch head: `d01739e17f97bd223da83caffdbfaf8391c8d581`.
+- Workflow preflight run `48552188375`: SUCCESS on the above SHA. The restricted worker suite reported 28/28 PASS; NVIDIA proxy offline suite 5/5 PASS; task contract PASS; restricted worker static boundary PASS; Actionlint PASS.
+- In that PR run, `issue-guard` and `goose-render` were correctly SKIPPED. No NVIDIA API call, Goose runtime task, quota artifact, scene file, render, MP4 or QC was produced by preflight.
+- Security boundary: no key value read or printed; no new credential created; no secret exposed to Goose/MCP; no retries; no billing or paid provider; no merge/publish/deploy.
+- **BLOCKER:** this GitHub connection exposes read/write repository and run-inspection actions but no workflow-dispatch action. The workflow is still on the unmerged feature branch; provider dispatch must wait until the user explicitly approves merging PR #72 into `main`, then one manual dispatch with `allow_nvidia_call=true`. Do not merge or dispatch automatically.
