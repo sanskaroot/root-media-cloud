@@ -11,7 +11,7 @@ class WorkflowQuotaSafetyTests(unittest.TestCase):
         cls.source = WORKFLOW.read_text(encoding="utf-8")
 
     def test_provider_opt_in_defaults_false(self):
-        self.assertIn("allow_gemini_call:", self.source)
+        self.assertIn("allow_nvidia_call:", self.source)
         self.assertIn("default: false", self.source)
 
     def test_issue_event_cannot_start_provider_job(self):
@@ -19,15 +19,18 @@ class WorkflowQuotaSafetyTests(unittest.TestCase):
         end = self.source.index("    runs-on:", start)
         job = self.source[start:end]
         self.assertIn("github.event_name == 'workflow_dispatch'", job)
-        self.assertIn("inputs.allow_gemini_call == true", job)
+        self.assertIn("inputs.allow_nvidia_call == true", job)
 
-    def test_no_standalone_gemini_smoke_call(self):
-        self.assertNotIn("Verify Gemini native function calling", self.source)
-        self.assertIn("No standalone Gemini smoke-test call", self.source)
+    def test_nvidia_only_provider_and_no_extra_smoke_call(self):
+        self.assertIn("secrets.NVIDIA_API_KEY", self.source)
+        self.assertNotIn("secrets.GEMINI_API_KEY", self.source)
+        self.assertIn("No extra provider smoke request", self.source)
+        self.assertIn("nvidia/nemotron-3-nano-omni-30b-a3b-reasoning", self.source)
 
-    def test_provider_retries_disabled_and_turns_bounded(self):
-        self.assertIn("num_retries: 0", self.source)
-        self.assertIn('"--max-turns","3"', self.source)
+    def test_provider_request_and_turn_budgets_are_bounded(self):
+        self.assertIn("NVIDIA_MAX_REQUESTS_PER_RUN=6", self.source)
+        self.assertIn("NVIDIA_MAX_OUTPUT_TOKENS_PER_REQUEST=2048", self.source)
+        self.assertIn('"--max-turns","4"', self.source)
         self.assertIn('"--max-tool-repetitions","1"', self.source)
 
     def test_dummy_gateway_key_is_ephemeral(self):
