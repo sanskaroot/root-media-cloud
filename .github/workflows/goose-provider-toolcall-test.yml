@@ -258,8 +258,28 @@ jobs:
           set -e
           MARKER=false
           if grep -Fq 'GOOSE_TOOLCALL_COMPLETE' "$OUTPUT" && [ -f "$CLEAN_WORKSPACE/.goose-toolcall-proof.txt" ]; then MARKER=true; fi
-          printf 'GOOSE_EXIT_CODE=%s\n' "$GOOSE_EXIT"
-          printf 'GOOSE_TOOLCALL_MARKER_AND_FILE=%s\n' "$MARKER"
+          printf 'GOOSE_EXIT_CODE=%s\\n' "$GOOSE_EXIT"
+          printf 'GOOSE_TOOLCALL_MARKER_AND_FILE=%s\\n' "$MARKER"
+          python3 - "$OUTPUT" <<'PY'
+          import pathlib, sys
+          data=pathlib.Path(sys.argv[1]).read_bytes()
+          text=data.decode("utf-8", errors="ignore").lower()
+          print("GOOSE_OUTPUT_BYTES:", len(data))
+          print("GOOSE_CREATE_TOOL_NAME_SEEN:", "create_marker_file" in text)
+          print("GOOSE_VALIDATE_TOOL_NAME_SEEN:", "run_fixed_tests" in text)
+          print("GOOSE_COMPLETION_MARKER_SEEN:", "goose_toolcall_complete" in text)
+          if any(x in text for x in ("429", "rate limit", "resource_exhausted")):
+              category="provider_rate_limit"
+          elif any(x in text for x in ("tool_calls", "tool call", "function call")):
+              category="tool_call_not_completed"
+          elif any(x in text for x in ("error", "exception", "failed")):
+              category="goose_or_gateway_error"
+          elif not data:
+              category="empty_goose_output"
+          else:
+              category="assistant_finished_without_expected_tools"
+          print("GOOSE_SAFE_FAILURE_CATEGORY:", category)
+          PY
           if [ "$GOOSE_EXIT" -ne 0 ] || [ "$MARKER" != true ]; then
             echo "GOOSE_PROVIDER_TOOLCALL: FAIL"
             exit 1
