@@ -2199,3 +2199,20 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Final-code PR preflight: run https://github.com/sanskaroot/root-media-cloud/actions/runs/48587986519 — **SUCCESS** on code head `873734f2368f9d968b95e469b09e916810e905ed`.
 - Final-code scene validation PASS; offline tests 3/3 PASS; provider/workflow guards 4/4 PASS; actionlint PASS.
 - Render job SKIPPED because this was a pull-request preflight, not a manual render dispatch. MP4/QC artifact remains NOT GENERATED.
+
+
+## Visual remediation — automatic Jungle Friends render review — 2026-12-10
+
+### REGISTERED BEFORE IMPLEMENTATION
+- Automatic push-triggered run #9 (`48605996958`) completed successfully on merge commit `6e2f722bba3e8c9d6bf458dc065dd84bd21fe3c6`; MP4 and QC artifact were downloaded for inspection.
+- Automated technical QC passed: 20.000s, 1280x720, 24fps, H.264/yuv420p, AAC 48kHz, non-empty MP4, motion detected, no black-frame events.
+- Human frame review found a visual defect not covered by current QC: GSAP x/y transforms applied directly to SVG groups carrying SVG transform="translate(...)" attributes, causing rabbit/lion positions to be overridden and characters to leave the frame.
+- Planned remediation: retain static SVG positioning on outer character groups; move GSAP animation to nested inner groups with no SVG transform attribute. Extend deterministic scene validation to require both animation wrapper groups and add a lightweight static regression test for this transform ownership boundary.
+- Preserve GitHub Actions as the render host; use feature branch → commit → PR → merge → automatic push render. No laptop rendering, provider APIs, paid runners, publishing, or secret changes.
+
+### ACCEPTANCE GATES
+1. Register committed before scene implementation.
+2. Scene source validates and static tests cover nested transform separation.
+3. PR preflight and actionlint pass.
+4. Automatic push render succeeds; final MP4 and QC artifact are retrieved.
+5. Inspect representative frames to confirm rabbit and lion remain fully visible and composition is acceptable; record run ID, artifact, SHA-256 and final status.
