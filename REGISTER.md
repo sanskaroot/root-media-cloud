@@ -1794,3 +1794,9 @@ REGISTERED / GOOSE_RUN_ID / GOOSE_TASK_OUTPUT / IMPLEMENTED / TEST EVIDENCE / AC
 - Change the concurrency key to include `github.event_name`, so `pull_request` validation cannot replace/cancel the `push` Goose run. Keep `cancel-in-progress: false`.
 - Re-dispatch the same registered retry #3 once by changing the existing retry marker file and using the same exact marker commit subject. This is not a new model attempt; the prior run had no jobs.
 
+### Goose MCP public-name correction and one-time retry #4 — 2026-12-10
+- Goose Run #14 (`48450145055`) passed setup but failed when the model invoked raw MCP name `read_task`; the provider rejected it as absent from `request.tools`. No source write or render occurred.
+- Correct model-facing name format for this Goose extension is `<extension_name>__<raw_tool_name>`; with extension `restricted_worker`, use `restricted_worker__read_task`, `restricted_worker__read_reference`, `restricted_worker__write_scene_source`, and `restricted_worker__validate_scene_source`. The MCP server still receives the original raw tool name after Goose routes the call.
+- The earlier prompt incorrectly instructed Goose to call raw names. Keep the fixed `task_id` arguments and exact server-side allowlist.
+- Authorize one additional bounded attempt after correcting the task and recipe tool names, triggered only by `.github/goose/dispatch-vertical-slice-retry-04.once` on this feature branch and commit subject `[GOOSE-VERTICAL-SLICE-RETRY-04]`. If it fails, stop and report the exact blocker; no more runs under this authorization.
+
