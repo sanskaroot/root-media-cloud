@@ -67,6 +67,11 @@ jobs:
           if "GOOSE_VERTICAL_SLICE_COMPLETE" not in Path(".github/goose/worker-pilot.yaml").read_text():
               raise SystemExit("worker completion marker missing")
           print("PR_PREFLIGHT_SECURITY_STATIC: PASS")
+      - name: Run actionlint
+        shell: bash
+        run: |
+          set -euo pipefail
+          go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
           PY
 
   goose-render:
