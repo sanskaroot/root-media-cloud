@@ -47,10 +47,16 @@ jobs:
       - name: Validate Render Task and QC schemas and sample contracts
         run: python -m unittest discover -s tests -p 'test_render_task_qc_schema_samples.py' -v
 
+      - name: Validate complete production package consumer
+        run: |
+          set -euo pipefail
+          python -m py_compile scripts/validate_production_package.py
+          python -m unittest discover -s tests -p 'test_production_package_validator.py' -v
+
       - name: Run restricted MCP Python tests
         run: |
           set -euo pipefail
-          python -m py_compile .github/scripts/goose_restricted_mcp.py .github/scripts/goose_scoped_coding_mcp.py .github/scripts/validate_production_brief_schema.py .github/scripts/groq_credential_proxy.py
+          python -m py_compile .github/scripts/goose_restricted_mcp.py .github/scripts/goose_scoped_coding_mcp.py .github/scripts/validate_production_brief_schema.py .github/scripts/groq_credential_proxy.py scripts/validate_production_package.py
           python -m unittest discover -s tests -p 'test_groq_credential_proxy_static.py' -v
           python -m unittest discover -s tests -p 'test_groq_credential_proxy_runtime.py' -v
           python -m unittest discover -s tests -p 'test_goose_restricted_mcp.py' -v
