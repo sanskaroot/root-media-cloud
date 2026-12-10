@@ -1854,3 +1854,32 @@ REGISTERED / GOOSE_RUN_ID / GOOSE_TASK_OUTPUT / IMPLEMENTED / TEST EVIDENCE / AC
 - Treat HTTP 401/403 as authentication, 429 as quota/rate-limit, other HTTP errors as provider errors, and malformed/empty success payloads as response-shape failures. Keep errors sanitized.
 - Re-run Gemini and NVIDIA separately using the existing manual workflow only. Passing this smoke test proves only basic inference response handling; it does not prove function/tool calling. Provider-specific Goose tool-call tests remain a separate required gate before gateway/failover work.
 - No LiteLLM/freelm installation, proxy integration, automatic failover, paid fallback, OpenRouter credit, new credentials, main merge/push, publishing/deployment, or destructive Git action is authorized by this diagnostic amendment.
+
+
+## Free provider API smoke evidence + Goose tool-calling gate — 2026-12-10
+
+**API smoke status: VERIFIED PASS for both providers.** These runs prove authenticated minimal inference and non-empty text responses only; they do not prove Goose compatibility, function/tool calling, or render completion.
+
+- Workflow: [Free Provider API Smoke Test](https://github.com/sanskaroot/root-media-cloud/actions/workflows/free-provider-smoke.yml)
+- Gemini run #3: [48464354285 — SUCCESS](https://github.com/sanskaroot/root-media-cloud/actions/runs/48464354285); job `gemini` completed successfully; NVIDIA job skipped.
+- NVIDIA run #4: [48464371369 — SUCCESS](https://github.com/sanskaroot/root-media-cloud/actions/runs/48464371369); job `nvidia` completed successfully; Gemini job skipped.
+- Tested against main merge SHA: `89c8b4e6dffe548381221b5115de1206a78acab0`.
+- Both selected-provider jobs completed their API request step successfully. Secrets were not exposed.
+
+### Next registered implementation: provider-specific Goose tool-call acceptance tests
+
+- Build separate manual-only Gemini and NVIDIA Goose CLI tests; never infer Goose tool support from API smoke success.
+- Each provider run must make Goose call a single fixed, allowlisted MCP tool to create one synthetic file, then call a second fixed test/validation tool and report a final completion marker.
+- Goose receives only a loopback-compatible endpoint and dummy credential. Real provider key remains in the trusted workflow process; no key in Goose config, tool arguments, artifacts, logs, or repository.
+- No shell, arbitrary filesystem, unrestricted network, Git/GitHub credentials, private data, or secrets are exposed to Goose.
+- Use synthetic content only. Do not upload source prompts, raw provider responses, tool arguments, or generated private data.
+- Run each provider independently; record provider/model, tool-call round-trip result, fixed test result, and sanitized failure category only.
+- Inspect official endpoint compatibility and pin/review any gateway dependency before implementation. Do not adopt LiteLLM/freelm or introduce a new gateway unless the reviewed architecture requires it.
+- Do not replay a partially completed tool call on provider switch. Any future fallback may occur only at a clean completed task/turn boundary.
+- Both Goose tool-call tests must pass independently before either provider is eligible for failover.
+- After tool-call tests, separately remediate and rerun the existing 10-second HyperFrames vertical slice; require real MP4, FFmpeg encode, ffprobe QC, and artifact inspection before declaring video creation successful.
+
+### Boundaries
+- No paid API, OpenRouter credit, new credentials, billing, deployment, publishing, private repository access, or destructive Git operations.
+- No additional one-time Goose push trigger. Provider tests remain manual dispatch only.
+- This register entry is not implementation or runtime PASS evidence for Goose tool-calling.
