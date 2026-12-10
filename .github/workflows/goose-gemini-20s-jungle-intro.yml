@@ -23,6 +23,8 @@ on:
       - ".github/scripts/goose_jungle_mcp.py"
       - ".github/scripts/issue_video_request.py"
       - ".github/scripts/test_issue_video_request.py"
+      - ".github/scripts/test_goose_jungle_mcp.py"
+      - ".github/scripts/test_workflow_safety.py"
       - ".github/workflows/goose-gemini-20s-jungle-intro.yml"
 
 permissions: {}
@@ -101,6 +103,7 @@ jobs:
     # Issue events validate/queue requests only. Provider execution requires a
     # deliberate manual dispatch with allow_gemini_call=true.
     if: >-
+      always() &&
       github.event_name == 'workflow_dispatch' &&
       inputs.allow_gemini_call == true
     runs-on: ubuntu-24.04
