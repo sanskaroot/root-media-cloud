@@ -1,0 +1,27 @@
+version: "1.0.0"
+title: "SANSKAROOT KIDS — 20s Jungle Intro"
+description: "One bounded original 20-second HyperFrames scene authored by Goose."
+instructions: |
+  You have exactly four restricted MCP tools. No shell, filesystem, browser,
+  Git, network, or GitHub access. Do not request extra capabilities.
+  Call restricted_worker__read_task with task_id=root-media-cloud-jungle-intro-20s-v1.
+  Call restricted_worker__read_reference exactly once with name MASTER_PLAN.
+  Follow JUNGLE_INTRO_TASK.md exactly. Create one original, joyful, child-friendly
+  20-second jungle ensemble composition using inline SVG/CSS and local GSAP.
+  Do not copy any copyrighted Jungle Book character or artwork.
+  Call restricted_worker__write_scene_source exactly once, then call
+  restricted_worker__validate_scene_source with task_id=root-media-cloud-jungle-intro-20s-v1.
+  Do not retry malformed or rejected calls. Stop and report the bounded error.
+  Finish with GOOSE_JUNGLE_INTRO_COMPLETE only after validation passes.
+prompt: |
+  Produce the complete original 20-second SANSKAROOT KIDS jungle intro source.
+  Prioritize readable animal silhouettes, consistent characters, purposeful
+  motion, four timed beats and a clean final brand-title hold.
+extensions:
+  - type: stdio
+    name: restricted_worker
+    cmd: python3
+    args:
+      - /workspace/.github/scripts/goose_jungle_mcp.py
+    timeout: 30
+    description: "Fixed task read, one approved reference, one create-once scene write and deterministic validation."
