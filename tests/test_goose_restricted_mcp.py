@@ -78,7 +78,13 @@ class RestrictedMcpTests(unittest.TestCase):
         response = mcp.handle_message({"jsonrpc":"2.0","id":1,"method":"tools/list"})
         self.assertEqual({x["name"] for x in response["result"]["tools"]},
                          {"read_task","read_reference","write_scene_source","validate_scene_source"})
-        bad = mcp.handle_message({"jsonrpc":"2.0","id":2,"method":"tools/call",
+        reader = mcp.handle_message({"jsonrpc":"2.0","id":2,"method":"tools/call",
+            "params":{"name":"read_task","arguments":{"task_id":"root-media-cloud-10s-v1"}}})
+        self.assertFalse(reader["result"].get("isError", False))
+        validator = mcp.handle_message({"jsonrpc":"2.0","id":3,"method":"tools/call",
+            "params":{"name":"validate_scene_source","arguments":{"task_id":"root-media-cloud-10s-v1"}}})
+        self.assertTrue(validator["result"]["isError"])
+        bad = mcp.handle_message({"jsonrpc":"2.0","id":4,"method":"tools/call",
             "params":{"name":"write_scene_source","arguments":{"path":"../../tmp/x","content":VALID_HTML}}})
         self.assertTrue(bad["result"]["isError"])
 

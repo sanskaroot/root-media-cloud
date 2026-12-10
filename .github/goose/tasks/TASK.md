@@ -37,10 +37,10 @@ Create an original, visually clear 10-second scene about a tiny seed becoming a 
 - No fetch, network, event handlers, eval, iframe, external import or remote content.
 
 ## Tool sequence
-1. Read this task.
+1. Call `read_task` with `task_id: root-media-cloud-10s-v1`.
 2. Read the six named references.
 3. Call `write_scene_source` once with the complete HTML string.
-4. Call `validate_scene_source`.
+4. Call `validate_scene_source` with `task_id: root-media-cloud-10s-v1`.
 5. Finish with exact marker `GOOSE_VERTICAL_SLICE_COMPLETE` only after validation passes.
 
 Do not blindly retry a failed/malformed tool call. If a tool rejects the content, stop and report the bounded error.

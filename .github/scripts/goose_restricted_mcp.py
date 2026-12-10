@@ -179,7 +179,7 @@ def validate_scene_source() -> str:
 
 
 TOOLS = [
-    {"name": "read_task", "description": "Read the one fixed TASK.md file; no path argument.", "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False}},
+    {"name": "read_task", "description": "Read the one fixed TASK.md file. Required task_id is the fixed enum root-media-cloud-10s-v1; no path argument.", "inputSchema": {"type": "object", "properties": {"task_id": {"type": "string", "enum": ["root-media-cloud-10s-v1"]}}, "required": ["task_id"], "additionalProperties": False}},
     {
         "name": "read_reference",
         "description": "Read a compact excerpt or summary of one fixed approved reference. No arbitrary path.",
@@ -190,20 +190,20 @@ TOOLS = [
         "description": "Create the one fixed HTML scene exactly once. Pass the complete HTML string; no path argument or overwrite.",
         "inputSchema": {"type": "object", "properties": {"content": {"type": "string", "maxLength": MAX_SCENE_BYTES}}, "required": ["content"], "additionalProperties": False},
     },
-    {"name": "validate_scene_source", "description": "Validate the fixed HTML source and security markers. Runs no commands.", "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False}},
+    {"name": "validate_scene_source", "description": "Validate the fixed HTML source and security markers. Required task_id is the fixed enum root-media-cloud-10s-v1. Runs no commands.", "inputSchema": {"type": "object", "properties": {"task_id": {"type": "string", "enum": ["root-media-cloud-10s-v1"]}}, "required": ["task_id"], "additionalProperties": False}},
 ]
 
 
 def _tool_call(name: str, args: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(args, dict):
         raise ValueError("arguments must be an object")
-    if name == "read_task" and not args:
+    if name == "read_task" and set(args) == {"task_id"} and args["task_id"] == "root-media-cloud-10s-v1":
         result = read_task()
     elif name == "read_reference" and set(args) == {"name"}:
         result = read_reference(args["name"])
     elif name == "write_scene_source" and set(args) == {"content"}:
         result = write_scene_source(args["content"])
-    elif name == "validate_scene_source" and not args:
+    elif name == "validate_scene_source" and set(args) == {"task_id"} and args["task_id"] == "root-media-cloud-10s-v1":
         result = validate_scene_source()
     else:
         raise ValueError("unknown tool or invalid arguments")
