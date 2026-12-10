@@ -47,9 +47,20 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           import re
-          mcp = Path(".github/scripts/goose_restricted_mcp.py").read_text()
-          if any(x in mcp for x in ("subprocess", "socket", "urllib", "requests", "os.environ")):
-              raise SystemExit("restricted MCP imports/process/environment boundary failed")
+          import ast
+          source = Path(".github/scripts/goose_restricted_mcp.py").read_text()
+          tree = ast.parse(source)
+          imports = set()
+          for node in ast.walk(tree):
+              if isinstance(node, ast.Import):
+                  imports.update(alias.name.split(".")[0] for alias in node.names)
+              elif isinstance(node, ast.ImportFrom) and node.module:
+                  imports.add(node.module.split(".")[0])
+              elif isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name):
+                  if node.value.id == "os" and node.attr == "environ":
+                      raise SystemExit("MCP must not inspect process environment")
+          if imports & {"subprocess", "socket", "urllib", "http", "requests"}:
+              raise SystemExit("restricted MCP imports/process/network boundary failed")
           workflow = Path(".github/workflows/goose-restricted-coding-worker-pilot.yml").read_text()
           if "pull_request_target" in workflow or "secrets." in workflow.split("jobs:", 1)[0]:
               raise SystemExit("unsafe trigger or top-level secret reference")
@@ -234,13 +245,19 @@ jobs:
             "audio_48khz": bool(audio and audio.get("sample_rate")=="48000"),
             "file_size_bounded": 20_000 < size < 200_000_000,
           }
+          samples=[]
+          for timestamp in (1,3,5,7,9):
+            raw=subprocess.check_output(["ffmpeg","-v","error","-ss",str(timestamp),"-i",str(media),"-frames:v","1","-vf","scale=48:27,format=gray","-f","rawvideo","-"])
+            samples.append(raw)
+          differences=[sum(abs(a-b) for a,b in zip(samples[i],samples[i+1]))/len(samples[i]) for i in range(len(samples)-1)]
+          checks["visible_motion"]=sum(value > 1.0 for value in differences) >= 3
           scan=subprocess.run(["ffmpeg","-hide_banner","-i",str(media),"-vf","blackdetect=d=0.20:pix_th=0.10","-an","-f","null","-"],capture_output=True,text=True)
           if scan.returncode != 0:
             raise SystemExit("black-frame scan failed: "+scan.stderr[-1000:])
           black=[line.strip() for line in scan.stderr.splitlines() if "black_start:" in line]
           checks["no_black_frames"]=len(black)==0
           digest=hashlib.sha256(media.read_bytes()).hexdigest()
-          report={"status":"PASS" if all(checks.values()) else "FAIL","duration_seconds":round(duration,3),"file_size_bytes":size,"sha256":digest,"video":video,"audio":audio,"checks":checks,"black_frame_events":black}
+          report={"status":"PASS" if all(checks.values()) else "FAIL","duration_seconds":round(duration,3),"file_size_bytes":size,"sha256":digest,"video":video,"audio":audio,"checks":checks,"sampled_frame_mean_absolute_differences":differences,"black_frame_events":black}
           Path("evidence/qc-report.json").write_text(json.dumps(report,indent=2)+"\n")
           print(json.dumps(report,indent=2))
           if not all(checks.values()):
@@ -253,6 +270,7 @@ jobs:
           set -euo pipefail
           for t in 1 4 7 9; do ffmpeg -y -v error -ss "$t" -i output/goose-hyperframes-10s.mp4 -frames:v 1 "evidence/frame-${t}s.png"; done
           cp motion-graphics/hyperframes-pilot/vertical-slice/index.html evidence/goose-authored-index.html
+          cp "$RUNNER_TEMP/goose-source.sha256" evidence/goose-source.sha256
           sha256sum output/goose-hyperframes-10s.mp4 | tee evidence/mp4.sha256
 
       - name: Upload actual MP4 and QC evidence
