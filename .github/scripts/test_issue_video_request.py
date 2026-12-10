@@ -27,6 +27,9 @@ class IssueVideoRequestTests(unittest.TestCase):
     def test_valid_owner_issue(self):
         self.assertEqual(module.validate_issue_event(valid_event(), "sanskaroot"), "Panchatantra friendship")
 
+    def test_accepts_hindi_topic(self):
+        self.assertEqual(module.validate_topic("पंचतंत्र की कहानी"), "पंचतंत्र की कहानी")
+
     def test_rejects_non_owner_labeler(self):
         event = valid_event()
         event["sender"]["login"] = "someone-else"
