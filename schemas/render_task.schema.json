@@ -1,0 +1,25 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"ROOT Media Cloud Render Task",
+  "type":"object","additionalProperties":false,
+  "required":["schema_version","task_id","channel","source_script_ref","scene_plan_ref","asset_manifest_ref","render_profile","limits","approval_state","output_ref"],
+  "properties":{
+    "schema_version":{"const":"1.0.0"},
+    "task_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9._-]{2,63}$"},
+    "channel":{"enum":["sanskar-root-kids","suraj-singh-gyaan"]},
+    "source_script_ref":{"type":"string","minLength":3,"maxLength":100,"pattern":"^[A-Za-z0-9][A-Za-z0-9._:-]*$"},
+    "scene_plan_ref":{"type":"string","minLength":3,"maxLength":100,"pattern":"^[A-Za-z0-9][A-Za-z0-9._:-]*$"},
+    "asset_manifest_ref":{"type":"string","minLength":3,"maxLength":100,"pattern":"^[A-Za-z0-9][A-Za-z0-9._:-]*$"},
+    "render_profile":{"type":"object","additionalProperties":false,"required":["width","height","fps","video_codec","pixel_format","worker_count"],"properties":{
+      "width":{"enum":[1280,1920]},"height":{"enum":[720,1080]},"fps":{"enum":[24,25,30]},
+      "video_codec":{"const":"h264"},"pixel_format":{"const":"yuv420p"},"worker_count":{"const":1}
+    }},
+    "limits":{"type":"object","additionalProperties":false,"required":["max_duration_seconds","timeout_seconds","max_output_bytes"],"properties":{
+      "max_duration_seconds":{"type":"integer","minimum":1,"maximum":900},
+      "timeout_seconds":{"type":"integer","minimum":30,"maximum":7200},
+      "max_output_bytes":{"type":"integer","minimum":1048576,"maximum":5368709120}
+    }},
+    "approval_state":{"enum":["draft","pending_review","approved","blocked"]},
+    "output_ref":{"type":"string","minLength":3,"maxLength":100,"pattern":"^[A-Za-z0-9][A-Za-z0-9._:-]*$"}
+  }
+}

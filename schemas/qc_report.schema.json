@@ -1,0 +1,33 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"ROOT Media Cloud Render QC Report",
+  "type":"object","additionalProperties":false,
+  "required":["schema_version","task_id","status","media_probe","checks","issues","artifact_sha256","review_state"],
+  "properties":{
+    "schema_version":{"const":"1.0.0"},
+    "task_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9._-]{2,63}$"},
+    "status":{"enum":["passed","failed","partial","not_run"]},
+    "media_probe":{"type":"object","additionalProperties":false,"required":["container","video_codec","width","height","fps","duration_seconds","audio_codec"],"properties":{
+      "container":{"enum":["mp4","webm","mov","unknown"]},
+      "video_codec":{"enum":["h264","vp9","av1","unknown"]},
+      "width":{"type":"integer","minimum":1,"maximum":7680},"height":{"type":"integer","minimum":1,"maximum":4320},
+      "fps":{"type":"number","exclusiveMinimum":0,"maximum":120},
+      "duration_seconds":{"type":"number","exclusiveMinimum":0,"maximum":3600},
+      "audio_codec":{"enum":["aac","opus","mp3","pcm","none","unknown"]}
+    }},
+    "checks":{"type":"array","maxItems":100,"items":{"type":"object","additionalProperties":false,"required":["check_id","result","message"],"properties":{
+      "check_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9._-]{1,63}$"},
+      "result":{"enum":["pass","fail","warning","skipped"]},
+      "measured":{"type":["string","number","integer","boolean","null"]},
+      "expected":{"type":["string","number","integer","boolean","null"]},
+      "message":{"type":"string","minLength":1,"maxLength":300}
+    }}},
+    "issues":{"type":"array","maxItems":100,"items":{"type":"object","additionalProperties":false,"required":["severity","code","message"],"properties":{
+      "severity":{"enum":["info","warning","error","critical"]},
+      "code":{"type":"string","pattern":"^[A-Z0-9_]{2,48}$"},
+      "message":{"type":"string","minLength":1,"maxLength":500}
+    }}},
+    "artifact_sha256":{"type":["string","null"],"pattern":"^[a-f0-9]{64}$"},
+    "review_state":{"enum":["pending_review","approved","rejected"]}
+  }
+}
