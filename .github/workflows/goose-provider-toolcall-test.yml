@@ -197,9 +197,9 @@ jobs:
           set -euo pipefail
           test "$(cat "$CLEAN_WORKSPACE/.goose-toolcall-proof.txt")" = "GOOSE_TOOLCALL_FILE_CREATED_V1"
           python3 - <<'PY'
-          import hashlib
+          import hashlib, os
           from pathlib import Path
-          p=Path(" .goose-toolcall-proof.txt".strip())
+          p=Path(os.environ["CLEAN_WORKSPACE"])/".goose-toolcall-proof.txt"
           data=p.read_bytes()
           assert data == b"GOOSE_TOOLCALL_FILE_CREATED_V1\n"
           print("HOST_INDEPENDENT_FILE_CHECK: PASS")
