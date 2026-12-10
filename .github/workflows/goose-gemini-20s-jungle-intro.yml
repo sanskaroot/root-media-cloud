@@ -1,4 +1,4 @@
-name: Goose + Gemini — 20s SANSKAROOT KIDS Topic Video
+name: Goose + NVIDIA — 20s SANSKAROOT KIDS Topic Video
 
 on:
   workflow_dispatch:
@@ -7,8 +7,8 @@ on:
         description: "Optional bounded video topic for a manual test"
         required: false
         type: string
-      allow_gemini_call:
-        description: "Explicitly authorize one provider-backed run after quota recovery"
+      allow_nvidia_call:
+        description: "Explicitly authorize one bounded NVIDIA provider-backed run"
         required: true
         default: false
         type: boolean
@@ -25,12 +25,14 @@ on:
       - ".github/scripts/test_issue_video_request.py"
       - ".github/scripts/test_goose_jungle_mcp.py"
       - ".github/scripts/test_workflow_safety.py"
+      - "scripts/nvidia_openai_proxy.py"
+      - "scripts/test_nvidia_openai_proxy.py"
       - ".github/workflows/goose-gemini-20s-jungle-intro.yml"
 
 permissions: {}
 
 concurrency:
-  group: goose-gemini-jungle-intro-${{ github.event.issue.number || github.run_id }}
+  group: goose-nvidia-jungle-intro-${{ github.event.issue.number || github.run_id }}
   cancel-in-progress: false
 
 jobs:
@@ -48,8 +50,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m py_compile .github/scripts/goose_jungle_mcp.py .github/scripts/issue_video_request.py
+          python3 -m py_compile .github/scripts/goose_jungle_mcp.py .github/scripts/issue_video_request.py scripts/nvidia_openai_proxy.py
           python3 -m unittest discover -s .github/scripts -p 'test_*.py'
+          python3 -m unittest discover -s scripts -p 'test_*.py' -v
           python3 - <<'PY'
           import ast
           from pathlib import Path
@@ -101,11 +104,11 @@ jobs:
   goose-render:
     needs: issue-guard
     # Issue events validate/queue requests only. Provider execution requires a
-    # deliberate manual dispatch with allow_gemini_call=true.
+    # deliberate manual dispatch with allow_nvidia_call=true.
     if: >-
       always() &&
       github.event_name == 'workflow_dispatch' &&
-      inputs.allow_gemini_call == true
+      inputs.allow_nvidia_call == true
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     permissions:
@@ -159,14 +162,6 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           "$HOME/.local/bin/goose" --version
 
-      - name: Install pinned LiteLLM gateway
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 -m venv "$RUNNER_TEMP/litellm-venv"
-          "$RUNNER_TEMP/litellm-venv/bin/pip" install --disable-pip-version-check --no-cache-dir "litellm[proxy]==1.113.0"
-          "$RUNNER_TEMP/litellm-venv/bin/litellm" --version
-
       - name: Prepare isolated network-disabled MCP container
         shell: bash
         run: |
@@ -190,89 +185,97 @@ jobs:
           sys.exit(bool(found))
           PY
 
-      # No standalone Gemini smoke-test call here: it consumes quota without
-      # proving Goose scene authoring. The only provider calls occur inside Goose.
-
-      - name: Start loopback-only LiteLLM with Gemini credential
+      # No extra provider smoke request: historical native NVIDIA tool-call
+      # evidence exists; this run must prove the real Goose -> MCP -> scene path.
+      - name: Start loopback-only NVIDIA quota gateway
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
         shell: bash
         run: |
           set -euo pipefail
-          test -n "${GEMINI_API_KEY:-}"
-          CONFIG="$RUNNER_TEMP/litellm-jungle.yaml"
-          MASTER_KEY="$(python3 -c 'import secrets; print("sk-"+secrets.token_urlsafe(32))')"
-          cat > "$CONFIG" <<'YAML'
-          model_list:
-            - model_name: goose-jungle
-              litellm_params:
-                model: gemini/gemini-3-flash-preview
-                api_key: os.environ/GEMINI_API_KEY
-                num_retries: 0
-                timeout: 45
-          general_settings:
-            master_key: os.environ/LITELLM_MASTER_KEY
-          litellm_settings:
-            set_verbose: false
-            turn_off_message_logging: true
-          YAML
-          nohup env -i PATH="$RUNNER_TEMP/litellm-venv/bin:/usr/local/bin:/usr/bin:/bin" HOME="$RUNNER_TEMP" GEMINI_API_KEY="$GEMINI_API_KEY" LITELLM_MASTER_KEY="$MASTER_KEY" "$RUNNER_TEMP/litellm-venv/bin/litellm" --config "$CONFIG" --host 127.0.0.1 --port 4000 > "$RUNNER_TEMP/litellm-jungle.log" 2>&1 < /dev/null &
-          echo "$!" > "$RUNNER_TEMP/litellm-jungle.pid"
-          printf 'LITELLM_MASTER_KEY=%s\n' "$MASTER_KEY" >> "$GITHUB_ENV"
-          echo "GEMINI_RETRY_POLICY: provider retries disabled"
-          for _ in $(seq 1 60); do
-            if curl --fail --silent http://127.0.0.1:4000/health/liveliness >/dev/null; then echo "LITELLM_LOOPBACK_READY"; exit 0; fi
+          test -n "${NVIDIA_API_KEY:-}"
+          MASTER_KEY="$(python3 -c 'import secrets; print("gw-"+secrets.token_urlsafe(32))')"
+          echo "::add-mask::$MASTER_KEY"
+          printf 'LOCAL_GATEWAY_KEY=%s\n' "$MASTER_KEY" >> "$GITHUB_ENV"
+          printf 'NVIDIA_MODEL=nvidia/nemotron-3-nano-omni-30b-a3b-reasoning\n' >> "$GITHUB_ENV"
+          nohup env -i PATH="/usr/local/bin:/usr/bin:/bin" HOME="$RUNNER_TEMP" \
+            NVIDIA_API_KEY="$NVIDIA_API_KEY" LOCAL_GATEWAY_KEY="$MASTER_KEY" \
+            NVIDIA_MAX_REQUESTS_PER_RUN=6 NVIDIA_MAX_OUTPUT_TOKENS_PER_REQUEST=2048 \
+            NVIDIA_UPSTREAM_TIMEOUT_SECONDS=75 \
+            python3 "$GITHUB_WORKSPACE/scripts/nvidia_openai_proxy.py" \
+            > "$RUNNER_TEMP/nvidia-proxy.log" 2>&1 < /dev/null &
+          echo "$!" > "$RUNNER_TEMP/nvidia-proxy.pid"
+          echo "NVIDIA_PER_RUN_REQUEST_CAP=6"
+          echo "NVIDIA_MAX_OUTPUT_TOKENS_PER_REQUEST=2048"
+          echo "NVIDIA_PROVIDER_RETRIES=0"
+          for _ in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4000/health >/dev/null; then
+              echo "NVIDIA_LOOPBACK_GATEWAY_READY"
+              exit 0
+            fi
             sleep 1
           done
-          echo "LITELLM_STARTUP_FAILED"; exit 1
+          echo "NVIDIA_LOOPBACK_GATEWAY_START_FAILED"
+          exit 1
 
-      - name: Run Goose original jungle scene-authoring task
+      - name: Run Goose bounded NVIDIA scene-authoring task
         shell: bash
         run: |
           set -euo pipefail
-          GOOSE_HOME="$RUNNER_TEMP/goose-jungle-home"
+          GOOSE_HOME="$RUNNER_TEMP/goose-nvidia-home"
           mkdir -p "$GOOSE_HOME/.config/goose/custom_providers"
-          cat > "$GOOSE_HOME/.config/goose/custom_providers/litellm_local.json" <<'JSON'
-          {"name":"litellm_local","engine":"openai","display_name":"Gemini via loopback LiteLLM","api_key_env":"GOOSE_LLM_API_KEY","base_url":"http://127.0.0.1:4000/v1/chat/completions","models":[{"name":"goose-jungle","context_limit":65536,"max_tokens":1800}],"supports_streaming":false,"requires_auth":true}
+          cat > "$GOOSE_HOME/.config/goose/custom_providers/nvidia_local.json" <<'JSON'
+          {"name":"nvidia_local","engine":"openai","display_name":"NVIDIA via loopback quota gateway","api_key_env":"GOOSE_LLM_API_KEY","base_url":"http://127.0.0.1:4000/v1/chat/completions","models":[{"name":"goose-nvidia","context_limit":262144,"max_tokens":2048}],"supports_streaming":false,"requires_auth":true}
           JSON
-          OUTPUT="$RUNNER_TEMP/goose-jungle-output.json"
+          OUTPUT="$RUNNER_TEMP/goose-nvidia-output.json"
           set +e
-          timeout 300s env -i PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin" HOME="$GOOSE_HOME" GOOSE_LLM_API_KEY="$LITELLM_MASTER_KEY" GOOSE_TELEMETRY_ENABLED=false GOOSE_DISABLE_KEYRING=true GOOSE_MAX_TURNS=3 GOOSE_MAX_TOKENS=1800 GOOSE_RECIPE_PATH="$GITHUB_WORKSPACE/.github/goose/jungle-intro-pilot.yaml" GOOSE_CONTAINER_ID="$CONTAINER_ID" GOOSE_BIN="$HOME/.local/bin/goose" python3 -c 'import os,sys; bad={"GEMINI_API_KEY","GITHUB_TOKEN","GH_TOKEN","LITELLM_MASTER_KEY"}.intersection(os.environ); print("GOOSE_PROCESS_CREDENTIAL_ISOLATION:", "FAIL" if bad else "PASS", file=sys.stderr, flush=True); sys.exit(1) if bad else None; exe=os.environ["GOOSE_BIN"]; args=[exe,"run","--recipe",os.environ["GOOSE_RECIPE_PATH"],"--provider","litellm_local","--model","goose-jungle","--container",os.environ["GOOSE_CONTAINER_ID"],"--no-session","--max-turns","3","--max-tool-repetitions","1","--output-format","json"]; os.execve(exe,args,os.environ)' > "$OUTPUT" 2>&1
+          timeout 300s env -i PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin" HOME="$GOOSE_HOME" \
+            GOOSE_LLM_API_KEY="$LOCAL_GATEWAY_KEY" GOOSE_TELEMETRY_ENABLED=false \
+            GOOSE_DISABLE_KEYRING=true GOOSE_MAX_TURNS=4 GOOSE_MAX_TOKENS=2048 \
+            GOOSE_RECIPE_PATH="$GITHUB_WORKSPACE/.github/goose/jungle-intro-pilot.yaml" \
+            GOOSE_CONTAINER_ID="$CONTAINER_ID" GOOSE_BIN="$HOME/.local/bin/goose" \
+            python3 -c 'import os,sys; bad={"NVIDIA_API_KEY","GEMINI_API_KEY","GITHUB_TOKEN","GH_TOKEN","LOCAL_GATEWAY_KEY"}.intersection(os.environ); print("GOOSE_PROCESS_CREDENTIAL_ISOLATION:", "FAIL" if bad else "PASS", file=sys.stderr, flush=True); sys.exit(1) if bad else None; exe=os.environ["GOOSE_BIN"]; args=[exe,"run","--recipe",os.environ["GOOSE_RECIPE_PATH"],"--provider","nvidia_local","--model","goose-nvidia","--container",os.environ["GOOSE_CONTAINER_ID"],"--no-session","--max-turns","4","--max-tool-repetitions","1","--output-format","json"]; os.execve(exe,args,os.environ)' > "$OUTPUT" 2>&1
           GOOSE_EXIT=$?
           set -e
           MARKER=false
           if grep -Fq 'GOOSE_JUNGLE_INTRO_COMPLETE' "$OUTPUT" && [ -s "$CLEAN_WORKSPACE/motion-graphics/hyperframes-pilot/jungle-intro/index.html" ]; then MARKER=true; fi
           printf 'GOOSE_EXIT_CODE=%s\n' "$GOOSE_EXIT"
-          echo "GOOSE_TURN_LIMIT=3"
+          echo "GOOSE_TURN_LIMIT=4"
           echo "GOOSE_TOOL_REPETITION_LIMIT=1"
           printf 'GOOSE_SCENE_FILE_CREATED=%s\n' "$MARKER"
-          python3 - "$OUTPUT" "$RUNNER_TEMP/litellm-jungle.log" <<'PY'
-          import pathlib,re,sys
+          python3 - "$OUTPUT" <<'PY'
+          import pathlib,sys
           data=pathlib.Path(sys.argv[1]).read_bytes()
           text=data.decode("utf-8",errors="ignore").lower()
-          gateway=pathlib.Path(sys.argv[2]).read_text(errors="ignore") if pathlib.Path(sys.argv[2]).exists() else ""
-          # Count request-start log records only; never emit log contents or payloads.
-          request_count=len(re.findall(r"(?:POST|post)\s+/v1/chat/completions",gateway))
-          rate_count=len(re.findall(r"(?i)(?:429|rate.?limit|resource_exhausted)",text+"\n"+gateway))
-          print("GEMINI_REQUEST_COUNT_FROM_GATEWAY_LOG:",request_count)
-          print("GEMINI_RATE_LIMIT_EVENT_COUNT:",rate_count)
           print("GOOSE_OUTPUT_BYTES:",len(data))
           print("GOOSE_READ_TASK_SEEN:","read_task" in text)
+          print("GOOSE_READ_REFERENCE_SEEN:","read_reference" in text)
           print("GOOSE_WRITE_SCENE_SEEN:","write_scene_source" in text)
           print("GOOSE_VALIDATE_SCENE_SEEN:","validate_scene_source" in text)
           print("GOOSE_COMPLETION_MARKER_SEEN:","goose_jungle_intro_complete" in text)
-          if any(x in text for x in ("429","rate limit","resource_exhausted")): category="provider_rate_limit"
-          elif "tool" in text and any(x in text for x in ("error","failed","invalid")): category="tool_call_not_completed"
-          elif any(x in text for x in ("error","exception","failed")): category="goose_or_gateway_error"
-          elif not data: category="empty_goose_output"
-          else: category="assistant_finished_without_expected_tools"
-          print("GOOSE_SAFE_FAILURE_CATEGORY:",category)
+          PY
+          curl --fail --silent http://127.0.0.1:4000/__status > "$RUNNER_TEMP/nvidia-status.json" || printf '{}\n' > "$RUNNER_TEMP/nvidia-status.json"
+          python3 - "$RUNNER_TEMP/nvidia-status.json" <<'PY'
+          import json,sys
+          try: d=json.load(open(sys.argv[1],encoding="utf-8"))
+          except Exception: d={}
+          keys=("provider","model","requests_total","requests_success","requests_failed","local_rejected_count","http_status_counts","http_429_count","http_402_count","usage_total_tokens","last_upstream_status","last_error_category","last_error_code","last_error_type","last_error_message","retry_after","rate_limit_headers","budget_exhausted","blocked")
+          print("NVIDIA_RUN_QUOTA_STATUS:",json.dumps({k:d.get(k,"UNKNOWN") for k in keys},sort_keys=True))
           PY
           if [ "$GOOSE_EXIT" -ne 0 ] || [ "$MARKER" != true ]; then
-            echo "GOOSE_JUNGLE_SCENE_AUTHORING: FAIL"
+            echo "GOOSE_NVIDIA_SCENE_AUTHORING: FAIL"
             exit 1
           fi
-          echo "GOOSE_JUNGLE_SCENE_AUTHORING: PASS"
+          echo "GOOSE_NVIDIA_SCENE_AUTHORING: PASS"
+
+      - name: Upload sanitized NVIDIA quota diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: NVIDIA-Quota-Status-${{ github.run_id }}
+          path: ${{ runner.temp }}/nvidia-status.json
+          if-no-files-found: ignore
+          retention-days: 3
 
       - name: Independently validate and stage Goose-authored HTML
         shell: bash
@@ -396,4 +399,4 @@ jobs:
         shell: bash
         run: |
           if [ -n "${CONTAINER_ID:-}" ]; then docker rm -f "$CONTAINER_ID" >/dev/null 2>&1 || true; fi
-          if [ -f "$RUNNER_TEMP/litellm-jungle.pid" ]; then kill "$(cat "$RUNNER_TEMP/litellm-jungle.pid")" 2>/dev/null || true; fi
+          if [ -f "$RUNNER_TEMP/nvidia-proxy.pid" ]; then kill "$(cat "$RUNNER_TEMP/nvidia-proxy.pid")" 2>/dev/null || true; fi
