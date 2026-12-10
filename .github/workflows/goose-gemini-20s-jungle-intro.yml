@@ -7,6 +7,11 @@ on:
         description: "Optional bounded video topic for a manual test"
         required: false
         type: string
+      allow_gemini_call:
+        description: "Explicitly authorize one provider-backed run after quota recovery"
+        required: true
+        default: false
+        type: boolean
   issues:
     types: [labeled]
   pull_request:
@@ -93,10 +98,11 @@ jobs:
 
   goose-render:
     needs: issue-guard
+    # Issue events validate/queue requests only. Provider execution requires a
+    # deliberate manual dispatch with allow_gemini_call=true.
     if: >-
-      always() &&
-      (github.event_name == 'workflow_dispatch' ||
-       (github.event_name == 'issues' && needs.issue-guard.result == 'success'))
+      github.event_name == 'workflow_dispatch' &&
+      inputs.allow_gemini_call == true
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     permissions:
@@ -181,35 +187,8 @@ jobs:
           sys.exit(bool(found))
           PY
 
-      - name: Verify Gemini native function calling
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 - <<'PY'
-          import json,os,urllib.request,urllib.error
-          key=os.environ.get("GEMINI_API_KEY","")
-          if not key: raise SystemExit("GEMINI_SECRET_MISSING")
-          model="gemini-3-flash-preview"
-          url=f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-          marker="JUNGLE_INTRO_NATIVE_TOOLCALL_V1"
-          payload={"contents":[{"parts":[{"text":f"Call write_marker exactly once with marker {marker}. Do not answer in text."}]}],"tools":[{"functionDeclarations":[{"name":"write_marker","description":"Fixed harmless function-call qualification.","parameters":{"type":"OBJECT","properties":{"marker":{"type":"STRING"}},"required":["marker"]}}]}],"toolConfig":{"functionCallingConfig":{"mode":"ANY"}},"generationConfig":{"maxOutputTokens":512,"temperature":0}}
-          req=urllib.request.Request(url,data=json.dumps(payload).encode(),headers={"x-goog-api-key":key,"Content-Type":"application/json"})
-          try:
-            with urllib.request.urlopen(req,timeout=90) as res:
-              status=res.status; body=json.loads(res.read())
-          except urllib.error.HTTPError as e:
-            print("GEMINI_NATIVE_TOOLCALL_HTTP_STATUS:",e.code)
-            raise SystemExit("GEMINI_NATIVE_TOOLCALL: FAIL")
-          parts=(((body.get("candidates") or [{}])[0].get("content") or {}).get("parts") or [])
-          ok=any((p.get("functionCall") or {}).get("name")=="write_marker" and ((p.get("functionCall") or {}).get("args") or {}).get("marker")==marker for p in parts)
-          print("GEMINI_MODEL:",model)
-          print("GEMINI_NATIVE_TOOLCALL_HTTP_STATUS:",status)
-          print("GEMINI_NATIVE_TOOLCALL_VALID:",ok)
-          if not ok: raise SystemExit("GEMINI_NATIVE_TOOLCALL: FAIL")
-          print("GEMINI_NATIVE_TOOLCALL: PASS")
-          PY
+      # No standalone Gemini smoke-test call here: it consumes quota without
+      # proving Goose scene authoring. The only provider calls occur inside Goose.
 
       - name: Start loopback-only LiteLLM with Gemini credential
         env:
@@ -219,13 +198,15 @@ jobs:
           set -euo pipefail
           test -n "${GEMINI_API_KEY:-}"
           CONFIG="$RUNNER_TEMP/litellm-jungle.yaml"
-          MASTER_KEY="sk-root-media-cloud-jungle-goose-only-20261210"
+          MASTER_KEY="$(python3 -c 'import secrets; print("sk-"+secrets.token_urlsafe(32))')"
           cat > "$CONFIG" <<'YAML'
           model_list:
             - model_name: goose-jungle
               litellm_params:
                 model: gemini/gemini-3-flash-preview
                 api_key: os.environ/GEMINI_API_KEY
+                num_retries: 0
+                timeout: 45
           general_settings:
             master_key: os.environ/LITELLM_MASTER_KEY
           litellm_settings:
@@ -235,6 +216,7 @@ jobs:
           nohup env -i PATH="$RUNNER_TEMP/litellm-venv/bin:/usr/local/bin:/usr/bin:/bin" HOME="$RUNNER_TEMP" GEMINI_API_KEY="$GEMINI_API_KEY" LITELLM_MASTER_KEY="$MASTER_KEY" "$RUNNER_TEMP/litellm-venv/bin/litellm" --config "$CONFIG" --host 127.0.0.1 --port 4000 > "$RUNNER_TEMP/litellm-jungle.log" 2>&1 < /dev/null &
           echo "$!" > "$RUNNER_TEMP/litellm-jungle.pid"
           printf 'LITELLM_MASTER_KEY=%s\n' "$MASTER_KEY" >> "$GITHUB_ENV"
+          echo "GEMINI_RETRY_POLICY: provider retries disabled"
           for _ in $(seq 1 60); do
             if curl --fail --silent http://127.0.0.1:4000/health/liveliness >/dev/null; then echo "LITELLM_LOOPBACK_READY"; exit 0; fi
             sleep 1
@@ -252,17 +234,25 @@ jobs:
           JSON
           OUTPUT="$RUNNER_TEMP/goose-jungle-output.json"
           set +e
-          timeout 300s env -i PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin" HOME="$GOOSE_HOME" GOOSE_LLM_API_KEY="$LITELLM_MASTER_KEY" GOOSE_TELEMETRY_ENABLED=false GOOSE_DISABLE_KEYRING=true GOOSE_MAX_TURNS=6 GOOSE_MAX_TOKENS=1800 GOOSE_RECIPE_PATH="$GITHUB_WORKSPACE/.github/goose/jungle-intro-pilot.yaml" GOOSE_CONTAINER_ID="$CONTAINER_ID" GOOSE_BIN="$HOME/.local/bin/goose" python3 -c 'import os,sys; bad={"GEMINI_API_KEY","GITHUB_TOKEN","GH_TOKEN","LITELLM_MASTER_KEY"}.intersection(os.environ); print("GOOSE_PROCESS_CREDENTIAL_ISOLATION:", "FAIL" if bad else "PASS", file=sys.stderr, flush=True); sys.exit(1) if bad else None; exe=os.environ["GOOSE_BIN"]; args=[exe,"run","--recipe",os.environ["GOOSE_RECIPE_PATH"],"--provider","litellm_local","--model","goose-jungle","--container",os.environ["GOOSE_CONTAINER_ID"],"--no-session","--max-turns","6","--max-tool-repetitions","2","--output-format","json"]; os.execve(exe,args,os.environ)' > "$OUTPUT" 2>&1
+          timeout 300s env -i PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin" HOME="$GOOSE_HOME" GOOSE_LLM_API_KEY="$LITELLM_MASTER_KEY" GOOSE_TELEMETRY_ENABLED=false GOOSE_DISABLE_KEYRING=true GOOSE_MAX_TURNS=3 GOOSE_MAX_TOKENS=1800 GOOSE_RECIPE_PATH="$GITHUB_WORKSPACE/.github/goose/jungle-intro-pilot.yaml" GOOSE_CONTAINER_ID="$CONTAINER_ID" GOOSE_BIN="$HOME/.local/bin/goose" python3 -c 'import os,sys; bad={"GEMINI_API_KEY","GITHUB_TOKEN","GH_TOKEN","LITELLM_MASTER_KEY"}.intersection(os.environ); print("GOOSE_PROCESS_CREDENTIAL_ISOLATION:", "FAIL" if bad else "PASS", file=sys.stderr, flush=True); sys.exit(1) if bad else None; exe=os.environ["GOOSE_BIN"]; args=[exe,"run","--recipe",os.environ["GOOSE_RECIPE_PATH"],"--provider","litellm_local","--model","goose-jungle","--container",os.environ["GOOSE_CONTAINER_ID"],"--no-session","--max-turns","3","--max-tool-repetitions","1","--output-format","json"]; os.execve(exe,args,os.environ)' > "$OUTPUT" 2>&1
           GOOSE_EXIT=$?
           set -e
           MARKER=false
           if grep -Fq 'GOOSE_JUNGLE_INTRO_COMPLETE' "$OUTPUT" && [ -s "$CLEAN_WORKSPACE/motion-graphics/hyperframes-pilot/jungle-intro/index.html" ]; then MARKER=true; fi
           printf 'GOOSE_EXIT_CODE=%s\n' "$GOOSE_EXIT"
+          echo "GOOSE_TURN_LIMIT=3"
+          echo "GOOSE_TOOL_REPETITION_LIMIT=1"
           printf 'GOOSE_SCENE_FILE_CREATED=%s\n' "$MARKER"
-          python3 - "$OUTPUT" <<'PY'
-          import pathlib,sys
+          python3 - "$OUTPUT" "$RUNNER_TEMP/litellm-jungle.log" <<'PY'
+          import pathlib,re,sys
           data=pathlib.Path(sys.argv[1]).read_bytes()
           text=data.decode("utf-8",errors="ignore").lower()
+          gateway=pathlib.Path(sys.argv[2]).read_text(errors="ignore") if pathlib.Path(sys.argv[2]).exists() else ""
+          # Count request-start log records only; never emit log contents or payloads.
+          request_count=len(re.findall(r"(?:POST|post)\\s+/v1/chat/completions",gateway))
+          rate_count=len(re.findall(r"(?i)(?:429|rate.?limit|resource_exhausted)",text+"\\n"+gateway))
+          print("GEMINI_REQUEST_COUNT_FROM_GATEWAY_LOG:",request_count)
+          print("GEMINI_RATE_LIMIT_EVENT_COUNT:",rate_count)
           print("GOOSE_OUTPUT_BYTES:",len(data))
           print("GOOSE_READ_TASK_SEEN:","read_task" in text)
           print("GOOSE_WRITE_SCENE_SEEN:","write_scene_source" in text)
