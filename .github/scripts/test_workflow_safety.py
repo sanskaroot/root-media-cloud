@@ -2,7 +2,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-WORKFLOW = ROOT / ".github/workflows/goose-gemini-20s-jungle-intro.yml"
+WORKFLOW = ROOT / ".github/workflows/sanskaroot-kids-20s-video.yml"
 
 class WorkflowProviderRemovalTests(unittest.TestCase):
     @classmethod
