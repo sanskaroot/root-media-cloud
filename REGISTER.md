@@ -1806,3 +1806,16 @@ REGISTERED / GOOSE_RUN_ID / GOOSE_TASK_OUTPUT / IMPLEMENTED / TEST EVIDENCE / AC
 - Correct the recipe prose to use the exact model-facing namespaced identifiers for all four tools. The fixed MCP server tool names remain raw internally.
 - Re-dispatch the already registered retry #4 once after the exact-name test and PR preflight pass. This does not authorize any additional model attempt beyond retry #4.
 
+
+
+### Gemini + NVIDIA free-provider integration — 2026-12-10
+- User confirmed that `GEMINI_API_KEY` and `NVIDIA_API_KEY` were added to this repository's GitHub Actions Secrets. Secret values must never be read, printed, copied into files, passed into Goose, or exposed in logs.
+- Objective: safely test Gemini AI Studio and NVIDIA hosted API endpoints as separate selectable providers for the existing bounded Goose vertical-slice task, before considering any OpenRouter purchase.
+- Register-first scope on the existing feature branch and PR #63: extend the trusted host-side loopback credential proxy to support explicit provider selection (Groq, Gemini, NVIDIA); Goose continues to receive only the fixed dummy bearer token and loopback endpoint. Credentials remain host-process-only.
+- Use official OpenAI-compatible API endpoints only after verifying current model IDs and request compatibility. Gemini: `https://generativelanguage.googleapis.com/v1beta/openai/`; NVIDIA: `https://integrate.api.nvidia.com/v1`. Do not assume identical tool-call behavior; test each provider independently.
+- Add manual workflow input for one provider per run; require the selected provider's secret, use a fixed allowlisted model ID, bounded request size/time/turns, and redacted error handling. No automatic provider retries/fan-out until separate tests prove safe and correct. No automatic paid-model fallback.
+- Run the existing secret-free preflight first. Then perform at most one explicitly bounded real Goose task per provider, only after the workflow change and provider-specific tests pass. A provider test must demonstrate Goose MCP tool discovery, task/reference reads, one fixed scene write, and deterministic validation. The trusted runner may render/QC only after Goose source validation passes.
+- Tests must use fake local upstreams; no real API calls in unit tests. Add checks for provider-to-host/model mapping, credential isolation, dummy-token auth, invalid provider/model rejection, response passthrough, and redaction. Keep secrets out of the isolated Goose container and all artifacts.
+- Exclusions: no OpenRouter purchase, no paid billing, no auto-recharge, no new credentials, no third-party proxy, no public publishing/deployment, no private repo access, no main push/merge, no branch deletion/reset/force-push.
+- Acceptance: exact-head PR preflight passes; each provider is separately proven by a real bounded Goose tool-call run; actual render/QC is reported separately. Mark PARTIAL/BLOCKED for any untested provider; do not infer API access from secret presence.
+- Rollback: revert only the feature-branch provider integration commit(s) or close PR #63; preserve existing Groq path and all accepted work.
