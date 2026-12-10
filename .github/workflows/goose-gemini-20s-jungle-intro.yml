@@ -384,6 +384,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          if ! gh api "repos/$GITHUB_REPOSITORY/labels/video-complete" >/dev/null 2>&1; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/labels" \
+              -f name='video-complete' -f color='0e8a16' \
+              -f description='Goose video render and QC completed' >/dev/null
+          fi
           gh api --method POST "repos/$GITHUB_REPOSITORY/issues/$ISSUE_NUMBER/labels" \
             -f 'labels[]=video-complete' >/dev/null
 
