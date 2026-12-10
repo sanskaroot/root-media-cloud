@@ -108,9 +108,14 @@ def validate_package(package: dict[str, Any]) -> list[str]:
     if plan["rights_declaration"]["all_referenced_assets_rights_cleared"] is not True:
         errors.append("scene plan asset rights declaration is not cleared")
 
-    for field in ("script", "scene_plan", "asset_manifest"):
-        if task[f"{field}_ref"] != refs[field]:
-            errors.append(f"render_task {field}_ref does not match document_refs.{field}")
+    task_ref_fields = {
+        "script": "source_script_ref",
+        "scene_plan": "scene_plan_ref",
+        "asset_manifest": "asset_manifest_ref",
+    }
+    for field, task_field in task_ref_fields.items():
+        if task[task_field] != refs[field]:
+            errors.append(f"render_task {task_field} does not match document_refs.{field}")
     if task["asset_manifest_ref"] != manifest["manifest_id"]:
         errors.append("render_task asset_manifest_ref does not match asset manifest ID")
     if plan["source_script_version"] != script["schema_version"]:
