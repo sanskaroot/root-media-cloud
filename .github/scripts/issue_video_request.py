@@ -23,7 +23,7 @@ def validate_topic(topic: str) -> str:
         raise ValueError("topic must be 3–100 characters")
     for char in value:
         category = unicodedata.category(char)
-        if not (category.startswith("L") or category.startswith("N") or char in ALLOWED_PUNCTUATION):
+        if not (category.startswith(("L", "N", "M")) or char in ALLOWED_PUNCTUATION):
             raise ValueError("topic contains unsupported characters")
     if not any(unicodedata.category(c).startswith("L") for c in value):
         raise ValueError("topic must contain letters")
