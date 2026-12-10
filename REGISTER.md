@@ -1781,3 +1781,10 @@ REGISTERED / GOOSE_RUN_ID / GOOSE_TASK_OUTPUT / IMPLEMENTED / TEST EVIDENCE / AC
 - This is one run only; no automatic retries or repeated marker commits. PR events remain test-only.
 - Acceptance remains: Goose writes and validates the fixed source, then trusted HyperFrames/FFmpeg/ffprobe steps produce a real 10-second MP4 and fail-closed QC. If Groq still rate-limits, stop and report BLOCKED; do not upgrade or add billing.
 
+### MCP tool-discovery remediation and one-time retry #3 — 2026-12-10
+- Goose Run #13 (`48449792397`) passed MCP Python tests, pinned Goose installation, isolated-container checks and proxy startup, but failed before any tool execution.
+- Exact error: `attempted to call tool 'read_task' which was not in request.tools`. No source write or render occurred.
+- Working hypothesis: Goose's provider adapter omitted zero-argument MCP tools from the model's advertised tool list. Convert `read_task` and `validate_scene_source` to require a fixed, non-user-selectable `task_id` enum/constant argument; validate it exactly server-side. Keep all paths fixed and preserve the same four-tool allowlist.
+- Authorize one additional bounded attempt after this fix, using only `.github/goose/dispatch-vertical-slice-retry-03.once` on this feature branch and commit subject `[GOOSE-VERTICAL-SLICE-RETRY-03]`. No other retry is authorized by this entry.
+- If the same tool-discovery failure persists, stop; do not add shell, developer tools, arbitrary filesystem access, or GitHub credentials.
+
