@@ -35,6 +35,8 @@ STATS = {
     "retry_after": None,
     "rate_limit_headers": {},
     "budget_exhausted": False,
+    "blocked": False,
+    "local_rejected_count": 0,
 }
 RATE_HEADER_RE = re.compile(r"^(?:x-ratelimit-(?:limit|remaining|reset)-(?:requests|tokens)|ratelimit-(?:limit|remaining|reset)|retry-after)$", re.I)
 
@@ -156,8 +158,13 @@ class Handler(BaseHTTPRequestHandler):
         payload["max_tokens"] = max(1, min(requested_tokens, MAX_OUTPUT_TOKENS))
         payload["stream"] = False
         with LOCK:
+            if STATS["blocked"]:
+                STATS["local_rejected_count"] += 1
+                self._send(429, b'{"error":{"type":"local_guard","code":"provider_failure_latched","message":"provider calls stopped after first upstream failure"}}')
+                return
             if STATS["requests_total"] >= MAX_REQUESTS:
                 STATS["budget_exhausted"] = True
+                STATS["local_rejected_count"] += 1
                 self._send(429, b'{"error":{"type":"local_budget","code":"run_request_cap","message":"per-run request budget exhausted"}}')
                 return
             STATS["requests_total"] += 1
@@ -209,6 +216,7 @@ class Handler(BaseHTTPRequestHandler):
                 STATS["last_error_message"] = None
             else:
                 STATS["requests_failed"] += 1
+                STATS["blocked"] = True
                 STATS["last_error_category"] = category
                 STATS["last_error_code"] = code
                 STATS["last_error_type"] = err_type
