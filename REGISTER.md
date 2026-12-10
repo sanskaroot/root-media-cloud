@@ -1694,3 +1694,9 @@ Priorities:
 - Acceptance: exact-head PR preflight passes all prior schema suites, new consumer tests, restricted MCP/Node tests, credential placement, secret-free scan and actionlint. Merge only after exact-head success.
 - Rollback: close PR; main remains unchanged.
 - Status: REGISTERED / IMPLEMENTATION NOT STARTED.
+
+- Implementation: added `scripts/validate_production_package.py` with local-only Draft 2020-12 validation and cross-document checks for approvals, channel/language/audience/duration alignment, document refs, scene/shot sequencing and duration reconciliation, approved/rights-verified asset resolution, render profile/one-worker consistency, and QC false-PASS contradictions. It does not fetch or resolve opaque refs, invoke a renderer, run shell commands, or access external services.
+- Added `tests/test_production_package_validator.py` with 20 synthetic package tests covering valid package, approvals, mismatched refs, duplicate/missing/unapproved assets, ordering/duration, profile/worker constraints, QC contradictions, and URL/path-like refs.
+- Updated only the existing secret-free PR preflight to compile and run this validator suite; reused pinned `jsonschema==4.23.0`. No new dependency or secret.
+- Implementation commits: validator `1a3a3a70c2da0c55a3ec067bc38afa6efcd8fb7b`; tests `d75e5f97bbdc34e748f17b435daf2dd7cf95120c`; preflight `3cf4a5e770c6060a36c03a67c4afa1fcf1570110`.
+- Status: REGISTERED FIRST / IMPLEMENTED / EXACT-HEAD PREFLIGHT PENDING / NOT MERGED. No actual video render or media QC is claimed.
