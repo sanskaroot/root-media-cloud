@@ -27,6 +27,7 @@ STATS = {
     "http_429_count": 0,
     "http_402_count": 0,
     "usage_total_tokens": 0,
+    "usage_reported": False,
     "last_upstream_status": None,
     "last_error_category": None,
     "last_error_code": None,
@@ -195,9 +196,16 @@ class Handler(BaseHTTPRequestHandler):
         usage = 0
         try:
             decoded = json.loads(response_body.decode("utf-8", errors="replace"))
-            usage = int(((decoded.get("usage") or {}).get("total_tokens")) or 0) if isinstance(decoded, dict) else 0
+            usage_obj = decoded.get("usage") if isinstance(decoded, dict) else None
+            if isinstance(usage_obj, dict) and usage_obj.get("total_tokens") is not None:
+                usage = int(usage_obj["total_tokens"])
+                usage_reported = True
+            else:
+                usage = 0
+                usage_reported = False
         except (ValueError, TypeError):
-            pass
+            usage = 0
+            usage_reported = False
         category = classify_status(status)
         code, err_type, message = (None, None, None)
         if status >= 400:
@@ -205,6 +213,7 @@ class Handler(BaseHTTPRequestHandler):
         with LOCK:
             STATS["http_status_counts"][str(status)] = STATS["http_status_counts"].get(str(status), 0) + 1
             STATS["usage_total_tokens"] += max(0, usage)
+            STATS["usage_reported"] = STATS["usage_reported"] or usage_reported
             STATS["last_upstream_status"] = status
             STATS["rate_limit_headers"] = rate_headers
             STATS["retry_after"] = rate_headers.get("retry-after")
