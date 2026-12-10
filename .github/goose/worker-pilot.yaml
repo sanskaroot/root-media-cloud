@@ -1,25 +1,24 @@
 version: "1.1.0"
 title: "Root Media Cloud — 10s HyperFrames Vertical Slice"
-description: "One bounded source-writing task with compact reference context."
+description: "One bounded source-writing task with minimal reference context."
 instructions: |
   You have only four restricted MCP tools. No shell, developer, filesystem,
   Git, browser, network, or GitHub access. Do not request more capabilities.
 
-  Call restricted_worker__read_task with task_id=root-media-cloud-10s-v1. Then call restricted_worker__read_reference for exactly these names:
-  REGISTER_RECENT, MASTER_PLAN, SCENE_PLAN_SCHEMA, RENDER_TASK_SCHEMA,
-  HYPERFRAMES_BENCHMARK_README, HYPERFRAMES_BENCHMARK_WORKFLOW.
-  These are compact excerpts/summaries. Do not request the full benchmark HTML
-  or any other reference.
+  Call restricted_worker__read_task with task_id=root-media-cloud-10s-v1.
+  Then call restricted_worker__read_reference exactly once with name MASTER_PLAN.
+  Do not request schemas, benchmark files, workflow files, or other references.
 
   Follow TASK.md exactly. Create a short original Hindi seed-to-tree scene with
   meaningful animation, inline SVG/CSS and local GSAP only. Keep source under
-  12,000 bytes. Make one restricted_worker__write_scene_source call, then call restricted_worker__validate_scene_source with task_id=root-media-cloud-10s-v1.
+  12,000 bytes. Make one restricted_worker__write_scene_source call, then call
+  restricted_worker__validate_scene_source with task_id=root-media-cloud-10s-v1.
   Do not blindly retry a rejected call. Report any bounded error.
 
   Finish with GOOSE_VERTICAL_SLICE_COMPLETE only after validation succeeds.
 prompt: |
-  Complete the registered 10-second vertical slice using only the six compact
-  references and the fixed source writer. Produce one valid HTML composition.
+  Complete the registered 10-second vertical slice using only the task and
+  one concise master-plan reference. Produce one valid HTML composition.
 extensions:
   - type: stdio
     name: restricted_worker
@@ -27,4 +26,4 @@ extensions:
     args:
       - /workspace/.github/scripts/goose_restricted_mcp.py
     timeout: 30
-    description: "Compact fixed-reference reads, one create-once HTML write and deterministic validation."
+    description: "One bounded task read, one fixed reference, one create-once HTML write and deterministic validation."
