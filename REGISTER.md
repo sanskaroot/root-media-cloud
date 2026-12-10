@@ -1680,3 +1680,17 @@ Priorities:
 - Runtime requirements not claimed as schema guarantees: validate cross-document refs against approved script/scene/asset records; ensure task approval is actually authorized; probe actual rendered bytes with ffprobe; compute hash from the artifact; reconcile QC status with check outcomes. Schema-valid QC JSON alone does not prove the video passed.
 - Commits: register-first `37ff29e822e68fa06391cd4b1b5cc2363405b28f`; render schema `0ab17d9a1b98cd282f52501317ab1649486eee95`; QC schema `c77f45aee86ee2b38c1ec5aaecb16b648e0ea3d8`; tests `0ba7019f7946f8d23378775fc224fa2706f314e8`; workflow `78f9b0bf3526f2c304d474cc6f5a8c16d45f872e`.
 - Status: REGISTERED / IMPLEMENTED / EXACT-BRANCH PREFLIGHT PENDING / NOT MERGED.
+
+
+## 2026-12-10 — Register Production Package Consumer Validator v1
+- Objective: connect the approved Brief → Script → Scene Plan → Asset Manifest → Render Task → QC contracts with deterministic cross-document validation before any renderer can consume a task.
+- Branch: `feat/production-package-consumer-validation-v1`; base: `b16608a64c2b50cf8cf091a520a318aadeff2ab9`.
+- Allowed paths: `scripts/validate_production_package.py`, `tests/test_production_package_validator.py`, `.github/workflows/goose-restricted-worker-preflight-tests.yml`, `REGISTER.md`.
+- Required checks: validate each document against its existing Draft 2020-12 schema; enforce channel and source-reference alignment; ensure ordered/contiguous scene and shot identifiers and duration reconciliation; resolve every referenced asset to a matching approved manifest record/version; reject unapproved brief/script/scene/asset/task states; verify task profile and one-worker constraint; reconcile QC status against check outcomes and critical issues.
+- Inputs are local JSON files supplied by the workflow/test only. No network fetch, URL/path resolution from opaque refs, arbitrary commands, shell execution, media download, asset storage, secrets, or environment injection.
+- Tests: synthetic valid package plus missing/mismatched refs, duplicate IDs, non-contiguous ordering, duration mismatch, unapproved assets/task, QC false-PASS contradictions, unknown schema fields, and path/URL-like opaque reference rejection.
+- Reuse pinned `jsonschema==4.23.0`; no new dependency. Run only in the existing secret-free PR preflight.
+- Exclusions: no FFmpeg/HyperFrames invocation, no real media, no artifact upload, no private data, no publishing/deployment, no paid service, no changes to accepted workflows/benchmarks.
+- Acceptance: exact-head PR preflight passes all prior schema suites, new consumer tests, restricted MCP/Node tests, credential placement, secret-free scan and actionlint. Merge only after exact-head success.
+- Rollback: close PR; main remains unchanged.
+- Status: REGISTERED / IMPLEMENTATION NOT STARTED.
