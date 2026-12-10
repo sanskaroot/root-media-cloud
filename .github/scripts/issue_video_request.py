@@ -35,6 +35,8 @@ def validate_issue_event(event: dict[str, Any], repository_owner: str) -> str:
         raise ValueError("invalid event context")
     if event.get("action") != "labeled":
         raise ValueError("only the labeled event is accepted")
+    if ((event.get("label") or {}).get("name")) != "make-video":
+        raise ValueError("only the make-video label event is accepted")
     sender = (event.get("sender") or {}).get("login")
     issue = event.get("issue") or {}
     author = (issue.get("user") or {}).get("login")
