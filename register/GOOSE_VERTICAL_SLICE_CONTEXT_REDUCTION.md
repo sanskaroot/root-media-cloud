@@ -36,3 +36,16 @@ No merge to main, paid provider, billing, new credential, public publishing, or 
 - Exactly one new marker path, `dispatch-vertical-slice-retry-05.once`, is authorized solely to execute the context-reduced task once.
 - The workflow must retain exact branch, exact path, exact commit-message marker, test-only PR behavior, and least-privilege permissions.
 - If this attempt fails, stop and report the provider/tool error; do not create another marker without a new user decision.
+
+
+## Runtime result — one-time attempt consumed — 2026-12-10
+- Exact run: [Goose vertical slice run #37](https://github.com/sanskaroot/root-media-cloud/actions/runs/48458533105)
+- Run ID: `48458533105`; trigger commit: `2fae62a4dd9204ab3283074d1f54ea63ce1d7e41`.
+- PR preflight for the same head: [run #38](https://github.com/sanskaroot/root-media-cloud/actions/runs/48458539444) — **PASS**; restricted MCP tests, static security boundary checks and actionlint all succeeded.
+- Secret-free preflight: [run #70](https://github.com/sanskaroot/root-media-cloud/actions/runs/48458539428) — **PASS**; all schema, package-consumer, MCP, trusted PR validator, credential placement, secret-free scan and actionlint steps succeeded.
+- Actual Goose job: **FAIL**. Goose CLI installed; network-disabled/non-root/read-only extension container checks passed; loopback proxy started.
+- Goose generated an HTML candidate, but the fixed writer rejected it with `required HyperFrames/GSAP markers missing`. The validator requires the exact expression `window.__timelines.root`; the model output used `window.__timelines = {root: tl}`. The writer therefore did not persist the candidate.
+- The subsequent model request also hit Groq HTTP 429 TPM: limit 8,000; used 5,644; requested 5,158. The workflow stopped; no automatic retry occurred.
+- HyperFrames lint/render, FFmpeg encode, ffprobe QC and artifact upload were **SKIPPED**. No MP4 was produced.
+- **Result:** Goose authoring **BLOCKED**; MP4 pipeline **NOT RUN**. The single registered retry-05 marker is consumed. Do not add another trigger without a new user decision.
+- Recommended next remediation (not yet implemented): make the task require the literal assignment `window.__timelines.root = tl` and keep the GSAP timeline paused; separately move inference to a successfully tested Gemini/NVIDIA provider before another Goose run. No provider smoke test has yet run.
