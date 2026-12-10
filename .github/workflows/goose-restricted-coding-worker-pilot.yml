@@ -23,7 +23,7 @@ on:
 permissions: {}
 
 concurrency:
-  group: goose-10s-hyperframes-vertical-slice
+  group: goose-10s-hyperframes-vertical-slice-${{ github.event_name }}
   cancel-in-progress: false
 
 jobs:

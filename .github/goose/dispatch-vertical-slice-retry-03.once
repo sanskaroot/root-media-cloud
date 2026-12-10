@@ -1,1 +1,2 @@
 one-time retry marker for fixed-argument MCP tool discovery; do not reuse.
+re-dispatch after separating pull_request and push concurrency groups.
