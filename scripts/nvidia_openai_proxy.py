@@ -6,8 +6,7 @@ import json
 import os
 import re
 import threading
-from collections import Counter
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
@@ -243,7 +242,7 @@ def main():
         raise SystemExit("NVIDIA_API_KEY missing")
     if os.environ.get("LOCAL_GATEWAY_KEY", "") == "":
         raise SystemExit("LOCAL_GATEWAY_KEY missing")
-    server = ThreadingHTTPServer(("127.0.0.1", 4000), Handler)
+    server = HTTPServer(("127.0.0.1", 4000), Handler)
     server.serve_forever()
 
 
