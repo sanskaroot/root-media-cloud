@@ -1844,3 +1844,13 @@ REGISTERED / GOOSE_RUN_ID / GOOSE_TASK_OUTPUT / IMPLEMENTED / TEST EVIDENCE / AC
 - Test safety: synthetic fixed task only; no private scripts, voice recordings, source secrets, user data, or proprietary content sent to free-tier providers. Never log prompt bodies, tool arguments, API keys, or raw provider errors. No artifacts containing secrets or task context.
 - No paid APIs, OpenRouter credit, billing, new credentials, external relay, production deployment, auto-publishing, main push/merge, or destructive Git operations.
 - Rollback: remove the gateway integration from the feature branch and retain the existing bounded worker path; do not alter main.
+
+
+### Provider smoke-test response diagnostics correction — 2026-12-10
+- Diagnosis from the first manual Gemini and NVIDIA smoke runs: both selected jobs reached the response-validation branch; neither emitted a missing-secret marker or sanitized HTTP-error status. The existing exact `API_OK` substring requirement is not a reliable API-health assertion. This does not yet prove provider keys/endpoints are fully valid or establish Goose compatibility.
+- Correct the smoke test to validate transport/inference response shape rather than exact model wording: require a structurally valid response with at least one non-empty assistant text segment; strip whitespace; do not require the model to echo `API_OK` exactly.
+- Raise the tiny generation budget to a bounded 256 output tokens to reduce false negatives from reasoning/formatting overhead. Keep a short fixed harmless prompt and temperature 0 where supported.
+- Emit only safe diagnostics: provider, returned model identifier, HTTP status, finish reason, text-present boolean, text length, and total token usage when provided. Do not emit answer prefixes, prompt text, full response JSON, headers, API keys, raw provider errors, or tool arguments. Do not log chain-of-thought/reasoning fields.
+- Treat HTTP 401/403 as authentication, 429 as quota/rate-limit, other HTTP errors as provider errors, and malformed/empty success payloads as response-shape failures. Keep errors sanitized.
+- Re-run Gemini and NVIDIA separately using the existing manual workflow only. Passing this smoke test proves only basic inference response handling; it does not prove function/tool calling. Provider-specific Goose tool-call tests remain a separate required gate before gateway/failover work.
+- No LiteLLM/freelm installation, proxy integration, automatic failover, paid fallback, OpenRouter credit, new credentials, main merge/push, publishing/deployment, or destructive Git action is authorized by this diagnostic amendment.
