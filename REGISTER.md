@@ -2001,3 +2001,16 @@ Allow the repository owner to create a GitHub Issue with a bounded `Topic:` line
 ### Change-control record
 - Register first → implementation second → verification third → commit fourth → report fifth.
 - This registration is not implementation or runtime evidence. Current status: **REGISTERED / NOT IMPLEMENTED / NOT RENDERED**.
+
+
+### Implementation progress — code committed, runtime verification pending
+- Branch base is main merge SHA `c2890284233115771f5322a57f515317984be2f1`; implementation remains isolated on `feat/goose-owner-issue-video-trigger`.
+- Added `.github/scripts/issue_video_request.py`: exact `issues.labeled` event validation, repository-owner sender and issue-author checks, exact `make-video` label-event check, one bounded `Topic:` line, conservative Unicode allowlist, and safe task-template replacement.
+- Added `.github/scripts/test_issue_video_request.py`: positive and negative authorization, label, pull-request, topic-format, length and task-template tests. CI execution is pending.
+- Generalized the Goose task and recipe to build a child-safe 20-second story around the validated topic while retaining the exact `SANSKAROOT KIDS` end card and existing fixed MCP/render/QC boundaries.
+- Updated the workflow to listen only for `issues.labeled`; issue-guard runs only for the exact label event when both the sender and issue author are the repository owner. Unauthorized events and other label events skip before the provider job.
+- Added per-issue concurrency and a persistent `video-attempted` claim label before any Gemini secret/provider step. A completed run adds `video-complete`. The claim prevents accidental repeat runs; to deliberately retry a failed issue, the owner must remove `video-attempted` and re-add `make-video`.
+- Runtime task is prepared before creating the isolated Goose workspace. The workspace copy now includes the trusted runner's validated task file rather than archiving the unmodified Git commit.
+- **One-time repository setup:** `make-video` is not currently present in the repository's label list. Before the first request, the owner must create that label once in GitHub Issues → Labels. Then create an Issue containing exactly one line such as `Topic: Panchatantra friendship`, and apply `make-video` after creating the Issue.
+- The Issue trigger will not execute until this workflow is merged into the repository's default branch. PR merge remains a separate explicit approval gate.
+- No workflow runtime, Goose scene, MP4, QC or artifact PASS is claimed yet.
