@@ -1819,3 +1819,12 @@ REGISTERED / GOOSE_RUN_ID / GOOSE_TASK_OUTPUT / IMPLEMENTED / TEST EVIDENCE / AC
 - Exclusions: no OpenRouter purchase, no paid billing, no auto-recharge, no new credentials, no third-party proxy, no public publishing/deployment, no private repo access, no main push/merge, no branch deletion/reset/force-push.
 - Acceptance: exact-head PR preflight passes; each provider is separately proven by a real bounded Goose tool-call run; actual render/QC is reported separately. Mark PARTIAL/BLOCKED for any untested provider; do not infer API access from secret presence.
 - Rollback: revert only the feature-branch provider integration commit(s) or close PR #63; preserve existing Groq path and all accepted work.
+
+
+#### Staged provider validation amendment — 2026-12-10
+- Before changing the Goose model proxy, add a separate manual-only provider smoke workflow at `.github/workflows/free-provider-smoke.yml` on this same feature branch.
+- Input selects exactly one of `gemini` or `nvidia`; only that provider's corresponding GitHub Actions secret is mapped into the smoke-test process. Never expose secret values in step output, artifacts, diagnostics, or command-line arguments.
+- Smoke test performs one minimal authenticated inference request to the official hosted API endpoint and reports only provider, HTTP outcome, returned model identifier (if safe), latency, and a redacted error category. No model-list dump or prompt/data upload beyond a fixed harmless test string.
+- This is an API credential/connectivity test only, not proof of Goose compatibility, tool calling, quota headroom, or production suitability. Those require separate registered Goose tests.
+- Workflow is `workflow_dispatch` only, contents:read, no artifact upload, no auto-run on PR/push, no retries, no paid fallback. Existing Groq workflow remains unchanged.
+- Add the workflow path to the allowed paths for this staged validation. After exact-head preflight passes, user may manually dispatch Gemini and NVIDIA separately. Do not merge or change main without explicit approval.
