@@ -1768,3 +1768,10 @@ REGISTERED / GOOSE_RUN_ID / GOOSE_TASK_OUTPUT / IMPLEMENTED / TEST EVIDENCE / AC
 - Add the one-time marker path to the registered task scope. No main-branch push, broad push trigger, schedule, issue event, or workflow_run trigger is authorized.
 - The marker is a trigger only; Goose still receives the same fixed TASK.md and fixed MCP tool surface. No additional permissions or capabilities are granted.
 
+### Goose context-budget remediation — 2026-12-10
+- Actual bounded Goose Run #12 (48449345039) reached the restricted worker and loopback Groq proxy, but failed before any source write or render.
+- Evidence: Groq openai/gpt-oss-120b on-demand TPM limit is 8,000; one request asked for 9,770 tokens. Subsequent compaction attempts returned 413/429. This is a context-size/rate-limit failure, not a malformed MCP JSON argument.
+- Before another attempt, reduce MCP reference output to concise, deterministic excerpts/summaries; remove the full benchmark HTML and nonessential schema reads from this small task. Keep the task file itself as the single persistent instruction source.
+- Limit the Goose response budget to 1,200 tokens and keep the generated scene source under 12,000 bytes. Do not upgrade Groq or add billing.
+- No source file was written, no HyperFrames render ran, no MP4/QC artifact exists. A new one-time marker/dispatch requires a separately registered and reviewed run; do not blindly rerun.
+
