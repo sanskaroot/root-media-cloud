@@ -2150,3 +2150,44 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - GitHub Actions remains the production execution environment.
 - PR #72 remains draft/open/unmerged.
 - Provider secrets/accounts are explicitly out of scope for deletion.
+
+
+### IMPLEMENTATION RESULT — GitHub Actions provider-free scene pipeline — 2026-12-10
+
+#### REGISTERED
+- Register-first decision committed before implementation: `956bc5aaad40657bd6cfe025e8dfe30b2c5c2bcf`.
+- The approved execution location is GitHub Actions, not the user's laptop. Video production remains feature branch → Git commit → GitHub Actions render → QC → artifact.
+
+#### IMPLEMENTED / INTEGRATED
+- Added original 20-second 1280×720 HTML/SVG/GSAP jungle-friends composition at `motion-graphics/hyperframes-pilot/jungle-intro/index.html` (rabbit + lion, four timed visual beats, exact SANSKAROOT KIDS end title).
+- Added deterministic source validator `scripts/validate_jungle_scene.py` and offline regression suite `scripts/test_local_scene_pipeline.py`.
+- Added provider-free GitHub Actions workflow `.github/workflows/sanskaroot-kids-20s-video.yml`: Ubuntu 24.04, Node 22, pinned GSAP/HyperFrames, one render worker, FFmpeg H.264/yuv420p + AAC, ffprobe, motion/black-frame checks, SHA-256, preview frames and 3-day artifact retention.
+- Removed the former Goose/Gemini/NVIDIA video workflow and standalone Goose bootstrap/inference/tool-call/agent-worker, Groq smoke-test, and Gemini/NVIDIA smoke-test workflow definitions from this feature branch.
+- Audited all 11 remaining workflow definitions on the branch: no Goose, Gemini, NVIDIA, Groq, provider-secret, or provider-endpoint references found.
+- Historical scripts, previous Actions logs, provider credentials/secrets and accounts were preserved. No secret deletion/rotation, provider account action, paid service, or billing change.
+
+#### TEST EVIDENCE
+- Latest PR preflight run: https://github.com/sanskaroot/root-media-cloud/actions/runs/48587546306 — completed SUCCESS.
+- Scene source validation: PASS; committed scene size 7,169 bytes.
+- Offline scene tests: 3/3 PASS (committed source accepted; remote fetch and inline event handler rejected).
+- Workflow guard tests: 4/4 PASS (no provider names/secrets/endpoints/agent invocation; GitHub Actions + HyperFrames + FFmpeg/ffprobe retained).
+- actionlint: PASS.
+- Render job on PR event: SKIPPED by design. No provider API call was made. No MP4 artifact exists yet from this new workflow; runtime rendering/QC remains PENDING.
+
+#### SECURITY & EXECUTION-BOUNDARY EVIDENCE
+- Active render job permissions: `contents: read`; no provider secrets or credentials referenced.
+- No external model API, Goose CLI, MCP agent, provider proxy, automatic publish, or deployment.
+- No workflow_dispatch/render run has been triggered by this implementation.
+- PR #72 remains OPEN / DRAFT / UNMERGED; main branch unchanged by these implementation commits.
+
+#### SHA / STATUS
+- Register-first commit: `956bc5aaad40657bd6cfe025e8dfe30b2c5c2bcf`.
+- Scene source commit: `2a6b3b8b1adf8741aa7c303ddcda76fa8ad62d55`.
+- Validator commit: `dcabdc374bb468250d8a3294bacaa40b5cc78475`.
+- Offline tests commit: `870f866b8d688ec63dfd2602fdb0bc96c34ab933`.
+- Workflow guard tests commit: `4da30f7a4b28901a0bcb27ccc36c8b5402b8e02a`.
+- Provider-free workflow implementation commit: `9dfb24c4d96318aeab81c4c7b63b1a4ff5cdb9ed`; workflow blob SHA: `2c3bd2cc53f448de9bd20eb801a2c4792b2e0ae4`.
+- Retired old workflow commit: `b96282973da9df0b23864c71df4ac82f10e4d4f3`.
+- Retired remaining provider/agent workflows through commits: `3709c76514aeb4874c55e9dcf9fe433ac208589b`, `47b3bddb4b3532bb0645c3e2da33a1d2ba980509`, `aeee0c82f437797e61223a1e90942736a3dc9caa`, `b6d0388dda2ff6c1ddf353adc743469968372c01`, `586a8fe350032338574797c6097b19bc2e07c96b`, `5b8f922cb013ae260aa3e27f27070aae6edab339`, `b7bacf59214ff35240e8bcf8c2b51aef266dc9c9`, `78d24d67c07eb4fb07b07d75f7d0cd103a1ef8ce`.
+- Latest verified PR preflight head: `78d24d67c07eb4fb07b07d75f7d0cd103a1ef8ce`.
+- **STATUS: IMPLEMENTED / OFFLINE TESTS PASS / ACTIONLINT PASS / RENDER NOT RUN / MP4 NOT YET VERIFIED.**
