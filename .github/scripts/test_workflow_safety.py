@@ -30,7 +30,7 @@ class WorkflowQuotaSafetyTests(unittest.TestCase):
     def test_provider_request_and_turn_budgets_are_bounded(self):
         self.assertIn("NVIDIA_MAX_REQUESTS_PER_RUN=6", self.source)
         self.assertIn("NVIDIA_MAX_OUTPUT_TOKENS_PER_REQUEST=2048", self.source)
-        self.assertIn('"--max-turns","4"', self.source)
+        self.assertIn('"--max-turns","6"', self.source)
         self.assertIn('"--max-tool-repetitions","1"', self.source)
 
     def test_dummy_gateway_key_is_ephemeral(self):
