@@ -1916,3 +1916,48 @@ REGISTERED / GOOSE_RUN_ID / GOOSE_TASK_OUTPUT / IMPLEMENTED / TEST EVIDENCE / AC
 - Keep manual workflow dispatch; no retries, no automatic failover, no replay of partially completed tools. Keep synthetic-only test and existing network-disabled, credential-isolated MCP container.
 - After diagnostics are added, run preflight tests and inspect the sanitized failure evidence. Any NVIDIA compatibility fix must be separately registered and tested before changing qualification.
 - No paid APIs, new credentials, billing, external services, private content, production deployment, publishing, main push/merge, or destructive Git operations are authorized by this entry.
+
+
+## Goose + Gemini — 20-second SANSKAROOT KIDS Jungle Intro — 2026-12-10
+
+**Status:** REGISTERED — implementation pending  
+**Branch:** `feat/goose-gemini-20s-jungle-intro`  
+**Base:** `304575b7f5639d06467ba5e45cfae53f07b6352c`
+
+### User-approved outcome
+Create an original 20-second 16:9 SANSKAROOT KIDS jungle introduction video using Goose as the scene-authoring agent and Gemini as the only currently qualified Goose tool-calling provider. The final title must read exactly `SANSKAROOT KIDS`.
+
+### Creative brief
+- 1280×720, 24 fps, H.264/yuv420p, AAC audio, one render worker.
+- Original child-friendly jungle ensemble: lion, elephant, monkey, deer, tiger, bear, rabbit, colorful parrots and birds.
+- Bright natural greens, warm golden sunlight, layered 2D vector art with only lightweight depth/parallax to suggest 3D; avoid Blender/heavy 3D.
+- Four concise visual beats over 20 seconds: jungle establishing shot; animal ensemble reveal; playful group interaction; clear final brand title.
+- Music and natural jungle/animal ambience only; no narration and no burned-in subtitles.
+- No Disney Jungle Book character likenesses or copied artwork; original character designs only.
+
+### Reuse and diagnosis
+- Reuse verified Gemini restricted Goose tool-calling run `48478873873` (success; native function call, Goose two-tool task and host-side proof passed).
+- Reuse pinned Goose CLI v1.62.0, LiteLLM Proxy 1.113.0, network-disabled non-root MCP container, credential isolation, HyperFrames + GSAP, FFmpeg and ffprobe.
+- The prior 10-second scene worker is fixed to a seed-to-tree composition and Groq; do not silently reuse it as if it already supports this creative brief.
+- The direct aicut generation balance was checked and is zero. Do not invoke paid generation or request billing/credits.
+
+### Implementation plan
+1. Add a separate task file and fixed-path MCP worker contract for this 20-second original jungle composition; Goose may write only the registered HTML scene source once.
+2. Adapt the trusted workflow to use the verified Gemini provider through the existing loopback LiteLLM pattern; keep provider secrets in the trusted runner only.
+3. Keep Goose's container network-disabled, read-only root, non-root, cap-drop-all and narrowly allowlisted MCP tools; no shell, arbitrary paths, Git/GitHub credentials, or network.
+4. Render with HyperFrames/GSAP and one worker; FFmpeg final encode and synthetic/original audio bed only. Do not use unlicensed music or copied assets.
+5. Run fail-closed technical QC: exactly 20 seconds, 1280×720, 24 fps, H.264, yuv420p, AAC audio, A/V alignment, no black frames, non-empty output, motion check, SHA-256, representative frames.
+6. Upload MP4 and compact QC evidence as a short-retention Actions artifact for review.
+
+### Boundaries
+- Manual `workflow_dispatch` only; no push-triggered production runs, auto-retries or automatic provider fallback.
+- No paid APIs, token purchases, billing, new credentials, external storage, deployment, YouTube/social publishing or auto-publish.
+- No private voice samples, customer data, private RME assets or BullRoot content in this public repository.
+- Preserve existing accepted workflows, artifacts, videos and branches. No destructive Git operations.
+- Keep all changes on this feature branch. PR review and merge require explicit approval.
+- A successful Goose source-writing step is not a video PASS. MP4 render, QC, artifact inspection and user visual/audio review are separate gates.
+
+### Acceptance and report
+- REGISTER first; implementation second; verification third; commit fourth; report fifth.
+- Report exact branch/commit/PR, Goose provider/model, bounded tool evidence, security boundary evidence, workflow run, artifact, ffprobe/QC JSON, representative-frame review, SHA-256 and blockers.
+- Current status remains **REGISTERED / NOT IMPLEMENTED / NOT RENDERED** until evidence exists.

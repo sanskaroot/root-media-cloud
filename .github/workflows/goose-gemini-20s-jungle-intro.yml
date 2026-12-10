@@ -1,0 +1,322 @@
+name: Goose + Gemini — 20s SANSKAROOT KIDS Jungle Intro
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - "REGISTER.md"
+      - ".github/goose/tasks/JUNGLE_INTRO_TASK.md"
+      - ".github/goose/jungle-intro-pilot.yaml"
+      - ".github/scripts/goose_jungle_mcp.py"
+      - ".github/workflows/goose-gemini-20s-jungle-intro.yml"
+
+permissions: {}
+
+concurrency:
+  group: goose-gemini-jungle-intro-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Compile restricted worker and validate task contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m py_compile .github/scripts/goose_jungle_mcp.py
+          python3 - <<'PY'
+          import ast
+          from pathlib import Path
+          src=Path(".github/scripts/goose_jungle_mcp.py").read_text()
+          tree=ast.parse(src)
+          imports=set()
+          for n in ast.walk(tree):
+            if isinstance(n,ast.Import): imports.update(a.name.split(".")[0] for a in n.names)
+            elif isinstance(n,ast.ImportFrom) and n.module: imports.add(n.module.split(".")[0])
+            elif isinstance(n,ast.Attribute) and isinstance(n.value,ast.Name) and n.value.id=="os" and n.attr=="environ":
+              raise SystemExit("restricted worker must not inspect process environment")
+          if imports & {"subprocess","socket","urllib","http","requests"}:
+            raise SystemExit("restricted worker cannot run commands or access network")
+          task=Path(".github/goose/tasks/JUNGLE_INTRO_TASK.md").read_text()
+          for marker in ('root-media-cloud-jungle-intro-20s-v1','data-duration="20"','SANSKAROOT KIDS'):
+            if marker not in task: raise SystemExit("required task marker missing: "+marker)
+          recipe=Path(".github/goose/jungle-intro-pilot.yaml").read_text()
+          if "GOOSE_JUNGLE_INTRO_COMPLETE" not in recipe: raise SystemExit("completion marker missing")
+          print("JUNGLE_TASK_CONTRACT: PASS")
+          print("RESTRICTED_WORKER_STATIC_BOUNDARY: PASS")
+          PY
+      - name: Run actionlint
+        shell: bash
+        run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
+
+  goose-render:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - name: Compile restricted worker
+        shell: bash
+        run: python3 -m py_compile .github/scripts/goose_jungle_mcp.py
+
+      - name: Install pinned Goose CLI v1.62.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.local/bin"
+          curl --proto '=https' --tlsv1.2 -fsSL "https://raw.githubusercontent.com/aaif-goose/goose/v1.62.0/download_cli.sh" | env GOOSE_VERSION="v1.62.0" CONFIGURE="false" GOOSE_BIN_DIR="$HOME/.local/bin" bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/goose" --version
+
+      - name: Install pinned LiteLLM gateway
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/litellm-venv"
+          "$RUNNER_TEMP/litellm-venv/bin/pip" install --disable-pip-version-check --no-cache-dir "litellm[proxy]==1.113.0"
+          "$RUNNER_TEMP/litellm-venv/bin/litellm" --version
+
+      - name: Prepare isolated network-disabled MCP container
+        shell: bash
+        run: |
+          set -euo pipefail
+          CLEAN_WORKSPACE="$RUNNER_TEMP/goose-jungle-workspace"
+          mkdir -p "$CLEAN_WORKSPACE"
+          git archive HEAD | tar -x -C "$CLEAN_WORKSPACE"
+          test ! -e "$CLEAN_WORKSPACE/.git"
+          IMAGE="python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"
+          docker pull "$IMAGE"
+          UID_NOW="$(id -u)"; GID_NOW="$(id -g)"
+          CID="$(docker create --network none --read-only --user "$UID_NOW:$GID_NOW" --cap-drop ALL --security-opt no-new-privileges --pids-limit 32 --memory 384m --cpus 1 --env HOME=/tmp --env TMPDIR=/tmp --tmpfs /tmp:rw,noexec,nosuid,size=24m --mount "type=bind,source=$CLEAN_WORKSPACE,target=/workspace" "$IMAGE" sleep infinity)"
+          docker start "$CID" >/dev/null
+          printf 'CONTAINER_ID=%s\n' "$CID" >> "$GITHUB_ENV"
+          printf 'CLEAN_WORKSPACE=%s\n' "$CLEAN_WORKSPACE" >> "$GITHUB_ENV"
+          docker exec "$CID" python3 - <<'PY'
+          import os,sys
+          forbidden={"GEMINI_API_KEY","NVIDIA_API_KEY","GITHUB_TOKEN","GH_TOKEN","ACTIONS_RUNTIME_TOKEN","LITELLM_MASTER_KEY"}
+          found=forbidden.intersection(os.environ)
+          print("MCP_CONTAINER_CREDENTIAL_ISOLATION:", "FAIL" if found else "PASS")
+          sys.exit(bool(found))
+          PY
+
+      - name: Verify Gemini native function calling
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os,urllib.request,urllib.error
+          key=os.environ.get("GEMINI_API_KEY","")
+          if not key: raise SystemExit("GEMINI_SECRET_MISSING")
+          model="gemini-3-flash-preview"
+          url=f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+          marker="JUNGLE_INTRO_NATIVE_TOOLCALL_V1"
+          payload={"contents":[{"parts":[{"text":f"Call write_marker exactly once with marker {marker}. Do not answer in text."}]}],"tools":[{"functionDeclarations":[{"name":"write_marker","description":"Fixed harmless function-call qualification.","parameters":{"type":"OBJECT","properties":{"marker":{"type":"STRING"}},"required":["marker"]}}]}],"toolConfig":{"functionCallingConfig":{"mode":"ANY"}},"generationConfig":{"maxOutputTokens":512,"temperature":0}}
+          req=urllib.request.Request(url,data=json.dumps(payload).encode(),headers={"x-goog-api-key":key,"Content-Type":"application/json"})
+          try:
+            with urllib.request.urlopen(req,timeout=90) as res:
+              status=res.status; body=json.loads(res.read())
+          except urllib.error.HTTPError as e:
+            print("GEMINI_NATIVE_TOOLCALL_HTTP_STATUS:",e.code)
+            raise SystemExit("GEMINI_NATIVE_TOOLCALL: FAIL")
+          parts=(((body.get("candidates") or [{}])[0].get("content") or {}).get("parts") or [])
+          ok=any((p.get("functionCall") or {}).get("name")=="write_marker" and ((p.get("functionCall") or {}).get("args") or {}).get("marker")==marker for p in parts)
+          print("GEMINI_MODEL:",model)
+          print("GEMINI_NATIVE_TOOLCALL_HTTP_STATUS:",status)
+          print("GEMINI_NATIVE_TOOLCALL_VALID:",ok)
+          if not ok: raise SystemExit("GEMINI_NATIVE_TOOLCALL: FAIL")
+          print("GEMINI_NATIVE_TOOLCALL: PASS")
+          PY
+
+      - name: Start loopback-only LiteLLM with Gemini credential
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "${GEMINI_API_KEY:-}"
+          CONFIG="$RUNNER_TEMP/litellm-jungle.yaml"
+          MASTER_KEY="sk-root-media-cloud-jungle-goose-only-20261210"
+          cat > "$CONFIG" <<'YAML'
+          model_list:
+            - model_name: goose-jungle
+              litellm_params:
+                model: gemini/gemini-3-flash-preview
+                api_key: os.environ/GEMINI_API_KEY
+          general_settings:
+            master_key: os.environ/LITELLM_MASTER_KEY
+          litellm_settings:
+            set_verbose: false
+            turn_off_message_logging: true
+          YAML
+          nohup env -i PATH="$RUNNER_TEMP/litellm-venv/bin:/usr/local/bin:/usr/bin:/bin" HOME="$RUNNER_TEMP" GEMINI_API_KEY="$GEMINI_API_KEY" LITELLM_MASTER_KEY="$MASTER_KEY" "$RUNNER_TEMP/litellm-venv/bin/litellm" --config "$CONFIG" --host 127.0.0.1 --port 4000 > "$RUNNER_TEMP/litellm-jungle.log" 2>&1 < /dev/null &
+          echo "$!" > "$RUNNER_TEMP/litellm-jungle.pid"
+          printf 'LITELLM_MASTER_KEY=%s\n' "$MASTER_KEY" >> "$GITHUB_ENV"
+          for _ in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:4000/health/liveliness >/dev/null; then echo "LITELLM_LOOPBACK_READY"; exit 0; fi
+            sleep 1
+          done
+          echo "LITELLM_STARTUP_FAILED"; exit 1
+
+      - name: Run Goose original jungle scene-authoring task
+        shell: bash
+        run: |
+          set -euo pipefail
+          GOOSE_HOME="$RUNNER_TEMP/goose-jungle-home"
+          mkdir -p "$GOOSE_HOME/.config/goose/custom_providers"
+          cat > "$GOOSE_HOME/.config/goose/custom_providers/litellm_local.json" <<'JSON'
+          {"name":"litellm_local","engine":"openai","display_name":"Gemini via loopback LiteLLM","api_key_env":"GOOSE_LLM_API_KEY","base_url":"http://127.0.0.1:4000/v1/chat/completions","models":[{"name":"goose-jungle","context_limit":65536,"max_tokens":1800}],"supports_streaming":false,"requires_auth":true}
+          JSON
+          OUTPUT="$RUNNER_TEMP/goose-jungle-output.json"
+          set +e
+          timeout 300s env -i PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin" HOME="$GOOSE_HOME" GOOSE_LLM_API_KEY="$LITELLM_MASTER_KEY" GOOSE_TELEMETRY_ENABLED=false GOOSE_DISABLE_KEYRING=true GOOSE_MAX_TURNS=6 GOOSE_MAX_TOKENS=1800 GOOSE_RECIPE_PATH="$GITHUB_WORKSPACE/.github/goose/jungle-intro-pilot.yaml" GOOSE_CONTAINER_ID="$CONTAINER_ID" GOOSE_BIN="$HOME/.local/bin/goose" python3 -c 'import os,sys; bad={"GEMINI_API_KEY","GITHUB_TOKEN","GH_TOKEN","LITELLM_MASTER_KEY"}.intersection(os.environ); print("GOOSE_PROCESS_CREDENTIAL_ISOLATION:", "FAIL" if bad else "PASS", file=sys.stderr, flush=True); sys.exit(1) if bad else None; exe=os.environ["GOOSE_BIN"]; args=[exe,"run","--recipe",os.environ["GOOSE_RECIPE_PATH"],"--provider","litellm_local","--model","goose-jungle","--container",os.environ["GOOSE_CONTAINER_ID"],"--no-session","--max-turns","6","--max-tool-repetitions","2","--output-format","json"]; os.execve(exe,args,os.environ)' > "$OUTPUT" 2>&1
+          GOOSE_EXIT=$?
+          set -e
+          MARKER=false
+          if grep -Fq 'GOOSE_JUNGLE_INTRO_COMPLETE' "$OUTPUT" && [ -s "$CLEAN_WORKSPACE/motion-graphics/hyperframes-pilot/jungle-intro/index.html" ]; then MARKER=true; fi
+          printf 'GOOSE_EXIT_CODE=%s\n' "$GOOSE_EXIT"
+          printf 'GOOSE_SCENE_FILE_CREATED=%s\n' "$MARKER"
+          python3 - "$OUTPUT" <<'PY'
+          import pathlib,sys
+          data=pathlib.Path(sys.argv[1]).read_bytes()
+          text=data.decode("utf-8",errors="ignore").lower()
+          print("GOOSE_OUTPUT_BYTES:",len(data))
+          print("GOOSE_READ_TASK_SEEN:","read_task" in text)
+          print("GOOSE_WRITE_SCENE_SEEN:","write_scene_source" in text)
+          print("GOOSE_VALIDATE_SCENE_SEEN:","validate_scene_source" in text)
+          print("GOOSE_COMPLETION_MARKER_SEEN:","goose_jungle_intro_complete" in text)
+          if any(x in text for x in ("429","rate limit","resource_exhausted")): category="provider_rate_limit"
+          elif "tool" in text and any(x in text for x in ("error","failed","invalid")): category="tool_call_not_completed"
+          elif any(x in text for x in ("error","exception","failed")): category="goose_or_gateway_error"
+          elif not data: category="empty_goose_output"
+          else: category="assistant_finished_without_expected_tools"
+          print("GOOSE_SAFE_FAILURE_CATEGORY:",category)
+          PY
+          if [ "$GOOSE_EXIT" -ne 0 ] || [ "$MARKER" != true ]; then
+            echo "GOOSE_JUNGLE_SCENE_AUTHORING: FAIL"
+            exit 1
+          fi
+          echo "GOOSE_JUNGLE_SCENE_AUTHORING: PASS"
+
+      - name: Independently validate and stage Goose-authored HTML
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker exec "$CONTAINER_ID" python3 -c 'import importlib.util; p="/workspace/.github/scripts/goose_jungle_mcp.py"; s=importlib.util.spec_from_file_location("jungle_mcp",p); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); print(m.validate_scene_source())'
+          mkdir -p motion-graphics/hyperframes-pilot/jungle-intro
+          cp "$CLEAN_WORKSPACE/motion-graphics/hyperframes-pilot/jungle-intro/index.html" motion-graphics/hyperframes-pilot/jungle-intro/index.html
+          test -s motion-graphics/hyperframes-pilot/jungle-intro/index.html
+          sha256sum motion-graphics/hyperframes-pilot/jungle-intro/index.html | tee "$RUNNER_TEMP/jungle-source.sha256"
+
+      - name: Install Node 22, FFmpeg and fonts
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.19.0'
+      - name: Install rendering dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core
+          node --version
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
+          npm install --prefix motion-graphics/hyperframes-pilot/jungle-intro --no-save --no-package-lock gsap@3.14.2
+          npx --yes hyperframes@0.10.18 --version
+
+      - name: Lint and render HyperFrames composition
+        env:
+          HYPERFRAMES_NO_UPDATE_CHECK: '1'
+          HYPERFRAMES_SKIP_SKILLS: '1'
+          DO_NOT_TRACK: '1'
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx --yes hyperframes@0.10.18 lint ./motion-graphics/hyperframes-pilot/jungle-intro
+          mkdir -p output evidence
+          npx --yes hyperframes@0.10.18 render ./motion-graphics/hyperframes-pilot/jungle-intro --output output/jungle-intermediate.mp4 --fps 24 --quality draft --workers 1
+          test -s output/jungle-intermediate.mp4
+
+      - name: FFmpeg final encode with synthetic music-like bed and jungle ambience
+        shell: bash
+        run: |
+          set -euo pipefail
+          ffmpeg -hide_banner -y -i output/jungle-intermediate.mp4 -f lavfi -i "anoisesrc=color=pink:amplitude=0.012:sample_rate=48000:duration=20,highpass=f=450,lowpass=f=6500,volume=0.35" -f lavfi -i "sine=frequency=880:sample_rate=48000:duration=20,volume=0.012,tremolo=f=2.8:d=0.8" -f lavfi -i "sine=frequency=1174:sample_rate=48000:duration=20,volume=0.009,tremolo=f=3.6:d=0.75" -filter_complex "[1:a][2:a][3:a]amix=inputs=3:duration=longest:normalize=0,alimiter=limit=0.85[a]" -map 0:v:0 -map "[a]" -t 20 -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p -r 24 -c:a aac -b:a 128k -ar 48000 -movflags +faststart output/SANSKAROOT-KIDS-Jungle-Intro-20s.mp4
+          test -s output/SANSKAROOT-KIDS-Jungle-Intro-20s.mp4
+
+      - name: ffprobe and fail-closed QC
+        shell: bash
+        run: |
+          set -euo pipefail
+          ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,width,height,r_frame_rate,avg_frame_rate,pix_fmt,sample_rate,channels -of json output/SANSKAROOT-KIDS-Jungle-Intro-20s.mp4 | tee evidence/ffprobe.json
+          python3 - <<'PY'
+          import hashlib,json,subprocess,sys
+          from pathlib import Path
+          p=Path("output/SANSKAROOT-KIDS-Jungle-Intro-20s.mp4")
+          d=json.loads(Path("evidence/ffprobe.json").read_text())
+          streams=d.get("streams",[])
+          v=next((x for x in streams if x.get("codec_type")=="video"),None)
+          a=next((x for x in streams if x.get("codec_type")=="audio"),None)
+          duration=float((d.get("format") or {}).get("duration",0))
+          checks={
+            "duration_exactly_20s":19.95<=duration<=20.05,
+            "resolution_1280x720":bool(v and v.get("width")==1280 and v.get("height")==720),
+            "frame_rate_24":bool(v and v.get("avg_frame_rate")=="24/1"),
+            "h264":bool(v and v.get("codec_name")=="h264"),
+            "yuv420p":bool(v and v.get("pix_fmt")=="yuv420p"),
+            "aac_audio":bool(a and a.get("codec_name")=="aac"),
+            "audio_48khz":bool(a and a.get("sample_rate")=="48000"),
+            "nonempty":p.stat().st_size>20000
+          }
+          frames=[]
+          for t in (1,5,9,13,17,19):
+            raw=subprocess.check_output(["ffmpeg","-v","error","-ss",str(t),"-i",str(p),"-frames:v","1","-vf","scale=48:27,format=gray","-f","rawvideo","-"])
+            frames.append(raw)
+          diffs=[sum(abs(x-y) for x,y in zip(frames[i],frames[i+1]))/len(frames[i]) for i in range(len(frames)-1)]
+          checks["visible_motion"]=sum(x>1.0 for x in diffs)>=4
+          scan=subprocess.run(["ffmpeg","-hide_banner","-i",str(p),"-vf","blackdetect=d=0.20:pix_th=0.10","-an","-f","null","-"],capture_output=True,text=True)
+          if scan.returncode!=0: raise SystemExit("black-frame scan failed")
+          black=[x.strip() for x in scan.stderr.splitlines() if "black_start:" in x]
+          checks["no_black_frames"]=not black
+          digest=hashlib.sha256(p.read_bytes()).hexdigest()
+          report={"status":"PASS" if all(checks.values()) else "FAIL","duration_seconds":round(duration,3),"size_bytes":p.stat().st_size,"sha256":digest,"video":v,"audio":a,"checks":checks,"sampled_frame_differences":diffs,"black_frame_events":black}
+          Path("evidence/qc-report.json").write_text(json.dumps(report,indent=2)+"\n")
+          print(json.dumps(report,indent=2))
+          if not all(checks.values()): sys.exit("QC failed")
+          PY
+          for t in 1 5 9 13 17 19; do ffmpeg -y -v error -ss "$t" -i output/SANSKAROOT-KIDS-Jungle-Intro-20s.mp4 -frames:v 1 "evidence/frame-${t}s.png"; done
+          cp motion-graphics/hyperframes-pilot/jungle-intro/index.html evidence/goose-authored-index.html
+          cp "$RUNNER_TEMP/jungle-source.sha256" evidence/jungle-source.sha256
+          sha256sum output/SANSKAROOT-KIDS-Jungle-Intro-20s.mp4 | tee evidence/mp4.sha256
+
+      - name: Upload MP4 and QC evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: SANSKAROOT-KIDS-Jungle-Intro-20s-${{ github.run_id }}
+          path: |
+            output/SANSKAROOT-KIDS-Jungle-Intro-20s.mp4
+            evidence/
+          if-no-files-found: error
+          retention-days: 3
+
+      - name: Remove isolated container and gateway
+        if: always()
+        shell: bash
+        run: |
+          if [ -n "${CONTAINER_ID:-}" ]; then docker rm -f "$CONTAINER_ID" >/dev/null 2>&1 || true; fi
+          if [ -f "$RUNNER_TEMP/litellm-jungle.pid" ]; then kill "$(cat "$RUNNER_TEMP/litellm-jungle.pid")" 2>/dev/null || true; fi
