@@ -231,10 +231,10 @@ jobs:
           set +e
           timeout 300s env -i PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin" HOME="$GOOSE_HOME" \
             GOOSE_LLM_API_KEY="$LOCAL_GATEWAY_KEY" GOOSE_TELEMETRY_ENABLED=false \
-            GOOSE_DISABLE_KEYRING=true GOOSE_MAX_TURNS=4 GOOSE_MAX_TOKENS=2048 \
+            GOOSE_DISABLE_KEYRING=true GOOSE_MAX_TURNS=6 GOOSE_MAX_TOKENS=2048 \
             GOOSE_RECIPE_PATH="$GITHUB_WORKSPACE/.github/goose/jungle-intro-pilot.yaml" \
             GOOSE_CONTAINER_ID="$CONTAINER_ID" GOOSE_BIN="$HOME/.local/bin/goose" \
-            python3 -c 'import os,sys; bad={"NVIDIA_API_KEY","GEMINI_API_KEY","GITHUB_TOKEN","GH_TOKEN","LOCAL_GATEWAY_KEY"}.intersection(os.environ); print("GOOSE_PROCESS_CREDENTIAL_ISOLATION:", "FAIL" if bad else "PASS", file=sys.stderr, flush=True); sys.exit(1) if bad else None; exe=os.environ["GOOSE_BIN"]; args=[exe,"run","--recipe",os.environ["GOOSE_RECIPE_PATH"],"--provider","nvidia_local","--model","goose-nvidia","--container",os.environ["GOOSE_CONTAINER_ID"],"--no-session","--max-turns","4","--max-tool-repetitions","1","--output-format","json"]; os.execve(exe,args,os.environ)' > "$OUTPUT" 2>&1
+            python3 -c 'import os,sys; bad={"NVIDIA_API_KEY","GEMINI_API_KEY","GITHUB_TOKEN","GH_TOKEN","LOCAL_GATEWAY_KEY"}.intersection(os.environ); print("GOOSE_PROCESS_CREDENTIAL_ISOLATION:", "FAIL" if bad else "PASS", file=sys.stderr, flush=True); sys.exit(1) if bad else None; exe=os.environ["GOOSE_BIN"]; args=[exe,"run","--recipe",os.environ["GOOSE_RECIPE_PATH"],"--provider","nvidia_local","--model","goose-nvidia","--container",os.environ["GOOSE_CONTAINER_ID"],"--no-session","--max-turns","6","--max-tool-repetitions","1","--output-format","json"]; os.execve(exe,args,os.environ)' > "$OUTPUT" 2>&1
           GOOSE_EXIT=$?
           set -e
           MARKER=false
@@ -253,13 +253,24 @@ jobs:
           print("GOOSE_WRITE_SCENE_SEEN:","write_scene_source" in text)
           print("GOOSE_VALIDATE_SCENE_SEEN:","validate_scene_source" in text)
           print("GOOSE_COMPLETION_MARKER_SEEN:","goose_jungle_intro_complete" in text)
+          if "429" in text or "rate limit" in text or "resource_exhausted" in text:
+              category="provider_rate_limit_or_local_guard"
+          elif "write_scene_source" not in text:
+              category="scene_write_tool_not_observed"
+          elif "validate_scene_source" not in text:
+              category="scene_validation_tool_not_observed"
+          elif "goose_jungle_intro_complete" not in text:
+              category="completion_marker_missing"
+          else:
+              category="scene_file_missing_or_invalid"
+          print("GOOSE_SAFE_FAILURE_CATEGORY:",category)
           PY
           curl --fail --silent http://127.0.0.1:4000/__status > "$RUNNER_TEMP/nvidia-status.json" || printf '{}\n' > "$RUNNER_TEMP/nvidia-status.json"
           python3 - "$RUNNER_TEMP/nvidia-status.json" <<'PY'
           import json,sys
           try: d=json.load(open(sys.argv[1],encoding="utf-8"))
           except Exception: d={}
-          keys=("provider","model","requests_total","requests_success","requests_failed","local_rejected_count","http_status_counts","http_429_count","http_402_count","usage_total_tokens","last_upstream_status","last_error_category","last_error_code","last_error_type","last_error_message","retry_after","rate_limit_headers","budget_exhausted","blocked")
+          keys=("provider","model","requests_total","requests_success","requests_failed","local_rejected_count","http_status_counts","http_429_count","http_402_count","usage_total_tokens","usage_reported","last_upstream_status","last_error_category","last_error_code","last_error_type","last_error_message","retry_after","rate_limit_headers","budget_exhausted","blocked")
           print("NVIDIA_RUN_QUOTA_STATUS:",json.dumps({k:d.get(k,"UNKNOWN") for k in keys},sort_keys=True))
           PY
           if [ "$GOOSE_EXIT" -ne 0 ] || [ "$MARKER" != true ]; then
