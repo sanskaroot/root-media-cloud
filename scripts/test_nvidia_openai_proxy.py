@@ -55,7 +55,9 @@ class NvidiaProxyOfflineTests(unittest.TestCase):
         self.assertIn('NVIDIA_MAX_REQUESTS_PER_RUN', source)
         self.assertIn('NVIDIA_MAX_OUTPUT_TOKENS_PER_REQUEST', source)
         self.assertIn('STATS["requests_total"] >= MAX_REQUESTS', source)
-        self.assertNotIn("retry", source.lower().replace("retry-after", ""))
+        self.assertIn('if STATS["blocked"]:', source)
+        self.assertIn('STATS["blocked"] = True', source)
+        self.assertEqual(source.count("urlopen("), 1)
 
 
 if __name__ == "__main__":
