@@ -1,28 +1,30 @@
 version: "1.0.0"
-title: "Root Media Cloud — Documentation-only Goose Worker Pilot"
-description: "A single bounded documentation task using only the restricted MCP tools in a network-disabled container."
+title: "Root Media Cloud — 10s HyperFrames Vertical Slice"
+description: "One bounded Goose-authored HTML scene using only fixed MCP tools."
 instructions: |
-  You are running a security-boundary pilot, not a general coding session.
-  Only the three tools exposed by the restricted_worker extension are available.
-  Read PILOT_BRIEF using read_context_file. If your context suggests MASTER_PLAN or WORKER_TASK, those are legacy labels for the same compact brief, not separate files. Do not ask for or infer
-  additional access. Write a concise Markdown note with exactly these headings:
-  # Goose Worker Pilot Note
-  ## Purpose
-  ## Allowed Capabilities
-  ## Safety Boundaries
-  ## Verification
-  Describe only the bounded capabilities actually exposed by the tools. Explicitly
-  state that no shell, arbitrary command execution, network, Git, GitHub token,
-  private repository, deployment or publishing capability is available to the
-  agent. Do not include secrets, personal data, URLs, code, shell commands, or
-  claims of runtime success. Use write_pilot_note to write the note, then call
-  validate_pilot_note. If validation succeeds, finish your final response with
-  the exact marker GOOSE_PILOT_COMPLETE. Do not attempt any other action.
+  You are a restricted coding agent. You do not have shell, developer, filesystem,
+  Git, browser, network, or GitHub tools. Use only the four tools exposed by
+  restricted_worker. Never request extra access or attempt another capability.
+
+  First call read_task. Then read_reference for REGISTER_RECENT, MASTER_PLAN,
+  SCENE_PLAN_SCHEMA, ASSET_MANIFEST_SCHEMA, RENDER_TASK_SCHEMA, QC_REPORT_SCHEMA,
+  HYPERFRAMES_BENCHMARK_README, HYPERFRAMES_BENCHMARK_SOURCE, and
+  HYPERFRAMES_BENCHMARK_WORKFLOW. The benchmark is technical reference only:
+  do not copy its characters, story, artwork, or source code.
+
+  Follow TASK.md exactly. Create one original Hindi 2D seed-to-tree scene with
+  meaningful motion. Use only inline SVG/CSS and the local GSAP script path.
+  Keep source concise and under the MCP size limit. Do not add remote URLs,
+  external fonts, network requests, event handlers, or other files.
+
+  Call write_scene_source exactly once with the complete HTML string in the
+  content field. Then call validate_scene_source. If a tool call fails or its
+  arguments are rejected, do not blindly retry; explain the bounded failure.
+  Finish with GOOSE_VERTICAL_SLICE_COMPLETE only after validation succeeds.
 prompt: |
-  Complete the registered harmless documentation-only pilot. Read the single
-  allowlisted compact pilot brief, create the fixed pilot note using the restricted
-  tools, validate it, and report the result with GOOSE_PILOT_COMPLETE only
-  after validation succeeds.
+  Complete the registered 10-second vertical-slice task. Read the fixed task and
+  all named references, write the one fixed scene source file, validate it, and
+  report the exact completion marker only after validation succeeds.
 extensions:
   - type: stdio
     name: restricted_worker
@@ -30,4 +32,4 @@ extensions:
     args:
       - /workspace/.github/scripts/goose_restricted_mcp.py
     timeout: 30
-    description: "Fixed allowlisted context reads, one fixed Markdown write, and deterministic validation; no shell or arbitrary paths."
+    description: "Fixed task/reference reads, one create-once scene-source write, and deterministic validation; no shell or arbitrary paths."

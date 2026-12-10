@@ -1,98 +1,122 @@
-name: Goose Restricted Coding Worker — Documentation Pilot
+name: Goose Restricted Coding Worker — 10s HyperFrames Vertical Slice
 
 on:
-  push:
+  workflow_dispatch:
+  pull_request:
     branches: [main]
     paths:
-      - .github/goose/dispatch-first-pilot.once
-  workflow_dispatch:
+      - "REGISTER.md"
+      - ".github/goose/tasks/TASK.md"
+      - ".github/goose/worker-pilot.yaml"
+      - ".github/scripts/goose_restricted_mcp.py"
+      - "tests/test_goose_restricted_mcp.py"
+      - "tests/render/**"
+      - "motion-graphics/hyperframes-pilot/vertical-slice/**"
+      - ".github/workflows/goose-restricted-coding-worker-pilot.yml"
 
 permissions: {}
 
 concurrency:
-  group: goose-restricted-coding-worker
+  group: goose-10s-hyperframes-vertical-slice
   cancel-in-progress: false
 
 jobs:
-  goose-agent:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[GOOSE-PILOT-ONCE]'))
-    name: Run bounded Goose pilot without GitHub write access
+  pull-request-preflight:
+    if: github.event_name == 'pull_request'
+    name: Test-only PR preflight (never runs Goose)
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 10
     permissions:
       contents: read
     steps:
-      - name: Checkout trusted main source
+      - name: Checkout PR source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Run restricted MCP and candidate tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m py_compile .github/scripts/goose_restricted_mcp.py
+          python3 -m unittest discover -s tests -p 'test_goose_restricted_mcp.py' -v
+          python3 -m unittest discover -s tests/render -p 'test_*.py' -v
+      - name: Verify no credential access or unsafe workflow permissions
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          mcp = Path(".github/scripts/goose_restricted_mcp.py").read_text()
+          if any(x in mcp for x in ("subprocess", "socket", "urllib", "requests", "os.environ")):
+              raise SystemExit("restricted MCP imports/process/environment boundary failed")
+          workflow = Path(".github/workflows/goose-restricted-coding-worker-pilot.yml").read_text()
+          if "pull_request_target" in workflow or "secrets." in workflow.split("jobs:", 1)[0]:
+              raise SystemExit("unsafe trigger or top-level secret reference")
+          if "GOOSE_VERTICAL_SLICE_COMPLETE" not in Path(".github/goose/worker-pilot.yaml").read_text():
+              raise SystemExit("worker completion marker missing")
+          print("PR_PREFLIGHT_SECURITY_STATIC: PASS")
+          PY
+
+  goose-render:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/feat/goose-10s-hyperframes-vertical-slice'
+    name: Goose writes scene; trusted runner renders and QC checks real MP4
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout trusted feature-branch source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
 
-      - name: Test restricted MCP server
+      - name: Run MCP regression tests before Goose
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m unittest discover -s tests -p 'test_goose_restricted_mcp.py' -v
           python3 -m py_compile .github/scripts/goose_restricted_mcp.py
-          node --check .github/scripts/create_pilot_pr.js
-          node tests/test_goose_pilot_pr_validator.js
+          python3 -m unittest discover -s tests -p 'test_goose_restricted_mcp.py' -v
 
       - name: Install pinned Goose CLI v1.62.0
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p "$HOME/.local/bin"
-          curl --proto '=https' --tlsv1.2 -fsSL \
-            "https://raw.githubusercontent.com/aaif-goose/goose/v1.62.0/download_cli.sh" \
-            | env GOOSE_VERSION="v1.62.0" CONFIGURE="false" GOOSE_BIN_DIR="$HOME/.local/bin" bash
+          curl --proto '=https' --tlsv1.2 -fsSL             "https://raw.githubusercontent.com/aaif-goose/goose/v1.62.0/download_cli.sh"             | env GOOSE_VERSION="v1.62.0" CONFIGURE="false" GOOSE_BIN_DIR="$HOME/.local/bin" bash
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-          "$HOME/.local/bin/goose" --version 2>&1 | tee "$RUNNER_TEMP/goose-version.txt"
+          "$HOME/.local/bin/goose" --version
           "$HOME/.local/bin/goose" --help > "$RUNNER_TEMP/goose-help.txt"
 
-      - name: Prepare clean network-disabled extension container
-        id: container
+      - name: Prepare isolated network-disabled extension container
         shell: bash
         run: |
           set -euo pipefail
-          CLEAN_WORKSPACE="$RUNNER_TEMP/goose-workspace"
+          CLEAN_WORKSPACE="$RUNNER_TEMP/goose-vertical-slice-workspace"
           mkdir -p "$CLEAN_WORKSPACE"
           git archive HEAD | tar -x -C "$CLEAN_WORKSPACE"
           test ! -e "$CLEAN_WORKSPACE/.git"
-          docker pull python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
-          IMAGE_ID="$(docker image inspect python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 --format '{{.Id}}')"
+          IMAGE="python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"
+          docker pull "$IMAGE"
           RUNNER_UID="$(id -u)"
           RUNNER_GID="$(id -g)"
-          CONTAINER_ID="$(docker create \
-            --network none \
-            --read-only \
-            --user "$RUNNER_UID:$RUNNER_GID" \
-            --cap-drop ALL \
-            --security-opt no-new-privileges \
-            --pids-limit 64 \
-            --memory 512m \
-            --cpus 1 \
-            --env HOME=/tmp \
-            --env TMPDIR=/tmp \
-            --env PYTHONDONTWRITEBYTECODE=1 \
-            --tmpfs /tmp:rw,noexec,nosuid,size=32m \
-            --mount "type=bind,source=$CLEAN_WORKSPACE,target=/workspace" \
-            python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 sleep infinity)"
+          CONTAINER_ID="$(docker create             --network none --read-only --user "$RUNNER_UID:$RUNNER_GID"             --cap-drop ALL --security-opt no-new-privileges             --pids-limit 64 --memory 512m --cpus 1             --env HOME=/tmp --env TMPDIR=/tmp --env PYTHONDONTWRITEBYTECODE=1             --tmpfs /tmp:rw,noexec,nosuid,size=32m             --mount "type=bind,source=$CLEAN_WORKSPACE,target=/workspace"             "$IMAGE" sleep infinity)"
           docker start "$CONTAINER_ID" >/dev/null
           printf 'CONTAINER_ID=%s\n' "$CONTAINER_ID" >> "$GITHUB_ENV"
           printf 'CLEAN_WORKSPACE=%s\n' "$CLEAN_WORKSPACE" >> "$GITHUB_ENV"
-          printf 'Container image ID: %s\n' "$IMAGE_ID"
           NETWORK_MODE="$(docker inspect --format '{{.HostConfig.NetworkMode}}' "$CONTAINER_ID")"
           READONLY_ROOT="$(docker inspect --format '{{.HostConfig.ReadonlyRootfs}}' "$CONTAINER_ID")"
           CAP_DROP="$(docker inspect --format '{{json .HostConfig.CapDrop}}' "$CONTAINER_ID")"
           CONTAINER_USER="$(docker inspect --format '{{.Config.User}}' "$CONTAINER_ID")"
-          printf 'Container network=%s readonly_root=%s cap_drop=%s user=%s\n' "$NETWORK_MODE" "$READONLY_ROOT" "$CAP_DROP" "$CONTAINER_USER"
           test "$NETWORK_MODE" = "none"
           test "$READONLY_ROOT" = "true"
           test "$CAP_DROP" = '["ALL"]'
           test "$CONTAINER_USER" = "$RUNNER_UID:$RUNNER_GID"
           docker exec "$CONTAINER_ID" python3 -c 'import os,sys; names=("GROQ_API_KEY","GITHUB_TOKEN","GH_TOKEN","ACTIONS_RUNTIME_TOKEN"); found=[n for n in names if n in os.environ]; print("Container credential variables absent:", not bool(found)); sys.exit(1 if found else 0)'
+          echo "GOOSE_EXTENSION_CONTAINER_BOUNDARY: PASS"
 
-      - name: Start loopback credential proxy
+      - name: Start loopback Groq credential proxy
         shell: bash
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -107,38 +131,26 @@ jobs:
           done
           exit 1
 
-      - name: Run one bounded Goose task with the restricted recipe
+      - name: Run one bounded Goose coding task
         shell: bash
         run: |
           set -euo pipefail
-          GOOSE_HOME="$RUNNER_TEMP/goose-home"
+          GOOSE_HOME="$RUNNER_TEMP/goose-vertical-slice-home"
           mkdir -p "$GOOSE_HOME/.config/goose/custom_providers"
           cat > "$GOOSE_HOME/.config/goose/custom_providers/groq_proxy.json" <<'JSON'
-          {"name":"groq_proxy","engine":"openai","display_name":"Groq via isolated proxy","api_key_env":"GOOSE_PROXY_API_KEY","base_url":"http://127.0.0.1:18789/v1/chat/completions","models":[{"name":"openai/gpt-oss-120b","context_limit":131072,"max_tokens":768}],"supports_streaming":true,"requires_auth":true}
+          {"name":"groq_proxy","engine":"openai","display_name":"Groq via isolated proxy","api_key_env":"GOOSE_PROXY_API_KEY","base_url":"http://127.0.0.1:18789/v1/chat/completions","models":[{"name":"openai/gpt-oss-120b","context_limit":131072,"max_tokens":1800}],"supports_streaming":true,"requires_auth":true}
           JSON
-          OUTPUT_FILE="$RUNNER_TEMP/goose-pilot-output.json"
+          OUTPUT_FILE="$RUNNER_TEMP/goose-vertical-slice-output.json"
           set +e
-          timeout 240s env -i \
-            PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin" \
-            HOME="$GOOSE_HOME" \
-            GOOSE_PROXY_API_KEY="root-media-cloud-goose-proxy-dummy-token-v1" \
-            GOOSE_TELEMETRY_ENABLED=false \
-            GOOSE_DISABLE_KEYRING=true \
-            GOOSE_MAX_TURNS=4 \
-            GOOSE_MAX_TOKENS=768 \
-            GOOSE_RECIPE_PATH="$GITHUB_WORKSPACE/.github/goose/worker-pilot.yaml" \
-            GOOSE_CONTAINER_ID="$CONTAINER_ID" \
-            GOOSE_BIN="$HOME/.local/bin/goose" \
-            python3 -c 'import os,re,sys; k="GROQ_"+"API_KEY"; bad=k in os.environ or any(re.search(r"gsk_[A-Za-z0-9]{20,}",v) for v in os.environ.values()); print("GOOSE_SAME_PROCESS_ENV_CANARY:", "FAIL" if bad else "PASS", file=sys.stderr, flush=True); sys.exit(1) if bad else None; exe=os.environ["GOOSE_BIN"]; args=[exe,"run","--recipe",os.environ["GOOSE_RECIPE_PATH"],"--provider","groq_proxy","--model","openai/gpt-oss-120b","--container",os.environ["GOOSE_CONTAINER_ID"],"--no-session","--max-turns","4","--max-tool-repetitions","3","--output-format","json"]; os.execve(exe,args,os.environ)' > "$OUTPUT_FILE" 2>&1
+          timeout 300s env -i             PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin"             HOME="$GOOSE_HOME"             GOOSE_PROXY_API_KEY="root-media-cloud-goose-proxy-dummy-token-v1"             GOOSE_TELEMETRY_ENABLED=false             GOOSE_DISABLE_KEYRING=true             GOOSE_MAX_TURNS=6             GOOSE_MAX_TOKENS=1800             GOOSE_RECIPE_PATH="$GITHUB_WORKSPACE/.github/goose/worker-pilot.yaml"             GOOSE_CONTAINER_ID="$CONTAINER_ID"             GOOSE_BIN="$HOME/.local/bin/goose"             python3 -c 'import os,re,sys; k="GROQ_"+"API_KEY"; bad=k in os.environ or any(re.search(r"gsk_[A-Za-z0-9]{20,}",v) for v in os.environ.values()); print("GOOSE_SAME_PROCESS_ENV_CANARY:", "FAIL" if bad else "PASS", file=sys.stderr, flush=True); sys.exit(1) if bad else None; exe=os.environ["GOOSE_BIN"]; args=[exe,"run","--recipe",os.environ["GOOSE_RECIPE_PATH"],"--provider","groq_proxy","--model","openai/gpt-oss-120b","--container",os.environ["GOOSE_CONTAINER_ID"],"--no-session","--max-turns","6","--max-tool-repetitions","2","--output-format","json"]; os.execve(exe,args,os.environ)' > "$OUTPUT_FILE" 2>&1
           GOOSE_EXIT=$?
           set -e
           MARKER_PRESENT=false
-          if grep -Fq 'GOOSE_PILOT_COMPLETE' "$OUTPUT_FILE" && ! grep -Eqi 'gsk_[A-Za-z0-9]{20,}' "$OUTPUT_FILE"; then MARKER_PRESENT=true; fi
+          if grep -Fq 'GOOSE_VERTICAL_SLICE_COMPLETE' "$OUTPUT_FILE" && ! grep -Eqi 'gsk_[A-Za-z0-9]{20,}' "$OUTPUT_FILE"; then MARKER_PRESENT=true; fi
           printf 'Goose exit code: %s\n' "$GOOSE_EXIT"
-          printf 'Pilot marker and key-pattern log canary: %s\n' "$MARKER_PRESENT"
+          printf 'Goose completion marker and key-pattern canary: %s\n' "$MARKER_PRESENT"
           if [ "$GOOSE_EXIT" -ne 0 ] || [ "$MARKER_PRESENT" != true ]; then
-            echo "GOOSE_RESTRICTED_PILOT: FAIL"
-            echo "GOOSE_DIAGNOSTIC_BEGIN (bounded + redacted)"
+            echo "GOOSE_VERTICAL_SLICE: FAIL"
             python3 - "$OUTPUT_FILE" <<'PY'
           import pathlib,re,sys
           data=pathlib.Path(sys.argv[1]).read_text(errors="replace")
@@ -146,71 +158,116 @@ jobs:
           data=re.sub(r"(?i)(authorization\s*[:=]\s*bearer\s+)[^\s\"']+",r"\1[REDACTED]",data)
           print(data[-12000:])
           PY
-            echo "GOOSE_DIAGNOSTIC_END"
-            echo "PROXY_LIFECYCLE_DIAGNOSTICS_BEGIN"
-            if [ -f "$RUNNER_TEMP/groq-proxy.log" ]; then tail -n 30 "$RUNNER_TEMP/groq-proxy.log"; fi
-            echo "PROXY_LIFECYCLE_DIAGNOSTICS_END"
+            if [ -f "$RUNNER_TEMP/groq-proxy.log" ]; then tail -n 20 "$RUNNER_TEMP/groq-proxy.log"; fi
             exit 1
           fi
-          echo "GOOSE_RESTRICTED_PILOT: PASS"
+          echo "GOOSE_VERTICAL_SLICE: PASS"
 
-      - name: Independently validate pilot output and prepare artifact
+      - name: Validate Goose source inside isolated container and stage candidate
         shell: bash
         run: |
           set -euo pipefail
-          docker exec "$CONTAINER_ID" python3 -c 'import importlib.util; p="/workspace/.github/scripts/goose_restricted_mcp.py"; s=importlib.util.spec_from_file_location("restricted_mcp",p); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); print(m.validate_pilot_note())'
-          ARTIFACT_DIR="$RUNNER_TEMP/goose-pilot-artifact"
-          mkdir -p "$ARTIFACT_DIR"
-          cp "$CLEAN_WORKSPACE/docs/goose-worker-pilot/AGENT_PILOT.md" "$ARTIFACT_DIR/AGENT_PILOT.md"
-          sha256sum "$ARTIFACT_DIR/AGENT_PILOT.md" | awk '{print "Pilot note SHA-256: " $1}'
+          docker exec "$CONTAINER_ID" python3 -c 'import importlib.util; p="/workspace/.github/scripts/goose_restricted_mcp.py"; s=importlib.util.spec_from_file_location("restricted_mcp",p); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); print(m.validate_scene_source())'
+          mkdir -p "$GITHUB_WORKSPACE/motion-graphics/hyperframes-pilot/vertical-slice"
+          cp "$CLEAN_WORKSPACE/motion-graphics/hyperframes-pilot/vertical-slice/index.html" "$GITHUB_WORKSPACE/motion-graphics/hyperframes-pilot/vertical-slice/index.html"
+          sha256sum "$GITHUB_WORKSPACE/motion-graphics/hyperframes-pilot/vertical-slice/index.html" | tee "$RUNNER_TEMP/goose-source.sha256"
+          python3 -m unittest discover -s tests/render -p 'test_*.py' -v
 
-      - name: Upload documentation-only pilot artifact
+      - name: Install Node 22, FFmpeg and Hindi fonts
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.19.0'
+      - name: Install rendering dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core
+          node --version
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
+          npm install --prefix motion-graphics/hyperframes-pilot/vertical-slice --no-save --no-package-lock gsap@3.14.2
+          npx --yes hyperframes@0.10.18 --version
+
+      - name: Lint and render HyperFrames composition
+        env:
+          HYPERFRAMES_NO_UPDATE_CHECK: '1'
+          HYPERFRAMES_SKIP_SKILLS: '1'
+          DO_NOT_TRACK: '1'
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx --yes hyperframes@0.10.18 lint ./motion-graphics/hyperframes-pilot/vertical-slice
+          mkdir -p output evidence
+          npx --yes hyperframes@0.10.18 render ./motion-graphics/hyperframes-pilot/vertical-slice --output output/hyperframes-intermediate.mp4 --fps 24 --quality draft --workers 1
+          test -s output/hyperframes-intermediate.mp4
+
+      - name: FFmpeg final encode with synthetic audio
+        shell: bash
+        run: |
+          set -euo pipefail
+          ffmpeg -hide_banner -y -i output/hyperframes-intermediate.mp4             -f lavfi -i "sine=frequency=440:sample_rate=48000:duration=10"             -map 0:v:0 -map 1:a:0 -t 10             -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p -r 24             -c:a aac -b:a 128k -ar 48000 -movflags +faststart             output/goose-hyperframes-10s.mp4
+          test -s output/goose-hyperframes-10s.mp4
+
+      - name: ffprobe actual MP4 and write fail-closed QC report
+        shell: bash
+        run: |
+          set -euo pipefail
+          ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,width,height,r_frame_rate,avg_frame_rate,pix_fmt,sample_rate,channels -of json output/goose-hyperframes-10s.mp4 | tee evidence/ffprobe.json
+          python3 - <<'PY'
+          import hashlib, json, subprocess, sys
+          from pathlib import Path
+          media=Path("output/goose-hyperframes-10s.mp4")
+          probe=json.loads(Path("evidence/ffprobe.json").read_text())
+          streams=probe.get("streams",[])
+          video=next((s for s in streams if s.get("codec_type")=="video"),None)
+          audio=next((s for s in streams if s.get("codec_type")=="audio"),None)
+          duration=float(probe.get("format",{}).get("duration",0))
+          size=media.stat().st_size
+          checks={
+            "duration_10s": 9.5 <= duration <= 10.5,
+            "resolution_1280x720": bool(video and video.get("width")==1280 and video.get("height")==720),
+            "frame_rate_24": bool(video and video.get("avg_frame_rate")=="24/1"),
+            "h264": bool(video and video.get("codec_name")=="h264"),
+            "pixel_format_yuv420p": bool(video and video.get("pix_fmt")=="yuv420p"),
+            "aac_audio": bool(audio and audio.get("codec_name")=="aac"),
+            "audio_48khz": bool(audio and audio.get("sample_rate")=="48000"),
+            "file_size_bounded": 20_000 < size < 200_000_000,
+          }
+          scan=subprocess.run(["ffmpeg","-hide_banner","-i",str(media),"-vf","blackdetect=d=0.20:pix_th=0.10","-an","-f","null","-"],capture_output=True,text=True)
+          if scan.returncode != 0:
+            raise SystemExit("black-frame scan failed: "+scan.stderr[-1000:])
+          black=[line.strip() for line in scan.stderr.splitlines() if "black_start:" in line]
+          checks["no_black_frames"]=len(black)==0
+          digest=hashlib.sha256(media.read_bytes()).hexdigest()
+          report={"status":"PASS" if all(checks.values()) else "FAIL","duration_seconds":round(duration,3),"file_size_bytes":size,"sha256":digest,"video":video,"audio":audio,"checks":checks,"black_frame_events":black}
+          Path("evidence/qc-report.json").write_text(json.dumps(report,indent=2)+"\n")
+          print(json.dumps(report,indent=2))
+          if not all(checks.values()):
+            sys.exit("QC failed")
+          PY
+
+      - name: Extract representative frames and stage source evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          for t in 1 4 7 9; do ffmpeg -y -v error -ss "$t" -i output/goose-hyperframes-10s.mp4 -frames:v 1 "evidence/frame-${t}s.png"; done
+          cp motion-graphics/hyperframes-pilot/vertical-slice/index.html evidence/goose-authored-index.html
+          sha256sum output/goose-hyperframes-10s.mp4 | tee evidence/mp4.sha256
+
+      - name: Upload actual MP4 and QC evidence
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: goose-worker-pilot-${{ github.run_id }}
-          path: ${{ runner.temp }}/goose-pilot-artifact/AGENT_PILOT.md
+          name: root-media-cloud-goose-10s-vertical-slice-${{ github.run_id }}
+          path: |
+            output/goose-hyperframes-10s.mp4
+            evidence/
           if-no-files-found: error
           retention-days: 1
 
-      - name: Remove isolated extension container
+      - name: Remove extension container and proxy
         if: always()
         shell: bash
         run: |
-          if [ -n "${CONTAINER_ID:-}" ]; then
-            docker rm -f "$CONTAINER_ID" >/dev/null 2>&1 || true
-          fi
-          if [ -f "$RUNNER_TEMP/groq-proxy.pid" ]; then
-            kill "$(cat "$RUNNER_TEMP/groq-proxy.pid")" 2>/dev/null || true
-          fi
-
-  create-pilot-pr:
-    needs: goose-agent
-    name: Validate artifact and create feature-branch PR
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    permissions:
-      contents: write
-      pull-requests: write
-    steps:
-      - name: Checkout trusted workflow source
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          ref: ${{ github.sha }}
-          path: trusted
-          persist-credentials: false
-
-      - name: Download documentation-only artifact
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: goose-worker-pilot-${{ github.run_id }}
-          path: candidate
-
-      - name: Validate untrusted artifact and create PR
-        shell: bash
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PILOT_FILE: ${{ github.workspace }}/candidate/AGENT_PILOT.md
-        run: |
-          set -euo pipefail
-          node --check trusted/.github/scripts/create_pilot_pr.js
-          node trusted/.github/scripts/create_pilot_pr.js
+          if [ -n "${CONTAINER_ID:-}" ]; then docker rm -f "$CONTAINER_ID" >/dev/null 2>&1 || true; fi
+          if [ -f "$RUNNER_TEMP/groq-proxy.pid" ]; then kill "$(cat "$RUNNER_TEMP/groq-proxy.pid")" 2>/dev/null || true; fi
