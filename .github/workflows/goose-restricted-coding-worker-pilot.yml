@@ -2,6 +2,10 @@ name: Goose Restricted Coding Worker — 10s HyperFrames Vertical Slice
 
 on:
   workflow_dispatch:
+  push:
+    branches: [feat/goose-10s-hyperframes-vertical-slice]
+    paths:
+      - ".github/goose/dispatch-vertical-slice.once"
   pull_request:
     branches: [main]
     paths:
@@ -76,7 +80,7 @@ jobs:
           go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
 
   goose-render:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/feat/goose-10s-hyperframes-vertical-slice'
+    if: github.ref == 'refs/heads/feat/goose-10s-hyperframes-vertical-slice' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[GOOSE-VERTICAL-SLICE-ONCE]')))
     name: Goose writes scene; trusted runner renders and QC checks real MP4
     runs-on: ubuntu-24.04
     timeout-minutes: 30
