@@ -1775,3 +1775,9 @@ REGISTERED / GOOSE_RUN_ID / GOOSE_TASK_OUTPUT / IMPLEMENTED / TEST EVIDENCE / AC
 - Limit the Goose response budget to 1,200 tokens and keep the generated scene source under 12,000 bytes. Do not upgrade Groq or add billing.
 - No source file was written, no HyperFrames render ran, no MP4/QC artifact exists. A new one-time marker/dispatch requires a separately registered and reviewed run; do not blindly rerun.
 
+### Explicit one-time retry authorization — Goose vertical slice run #2
+- Authorize one additional bounded Goose attempt after the context-budget remediation above.
+- Trigger only on exact feature branch `feat/goose-10s-hyperframes-vertical-slice`, only when `.github/goose/dispatch-vertical-slice-retry-02.once` changes and the commit subject contains `[GOOSE-VERTICAL-SLICE-RETRY-02]`.
+- This is one run only; no automatic retries or repeated marker commits. PR events remain test-only.
+- Acceptance remains: Goose writes and validates the fixed source, then trusted HyperFrames/FFmpeg/ffprobe steps produce a real 10-second MP4 and fail-closed QC. If Groq still rate-limits, stop and report BLOCKED; do not upgrade or add billing.
+
