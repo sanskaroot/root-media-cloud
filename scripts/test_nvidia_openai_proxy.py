@@ -3,7 +3,7 @@ import json
 import unittest
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 MODULE = ROOT / "scripts" / "nvidia_openai_proxy.py"
 spec = importlib.util.spec_from_file_location("nvidia_openai_proxy", MODULE)
 proxy = importlib.util.module_from_spec(spec)
