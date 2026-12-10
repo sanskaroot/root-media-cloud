@@ -1,4 +1,4 @@
-name: Goose + Gemini — 20s SANSKAROOT KIDS Jungle Intro
+name: Goose + Gemini — 20s SANSKAROOT KIDS Topic Video
 
 on:
   workflow_dispatch:
@@ -289,7 +289,7 @@ jobs:
           mkdir -p motion-graphics/hyperframes-pilot/jungle-intro
           cp "$CLEAN_WORKSPACE/motion-graphics/hyperframes-pilot/jungle-intro/index.html" motion-graphics/hyperframes-pilot/jungle-intro/index.html
           test -s motion-graphics/hyperframes-pilot/jungle-intro/index.html
-          sha256sum motion-graphics/hyperframes-pilot/jungle-intro/index.html | tee "$RUNNER_TEMP/jungle-source.sha256"
+          sha256sum motion-graphics/hyperframes-pilot/jungle-intro/index.html | tee "$RUNNER_TEMP/topic-source.sha256"
 
       - name: Install Node 22, FFmpeg and fonts
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -317,25 +317,25 @@ jobs:
           set -euo pipefail
           npx --yes hyperframes@0.10.18 lint ./motion-graphics/hyperframes-pilot/jungle-intro
           mkdir -p output evidence
-          npx --yes hyperframes@0.10.18 render ./motion-graphics/hyperframes-pilot/jungle-intro --output output/jungle-intermediate.mp4 --fps 24 --quality draft --workers 1
-          test -s output/jungle-intermediate.mp4
+          npx --yes hyperframes@0.10.18 render ./motion-graphics/hyperframes-pilot/jungle-intro --output output/topic-intermediate.mp4 --fps 24 --quality draft --workers 1
+          test -s output/topic-intermediate.mp4
 
-      - name: FFmpeg final encode with synthetic music-like bed and jungle ambience
+      - name: FFmpeg final encode with synthetic music-like bed and topic ambience
         shell: bash
         run: |
           set -euo pipefail
-          ffmpeg -hide_banner -y -i output/jungle-intermediate.mp4 -f lavfi -i "anoisesrc=color=pink:amplitude=0.012:sample_rate=48000:duration=20,highpass=f=450,lowpass=f=6500,volume=0.35" -f lavfi -i "sine=frequency=880:sample_rate=48000:duration=20,volume=0.012,tremolo=f=2.8:d=0.8" -f lavfi -i "sine=frequency=1174:sample_rate=48000:duration=20,volume=0.009,tremolo=f=3.6:d=0.75" -filter_complex "[1:a][2:a][3:a]amix=inputs=3:duration=longest:normalize=0,alimiter=limit=0.85[a]" -map 0:v:0 -map "[a]" -t 20 -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p -r 24 -c:a aac -b:a 128k -ar 48000 -movflags +faststart output/SANSKAROOT-KIDS-Jungle-Intro-20s.mp4
-          test -s output/SANSKAROOT-KIDS-Jungle-Intro-20s.mp4
+          ffmpeg -hide_banner -y -i output/topic-intermediate.mp4 -f lavfi -i "anoisesrc=color=pink:amplitude=0.012:sample_rate=48000:duration=20,highpass=f=450,lowpass=f=6500,volume=0.35" -f lavfi -i "sine=frequency=880:sample_rate=48000:duration=20,volume=0.012,tremolo=f=2.8:d=0.8" -f lavfi -i "sine=frequency=1174:sample_rate=48000:duration=20,volume=0.009,tremolo=f=3.6:d=0.75" -filter_complex "[1:a][2:a][3:a]amix=inputs=3:duration=longest:normalize=0,alimiter=limit=0.85[a]" -map 0:v:0 -map "[a]" -t 20 -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p -r 24 -c:a aac -b:a 128k -ar 48000 -movflags +faststart output/SANSKAROOT-KIDS-20s-Topic-Video.mp4
+          test -s output/SANSKAROOT-KIDS-20s-Topic-Video.mp4
 
       - name: ffprobe and fail-closed QC
         shell: bash
         run: |
           set -euo pipefail
-          ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,width,height,r_frame_rate,avg_frame_rate,pix_fmt,sample_rate,channels -of json output/SANSKAROOT-KIDS-Jungle-Intro-20s.mp4 | tee evidence/ffprobe.json
+          ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,width,height,r_frame_rate,avg_frame_rate,pix_fmt,sample_rate,channels -of json output/SANSKAROOT-KIDS-20s-Topic-Video.mp4 | tee evidence/ffprobe.json
           python3 - <<'PY'
           import hashlib,json,subprocess,sys
           from pathlib import Path
-          p=Path("output/SANSKAROOT-KIDS-Jungle-Intro-20s.mp4")
+          p=Path("output/SANSKAROOT-KIDS-20s-Topic-Video.mp4")
           d=json.loads(Path("evidence/ffprobe.json").read_text())
           streams=d.get("streams",[])
           v=next((x for x in streams if x.get("codec_type")=="video"),None)
@@ -367,17 +367,17 @@ jobs:
           print(json.dumps(report,indent=2))
           if not all(checks.values()): sys.exit("QC failed")
           PY
-          for t in 1 5 9 13 17 19; do ffmpeg -y -v error -ss "$t" -i output/SANSKAROOT-KIDS-Jungle-Intro-20s.mp4 -frames:v 1 "evidence/frame-${t}s.png"; done
+          for t in 1 5 9 13 17 19; do ffmpeg -y -v error -ss "$t" -i output/SANSKAROOT-KIDS-20s-Topic-Video.mp4 -frames:v 1 "evidence/frame-${t}s.png"; done
           cp motion-graphics/hyperframes-pilot/jungle-intro/index.html evidence/goose-authored-index.html
-          cp "$RUNNER_TEMP/jungle-source.sha256" evidence/jungle-source.sha256
-          sha256sum output/SANSKAROOT-KIDS-Jungle-Intro-20s.mp4 | tee evidence/mp4.sha256
+          cp "$RUNNER_TEMP/topic-source.sha256" evidence/topic-source.sha256
+          sha256sum output/SANSKAROOT-KIDS-20s-Topic-Video.mp4 | tee evidence/mp4.sha256
 
       - name: Upload MP4 and QC evidence
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: SANSKAROOT-KIDS-Jungle-Intro-20s-${{ github.run_id }}
+          name: SANSKAROOT-KIDS-20s-Topic-Video-${{ github.run_id }}
           path: |
-            output/SANSKAROOT-KIDS-Jungle-Intro-20s.mp4
+            output/SANSKAROOT-KIDS-20s-Topic-Video.mp4
             evidence/
           if-no-files-found: error
           retention-days: 3
