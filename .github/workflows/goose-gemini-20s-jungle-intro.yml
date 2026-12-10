@@ -240,7 +240,7 @@ jobs:
           MARKER=false
           if grep -Fq 'GOOSE_JUNGLE_INTRO_COMPLETE' "$OUTPUT" && [ -s "$CLEAN_WORKSPACE/motion-graphics/hyperframes-pilot/jungle-intro/index.html" ]; then MARKER=true; fi
           printf 'GOOSE_EXIT_CODE=%s\n' "$GOOSE_EXIT"
-          echo "GOOSE_TURN_LIMIT=4"
+          echo "GOOSE_TURN_LIMIT=6"
           echo "GOOSE_TOOL_REPETITION_LIMIT=1"
           printf 'GOOSE_SCENE_FILE_CREATED=%s\n' "$MARKER"
           python3 - "$OUTPUT" <<'PY'
