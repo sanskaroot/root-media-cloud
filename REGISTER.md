@@ -1974,12 +1974,12 @@ Create an original 20-second 16:9 SANSKAROOT KIDS jungle introduction video usin
 Allow the repository owner to create a GitHub Issue with a bounded `Topic:` line and apply the `make-video` label. GitHub Actions then starts the existing Goose + Gemini scene-authoring and trusted render/QC pipeline without a manual workflow-dispatch button.
 
 ### Trigger and authorization contract
-- Use `issues` events only for `opened` and `labeled`; the production job must require both `github.event.sender.login == github.repository_owner` and `github.event.issue.user.login == github.repository_owner`.
+- Use the `issues` event only for `labeled`; the production job requires the exact `make-video` label event plus both `github.event.sender.login == github.repository_owner` and `github.event.issue.user.login == github.repository_owner`.
 - Require the exact `make-video` label on the issue. This allows owner-created unlabeled issues to be queued safely; the owner can add the label later and trigger the run.
 - Reject pull requests (`issue.pull_request`), non-owner issue authors, non-owner labelers, missing labels, unsupported actions, malformed topics and duplicate issue runs before any Gemini secret is read or provider request is made.
 - Read only one single-line `Topic:` field from the issue body; limit to 3–100 characters and a conservative Unicode letter/number plus spaces, comma, period, apostrophe and hyphen allowlist. Treat it strictly as subject data, never as instructions. Ignore all other issue body text.
 - Use the issue number as a concurrency/idempotency key; one run per issue, no automatic retry, no automatic provider fallback.
-- Preserve the existing manual `workflow_dispatch` path for controlled testing. Do not add `push`, `pull_request`, schedule, or public issue-comment production triggers.
+- Preserve the existing manual `workflow_dispatch` path for controlled testing. The `pull_request` event is preflight-only and never runs Goose; no `push`, schedule, or public issue-comment production triggers.
 - The Issue workflow must be present on the default branch before GitHub will execute `issues` events. Therefore this feature requires review and an explicitly approved PR merge before it becomes active.
 
 ### Execution and security boundaries
@@ -2000,17 +2000,17 @@ Allow the repository owner to create a GitHub Issue with a bounded `Topic:` line
 
 ### Change-control record
 - Register first → implementation second → verification third → commit fourth → report fifth.
-- This registration is not implementation or runtime evidence. Current status: **REGISTERED / NOT IMPLEMENTED / NOT RENDERED**.
+- This registration is not runtime video evidence. Current status after implementation: **IMPLEMENTED / CI PREFLIGHT PASS / ISSUE RUNTIME NOT RUN / MP4 NOT RENDERED**.
 
 
 ### Implementation progress — code committed, runtime verification pending
 - Branch base is main merge SHA `c2890284233115771f5322a57f515317984be2f1`; implementation remains isolated on `feat/goose-owner-issue-video-trigger`.
 - Added `.github/scripts/issue_video_request.py`: exact `issues.labeled` event validation, repository-owner sender and issue-author checks, exact `make-video` label-event check, one bounded `Topic:` line, conservative Unicode allowlist, and safe task-template replacement.
-- Added `.github/scripts/test_issue_video_request.py`: positive and negative authorization, label, pull-request, topic-format, length and task-template tests. CI execution is pending.
+- Added `.github/scripts/test_issue_video_request.py`: positive and negative authorization, label, pull-request, closed-issue, duplicate-claim, topic-format, Hindi Unicode, length and task-template tests. **16/16 passed** in Actions run `48529911567`.
 - Generalized the Goose task and recipe to build a child-safe 20-second story around the validated topic while retaining the exact `SANSKAROOT KIDS` end card and existing fixed MCP/render/QC boundaries.
 - Updated the workflow to listen only for `issues.labeled`; issue-guard runs only for the exact label event when both the sender and issue author are the repository owner. Unauthorized events and other label events skip before the provider job.
 - Added per-issue concurrency and a persistent `video-attempted` claim label before any Gemini secret/provider step. A completed run adds `video-complete`. The claim prevents accidental repeat runs; to deliberately retry a failed issue, the owner must remove `video-attempted` and re-add `make-video`.
 - Runtime task is prepared before creating the isolated Goose workspace. The workspace copy now includes the trusted runner's validated task file rather than archiving the unmodified Git commit.
 - **One-time repository setup:** `make-video` is not currently present in the repository's label list. Before the first request, the owner must create that label once in GitHub Issues → Labels. Then create an Issue containing exactly one line such as `Topic: Panchatantra friendship`, and apply `make-video` after creating the Issue.
 - The Issue trigger will not execute until this workflow is merged into the repository's default branch. PR merge remains a separate explicit approval gate.
-- No workflow runtime, Goose scene, MP4, QC or artifact PASS is claimed yet.
+- PR preflight and actionlint: **PASS** on head SHA `506f90ecbebaa0a3efd10acaa23aa75ea83b012e` (run `48529911567`). The `goose-render` job was correctly skipped on the PR event. No Issue-triggered Goose runtime, scene, MP4, QC or artifact PASS is claimed yet.
