@@ -1903,3 +1903,16 @@ REGISTERED / GOOSE_RUN_ID / GOOSE_TASK_OUTPUT / IMPLEMENTED / TEST EVIDENCE / AC
 - NVIDIA check uses `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` native OpenAI-compatible `tools` + forced `tool_choice`.
 - Only after this direct API function-call check passes does the job start LiteLLM and invoke Goose's two restricted MCP tools.
 - No tool call is executed during native API qualification; it only checks the returned function name and exact synthetic argument. Goose remains the actor that must actually call the fixed MCP tools.
+
+
+## Goose provider tool-call runtime diagnostics correction — 2026-12-10
+
+- Runtime review of manual provider acceptance runs on main SHA `47e88a042c8a3667dd0c43ad72007eabf7e0dd7e`:
+  - Gemini run #48476968466 passed the native function-call gate, Goose bounded two-tool task, fixed-file marker check, and host-side file verification.
+  - NVIDIA run #48476985861 passed the native function-call gate and started the loopback LiteLLM gateway; Goose exited 0 but did not create the fixed marker file, so the end-to-end Goose tool-call acceptance failed.
+- Do not label NVIDIA Goose tool calling as supported based only on the native provider API check. Gemini is the only currently qualified provider for the restricted Goose tool-call pilot.
+- Correct the workflow to emit bounded, non-sensitive diagnostics from Goose's captured output: exit status, output byte count, presence of expected tool names/completion marker, and a small allowlisted failure category. Never print raw model output, prompts, tool arguments, credentials, headers, or provider error bodies. Do not log reasoning/chain-of-thought.
+- Add a fail-closed guard so production/creative tasks can select Gemini only while NVIDIA Goose acceptance remains failed; NVIDIA remains available for separate native API experiments only.
+- Keep manual workflow dispatch; no retries, no automatic failover, no replay of partially completed tools. Keep synthetic-only test and existing network-disabled, credential-isolated MCP container.
+- After diagnostics are added, run preflight tests and inspect the sanitized failure evidence. Any NVIDIA compatibility fix must be separately registered and tested before changing qualification.
+- No paid APIs, new credentials, billing, external services, private content, production deployment, publishing, main push/merge, or destructive Git operations are authorized by this entry.
