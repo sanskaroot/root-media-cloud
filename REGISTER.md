@@ -1920,7 +1920,7 @@ REGISTERED / GOOSE_RUN_ID / GOOSE_TASK_OUTPUT / IMPLEMENTED / TEST EVIDENCE / AC
 
 ## Goose + Gemini — 20-second SANSKAROOT KIDS Jungle Intro — 2026-12-10
 
-**Status:** REGISTERED — implementation pending  
+**Status:** IMPLEMENTED — offline preflight verified; provider execution not yet run  
 **Branch:** `feat/goose-gemini-20s-jungle-intro`  
 **Base:** `304575b7f5639d06467ba5e45cfae53f07b6352c`
 
@@ -2113,3 +2113,14 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - In that PR run, `issue-guard` and `goose-render` were correctly SKIPPED. No NVIDIA API call, Goose runtime task, quota artifact, scene file, render, MP4 or QC was produced by preflight.
 - Security boundary: no key value read or printed; no new credential created; no secret exposed to Goose/MCP; no retries; no billing or paid provider; no merge/publish/deploy.
 - **BLOCKER:** this GitHub connection exposes read/write repository and run-inspection actions but no workflow-dispatch action. The workflow is still on the unmerged feature branch; provider dispatch must wait until the user explicitly approves merging PR #72 into `main`, then one manual dispatch with `allow_nvidia_call=true`. Do not merge or dispatch automatically.
+
+
+### Implementation and verification update — 2026-12-10
+- Added `scripts/nvidia_openai_proxy.py`: fixed NVIDIA NIM endpoint/model, loopback-only listener, ephemeral local gateway credential, no automatic retries, per-run request cap (6), output-token cap (2,048), upstream timeout (75s), first-upstream-failure latch, safe error redaction, HTTP status counts, 429/402 counts, token usage only when returned, allowlisted rate-limit/retry headers, and `UNKNOWN` when provider metrics are not exposed.
+- Added offline tests in `scripts/test_nvidia_openai_proxy.py` for status classification, safe error extraction, credential redaction, rate-header allowlist, and bounded/no-retry guards.
+- Reworked workflow to use only `secrets.NVIDIA_API_KEY` and fixed model `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`; no Gemini secret is passed. Provider run requires manual `workflow_dispatch` with `allow_nvidia_call=true`; default false. Issue and PR events cannot run provider calls.
+- Goose receives only an ephemeral local gateway credential; provider key remains in runner-side proxy. Goose is bounded to 6 turns and 1 tool repetition. The run reports provider status and safe quota telemetry; diagnostic artifact is uploaded even on failure.
+- Latest verified PR preflight run before the final one-line telemetry correction: `48552386008` on SHA `a6bdf042a44974496797c44cac7c867f01fc6a3c`; preflight success, actionlint success, `goose-render` skipped, no artifacts and no NVIDIA API call.
+- The workflow was subsequently corrected to report the configured 6-turn limit and include `usage_reported` in its status output. This last correction is commit `a571419dbd9c7c8a262db9cdf8b048188a366dcb`; fresh CI evidence for this exact SHA is pending.
+- Current state: no provider-backed Goose execution, no scene file, no MP4. NVIDIA key presence/project linkage and account-specific RPM/TPM/RPD remain unverified. The proxy records rate-limit headers if NVIDIA returns them; it does not invent daily quota figures.
+- No merge, main push, billing change, paid API, publishing, or deployment.
