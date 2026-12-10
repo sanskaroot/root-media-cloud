@@ -16,6 +16,7 @@ def valid_event():
         "label": {"name": "make-video"},
         "issue": {
             "user": {"login": "sanskaroot"},
+            "state": "open",
             "body": "Please make a short video.\nTopic: Panchatantra friendship",
             "labels": [{"name": "make-video"}],
         },
@@ -55,6 +56,13 @@ class IssueVideoRequestTests(unittest.TestCase):
     def test_rejects_missing_label(self):
         event = valid_event()
         event["issue"]["labels"] = []
+        with self.assertRaises(ValueError):
+            module.validate_issue_event(event, "sanskaroot")
+
+
+    def test_rejects_closed_issue(self):
+        event = valid_event()
+        event["issue"]["state"] = "closed"
         with self.assertRaises(ValueError):
             module.validate_issue_event(event, "sanskaroot")
 
