@@ -88,6 +88,20 @@ class RestrictedMcpTests(unittest.TestCase):
             "params":{"name":"write_scene_source","arguments":{"path":"../../tmp/x","content":VALID_HTML}}})
         self.assertTrue(bad["result"]["isError"])
 
+    def test_recipe_uses_goose_model_facing_tool_names(self):
+        recipe_path = SCRIPT.parents[2] / ".github" / "goose" / "worker-pilot.yaml"
+        task_path = SCRIPT.parents[2] / ".github" / "goose" / "tasks" / "TASK.md"
+        recipe = recipe_path.read_text(encoding="utf-8")
+        task = task_path.read_text(encoding="utf-8")
+        for name in (
+            "restricted_worker__read_task",
+            "restricted_worker__read_reference",
+            "restricted_worker__write_scene_source",
+            "restricted_worker__validate_scene_source",
+        ):
+            self.assertIn(name, recipe)
+            self.assertIn(name, task)
+
     def test_no_process_network_or_environment_access(self):
         import ast
         source = SCRIPT.read_text(encoding="utf-8")

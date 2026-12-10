@@ -14,7 +14,7 @@ Create one original synthetic 10-second Hindi 2D scene. The trusted runner will 
 These tools return bounded excerpts/summaries, not whole large files. Do not ask for other files.
 
 ## Only permitted write
-Use `write_scene_source` once to create exactly:
+Use `restricted_worker__write_scene_source` once to create exactly:
 `motion-graphics/hyperframes-pilot/vertical-slice/index.html`
 
 No other write paths, no overwrite. If it already exists, stop.
@@ -37,10 +37,10 @@ Create an original, visually clear 10-second scene about a tiny seed becoming a 
 - No fetch, network, event handlers, eval, iframe, external import or remote content.
 
 ## Tool sequence
-1. Call `read_task` with `task_id: root-media-cloud-10s-v1`.
-2. Read the six named references.
-3. Call `write_scene_source` once with the complete HTML string.
-4. Call `validate_scene_source` with `task_id: root-media-cloud-10s-v1`.
+1. Call `restricted_worker__read_task` with `task_id: root-media-cloud-10s-v1`.
+2. Call `restricted_worker__read_reference` for each of the six named references.
+3. Call `restricted_worker__write_scene_source` once with the complete HTML string.
+4. Call `restricted_worker__validate_scene_source` with `task_id: root-media-cloud-10s-v1`.
 5. Finish with exact marker `GOOSE_VERTICAL_SLICE_COMPLETE` only after validation passes.
 
 Do not blindly retry a failed/malformed tool call. If a tool rejects the content, stop and report the bounded error.

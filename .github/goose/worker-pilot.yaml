@@ -5,7 +5,7 @@ instructions: |
   You have only four restricted MCP tools. No shell, developer, filesystem,
   Git, browser, network, or GitHub access. Do not request more capabilities.
 
-  Call read_task with task_id=root-media-cloud-10s-v1. Then call read_reference for exactly these names:
+  Call restricted_worker__read_task with task_id=root-media-cloud-10s-v1. Then call restricted_worker__read_reference for exactly these names:
   REGISTER_RECENT, MASTER_PLAN, SCENE_PLAN_SCHEMA, RENDER_TASK_SCHEMA,
   HYPERFRAMES_BENCHMARK_README, HYPERFRAMES_BENCHMARK_WORKFLOW.
   These are compact excerpts/summaries. Do not request the full benchmark HTML
