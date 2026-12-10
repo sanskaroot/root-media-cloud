@@ -1828,3 +1828,29 @@ REGISTERED / GOOSE_RUN_ID / GOOSE_TASK_OUTPUT / IMPLEMENTED / TEST EVIDENCE / AC
 - This is an API credential/connectivity test only, not proof of Goose compatibility, tool calling, quota headroom, or production suitability. Those require separate registered Goose tests.
 - Workflow is `workflow_dispatch` only, contents:read, no artifact upload, no auto-run on PR/push, no retries, no paid fallback. Existing Groq workflow remains unchanged.
 - Add the workflow path to the allowed paths for this staged validation. After exact-head preflight passes, user may manually dispatch Gemini and NVIDIA separately. Do not merge or change main without explicit approval.
+
+
+### Provider tool-calling validation and prepared gateway evaluation — 2026-12-10
+- User direction: use a maintained, ready-made gateway rather than writing another custom failover proxy; test providers before enabling fallback.
+- Register-first sequence:
+  1. Keep current manual provider API smoke as credential/connectivity check only.
+  2. Add provider-specific Goose tool-calling acceptance test: one bounded task must create exactly one allowlisted file and run the fixed test command through the existing restricted worker. Run Gemini and NVIDIA separately; only providers passing all checks may enter the eligible provider list.
+  3. Evaluate LiteLLM Proxy as the preferred maintained gateway candidate, pinned to an exact reviewed version/image digest. Review its dependency/license/security surface and required minimal config before adoption. Do not adopt the new freelm package without a separate code, provenance, license, dependency and security review; its current release line is very new.
+  4. Configure only two explicit model groups/providers (Gemini and NVIDIA); no OpenRouter, Groq, or implicit provider discovery in this failover route. Bind only the selected providers' secrets to the gateway process. Goose receives loopback URL + dummy key only.
+  5. Enable request-level fallback only after both providers independently pass Goose tool-call tests. Prefer fallback at a completed task/turn boundary; do not replay a partially completed tool call blindly. Preserve task state and validate tool-call IDs/results across provider changes.
+  6. Run one bounded end-to-end 10-second render/QC task through the gateway. Production remains NOT APPROVED until both provider tool-call tests and real render/QC pass.
+- Gemini AI Studio key compatibility note: Google documents an OpenAI-compatible Gemini API endpoint at https://generativelanguage.googleapis.com/v1beta/openai/; this is distinct from Vertex AI's OpenAI-compatible endpoint, which uses Google Cloud OAuth. Verify current official Gemini API docs and supported model/tool-call fields before selecting the endpoint/model. Do not assume a Gemini model-list endpoint or model alias is stable.
+- NVIDIA hosted endpoint base: https://integrate.api.nvidia.com/v1; models are listed at /models, inference at /chat/completions. Choose a model only after live catalog check and tool-call compatibility test.
+- Test safety: synthetic fixed task only; no private scripts, voice recordings, source secrets, user data, or proprietary content sent to free-tier providers. Never log prompt bodies, tool arguments, API keys, or raw provider errors. No artifacts containing secrets or task context.
+- No paid APIs, OpenRouter credit, billing, new credentials, external relay, production deployment, auto-publishing, main push/merge, or destructive Git operations.
+- Rollback: remove the gateway integration from the feature branch and retain the existing bounded worker path; do not alter main.
+
+
+### Provider smoke-test response diagnostics correction — 2026-12-10
+- Diagnosis from the first manual Gemini and NVIDIA smoke runs: both selected jobs reached the response-validation branch; neither emitted a missing-secret marker or sanitized HTTP-error status. The existing exact `API_OK` substring requirement is not a reliable API-health assertion. This does not yet prove provider keys/endpoints are fully valid or establish Goose compatibility.
+- Correct the smoke test to validate transport/inference response shape rather than exact model wording: require a structurally valid response with at least one non-empty assistant text segment; strip whitespace; do not require the model to echo `API_OK` exactly.
+- Raise the tiny generation budget to a bounded 256 output tokens to reduce false negatives from reasoning/formatting overhead. Keep a short fixed harmless prompt and temperature 0 where supported.
+- Emit only safe diagnostics: provider, returned model identifier, HTTP status, finish reason, text-present boolean, text length, and total token usage when provided. Do not emit answer prefixes, prompt text, full response JSON, headers, API keys, raw provider errors, or tool arguments. Do not log chain-of-thought/reasoning fields.
+- Treat HTTP 401/403 as authentication, 429 as quota/rate-limit, other HTTP errors as provider errors, and malformed/empty success payloads as response-shape failures. Keep errors sanitized.
+- Re-run Gemini and NVIDIA separately using the existing manual workflow only. Passing this smoke test proves only basic inference response handling; it does not prove function/tool calling. Provider-specific Goose tool-call tests remain a separate required gate before gateway/failover work.
+- No LiteLLM/freelm installation, proxy integration, automatic failover, paid fallback, OpenRouter credit, new credentials, main merge/push, publishing/deployment, or destructive Git action is authorized by this diagnostic amendment.
