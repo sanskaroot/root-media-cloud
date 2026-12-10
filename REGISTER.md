@@ -2014,3 +2014,39 @@ Allow the repository owner to create a GitHub Issue with a bounded `Topic:` line
 - **One-time repository setup:** `make-video` is not currently present in the repository's label list. Before the first request, the owner must create that label once in GitHub Issues → Labels. Then create an Issue containing exactly one line such as `Topic: Panchatantra friendship`, and apply `make-video` after creating the Issue.
 - The Issue trigger will not execute until this workflow is merged into the repository's default branch. PR merge remains a separate explicit approval gate.
 - PR preflight and actionlint: **PASS** on head SHA `506f90ecbebaa0a3efd10acaa23aa75ea83b012e` (run `48529911567`). The `goose-render` job was correctly skipped on the PR event. No Issue-triggered Goose runtime, scene, MP4, QC or artifact PASS is claimed yet.
+
+
+
+## Gemini quota guard and offline Goose qualification — 2026-12-10
+
+**Status:** REGISTERED — implementation pending  
+**Branch:** `feat/goose-gemini-quota-guard-offline-tests`  
+**Base:** `main` (current default branch)
+
+### Problem evidence
+- Latest owner Issue run `48535319897` failed during Goose scene authoring with safe failure category `provider_rate_limit`; no scene file was created and render/QC/artifact steps were skipped.
+- The current workflow performs a separate Gemini native function-calling request before Goose, which can consume quota even when scene-authoring never starts.
+- The current `issues.labeled` trigger automatically enters the provider job after owner authorization; this is incompatible with the user's instruction to stop all Gemini calls until quota recovery and explicit approval.
+
+### Registered remediation
+1. Disable provider execution on Issue events. Keep Issue authorization/validation as a no-provider path; no Gemini secret access or provider call from Issue labeling.
+2. Add an explicit opt-in gate to manual workflow dispatch; default must be false. A real provider run must not start unless the user deliberately dispatches with the gate enabled after quota recovery.
+3. Remove the standalone Gemini native function-calling test from the production Goose path. It is not a substitute for Goose task completion and spends an additional provider request.
+4. Configure the LiteLLM Gemini deployment with provider retries disabled. Treat HTTP 429/resource-exhausted as terminal for the run; do not loop, fallback, or automatically re-dispatch.
+5. Bound Goose turns and tool repetitions. Record per-run request count, successful/failed requests and rate-limit events without recording prompt bodies, credentials, authorization headers, or gateway keys.
+6. Add deterministic offline tests that call the restricted MCP worker directly to exercise read-task, write-scene, create-once behavior, validation, invalid source rejection, and secret/network boundary checks. These tests must not import credentials or contact Gemini.
+7. Ensure dummy gateway credentials are not printed to workflow logs or persisted in artifacts.
+8. Do not run or re-run any provider workflow while implementing or testing this remediation.
+
+### Acceptance gates
+- Register update committed before implementation.
+- Unit tests prove offline scene-writing and validation without network/provider access.
+- Workflow static tests prove Issue events cannot start the provider job and manual provider opt-in defaults to false.
+- Workflow static tests prove provider retry count is zero and Goose turn/tool-call bounds are explicit.
+- Call accounting is emitted as counts only and never includes keys, headers, prompts, or response payloads.
+- CI/preflight may run without Gemini secrets or provider calls.
+- No actual Gemini run until quota recovery is confirmed and the user explicitly authorizes one controlled run.
+- No paid API, billing, new credential, merge, publishing, or destructive Git operation is authorized by this registration.
+
+### Change-control state
+REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA and final status to be appended only after they are actually verified.
