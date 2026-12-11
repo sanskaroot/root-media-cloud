@@ -26,17 +26,30 @@ def normalize_tokens(payload):
     for seg in segments:
         tokens=seg.get("tokens", [])
         if not isinstance(tokens, list): raise ValueError("segment tokens must be an array")
+        current=None
         for token in tokens:
-            text=str(token.get("text", "")).strip()
-            if not text or text in {"[BLANK_AUDIO]"}: continue
+            raw=str(token.get("text", ""))
+            if not raw.strip() or raw.strip() in {"[BLANK_AUDIO]"}: continue
             ts=token.get("timestamps", {})
-            start=token.get("start", ts.get("from"))
-            end=token.get("end", ts.get("to"))
+            offsets=token.get("offsets", {})
+            start=token.get("start", ts.get("from", offsets.get("from")))
+            end=token.get("end", ts.get("to", offsets.get("to")))
             if start is None or end is None: continue
             a,b=_seconds(start),_seconds(end)
             if a < 0 or b <= a: raise ValueError(f"invalid token interval: {a}, {b}")
-            words.append({"start":round(a,3),"end":round(b,3),"text":text})
-    words.sort(key=lambda x:(x["start"],x["end"]))
+            # Whisper token strings use leading whitespace as a word boundary.
+            boundary=raw[0].isspace()
+            piece=raw.strip()
+            if boundary and current:
+                words.append(current); current=None
+            if current is None:
+                current={"start":round(a,3),"end":round(b,3),"text":piece}
+            else:
+                current["end"]=round(max(current["end"],b),3)
+                current["text"]+=piece
+        if current: words.append(current)
+    for left,right in zip(words,words[1:]):
+        if right["start"] < left["start"]: raise ValueError("non-monotonic word timestamps")
     for left,right in zip(words,words[1:]):
         if right["start"] < left["start"]: raise ValueError("non-monotonic word timestamps")
     return {"schema_version":"1.0.0","language":"hi","segments":words}

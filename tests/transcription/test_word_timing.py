@@ -32,6 +32,23 @@ class WordTimingTests(unittest.TestCase):
     def test_missing_timestamps_are_not_fabricated(self):
         p={"transcription":[{"tokens":[{"text":"अनुमान","text2":"x"}]}]}
         self.assertEqual(m.normalize_tokens(p)["segments"],[])
+    def test_whisper_cpp_native_timestamp_and_subword_merge(self):
+        p={"transcription":[{"tokens":[
+            {"text":" सं","timestamps":{"from":"00:00:01.000","to":"00:00:01.200"}},
+            {"text":"स्कार","timestamps":{"from":"00:00:01.200","to":"00:00:01.450"}},
+            {"text":" रूट","timestamps":{"from":"00:00:01.460","to":"00:00:01.800"}},
+            {"text":"!","timestamps":{"from":"00:00:01.800","to":"00:00:01.850"}}
+        ]}]}
+        words=m.normalize_tokens(p)["segments"]
+        self.assertEqual([w["text"] for w in words],["संस्कार","रूट!"])
+        self.assertEqual(words[0]["start"],1.0)
+        self.assertEqual(words[0]["end"],1.45)
+    def test_rejects_out_of_order_timestamps(self):
+        p={"transcription":[{"tokens":[
+            {"text":" पहला","timestamps":{"from":"00:00:02.000","to":"00:00:02.200"}},
+            {"text":" दूसरा","timestamps":{"from":"00:00:01.000","to":"00:00:01.200"}}
+        ]}]}
+        with self.assertRaises(ValueError): m.normalize_tokens(p)
     def test_long_hour_timestamp(self):
         self.assertEqual(m.stamp(3661.25),"01:01:01.250")
 
