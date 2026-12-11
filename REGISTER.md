@@ -2384,3 +2384,17 @@ Implement a deterministic, dependency-free Story Engine that converts a supplied
 - Verification boundary: **integration contract/manifest pipeline verified**. This does NOT verify actual HyperFrames scene rendering, FFmpeg MP4 generation, external audio sync, captioning, QC on a rendered file, or visual acceptance. Those remain subsequent batches/gates.
 - Security/execution boundary: synthetic fixtures only; no private JAIIB content, Suraj Voice WAV, TTS, model download, paid API/assets, new credentials, auto-publishing, laptop render, RME/Windows Worker or BullRoot changes. No merge performed.
 - Current status: **IMPLEMENTED / HOSTED CONTRACT TESTS PASS / RENDER INTEGRATION NOT YET VERIFIED**.
+
+
+## Batch 9 — HyperFrames + FFmpeg synthetic end-to-end render — REGISTERED FIRST — 2026-12-11
+- Scope lock: only `sanskaroot/root-media-cloud`; based on Batch 8 integration branch. No ROOT Media Engine/Windows Worker or BullRoot changes.
+- Objective: consume the Batch 8 render manifest, generate a deterministic multi-scene HyperFrames/GSAP composition, render it on GitHub-hosted Ubuntu, and use FFmpeg as the final mux/encode owner.
+- Synthetic Hindi-only content; install/check Noto Sans Devanagari on the hosted runner. Preserve whole Hindi text nodes; no grapheme splitting.
+- Render target: 1280×720, 24 fps, H.264/yuv420p, AAC audio track using synthetic tone only for the test, concurrency/workers=1. Keep short duration based on fixture manifest.
+- Add deterministic manifest-to-scene adapter and tests for escaping Hindi text/HTML, scene order, durations, transition ownership, font declaration, output settings and fail-closed input validation.
+- GitHub Actions: Ubuntu 24.04; Node 22.19.0; pinned HyperFrames 0.10.18 and GSAP 3.14.2; FFmpeg/FFprobe; Noto Sans Devanagari; upload MP4, generated HTML, ffprobe/QC, representative frames and SHA-256.
+- QC: expected scene count/duration, 1280×720, 24fps, H.264/yuv420p, AAC, A/V duration alignment, visible motion, no black frames, non-empty output and MP4 SHA-256. Inspect representative rendered frames for Devanagari glyphs/matras and scene transitions before claiming visual acceptance.
+- Human approval gate is required before final production render; this batch is a synthetic technical benchmark only. No publishing or private YouTube handoff.
+- Exclusions: private JAIIB material, Suraj Voice WAV, TTS, model downloads, paid APIs/assets, new credentials, auto-publishing, external storage, laptop rendering, and accepted-video mutation.
+- Acceptance: register and detailed brief first; deterministic adapter tests; hosted HyperFrames render + FFmpeg final output; ffprobe/QC and artifact upload; inspect actual rendered frames. If any gate fails, report PARTIAL and fix before proceeding.
+- Registration status: **REGISTERED — implementation not started.** No merge without explicit user approval.
