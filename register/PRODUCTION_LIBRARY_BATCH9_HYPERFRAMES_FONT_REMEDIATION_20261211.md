@@ -36,3 +36,10 @@ Synthetic-only. GitHub-hosted Ubuntu 24.04, one worker. No paid APIs, credential
 - External scene compositions already register their own GSAP timelines. The root composition must also initialize `window.__timelines` and register its root timeline.
 - Keep the fix in the generated root HTML; rerun lint and continue render/FFmpeg/QC.
 - Status remains PARTIAL until MP4, technical QC and representative-frame review pass.
+
+## Scene-boundary visual remediation — 2026-12-11
+- Hosted run **48841915026** completed SUCCESS: HyperFrames lint 0 errors/0 warnings; 15s render; FFmpeg mux; all 9 QC checks passed; artifact uploaded.
+- MP4 SHA-256: `6fbce9586db5da7a91fa196ca9874efbad3d06e528c220ff44356c36090f2bd4`; artifact ID `16555060170`.
+- Visual inspection of actual frames confirmed correct Hindi shaping and scene content at 1s, 6s, 11s and 14s. Frames sampled exactly at scene starts 5s and 10s are blank because the entering scene's GSAP fromTo sets autoAlpha=0 on its first frame.
+- Remediation: start scene entrance at visible opacity (0.85) while retaining the small vertical movement and fade-in to 1.0; keep outgoing fade and clip ownership unchanged. Add a regression assertion for nonzero initial opacity and inspect exact boundary frames at 5s and 10s after rerender.
+- Acceptance remains pending until new MP4/QC and exact boundary-frame inspection pass.
