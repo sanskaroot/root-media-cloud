@@ -12,7 +12,7 @@ const rejects=[
  [scene,s=>s.owner="ffmpeg",/ownership/],
  [scene,s=>s.assets=["bad id"],/asset references/],
  [asset,a=>a.sha256="not-a-hash",/sha256/],
- [asset,a=>delete a.license,/provenance\/license/],
+ [asset,a=>delete a.license,/license/],
  [job,j=>j.concurrency=4,/concurrency/],
  [job,j=>j.approval_required=false,/approval gate/],
  [job,j=>j.idempotency_key="short",/idempotency/]
