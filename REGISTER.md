@@ -2262,3 +2262,14 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - SHA / PR: PENDING.
 - BLOCKERS: Existing PR #18 runtime/merge state and PR #57 registered schema task require reconciliation; program completion requires multiple independently verified stages.
 - **Overall status: PARTIAL / REGISTERED — NOT COMPLETE.**
+
+
+## Master blueprint batch expansion — registered 2026-12-11
+- Detailed batch register: `register/BLUEPRINT_COMPLETION_PROGRAM.md`, section 7.
+- Scope explicitly covers Sanskaroot Production House / Production Library (public cloud repo) and a separately governed ROOT Media Engine Windows Worker audit/implementation stream (private repo; no private-repo changes are made by this PR).
+- Registered batches B0–B12: baseline/capability map; FFmpeg effects; whisper.cpp Hindi + word timing; Windows Worker Hindi typography and A/V sync; reusable GSAP/HyperFrames; Lottie + Asset Ledger; Production Library construction; Manim/Blender/alternatives; advanced editing and visual storytelling; audio/subtitles; Shorts; QC/automation; two-pilot acceptance.
+- Reference reuse matrix recorded for Reelwright, Orkas VideoStudio, VibeFrame, Claude Motion and YouTube/Social Content Skills. These are patterns to audit, not bulk installs.
+- First target for Windows Worker is JAIIB Hindi slide typography and narration synchronization. Existing Worker/queue/daemon and TTS must be reused; no duplicate worker, queue, daemon or new TTS.
+- Current B1 gate: PR #18 is open with head `1519d551b6cc7c95dbdf4ba42371b6c5d35d05b6`, old base `8842c5bd9a253d6d041075be9062164bbe15e08c`, GitHub reports `mergeable=false`; its manual workflow has no verified runtime artifact. Reconcile safely before merge; no force merge. Connected GitHub actions expose no workflow-dispatch operation, so do not claim a benchmark run until an authorized dispatch and artifact review exist.
+- Register-first commit for this expansion: `eb8e6a0b483350f3fca33660a59c0654e07c69d0`.
+- Overall status remains **PARTIAL / REGISTERED**; implementation and runtime evidence are pending.
