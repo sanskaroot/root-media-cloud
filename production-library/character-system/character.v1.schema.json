@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sanskaroot.in/schemas/character.v1.schema.json",
+  "title": "ROOT Media Cloud Character Manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version","kind","characters"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "kind": { "const": "character_manifest" },
+    "characters": {
+      "type": "array", "minItems": 1, "maxItems": 500,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["character_id","display_name","style","primary_asset_id","expression_asset_ids","allowed_scene_roles"],
+        "properties": {
+          "character_id": { "$ref": "#/$defs/id" },
+          "display_name": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "style": { "enum": ["2d_vector","2d_illustration","3d_reference"] },
+          "primary_asset_id": { "$ref": "#/$defs/id" },
+          "expression_asset_ids": { "type": "array", "uniqueItems": true, "maxItems": 32, "items": { "$ref": "#/$defs/id" } },
+          "allowed_scene_roles": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["chapter_opening","concept_explanation"] } }
+        }
+      }
+    }
+  },
+  "$defs": { "id": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{2,63}$" } }
+}
