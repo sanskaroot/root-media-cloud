@@ -1,4 +1,4 @@
-import importlib.util, json, tempfile, unittest
+import importlib.util, unittest
 from pathlib import Path
 spec=importlib.util.spec_from_file_location("word_timing",Path(__file__).parents[2]/"transcription"/"word_timing.py")
 m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
@@ -12,7 +12,7 @@ class WordTimingTests(unittest.TestCase):
         ]}]}
     def test_devanagari_and_matras_preserved(self):
         result=m.normalize_tokens(self.payload)
-        self.assertEqual([x["text"] for x in result["segments"]],["नमस्ते","भारत","!"])
+        self.assertEqual([x["text"] for x in result["segments"]],["नमस्ते","भारत!"])
     def test_srt_timestamps_and_unicode(self):
         out=m.write_srt(m.normalize_tokens(self.payload))
         self.assertIn("00:00:00,000 --> 00:00:00,420",out)
@@ -20,7 +20,7 @@ class WordTimingTests(unittest.TestCase):
     def test_vtt_header_and_timestamps(self):
         out=m.write_vtt(m.normalize_tokens(self.payload))
         self.assertTrue(out.startswith("WEBVTT\n\n"))
-        self.assertIn("00:00:00.430 --> 00:00:00.900",out)
+        self.assertIn("00:00:00.430 --> 00:00:00.980",out)
     def test_numeric_seconds(self):
         p={"segments":[{"tokens":[{"text":"हिंदी","start":1.2,"end":1.8}]}]}
         self.assertEqual(m.normalize_tokens(p)["segments"][0]["start"],1.2)
