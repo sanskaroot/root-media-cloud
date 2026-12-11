@@ -1,0 +1,76 @@
+name: Production Library Integration — Batch 8
+
+on:
+  push:
+    branches:
+      - "feat/production-library-integration-batch8"
+    paths:
+      - "production-library/integration/**"
+      - "production-library/story-engine/**"
+      - "production-library/storyboard-engine/**"
+      - "production-library/contracts.v1.schema.json"
+      - ".github/workflows/production-library-integration-batch8.yml"
+      - "REGISTER.md"
+      - "register/PRODUCTION_LIBRARY_INTEGRATION_BATCH8.md"
+  pull_request:
+    paths:
+      - "production-library/integration/**"
+      - "production-library/story-engine/**"
+      - "production-library/storyboard-engine/**"
+      - ".github/workflows/production-library-integration-batch8.yml"
+      - "REGISTER.md"
+      - "register/PRODUCTION_LIBRARY_INTEGRATION_BATCH8.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-library-integration-batch8-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  integration-contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.19.0"
+      - name: Validate source schemas and fixtures
+        run: |
+          node -e "const fs=require('node:fs'); for(const p of ['production-library/story-engine/story.v1.schema.json','production-library/storyboard-engine/storyboard.v1.schema.json','production-library/integration/manifest.v1.schema.json','production-library/integration/fixtures/execution.v1.json']) JSON.parse(fs.readFileSync(p,'utf8')); console.log('JSON syntax PASS')"
+          node production-library/story-engine/validate-story.js production-library/story-engine/fixtures/valid-hindi-story.json
+          node production-library/story-engine/test-story.js
+          node production-library/storyboard-engine/test-storyboard.js
+      - name: Generate Storyboard and integration manifest
+        run: |
+          node production-library/storyboard-engine/plan-storyboard.js production-library/story-engine/fixtures/valid-hindi-story.json /tmp/storyboard.v1.json
+          node production-library/integration/build-manifest.js production-library/story-engine/fixtures/valid-hindi-story.json /tmp/storyboard.v1.json production-library/integration/fixtures/execution.v1.json /tmp/render-manifest.v1.json
+          node -e "const m=JSON.parse(require('node:fs').readFileSync('/tmp/render-manifest.v1.json','utf8')); if(m.kind!=='render_manifest'||m.scenes.length!==3||m.publication.enabled!==false) process.exit(1); console.log('Manifest structural smoke test PASS')"
+      - name: Run integration rejection and determinism tests
+        run: node production-library/integration/test-integration.js
+      - name: Capture checksums and upload evidence
+        if: always()
+        run: |
+          if [ -f /tmp/storyboard.v1.json ] && [ -f /tmp/render-manifest.v1.json ]; then
+            sha256sum /tmp/storyboard.v1.json /tmp/render-manifest.v1.json > /tmp/batch8-sha256.txt
+          else
+            echo 'Manifest generation incomplete; inspect prior job step.' > /tmp/batch8-sha256.txt
+          fi
+          node --version > /tmp/batch8-node-version.txt
+      - name: Upload integration evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-library-integration-batch8-evidence
+          path: |
+            production-library/integration/
+            production-library/story-engine/
+            production-library/storyboard-engine/
+            /tmp/batch8-sha256.txt
+            /tmp/batch8-node-version.txt
+            /tmp/render-manifest.v1.json
+          retention-days: 3

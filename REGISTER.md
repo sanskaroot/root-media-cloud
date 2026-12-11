@@ -2357,3 +2357,30 @@ Implement a deterministic, dependency-free Story Engine that converts a supplied
 - Dependent Story Engine run **48817148445 SUCCESS** (13/13 tests); Batch 5 contract workflow **48817148566 SUCCESS**.
 - Storyboard output maps every narration paragraph to one scene, references chapter/paragraph IDs, preserves Hindi chapter headings, and leaves the source Story unchanged.
 - PR #81 remains open/unmerged; production visual/render adoption is not implied.
+
+
+## Batch 8 — Production Library integration pipeline — REGISTERED FIRST — 2026-12-11
+- Scope lock: only `sanskaroot/root-media-cloud`; integration branch depends on Batch 7 Storyboard Engine. No RME/Windows Worker or BullRoot changes.
+- Register-first branch: `register/production-library-integration-batch8`; based on `feat/storyboard-engine-batch7`.
+- Objective: connect validated Story v1 → deterministic Storyboard v1 → existing GSAP/HyperFrames scene composition → FFmpeg final-render contract, with external audio metadata/timing only.
+- First implementation slice: dependency-free integration CLI that validates Story and Storyboard, verifies complete one-to-one paragraph/scene coverage and stable source references, emits a deterministic scene/render manifest, and refuses to proceed if approval, assets/provenance, output path or execution bounds are invalid.
+- Preserve ownership: Story Engine owns narration text; Storyboard owns scene ordering/duration/visual intent; GSAP/HyperFrames own scene motion; FFmpeg owns final encoding; QC reports evidence only; Orchestrator owns state/checkpoints/approval gates.
+- Required controls: schema/version checks; deterministic manifest; idempotency key; concurrency=1; bounded retries; resumable checkpoint; human approval required before final render and separate approval before private YouTube handoff; accepted outputs immutable.
+- Synthetic-only fixtures and CPU-only GitHub Actions. No private JAIIB content, Suraj Voice WAV, paid API/assets, new credentials, TTS, model downloads, auto-publish, laptop-heavy render, duplicate queue/worker, or changes outside the named repository.
+- Acceptance gates: (1) registration and detailed brief precede implementation; (2) valid synthetic Hindi story produces a deterministic manifest; (3) malformed/mismatched/incomplete storyboards, unsafe paths, missing provenance/license, absent approval and concurrency>1 fail closed; (4) repeated runs produce byte-identical manifest; (5) hosted CI passes and uploads evidence; (6) actual HyperFrames render and FFmpeg end-to-end integration remain explicitly NOT VERIFIED until a hosted synthetic MP4 is rendered, probed, QC'd and visually inspected.
+- Status at registration: **REGISTERED — implementation not started.** No PR merge without explicit user approval.
+
+
+### Batch 8 implementation and hosted verification — 2026-12-11
+- Register-first branch `register/production-library-integration-batch8`; registration commit `74c7cb304c5a228a4d9e378ff90a0a42581f4ec7`; detailed brief commit `2d625f3938192e9565c4de9bc29f3a7ceaa69d55`.
+- Implementation branch: `feat/production-library-integration-batch8`; PR #86 (open, unmerged): https://github.com/sanskaroot/root-media-cloud/pull/86
+- Implemented dependency-free integration CLI, render-manifest v1 schema, synthetic execution fixture, README and 20 deterministic rejection/determinism tests.
+- Pipeline validates Story v1 + Storyboard v1, maps each narration paragraph exactly once in source order, preserves Hindi text, and declares HyperFrames/GSAP scene ownership with FFmpeg as final renderer.
+- Execution guards require asset SHA-256/provenance/license/commercial-use/redistribution, idempotency key, concurrency=1, retry_limit 0–3, checkpoint, render approval, separate publish gate; publication remains disabled. Unsafe output paths and accepted-output overwrites are rejected.
+- Hosted GitHub Actions run **48823487140 SUCCESS** on commit `ff90b852ee4df9dbf04adc686f03261309bedb9c`; Ubuntu 24.04, Node **22.19.0**. Source schema/fixtures validated; Story Engine 13/13; Storyboard Engine 15/15; Batch 8 integration tests **20/20 PASS**; manifest generation and evidence upload succeeded.
+- Generated manifest: 3 scenes, 15 seconds; manifest SHA-256 `500ab21192f660d8314dba96d6a21e74aa3f7f056208af236ee332e22158a5ac`.
+- Evidence artifact ID **16542723067**, 22,306 bytes, archive SHA-256 `851b296d5b5287e974875a5a5cbee2595454a4b0f78723f752101267ce3736c9`; expires 2026-12-14.
+- Initial run #48823194798 exposed one incorrect test expectation (19/20); corrected to match validator's actual error. Run #48823328310 passed all 20 tests but the checksum shell block had a syntax error; corrected workflow block. Final run #48823487140 completed SUCCESS with all steps and artifact upload.
+- Verification boundary: **integration contract/manifest pipeline verified**. This does NOT verify actual HyperFrames scene rendering, FFmpeg MP4 generation, external audio sync, captioning, QC on a rendered file, or visual acceptance. Those remain subsequent batches/gates.
+- Security/execution boundary: synthetic fixtures only; no private JAIIB content, Suraj Voice WAV, TTS, model download, paid API/assets, new credentials, auto-publishing, laptop render, RME/Windows Worker or BullRoot changes. No merge performed.
+- Current status: **IMPLEMENTED / HOSTED CONTRACT TESTS PASS / RENDER INTEGRATION NOT YET VERIFIED**.
