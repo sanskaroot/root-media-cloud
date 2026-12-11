@@ -67,7 +67,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          font_file="$(fc-match -f '%{file}\\n' "Noto Sans Devanagari" | head -n 1)"
+          font_file="$(fc-match -f '%{file}' "Noto Sans Devanagari")"
           test -s "$font_file"
           font_dir="/tmp/batch9/hyperframes-project/capture/assets/fonts"
           mkdir -p "$font_dir"
