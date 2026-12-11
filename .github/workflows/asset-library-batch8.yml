@@ -6,6 +6,8 @@ on:
       - "production-library/asset-library/**"
       - "production-library/character-system/**"
       - "production-library/background-system/**"
+      - "production-library/typography-engine/**"
+      - "register/TYPOGRAPHY_ENGINE_BATCH10.md"
       - "register/CHARACTER_BACKGROUND_SYSTEMS_BATCH9.md"
       - ".github/workflows/asset-library-batch8.yml"
       - "register/ASSET_LIBRARY_BATCH8.md"
@@ -40,6 +42,11 @@ jobs:
           node production-library/background-system/validate-background.js production-library/background-system/fixtures/background-manifest.v1.json production-library/character-background-fixtures/asset-manifest.v1.json
           node production-library/character-system/test-character.js
           node production-library/background-system/test-background.js
+      - name: Run Typography Engine tests when present
+        if: ${{ hashFiles('production-library/typography-engine/validate-typography.js') != '' }}
+        run: |
+          node production-library/typography-engine/validate-typography.js production-library/typography-engine/fixtures/typography-manifest.v1.json
+          node production-library/typography-engine/test-typography.js
       - name: Upload source and test evidence
         uses: actions/upload-artifact@v4
         with:
