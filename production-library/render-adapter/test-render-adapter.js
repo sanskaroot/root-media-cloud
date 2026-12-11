@@ -15,6 +15,7 @@ test("escapes HTML metacharacters",()=>{assert.equal(escapeHtml("<script>&\"'"),
 test("escapes hostile text before HTML insertion",()=>{const m=reseal(JSON.parse(JSON.stringify(manifest)));m.title="<img src=x>";m.scenes[0].on_screen_text=["<img src=x>"];m.scenes[0].narration_text="<script>alert(1)</script>";reseal(m);const h=buildSceneHtml(m,m.scenes[0],0,{scene_count:3});assert.ok(h.includes("&lt;script&gt;"));assert.ok(h.includes("&lt;img src=x&gt;"));assert.ok(!h.includes("<script>alert"));assert.ok(!h.includes("<img src=x>"))});
 test("declares project-packaged Noto Sans Devanagari font face",()=>{const h=buildHtml(manifest);assert.ok(h.includes("@font-face"));assert.ok(h.includes("capture/assets/fonts/NotoSansDevanagari-Regular.woff2"))});
 test("retains 1280x720 root composition metadata",()=>{const h=buildHtml(manifest);assert.ok(h.includes('data-width="1280"'));assert.ok(h.includes('data-height="720"'))});
+test("registers the root GSAP timeline",()=>{const h=buildHtml(manifest);assert.ok(h.includes('window.__timelines["root"]=gsap.timeline({paused:true})'))});
 test("preserves ordered scene timing",()=>{const h=buildHtml(manifest);assert.ok(h.includes('data-start="0"'));assert.ok(h.includes('data-start="5"'));assert.ok(h.includes('data-start="10"'))});
 test("uses supported clip ownership class",()=>{assert.ok(buildHtml(manifest).includes('class="clip scene"'))});
 test("mounts each scene as a separate sub-composition",()=>{const h=buildHtml(manifest);assert.ok(h.includes('data-composition-src="compositions/scene-0.html"'));assert.ok(h.includes('data-composition-src="compositions/scene-2.html"'))});
@@ -25,4 +26,4 @@ test("rejects non-contiguous scene order",()=>{const m=JSON.parse(JSON.stringify
 test("rejects missing narration",()=>{const m=JSON.parse(JSON.stringify(manifest));m.scenes[0].narration_text="";reseal(m);assert.throws(()=>validateManifest(m),/narration text missing/)});
 test("rejects unapproved render or enabled publication",()=>{const m=JSON.parse(JSON.stringify(manifest));m.publication.enabled=true;reseal(m);assert.throws(()=>validateManifest(m),/approval or publication gate/)});
 test("rejects unsupported resolution profile",()=>{const m=JSON.parse(JSON.stringify(manifest));m.profile.width=1920;reseal(m);assert.throws(()=>validateManifest(m),/render profile/)});
-process.stdout.write("RESULT "+passed+"/16 tests passed\n");if(passed!==16)process.exitCode=1;
+process.stdout.write("RESULT "+passed+"/17 tests passed\n");if(passed!==17)process.exitCode=1;
