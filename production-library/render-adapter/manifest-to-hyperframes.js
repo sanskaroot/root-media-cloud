@@ -32,7 +32,7 @@ function buildSceneHtml(m,s,index,summary){
  return '<template id="'+sceneId+'-template">\n'+
  '<div data-composition-id="'+sceneId+'" data-width="1280" data-height="720">\n'+
  '<div class="scene-card"><div class="eyebrow">अध्याय '+(index+1)+' / '+summary.scene_count+'</div><h1 class="headline">'+escapeHtml(title)+'</h1><p class="narration">'+escapeHtml(s.narration_text)+'</p><div class="scene-mark">'+visual+'</div></div>\n'+
- '<script>const tl=gsap.timeline({paused:true});const card=\'[data-composition-id="'+sceneId+'"] .scene-card\';tl.fromTo(card,{autoAlpha:0,y:28},{autoAlpha:1,y:0,duration:0.65,ease:"power2.out"});tl.to(card,{autoAlpha:0,y:-16,duration:0.45,ease:"power1.in"},'+Math.max(0.7,s.duration_seconds-0.45)+');window.__timelines["'+sceneId+'"]=tl;</script>\n'+
+ '<script>const tl=gsap.timeline({paused:true});const card=\'[data-composition-id="'+sceneId+'"] .scene-card\';tl.fromTo(card,{autoAlpha:0.85,y:28},{autoAlpha:1,y:0,duration:0.65,ease:"power2.out"});tl.to(card,{autoAlpha:0,y:-16,duration:0.45,ease:"power1.in"},'+Math.max(0.7,s.duration_seconds-0.45)+');window.__timelines["'+sceneId+'"]=tl;</script>\n'+
  '</div>\n</template>\n';
 }
 function buildHtml(m){
