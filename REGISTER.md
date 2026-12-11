@@ -2408,3 +2408,14 @@ Implement a deterministic, dependency-free Story Engine that converts a supplied
 - Acceptance: adapter 14/14; all upstream contract suites remain green; hosted HyperFrames lint/render; FFmpeg mux; ffprobe/A-V/motion/black-frame QC; MP4 artifact and SHA-256; representative-frame visual inspection.
 - Boundaries: synthetic-only, GitHub-hosted single worker, no paid APIs, credentials, private lesson assets, voice/TTS, publishing, deployment, RME/Windows Worker or BullRoot. No main merge.
 - Status: **REGISTERED — implementation pending.**
+
+
+## Batch 9 — HyperFrames font capture and clip ownership remediation — REGISTERED FIRST — 2026-12-11
+- Hosted run **48840439024** passed Story 13/13, Storyboard 15/15, Integration 20/20 and Render Adapter 14/14, then failed HyperFrames lint.
+- Blocking lint finding: Noto Sans Devanagari had no project-packaged `@font-face`; OS installation alone is insufficient for cloud capture.
+- Additional lint warnings: timed scene elements need `class="clip"`; nested scene content may need sub-composition treatment.
+- Detailed brief: `register/PRODUCTION_LIBRARY_BATCH9_HYPERFRAMES_FONT_REMEDIATION_20261211.md`.
+- Planned fix: bundle rights-cleared Noto Sans Devanagari WOFF2 into `capture/assets/fonts`, add exact `@font-face`, mark timed elements `clip`, then rerun lint/render and inspect real frames.
+- No render GREEN until MP4/QC/artifact/frame review passes.
+- Boundaries: synthetic-only, one hosted worker, no paid APIs, credentials, private media, TTS, publishing, deployment, RME/Worker or BullRoot. No main merge.
+- Status: **REGISTERED — implementation pending.**
