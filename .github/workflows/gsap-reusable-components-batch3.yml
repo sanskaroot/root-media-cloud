@@ -30,8 +30,12 @@ jobs:
       - name: Install FFmpeg
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg
+          sudo apt-get install -y ffmpeg fontconfig fonts-noto-core
+          fc-cache -f
+          fc-match 'Noto Sans Devanagari' | tee /tmp/devanagari-font-match.txt
+          grep -qi 'NotoSansDevanagari\|Noto Sans Devanagari' /tmp/devanagari-font-match.txt
           node --version
+          fc-list : family | grep -i 'Noto Sans Devanagari' | head -n 5
           ffmpeg -version | head -n 1
           ffprobe -version | head -n 1
       - name: Run deterministic component contract tests
