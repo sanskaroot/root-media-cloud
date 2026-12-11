@@ -2216,3 +2216,13 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 3. PR preflight and actionlint pass.
 4. Automatic push render succeeds; final MP4 and QC artifact are retrieved.
 5. Inspect representative frames to confirm rabbit and lion remain fully visible and composition is acceptable; record run ID, artifact, SHA-256 and final status.
+
+
+## Batch 1 — FFmpeg built-in effects library (reconciled implementation)
+
+- **REGISTERED FIRST:** 2026-12-11; branch `feat/ffmpeg-effects-rebased-20261211`; based on current main `61f6960faf294dec841b8856e119e82d197cae36`.
+- **Scope:** ROOT MEDIA CLOUD Production House only. Synthetic GitHub-hosted benchmark for reusable `zoompan`, `xfade`, `drawtext`, and `overlay`; HyperFrames/GSAP remains the scene-authoring default and FFmpeg remains final encode/audio/QC.
+- **Execution:** one Ubuntu 24.04 hosted runner, no user media, no paid services, no local laptop render, no external providers, no publish; retain diagnostic artifact for three days.
+- **Acceptance:** capture FFmpeg/FFprobe versions/build/license, filter support, font/shaping capability, command/log, MP4 probe, black-frame scan, three frame samples, SHA-256 and QC JSON. Hindi shaping requires human visual inspection; automated PASS alone is not adoption approval.
+- **Reconciliation:** prior PR #18 is 101 commits behind current main and reports dirty mergeability; do not merge it. Port only the six scoped benchmark files to this fresh branch, preserving current main history and register content.
+- **Status:** REGISTERED; implementation and hosted runtime verification pending.
