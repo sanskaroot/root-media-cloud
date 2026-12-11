@@ -2393,7 +2393,6 @@ Register and brief committed before implementation; local tests and hosted Actio
 - Synthetic SVG checksum was verified against its exact fixture bytes. Path traversal and checksum mismatch were rejected. Pending/rejected rights could not enable commercial use or redistribution; explicit approved rights passed the positive test.
 - PR #83 remains open/unmerged. No third-party or production assets have been approved by this batch.
 
-
 ## Batch 9 — Character and Background Systems v1 (registered before implementation)
 **Status:** REGISTERED — implementation pending.  
 **Branch:** register/character-background-systems-batch9; based on Asset Library Batch 8 head d3efb6c3a89d05eb937b9fbc882f78ea23f36ee2.
