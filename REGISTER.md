@@ -2273,3 +2273,13 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Current B1 gate: PR #18 is open with head `1519d551b6cc7c95dbdf4ba42371b6c5d35d05b6`, old base `8842c5bd9a253d6d041075be9062164bbe15e08c`, GitHub reports `mergeable=false`; its manual workflow has no verified runtime artifact. Reconcile safely before merge; no force merge. Connected GitHub actions expose no workflow-dispatch operation, so do not claim a benchmark run until an authorized dispatch and artifact review exist.
 - Register-first commit for this expansion: `eb8e6a0b483350f3fca33660a59c0654e07c69d0`.
 - Overall status remains **PARTIAL / REGISTERED**; implementation and runtime evidence are pending.
+
+
+## Scope correction — 2026-12-11 (authoritative)
+- The complete Sanskaroot Production House / Production Library blueprint belongs **only to `sanskaroot/root-media-cloud`**.
+- ROOT Media Engine / Windows Worker is explicitly OUT OF SCOPE. No Worker audit, register, code, branch dependency or integration belongs in this program.
+- Canonical correction and exact batch sequence: `register/BLUEPRINT_COMPLETION_PROGRAM.md`, section 8.
+- Keep the cloud-only sequence: FFmpeg effects benchmark → whisper.cpp Hindi/word timing → reusable GSAP/HyperFrames → Lottie test → Production Library construction → Manim educational test → optional Motion Canvas/Remotion review → end-to-end automation and two-pilot acceptance.
+- The previous separate RME documentation branch/PR was created due to my scope misunderstanding; it is not part of the Production House plan and must not be treated as project work.
+- This entry supersedes all earlier wording in this register that described the Windows Worker as a co-equal workstream.
+- Correction commit: `3646414fe2eeb9f1f41981437e423b0f35e5b15b`.
