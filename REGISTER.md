@@ -2250,3 +2250,14 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Corrective test commit: `50055e26b993a5b457aed25dd147d5095d9c585f`; split assertions into valid separate JavaScript lines.
 - Next evidence gate: rerun Actions, inspect artifact, ffprobe/QC, representative frames, black-frame scan and MP4 SHA-256. Do not report GREEN until these pass.
 - PR #77 remains open and unmerged; no merge without explicit approval.
+
+
+## Batch 3 merge and verification update — 2026-12-11
+- PR #77 merged with explicit user approval: https://github.com/sanskaroot/root-media-cloud/pull/77
+- Merge commit: `33af77e46a656d5116c128896c505c9187a87ddf`.
+- Corrected the four camera assertions in `test-gsap-components.js`; the earlier hosted run `48725759942` failed at syntax parsing and did not reach lint/render.
+- Corrected contract tests executed locally on Node: **PASS**; `node --check` passed for both component and test files.
+- Workflow runner pinned to Ubuntu 24.04; branch-push validation trigger added.
+- Hosted HyperFrames lint/render, ffprobe/QC, frame inspection, black-frame scan and MP4 SHA-256 remain **PENDING**. The available GitHub connection has no workflow-dispatch action, and subsequent app-authored commits did not yield a new Actions run.
+- Status: **PARTIAL** — implementation integrated on main; production/render acceptance not yet verified. Do not report GREEN.
+- Security boundary unchanged: synthetic assets, one hosted worker, no paid APIs, private audio, TTS, secrets, publishing, RME/Worker or BullRoot changes.
