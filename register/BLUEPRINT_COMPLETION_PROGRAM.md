@@ -87,3 +87,63 @@ For each stage report REGISTERED, IMPLEMENTED, INTEGRATED, REUSED, TEST EVIDENCE
 - PR #57 is open and contains a separate Script Schema v1 registration task.
 - The repository still contains small Goose-era scripts/configuration and docs; active workflow removal has already occurred, but no destructive cleanup is authorized.
 - Full production automation and two accepted pilots remain unimplemented.
+
+
+## 7. User-confirmed master blueprint — integrated batch register (2026-12-11)
+
+This section supersedes any narrower interpretation of the goal: the target is the reusable **Sanskaroot Production House / Production Library plus the existing ROOT Media Engine Windows Worker**, not a one-off video renderer. The two repositories remain separate trust and release boundaries.
+
+### 7.1 Batch execution order
+
+| Batch | Scope | Work and acceptance gate |
+|---|---|---|
+| B0 | Baseline + register | Audit existing cloud pipeline and the separate Windows Worker; map each requested capability to existing code/tests. Mark REUSE / EXTEND / MISSING / BLOCKED. No duplicate Worker, queue, daemon or TTS. |
+| B1 | FFmpeg Effects Library | Reconcile PR #18; zoompan, xfade, drawtext (Hindi + English), overlay, reusable presets. Run real Actions benchmark, inspect artifact, ffprobe/QC and Hindi glyph shaping; user visual approval before adoption. |
+| B2 | Hindi voice / captions | whisper.cpp CPU feasibility; verified Hindi reference transcript; transcription accuracy, matras/joint glyphs/pronunciation, word-level timestamps, SRT/VTT, caption templates. Model/license and CPU/RAM/model-size evidence; no production adoption until human review. |
+| B3 | Hindi typography + A/V sync (Windows Worker P1/P2) | Audit existing font/shaping/layout and audio timeline first. Fix glyph shaping, clipping/line wrapping, slide-to-narration alignment, offsets/drift, audio leveling and mux checks. Reuse existing Piper/local voice workflow; do not add TTS. JAIIB is the first acceptance workload. |
+| B4 | Reusable GSAP / HyperFrames components | Existing GSAP is reused inside HyperFrames. Build tested character, text, camera and prop primitives; preserve identity and motion continuity. Isolated demos + cloud render + frame review. |
+| B5 | Lottie + Asset Ledger | One small animated icon test only after per-asset commercial license/provenance review. Catalog source, author, license/version, attribution, permitted use, checksum, version and approval. |
+| B6 | Production Library construction | Story engine, storyboard contract, character/expression system, backgrounds/props, camera, typography, transitions, audio cues, template catalog and versioned asset resolution. Connect to existing schema contracts; do not duplicate Script/Production Brief schemas. |
+| B7 | Advanced educational lanes | Manim only for a concrete JAIIB/finance/math storyboard and measured value. Blender only selected 3D shots. Motion Canvas is contingency only; Remotion remains excluded until official license/business review and separate explicit approval. |
+| B8 | Advanced editing + visual storytelling | Reuse/audit current capabilities before adding multi-track composition, auto cuts, intro/outro/lower thirds, PIP, B-roll/illustration matching and script-to-visual traceability. Keep HyperFrames authoring + FFmpeg final render. |
+| B9 | Smart audio + subtitle factory | Human narration input, scene synchronization, noise/level checks, ducking/silence detection, original SFX/ambience, word-synced optional captions and audio/video QC. Suraj Voice WAV is external input only; no new TTS. |
+| B10 | Shorts / repurposing | Long-form to 16:9, 9:16 and 1:1 derivatives, reframing, title cards and caption templates; require source-to-clip traceability and human approval. |
+| B11 | QC + production automation | Script → storyboard → scene plan → assets → animation → human audio → captions/effects → FFmpeg render/mux → QC → review → downloadable artifact. Progress visibility, resumable failed jobs and approval gate. Publishing remains separately approved. |
+| B12 | Production acceptance | Two distinct real pilot videos (first JAIIB lesson, then a contrasting format); reproducible source/workflows, machine QC, frame/audio review, logs, artifact and SHA-256. No GREEN from code-only tests. |
+
+### 7.2 Windows Worker audit workstream (separate repository; no changes from this cloud PR)
+Audit ROOT Media Engine's existing Windows Worker, Control Room/PWA and contracts before implementation. Produce a capability map for:
+- Advanced editing: multi-track video/audio, cuts/transitions, intro/outro, lower thirds, zoom/pan and picture-in-picture.
+- Hindi motion graphics: Devanagari shaping, matras/half-letters, font fallback, line wrap, clipping, animated headings, charts/diagrams/timelines.
+- Visual storytelling: script-to-scene mapping, B-roll/illustration selection and traceability.
+- Audio: human narration/slides synchronization, noise/leveling, ducking, silence detection, background/SFX.
+- Subtitle factory: Hindi transcription, SRT/VTT, word timing and highlighted captions.
+- Shorts: multi-aspect-ratio reframing and title/caption packaging.
+- QC: font/text checks, black frames, silence, A/V sync, resolution/FPS/duration/integrity and a production report.
+- Automation: progress dashboard, resumable jobs, human approval before final render and separate private YouTube publishing approval.
+
+Implementation policy for the Windows Worker: one owner per capability; extend existing worker/job queue/daemon only; no second worker/queue/daemon, no new TTS, no unapproved paid API, no laptop-heavy rendering. First target is JAIIB Hindi slides + narration synchronization. This audit/implementation requires its own ROOT Media Engine feature branch and MASTER_REGISTER entry before any code changes; it is not authorized by this public cloud PR.
+
+### 7.3 Reference reuse matrix
+Evaluate the user's five references as patterns, not wholesale installs:
+- Reelwright → transcript/subtitle/contact-sheet/QC ideas.
+- Orkas VideoStudio → editable plans and delivery validation.
+- VibeFrame → FFmpeg editing, silence detection and highlight extraction.
+- Claude Motion → motion timing, sound cues and frame review.
+- YouTube Agent Skill / Social Content Skills → hooks, scripts, retention and Shorts planning.
+For each: inspect license, dependencies, security, overlap and resource cost; extract only a bounded pattern when useful. No repository-wide copy/install.
+
+### 7.4 Global rules and reporting
+- One new tool at a time; small test → objective evidence → human review → adoption.
+- HyperFrames = default scene authoring/motion; GSAP = its animation layer; FFmpeg = final render/encode/audio/QC; Blender = selected 3D shots; whisper.cpp = speech/caption feasibility; Manim = specific educational visuals.
+- No paid API, paid runner, new credential, billing/subscription, external storage or new provider without explicit approval.
+- No private audio/voice, proprietary assets or secrets in the public cloud repo. No automatic publishing.
+- Preserve accepted videos, artifacts and historical records; never overwrite accepted output without approval.
+- Keep public cloud and private Windows Worker work isolated, each with its own register, branch, tests and PR.
+- Every batch report must state REGISTERED, AUDITED/REUSED, IMPLEMENTED, INTEGRATED, TEST EVIDENCE, SECURITY & EXECUTION-BOUNDARY EVIDENCE, SHA, PR, BLOCKERS and GREEN/PARTIAL/BLOCKED.
+
+### 7.5 Current B1 gate snapshot
+- PR #18 is still OPEN, head `1519d551b6cc7c95dbdf4ba42371b6c5d35d05b6`, based on older main SHA `8842c5bd9a253d6d041075be9062164bbe15e08c`; GitHub currently reports `mergeable=false`. Do not force-merge or rewrite history. Reconcile its register conflict against the current main/PR #74 branch first.
+- PR #18 workflow is manual `workflow_dispatch`, with `contents: read`, Ubuntu 24.04, runner FFmpeg reuse, one benchmark job and 3-day artifact retention. Its Actions render has not been verified.
+- The connected GitHub action set has no workflow-dispatch operation. Do not claim the benchmark ran or invent an artifact. After a safe merge, dispatch must be performed through an authorized GitHub Actions UI/API route; then capture actual run/artifact and QC.
+- Current B1 status: **PARTIAL / IMPLEMENTATION EXISTS / MERGE BLOCKED BY STALE BASE / RUNTIME NOT VERIFIED**.
