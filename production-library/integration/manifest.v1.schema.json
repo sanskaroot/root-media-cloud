@@ -1,0 +1,26 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://sanskaroot.in/schemas/production-library/integration/manifest.v1.schema.json",
+  "title":"ROOT Media Cloud Render Manifest v1",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["schema_version","kind","project_id","story_id","storyboard_id","language","title","profile","pipeline","final_renderer","audio_policy","scenes","assets","job","approvals","output","publication","manifest_sha256"],
+  "properties":{
+    "schema_version":{"const":"1.0.0"},"kind":{"const":"render_manifest"},
+    "project_id":{"type":"string","pattern":"^[a-z][a-z0-9_-]{2,63}$"},
+    "story_id":{"type":"string","pattern":"^[a-z][a-z0-9_-]{2,63}$"},
+    "storyboard_id":{"type":"string","pattern":"^[a-z][a-z0-9_-]{2,66}$"},
+    "language":{"type":"string","pattern":"^[a-z]{2}(-[A-Z]{2})?$"},
+    "title":{"type":"string","minLength":1,"maxLength":160},
+    "profile":{"type":"object","additionalProperties":false,"required":["width","height","fps","video_codec","pixel_format","audio_codec"],"properties":{"width":{"const":1280},"height":{"const":720},"fps":{"const":24},"video_codec":{"const":"h264"},"pixel_format":{"const":"yuv420p"},"audio_codec":{"const":"aac"}}},
+    "pipeline":{"type":"array","minItems":6,"items":{"type":"string"}},
+    "final_renderer":{"const":"ffmpeg"},"audio_policy":{"const":"external-asset-only-no-tts"},
+    "scenes":{"type":"array","minItems":1,"maxItems":500,"items":{"type":"object","additionalProperties":false,"required":["scene_id","sequence","source","duration_seconds","visual_intent","on_screen_text","narration_text","animation","asset_ids"],"properties":{"scene_id":{"type":"string","pattern":"^[a-z][a-z0-9_-]{2,63}$"},"sequence":{"type":"integer","minimum":1},"source":{"type":"object","additionalProperties":false,"required":["chapter_id","narration_paragraph_index"],"properties":{"chapter_id":{"type":"string"},"narration_paragraph_index":{"type":"integer","minimum":0}}},"duration_seconds":{"type":"integer","minimum":5,"maximum":20},"visual_intent":{"enum":["chapter_opening","concept_explanation"]},"on_screen_text":{"type":"array","items":{"type":"string"}},"narration_text":{"type":"string","minLength":1},"animation":{"type":"object","additionalProperties":false,"required":["owner","motion","hindi_text_mode"],"properties":{"owner":{"const":"hyperframes"},"motion":{"const":"gsap"},"hindi_text_mode":{"const":"whole-node"}}},"asset_ids":{"type":"array","minItems":1,"items":{"type":"string"}}}}},
+    "assets":{"type":"array","minItems":1,"items":{"type":"object","additionalProperties":false,"required":["asset_id","media_type","sha256","source","license","commercial_use","redistribution_allowed"],"properties":{"asset_id":{"type":"string"},"media_type":{"type":"string"},"sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},"source":{"type":"string","minLength":1},"license":{"type":"string","minLength":1},"commercial_use":{"const":true},"redistribution_allowed":{"const":true}}}},
+    "job":{"type":"object","additionalProperties":false,"required":["job_id","idempotency_key","concurrency","retry_limit","checkpoint","approval_required"],"properties":{"job_id":{"type":"string"},"idempotency_key":{"type":"string","minLength":16,"maxLength":128},"concurrency":{"const":1},"retry_limit":{"type":"integer","minimum":0,"maximum":3},"checkpoint":{"type":"string","minLength":1},"approval_required":{"const":true}}},
+    "approvals":{"type":"object","additionalProperties":false,"required":["before_render","render_approved","before_publish","publish_approved"],"properties":{"before_render":{"const":true},"render_approved":{"const":true},"before_publish":{"const":true},"publish_approved":{"type":"boolean"}}},
+    "output":{"type":"object","additionalProperties":false,"required":["version","destination","overwrite_accepted"],"properties":{"version":{"type":"string"},"destination":{"type":"string","pattern":"^(?!/)(?!.*\\.\\.)[a-zA-Z0-9._/-]+$"},"overwrite_accepted":{"const":false}}},
+    "publication":{"type":"object","additionalProperties":false,"required":["enabled","mode"],"properties":{"enabled":{"const":false},"mode":{"const":"private_youtube_handoff_requires_separate_approval"}}},
+    "manifest_sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"}
+  }
+}
