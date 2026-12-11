@@ -2311,3 +2311,14 @@ Hosted render completes; all QC checks pass; artifact uploads; ffprobe and sampl
 - MP4 SHA-256: `cf04705a1d40e7b9d03f0d8da496721ca14e421d05db3e259f12c6735dbea0db`.
 - Extracted frames 1, 3, 5, 7 and 9 visually inspected: Hindi headline and supporting line now render with correctly shaped Devanagari glyphs; Latin closing caption is legible. Motion is visible across samples.
 - Batch 3 synthetic component pilot remediation acceptance: **PASS**. This does not by itself certify production lesson typography, all Hindi fonts, or all future compositions.
+
+
+### Batch 3 Devanagari font remediation — hosted + visual PASS (2026-12-11)
+- Hosted Actions run **48820848599 SUCCESS**: font installation, font check, deterministic tests, HyperFrames render, media/motion/black-frame/hash QC and artifact upload all succeeded.
+- Artifact ID **16542976117**, archive size 4,754,609 bytes.
+- Bundled original Noto Sans Devanagari WOFF2 files with OFL license; renderer captures the font assets locally for deterministic cloud rendering.
+- MP4: 10.0 seconds, 1280×720, 24fps, H.264/yuv420p, 571,669 bytes.
+- QC: **8/8 PASS**, visible motion PASS, no black-frame events.
+- MP4 SHA-256: `3d7c3cf78aa92996b5f9680ed91503bc920410f94d0b6e4e3b2156a2840aef1c`.
+- Downloaded artifact and visually inspected representative frames 1 and 5: Devanagari glyphs, matras and conjuncts display as shaped Hindi text; missing-glyph boxes no longer visible. Other extracted frames 3, 7 and 9 are retained in artifact for review.
+- Batch 3 synthetic benchmark is now **VERIFIED PASS** for render + Hindi typography + motion/QC on this remediation branch. Production adoption into lesson templates remains pending; PR #82 remains open/unmerged.
