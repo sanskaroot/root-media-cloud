@@ -2216,3 +2216,13 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 3. PR preflight and actionlint pass.
 4. Automatic push render succeeds; final MP4 and QC artifact are retrieved.
 5. Inspect representative frames to confirm rabbit and lion remain fully visible and composition is acceptable; record run ID, artifact, SHA-256 and final status.
+
+
+## Batch 3 — Reusable GSAP components inside HyperFrames — REGISTERED — 2026-12-11
+- Register-first branch: `register/gsap-reusable-components-batch3`.
+- Detailed scope: [register/GSAP_REUSABLE_COMPONENTS_BATCH3.md](register/GSAP_REUSABLE_COMPONENTS_BATCH3.md).
+- Registration commit for detailed brief: `1a8edff6d4b58f11d55543d28412335864bf3c39`.
+- Objective: reuse existing pinned GSAP 3.14.2 within HyperFrames 0.10.18; create reusable Hindi-safe text reveal, stagger entrance, stable SVG camera pan/zoom, scene transition and reduced-motion/static fallback helpers.
+- Test plan: synthetic 8–12s 1280×720/24fps composition, deterministic timeline/transform/text/fallback tests, hosted HyperFrames lint/render, ffprobe, motion/black-frame checks, representative-frame review and MP4 SHA-256.
+- Boundaries: GitHub Actions only; one worker; synthetic/original assets; no new renderer/dependency, paid API, credentials, TTS, private audio, deployment, publishing, accepted-video modification, RME/Windows Worker or BullRoot changes.
+- Status: **REGISTERED ONLY — IMPLEMENTATION NOT STARTED.** No GREEN claim until hosted render and visual evidence pass; no merge to main without approval.
