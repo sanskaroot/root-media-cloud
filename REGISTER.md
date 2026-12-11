@@ -2293,3 +2293,35 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Corrected assertion commit: `4e77837fb6be13e631e1fbe1d5474c001c82081c`.
 - Re-executed local Node 22.16.0 checks after correction: JSON Schema syntax PASS; both JS syntax checks PASS; 4 valid + 9 rejected = **13/13 PASS**.
 - Hosted rerun pending; GitHub App-authored correction commit did not automatically trigger Actions. Do not claim hosted GREEN.
+
+
+## Batch 6 — Story Engine v1 (registered before implementation)
+**Status:** REGISTERED — implementation pending.  
+**Branch:** `register/story-engine-batch6` (based on Batch 5 contract branch; Batch 5 PR #79 remains open and unmerged).
+
+### Objective
+Implement a deterministic, dependency-free Story Engine that converts a supplied structured chapter/script into a validated, ordered story document for the Storyboard Engine. It does not create scenes, visuals, narration audio, captions, or rendered video.
+
+### Scope
+- Define a versioned Story v1 JSON contract with project/story IDs, language, title, chapter order, narration text, and source provenance.
+- Normalize only safe structural whitespace; preserve Hindi Unicode text, matras, punctuation, paragraph boundaries and complete strings.
+- Validate required fields, stable IDs, chapter ordering, non-empty narration, bounded text size, duplicate IDs, and provenance.
+- Provide deterministic CLI validation and machine-readable success/error output.
+- Add fixtures covering Hindi Devanagari, multiple chapters, punctuation, matras, invalid ordering, duplicate IDs, empty narration, oversized text and missing provenance.
+- Add CPU-only GitHub Actions contract tests; one worker, no external services.
+
+### Ownership and boundaries
+- Story Engine owns script/chapter structure and narration text only.
+- Storyboard Engine remains separate and will consume validated Story v1 in a later batch.
+- No TTS, transcription, ASR, audio ingest, visual asset generation, scene rendering, FFmpeg, publishing, private lesson content or voice samples.
+- No changes to ROOT Media Engine/Windows Worker or BullRoot.
+- No paid APIs, new credentials, billing, laptop rendering or destructive operations.
+
+### Acceptance criteria
+1. Register and brief committed before implementation.
+2. Versioned Story v1 schema and validator reject malformed/unsafe documents.
+3. Hindi Unicode text is preserved byte-for-byte through validation/serialization.
+4. Deterministic fixtures cover valid and invalid cases.
+5. Hosted CPU-only Actions run passes and uploads source/test evidence.
+6. Production adoption remains pending until real chapter content is explicitly approved and reviewed.
+
