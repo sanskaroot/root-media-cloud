@@ -19,5 +19,6 @@ test("rejects grapheme overflow",()=>{const d=clone();d.text_blocks[0].text="क
 test("rejects invalid safe area",()=>{const d=clone();d.text_blocks[0].safe_area={x:0.8,y:0.8,width:0.5,height:0.5};assert.throws(()=>validateTypography(d),/safe_area must remain/)});
 test("blocks commercial rights while pending",()=>{const d=clone();d.fonts[0].commercial_use=true;assert.throws(()=>validateTypography(d),/require approved rights review/)});
 test("rejects duplicate font IDs",()=>{const d=clone();d.fonts.push({...d.fonts[0]});assert.throws(()=>validateTypography(d),/duplicate font_id/)});
+test("rejects rejected font references",()=>{const d=clone();d.fonts[0].rights_review_status="rejected";assert.throws(()=>validateTypography(d),/rejected font cannot be referenced/)});
 test("rejects unknown properties",()=>{const d=clone();d.text_blocks[0].extra=true;assert.throws(()=>validateTypography(d),/unexpected property/)});
-process.stdout.write("RESULT "+passed+"/15 tests passed\n");if(passed!==15)process.exitCode=1;
+process.stdout.write("RESULT "+passed+"/16 tests passed\n");if(passed!==16)process.exitCode=1;
