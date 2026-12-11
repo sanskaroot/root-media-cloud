@@ -2238,3 +2238,49 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - **SECURITY / EXECUTION BOUNDARY:** One GitHub-hosted Ubuntu job; contents:read; synthetic-only inputs; no user media, secrets, external providers, publishing, local laptop render, or RME/Worker dependency.
 - **SHA:** Final verified branch head `a7ad115eba938c003aa5d1dedc42f9c4dbf1f062`; successful final-head confirmation run #48689534745. Detailed QC run #48689195287; artifact `16476096201`.
 - **STATUS:** TECHNICAL PASS / SAMPLE-FRAME VISUAL CHECK PASS / PRODUCTION ADOPTION PENDING. PR #75 remains open and unmerged pending review.
+
+
+## Consolidated Production Library audit — 2026-12-12
+
+**Scope:** GitHub-visible open PRs and hosted check-runs in `sanskaroot/root-media-cloud`. This is an evidence/status reconciliation only; no PR was merged, no branch deleted, no workflow or artifact removed, and no production video modified.
+
+### IMPLEMENTED / INTEGRATED — hosted checks observed
+- **Batch 1 FFmpeg effects — PR #75:** hosted render run #48689195287 reports 9/9 QC PASS: 10.625s, 1280×720, 24fps, H.264/yuv420p; zoompan, xfade, drawtext and overlay exercised; 0 black-frame events; three distinct frame samples; FFmpeg/FFprobe 6.1.1-3ubuntu5; Devanagari text_shaping option available. Artifact #16476096201 (10,383,258 bytes; three-day retention). Sample frame review was recorded. Technical/sample-frame pass only; production adoption pending user review. Register evidence commit: `00f887c13b6c53904f7a8ec311c5d6be750dfdac`. PR remains open; mergeability currently false.
+- **Batch 8 integration — PR #86:** integration-contracts, story-contracts, storyboard-contracts and contract-validation checks observed SUCCESS. PR open/unmerged.
+- **Batch 9 HyperFrames + FFmpeg render E2E — PR #87:** synthetic-render and dependent story/storyboard/integration/contract checks observed SUCCESS. Prior recorded evidence: 15s / 360 frames, 1280×720, 24fps H.264/yuv420p + AAC, QC 9/9. Synthetic benchmark only; not production content. PR open/unmerged.
+- **Batch 10 Typography contracts — PR #85:** typography-contracts and dependent story/storyboard/asset-registry/contract checks observed SUCCESS. Contract/metadata pass only; real glyph rendering and production visual approval remain separate gates.
+- **Story/Storyboard/Asset/Character contract chain — PRs #79–84:** hosted contract checks observed SUCCESS across engine contracts (#79), story (#80), storyboard (#81), GSAP QC contract (#82), asset registry (#83), and character/background contracts (#84). PRs remain open/unmerged; successful contracts do not by themselves prove production visual acceptance.
+- **Lottie pilot — PR #78:** preflight and original-asset validation checks observed SUCCESS; render job SKIPPED on PR event. No rendered Lottie output verified; remains PARTIAL.
+- **whisper.cpp Hindi timing — PR #76:** CPU preflight and preflight checks observed SUCCESS; render job SKIPPED on PR event. No real Hindi transcription/word-alignment accuracy or CPU runtime artifact verified; remains PARTIAL.
+
+### REUSED
+- Existing HyperFrames 0.10.18 + GSAP 3.14.2 remain the scene/motion lane; FFmpeg remains final encode/audio/probe/QC. No parallel renderer or new paid provider introduced by this audit.
+
+### TEST EVIDENCE / CHECK STATUS
+- PR #75: render/QC evidence above; detailed job logs and artifact record available from Actions run #48689195287.
+- PR #76: run #48695026548 preflight SUCCESS; CPU preflight run #48695026542 SUCCESS; render SKIPPED.
+- PR #78: run #48786864144 preflight SUCCESS/render SKIPPED; asset validation run #48786864219 SUCCESS.
+- PR #79: contract-validation run #48786982060 SUCCESS; PR preflight SUCCESS/render SKIPPED.
+- PR #80: story-contracts and contract-validation checks SUCCESS.
+- PR #81: story/storyboard/contract checks SUCCESS.
+- PR #82: contract-and-render check SUCCESS; PR preflight SUCCESS; separate render job SKIPPED.
+- PR #83–84: story/storyboard/asset-registry/contract checks SUCCESS.
+- PR #85: typography-contracts and all dependent checks SUCCESS.
+- PR #86: integration/story/storyboard/contract checks SUCCESS.
+- PR #87: synthetic-render and dependent contract checks SUCCESS.
+
+### SECURITY & EXECUTION-BOUNDARY EVIDENCE
+- This audit used GitHub metadata, check-run records, and workflow logs only.
+- No paid runner/API, new credential/secret, private production media, auto-publishing, local laptop render, or destructive Git action was used.
+- No merge, force-push, reset, branch deletion, artifact deletion, or completed-video modification was performed.
+
+### BLOCKERS / REMAINING ACCEPTANCE GATES
+1. PRs #75 and #76 report mergeable=false at audit time; reconcile branch/base conflicts before any review-ready claim. PR #18 is stale and mergeable=false; use reconciled PR #75 only.
+2. PRs #75, #78, #79–87 remain open/unmerged. User approval is required before merge; this audit intentionally did not merge them.
+3. Lottie (#78): run isolated hosted render and inspect actual output; verify asset license/attribution and file-size/CPU evidence before adoption.
+4. whisper.cpp (#76): perform a controlled synthetic/authorized Hindi audio transcription test; manually compare transcript and word timestamps, capture CPU/RAM/model size/runtime and licensing. No real voice/media supplied or used in this audit.
+5. GSAP reusable components batch (#77): already merged per prior register, but hosted render/frame/QC acceptance is still pending; do not mark production GREEN.
+6. Production Library adoption remains staged: contract success is not end-to-end acceptance; require user review of visual output and approval before promoting new assets/tools.
+7. Older registration/Goose/schema PRs (#5, #14, #28, #43, #46, #57, #74) remain open and are not silently treated as production implementation or merged. Review/archive/close decisions require explicit owner approval.
+
+**OVERALL STATUS: PARTIAL — core contracts and synthetic render benchmarks have hosted evidence; Lottie, whisper.cpp, GSAP visual acceptance, PR integration/merge, and older registration cleanup remain open gates. No blanket GREEN claim.**
