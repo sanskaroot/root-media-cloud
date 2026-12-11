@@ -10,7 +10,7 @@ const manifest=buildManifest(story,planStoryboard(story),execution);
 function reseal(m){const core={...m};delete core.manifest_sha256;m.manifest_sha256=crypto.createHash("sha256").update(JSON.stringify(core),"utf8").digest("hex");return m;}
 let passed=0;function test(n,f){try{f();passed++;process.stdout.write("PASS "+n+"\n")}catch(e){process.stderr.write("FAIL "+n+": "+e.message+"\n");process.exitCode=1}}
 test("generates one HyperFrames clip per manifest scene",()=>{const h=buildHtml(manifest);assert.equal((h.match(/class="clip scene"/g)||[]).length,3)});
-test("preserves Hindi matras and conjuncts in scene composition",()=>{const h=buildSceneHtml(manifest,manifest.scenes[0],0,{scene_count:3});assert.ok(h.includes("मात्राओं, विराम-चिह्नों और संयुक्ताक्षरों"))});
+test("preserves Hindi matras and conjuncts in scene composition",()=>{const h=buildSceneHtml(manifest,manifest.scenes[1],1,{scene_count:3});assert.ok(h.includes("मात्राओं, विराम-चिह्नों और संयुक्ताक्षरों"))});
 test("escapes HTML metacharacters",()=>{assert.equal(escapeHtml("<script>&\"'"),"&lt;script&gt;&amp;&quot;&#39;")});
 test("escapes hostile text before HTML insertion",()=>{const m=reseal(JSON.parse(JSON.stringify(manifest)));m.title="<img src=x>";m.scenes[0].on_screen_text=["<img src=x>"];m.scenes[0].narration_text="<script>alert(1)</script>";reseal(m);const h=buildSceneHtml(m,m.scenes[0],0,{scene_count:3});assert.ok(h.includes("&lt;script&gt;"));assert.ok(h.includes("&lt;img src=x&gt;"));assert.ok(!h.includes("<script>alert"));assert.ok(!h.includes("<img src=x>"))});
 test("declares project-packaged Noto Sans Devanagari font face",()=>{const h=buildHtml(manifest);assert.ok(h.includes("@font-face"));assert.ok(h.includes("capture/assets/fonts/NotoSansDevanagari-Regular.woff2"))});
