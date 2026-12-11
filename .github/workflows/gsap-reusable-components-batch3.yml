@@ -1,5 +1,9 @@
 name: GSAP Reusable Components — Batch 3
 on:
+  pull_request:
+    paths:
+      - 'motion-graphics/gsap-components-batch3/**'
+      - '.github/workflows/gsap-reusable-components-batch3.yml'
   workflow_dispatch:
 permissions:
   contents: read
