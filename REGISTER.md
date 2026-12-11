@@ -569,6 +569,1656 @@ Priorities:
 - One tool at a time; official install/license/runner audit before each implementation. No new tool installation or production workflow change in this registration.
 - Production-house goal: reusable templates, scene components, transitions, typography, captions, sound handling and QC library, with HyperFrames + FFmpeg as default and Blender optional/shot-specific.
 
+
+## ROOT Media Engine — full production system blueprint — 2026-12-08
+- **Master blueprint:** `register/ROOT_MEDIA_ENGINE_PRODUCTION_BLUEPRINT.md`.
+- **Branch:** `register/rme-production-engine-blueprint`.
+- Records the complete production architecture and ordered implementation strategy: HyperFrames + GSAP default authoring/motion lane; FFmpeg/FFprobe final encode/audio/probe/QC backbone; Blender only for justified 3D shots; whisper.cpp Hindi caption feasibility; Lottie asset lane; later Manim finance/JAIIB; Motion Canvas contingency; Remotion excluded pending official business/license review.
+- Includes accepted HyperFrames v1/v2 and Blender benchmark evidence, current FFmpeg effects PR #18 gate, Production Library module blueprint, end-to-end automation sequence, output/resource defaults, official license and asset provenance checks, register-first task template, implementation/verification protocol, mandatory reporting format, security and repository boundaries.
+- Explicitly records that this blueprint lives in this requested `root-media-cloud` register. It does not authorize direct edits to the separate private `root-media-engine` or BullRoot repositories.
+- Current status: **ROADMAP REGISTERED / IMPLEMENTATION PARTIAL**. PR #18 remains a separate open implementation PR; no runtime PASS is claimed. No production workflows or renderer were changed by this register-only update.
+- Register document commit: `5aca945ceab0d02be27d59f67742f16a6960fef7`.
+
+
+## Oracle Cloud Goose Worker — cloud execution blueprint — 2026-12-08
+
+- **Blueprint:** `register/ORACLE_GOOSE_CLOUD_WORKER_BLUEPRINT.md`.
+- **Branch:** `register/oracle-goose-cloud-worker`.
+- Records the user's decision to host Goose on a dedicated Oracle Cloud VM so agent execution does not depend on the laptop.
+- Uses OCI Always Free resources only if current eligibility, region capacity, ARM64 compatibility, and console cost estimate are verified. Target spend is ₹0; no paid upgrade or Pay As You Go resources are authorized.
+- **No Static/Reserved Public IP is required.** The plan uses ordinary ephemeral networking only if needed, with outbound GitHub HTTPS and private/tunnel-based administration preferred.
+- Requires a VM separate from BullRoot and production services; Docker isolation, non-root execution, closed-by-default inbound access, pinned Goose runtime, and minimal GitHub repository permissions.
+- Target projects are `sanskaroot/root-media-cloud` and `sanskaroot/bullroot`, with phased onboarding: root-media-cloud read-only pilot first, then separately approved feature-branch access; BullRoot read-only onboarding and feature-branch access only after its own explicit approval. No direct main push/merge, private RME access, broker credentials, live trading, deployment, or auto-publishing.
+- Goose runtime and LLM/model provider are separate: Oracle Free compute does not make model inference free. No paid API, provider credential, or token billing is authorized.
+- Staged gates: official OCI/Goose/ARM feasibility → free-only VM provisioning → isolated Goose runtime → read-only GitHub pilot → separately approved feature-branch pilot.
+- **Current status: REGISTERED / IMPLEMENTATION NOT STARTED.** No VM, IP, Goose install, model connection, or paid resource has been created or activated. Register PR must be reviewed/merged before implementation.
+
+
+## Oracle Goose Cloud Worker — provisioning update — 2026-12-09
+- Blueprint: `register/ORACLE_GOOSE_CLOUD_WORKER_BLUEPRINT.md` on `register/oracle-goose-cloud-worker` (PR #20 remains open; not merged).
+- OCI instance `instance-20261209-0004` is **RUNNING**; Create work request **SUCCEEDED (100%)**. Work request accepted 2026-12-08 18:36:46 UTC and finished 18:37:32 UTC.
+- Ephemeral public IPv4 was assigned; address intentionally excluded from this public register. No Reserved/Static IP requested.
+- This proves VM provisioning only. Exact shape/OCPU/RAM, Ubuntu architecture, boot volume, Always Free eligibility and cost estimate still need verification. SSH, ingress hardening, Docker, Goose, model provider and GitHub access are not yet installed/configured/tested.
+- **Status: PARTIAL — VM RUNNING; secure access/runtime pending.** No paid upgrade or Pay As You Go action authorized; do not report GREEN from provisioning alone.
+- Next: verify Instance Details and cost eligibility; inspect subnet/NSG ingress; establish secure SSH/private administration; then install Docker and pinned Goose only after the checks pass.
+
+
+## Goose CLI GitHub Actions bootstrap — registered 2026-12-09
+- Task register: `register/GOOSE_CLI_GITHUB_ACTIONS_BOOTSTRAP.md`.
+- Feature branch: `feat/goose-cli-bootstrap`, stacked on Goose Blueprint PR #20 head; PR #20 remains dependent on PR #19.
+- Scope: manual-only, standard hosted Ubuntu runner; install and verify pinned Goose CLI v1.62.0 without configuring a model or running an agent task.
+- Permissions: `contents: read` only. No provider key, inference, write token, private repository access, auto-commit, PR, deployment or publishing.
+- Runtime dispatch requires the user's separate explicit authorization; code/static validation is not runtime PASS.
+- **Status: IMPLEMENTED ON FEATURE BRANCH / RUNTIME NOT DISPATCHED / PR #21 OPEN AS DRAFT.**
+
+
+### Goose CLI bootstrap — implementation recorded 2026-12-09
+- Feature branch: `feat/goose-cli-bootstrap`, based on PR #20 head `5108bc2e2c2c721739a527e30a13062328cd9c20`; stacked PR remains dependent on PR #20 and PR #19.
+- Task register: `register/GOOSE_CLI_GITHUB_ACTIONS_BOOTSTRAP.md`.
+- Implemented `.github/workflows/goose-cli-bootstrap.yml`: manual-only `workflow_dispatch`, standard `ubuntu-24.04`, `contents: read`, concurrency 1, 10-minute timeout.
+- Pins the official Goose installer source to tag `v1.62.0` and sets `GOOSE_VERSION=v1.62.0`, `CONFIGURE=false`; verifies CLI version/help, captures executable SHA-256 and runner CPU/RAM/disk/OS facts, uploads a 3-day evidence artifact.
+- Goose v1.62.0 upstream LICENSE verified Apache-2.0.
+- No provider/model/key, inference request, `goose run`, GitHub write token, code-editing task, private repository access, deploy or publish.
+- Implementation commits: workflow `043888b612c2c456fb8d0bc6045dbfd487843b46`; version evidence hardening `454da341d63bb0865be96e95ffd0534794e47f8b`; task result `50fc7ddc920d6cf0b6952b98325ab71067a76299`; project index `4cc9c7f0de00316b3ef36b584cd6dd98e12d278c`.
+- Draft implementation PR: [#21](https://github.com/sanskaroot/root-media-cloud/pull/21), based on PR #20 branch.
+- **Historical status at initial implementation:** PARTIAL — feature branch implementation; runtime not yet verified. The dependency chain was subsequently merged with user approval; see the runtime evidence below.
+
+
+### Goose CLI bootstrap — runtime verification — 2026-12-09
+- PR dependency chain merged with user approval: #19 → #20 → #21. PR #21 merged into `main` at merge commit `932cefa947bd10343e2bff9112211b32defdb0ae`; PR #21 is no longer draft and is merged.
+- Workflow: [Goose CLI Bootstrap Verification](https://github.com/sanskaroot/root-media-cloud/actions/workflows/goose-cli-bootstrap.yml).
+- Runtime: [Run #1 — SUCCESS](https://github.com/sanskaroot/root-media-cloud/actions/runs/48154502601); run ID `48154502601`; event `workflow_dispatch`; branch `main`; head SHA `932cefa947bd10343e2bff9112211b32defdb0ae`.
+- Job `Install and verify pinned Goose CLI (no model)`: completed / success. All five job steps completed successfully, including install, evidence capture, and artifact upload.
+- Verified CLI version: `1.62.0`; `goose --help` succeeded; executable path `/home/runner/.local/bin/goose`.
+- Goose binary SHA-256: `54b4f426fedde1014af114039cda457bb0cd78ef844d06812de5ff266875a373`.
+- Runner: GitHub-hosted Ubuntu Linux x86_64; 4 CPUs; reported RAM 16,078,396 KB; root disk 154,894,188,544 bytes total, 94,231,752,704 bytes free after install.
+- Artifact: `goose-cli-bootstrap-evidence-48154502601`; artifact ID `16211289159`; size 1,718 bytes; GitHub archive digest `sha256:60747820289519a18aafe2ebd62c7282f8813ccc3001b5e6c0712966e6714901`; expires 2026-12-11 20:30:32 UTC. ZIP downloaded and inspected; it contains version, help output, executable path, binary SHA-256, and JSON runner report.
+- JSON evidence explicitly reports `result: PASS`, `model_provider_configured: false`, `inference_requested: false`, and `goose_agent_task_executed: false`.
+- Task register runtime evidence: `register/GOOSE_CLI_GITHUB_ACTIONS_BOOTSTRAP.md`; result commit `98152ba839cd19a021d8bfd6a554285d8dd4023e`; follow-up reference correction commit `24ef03b5affdd0c2a0f06b1529963d2557aa4006`.
+- **REGISTERED / IMPLEMENTED / RUNTIME VERIFIED PASS** for the bounded Goose CLI installation/bootstrap check only.
+- **Not verified / not authorized:** provider/model connection, inference, Goose agent task, repository coding access, autonomous execution, Oracle VM deployment, or BullRoot operation. No API key or paid provider was configured; no Goose task was executed.
+
+
+## Phase 2 — Goose free-provider selection and controlled integration gate — 2026-12-09
+
+**Status: PROVIDER PLAN REGISTERED / IMPLEMENTATION NOT STARTED.**
+
+### User-approved provider order
+- Primary candidate: **Groq** (free-tier account, subject to current account eligibility and quota verification).
+- Backup candidate: **Google Gemini** (free tier, subject to current account eligibility, quota and data-use review).
+- OpenRouter free models remain a contingency only; do not configure unless separately reviewed and approved.
+- This provider preference is for Root Media Cloud only. It does not inherit or change the separate BullRoot Goose provider plan.
+
+### Next bounded stages
+1. Verify current official provider support in Goose v1.62.0, model/tool-call compatibility, free-tier limits, signup eligibility and data-retention terms.
+2. Before creating or storing any credential, present the exact provider, model, quota and secret-storage plan for explicit approval.
+3. If approved, add a separately scoped, manual-only provider smoke test. Keep secrets out of logs, artifacts, public files and prompts.
+4. Run only a harmless, bounded Goose agent task after a separate explicit dispatch approval; capture inspectable evidence and verify the execution boundary.
+5. Only after successful evidence consider a separate feature-branch GitHub read/write pilot. No main push, auto-merge, deployment or publishing.
+
+### Security, cost and execution boundaries
+- No API key has been created or configured; no inference request or Goose agent task has been run in this phase.
+- No paid billing, payment method, paid model, account upgrade or new credential is authorized.
+- Do not place credentials in this public repository, workflow YAML, artifacts, logs, issue comments or chat. Use GitHub Actions secrets only after explicit approval of the exact secret and workflow scope.
+- Keep GitHub Actions manual-only and least-privilege. Provider connectivity does not itself authorize repository write access.
+- Do not access private ROOT Media Engine, BullRoot, broker systems, Oracle BullRoot VM or private assets.
+- Re-check provider limits and terms at implementation time; free tiers and model availability can change.
+
+### Evidence and gate
+- Existing Goose CLI bootstrap remains independently **VERIFIED PASS** for install/version/help only: run 48154502601, head SHA 932cefa947bd10343e2bff9112211b32defdb0ae.
+- Provider connection, inference, agent execution, repository write access and deployment remain **NOT STARTED / NOT VERIFIED**.
+- Register-first approval recorded: user replied “Ok” to Groq as primary and Gemini as backup for the Root Media Cloud provider evaluation plan.
+
+
+## Phase 2A — Provider compatibility and free-tier research — 2026-12-09
+
+**Status: TECHNICAL RESEARCH VERIFIED / CREDENTIAL AND RUNTIME TEST PENDING.**
+
+### Pinned Goose v1.62.0 compatibility evidence
+- Inspected the exact `v1.62.0` source, not only the current main-branch docs.
+- Groq is a bundled declarative OpenAI-compatible provider at `crates/oi-kit-providers/src/declarative/definitions/groq.json`; it reads `GROQ_API_KEY` and uses `https://api.groq.com/openai/v1/chat/completions`.
+- The pinned Groq catalog includes `openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `qwen/qwen3.8-27b`, and `openai/gpt-oss-safeguard-20b`.
+- Google Gemini is a native provider in the pinned source (`crates/oi-kit-providers/src/google.rs` and `crates/goose/src/providers/google_def.rs`); it reads `GOOGLE_API_KEY` and defaults to `https://generativelanguage.googleapis.com`. Model discovery is fetched dynamically from Google's model endpoint.
+- Therefore neither provider requires custom Goose source-code integration. Reuse the existing provider implementations.
+
+### Primary recommendation — Groq
+- Recommended first model: `openai/gpt-oss-120b`.
+- Groq's official tool-use documentation explicitly lists this model as supporting local/remote tool use and built-in tools.
+- Groq's current Free Plan limits page lists this model at 30 RPM, 1,000 RPD, 8K TPM and 200K TPD. Limits are organization-level; exact account limits must still be checked in the user's Groq Console before test.
+- Free-plan figures are not Developer-plan figures. Do not enable billing or upgrade to Developer plan.
+
+### Backup recommendation — Google Gemini
+- Candidate: Gemini Flash model selected from the pinned Goose provider's live model catalogue; `gemini-2.5-flash` is listed as Free of charge on Google's current pricing page at research time.
+- Google's free-tier RPM/TPM/RPD quotas are account/project-specific and must be read from AI Studio; do not promise a fixed quota.
+- IMPORTANT DATA TERMS: Google states free-tier prompts and outputs may be used to improve its products. Never send confidential/private repository content, credentials, private assets or personal data through the free tier.
+
+### Bounded integration design (not yet implemented)
+1. First create a Groq provider connectivity smoke-test workflow that only validates a minimal, fixed, non-sensitive response; no Goose tools/extensions, no repository checkout beyond workflow source, no code changes, no agent task and no write token.
+2. Use a GitHub Actions repository secret named `GROQ_API_KEY` only after the user explicitly approves creating the key and storing that exact secret. Never expose it in logs, artifacts, workflow inputs, repository files or chat.
+3. Keep the workflow `workflow_dispatch` only, `permissions: contents: read`, concurrency 1, short timeout, fixed model and tiny token budget. Do not allow arbitrary prompts/model overrides.
+4. Provider smoke-test dispatch requires separate explicit user approval. A successful API response proves provider connectivity only.
+5. A separate harmless Goose agent task and a separate feature-branch repository-write pilot each require their own register entry and explicit approval.
+6. Gemini fallback remains unconfigured until Groq failure or a separately approved backup test; do not create both keys pre-emptively.
+
+### Security / cost / execution boundaries
+- No key or secret created, stored or configured; no API request, inference, Goose session or agent task executed.
+- No billing, payment method, upgrade, paid service, VM, private repository or production system touched.
+- Provider support is source-verified, but runtime connectivity and model tool-call behaviour in this specific workflow remain NOT VERIFIED.
+
+### Evidence sources
+- Goose v1.62.0 pinned source: `crates/oi-kit-providers/src/declarative/definitions/groq.json`; `crates/goose/src/providers/google_def.rs`; `crates/oi-kit-providers/src/google.rs`; `documentation/docs/getting-started/providers.md`.
+- Groq official free limits: https://console.groq.com/docs/rate-limits
+- Groq official tool-use model support: https://console.groq.com/docs/tool-use/overview
+- Google official pricing and free-tier data-use column: https://ai.google.dev/gemini-api/docs/pricing
+- Google AI Studio key management: https://aistudio.google.com/apikey
+
+### Gate / result
+- **RESEARCH PASS:** both providers are supported by the exact pinned Goose v1.62.0 source; Groq GPT-OSS 120B has documented tool-use support and visible Free Plan limits.
+- **NOT STARTED:** provider key, Actions secret, smoke-test workflow, inference, Goose agent task, repository-write access.
+- **Next approval needed:** create a Groq API key and add it to this public repository's GitHub Actions Secrets as `GROQ_API_KEY`, for the bounded smoke test only. No agent task or repository write permission is included.
+
+
+## Phase 2B — Groq provider smoke-test workflow — 2026-12-09
+
+### REGISTERED / USER APPROVAL
+- User reports that the Groq API key has been created and saved in GitHub Actions repository secrets as `GROQ_API_KEY`. Secret presence/value cannot be read through this workflow and is not independently verified; GitHub masks secret values.
+- User previously approved creating the Groq key and storing this exact Actions secret for the bounded provider smoke test.
+- Implementation is limited to a manual-only provider connectivity test for Root Media Cloud. No Goose agent task or repository-write pilot is included.
+
+### IMPLEMENTATION PLAN
+- Add a separate `workflow_dispatch`-only workflow using fixed model `openai/gpt-oss-120b`, fixed harmless prompt, minimal output cap, `contents: read`, one concurrency slot and short timeout.
+- Pass `GROQ_API_KEY` only through the process environment; never print it, put it in inputs/artifacts, or persist it.
+- Do not invoke Goose CLI, tools/extensions, repository editing, private repositories, deployment or publishing.
+- Workflow dispatch is a separate approval gate and will not be performed until the user explicitly approves after implementation.
+
+### TEST / SECURITY EVIDENCE
+- Secret configured: USER-REPORTED; not independently inspectable.
+- Workflow implementation and static validation: PENDING.
+- Provider API response: NOT TESTED; no inference request dispatched.
+- Goose agent task: NOT EXECUTED.
+- No billing, paid plan, payment method, upgrade, private repo access or production system authorized.
+
+### STATUS / NEXT GATE
+- **REGISTERED:** bounded smoke-test scope and user-reported secret setup.
+- **NOT YET IMPLEMENTED:** workflow file.
+- **NOT RUN:** provider connectivity test.
+- Next gate after implementation: user approval to manually dispatch the fixed smoke test. A successful response proves connectivity only, not Goose agent execution.
+
+
+### Phase 2B implementation update — 2026-12-09
+- **IMPLEMENTED:** `.github/workflows/groq-provider-smoke-test.yml` on feature branch `feature/groq-provider-smoke-test`.
+- Workflow is `workflow_dispatch` only; `contents: read`; concurrency 1; 5-minute job timeout; no checkout, Goose CLI, tools/extensions, artifacts, repository writes or deployment.
+- Sends one fixed harmless prompt to Groq `openai/gpt-oss-120b`, max_tokens 24, with the key read only from Actions secret `GROQ_API_KEY` and passed via process environment.
+- Error handling does not print HTTP response bodies or request headers; no secret is printed or persisted.
+- **STATIC REVIEW:** workflow content read back from GitHub; manual-only trigger, fixed endpoint/model/prompt, least-privilege permissions and no agent execution path confirmed by inspection. Automated YAML/actionlint validation and runtime execution have not been performed.
+- **TEST EVIDENCE:** no provider API request; no workflow run; provider connectivity NOT VERIFIED.
+- **SECURITY / EXECUTION BOUNDARY:** secret setup remains user-reported; secret value not accessible for inspection. No inference dispatched, no Goose agent task, no repository write access, no billing/upgrade, no private repo or production access.
+- **IMPLEMENTATION COMMIT:** `93487ca8c59c2c9af40f158d53c0c550bccbc332`.
+- **WORKFLOW BLOB SHA:** `71378ddabce6c38687b366da0de4921e84e31538`.
+- **REGISTER UPDATE COMMIT:** pending task-register update; recorded after write.
+- **STATUS:** IMPLEMENTED / STATICALLY INSPECTED / NOT RUNTIME VERIFIED. Next gate is separate user approval to dispatch this exact smoke-test workflow. Do not dispatch automatically.
+
+
+## Phase 2C — Groq HTTP 403 safe error diagnostics — 2026-12-09
+
+### REGISTERED BEFORE IMPLEMENTATION
+- User approved a diagnostics-only change and opening a PR; this does not authorize PR merge or workflow dispatch.
+- Scope: Root Media Cloud public repository only; feature branch feature/groq-403-safe-error-diagnostics.
+- Modify only the existing manual Groq provider smoke-test workflow to expose allowlisted Groq error metadata on failure: HTTP status, error.code, error.type, and a bounded/sanitized error.message.
+- Parse the HTTPError response body in memory. Never print the raw response body, request headers, Authorization value, API key, environment values, or response fields outside the allowlist.
+- Sanitize message text for bearer/API-key-like strings and cap output length. If JSON parsing or expected fields fail, print a generic diagnostic marker only.
+- Preserve fixed endpoint, fixed model, fixed harmless prompt, low output cap, timeout, workflow_dispatch-only trigger, contents: read, one-run concurrency, and five-minute job timeout.
+- No new secrets, credentials, model/provider changes, paid billing, Goose CLI, agent task, tools/extensions, checkout, repo writes from workflow, artifacts, deployment, publishing, or private repository access.
+- Workflow remains manually dispatched by the user; do not dispatch automatically. PR must remain unmerged until separate explicit approval.
+
+### ACCEPTANCE / SECURITY GATES
+1. Only .github/workflows/groq-provider-smoke-test.yml changes in implementation.
+2. On HTTP failure, output only status and allowlisted sanitized error fields; no raw body or headers.
+3. On success, preserve existing bounded connectivity-only output and no Goose task execution.
+4. Static review confirms no credential logging or expanded execution permissions.
+5. No runtime/API request is made by this change. Runtime error diagnosis remains pending user-authorized manual dispatch after PR merge.
+
+### STATUS
+- REGISTERED — IMPLEMENTATION PENDING.
+- SHA and test evidence will be recorded after implementation and read-back verification.
+
+
+### Phase 2C implementation result — safe Groq error diagnostics
+- **IMPLEMENTED:** updated only .github/workflows/groq-provider-smoke-test.yml on feature/groq-403-safe-error-diagnostics.
+- On HTTPError, reads at most 65,536 response bytes in memory, parses JSON, and prints only HTTP status plus allowlisted error.code, error.type, and sanitized error.message.
+- Message sanitization removes control characters, redacts Bearer values, common Groq/API-key token prefixes and API-key/Authorization assignments, collapses whitespace, and caps output at 240 characters. Malformed/unexpected JSON falls back to a generic diagnostic message.
+- Raw response body, request headers, Authorization header, API key, environment values and arbitrary response fields are not printed or persisted.
+- Existing fixed endpoint/model/prompt, max_tokens 24, temperature 0, 20-second request timeout, workflow_dispatch-only trigger, contents: read, single concurrency slot and 5-minute timeout are preserved.
+
+### TEST EVIDENCE
+- GitHub read-back verified final workflow blob SHA 981d423accadb1fdb879f741b50db1a20b17f316.
+- Python syntax compilation of the embedded request/error-handling script: PASS.
+- Synthetic error-payload test: PASS; confirmed bearer/Groq/API-key-like values are redacted and message output is bounded.
+- YAML parse and structural assertions: PASS; manual-only workflow_dispatch, contents: read and five-minute job timeout confirmed.
+- actionlint: NOT RUN. GitHub Actions runtime: NOT RUN. Groq API request: NOT SENT. Actual 403 code/message: NOT YET KNOWN.
+
+### SECURITY & EXECUTION-BOUNDARY EVIDENCE
+- Workflow still has no checkout, no Goose CLI/session/task, no tools/extensions, no repository write permissions, no artifacts, no deployment and no publishing.
+- No secret was read, modified, printed or persisted. No new credential, paid service, billing or account change.
+- Workflow was not dispatched. PR merge remains separately gated by explicit user approval.
+
+### SHA / STATUS
+- Register-first project-register commit: 9a343964bce1fa8026b98a1e3ece297030d5aac9.
+- Workflow implementation commit: ce78ebeb138474c94418446b2707fcb8f9b38a27.
+- Regex hardening commit: ef18848c43bb0f33df91edcd68b0a1a5be1a1ad7.
+- Final workflow blob SHA: 981d423accadb1fdb879f741b50db1a20b17f316.
+- Task-register result update commit: e72220a71fe59f089f1d070baffd0444d2e94681.
+- Draft PR #23: https://github.com/sanskaroot/root-media-cloud/pull/23; verified OPEN / DRAFT / UNMERGED. GitHub PR head advances with subsequent register-only commits on the same feature branch.
+- **STATUS: IMPLEMENTED / STATIC CHECKS PASS / RUNTIME NOT VERIFIED.**
+
+- Draft PR opened: [#23 — Add safe Groq HTTP error diagnostics](https://github.com/sanskaroot/root-media-cloud/pull/23); branch feature/groq-403-safe-error-diagnostics → main; PR remains OPEN / DRAFT / UNMERGED. PR head at creation: e72220a71fe59f089f1d070baffd0444d2e94681.
+
+
+## Groq 403 safe diagnostics — PR #23 merged (2026-12-09)
+
+- PR: https://github.com/sanskaroot/root-media-cloud/pull/23 — CLOSED / MERGED after explicit user approval.
+- Squash merge commit on `main`: `2dc8657c5a662413f6ad005119ad330b5e6639b4`.
+- PR head merged: `9965d521dde4053a945ed74855f0494ad705cfe5`.
+- Workflow: `.github/workflows/groq-provider-smoke-test.yml`; now parses bounded Groq error JSON in memory and prints only allowlisted `error.code`, `error.type`, and sanitized `error.message` (max 240 chars), plus HTTP status. Raw body, request headers, Authorization and API key are not logged.
+- Read-back verification: workflow and both register files fetched from `main` after merge.
+- Static verification carried from PR: embedded Python syntax PASS; synthetic redaction/bounds test PASS; YAML parse/structural checks PASS.
+- CI/check-runs: none configured/reported for PR head; actionlint NOT RUN.
+- Runtime: NOT VERIFIED. No Groq request or workflow dispatch has been made after this change. User must manually dispatch the workflow to obtain the real 403 metadata.
+- Security/execution boundary: no secret mutation, credential creation, paid billing, Goose agent task, repository write token in workflow, deployment, or publishing.
+- Status: **MERGED / IMPLEMENTED / STATIC CHECKS PASS / RUNTIME PENDING**.
+
+
+## Phase 2D — Groq 403 response-format diagnostics — REGISTERED BEFORE IMPLEMENTATION (2026-12-09)
+
+### PROBLEM / EVIDENCE
+- Latest manual Workflow Run #5: https://github.com/sanskaroot/root-media-cloud/actions/runs/48203475911.
+- Result: HTTP 403; diagnostics printed `error.code: unavailable`, `error.type: unavailable`, and generic fallback message.
+- This proves the current parser did not obtain the expected nested JSON error fields; it does NOT prove the API key is invalid or identify the permission cause.
+- The bounded response parser reads at most 65,536 bytes and never logs raw body/headers. The next diagnostic must identify response format without exposing response content.
+
+### REGISTERED SCOPE
+- Feature branch: `feature/groq-response-format-diagnostics`; base `main`.
+- Update only `.github/workflows/groq-provider-smoke-test.yml` plus the two GitHub registers.
+- Add safe metadata: HTTP status, Content-Type, Content-Length (if present), response byte count, UTF-8/JSON parse outcome, top-level JSON key names, and nested error key names.
+- For non-JSON or unexpected structures, print only bounded structural metadata; never print HTML, raw body, arbitrary values, request/response headers beyond the allowlisted content metadata, Authorization, API key, environment variables, or full response body.
+- Preserve manual-only workflow_dispatch, contents: read, fixed Groq endpoint/model/prompt, max_tokens 24, temperature 0, 20-second request timeout, concurrency one, five-minute job timeout.
+- No key rotation/creation, secret edits, model changes, paid billing, Goose CLI/session/task, repository write permission in workflow, artifacts, deployment, publishing, private repo access, or BullRoot/RME work.
+
+### ACCEPTANCE / TEST PLAN
+1. Embedded Python syntax compilation PASS.
+2. Synthetic test cases: valid nested Groq JSON error, non-JSON/HTML body, malformed JSON, unexpected JSON shape, empty body, and oversized body; verify output contains only allowlisted metadata and no body values.
+3. YAML parse and structural assertions PASS.
+4. Read back workflow from feature branch and inspect diff.
+5. Open a draft PR to main; do not merge or dispatch without separate user approval.
+
+### CURRENT STATUS / BLOCKERS
+- Register-first update: IN PROGRESS.
+- Workflow implementation: PENDING.
+- Static checks: PENDING.
+- PR: PENDING.
+- Runtime: NOT VERIFIED; user manually dispatches only after separate merge approval.
+- **No workflow run is authorized by this registration.**
+
+
+### Phase 2D implementation result — safe response-format diagnostics (2026-12-09)
+
+#### REGISTERED
+- Project register registration commit: `8d2ba49efd528f33d7fc49c0ee9fc72ee72ed13a`.
+- Task-register registration commit: `a01b9b3a62cf5dd684fb0da191803d191db74ddc`.
+- Register-first sequence completed before workflow implementation.
+
+#### IMPLEMENTED / INTEGRATED
+- Feature branch: `feature/groq-response-format-diagnostics`.
+- Updated only `.github/workflows/groq-provider-smoke-test.yml` in implementation.
+- HTTPError diagnostics now emit HTTP status, sanitized Content-Type, numeric Content-Length when valid, bytes read, oversized flag, UTF-8 parse status, JSON parse status, and allowlisted top-level/error key names.
+- Response content and arbitrary JSON values are never printed. Body read is capped at 65,537 bytes to detect a body larger than 65,536 bytes; oversized bodies are not decoded or parsed.
+- Fixed endpoint/model/prompt, output cap, timeout, manual-only trigger, contents: read, concurrency one and five-minute timeout remain unchanged.
+
+#### TEST EVIDENCE
+- Python parser logic AST/syntax validation: PASS.
+- Synthetic cases: nested Groq JSON error, HTML/non-JSON, malformed JSON, unexpected JSON shape, empty body, oversized body — all six exercised; structural metadata only returned.
+- GitHub read-back: workflow fetched from feature branch; blob SHA `55bf3f1e364277582e4651cd897cc2635c602c8a`.
+- Full workflow YAML parser / actionlint: NOT RUN.
+- GitHub Actions runtime / Groq request: NOT RUN. No dispatch performed.
+
+#### SECURITY & EXECUTION-BOUNDARY EVIDENCE
+- Only allowlisted response metadata and key names are printed; no response values/body text, arbitrary headers, request headers, Authorization, API key or environment values.
+- No secret mutation, key creation/rotation, model change, paid billing, Goose CLI/session/task, repository write permission in workflow, artifacts, deployment, publishing, private repository, BullRoot or RME access.
+- Manual workflow_dispatch remains the only trigger; user must manually dispatch only after separately approving merge.
+
+#### SHA / STATUS
+- Project register registration commit: `8d2ba49efd528f33d7fc49c0ee9fc72ee72ed13a`.
+- Task-register registration commit: `a01b9b3a62cf5dd684fb0da191803d191db74ddc`.
+- Workflow implementation commit: `f09a8eecd1d3e01db0090d304476a9bd0eb3cb3d`.
+- Workflow blob SHA: `55bf3f1e364277582e4651cd897cc2635c602c8a`.
+- Result-register commits: pending.
+- **STATUS: IMPLEMENTED / SYNTHETIC DIAGNOSTIC CASES PASS / YAML AND RUNTIME NOT VERIFIED.**
+- Next gate: open draft PR to main; do not merge or dispatch without separate user approval.
+
+
+### PR #24 opened — review gate
+- Draft PR: https://github.com/sanskaroot/root-media-cloud/pull/24 — OPEN / DRAFT / UNMERGED.
+- PR head SHA: `9159f55f2049903314d42ccadd369444a6234ba4`.
+- PR base: `main`; mergeable state reported clean at creation/read-back, but not merged.
+- Final branch result-register commit: `bbe4883bd2f10f5152f9f707f598ab9b57de6195`; task-register commit: `9159f55f2049903314d42ccadd369444a6234ba4`.
+- PR read-back confirmed draft=true, merged=false, 3 changed files. Both register files and workflow fetched from feature branch.
+- No YAML parser/actionlint, workflow dispatch, or Groq runtime request performed.
+- **Status: DRAFT PR READY FOR USER REVIEW / MERGE NOT AUTHORIZED / RUNTIME NOT VERIFIED.**
+
+
+## Phase 2D closure — PR #24 merged (2026-12-09)
+
+### REGISTERED / IMPLEMENTED / INTEGRATED
+- User explicitly approved merging PR #24.
+- PR: https://github.com/sanskaroot/root-media-cloud/pull/24 — CLOSED / MERGED.
+- Squash merge commit: `d055bf2dfaaca06a7d3eea32c838378fd987d852`.
+- Merged head SHA: `8aa180c163383834840d420ec9070e2898ea0c6c`.
+- Feature branch: `feature/groq-response-format-diagnostics`.
+- Workflow `.github/workflows/groq-provider-smoke-test.yml` and both register updates are present on `main`; post-merge read-back confirmed workflow blob SHA `55bf3f1e364277582e4651cd897cc2635c602c8a`.
+
+### TEST EVIDENCE
+- Python parser logic syntax validation: PASS.
+- Six synthetic response-format cases: PASS.
+- Full YAML parser/actionlint: NOT RUN.
+- GitHub Actions runtime / Groq API: NOT RUN after merge.
+- No actual diagnostic metadata from a fresh run is available yet.
+
+### SECURITY & EXECUTION-BOUNDARY EVIDENCE
+- Workflow remains manual `workflow_dispatch` only, with `contents: read`, fixed endpoint/model/prompt, bounded response read and no raw response content logging.
+- No API key/secret change, key creation/rotation, paid billing, Goose agent task, deployment or publishing.
+- **Merge approval did not authorize workflow dispatch. No workflow run was started.**
+
+### SHA / STATUS
+- PR #24 merge commit: `d055bf2dfaaca06a7d3eea32c838378fd987d852`.
+- Merged PR head: `8aa180c163383834840d420ec9070e2898ea0c6c`.
+- Project register closure commit: pending.
+- Task register closure commit: pending.
+- **STATUS: MERGED / IMPLEMENTED / SYNTHETIC TESTS PASS / YAML AND RUNTIME NOT VERIFIED.**
+- Next gate: user manually dispatches the Groq Provider Smoke Test workflow; inspect its safe metadata. No dispatch was performed.
+
+
+## Phase 2E — Groq HTTP 403 Cloudflare/User-Agent diagnostic (2026-12-09)
+
+### REGISTERED BEFORE IMPLEMENTATION
+- User authorized a diagnostics-only patch on a feature branch and creation of a PR. This does not authorize PR merge or workflow dispatch.
+- Latest observed Groq smoke-test response: HTTP 403, Content-Type `text/plain; charset=UTF-8`, Content-Length 17, valid UTF-8, invalid JSON.
+- Claude proposed Cloudflare Error 1010 / browser-signature filtering because the workflow uses Python `urllib.request` without an explicit User-Agent. This is a strong hypothesis, NOT yet confirmed; the exact response body has not been inspected.
+- Actual workflow inspected on `main`: `.github/workflows/groq-provider-smoke-test.yml`; request is built with `urllib.request.Request` and only Authorization and Content-Type headers.
+
+### REGISTERED SCOPE
+- Feature branch: `feature/groq-cloudflare-1010-user-agent`; base: `main`.
+- Modify only the existing Groq smoke-test workflow and the two GitHub registers.
+- Add a stable, descriptive User-Agent: `root-media-cloud-smoke-test/1.0`.
+- On HTTPError, safely inspect only allowlisted response metadata: sanitized `Server` value and presence/absence of `CF-Ray`; detect whether the bounded response matches the exact generic pattern `error code: [0-9]{4}` after UTF-8 decoding/strip, and report only a Boolean plus parsed numeric code if it is exactly 1010. Never print raw response body.
+- Preserve existing response-size cap, no-body-logging policy, secret redaction, endpoint/model/prompt, output cap, timeouts, manual-only trigger, `contents: read`, concurrency and job timeout.
+- No secret changes, key creation/rotation, project/limit changes, paid billing, Goose tasks, artifacts, deployment, publishing, private repo access, BullRoot or RME access.
+
+### ACCEPTANCE / TEST PLAN
+1. Register both files before workflow implementation.
+2. Add explicit User-Agent and safe Cloudflare metadata/pattern diagnostics.
+3. Synthetic tests cover exact 1010 pattern, other error codes, arbitrary text, malformed UTF-8, empty and oversized bodies; assert raw body and secrets never appear in output.
+4. Validate embedded Python syntax and workflow YAML/structure where tooling permits; read back workflow and inspect diff.
+5. Open a draft PR to main and leave it unmerged. No workflow dispatch as part of this task.
+
+### CURRENT STATUS
+- Registration: IN PROGRESS.
+- Implementation/tests/PR: PENDING.
+- Runtime / Cloudflare diagnosis: NOT VERIFIED.
+- **No merge or workflow run is authorized by this registration.**
+
+
+### Phase 2E implementation result — Cloudflare/User-Agent diagnostic patch
+- Workflow implementation commit: `273bed89091b1c850ca9c444d34337cb6f9bbd3d`.
+- Workflow blob SHA: `330d25eba87d08b62633d1c6220431bc46f9760b`.
+- Added explicit `User-Agent: root-media-cloud-smoke-test/1.0` and `Accept: application/json` to the existing urllib request.
+- HTTPError handling now reports a sanitized Server header, CF-Ray header presence, and only an exact generic `error code: NNNN` match (numeric code only); raw response body remains suppressed.
+- Existing 65,536-byte body cap, secret handling, fixed endpoint/model/prompt, manual-only trigger and execution boundaries preserved.
+- Synthetic exact-pattern tests: PASS (1010, other four-digit code, arbitrary text, JSON-shaped text, empty body); invalid UTF-8 handling checked.
+- Representative embedded Python syntax check: PASS. GitHub branch read-back and structural assertions: PASS (User-Agent, Accept, Server/CF-Ray metadata, exact pattern, no raw body print, workflow_dispatch, contents: read, fixed model).
+- Full workflow YAML parser/actionlint: NOT RUN. Full embedded Python script compilation: NOT RUN. GitHub Actions runtime / Groq API: NOT RUN; no dispatch.
+- Security: no secret value read/changed/printed; no new credentials, project/limit changes, billing, Goose task, artifacts, deployment or publishing.
+- **STATUS: IMPLEMENTED / LIMITED SYNTHETIC CHECKS PASS / FULL YAML AND RUNTIME NOT VERIFIED.**
+- PR creation: pending; merge and workflow dispatch require separate approval.
+
+
+### PR #25 review gate
+- Draft PR: https://github.com/sanskaroot/root-media-cloud/pull/25 — OPEN / DRAFT / UNMERGED; base `main`.
+- PR head SHA: `58ddce691065aa94fd35181200d61fd1b500f033`.
+- PR contains three files: workflow and both registers. GitHub initially reported mergeable=false at creation; no merge attempted. Review PR checks/status before any future merge decision.
+- No workflow dispatch. Runtime / Cloudflare diagnosis remains NOT VERIFIED.
+- **Status: DRAFT PR CREATED / MERGE NOT AUTHORIZED / WORKFLOW NOT DISPATCHED.**
+
+
+### PR #25 code-review correction
+- Review identified a scope mismatch: initial diagnostic printed any four-digit generic edge code, while the registered acceptance scope called for reporting only Cloudflare 1010 detection.
+- Corrected workflow to emit only `Cloudflare 1010 pattern detected: true/false`; it no longer prints any arbitrary four-digit code.
+- Correction commit: `0ed7aebfff9695c226eb6b336207f16d78ef6084`; workflow blob SHA: `f2d52ad5ac821c72d7dc242d1a776c9ef9f66978`.
+- PR #25 head is updated by this feature-branch commit. Re-fetch PR metadata/diff before any merge decision.
+- Review status: code-scope mismatch corrected; no YAML/actionlint or full runtime validation. CI status checks absent. No workflow dispatch.
+
+
+### PR #25 merge closure — 2026-12-09
+- PR #25: https://github.com/sanskaroot/root-media-cloud/pull/25 — CLOSED / MERGED to `main` with explicit user approval.
+- Squash merge commit: `76a91fbe2991c0699e744a3833c82385fef13e87`.
+- Merged workflow blob SHA: `f2d52ad5ac821c72d7dc242d1a776c9ef9f66978`.
+- Main-branch read-back verified the explicit User-Agent, Accept header, sanitized Server metadata, CF-Ray presence, and Boolean-only Cloudflare 1010 detection. Raw response body remains suppressed.
+- Both registers were fetched from main before this closure update and include the Phase 2E scope, implementation, correction and PR history.
+- Static/synthetic evidence only: representative Python syntax and synthetic pattern checks PASS; full YAML/actionlint and full embedded-script compilation NOT RUN. No GitHub Actions runtime test yet.
+- No workflow dispatched; no secret/project/limit/billing changes; no Goose agent task, deployment or publishing.
+- **STATUS: MERGED / IMPLEMENTED / MAIN READ-BACK PASS / RUNTIME NOT VERIFIED.**
+- Next gate: user approval is required before a manual GitHub Actions workflow dispatch.
+
+
+## Phase 2F — Groq GPT-OSS empty-content/token-budget diagnostics (2026-12-09)
+
+### REGISTERED BEFORE IMPLEMENTATION
+- Latest user-authorized manual Run #7: `48206800755`, branch `main`, head `34dab941be8af3df33d11cf65c73cad3328f730b`; HTTP request returned a JSON success response (no HTTPError), but workflow exited with `Groq returned no text response.`
+- Run #7 job logs show the existing request used `max_tokens: 24`; the workflow only checked `choices[0].message.content` and exited before reporting finish reason, message keys, reasoning presence or usage.
+- Root cause is NOT established. A too-small completion budget is a plausible hypothesis, not a verified conclusion.
+- Official Groq API docs checked: GPT-OSS 120B supports `reasoning_effort: low|medium|high`; `max_tokens` is deprecated in favor of `max_completion_tokens`. Docs: https://console.groq.com/docs/api-reference and https://console.groq.com/docs/reasoning.
+- User approved a feature-branch diagnostics PR, including the requested response metadata and a larger token budget. This does not authorize merge or another workflow dispatch.
+
+### SCOPE / SECURITY
+- Feature branch: `feature/groq-gpt-oss-token-diagnostics`, from current `main`.
+- Change only `.github/workflows/groq-provider-smoke-test.yml` plus both GitHub registers.
+- Replace deprecated `max_tokens: 24` with `max_completion_tokens: 512`; set documented `reasoning_effort: low` for GPT-OSS 120B.
+- On HTTP 200, print only: `finish_reason`, sorted message key names, Boolean content-empty, Boolean reasoning-present, and allowlisted numeric usage counters (including reasoning token count when supplied).
+- Do not print message content, reasoning text, raw response JSON, arbitrary response fields, API key, Authorization, environment values or unrestricted headers.
+- Preserve manual `workflow_dispatch` only, `contents: read`, fixed endpoint/model/prompt, explicit User-Agent/Accept, existing safe HTTPError diagnostics, 20-second request timeout, concurrency one and five-minute job timeout.
+- Keep connectivity acceptance explicit: HTTP 200 plus exact harmless marker in non-empty assistant content. A JSON response without usable content is diagnostic evidence, not PASS.
+- No secret/project/limit changes, key rotation, new credentials, paid billing, Goose agent/task, repository checkout/write permissions, artifacts, deployment, publishing, private repo, BullRoot or RME access.
+
+### ACCEPTANCE / TEST PLAN
+1. Register both project and task scope before workflow implementation.
+2. Validate Python script syntax and synthetic success-response cases: content present, empty/null content, reasoning present, finish_reason=length, usage present/missing.
+3. Verify diagnostics expose only allowlisted metadata and no content/reasoning/body/secrets.
+4. Validate YAML/structure where tooling permits; read back workflow and both registers from feature branch.
+5. Open draft PR to `main`; leave unmerged. Do not dispatch workflow as part of this task.
+
+### STATUS AT REGISTRATION
+- Project register registration commit: pending.
+- Task register registration commit: pending.
+- Workflow implementation/tests/PR: PENDING.
+- Root cause and runtime after patch: NOT VERIFIED.
+- Merge and workflow dispatch remain separate approval gates.
+
+
+### Phase 2F implementation evidence — GPT-OSS empty-content diagnostics
+- Workflow implementation commit: `c8e0622a836f1bb5c131cba201c0ed90b6579797`; workflow blob SHA `0659b71d988afa2ba907947fa905aa5ce5972111`.
+- Request now uses `max_completion_tokens: 512` (replacing deprecated `max_tokens: 24`) and documented `reasoning_effort: low`.
+- HTTP-200 response diagnostics emit only allowlisted finish_reason, sanitized message key names, Boolean content-empty, Boolean reasoning-present, numeric usage counters and expected-marker Boolean. Response content/reasoning text and raw JSON are not printed.
+- Success remains strict: HTTP 200 plus exact fixed marker in non-empty assistant content. Empty content is diagnosed then fails closed.
+- Synthetic response tests: PASS (normal content, empty content with finish_reason=length, reasoning-only, and missing fields; 4/4). Verified usage counters and reasoning token count are numeric-only; no content/reasoning text returned by diagnostics.
+- Full embedded workflow Python syntax compilation, full YAML parser/actionlint: NOT RUN. GitHub Actions runtime: NOT RUN. No workflow dispatch.
+- Security boundary: no secret/project/limit changes, new credentials, billing, Goose agent/task, artifact, deployment, publishing, private repo, BullRoot or RME access.
+- **STATUS: IMPLEMENTED / SYNTHETIC RESPONSE TESTS PASS / FULL WORKFLOW VALIDATION AND RUNTIME PENDING.**
+
+
+### Phase 2F PR #26 review gate
+- Draft PR #26: https://github.com/sanskaroot/root-media-cloud/pull/26 — OPEN / DRAFT / UNMERGED; base `main`.
+- PR head SHA at creation: `f94f16a0eadb23a71321899fd583e053908cd1e6`; base SHA: `34dab941be8af3df33d11cf65c73cad3328f730b`.
+- Three changed files: workflow and both registers. PR metadata reports five commits, 141 additions, 7 deletions; initial mergeable=false.
+- Workflow and both registers were read back from the feature branch before PR creation. No merge or workflow dispatch.
+- **STATUS: DRAFT PR CREATED / MERGE NOT AUTHORIZED / RUNTIME NOT VERIFIED.**
+
+
+### Phase 2F PR #26 merge closure — 2026-12-09
+- PR #26: https://github.com/sanskaroot/root-media-cloud/pull/26 — CLOSED / MERGED to `main` after explicit user approval.
+- Squash merge commit: `c67b60100e1cf4aefc86d2191d6eb8a9c62df059`.
+- Merged head SHA: `d9c526d78f233cd4f9e0b4d7b0cf7d2974a13b86`.
+- Main-branch workflow read-back blob SHA: `0659b71d988afa2ba907947fa905aa5ce5972111`; verified `max_completion_tokens: 512`, `reasoning_effort: low`, finish_reason/message-key/content-empty/reasoning-presence/usage diagnostics, and absence of deprecated `max_tokens: 24`.
+- Groq official docs checked: GPT-OSS 120B supports reasoning_effort low/medium/high; max_completion_tokens is supported and max_tokens deprecated. Sources: https://console.groq.com/docs/reasoning and https://console.groq.com/docs/api-reference.
+- Synthetic response tests: 4/4 PASS. Full embedded Python compilation and YAML/actionlint: NOT RUN. Runtime/Groq request after merge: NOT RUN.
+- Both registers fetched from main before closure update. No secrets/settings changes, credentials, billing, Goose agent/task, artifacts, deployment or publishing.
+- **STATUS: MERGED / IMPLEMENTED / MAIN READ-BACK PASS / SYNTHETIC TESTS PASS / FULL VALIDATION AND RUNTIME PENDING.**
+- Next gate: separate user authorization is required for manual GitHub Actions workflow dispatch. Merge permission did not authorize a run.
+
+
+### Phase 2F post-merge Groq runtime verification — 2026-12-09
+- Manual GitHub Actions run #8: https://github.com/sanskaroot/root-media-cloud/actions/runs/48207564768 — COMPLETED / SUCCESS.
+- Run ID `48207564768`; job ID `147975227880`; branch `main`; workflow SHA `2fd49eb1ad562004a498b361e25dcf176d7d7fe9`.
+- Live Groq API response: HTTP 200; returned model expected (`openai/gpt-oss-120b)); `finish_reason=stop`; message keys `content, reasoning, role`; content empty=false; reasoning present=true.
+- Usage: prompt_tokens=83, completion_tokens=23, reasoning_tokens=6, total_tokens=106. Exact harmless marker matched. `PROVIDER_CONNECTIVITY: PASS`.
+- `GOOSE_AGENT_TASK_EXECUTED: false`; no Goose agent/task was run. Secret value was not printed or exposed.
+- **STATUS: GROQ PROVIDER CONNECTIVITY AND FIXED SMOKE-TEST RESPONSE GREEN.** This proves the GitHub Actions secret was accepted for this request and the Groq endpoint/model responded successfully; it does not yet prove Goose provider configuration/session, Goose tools, or repository coding execution.
+
+
+## Phase 2G — Goose CLI Groq inference smoke test (registered before implementation)
+**Goal:** Verify that the pinned Goose CLI v1.62.0 itself can invoke the already-verified Groq provider and return one fixed harmless text marker.
+
+### Scope and safety boundaries
+- Repository: public `sanskaroot/root-media-cloud` only; branch `feature/goose-cli-groq-inference-smoke-test`.
+- Add a separate manual-only GitHub Actions workflow; do not change existing bootstrap or direct Groq HTTP smoke-test workflows.
+- Install pinned Goose CLI v1.62.0 using the already-verified bootstrap method (`CONFIGURE=false`).
+- Use existing Actions secret `GROQ_API_KEY` only as a process environment variable; never print, persist, upload, or expose it. No new key/secret creation or rotation.
+- Use documented Goose CLI flags `goose run --provider groq --model openai/gpt-oss-120b --no-session` and the fixed harmless prompt/marker `ROOT_MEDIA_CLOUD_GOOSE_OK`.
+- Fresh ephemeral hosted runner, no repository checkout, no configured extensions, no built-in tools, no workspace/repository files, no artifacts. One bounded inference only; telemetry disabled; short timeout.
+- Capture Goose stdout/stderr privately in a temporary file and log only process exit status and Boolean marker match. Never dump raw CLI output or errors that might contain sensitive data.
+- No Goose task against project code, no MCP, no GitHub write permission, no tools/extensions, no repository coding, no deployment, publishing, private repo/RME/BullRoot access.
+- Manual `workflow_dispatch` only. User dispatch permission is a separate gate; implementation/PR creation does not authorize dispatch or merge.
+
+### Evidence basis
+- Prior Groq direct API smoke test passed on 2026-12-09: HTTP 200, expected GPT-OSS 120B model, non-empty content, exact marker matched.
+- Goose v1.62.0 official provider docs list `GROQ_API_KEY`; Goose Groq provider definition lists model `openai/gpt-oss-120b`.
+- Goose v1.62.0 CLI docs document `goose run --provider ... --model ... -t ...` and `--no-session`.
+- References: https://github.com/aaif-goose/goose/blob/v1.62.0/documentation/docs/getting-started/providers.md ; https://github.com/aaif-goose/goose/blob/v1.62.0/documentation/docs/guides/running-tasks.md ; https://github.com/aaif-goose/goose/blob/v1.62.0/documentation/docs/guides/config-files.md .
+
+### Acceptance criteria
+1. Both registers updated before workflow implementation.
+2. Workflow is manual-only, contents:read, pinned Goose v1.62.0, one fixed harmless inference, no extensions/tools/checkout/artifact.
+3. Python/YAML/structural validation and GitHub read-back.
+4. Runtime PASS only if Goose process exits 0 and fixed marker is found in captured output; otherwise report exact safe failure category without raw output.
+5. Create draft PR only. Merge and manual workflow dispatch remain separate explicit approval gates.
+
+### Initial status
+- Direct Groq API connectivity: PASS (Run #8).
+- Goose CLI installation/version/help: PASS (earlier bootstrap Run #1).
+- Goose CLI provider inference: NOT YET TESTED.
+- This phase does not authorize dispatch, merge, Goose coding tasks, MCP/tool access, new credentials, billing, deployment or publishing.
+
+
+### Phase 2G implementation result — Goose CLI Groq inference workflow
+- Workflow added: `.github/workflows/goose-groq-inference-smoke-test.yml`; implementation commit: `1e3ace7a3ab5a0f4384959e0366329fc70f0b271`; workflow blob SHA: `cf13a3f4cdab34663ee0fc5fa35d7adc57975f42`.
+- Pinned Goose CLI v1.62.0 installation reuses the verified installer with `CONFIGURE=false`; provider/model selected using documented CLI flags `--provider groq --model openai/gpt-oss-120b`.
+- Uses existing Actions secret `GROQ_API_KEY`; one fixed harmless prompt, `--no-session`, 90-second command timeout, one max turn, telemetry disabled, fresh HOME/config with `extensions: {}`.
+- No checkout, no repository files/workspace, no built-in or external extensions/tools, no artifact, no repository write permission. Captured output is stored temporarily and deleted; logs expose only exit code and marker Boolean.
+- Static validation: PyYAML parse PASS (noting YAML 1.1 interprets key `on` as boolean); `bash -n` PASS for both run steps; embedded Python AST PASS. GitHub read-back PASS.
+- Full actionlint and GitHub Actions runtime: NOT RUN. Goose inference remains NOT VERIFIED pending separately authorized manual dispatch.
+- No merge, dispatch, new secret/key, billing, Goose coding task, MCP, private repository, RME, BullRoot, deployment or publishing.
+- **STATUS: REGISTERED / IMPLEMENTED / STATIC VALIDATION PASS / RUNTIME PENDING.**
+
+
+### Phase 2G PR #27 review gate
+- Draft PR #27: https://github.com/sanskaroot/root-media-cloud/pull/27 — OPEN / DRAFT / UNMERGED; base `main`.
+- PR head SHA at creation: `51168fd1fa604fdccaaa779851263d4833f43cb0`; base SHA: `15177428c05ea6295a08abdeabf6a6bc7f9b65c4`.
+- Three changed files: workflow and both registers. PR metadata: 5 commits, 154 additions, 0 deletions; mergeable=false at creation.
+- No merge or workflow dispatch. Goose CLI runtime inference remains pending.
+- **STATUS: DRAFT PR CREATED / MERGE NOT AUTHORIZED / WORKFLOW NOT DISPATCHED.**
+
+
+### Phase 2G PR #27 merge closure — 2026-12-09
+- PR #27: https://github.com/sanskaroot/root-media-cloud/pull/27 — CLOSED / MERGED to `main` after explicit user approval.
+- Squash merge commit: `86a999aaf78488c250711f376f77d67584cc24d0`.
+- Merged head SHA: `36d68496aae1666c0aeab218c3e19f649c5d58a8`.
+- Main-branch workflow read-back PASS; blob SHA `cf13a3f4cdab34663ee0fc5fa35d7adc57975f42`.
+- Manual-only bounded Goose CLI v1.62.0 + Groq inference workflow is now present on main.
+- Static checks: YAML parse, Bash syntax for both steps, embedded Python AST, and main read-back PASS. actionlint NOT RUN.
+- No workflow dispatch performed by this merge. Goose CLI inference runtime remains NOT VERIFIED; separate user authorization required for manual dispatch.
+- No new credentials/secret changes, billing, Goose coding task, MCP, repo workspace access, private repo, RME, BullRoot, deployment or publishing.
+- **STATUS: MERGED / MAIN READ-BACK PASS / STATIC VALIDATION PASS / GOOSE INFERENCE RUNTIME PENDING.**
+
+
+## Phase 2H — Goose inference workflow startup validation fix (registered before implementation)
+
+### Problem evidence
+- Manual run #12: [GitHub Actions run 48209540493](https://github.com/sanskaroot/root-media-cloud/actions/runs/48209540493) ended with `startup_failure`, created zero jobs, and produced no runner logs.
+- The workflow currently places `HOME: ${{ runner.temp }}/goose-home` under `jobs.goose-inference.env`. GitHub's contexts reference does not permit the `runner` context in `jobs.<job_id>.env`; this is the high-confidence workflow-admission defect matching the observed startup failure.
+- Same-repository control workflows (Goose CLI bootstrap and Groq provider smoke test) ran successfully shortly before run #12; global Actions disablement is therefore not the leading explanation.
+
+### Registered fix and acceptance
+- Feature branch: `fix/goose-actions-startup-home-context` from `main`; no direct main-branch changes.
+- Remove the unsupported job-level `HOME: ${{ runner.temp }}/goose-home` expression.
+- Add an initial Bash setup step that creates `$RUNNER_TEMP/goose-home` and writes `HOME=$RUNNER_TEMP/goose-home` to `$GITHUB_ENV`, so HOME persists for every later step in the job.
+- Inspect the entire workflow for any other `runner.*` context use in workflow/job-level keys, including `env` and `if`; retain only context uses allowed at their specific YAML locations.
+- Preserve manual-only `workflow_dispatch`, `contents: read`, pinned Goose v1.62.0, Groq model, bounded one-turn/no-session inference, empty extensions, no tools/repository workspace, safe output suppression, and existing secret boundary.
+- Validate YAML structure and GitHub Actions expression placement; run shell syntax/static checks where available; read back and inspect the exact PR diff.
+- Open a PR to `main` for independent review. **Do not merge and do not dispatch** without separate explicit approval.
+
+### Scope / security boundaries
+- No changes to Actions settings, secrets, API keys, Groq project/model limits, billing, credentials, or permissions.
+- No Goose agent task, tools/MCP, repo coding, artifact, deployment, publishing, private repo, BullRoot, or Root Media Engine access.
+- Runtime inference remains NOT VERIFIED until a post-merge manual dispatch is separately authorized and inspected.
+
+### Status at registration
+- REGISTERED on feature branch before implementation.
+- Workflow fix, static validation, PR creation: PENDING.
+- Merge and manual workflow dispatch: NOT AUTHORIZED.
+
+
+### Phase 2H implementation result — HOME context startup fix
+- Register-first commits on feature branch: project register `779d8a2c7886f719ca28944d53854e2bf996a128`; task register `c312204d6d7767df7a315d9c77e35ede08aa295a`.
+- Workflow fix commits: `104bfd7793291bb7615c0e2777e4aa7b281d522d` (remove job-level unsupported `runner.temp` expression and add setup step), followed by `f6e8fba5ae89453715dacd2a0cbe3c6e64e42a51` (correct newline escaping in the `GITHUB_ENV` write).
+- Final workflow blob SHA: `5b6cc25d2b620f406f0878bf1107b9b8c5be9f81`.
+- Final setup creates `$RUNNER_TEMP/goose-home` and writes `HOME=$RUNNER_TEMP/goose-home` to `$GITHUB_ENV`, making HOME available to every subsequent step in the job.
+- Full workflow scan: no remaining `runner.*` expressions. Static assertions PASS: job-level HOME expression absent; HOME persistence setup present; manual-only trigger; contents:read; no checkout; extensions disabled.
+- YAML parser/actionlint and execution-level shell validation: NOT RUN in this environment. GitHub Actions runtime: NOT RUN.
+- No secret/settings/API-key/billing changes, workflow dispatch, Goose agent task, artifacts, deployment, publishing, private repository, BullRoot or RME access.
+- **STATUS: IMPLEMENTED / LIMITED STATIC ASSERTIONS PASS / YAML-ACTIONLINT AND RUNTIME NOT VERIFIED / PR PENDING.**
+
+
+### Phase 2H PR #29 merge closure — 2026-12-09
+- PR #29 [Fix Goose inference workflow startup HOME context](https://github.com/sanskaroot/root-media-cloud/pull/29) marked ready for review; GitHub reported mergeable=true after refresh.
+- Reviewed exact PR diff: only workflow HOME setup and the two register records changed. No reviewer comments or unresolved review threads were present.
+- Squash-merged after explicit user approval. Merge commit: `69c89835ba15ef2d745634b864172e38cd08f913`; PR head: `1be6a89a37ec145c826583b7d4fe6e435baca354`.
+- Workflow change removes unsupported job-level `runner.temp`; first step sets HOME using `$RUNNER_TEMP` and `$GITHUB_ENV` for all subsequent steps.
+- Static expression/boundary assertions PASS. YAML/actionlint, shell runtime and post-merge workflow runtime remain NOT VERIFIED.
+- No manual workflow dispatch was executed by the GitHub connector (no dispatch action is available in this connection). User can manually dispatch the workflow from Actions after review; runtime remains pending.
+- No secret, Actions setting, credential, billing, deployment, publishing or Goose agent task changes.
+- **STATUS: MERGED / MAIN READ-BACK PENDING / STATIC ASSERTIONS PASS / RUNTIME NOT VERIFIED.**
+
+
+## Phase 2G/2H — Goose CLI Groq inference runtime verification — 2026-12-09
+- Manual workflow run #16: https://github.com/sanskaroot/root-media-cloud/actions/runs/48213460804 — COMPLETED / SUCCESS.
+- Run ID: `48213460804`; event: `workflow_dispatch`; branch: `main`; head SHA: `a20ca029361d4177dc074ac49ca2e168150ea82c`.
+- Job ID: `147995284069`; all five steps completed successfully, including HOME setup through `$GITHUB_ENV`, pinned Goose CLI v1.62.0 installation, and one bounded inference.
+- Runtime log evidence: Goose CLI exit code 0; expected marker present=true; `GOOSE_CLI_INFERENCE: PASS`.
+- Existing Actions secret was present (value masked); no key value was exposed. Goose used provider `groq`, model `openai/gpt-oss-120b`, one fixed harmless prompt, `--no-session`, empty extensions, one turn, 90-second timeout, telemetry disabled.
+- Execution boundary: no extensions/tools/MCP, no repository workspace/code task, no artifact, no repository write, no deployment or publishing. This proves Goose CLI provider inference only, not Goose coding/agent task execution.
+- **STATUS: GOOSE CLI + GROQ INFERENCE VERIFIED PASS. Agent task / repository coding access NOT TESTED and remains a separate approval gate.**
+
+
+## Sanskaroot Production House — Goose master build plan — 2026-12-09
+- Registered the full end-to-end Production House blueprint in `register/SANSKAROOT_PRODUCTION_HOUSE_GOOSE_MASTER_PLAN.md`.
+- Scope: reusable Sanskaroot Production House, first channel Sanskar Root Kids; source-of-truth reconciliation, Goose coding-worker foundation, Story Engine, Storyboard/Shot Planner, Production Library/Asset Ledger, HyperFrames/GSAP animation, optional shot-specific Blender, narration/audio, optional ASR/captions, FFmpeg/FFprobe render/QC, review/delivery and separate publishing gate.
+- Preserves accepted HyperFrames and Blender benchmarks; requires inspection/reuse of existing PR #18 and other open PRs rather than duplicate implementation.
+- Tool adoption is sequential: official docs and licence audit → pinned install only if needed → isolated runtime test → evidence and human review → adoption decision. No bulk blind installation.
+- Production defaults for initial cloud tests: 1280×720, 24fps, H.264/yuv420p, AAC when audio is present, one worker; HyperFrames + GSAP is the 2D default, FFmpeg/FFprobe final pipeline, Blender only for justified 3D shots.
+- Hindi narration candidate: Piper `hi_IN-rohan-medium`, subject to model/source/licence and CPU feasibility verification. No paid/cloud TTS or private voice uploads to the public repository. ASR/captions remain opt-in.
+- First pilot target after foundations: original 60–90 second Sanskar Root Kids story, 2D-first, meaningful character/camera motion, Hindi narration and SFX; user review required. A second distinct pilot is required to prove template reuse.
+- Goose CLI v1.62.0 + Groq inference Run #16 is verified, but repository coding/tools/write access is NOT yet proven. The coding worker is a separate first implementation task; harmless documentation-only pilot and PR review required before any production coding.
+- Safety: public repo uses synthetic/original non-sensitive content only; no private repo/BullRoot access, no secrets exposed to Goose, no direct main push, no merge/auto-merge, no destructive operations, no deployment, no auto-publishing, no paid services or new credentials without separate approval.
+- Feature branch: `register/sanskaroot-production-house-goose-master-plan`.
+- Plan document commit: `3795a4c79253dd50fc1fdf01e4f52fffdd58f165`.
+- Registration status: **REGISTERED / MASTER PLAN CREATED / IMPLEMENTATION NOT STARTED**. Next step is the separate Goose coding-worker foundation; only after that pilot passes may sequential capability work begin.
+
+
+## Goose restricted coding worker foundation — task registered — 2026-12-09
+- Parent master plan: `register/SANSKAROOT_PRODUCTION_HOUSE_GOOSE_MASTER_PLAN.md`, merged through PR #30.
+- Task specification: `register/GOOSE_RESTRICTED_CODING_WORKER_TASK.md`.
+- Task branch: `feat/goose-restricted-coding-worker-foundation`.
+- Objective: implement and prove a manual-only, single-task Goose worker for a harmless documentation-only pilot; this is not Production House feature implementation or video production.
+- Mandatory architecture: Goose receives only a purpose-built restricted MCP extension; no built-in developer/shell/filesystem tools. MCP exposes only path-allowlisted file operations and a small fixed validation-command allowlist. No arbitrary shell, network, Git, environment or credential tools.
+- Security: no GitHub write token in Goose/MCP; trusted diff/path validation and a separate trusted PR-creation step only after validation. Model-key exposure to agent tools must be ruled out; otherwise stop BLOCKED. No main push, merge, auto-merge, destructive Git, deployment or publishing.
+- Required tests include path traversal/symlink escape, forbidden paths, malformed inputs, file-size caps, command allowlist, subprocess environment sanitization, timeouts/output caps, secret/log redaction and main-unchanged verification.
+- Existing Goose CLI v1.62.0 + Groq inference Run #16 remains inference-only evidence; repository coding, restricted MCP and PR creation are NOT VERIFIED.
+- Registration commit for task specification: `8dbd98332dac2a5197a299fa0692f06fc6ba7338`.
+- **Initial registration status:** REGISTERED / IMPLEMENTATION NOT STARTED / DISPATCH NOT AUTHORIZED / RUNTIME NOT VERIFIED. See the progress section below for current status.
+
+
+### Goose worker foundation progress — 2026-12-09
+- Implementation branch: `feat/goose-restricted-coding-worker-foundation`.
+- Implemented fixed-path restricted MCP server and Python security tests; fixed target creation uses exclusive create to prevent overwriting.
+- Implemented explicit Goose recipe, manual-only workflow, isolated network-disabled Docker extension container, and separate trusted artifact-validation/PR-creation job.
+- Added Node validator tests and preflight execution in the Goose job.
+- Goose v1.62.0 Docker documentation was checked: `--container` runs configured extensions inside the specified container. The recipe exposes only the restricted stdio extension; no built-in developer/shell/filesystem extension is listed.
+- Groq key is present only in the Goose host process for model inference; workflow does not pass it to the extension container. This boundary is code-inspected, not runtime-proven.
+- **TEST STATUS: NOT RUN. SECURITY STATUS: NOT VERIFIED. GITHUB ACTIONS DISPATCH: NOT AUTHORIZED.**
+- **Overall: PARTIAL IMPLEMENTATION; runtime verification and human review required.**
+- Draft implementation PR: https://github.com/sanskaroot/root-media-cloud/pull/31; unmerged and awaiting human review.
+- Current test inventory: 13 Python test methods + 7 Node validator assertions, code-inspected only; not executed. No workflow run or Goose agent task run.
+- Goose execution caps: 4 turns, 2,048 tokens per response, 3 identical tool-call repetitions, 240-second command timeout; 20-minute job timeout. Independent note validation runs inside the isolated container.
+
+
+## Goose credential-isolation audit — 2026-12-09
+- Audited PR #31 merge on `main` (SHA `cad5637fe71444173cac5d02bcd0144cb5e9698a`).
+- Confirmed least-privilege job split: Goose job `contents: read`; separate trusted PR job `contents: write` + `pull-requests: write`.
+- Found critical credential-boundary defect: the Goose task step directly receives `secrets.GROQ_API_KEY` in its `env`. No proxy/dummy-token or canary exists.
+- Goose pilot dispatch is BLOCKED. No Actions dispatch or Groq API call performed for this audit.
+- Next: implement and verify a loopback credential proxy with dummy token, environment/log canary, and tests; then add a separate secret-free test-only workflow (Python, Node, YAML placement check, actionlint). Only after those gates pass request separate approval for the Goose pilot.
+- **STATUS: BLOCKED — credential isolation not established; tests/actionlint/canary NOT RUN.**
+
+
+## Goose credential proxy implementation — PR #32 follow-up (2026-12-09)
+- Implemented a loopback-only Groq proxy on PR #32 branch; Goose receives only a dummy proxy token through a custom OpenAI-compatible provider.
+- Proxy binds to 127.0.0.1, forwards only to fixed Groq host/path and fixed GPT-OSS model, limits request size, requires dummy-token auth, and suppresses request logging.
+- Added Goose clean-environment canary (no Groq key variable / no `gsk_`-shaped environment values), proxy static tests and test-only workflow inclusion.
+- Test-only workflow has no `secrets.*` reference; it includes Python, Node, static credential-placement and actionlint steps.
+- No tests, actionlint, canary or proxy runtime request executed. No workflow dispatched; no Groq request sent; no pilot run.
+- **STATUS: IMPLEMENTED ON PR BRANCH / REVIEW AND RUNTIME VERIFICATION PENDING / GOOSE PILOT BLOCKED.**
+
+- Follow-up static review found incorrectly double-escaped JavaScript validator patterns; corrected them in commit `b2e4ac40c48a4f4376752d7ee874dcafd88ebc75`. Existing Node test cases cover key-shaped values and URL rejection, but tests have not yet been executed. Proxy runtime, custom-provider endpoint compatibility, actionlint, and workflow canary remain unverified; do not dispatch Goose pilot.
+
+
+## Goose preflight self-check corrections — 2026-12-09
+- Post-merge review found two fail-closed test-harness defects: the secret-free scan matched its own literal grep pattern, and the credential-placement assertion checked `GOOSE_API_KEY` instead of the actual `GOOSE_PROXY_API_KEY` dummy-token variable.
+- Registered a small follow-up feature branch to correct the test harness before any dispatch.
+- No test workflow dispatched; no secrets or Groq API requests used.
+- Status: **REGISTERED / TEST-HARNESS CORRECTION IN PROGRESS / PREFLIGHT NOT RUN**.
+
+
+## Goose preflight actionlint warning correction — 2026-12-09
+- Registered focused fix on `fix/goose-preflight-actionlint-loop-warning` before implementation.
+- Last secret-free preflight run `48289801342`: Python 19/19, Node 6 assertions, credential placement and secret-free checks PASS; actionlint failed only on ShellCheck `SC2034` for unused `attempt` in the proxy readiness loop.
+- Planned minimal change: rename the unused loop variable to `_`; retain 30 bounded readiness attempts and all security/credential behavior.
+- Next verification: rerun manual secret-free preflight; inspect actionlint and full job logs. Goose task dispatch remains prohibited until test gates pass and proxy/canary runtime security is separately proven.
+- **STATUS: REGISTERED / IMPLEMENTED / PREFLIGHT RERUN PENDING / GOOSE PILOT BLOCKED.**
+
+
+## Goose proxy runtime and credential-boundary audit — 2026-12-09
+- PR #34 merged to main: `9d4c23c3199135c53a2187059afdd5b914958d32`; secret-free preflight Run #3 `48320250926` succeeded on main at that SHA.
+- Verified from the run logs: proxy policy Python tests 6/6; restricted MCP Python tests 13/13; Node PR-validator assertions 6/6; credential-placement static check PASS; secret-free test-workflow check PASS; actionlint PASS.
+- These results validate unit/static checks only. They do not prove a live proxy request, Goose provider connectivity, or runtime credential isolation.
+- Source audit found the cleanup step nests proxy termination inside the Docker-container condition. This can leave the proxy process running if container creation failed; fix cleanup as two independent guarded operations.
+- Official Goose CLI documentation states `--container` runs configured extensions inside the specified Docker container. The Goose CLI/model-provider process remains on the runner host; therefore its localhost custom-provider endpoint can reach the host-loopback proxy. The restricted MCP extension itself runs inside the network-disabled container. Source: https://github.com/aaif-goose/goose/blob/v1.62.0/documentation/docs/tutorials/goose-in-docker.md
+- Custom provider documentation confirms OpenAI-compatible custom providers accept a full API endpoint URL and an environment-selected API key. This supports the configured endpoint shape but does not replace an actual Goose compatibility test. Source: https://github.com/aaif-goose/goose/blob/v1.62.0/documentation/docs/getting-started/providers.md
+- Registered next task on `fix/goose-proxy-runtime-audit`: correct cleanup; add offline HTTP-handler runtime tests with a fake upstream (no Groq network call/key); validate health, dummy auth, fixed path/model, request limits, fixed upstream and streaming/non-streaming forwarding; inspect Goose host/container boundary and provider configuration.
+- **Current gate: PREFLIGHT VERIFIED PASS / PROXY RUNTIME TESTS NOT YET RUN / LIVE PROVIDER COMPATIBILITY NOT VERIFIED / CREDENTIAL CANARY ONLY STATIC-SOURCE REVIEW / GOOSE PILOT BLOCKED.**
+
+
+### Proxy runtime audit — implementation and local verification — 2026-12-09
+- Corrected .github/workflows/goose-restricted-coding-worker-pilot.yml cleanup so Docker container removal and proxy PID termination are independent always-run cleanup operations.
+- Added a transport seam and incremental read1() forwarding so SSE responses are flushed as chunks rather than waiting for a full 64 KiB read().
+- Added tests/test_groq_credential_proxy_runtime.py with a real local HTTP listener and fake upstream transport; no Groq host connection and no Actions secret used.
+- Runtime tests cover local health, invalid dummy token, rejected route, rejected model, fixed upstream host/path, proxy credential substitution, JSON forwarding, SSE chunk forwarding and oversized request rejection.
+- Updated the secret-free preflight workflow to run the runtime suite and added a static assertion that the canary and Goose share the exact same process environment via os.execve.
+- Local isolated runtime test result: 7/7 PASS (Python 3.13 local container; fake upstream only). This is local test evidence, not GitHub-hosted preflight or live Groq/Goose runtime evidence.
+- Goose v1.62.0 documentation confirms --container applies to extensions; Goose CLI/provider remains on host. The provider's localhost request can reach the host-loopback proxy; the MCP extension runs in the no-network container. Documentation: https://github.com/aaif-goose/goose/blob/v1.62.0/documentation/docs/tutorials/goose-in-docker.md
+- Custom provider documentation supports a full OpenAI-compatible endpoint URL: https://github.com/aaif-goose/goose/blob/v1.62.0/documentation/docs/getting-started/providers.md. Actual CLI compatibility remains unverified until a controlled Goose inference test.
+- STATUS: IMPLEMENTED ON FEATURE BRANCH / LOCAL PROXY RUNTIME TESTS 7/7 PASS / GITHUB PREFLIGHT PENDING / LIVE GROQ REQUEST NOT MADE / GOOSE PILOT NOT DISPATCHED.
+
+
+### Workflow action supply-chain check — registered before implementation — 2026-12-09
+- Source audit found the Goose worker workflow still references checkout/upload-artifact/download-artifact through mutable v4 tags.
+- Verified current upstream v4 tag targets through the official actions repositories:
+  - actions/checkout v4: 11d5960a326750d5838078e36cf38b85af677262
+  - actions/upload-artifact v4: ea165f8d65b6e75b540449e92b4886f43607fa02
+  - actions/download-artifact v4: d3f86a106a0bac45b974a628896c90dbdf5c8093
+- Register the minimal hardening task: replace mutable major tags with these exact verified commit SHAs; no workflow behavior change intended.
+- Remaining supply-chain review item: python:3.12-slim is still a mutable Docker tag; pinning an image digest or explicitly accepting that risk is required before the Goose pilot.
+- Status: REGISTERED / ACTION PINNING IMPLEMENTATION PENDING / GOOSE PILOT BLOCKED.
+
+
+### Workflow action SHA pinning — implemented — 2026-12-09
+- Pinned both checkout uses to actions/checkout SHA 11d5960a326750d5838078e36cf38b85af677262.
+- Pinned upload-artifact to ea165f8d65b6e75b540449e92b4886f43607fa02.
+- Pinned download-artifact to d3f86a106a0bac45b974a628896c90dbdf5c8093.
+- SHAs were resolved from the corresponding official actions v4 Git refs before editing.
+- Remaining blocker: Docker extension image still uses python:3.12-slim mutable tag; full digest not yet verified/pinned. No pilot until resolved or explicitly accepted in a separate approval.
+- GitHub-hosted preflight on this branch is still pending; no Goose task or Groq API request has been made.
+
+
+## 2026-12-09 — Automatic secret-free Goose preflight on PRs
+- REGISTERED before implementation on `fix/goose-proxy-runtime-audit`.
+- User approved adding `pull_request: branches: [main]` to `.github/workflows/goose-restricted-worker-preflight-tests.yml`, retaining `workflow_dispatch`.
+- Security constraints: no `pull_request_target`; `permissions: contents: read`; no secrets, Groq request, Goose invocation, proxy startup, PR write, deployment or publishing in the preflight job.
+- The credential-bearing Goose pilot workflow remains manual-only and is not given a PR trigger.
+- GitHub Actions Run #5 (`48326299447`) ran on `main`, not the PR #35 head; it does not validate the proxy runtime tests on the feature branch.
+- Next verification: PR #35 should automatically trigger this secret-free workflow against its head commit; inspect every job step and exact SHA.
+- Docker image `python:3.12-slim` remains a mutable-tag blocker for the Goose pilot; digest pinning is separate and still required.
+- **Status: REGISTERED / IMPLEMENTATION PENDING / PR-HEAD PREFLIGHT PENDING / GOOSE PILOT BLOCKED.**
+
+- Implemented in commit `b5568c4f41c6f97ab9297afc6a8d0ca2e595091e`: preflight workflow now runs on `pull_request` targeting `main` and still supports `workflow_dispatch`; no `pull_request_target`.
+- Static read-back confirms `contents: read` and no secret references or credential-bearing execution in the preflight workflow. PR-triggered runtime result is pending; Goose pilot remains blocked.
+
+
+## 2026-12-09 — PR #35 automatic preflight failure diagnosis and correction
+- PR-triggered runs #48327011025 and #48327047235 executed on `fix/goose-proxy-runtime-audit`; both failed in the oversized-request runtime test, not because the proxy accepted an oversized request.
+- Job logs show the raw-socket test sent literal backslash-r/backslash-n sequences instead of HTTP CRLF delimiters, so the test server never parsed the request and the client timed out.
+- Correct the test fixture to send actual CRLF bytes, rerun the exact runtime suite and PR preflight, then inspect all job steps.
+- No Groq secret, live Groq request, Goose task dispatch, merge, deployment or publishing is authorized by this correction.
+- Status: FAILURE DIAGNOSED / REGISTER UPDATED BEFORE FIX / RUNTIME CORRECTION PENDING.
+
+## 2026-12-09 — Oversized-request test repair and Docker image digest pin
+- Failure diagnosis registered: malformed CRLF framing in the test fixture, confirmed from PR #35 job logs.
+- Docker Official Image page identifies the multi-platform index digest for `python:3.12-slim` as `sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016`; use the index digest (not a single-platform child manifest) to keep runner architecture selection deterministic while pinning the exact published image index.
+- Proposed pilot workflow pin: `python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016` consistently for pull, inspect and create.
+- Implementation must be followed by secret-free PR preflight. Image pull/runtime verification still required on GitHub-hosted runner.
+- No real Groq request, Actions secret access in tests, Goose dispatch, PR merge, deployment or publishing.
+- Status: DIAGNOSIS REGISTERED / CRLF FIX IMPLEMENTED / DIGEST SOURCE VERIFIED / WORKFLOW PIN IMPLEMENTATION PENDING.
+
+## 2026-12-09 — PR #35 merged; one-time bounded Goose pilot authorization
+- PR #35 was marked ready and squash-merged after user explicitly granted full execution permission.
+- Merge SHA: `301f1ccfdc33e4c885a361106a5341a41fcdd550`.
+- Exact PR-head preflight Run #48327525487 on SHA `a2bf29c84d6f7277a1c8d9718aa47e38ea2c246f`: SUCCESS. Python proxy runtime/static + restricted MCP tests, Node validator, credential-placement check, secret-free workflow check, and actionlint all passed.
+- Immutable Python extension image digest pinned in the worker workflow: `sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016`.
+- User authorized proceeding with Goose's bounded documentation-only pilot. GitHub connector has no workflow-dispatch write operation; implement a one-time push trigger scoped to a dedicated marker path and exact commit-message guard, preserving manual workflow_dispatch. Do not add pull_request_target or broaden workflow permissions.
+- Pilot remains bounded: existing Groq secret only inside proxy-start step; Goose gets dummy token; MCP extension container network-disabled/read-only/no capabilities; separate trusted PR creator; docs-only fixed target; one run, max 4 turns, timeout caps; no production deploy, publishing, paid services or new credentials.
+- Verify actual Goose provider handshake, same-process environment canary, task marker, isolated artifact validation, cleanup and created PR. If any security canary fails, stop and report BLOCKED; do not retry automatically.
+- Status: PR #35 MERGED / PREFLIGHT GREEN / ONE-TIME PILOT TRIGGER IMPLEMENTATION IN PROGRESS / LIVE GOOSE RUN NOT YET STARTED.
+
+- Implemented guarded one-time trigger on feature branch `feat/dispatch-one-time-goose-pilot`: push to main only when the dedicated marker path `.github/goose/dispatch-first-pilot.once` changes; job additionally requires commit title marker `[GOOSE-PILOT-ONCE]`. Existing manual `workflow_dispatch` retained. No `pull_request_target`, no broad push trigger, no permissions expansion.
+- Added marker file with no secrets or private data. This branch/PR does not itself execute the credential-bearing workflow; it only runs the secret-free preflight on pull_request. The Goose job can run only after this guarded change is merged to main.
+- Workflow change commit: `c3cf4dbd6063f2ba25d59761d261e9d9acd822d8`; marker commit: `e8c974bc2f65b26e9b8ea0b6fb8dfe70db65b6ab`.
+- Status: REGISTERED / ONE-TIME GUARDED TRIGGER IMPLEMENTED / PR PREFLIGHT PENDING / GOOSE RUN NOT YET STARTED.
+
+## 2026-12-09 — First real Goose pilot invocation failure
+- One-time pilot Run #48328620834 on main SHA `2793b788562181f34cf6c8f607181db6732e192f` completed with failure in `Run one bounded Goose task with the restricted recipe`.
+- Confirmed successful steps: restricted MCP tests; Goose CLI v1.62.0 installation; immutable Docker image pull; network=none, read-only root, CapDrop ALL, non-root UID; container credential absence canary; loopback proxy health.
+- Goose process exited code 1 almost immediately; pilot marker absent. Job log does not expose the captured Goose stdout/stderr file, and proxy access log is intentionally suppressed. Therefore provider handshake / whether an upstream request occurred are NOT VERIFIED.
+- Do not automatically retry the Groq-backed pilot until the failure output and request telemetry are safely diagnosable. No secrets should be printed.
+- Implement sanitized failure diagnostics: redact any gsk_-shaped token before emitting only a bounded tail of Goose output; add payload-free proxy lifecycle markers for upstream request-start and response status, never log headers, body, key, prompt or completion.
+- Preserve cleanup and all existing isolation. Any subsequent run must be separately guarded and must not be mistaken for successful pilot unless same-process canary, provider handshake, task marker, artifact validation and PR creation pass.
+- Status: FIRST PILOT EXECUTED / GOOSE INVOCATION FAILED / ISOLATION PRECHECKS PASS / ROOT CAUSE UNKNOWN / RETRY HELD PENDING DIAGNOSTICS.
+
+## 2026-12-09 — Goose pilot failure diagnostics implemented
+- Added payload-free proxy markers: upstream request started, upstream response status, exception class only. No request/response body, Authorization header, key or prompt logged.
+- Added failure-only Goose output diagnostics: last 12,000 characters, token-shaped `gsk_` values redacted, Bearer credential values redacted; prints bounded proxy lifecycle markers.
+- Changes are on `fix/goose-pilot-diagnostics`; they do not trigger the credential-bearing pilot. Secret-free PR preflight and actionlint must pass first.
+- The first pilot's API request status remains UNKNOWN because the first attempt did not surface its captured output or proxy log. One diagnostic retry, if needed, is a separately guarded run; no automatic retries.
+- Status: DIAGNOSTIC FIX IMPLEMENTED / PR PREFLIGHT PENDING / FIRST PILOT FAILED / ROOT CAUSE UNKNOWN.
+
+## 2026-12-09 — Diagnostics merged; one controlled Goose retry
+- PR #37 diagnostics merged as `ef99b076f6c32e7eac5c6a950ff994958ff91e10`.
+- PR #37 secret-free preflight Run #48328945817 on exact head `b5708ef4cca113531bc43393b6810488a8cc9ac1`: SUCCESS, including actionlint.
+- First Goose pilot Run #48328620834 failed at Goose invocation; isolation, pinned Docker image, container credential absence, and proxy health passed. Provider request outcome unknown because original output was not surfaced.
+- Diagnostic instrumentation now redacts token-shaped values, limits Goose error output to 12,000 chars, and emits payload-free proxy lifecycle markers only.
+- Arm exactly one diagnostic retry by updating the dedicated marker file; trigger remains restricted to main + marker path + `[GOOSE-PILOT-ONCE]` commit title. No general push trigger and no automatic retry loop.
+- After this retry, do not repeat again without reviewing logs and fixing the identified cause.
+- Status: DIAGNOSTICS MERGED / PREFLIGHT GREEN / ONE CONTROLLED DIAGNOSTIC RETRY REGISTERED / RETRY TRIGGER PENDING.
+
+- Retry marker updated on `chore/arm-goose-diagnostics-retry`, commit `7a8b9e6c465c27237adbfe40717633924e5fc67f`. This branch only arms the marker; the credential-bearing workflow cannot run until the marker change is merged to main.
+- Status: RETRY MARKER IMPLEMENTED / PR PREFLIGHT PENDING / GOOSE RETRY NOT YET TRIGGERED.
+
+## 2026-12-09 — Goose executable path root cause and correction
+- Diagnostic retry Run #48329294118 reached the restricted task launcher but failed before Goose process start: `FileNotFoundError: /home/runner/work/_temp/goose-home/.local/bin/goose`.
+- Goose CLI was installed at runner `$HOME/.local/bin/goose`; the launcher incorrectly constructed the binary path under the isolated Goose config HOME (`$RUNNER_TEMP/goose-home`).
+- Proxy lifecycle log had no `PROXY_UPSTREAM_REQUEST_STARTED` marker, confirming this diagnostic retry made no Groq upstream request. The first run had the same launcher code; no upstream marker was available then, so first-run API status remains unverified but is highly likely not reached.
+- Fix: pass the absolute runner-installed binary path as explicit `GOOSE_BIN` in the sanitized environment and execute `os.execve(os.environ["GOOSE_BIN"], ...)`. Extend secret-free preflight static check to enforce this path handoff.
+- After preflight passes, trigger one corrected documentation-only pilot through the same marker-only main push guard. No blind retries beyond this corrected run.
+- Status: ROOT CAUSE CONFIRMED / NO GROQ REQUEST IN DIAGNOSTIC RETRY / FIX REGISTERED BEFORE IMPLEMENTATION.
+
+- Implemented executable-path fix: Goose runner binary path is passed explicitly as `GOOSE_BIN="$HOME/.local/bin/goose"` through the sanitized environment; launcher uses `os.environ["GOOSE_BIN"]`, independent of Goose config HOME. Workflow commit `fc312bb2149127faca1bba6a0f190a4ebe3fadc8`.
+- Added secret-free preflight assertion requiring both the explicit GOOSE_BIN handoff and execve use. Preflight commit `492fa0da123fdb7c176c8de3037cc701c7467f91`.
+- One corrected run remains after PR checks pass; marker update is included only to arm that single main-branch run. No auto retry loop.
+- Status: ROOT CAUSE FIX IMPLEMENTED / REGRESSION ASSERTION ADDED / PR PREFLIGHT PENDING / CORRECTED PILOT NOT YET RUN.
+
+- Corrected-run marker updated in the same feature branch at commit `16d03c1e9fea35684f87d168f37b06993bc09c18`; main-only marker path and commit-title guard will launch exactly one corrected run after merge. The PR event itself remains secret-free.
+
+## 2026-12-09 — Groq reasoning_content compatibility failure
+- Corrected launcher run #48329828413 successfully started Goose and reached Groq. Proxy lifecycle markers: first upstream response HTTP 200, followed by four HTTP 400 responses.
+- Goose surfaced Groq 400: `messages.2` assistant property `reasoning_content` is unsupported.
+- Diagnosis: Goose/GPT-OSS conversation history carries the provider-specific `reasoning_content` field into subsequent OpenAI-compatible requests; Groq endpoint rejects it on later turns.
+- Implement a narrowly scoped request normalization in the trusted loopback proxy: remove only `reasoning_content` from each message object before JSON serialization/upstream forwarding. Preserve role/content/tool_calls/other message fields and all response bytes. Never log prompt, body, credentials or headers.
+- Add offline fake-upstream tests proving reasoning_content is removed while other fields are preserved, plus requests without the field remain semantically unchanged.
+- Re-run secret-free preflight; then one bounded corrected pilot. Existing first response HTTP 200 means the API was reached; further retry can make additional requests. No more than one corrected run before inspect.
+- Status: PROVIDER REACHED / INITIAL HTTP 200 / FOLLOW-UP 400 ROOT CAUSE CONFIRMED / NORMALIZATION FIX REGISTERED BEFORE IMPLEMENTATION.
+
+- Implemented request normalization in proxy: only `reasoning_content` is removed from message dicts when present; all other message fields, tool_calls and request options are preserved. Proxy commit `f7f440f93b512f39c2eadf8e886606234286ab4f`.
+- Added offline runtime regression test proving field removal and preservation of role/content/tool_calls/temperature. Test commit `09ee45856457da06382f568bbe945264305c5419`.
+- Corrected runner executable path preflight assertion already passed on PR #39 Run #48329669284. This branch needs fresh secret-free preflight before one corrected pilot.
+- Status: PROVIDER ERROR NORMALIZATION IMPLEMENTED / OFFLINE TEST ADDED / PR PREFLIGHT PENDING / CORRECTED PILOT NOT YET RUN.
+
+- One corrected-run marker update is included on this branch at commit `35ebc776c66972b1cacef2ba9c711885e42e7d7c`; it will trigger only after merge to main and only through existing path + commit-title guard. No PR-event secrets.
+
+## 2026-12-09 — Goose pilot context-size and Groq TPM budget
+- Run #48330412306 confirms reasoning_content normalization worked: proxy lifecycle shows HTTP 200 twice, then HTTP 429 four times.
+- Goose output also shows restricted MCP tool error `context file exceeds size limit`; the task register has grown beyond the MCP 32,000-byte read cap.
+- Groq Free/On-Demand response reports TPM limit 8,000; used 5,556 and requested 5,902, retry-after ~26 seconds. Do not upgrade to paid/Dev tier.
+- Fix by providing a concise, versioned, synthetic-only pilot context brief (<4KB) as the sole allowlisted read. Do not pass the full master plan or append-heavy task register into model context. Keep full source docs in Git for human governance.
+- Reduce pilot inference budget: 2 model turns if compatible with the 3 required MCP calls, 512–768 max output tokens, one fixed task, one worker, existing 240s timeout. If 2 turns insufficient, tune only after evidence.
+- Add tests for the new allowlist, brief size, and tool inventory. Update recipe instructions to read one brief only.
+- After secret-free preflight passes, arm one corrected documentation-only run. No paid upgrade or further blind retry.
+- Status: PROVIDER FIELD NORMALIZATION PASS (2x HTTP 200) / CONTEXT SIZE + TPM ROOT CAUSE CONFIRMED / COMPACT CONTEXT FIX REGISTERED BEFORE IMPLEMENTATION.
+
+- Implemented compact context brief `register/GOOSE_DOCUMENTATION_PILOT_BRIEF.md` (<4KB), sole allowlisted read `PILOT_BRIEF`; full master plan and append-heavy task register remain in Git but are not injected into model context.
+- Updated MCP allowlist and tests to reject old `MASTER_PLAN`/`WORKER_TASK` names; recipe now reads only one brief.
+- Reduced model response max_tokens from 2048 to 768 in custom provider and clean Goose environment. Existing max turns/timeout and safety isolation remain unchanged.
+- Commits: brief `0d23dcd976d7d5570afa476d316b51eeb948d7b3`; MCP `271e1e9429979a275ff80dae7da1ce7c8dee1753`; recipe `abe0cdb74667669067f67ffb55d76d2a38438cdd`; MCP tests `5e703a066de7b7db80748629cdaf4e763c3f7fbc`; token budget `7107808f68ada9dce0b00c9aae48962361388612`.
+- Status: COMPACT CONTEXT IMPLEMENTED / OFFLINE TESTS UPDATED / TOKEN BUDGET REDUCED / PR PREFLIGHT PENDING.
+
+- Compact-context pilot marker updated at commit `021b498abac025e3964ceb13d91d5cf758ed92b1`; it triggers only after merge to main via existing path + commit-title guard. No Goose run on PR event.
+
+## 2026-12-09 — Compact-context PR preflight test fixture failure
+- Run #48330981068 on PR #41: proxy static/runtime suite passed (8/8), but restricted MCP suite failed one symlink test because its fixture still referenced the removed WORKER_TASK path.
+- This is a test-fixture mismatch from the new single-file allowlist, not an MCP implementation/security failure. Correct the fixture to symlink the sole PILOT_BRIEF path, then rerun preflight.
+- Goose workflow was not triggered by the PR; no secret, Groq request or Goose task used.
+- Status: COMPACT CONTEXT IMPLEMENTED / PROXY TESTS PASS / MCP 12 PASS 1 FIXTURE ERROR / FIX REGISTERED BEFORE IMPLEMENTATION.
+
+- Fixed symlink test fixture to replace the sole PILOT_BRIEF file with a symlink and assert the allowlisted read rejects it. Commit `4802a8c5319c0b44c44c082d159ec7d2be0d073f`.
+
+## 2026-12-09 — Goose pilot stale context-name compatibility
+- Run #48331409348 used the compact brief and 768-token budget, but Goose still attempted legacy names `WORKER_TASK`, `MASTER_PLAN`, then lowercase `master_plan` despite the updated recipe. The MCP server rejected each as not allowlisted; proxy saw HTTP 200 x4, no provider/quota error.
+- This indicates recipe/model instruction mismatch or stale name priors, not a filesystem issue. Preserve the strict single-file boundary while adding backward-compatible aliases that all resolve to the same compact brief.
+- Normalize name case; accept `PILOT_BRIEF`, `MASTER_PLAN`, `WORKER_TASK` as aliases for the single fixed path `register/GOOSE_DOCUMENTATION_PILOT_BRIEF.md`. Never re-enable reads of full master plan or task register. Add tests proving aliases return only compact brief and arbitrary names are rejected.
+- Update tool description/schema and recipe to explicitly say all legacy aliases resolve to the compact brief only.
+- No automatic retry loop; after secret-free preflight passes, one final bounded documentation-only pilot. No paid upgrade.
+- Status: COMPACT CONTEXT + 768 TOKENS IN PLACE / PROVIDER 200x4 / LEGACY NAME MISMATCH CONFIRMED / ALIAS FIX REGISTERED BEFORE IMPLEMENTATION.
+
+- Implemented case-insensitive legacy aliases `PILOT_BRIEF`, `MASTER_PLAN`, `WORKER_TASK`, all mapped to the one fixed compact brief path; full master plan and task register remain inaccessible to MCP. MCP commit `ef57f6f137d6bef25f1625ad41b51fd574696c1b`.
+- Updated tests to verify all aliases (including lowercase) return the same brief and arbitrary names are rejected. Test commit `26e95706ccfe8e0ac98b15ccb63e4d0561a4b16f`.
+- Recipe explicitly documents legacy alias behavior. Recipe commit `446c106e4f7ef795c3eeba5b89dc75c2e61ae60a`.
+- One final corrected-run marker update will be included; no automatic retry loop.
+- Status: LEGACY ALIAS FIX IMPLEMENTED / OFFLINE TEST UPDATED / PR PREFLIGHT PENDING.
+
+- Final compact-context pilot marker updated at commit `750c34410efc27930f2c6e837af08868e1aba444`; only merge to main triggers one bounded run.
+
+## 2026-12-09 — Phase 2: scoped Goose coding worker + Production Brief schema
+- First docs-only Goose pilot Run #48332096596 passed its agent job, same-process env canary, network-disabled extension isolation, fixed-file write and independent MCP validation. Artifact inspected; PR #43 contains the pilot note (open, unmerged).
+- The existing docs-only MCP is not a coding worker; do not expand it into arbitrary file access.
+- Register a separate scoped coding worker with its own MCP server, recipe, task brief, manual/one-time guarded workflow and independent artifact validator. Goose may write exactly one fixed JSON schema path for this first task; no arbitrary paths, shell, subprocess, network, Git or GitHub credentials.
+- First Production House base-material task: create `schemas/production_brief.schema.json` (JSON Schema Draft 2020-12) describing approved brief, audience/age band, language, duration, topic, learning goal, tone, prohibited content, rights declarations and approval state. Keep it concise and strict with `additionalProperties:false`.
+- Agent job: contents:read only; Groq key only in proxy-start step; Goose receives dummy token; same pinned Docker image; network=none, read-only root, CapDrop ALL, non-root; 1 worker; max 4 turns; 1200 max response tokens; 240-second command timeout.
+- Trusted validator job has contents:read only, downloads artifact, validates JSON structure/required fields/size/no remote refs/no credentials, computes SHA-256 and uploads evidence. It does not create PR because GitHub Actions GITHUB_TOKEN received HTTP 403 on POST /pulls; use connected GitHub integration for the PR.
+- No new credentials, paid tier, billing, external paid service, deployment, publishing, private repository or private asset access. No auto-merge.
+- Status: DOCS PILOT GREEN / SCOPED CODING WORKER TASK REGISTERED / IMPLEMENTATION PENDING.
+
+## 2026-12-09 — Scoped Goose coding worker v1 implemented (Production Brief schema)
+- Task brief: `register/GOOSE_PRODUCTION_BRIEF_SCHEMA_TASK.md` (fixed, under 6KB).
+- New MCP server `.github/scripts/goose_scoped_coding_mcp.py`: exactly three tools (read fixed task brief, create only `schemas/production_brief.schema.json` once, validate fixed output); no arbitrary path argument, shell, subprocess, network, Git or environment access.
+- Offline security/validation tests: `tests/test_goose_scoped_coding_mcp.py`; independent trusted validator: `.github/scripts/validate_production_brief_schema.py` and tests `tests/test_production_brief_schema_validator.py`.
+- Recipe: `.github/goose/production-brief-schema-task.yaml`.
+- Workflow: `.github/workflows/goose-production-brief-schema-worker.yml`, manual-only plus one-time main marker path and exact commit-title guard; agent job contents:read, proxy-only real key, Goose dummy token, network-disabled/read-only/CapDrop ALL/non-root container, one worker, 1200 output-token cap, 240s task timeout. Second validator job contents:read only, no secrets/write token, downloads and validates artifact.
+- Preflight workflow updated to run new Python compile/tests and actionlint. Marker `.github/goose/dispatch-production-brief-schema.once` added; PR event does not execute credential-bearing worker.
+- Key commits: MCP `51ceb4ed063ab2c9dec6a8cc276f9cc73252c9e5`; tests `18e306c20b146961a8ff05950dd7f252def5c096`; independent validator `d215033310e5102fb2094f94d46e2059d11c2f95`; workflow `2c3be7805767be2a29c2e6363ead73f1813ee13d`; preflight `85c02bf7a72d9f4998404cbc4b6b01a28210dd4d`; marker `438ee19529a1a0c74a616d5209b73863027013d3`.
+- No Goose task execution yet; secret-free PR preflight pending. No production render, paid service, new credential, deployment or publishing.
+- Status: REGISTERED / IMPLEMENTED / RUNTIME TESTS PENDING.
+
+## 2026-12-09 — Scoped worker preflight validator test interface fix
+- PR #44 preflight Run #48333529901: scoped MCP tests passed; independent validator tests exposed an interface mismatch because `validate()` accepts bytes from the trusted CLI but unit tests pass JSON strings.
+- Fix validator to accept either UTF-8 bytes or str, preserving the same size/secret/structure checks. No Goose workflow was dispatched; no Groq secret/API request used.
+- Status: TEST INTERFACE FAILURE DIAGNOSED / FIX REGISTERED BEFORE IMPLEMENTATION.
+
+- Fixed validator interface to accept UTF-8 bytes (trusted artifact CLI) and str (unit tests), with identical size/security checks. Commit `c117d007043c8e4ea5ecb985aadc553b5211f8c8`.
+
+## 2026-12-09 — Schema worker checkout ref expression fix
+- First schema worker Run #48333851615 failed at checkout before tests, proxy startup or Groq request.
+- Job log shows invalid refspec beginning with literal backslash before the SHA: the generated workflow contained `\${{ github.sha }}` instead of GitHub expression `${{ github.sha }}`.
+- Remove the accidental literal backslashes from all GitHub expression placeholders in the new schema workflow; no runtime task or secret was used.
+- Status: CHECKOUT EXPRESSION BUG DIAGNOSED / FIX REGISTERED BEFORE IMPLEMENTATION.
+
+- Removed literal backslashes before all six GitHub expression placeholders in the schema worker workflow; `ref`, secrets, run ID, and artifact paths now use actual `${{ ... }}` expressions. Commit `68401d7ed9b7ac04b819159917ffb36d9416db74`.
+
+## 2026-12-09 — Reconcile Goose executable path fix against latest main
+- Previous PR #47 branch diverged from main (9 ahead / 6 behind) after parallel Production Brief Schema work landed; PR #47 reported merge conflict. No merge attempted and no main history overwritten.
+- New branch `fix/goose-cli-path-reconciled` created from latest main to preserve all current schema-worker work.
+- Reapply only the narrow Goose binary path fix and preflight regression assertion onto latest main; keep unrelated main changes intact.
+- Source root cause evidence: diagnostic Run #48329294118 failed with FileNotFoundError for Goose under isolated config HOME; no proxy upstream request marker.
+- After patch, run secret-free preflight and actionlint; only then arm the one corrected Goose pilot.
+- Status: REGISTERED / RECONCILIATION BRANCH CREATED / PATCH PENDING.
+
+- Reconciled fix implemented on top of latest main without dropping Production Brief Schema changes. Worker workflow commit `db0b3f890a7dffe00500c15748c76ed4a6be3fbb`; secret-free preflight regression assertion commit `98120eec2b8515c747ef9bbea35c0cc08d8944dc`.
+- Exact behavior: launcher receives runner-installed `$HOME/.local/bin/goose` as `GOOSE_BIN`; clean-env Python canary then execs that exact path. Preflight enforces both handoff and use.
+- No Goose execution on PR event; no secrets or Groq request used by this patch.
+- Status: REGISTERED / IMPLEMENTED / PR PREFLIGHT PENDING / CORRECTED GOOSE RUN NOT YET ARMED.
+
+## 2026-12-09 — Arm one corrected Goose documentation-only pilot
+- PR #48 merged executable-path fix as `eaacf21a78cd03279cde8d7e27d9b8e5817c82a5`; PR #48 exact-head secret-free preflight Run #48334944088: SUCCESS (Python, Node validator, credential placement, secret-free scan, actionlint).
+- Arm exactly one corrected documentation-only Goose run by changing only the existing marker path. Main workflow push trigger is restricted to that path and the commit title marker `[GOOSE-PILOT-ONCE]`; no general push event.
+- After marker PR's secret-free preflight passes, squash merge title must include `[GOOSE-PILOT-ONCE]` to satisfy the workflow guard and start one run.
+- No further retries after this run without inspecting output. No production render, private asset, publishing, deployment, paid service or new credential.
+- Status: FIX MERGED / PREFLIGHT GREEN / ONE CORRECTED PILOT ARMED VIA PR / GOOSE RUN NOT YET STARTED.
+
+## 2026-12-09 — First successful Goose restricted documentation pilot
+- Workflow run #48335329210: Goose agent job SUCCESS; trusted PR job FAILED only at GitHub POST /pulls with HTTP 403.
+- Goose exit code 0; `GOOSE_SAME_PROCESS_ENV_CANARY: PASS`; `GOOSE_RESTRICTED_PILOT: PASS`.
+- Fixed-output MCP write and independent in-container validation passed.
+- Output SHA-256: `e571e6d3041bd92ceb95a0b569dbd24a169867940ed2d79439380102d5aa7706`.
+- Workflow-created feature branch `goose/worker-pilot-48335329210-1`; connected GitHub integration opened PR #51: https://github.com/sanskaroot/root-media-cloud/pull/51.
+- Trusted workflow token successfully created the Git commit/ref but repository Actions setting rejected PR creation (HTTP 403). No permission scope was broadened; PR opened separately through connected GitHub integration.
+- Credential canary passed for Goose process; actual bounded Goose task executed successfully. Agent container remained network=none, read-only root, CapDrop ALL, non-root; Goose had only restricted MCP tools.
+- This is a documentation-only capability proof. It does not prove general repository coding, arbitrary tool access, or Production House completion.
+- Status: GOOSE DOCUMENTATION PILOT PASS / PR #51 OPEN FOR HUMAN REVIEW / PRODUCTION HOUSE BUILD NOT STARTED.
+
+
+## 2026-12-09 — Reconcile schema worker shell expansion fix on latest main
+- Prior PR #53 branch became conflicted after the successful Goose pilot register update merged to main. No merge attempted; create a clean branch from current main and reapply only the shell expansion correction.
+- Static issue: shell checks for Groq key presence and container cleanup contained escaped parameter expansions. They must expand actual shell variables.
+- No secret read, Groq request, or schema worker dispatch during this correction.
+- Status: REGISTERED / CLEAN RECONCILIATION BRANCH / FIX PENDING.
+
+- Applied the shell expansion correction on latest main: key presence and container cleanup now use normal shell variable expansion. Workflow commit `d872e3ed6b39bf354a08d2763071d4ba8620a49d`; no escaped dollar-brace expressions remain. Exact-branch secret-free preflight pending; schema worker not dispatched.
+
+
+## 2026-12-09 — Arm one bounded Production Brief Schema Goose task
+- PR #54 merged as `0a731969a6b8fc1fc5daef924fe322c9e508eae6` after exact-head secret-free preflight Run #48336327516 completed SUCCESS: scoped MCP Python tests, trusted validator Node tests, credential-placement check, secret-free workflow scan and actionlint all passed.
+- Schema worker shell correction is now on main: Groq key presence and Docker cleanup use real shell parameter expansion, not escaped literals.
+- Next action: change only the existing `.github/goose/dispatch-production-brief-schema.once` marker with the exact `[GOOSE-SCHEMA-ONCE]` commit-title guard to launch one bounded schema task. This will use the already-configured Groq proxy secret in Actions; no key is exposed to Goose, which receives only the dummy proxy token.
+- Scope: Goose may create only `schemas/production_brief.schema.json`; independent validator job remains read-only and validates the artifact. No production render, private assets, deployment, publishing, paid service or new credential.
+- Status: SHELL FIX MERGED / PREFLIGHT PASS / ONE SCHEMA TASK ARMED NEXT / TASK RESULT PENDING.
+
+
+## 2026-12-09 — Schema worker structured MCP input fix
+- Goose schema run #48339092657: checkout, offline MCP/validator tests, isolated container, loopback proxy and same-process credential canary passed; Goose reached Groq (HTTP 200 x2) but failed before write because the model-generated `write_task_output` tool-call arguments were malformed JSON. No schema artifact was created; validator/upload were skipped.
+- Root cause: the MCP tool required a large JSON document encoded as a string argument, forcing extensive quote escaping in model tool-call JSON. This is an interface-design failure, not provider connectivity or credential isolation.
+- Fix plan: change the fixed write tool to accept a structured JSON object (`schema`) and serialize it inside the trusted MCP server; preserve exact fixed path, create-once semantics, size/secret/schema checks, no arbitrary paths. Update recipe and regression tests; run secret-free preflight before one bounded retry.
+- No repeat Goose run until the structured-input fix passes preflight. No paid upgrade, new credential, deployment, publishing or private assets.
+- Status: RUN DIAGNOSED / NO OUTPUT ARTIFACT / FIX REGISTERED BEFORE IMPLEMENTATION.
+
+- Structured-input correction implemented on this branch: `write_task_output` now accepts a structured `schema` object and serializes it inside the fixed-path MCP server; Goose recipe/task brief instructs object input; MCP regression test exercises the exact JSON-RPC tool-call shape. Commits: MCP `e119e2eb3199291fdbe2d4a8cf4c6871577503b2`, recipe `07df75544f8553f8854f23dbf99753fef33a1e1e`, test `74ab425accfe0a17ca3c5bee4e6ff8cacc2dd1ee`. Exact-branch secret-free preflight pending; no second Goose run yet.
+
+
+## 2026-12-09 — Structured schema writer fix merged; one bounded retry authorized
+- PR #55 merged after exact-head secret-free preflight Run #48341209875 completed SUCCESS.
+- Squash merge commit: `27da278bc1d03c734e25fb0e00d91b6f7ac27af3`.
+- Merged change: fixed MCP writer accepts a structured JSON object under `schema`, serializes it inside the trusted server, and retains fixed-path/create-once/validation controls; recipe and exact JSON-RPC regression test updated.
+- Authorize exactly one bounded retry of the Production Brief schema task using the existing one-time marker path and exact `[GOOSE-SCHEMA-ONCE]` commit-title guard. No broad push trigger or permission expansion.
+- Success requires Goose task completion, same-process credential canary, fixed schema output artifact, independent validator PASS, and recorded SHA-256. If it fails, stop and diagnose before another retry.
+- No paid upgrade, new credentials, production render, private assets, deployment, publishing, or private repository access.
+- Status: PR #55 PREFLIGHT PASS / MERGED / ONE RETRY AUTHORIZED / GOOSE RERUN PENDING.
+
+
+## 2026-12-09 — Goose schema retry failure; deterministic implementation route
+- Bounded Goose Run #48341676645: offline MCP/validator tests, container setup, proxy startup and same-process credential canary passed; Groq returned HTTP 200 twice. Goose again failed before invoking the structured writer with `Failed to parse tool call arguments as JSON`; no schema output artifact was created and independent validator was skipped.
+- This confirms the remaining failure is in model-generated tool-call serialization, not Groq connectivity or the writer's structured-input implementation. Stop further blind Goose retries.
+- Preserve the fixed scope: create only `schemas/production_brief.schema.json`, Draft 2020-12, strict root/nested objects, specified fields/enums/ranges, no remote references or personal data.
+- Deterministic fallback: implement the exact registered schema directly on a feature branch, run the repository's independent validator and schema tests, then open a review PR. Goose remains a bounded orchestration experiment; no permissions or credentials are expanded.
+- Status: GOOSE RUN #4 FAILED AT TOOL-CALL PARSING / NO ARTIFACT / DETERMINISTIC SCHEMA IMPLEMENTATION REGISTERED BEFORE WORK.
+
+
+## 2026-12-09 — Production Brief schema validation gates added
+- Added a pinned JSON Schema validator dependency (`jsonschema==4.23.0`) to the existing secret-free `pull_request` preflight workflow; this workflow runs against PR head commits targeting main.
+- Added Draft 2020-12 `check_schema` plus one valid sample and invalid samples for missing required field, invalid enum, duration maximum, age maximum, missing rights declaration, extra root property, and extra nested audience/rights properties.
+- Schema validator is independent of the Goose writer and validates the checked-in schema file directly.
+- No `$ref` is used in the schema; root, audience and rights declaration objects explicitly reject additional properties.
+- Exact PR-head runtime evidence is still pending; do not merge until the workflow run for the current head SHA is inspected and passes.
+- Status: REGISTERED / TESTS + PR PREFLIGHT IMPLEMENTED / RUNTIME VERIFICATION PENDING.
+
+
+## 2026-12-09 — Production Brief schema v1 verified and merged
+- PR #56 merged to main as `44cf1a2660caf64ed222d6f0758173637d0e76e4`; exact PR-head workflow Run #48343905880 completed SUCCESS.
+- Exact head `7aebc7542a3f31fbde7a3239568905a1942ebfb9`: Draft 2020-12 schema check plus 10 valid/invalid sample tests passed; restricted MCP 13, scoped MCP 9, Groq proxy static 6 + runtime 8, existing schema validator 6, Node validator, credential placement, secret-free workflow scan and actionlint all passed.
+- Production Brief schema is now on main at `schemas/production_brief.schema.json`; root/audience/rights objects reject unknown properties. Audience age_min <= age_max remains a consumer-enforced cross-field rule, not a JSON Schema assertion.
+- Security boundary unchanged: no Goose task run for deterministic fallback, no new secret/permission, no private repository, production asset, publishing, deployment or paid service.
+- Status: REGISTERED / IMPLEMENTED / PR #56 MERGED / EXACT-HEAD RUNTIME PREFLIGHT PASS.
+
+## 2026-12-09 — Register next Production Library contract: Script Schema v1
+- Objective: define the versioned, rights-aware script contract that follows Production Brief and feeds later scene/shot planning.
+- Allowed paths: `schemas/script.schema.json`, `tests/test_script_schema_samples.py`, `.github/workflows/goose-restricted-worker-preflight-tests.yml`, `REGISTER.md`.
+- Forbidden: private repositories, real/private scripts or voice assets, production rendering, publishing/upload, deployment, credentials/secrets, paid services, changes to accepted benchmarks or unrelated workflows.
+- Contract scope: JSON Schema Draft 2020-12; strict root and nested objects; channel and locale alignment with Production Brief; title, logline, audience fit, target duration, narration language, ordered scenes; scene narration/dialogue, visual direction, on-screen text and SFX/music cues; rights/provenance and review state. No remote refs, arbitrary code, or asset binaries.
+- Validation: check_schema; one valid sample; invalid samples for missing required fields, invalid enums, duplicate/invalid scene order or duration bounds where expressible, unknown root/nested fields, and missing rights metadata. Keep cross-field constraints explicitly documented if JSON Schema cannot express them cleanly.
+- Dependency: reuse existing pinned `jsonschema==4.23.0` preflight install; no new package.
+- Acceptance: exact-branch PR preflight passes, schema/sample tests pass, security scan remains secret-free, and PR is reviewed before merge. No automatic merge.
+- Rollback: close PR and leave main untouched; preserve register evidence.
+- Status: REGISTERED / IMPLEMENTATION NOT STARTED.
+
+
+- Implementation: added `schemas/script.schema.json` (Draft 2020-12), valid/invalid sample suite in `tests/test_script_schema_samples.py`, and a separate exact test invocation in the existing secret-free PR preflight. Reused the already pinned `jsonschema==4.23.0`; no new dependency.
+- Script contract includes ordered scene records, narration/dialogue, visual direction, on-screen text, SFX/music cues, rights declaration and review state. Scene numbering sequence/total-duration reconciliation and audience age_min <= age_max remain consumer-level cross-field checks and are not falsely claimed as schema-enforced.
+- Commits: register `2c5e3805ed555a4d181c169095005624427dcbee`; schema `42cad435a7fc5ea51a1f1dc11c81ce9a9b024283`; tests `3efe28235a5de4b0b7f2af7f5d57ceffa5e5da97` (fixture correction `004e5c34cdf7908ee7d048cf464a7c8cb07f5304`); workflow `64e374391fcc25946dc24d0ba3b6922107cb3a88`.
+- Status: REGISTERED / IMPLEMENTED / EXACT-BRANCH PREFLIGHT PENDING / NOT MERGED.
+
+
+## 2026-12-09 — Production Script Schema v1 verified and merged
+- PR #58 merged to main as `8ff388b27d324032e41c59b0bb8828cdba419b43`.
+- Exact PR-head preflight Run #48345533211 completed SUCCESS. Both Production Brief and Production Script schema sample suites passed; restricted MCP tests, trusted Node validator, credential placement, secret-free workflow scan and actionlint also passed.
+- Exact tested PR head: `c6335e9e9d4def4f39e3d783e4ebe92fd12b0b4f`.
+- No Goose execution, secret exposure, new permission, private asset, deployment, publishing or paid service.
+- Status: REGISTERED / IMPLEMENTED / EXACT-HEAD RUNTIME PREFLIGHT PASS / MERGED.
+
+## 2026-12-09 — Register Scene Plan / Shot Plan Schema v1
+- Objective: define the versioned production plan contract between approved Script and render-ready shot tasks.
+- Allowed paths: `schemas/scene_plan.schema.json`, `tests/test_scene_plan_schema_samples.py`, `.github/workflows/goose-restricted-worker-preflight-tests.yml`, `REGISTER.md`.
+- Required concepts: source script version and channel, canvas/render profile, ordered scenes and shots, per-shot duration, setting, composition, camera movement, character actions/expressions, visual assets as rights-tracked references (no binaries), on-screen text, narration/dialogue timing references, SFX/music cues, transition, and review state.
+- Strict Draft 2020-12; root and nested objects reject unknown properties; bounded arrays/strings/durations; no remote refs, executable code, or embedded assets.
+- Cross-field rules such as unique contiguous shot numbering, scene-duration sum, and shot references matching source-script scene IDs must be documented as consumer validation requirements if not expressible in JSON Schema.
+- Reuse pinned `jsonschema==4.23.0`; no new dependency. Add one valid sample and invalid cases for required fields, enums, duration bounds, unknown properties, missing rights metadata and invalid nested shot structure.
+- Security: synthetic sample only; no private script/assets, secrets, external service, paid API, production render, upload or publish.
+- Acceptance: exact-branch secret-free PR preflight passes all schema, unit, credential-boundary and actionlint checks; then review and merge only after evidence.
+- Rollback: close PR; main remains untouched.
+- Status: REGISTERED / IMPLEMENTATION NOT STARTED.
+
+
+- Implementation: added `schemas/scene_plan.schema.json` (Draft 2020-12), a Hindi-inclusive valid sample and 10 schema tests, and wired the suite into the existing secret-free PR preflight. Reused `jsonschema==4.23.0`; no new dependency.
+- Contract covers render profile (including one worker), ordered scene/shot records, duration bounds, composition, camera movement, character actions/expressions, visual asset references, on-screen text, audio cues, transitions, rights declaration and review state.
+- Cross-field constraints such as contiguous numbering, source-script ID matching, and aggregate duration reconciliation remain consumer-level validations and are not claimed as JSON Schema guarantees.
+- Commits: schema `2c9a6237e1bb552aa967d8ce956b81c407e63844`; tests `455d984b498d90c82c924728724aafdb962de401`; workflow `d5b277ec08d969e7df87e7ecdecd3330cc197afd`.
+- Status: REGISTERED / IMPLEMENTED / EXACT-BRANCH PREFLIGHT PENDING / NOT MERGED.
+
+
+## 2026-12-09 — Register Asset Library / Asset Manifest Schema v1
+- Objective: define a versioned, rights-aware metadata contract for reusable production assets referenced by Scene Plan / Shot Plan; this is a metadata manifest only, not a hosted asset store.
+- Allowed paths: `schemas/asset_manifest.schema.json`, `tests/test_asset_manifest_schema_samples.py`, `.github/workflows/goose-restricted-worker-preflight-tests.yml`, `REGISTER.md`.
+- Manifest concepts: schema version, manifest ID, channel, asset records with stable asset ID/version/type, descriptive title/tags, provenance/source type, creator or rights owner, license/rights basis, original/derived status, content hash where applicable, opaque location reference (never an embedded URL or binary), optional character/style consistency key, approval/review state, and rights notes.
+- Security/privacy: synthetic sample metadata only; no actual media, private voice recordings, user/customer data, credentials, arbitrary filesystem paths, public/private storage URLs, or asset binaries. Location references must be opaque IDs, not fetchable URLs or paths. No remote schema references or executable content.
+- Validation: Draft 2020-12; strict root/nested objects; bounded strings/arrays; supported asset types and provenance/approval enums; SHA-256 format when a content hash is supplied; one valid synthetic sample plus invalid required-field, enum, hash, missing-rights, unknown-root/nested-property cases. Document cross-record uniqueness and referenced-asset existence as consumer-level checks.
+- Reuse existing pinned `jsonschema==4.23.0`; no new dependency. Add the schema suite to the existing secret-free PR preflight.
+- Acceptance: exact-branch workflow must pass all schema suites, restricted MCP and trusted validator tests, credential-placement check, secret-free scan and actionlint. Review PR before merge; no automatic merge.
+- Explicit exclusions: no asset binaries/storage service, upload/download, rendering, publishing, deployment, private repository access, new credentials, paid APIs/services, or changes to accepted benchmarks.
+- Rollback: close PR; leave main unchanged and retain this register entry.
+- Status: REGISTERED / IMPLEMENTATION NOT STARTED.
+
+- Implementation: added `schemas/asset_manifest.schema.json` (Draft 2020-12), a synthetic-only valid manifest plus 11 schema tests, and a dedicated test step in the existing secret-free PR preflight. Reused pinned `jsonschema==4.23.0`; no new dependency. The schema rejects unknown fields and fetchable URLs/filesystem paths in location references; only opaque asset references are permitted.
+- Consumer-level requirements still needed: enforce unique asset IDs within a manifest, resolve every Scene Plan asset reference against an approved manifest/version, and independently verify content hashes against bytes inside a future private asset pipeline. This metadata-only schema does not provide storage or prove that rights declarations are true.
+- Commits: register-first `0ee6e055b14242d0baeebe6746136e6c6765a3ff`; schema `aaaee01a141438edf88ecf3449999dbce70cc42e`; tests `e9a3b98dd867fdf06dfe89a85994b693b06ea2bb`; workflow `8e1903ef0ed3d9d2c40244ba196ba818d9de43b5`.
+- Status: REGISTERED / IMPLEMENTED / EXACT-BRANCH PREFLIGHT PENDING / NOT MERGED.
+
+
+## 2026-12-09 — Register Render Task Manifest + QC Contract v1
+- Objective: define the handoff contract from approved Scene Plan / Asset Manifest into a deterministic, bounded render task, plus a machine-readable QC report contract. Metadata and validation only; no renderer execution in this phase.
+- Allowed paths: `schemas/render_task.schema.json`, `schemas/qc_report.schema.json`, `tests/test_render_task_qc_schema_samples.py`, `.github/workflows/goose-restricted-worker-preflight-tests.yml`, `REGISTER.md`.
+- Render task fields: task ID/version, source script and scene-plan refs, channel, explicit render profile (1280x720 or 1920x1080, 24/25/30 fps, H.264/yuv420p, worker_count=1), approved asset-manifest reference, output intent as opaque ID, approval gate, and bounded resource/time limits. No arbitrary command, shell, URL, filesystem path, credential or environment injection fields.
+- QC report fields: task ID, status, media probe facts (container/video/audio codecs, dimensions, fps, duration), checks with measured/expected values and pass/fail, bounded issue list, artifact SHA-256, and review state. A schema-valid report does not itself prove media quality; future QC must inspect actual rendered bytes.
+- Security: synthetic fixtures only; no binaries, private assets, voice recordings, secrets, storage URLs, paid APIs, deployment, upload or publish. No new dependency; reuse pinned jsonschema 4.23.0.
+- Validation: Draft 2020-12; strict root/nested properties; enumerated codec/profile/state fields; bounded durations, issue/check arrays and resource caps; valid fixtures and invalid unknown-field, path/URL injection, worker_count, codec, hash and required-field cases. Document referential integrity and actual media probing as consumer/runtime checks.
+- Acceptance: exact-branch secret-free preflight passes all prior schemas, both new suites, restricted MCP/Node tests, credential-placement, secret-free scan and actionlint. Merge only after run fully succeeds.
+- Exclusions: no FFmpeg/HyperFrames execution, no artifact upload, no actual rendering, no production publishing/deployment, no private repository access, no paid services or credentials.
+- Rollback: close PR; main remains unchanged.
+- Status: REGISTERED / IMPLEMENTATION NOT STARTED.
+
+- Implementation: added strict Draft 2020-12 `schemas/render_task.schema.json` and `schemas/qc_report.schema.json`, synthetic fixtures and 10 validation tests; wired both into the existing secret-free preflight. Reuses pinned jsonschema 4.23.0. Render task is metadata only, one worker, bounded runtime/output/duration and opaque references; no arbitrary command or path fields. QC contract records media probe facts, per-check outcomes, issues and optional artifact hash.
+- Runtime requirements not claimed as schema guarantees: validate cross-document refs against approved script/scene/asset records; ensure task approval is actually authorized; probe actual rendered bytes with ffprobe; compute hash from the artifact; reconcile QC status with check outcomes. Schema-valid QC JSON alone does not prove the video passed.
+- Commits: register-first `37ff29e822e68fa06391cd4b1b5cc2363405b28f`; render schema `0ab17d9a1b98cd282f52501317ab1649486eee95`; QC schema `c77f45aee86ee2b38c1ec5aaecb16b648e0ea3d8`; tests `0ba7019f7946f8d23378775fc224fa2706f314e8`; workflow `78f9b0bf3526f2c304d474cc6f5a8c16d45f872e`.
+- Status: REGISTERED / IMPLEMENTED / EXACT-BRANCH PREFLIGHT PENDING / NOT MERGED.
+
+
+## 2026-12-10 — Register Production Package Consumer Validator v1
+- Objective: connect the approved Brief → Script → Scene Plan → Asset Manifest → Render Task → QC contracts with deterministic cross-document validation before any renderer can consume a task.
+- Branch: `feat/production-package-consumer-validation-v1`; base: `b16608a64c2b50cf8cf091a520a318aadeff2ab9`.
+- Allowed paths: `scripts/validate_production_package.py`, `tests/test_production_package_validator.py`, `.github/workflows/goose-restricted-worker-preflight-tests.yml`, `REGISTER.md`.
+- Required checks: validate each document against its existing Draft 2020-12 schema; enforce channel and source-reference alignment; ensure ordered/contiguous scene and shot identifiers and duration reconciliation; resolve every referenced asset to a matching approved manifest record/version; reject unapproved brief/script/scene/asset/task states; verify task profile and one-worker constraint; reconcile QC status against check outcomes and critical issues.
+- Inputs are local JSON files supplied by the workflow/test only. No network fetch, URL/path resolution from opaque refs, arbitrary commands, shell execution, media download, asset storage, secrets, or environment injection.
+- Tests: synthetic valid package plus missing/mismatched refs, duplicate IDs, non-contiguous ordering, duration mismatch, unapproved assets/task, QC false-PASS contradictions, unknown schema fields, and path/URL-like opaque reference rejection.
+- Reuse pinned `jsonschema==4.23.0`; no new dependency. Run only in the existing secret-free PR preflight.
+- Exclusions: no FFmpeg/HyperFrames invocation, no real media, no artifact upload, no private data, no publishing/deployment, no paid service, no changes to accepted workflows/benchmarks.
+- Acceptance: exact-head PR preflight passes all prior schema suites, new consumer tests, restricted MCP/Node tests, credential placement, secret-free scan and actionlint. Merge only after exact-head success.
+- Rollback: close PR; main remains unchanged.
+- Status: REGISTERED / IMPLEMENTATION NOT STARTED.
+
+- Implementation: added `scripts/validate_production_package.py` with local-only Draft 2020-12 validation and cross-document checks for approvals, channel/language/audience/duration alignment, document refs, scene/shot sequencing and duration reconciliation, approved/rights-verified asset resolution, render profile/one-worker consistency, and QC false-PASS contradictions. It does not fetch or resolve opaque refs, invoke a renderer, run shell commands, or access external services.
+- Added `tests/test_production_package_validator.py` with 20 synthetic package tests covering valid package, approvals, mismatched refs, duplicate/missing/unapproved assets, ordering/duration, profile/worker constraints, QC contradictions, and URL/path-like refs.
+- Updated only the existing secret-free PR preflight to compile and run this validator suite; reused pinned `jsonschema==4.23.0`. No new dependency or secret.
+- Implementation commits: validator `1a3a3a70c2da0c55a3ec067bc38afa6efcd8fb7b`; tests `d75e5f97bbdc34e748f17b435daf2dd7cf95120c`; preflight `3cf4a5e770c6060a36c03a67c4afa1fcf1570110`.
+- Status: REGISTERED FIRST / IMPLEMENTED / EXACT-HEAD PREFLIGHT PENDING / NOT MERGED. No actual video render or media QC is claimed.
+
+## 2026-12-10 — Register Goose code-worker + 10-second HyperFrames vertical slice
+
+**Status:** REGISTERED FIRST — implementation not started.
+**Branch:** `feat/goose-10s-hyperframes-vertical-slice`
+**Base SHA:** `bbaa0d23a65e96a457839290503757e4ee15981a`
+
+### Objective
+Enable one bounded Goose coding task through fixed, allowlisted MCP file tools, then use Goose-generated source files to build one real 10-second synthetic 2D scene with HyperFrames/GSAP, FFmpeg final encoding and independent ffprobe QC. The deliverable is a real MP4 plus machine-readable QC evidence; no mock output.
+
+### Task contract
+- Store the persistent task brief at `.github/goose/tasks/TASK.md`; Goose reads this file on every run.
+- Goose must read the master plan, relevant schemas, accepted HyperFrames v1/v2 benchmark sources and existing render workflow before editing.
+- One task, one worker, one feature branch, bounded turns/tokens/time, Groq via existing loopback credential proxy.
+- Use small per-file writes with strict JSON schemas and bounded content size. No blind retries on malformed tool arguments; fail with redacted diagnostics.
+- Goose produces candidate source/test files only. A separate trusted runner validates the exact path allowlist, applies the candidate in an isolated checkout, runs tests/render/QC, and only then may a separate trusted PR job create a feature-branch PR.
+
+### Allowed paths
+- `.github/goose/tasks/TASK.md` — persistent task instructions, fixed read-only to Goose.
+- `.github/goose/worker-pilot.yaml` — bounded task recipe only.
+- `.github/scripts/goose_restricted_mcp.py` — fixed-path read/write MCP tools and validation.
+- `motion-graphics/hyperframes-pilot/vertical-slice/**` — Goose-generated scene source/assets, synthetic only.
+- `tests/render/**` — focused tests for the vertical slice.
+- `tests/test_goose_restricted_mcp.py` — MCP allowlist/security regression tests.
+- `.github/workflows/goose-render-vertical-slice.yml` — trusted render/QC/PR workflow, authored outside the Goose container.
+- `REGISTER.md` — registration and evidence only.
+
+### Explicitly forbidden
+- Any path not listed above; no symlinks, traversal, arbitrary paths, overwrite outside the explicit allowlist, workflow edits by Goose, Git, shell, subprocess, network access, GitHub token, secret reads, environment inspection or credential proxy access.
+- No changes to accepted benchmarks, schemas, unrelated workflows, private `root-media-engine`, BullRoot, user laptop, or other repositories.
+- No private assets, voice recordings, personal data, secrets, copyrighted character designs, publishing, deployment, external storage or paid services.
+- No auto-merge, main push, destructive Git operations, branch deletion, or overwriting finished media.
+
+### Render target and acceptance
+- Synthetic/original 2D scene; 10 seconds ±0.5 seconds; 1280×720; 24 fps; H.264; yuv420p; AAC audio track.
+- HyperFrames + GSAP compose and animate the scene; FFmpeg performs final encode/mux; ffprobe inspects the actual MP4.
+- Automated checks: source/test validation; output exists and is non-empty; duration, width, height, frame rate, video codec, pixel format, audio codec/stream and size limit; QC JSON reconciles every mandatory check and fails closed.
+- Upload only synthetic MP4/QC/probe evidence as a one-day Actions artifact.
+- No actual production pilot or visual/human acceptance is claimed from this synthetic slice.
+
+### Security and execution boundary
+- Goose remains in the pinned, network-disabled, read-only-root, non-root, cap-dropped container with only the fixed MCP extension and bounded loopback model proxy.
+- The real Groq key stays only in the host-side proxy process. Goose receives the fixed dummy token; no GitHub token or Actions runtime token is mounted into its container.
+- Goose cannot invoke shell or arbitrary commands. Trusted runner performs dependency install, tests, rendering, ffprobe, artifact packaging and PR creation.
+- Candidate files are untrusted. Trusted validation rejects unexpected paths, symlinks, oversized files, credential patterns and malformed source before execution.
+- Workflow tests run on PRs for validation only; Goose is not automatically dispatched by arbitrary `pull_request` events. The one-time/manual protected dispatch gate remains separate.
+- Trusted PR job alone receives `contents: write` and `pull-requests: write`; no repository settings/secrets changes are authorized.
+
+### Acceptance / rollback
+- Exact-head workflow must prove the Goose task actually executed and wrote candidate source files, then independently pass tests, real HyperFrames render, FFmpeg encode and ffprobe QC.
+- PR must be feature-branch only and reviewed; never merge automatically.
+- On any failure, retain logs with secrets redacted, mark PARTIAL/BLOCKED, do not create a PR from invalid output, and leave main untouched.
+- Rollback is to close the feature PR; do not reset, force-push, delete branches or remove accepted artifacts.
+
+### Required report
+REGISTERED / GOOSE_RUN_ID / GOOSE_TASK_OUTPUT / IMPLEMENTED / TEST EVIDENCE / ACTUAL MP4 + QC / SECURITY & EXECUTION-BOUNDARY EVIDENCE / SHA / PR / BLOCKERS.
+
+### Workflow path clarification — 2026-12-10
+- Reuse and extend the already-existing `.github/workflows/goose-restricted-coding-worker-pilot.yml` as the manual Goose dispatch entry point. It already exists on the default branch, allowing a bounded `workflow_dispatch` against this feature-branch ref without first merging new workflow code to `main`.
+- Add this existing workflow path to the allowed list. It may be edited only by the trusted implementation on this feature branch; Goose itself cannot write workflow files.
+- Keep `pull_request` handling test-only; it must never dispatch Goose. The trusted render job is manual-only.
+
+### One-time branch-scoped Goose dispatch amendment — 2026-12-10
+- To avoid requiring a manual click while keeping execution bounded, authorize exactly one push-triggered run on `feat/goose-10s-hyperframes-vertical-slice`, only when the single marker path `.github/goose/dispatch-vertical-slice.once` changes and the commit subject contains `[GOOSE-VERTICAL-SLICE-ONCE]`.
+- The Goose job must additionally check the exact branch, push event, marker commit subject, and one-time marker file. PR events remain test-only; no arbitrary PR can dispatch Goose.
+- Add the one-time marker path to the registered task scope. No main-branch push, broad push trigger, schedule, issue event, or workflow_run trigger is authorized.
+- The marker is a trigger only; Goose still receives the same fixed TASK.md and fixed MCP tool surface. No additional permissions or capabilities are granted.
+
+### Goose context-budget remediation — 2026-12-10
+- Actual bounded Goose Run #12 (48449345039) reached the restricted worker and loopback Groq proxy, but failed before any source write or render.
+- Evidence: Groq openai/gpt-oss-120b on-demand TPM limit is 8,000; one request asked for 9,770 tokens. Subsequent compaction attempts returned 413/429. This is a context-size/rate-limit failure, not a malformed MCP JSON argument.
+- Before another attempt, reduce MCP reference output to concise, deterministic excerpts/summaries; remove the full benchmark HTML and nonessential schema reads from this small task. Keep the task file itself as the single persistent instruction source.
+- Limit the Goose response budget to 1,200 tokens and keep the generated scene source under 12,000 bytes. Do not upgrade Groq or add billing.
+- No source file was written, no HyperFrames render ran, no MP4/QC artifact exists. A new one-time marker/dispatch requires a separately registered and reviewed run; do not blindly rerun.
+
+### Explicit one-time retry authorization — Goose vertical slice run #2
+- Authorize one additional bounded Goose attempt after the context-budget remediation above.
+- Trigger only on exact feature branch `feat/goose-10s-hyperframes-vertical-slice`, only when `.github/goose/dispatch-vertical-slice-retry-02.once` changes and the commit subject contains `[GOOSE-VERTICAL-SLICE-RETRY-02]`.
+- This is one run only; no automatic retries or repeated marker commits. PR events remain test-only.
+- Acceptance remains: Goose writes and validates the fixed source, then trusted HyperFrames/FFmpeg/ffprobe steps produce a real 10-second MP4 and fail-closed QC. If Groq still rate-limits, stop and report BLOCKED; do not upgrade or add billing.
+
+### MCP tool-discovery remediation and one-time retry #3 — 2026-12-10
+- Goose Run #13 (`48449792397`) passed MCP Python tests, pinned Goose installation, isolated-container checks and proxy startup, but failed before any tool execution.
+- Exact error: `attempted to call tool 'read_task' which was not in request.tools`. No source write or render occurred.
+- Working hypothesis: Goose's provider adapter omitted zero-argument MCP tools from the model's advertised tool list. Convert `read_task` and `validate_scene_source` to require a fixed, non-user-selectable `task_id` enum/constant argument; validate it exactly server-side. Keep all paths fixed and preserve the same four-tool allowlist.
+- Authorize one additional bounded attempt after this fix, using only `.github/goose/dispatch-vertical-slice-retry-03.once` on this feature branch and commit subject `[GOOSE-VERTICAL-SLICE-RETRY-03]`. No other retry is authorized by this entry.
+- If the same tool-discovery failure persists, stop; do not add shell, developer tools, arbitrary filesystem access, or GitHub credentials.
+
+### Concurrency isolation correction for retry #3 — 2026-12-10
+- The retry #3 marker push created run 48450019054, but GitHub canceled it before job creation because the Goose push and test-only PR run shared the same concurrency group.
+- The PR test-only preflight for the same head passed MCP tests, credential-placement checks, secret-free scan and actionlint. No Goose process started in the canceled push run.
+- Change the concurrency key to include `github.event_name`, so `pull_request` validation cannot replace/cancel the `push` Goose run. Keep `cancel-in-progress: false`.
+- Re-dispatch the same registered retry #3 once by changing the existing retry marker file and using the same exact marker commit subject. This is not a new model attempt; the prior run had no jobs.
+
+### Goose MCP public-name correction and one-time retry #4 — 2026-12-10
+- Goose Run #14 (`48450145055`) passed setup but failed when the model invoked raw MCP name `read_task`; the provider rejected it as absent from `request.tools`. No source write or render occurred.
+- Correct model-facing name format for this Goose extension is `<extension_name>__<raw_tool_name>`; with extension `restricted_worker`, use `restricted_worker__read_task`, `restricted_worker__read_reference`, `restricted_worker__write_scene_source`, and `restricted_worker__validate_scene_source`. The MCP server still receives the original raw tool name after Goose routes the call.
+- The earlier prompt incorrectly instructed Goose to call raw names. Keep the fixed `task_id` arguments and exact server-side allowlist.
+- Authorize one additional bounded attempt after correcting the task and recipe tool names, triggered only by `.github/goose/dispatch-vertical-slice-retry-04.once` on this feature branch and commit subject `[GOOSE-VERTICAL-SLICE-RETRY-04]`. If it fails, stop and report the exact blocker; no more runs under this authorization.
+
+### Retry #4 preflight correction — 2026-12-10
+- Run 48450453385 stopped at the pre-Goose MCP regression test; Goose was skipped and no model request was sent.
+- Test evidence: 7/8 MCP tests passed; the new recipe-name assertion correctly caught two remaining raw-name references in the recipe prose (`write_scene_source` and `validate_scene_source`).
+- Correct the recipe prose to use the exact model-facing namespaced identifiers for all four tools. The fixed MCP server tool names remain raw internally.
+- Re-dispatch the already registered retry #4 once after the exact-name test and PR preflight pass. This does not authorize any additional model attempt beyond retry #4.
+
+
+
+### Gemini + NVIDIA free-provider integration — 2026-12-10
+- User confirmed that `GEMINI_API_KEY` and `NVIDIA_API_KEY` were added to this repository's GitHub Actions Secrets. Secret values must never be read, printed, copied into files, passed into Goose, or exposed in logs.
+- Objective: safely test Gemini AI Studio and NVIDIA hosted API endpoints as separate selectable providers for the existing bounded Goose vertical-slice task, before considering any OpenRouter purchase.
+- Register-first scope on the existing feature branch and PR #63: extend the trusted host-side loopback credential proxy to support explicit provider selection (Groq, Gemini, NVIDIA); Goose continues to receive only the fixed dummy bearer token and loopback endpoint. Credentials remain host-process-only.
+- Use official OpenAI-compatible API endpoints only after verifying current model IDs and request compatibility. Gemini: `https://generativelanguage.googleapis.com/v1beta/openai/`; NVIDIA: `https://integrate.api.nvidia.com/v1`. Do not assume identical tool-call behavior; test each provider independently.
+- Add manual workflow input for one provider per run; require the selected provider's secret, use a fixed allowlisted model ID, bounded request size/time/turns, and redacted error handling. No automatic provider retries/fan-out until separate tests prove safe and correct. No automatic paid-model fallback.
+- Run the existing secret-free preflight first. Then perform at most one explicitly bounded real Goose task per provider, only after the workflow change and provider-specific tests pass. A provider test must demonstrate Goose MCP tool discovery, task/reference reads, one fixed scene write, and deterministic validation. The trusted runner may render/QC only after Goose source validation passes.
+- Tests must use fake local upstreams; no real API calls in unit tests. Add checks for provider-to-host/model mapping, credential isolation, dummy-token auth, invalid provider/model rejection, response passthrough, and redaction. Keep secrets out of the isolated Goose container and all artifacts.
+- Exclusions: no OpenRouter purchase, no paid billing, no auto-recharge, no new credentials, no third-party proxy, no public publishing/deployment, no private repo access, no main push/merge, no branch deletion/reset/force-push.
+- Acceptance: exact-head PR preflight passes; each provider is separately proven by a real bounded Goose tool-call run; actual render/QC is reported separately. Mark PARTIAL/BLOCKED for any untested provider; do not infer API access from secret presence.
+- Rollback: revert only the feature-branch provider integration commit(s) or close PR #63; preserve existing Groq path and all accepted work.
+
+
+#### Staged provider validation amendment — 2026-12-10
+- Before changing the Goose model proxy, add a separate manual-only provider smoke workflow at `.github/workflows/free-provider-smoke.yml` on this same feature branch.
+- Input selects exactly one of `gemini` or `nvidia`; only that provider's corresponding GitHub Actions secret is mapped into the smoke-test process. Never expose secret values in step output, artifacts, diagnostics, or command-line arguments.
+- Smoke test performs one minimal authenticated inference request to the official hosted API endpoint and reports only provider, HTTP outcome, returned model identifier (if safe), latency, and a redacted error category. No model-list dump or prompt/data upload beyond a fixed harmless test string.
+- This is an API credential/connectivity test only, not proof of Goose compatibility, tool calling, quota headroom, or production suitability. Those require separate registered Goose tests.
+- Workflow is `workflow_dispatch` only, contents:read, no artifact upload, no auto-run on PR/push, no retries, no paid fallback. Existing Groq workflow remains unchanged.
+- Add the workflow path to the allowed paths for this staged validation. After exact-head preflight passes, user may manually dispatch Gemini and NVIDIA separately. Do not merge or change main without explicit approval.
+
+
+### Provider tool-calling validation and prepared gateway evaluation — 2026-12-10
+- User direction: use a maintained, ready-made gateway rather than writing another custom failover proxy; test providers before enabling fallback.
+- Register-first sequence:
+  1. Keep current manual provider API smoke as credential/connectivity check only.
+  2. Add provider-specific Goose tool-calling acceptance test: one bounded task must create exactly one allowlisted file and run the fixed test command through the existing restricted worker. Run Gemini and NVIDIA separately; only providers passing all checks may enter the eligible provider list.
+  3. Evaluate LiteLLM Proxy as the preferred maintained gateway candidate, pinned to an exact reviewed version/image digest. Review its dependency/license/security surface and required minimal config before adoption. Do not adopt the new freelm package without a separate code, provenance, license, dependency and security review; its current release line is very new.
+  4. Configure only two explicit model groups/providers (Gemini and NVIDIA); no OpenRouter, Groq, or implicit provider discovery in this failover route. Bind only the selected providers' secrets to the gateway process. Goose receives loopback URL + dummy key only.
+  5. Enable request-level fallback only after both providers independently pass Goose tool-call tests. Prefer fallback at a completed task/turn boundary; do not replay a partially completed tool call blindly. Preserve task state and validate tool-call IDs/results across provider changes.
+  6. Run one bounded end-to-end 10-second render/QC task through the gateway. Production remains NOT APPROVED until both provider tool-call tests and real render/QC pass.
+- Gemini AI Studio key compatibility note: Google documents an OpenAI-compatible Gemini API endpoint at https://generativelanguage.googleapis.com/v1beta/openai/; this is distinct from Vertex AI's OpenAI-compatible endpoint, which uses Google Cloud OAuth. Verify current official Gemini API docs and supported model/tool-call fields before selecting the endpoint/model. Do not assume a Gemini model-list endpoint or model alias is stable.
+- NVIDIA hosted endpoint base: https://integrate.api.nvidia.com/v1; models are listed at /models, inference at /chat/completions. Choose a model only after live catalog check and tool-call compatibility test.
+- Test safety: synthetic fixed task only; no private scripts, voice recordings, source secrets, user data, or proprietary content sent to free-tier providers. Never log prompt bodies, tool arguments, API keys, or raw provider errors. No artifacts containing secrets or task context.
+- No paid APIs, OpenRouter credit, billing, new credentials, external relay, production deployment, auto-publishing, main push/merge, or destructive Git operations.
+- Rollback: remove the gateway integration from the feature branch and retain the existing bounded worker path; do not alter main.
+
+
+### Provider smoke-test response diagnostics correction — 2026-12-10
+- Diagnosis from the first manual Gemini and NVIDIA smoke runs: both selected jobs reached the response-validation branch; neither emitted a missing-secret marker or sanitized HTTP-error status. The existing exact `API_OK` substring requirement is not a reliable API-health assertion. This does not yet prove provider keys/endpoints are fully valid or establish Goose compatibility.
+- Correct the smoke test to validate transport/inference response shape rather than exact model wording: require a structurally valid response with at least one non-empty assistant text segment; strip whitespace; do not require the model to echo `API_OK` exactly.
+- Raise the tiny generation budget to a bounded 256 output tokens to reduce false negatives from reasoning/formatting overhead. Keep a short fixed harmless prompt and temperature 0 where supported.
+- Emit only safe diagnostics: provider, returned model identifier, HTTP status, finish reason, text-present boolean, text length, and total token usage when provided. Do not emit answer prefixes, prompt text, full response JSON, headers, API keys, raw provider errors, or tool arguments. Do not log chain-of-thought/reasoning fields.
+- Treat HTTP 401/403 as authentication, 429 as quota/rate-limit, other HTTP errors as provider errors, and malformed/empty success payloads as response-shape failures. Keep errors sanitized.
+- Re-run Gemini and NVIDIA separately using the existing manual workflow only. Passing this smoke test proves only basic inference response handling; it does not prove function/tool calling. Provider-specific Goose tool-call tests remain a separate required gate before gateway/failover work.
+- No LiteLLM/freelm installation, proxy integration, automatic failover, paid fallback, OpenRouter credit, new credentials, main merge/push, publishing/deployment, or destructive Git action is authorized by this diagnostic amendment.
+
+
+## Free provider API smoke evidence + Goose tool-calling gate — 2026-12-10
+
+**API smoke status: VERIFIED PASS for both providers.** These runs prove authenticated minimal inference and non-empty text responses only; they do not prove Goose compatibility, function/tool calling, or render completion.
+
+- Workflow: [Free Provider API Smoke Test](https://github.com/sanskaroot/root-media-cloud/actions/workflows/free-provider-smoke.yml)
+- Gemini run #3: [48464354285 — SUCCESS](https://github.com/sanskaroot/root-media-cloud/actions/runs/48464354285); job `gemini` completed successfully; NVIDIA job skipped.
+- NVIDIA run #4: [48464371369 — SUCCESS](https://github.com/sanskaroot/root-media-cloud/actions/runs/48464371369); job `nvidia` completed successfully; Gemini job skipped.
+- Tested against main merge SHA: `89c8b4e6dffe548381221b5115de1206a78acab0`.
+- Both selected-provider jobs completed their API request step successfully. Secrets were not exposed.
+
+### Next registered implementation: provider-specific Goose tool-call acceptance tests
+
+- Build separate manual-only Gemini and NVIDIA Goose CLI tests; never infer Goose tool support from API smoke success.
+- Each provider run must make Goose call a single fixed, allowlisted MCP tool to create one synthetic file, then call a second fixed test/validation tool and report a final completion marker.
+- Goose receives only a loopback-compatible endpoint and dummy credential. Real provider key remains in the trusted workflow process; no key in Goose config, tool arguments, artifacts, logs, or repository.
+- No shell, arbitrary filesystem, unrestricted network, Git/GitHub credentials, private data, or secrets are exposed to Goose.
+- Use synthetic content only. Do not upload source prompts, raw provider responses, tool arguments, or generated private data.
+- Run each provider independently; record provider/model, tool-call round-trip result, fixed test result, and sanitized failure category only.
+- Inspect official endpoint compatibility and pin/review any gateway dependency before implementation. Do not adopt LiteLLM/freelm or introduce a new gateway unless the reviewed architecture requires it.
+- Do not replay a partially completed tool call on provider switch. Any future fallback may occur only at a clean completed task/turn boundary.
+- Both Goose tool-call tests must pass independently before either provider is eligible for failover.
+- After tool-call tests, separately remediate and rerun the existing 10-second HyperFrames vertical slice; require real MP4, FFmpeg encode, ffprobe QC, and artifact inspection before declaring video creation successful.
+
+### Boundaries
+- No paid API, OpenRouter credit, new credentials, billing, deployment, publishing, private repository access, or destructive Git operations.
+- No additional one-time Goose push trigger. Provider tests remain manual dispatch only.
+- This register entry is not implementation or runtime PASS evidence for Goose tool-calling.
+
+
+## Provider model qualification correction — 2026-12-10
+
+- Post-merge review of API smoke logs found the NVIDIA smoke selected `nvidia/llama-3.1-nemotron-safety-guard-8b-v3`. That proves text inference only and is not the intended general coding/tool-calling model.
+- The prior Goose tool-call workflow's NVIDIA target `nvidia/llama-3.3-nemotron-super-49b-v1.5` is unsuitable for hosted API routing: NVIDIA's hosted Super-49B endpoint reached end-of-life on 2026-08-26 (HTTP 410).
+- Replace the NVIDIA Goose acceptance target with `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`, whose NVIDIA model page currently lists Function Calling as supported and Free Endpoint as available. Route through LiteLLM `nvidia_nim/` provider prefix.
+- Update NVIDIA API smoke to explicitly test that same model, rather than selecting the first Nemotron model from catalog.
+- Gemini remains `gemini-3-flash-preview`; LiteLLM's Gemini provider supports tools and GEMINI_API_KEY.
+- Re-run code preflight and both provider-specific API smoke checks before the Goose tool-call acceptance runs. API text response alone is not tool-call evidence.
+- Keep separate manual dispatch; no new automatic push trigger, no retries, no mid-tool-call failover. Secrets remain in trusted runner process; synthetic-only tasks.
+- No paid APIs, OpenRouter, new credentials, private content, deployment, publishing, or destructive Git operations.
+
+
+### Native function-call acceptance gate added
+- The manual Goose provider workflow now first requires the selected provider's own API to return one exact function/tool call with fixed synthetic arguments.
+- Gemini check uses `gemini-3-flash-preview` native `generateContent` functionDeclarations.
+- NVIDIA check uses `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` native OpenAI-compatible `tools` + forced `tool_choice`.
+- Only after this direct API function-call check passes does the job start LiteLLM and invoke Goose's two restricted MCP tools.
+- No tool call is executed during native API qualification; it only checks the returned function name and exact synthetic argument. Goose remains the actor that must actually call the fixed MCP tools.
+
+
+## Goose provider tool-call runtime diagnostics correction — 2026-12-10
+
+- Runtime review of manual provider acceptance runs on main SHA `47e88a042c8a3667dd0c43ad72007eabf7e0dd7e`:
+  - Gemini run #48476968466 passed the native function-call gate, Goose bounded two-tool task, fixed-file marker check, and host-side file verification.
+  - NVIDIA run #48476985861 passed the native function-call gate and started the loopback LiteLLM gateway; Goose exited 0 but did not create the fixed marker file, so the end-to-end Goose tool-call acceptance failed.
+- Do not label NVIDIA Goose tool calling as supported based only on the native provider API check. Gemini is the only currently qualified provider for the restricted Goose tool-call pilot.
+- Correct the workflow to emit bounded, non-sensitive diagnostics from Goose's captured output: exit status, output byte count, presence of expected tool names/completion marker, and a small allowlisted failure category. Never print raw model output, prompts, tool arguments, credentials, headers, or provider error bodies. Do not log reasoning/chain-of-thought.
+- Add a fail-closed guard so production/creative tasks can select Gemini only while NVIDIA Goose acceptance remains failed; NVIDIA remains available for separate native API experiments only.
+- Keep manual workflow dispatch; no retries, no automatic failover, no replay of partially completed tools. Keep synthetic-only test and existing network-disabled, credential-isolated MCP container.
+- After diagnostics are added, run preflight tests and inspect the sanitized failure evidence. Any NVIDIA compatibility fix must be separately registered and tested before changing qualification.
+- No paid APIs, new credentials, billing, external services, private content, production deployment, publishing, main push/merge, or destructive Git operations are authorized by this entry.
+
+
+## Goose + Gemini — 20-second SANSKAROOT KIDS Jungle Intro — 2026-12-10
+
+**Status:** IMPLEMENTED — offline preflight verified; provider execution not yet run  
+**Branch:** `feat/goose-gemini-20s-jungle-intro`  
+**Base:** `304575b7f5639d06467ba5e45cfae53f07b6352c`
+
+### User-approved outcome
+Create an original 20-second 16:9 SANSKAROOT KIDS jungle introduction video using Goose as the scene-authoring agent and Gemini as the only currently qualified Goose tool-calling provider. The final title must read exactly `SANSKAROOT KIDS`.
+
+### Creative brief
+- 1280×720, 24 fps, H.264/yuv420p, AAC audio, one render worker.
+- Original child-friendly jungle ensemble: lion, elephant, monkey, deer, tiger, bear, rabbit, colorful parrots and birds.
+- Bright natural greens, warm golden sunlight, layered 2D vector art with only lightweight depth/parallax to suggest 3D; avoid Blender/heavy 3D.
+- Four concise visual beats over 20 seconds: jungle establishing shot; animal ensemble reveal; playful group interaction; clear final brand title.
+- Music and natural jungle/animal ambience only; no narration and no burned-in subtitles.
+- No Disney Jungle Book character likenesses or copied artwork; original character designs only.
+
+### Reuse and diagnosis
+- Reuse verified Gemini restricted Goose tool-calling run `48478873873` (success; native function call, Goose two-tool task and host-side proof passed).
+- Reuse pinned Goose CLI v1.62.0, LiteLLM Proxy 1.113.0, network-disabled non-root MCP container, credential isolation, HyperFrames + GSAP, FFmpeg and ffprobe.
+- The prior 10-second scene worker is fixed to a seed-to-tree composition and Groq; do not silently reuse it as if it already supports this creative brief.
+- The direct aicut generation balance was checked and is zero. Do not invoke paid generation or request billing/credits.
+
+### Implementation plan
+1. Add a separate task file and fixed-path MCP worker contract for this 20-second original jungle composition; Goose may write only the registered HTML scene source once.
+2. Adapt the trusted workflow to use the verified Gemini provider through the existing loopback LiteLLM pattern; keep provider secrets in the trusted runner only.
+3. Keep Goose's container network-disabled, read-only root, non-root, cap-drop-all and narrowly allowlisted MCP tools; no shell, arbitrary paths, Git/GitHub credentials, or network.
+4. Render with HyperFrames/GSAP and one worker; FFmpeg final encode and synthetic/original audio bed only. Do not use unlicensed music or copied assets.
+5. Run fail-closed technical QC: exactly 20 seconds, 1280×720, 24 fps, H.264, yuv420p, AAC audio, A/V alignment, no black frames, non-empty output, motion check, SHA-256, representative frames.
+6. Upload MP4 and compact QC evidence as a short-retention Actions artifact for review.
+
+### Boundaries
+- Manual `workflow_dispatch` only; no push-triggered production runs, auto-retries or automatic provider fallback.
+- No paid APIs, token purchases, billing, new credentials, external storage, deployment, YouTube/social publishing or auto-publish.
+- No private voice samples, customer data, private RME assets or BullRoot content in this public repository.
+- Preserve existing accepted workflows, artifacts, videos and branches. No destructive Git operations.
+- Keep all changes on this feature branch. PR review and merge require explicit approval.
+- A successful Goose source-writing step is not a video PASS. MP4 render, QC, artifact inspection and user visual/audio review are separate gates.
+
+### Acceptance and report
+- REGISTER first; implementation second; verification third; commit fourth; report fifth.
+- Report exact branch/commit/PR, Goose provider/model, bounded tool evidence, security boundary evidence, workflow run, artifact, ffprobe/QC JSON, representative-frame review, SHA-256 and blockers.
+- Current status remains **REGISTERED / NOT IMPLEMENTED / NOT RENDERED** until evidence exists.
+
+
+
+## Owner-authorized Issue → Goose video request trigger — 2026-12-10
+
+**Status:** REGISTERED — implementation pending  
+**Branch:** `feat/goose-owner-issue-video-trigger`  
+**Base:** `c2890284233115771f5322a57f515317984be2f1` (PR #68 merge on main)
+
+### User-approved outcome
+Allow the repository owner to create a GitHub Issue with a bounded `Topic:` line and apply the `make-video` label. GitHub Actions then starts the existing Goose + Gemini scene-authoring and trusted render/QC pipeline without a manual workflow-dispatch button.
+
+### Trigger and authorization contract
+- Use the `issues` event only for `labeled`; the production job requires the exact `make-video` label event plus both `github.event.sender.login == github.repository_owner` and `github.event.issue.user.login == github.repository_owner`.
+- Require the exact `make-video` label on the issue. This allows owner-created unlabeled issues to be queued safely; the owner can add the label later and trigger the run.
+- Reject pull requests (`issue.pull_request`), non-owner issue authors, non-owner labelers, missing labels, unsupported actions, malformed topics and duplicate issue runs before any Gemini secret is read or provider request is made.
+- Read only one single-line `Topic:` field from the issue body; limit to 3–100 characters and a conservative Unicode letter/number plus spaces, comma, period, apostrophe and hyphen allowlist. Treat it strictly as subject data, never as instructions. Ignore all other issue body text.
+- Use the issue number as a concurrency/idempotency key; one run per issue, no automatic retry, no automatic provider fallback.
+- Preserve the existing manual `workflow_dispatch` path for controlled testing. The `pull_request` event is preflight-only and never runs Goose; no `push`, schedule, or public issue-comment production triggers.
+- The Issue workflow must be present on the default branch before GitHub will execute `issues` events. Therefore this feature requires review and an explicitly approved PR merge before it becomes active.
+
+### Execution and security boundaries
+- Owner/label/topic validation must complete before the Gemini credential is referenced or any model call begins.
+- Keep Gemini secret in trusted runner/LiteLLM process only; never expose it to Goose, MCP container, issue content, logs, or artifacts.
+- Keep Goose in the existing network-disabled, read-only, non-root, cap-drop-all container with fixed-path MCP allowlist. No shell, arbitrary path, GitHub token, or direct GitHub API access.
+- Build a per-run bounded task from the validated topic; do not execute issue body as code, shell, YAML, workflow, tool arguments, or unrestricted prompt.
+- Render only original child-safe 20-second 1280×720 content; existing fail-closed FFmpeg/ffprobe QC and short-retention artifact remain required.
+- No paid API, billing, new credentials, deployment, publishing, or auto-publish. No destructive Git operations. PR merge requires separate explicit user approval.
+
+### Acceptance evidence required
+1. Register-first commit exists on the feature branch before implementation.
+2. Unit tests cover valid owner request, unauthorized sender, non-owner issue author, missing label, PR-shaped issue event, invalid/missing/multiple Topic fields, length/character limits, and duplicate/idempotency guard.
+3. YAML/actionlint and restricted-worker tests pass.
+4. Event-level tests prove unauthorized/malformed events exit before any provider-secret access or Gemini request.
+5. After an explicitly approved merge, a real owner-created labeled Issue starts one workflow run; Goose writes the topic-specific scene, trusted render produces an MP4, QC passes, and the artifact is inspectable.
+6. No runtime/video PASS claim until the actual run, MP4, QC JSON, frames and SHA-256 are verified.
+
+### Change-control record
+- Register first → implementation second → verification third → commit fourth → report fifth.
+- This registration is not runtime video evidence. Current status after implementation: **IMPLEMENTED / CI PREFLIGHT PASS / ISSUE RUNTIME NOT RUN / MP4 NOT RENDERED**.
+
+
+### Implementation progress — code committed, runtime verification pending
+- Branch base is main merge SHA `c2890284233115771f5322a57f515317984be2f1`; implementation remains isolated on `feat/goose-owner-issue-video-trigger`.
+- Added `.github/scripts/issue_video_request.py`: exact `issues.labeled` event validation, repository-owner sender and issue-author checks, exact `make-video` label-event check, one bounded `Topic:` line, conservative Unicode allowlist, and safe task-template replacement.
+- Added `.github/scripts/test_issue_video_request.py`: positive and negative authorization, label, pull-request, closed-issue, duplicate-claim, topic-format, Hindi Unicode, length and task-template tests. **16/16 passed** in Actions run `48529911567`.
+- Generalized the Goose task and recipe to build a child-safe 20-second story around the validated topic while retaining the exact `SANSKAROOT KIDS` end card and existing fixed MCP/render/QC boundaries.
+- Updated the workflow to listen only for `issues.labeled`; issue-guard runs only for the exact label event when both the sender and issue author are the repository owner. Unauthorized events and other label events skip before the provider job.
+- Added per-issue concurrency and a persistent `video-attempted` claim label before any Gemini secret/provider step. A completed run adds `video-complete`. The claim prevents accidental repeat runs; to deliberately retry a failed issue, the owner must remove `video-attempted` and re-add `make-video`.
+- Runtime task is prepared before creating the isolated Goose workspace. The workspace copy now includes the trusted runner's validated task file rather than archiving the unmodified Git commit.
+- **One-time repository setup:** `make-video` is not currently present in the repository's label list. Before the first request, the owner must create that label once in GitHub Issues → Labels. Then create an Issue containing exactly one line such as `Topic: Panchatantra friendship`, and apply `make-video` after creating the Issue.
+- The Issue trigger will not execute until this workflow is merged into the repository's default branch. PR merge remains a separate explicit approval gate.
+- PR preflight and actionlint: **PASS** on head SHA `506f90ecbebaa0a3efd10acaa23aa75ea83b012e` (run `48529911567`). The `goose-render` job was correctly skipped on the PR event. No Issue-triggered Goose runtime, scene, MP4, QC or artifact PASS is claimed yet.
+
+
+
+## Gemini quota guard and offline Goose qualification — 2026-12-10
+
+**Status:** REGISTERED — implementation pending  
+**Branch:** `feat/goose-gemini-quota-guard-offline-tests`  
+**Base:** `main` (current default branch)
+
+### Problem evidence
+- Latest owner Issue run `48535319897` failed during Goose scene authoring with safe failure category `provider_rate_limit`; no scene file was created and render/QC/artifact steps were skipped.
+- The current workflow performs a separate Gemini native function-calling request before Goose, which can consume quota even when scene-authoring never starts.
+- The current `issues.labeled` trigger automatically enters the provider job after owner authorization; this is incompatible with the user's instruction to stop all Gemini calls until quota recovery and explicit approval.
+
+### Registered remediation
+1. Disable provider execution on Issue events. Keep Issue authorization/validation as a no-provider path; no Gemini secret access or provider call from Issue labeling.
+2. Add an explicit opt-in gate to manual workflow dispatch; default must be false. A real provider run must not start unless the user deliberately dispatches with the gate enabled after quota recovery.
+3. Remove the standalone Gemini native function-calling test from the production Goose path. It is not a substitute for Goose task completion and spends an additional provider request.
+4. Configure the LiteLLM Gemini deployment with provider retries disabled. Treat HTTP 429/resource-exhausted as terminal for the run; do not loop, fallback, or automatically re-dispatch.
+5. Bound Goose turns and tool repetitions. Record per-run request count, successful/failed requests and rate-limit events without recording prompt bodies, credentials, authorization headers, or gateway keys.
+6. Add deterministic offline tests that call the restricted MCP worker directly to exercise read-task, write-scene, create-once behavior, validation, invalid source rejection, and secret/network boundary checks. These tests must not import credentials or contact Gemini.
+7. Ensure dummy gateway credentials are not printed to workflow logs or persisted in artifacts.
+8. Do not run or re-run any provider workflow while implementing or testing this remediation.
+
+### Acceptance gates
+- Register update committed before implementation.
+- Unit tests prove offline scene-writing and validation without network/provider access.
+- Workflow static tests prove Issue events cannot start the provider job and manual provider opt-in defaults to false.
+- Workflow static tests prove provider retry count is zero and Goose turn/tool-call bounds are explicit.
+- Call accounting is emitted as counts only and never includes keys, headers, prompts, or response payloads.
+- CI/preflight may run without Gemini secrets or provider calls.
+- No actual Gemini run until quota recovery is confirmed and the user explicitly authorizes one controlled run.
+- No paid API, billing, new credential, merge, publishing, or destructive Git operation is authorized by this registration.
+
+### Change-control state
+REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA and final status to be appended only after they are actually verified.
+
+
+### Implementation progress — quota guard and offline qualification
+- Register-first commit: `942fec0fb9ab52028cd380bb9ef5e2d4ebdd7404`.
+- Workflow changes: Issue label events no longer enter the provider job; provider execution requires manual `workflow_dispatch` with `allow_gemini_call=true` (default false). The separate Gemini native function-calling smoke request was removed from the production path.
+- LiteLLM model config sets `num_retries: 0`; Goose is bounded to 3 turns and 1 repeated tool call. The local gateway key is generated ephemerally and is not printed. Sanitized gateway log counters report observed chat-completion requests and rate-limit events only.
+- Added offline worker tests for fixed task read, scene create, validation, create-once behavior, rejection of remote-source HTML, incomplete HTML, MCP response, and restricted import boundary.
+- Added workflow safety tests for opt-in default, Issue/provider separation, smoke-test removal, retry/turn bounds, and ephemeral gateway key.
+- Draft PR: [#72](https://github.com/sanskaroot/root-media-cloud/pull/72); branch head currently `b9405a98ddd8321a8089dc18c57002cc5a42147c`.
+- CI evidence: Goose + Gemini preflight run [48545934141](https://github.com/sanskaroot/root-media-cloud/actions/runs/48545934141) completed SUCCESS on prior branch head `9d32e94caa3ec700a9ee58afcc3cc5c5b8761b07`; compile, offline tests and actionlint all passed. After the test-only deterministic extraction refinement, current head `b9405a98ddd8321a8089dc18c57002cc5a42147c` completed preflight run [48546101939](https://github.com/sanskaroot/root-media-cloud/actions/runs/48546101939) with SUCCESS; compile, all offline tests and actionlint passed.
+- On PR event, both `issue-guard` and `goose-render` were skipped; no Gemini API request, Goose run, render, MP4, artifact, merge, or publishing was performed.
+- **Current status: IMPLEMENTED / LATEST TESTED HEAD PREFLIGHT PASS / GEMINI RUNTIME NOT RUN / MP4 NOT RENDERED.**
+
+
+## NVIDIA provider switch and quota-observability gate — 2026-12-10
+
+**Status:** REGISTERED — implementation pending  
+**Branch:** `feat/goose-gemini-quota-guard-offline-tests`  
+**Base:** `main`; stacked on the open quota-guard PR #72 head.
+
+### Evidence motivating this change
+- Gemini scene-authoring run `48535319897` stopped with sanitized category `provider_rate_limit`; no scene was created and no render/QC ran.
+- Historical NVIDIA Goose acceptance run `48476985861` passed the direct NVIDIA native function-call check (HTTP 200) for `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`, but Goose exited 0 without creating its required marker file. Therefore NVIDIA native function calling is verified, but NVIDIA-through-Goose tool execution is NOT qualified.
+- NVIDIA official API docs define HTTP 429 as request rate limit exceeded and HTTP 402 as insufficient API credits. NVIDIA states hosted API rate limits vary by model and account/traffic; check the signed-in Build account for the actual allowance. Do not hardcode a universal RPM/TPM/RPD figure.
+
+### Registered implementation
+1. Keep Gemini disabled in this workflow. Switch the bounded Goose scene-authoring path to NVIDIA only, fixed model `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`, NVIDIA hosted endpoint `https://integrate.api.nvidia.com/v1/chat/completions`, and existing Actions secret reference `NVIDIA_API_KEY`.
+2. Require a manual `workflow_dispatch` with explicit `allow_nvidia_call=true` (default false). Issue-label events and PR CI must never invoke a provider.
+3. Replace the opaque provider gateway path with a local, loopback-only, OpenAI-compatible forwarding/diagnostic boundary where practical. Keep the real NVIDIA key only in the trusted runner-side process; Goose receives only an ephemeral dummy gateway credential. MCP container remains network-disabled and credential-free.
+4. Set all provider retry counts to zero; bound Goose turns, tool repetitions, output tokens, request timeout, and workflow concurrency. Stop on the first 429/402/auth/provider failure; no auto-retry, automatic failover, or duplicate tool execution.
+5. Emit safe per-run metrics: request count, success/failure count, HTTP status buckets, 429/402 counts, model identifier, usage token counts when returned, retry-after and available rate-limit headers (RPM/TPM/reset) when supplied, and a sanitized quota/error category. If NVIDIA does not return a particular metric/header, report UNKNOWN/NOT EXPOSED—not zero or unlimited. Never log API keys, authorization headers, prompts, tool arguments, full response bodies, or reasoning.
+6. Improve Goose failure diagnostics: exit code, output bytes, expected MCP tool-name observations, completion marker, created-file check, and allowlisted failure category. A native provider tool-call response alone is not an end-to-end Goose PASS.
+7. Add deterministic offline tests for the local gateway's request accounting, response/header extraction, 429/402/auth classification, secret redaction, no-retry behavior, and offline scene writer. PR CI may run only offline/static checks.
+8. After code and offline CI pass, perform one controlled NVIDIA provider-backed Goose scene-authoring run using the already configured `NVIDIA_API_KEY` secret. If scene authoring passes, continue to render and run ffprobe/QC; otherwise stop and report the sanitized failure. No repeat run without reviewing evidence.
+
+### Acceptance gates
+- This registration is committed before implementation.
+- PR/preflight tests pass without any provider call.
+- NVIDIA provider model and endpoint are fixed; no arbitrary model or prompt override.
+- One explicit manual provider run maximum for this attempt; retries=0 and bounded Goose turns/tool repetitions.
+- Real key remains outside Goose and the MCP container; no secret appears in logs/artifacts.
+- Quota fields distinguish observed values from unavailable fields.
+- Scene file independently exists and validates before render; MP4 artifact, ffprobe/QC report, representative frames and SHA-256 are required before claiming video completion.
+- No paid API, billing, new credential, account upgrade, merge, main push, publishing, deployment, or destructive Git action is authorized by this entry.
+
+
+### NVIDIA switch implementation and offline verification — 2026-12-10
+
+**Status:** IMPLEMENTED ON FEATURE BRANCH / OFFLINE CI PASS / NVIDIA RUNTIME NOT DISPATCHED / MP4 NOT RENDERED
+
+- Register-first commit for this change: `e2a83ba07b5224766e5d8d60d6150b8784e4dcea`.
+- Added `scripts/nvidia_openai_proxy.py`: loopback-only OpenAI-compatible proxy to the fixed NVIDIA NIM endpoint/model; real `NVIDIA_API_KEY` stays in the trusted proxy process; Goose receives only an ephemeral masked local gateway key; proxy has no retry loop, serial request handling, first-upstream-failure latch, and hard per-run request cap.
+- Added bounded request settings: max 6 upstream requests per run, max 2,048 generated tokens per request, 75-second upstream timeout, Goose max 6 turns / 1 tool repetition. No standalone native API smoke call is repeated; the historical native function-call gate already passed.
+- Quota/status snapshot includes total/success/failed upstream requests, local rejections, HTTP status counts, 429 and 402 counts, returned usage-token total and whether usage was actually reported, last upstream status, sanitized error code/type/message, Retry-After, and allowlisted rate-limit headers. Missing provider metrics remain UNKNOWN/not exposed; no invented RPM/TPM/RPD.
+- Added offline proxy tests for 429/402/auth classification, safe error extraction, bearer/API-key redaction, rate-header allowlist, request/token cap and no-retry/failure-latch structure.
+- Updated workflow to NVIDIA-only model `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`, secret reference `NVIDIA_API_KEY`, and explicit manual `allow_nvidia_call=true` opt-in (default false). Gemini is not referenced as a provider secret or used by this workflow.
+- Goose output diagnostics check the fixed MCP tool sequence, scene file, validation and completion marker. A sanitized quota JSON artifact is uploaded even when the provider task fails. Render/ffprobe/QC still require scene authoring to pass.
+- PR #72 remains OPEN / DRAFT / NOT MERGED: https://github.com/sanskaroot/root-media-cloud/pull/72
+- Current feature branch head: `d01739e17f97bd223da83caffdbfaf8391c8d581`.
+- Workflow preflight run `48552188375`: SUCCESS on the above SHA. The restricted worker suite reported 28/28 PASS; NVIDIA proxy offline suite 5/5 PASS; task contract PASS; restricted worker static boundary PASS; Actionlint PASS.
+- In that PR run, `issue-guard` and `goose-render` were correctly SKIPPED. No NVIDIA API call, Goose runtime task, quota artifact, scene file, render, MP4 or QC was produced by preflight.
+- Security boundary: no key value read or printed; no new credential created; no secret exposed to Goose/MCP; no retries; no billing or paid provider; no merge/publish/deploy.
+- **BLOCKER:** this GitHub connection exposes read/write repository and run-inspection actions but no workflow-dispatch action. The workflow is still on the unmerged feature branch; provider dispatch must wait until the user explicitly approves merging PR #72 into `main`, then one manual dispatch with `allow_nvidia_call=true`. Do not merge or dispatch automatically.
+
+
+### Implementation and verification update — 2026-12-10
+- Added `scripts/nvidia_openai_proxy.py`: fixed NVIDIA NIM endpoint/model, loopback-only listener, ephemeral local gateway credential, no automatic retries, per-run request cap (6), output-token cap (2,048), upstream timeout (75s), first-upstream-failure latch, safe error redaction, HTTP status counts, 429/402 counts, token usage only when returned, allowlisted rate-limit/retry headers, and `UNKNOWN` when provider metrics are not exposed.
+- Added offline tests in `scripts/test_nvidia_openai_proxy.py` for status classification, safe error extraction, credential redaction, rate-header allowlist, and bounded/no-retry guards.
+- Reworked workflow to use only `secrets.NVIDIA_API_KEY` and fixed model `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`; no Gemini secret is passed. Provider run requires manual `workflow_dispatch` with `allow_nvidia_call=true`; default false. Issue and PR events cannot run provider calls.
+- Goose receives only an ephemeral local gateway credential; provider key remains in runner-side proxy. Goose is bounded to 6 turns and 1 tool repetition. The run reports provider status and safe quota telemetry; diagnostic artifact is uploaded even on failure.
+- Latest verified PR preflight run before the final one-line telemetry correction: `48552386008` on SHA `a6bdf042a44974496797c44cac7c867f01fc6a3c`; preflight success, actionlint success, `goose-render` skipped, no artifacts and no NVIDIA API call.
+- The workflow was subsequently corrected to report the configured 6-turn limit and include `usage_reported` in its status output. This last correction is commit `a571419dbd9c7c8a262db9cdf8b048188a366dcb`; fresh CI evidence for this exact SHA is pending.
+- Current state: no provider-backed Goose execution, no scene file, no MP4. NVIDIA key presence/project linkage and account-specific RPM/TPM/RPD remain unverified. The proxy records rate-limit headers if NVIDIA returns them; it does not invent daily quota figures.
+- No merge, main push, billing change, paid API, publishing, or deployment.
+
+
+## Decision — retain GitHub Actions video production; remove external agent/model providers — 2026-12-10
+
+### REGISTERED BEFORE IMPLEMENTATION
+- User explicitly directed removal of Goose, NVIDIA, Gemini and Groq after repeated failed/inefficient agent runs.
+- **Execution location remains GitHub:** continue the existing Git workflow (feature branch → commit → GitHub Actions render → QC → MP4/QC artifact). Do not move the production workflow to the user's laptop.
+- ChatGPT authors the original HTML/SVG/GSAP scene source and supporting deterministic scripts; source is committed to the feature branch. GitHub Actions runs local Python validation, HyperFrames and FFmpeg; no external model/provider inference is part of the render job.
+- Remove Goose CLI/MCP agent execution, Gemini/NVIDIA/Groq API calls, provider proxy/gateway, provider secret references and provider-dependent dispatch inputs from the active video workflow.
+- Keep HyperFrames/GSAP/FFmpeg, pinned dependencies, topic validation, fail-closed ffprobe/QC, frame evidence, SHA-256 and Actions artifact upload.
+- Preserve source history, old run logs and diagnostic scripts as deprecated historical evidence unless a later reviewed cleanup explicitly removes them. Do not delete/rotate GitHub secrets, API keys, provider accounts, billing settings, existing runs or historical branches.
+- Scope is this feature branch / PR #72 only. No merge to main, public publishing, paid service, deployment, private RME/BullRoot access or workflow dispatch until implementation and offline/static checks pass and the user separately authorizes a render.
+
+### ACCEPTANCE GATES
+1. Active workflow has no Goose/Gemini/NVIDIA/Groq invocation, secret reference, or provider network request.
+2. Bounded topic input is validated and used as subject data only; scene source is committed code, not generated by an external agent at runtime.
+3. Python source validation and HTML safety checks run before rendering.
+4. GitHub-hosted Actions performs HyperFrames/FFmpeg render, ffprobe checks, motion check, black-frame check, SHA-256 and artifact upload fail-closed.
+5. Offline/static tests assert provider/agent steps and secret references are absent.
+6. Read back changed files and record commit SHA; keep PR draft/unmerged and do not dispatch.
+
+### STATUS
+- REGISTERED — implementation pending.
+- GitHub Actions remains the production execution environment.
+- PR #72 remains draft/open/unmerged.
+- Provider secrets/accounts are explicitly out of scope for deletion.
+
+
+### IMPLEMENTATION RESULT — GitHub Actions provider-free scene pipeline — 2026-12-10
+
+#### REGISTERED
+- Register-first decision committed before implementation: `956bc5aaad40657bd6cfe025e8dfe30b2c5c2bcf`.
+- The approved execution location is GitHub Actions, not the user's laptop. Video production remains feature branch → Git commit → GitHub Actions render → QC → artifact.
+
+#### IMPLEMENTED / INTEGRATED
+- Added original 20-second 1280×720 HTML/SVG/GSAP jungle-friends composition at `motion-graphics/hyperframes-pilot/jungle-intro/index.html` (rabbit + lion, four timed visual beats, exact SANSKAROOT KIDS end title).
+- Added deterministic source validator `scripts/validate_jungle_scene.py` and offline regression suite `scripts/test_local_scene_pipeline.py`.
+- Added provider-free GitHub Actions workflow `.github/workflows/sanskaroot-kids-20s-video.yml`: Ubuntu 24.04, Node 22, pinned GSAP/HyperFrames, one render worker, FFmpeg H.264/yuv420p + AAC, ffprobe, motion/black-frame checks, SHA-256, preview frames and 3-day artifact retention.
+- Removed the former Goose/Gemini/NVIDIA video workflow and standalone Goose bootstrap/inference/tool-call/agent-worker, Groq smoke-test, and Gemini/NVIDIA smoke-test workflow definitions from this feature branch.
+- Audited all 11 remaining workflow definitions on the branch: no Goose, Gemini, NVIDIA, Groq, provider-secret, or provider-endpoint references found.
+- Historical scripts, previous Actions logs, provider credentials/secrets and accounts were preserved. No secret deletion/rotation, provider account action, paid service, or billing change.
+
+#### TEST EVIDENCE
+- Latest PR preflight run: https://github.com/sanskaroot/root-media-cloud/actions/runs/48587546306 — completed SUCCESS.
+- Scene source validation: PASS; committed scene size 7,169 bytes.
+- Offline scene tests: 3/3 PASS (committed source accepted; remote fetch and inline event handler rejected).
+- Workflow guard tests: 4/4 PASS (no provider names/secrets/endpoints/agent invocation; GitHub Actions + HyperFrames + FFmpeg/ffprobe retained).
+- actionlint: PASS.
+- Render job on PR event: SKIPPED by design. No provider API call was made. No MP4 artifact exists yet from this new workflow; runtime rendering/QC remains PENDING.
+
+#### SECURITY & EXECUTION-BOUNDARY EVIDENCE
+- Active render job permissions: `contents: read`; no provider secrets or credentials referenced.
+- No external model API, Goose CLI, MCP agent, provider proxy, automatic publish, or deployment.
+- No workflow_dispatch/render run has been triggered by this implementation.
+- PR #72 remains OPEN / DRAFT / UNMERGED; main branch unchanged by these implementation commits.
+
+#### SHA / STATUS
+- Register-first commit: `956bc5aaad40657bd6cfe025e8dfe30b2c5c2bcf`.
+- Scene source commit: `2a6b3b8b1adf8741aa7c303ddcda76fa8ad62d55`.
+- Validator commit: `dcabdc374bb468250d8a3294bacaa40b5cc78475`.
+- Offline tests commit: `870f866b8d688ec63dfd2602fdb0bc96c34ab933`.
+- Workflow guard tests commit: `4da30f7a4b28901a0bcb27ccc36c8b5402b8e02a`.
+- Provider-free workflow implementation commit: `9dfb24c4d96318aeab81c4c7b63b1a4ff5cdb9ed`; workflow blob SHA: `2c3bd2cc53f448de9bd20eb801a2c4792b2e0ae4`.
+- Retired old workflow commit: `b96282973da9df0b23864c71df4ac82f10e4d4f3`.
+- Retired remaining provider/agent workflows through commits: `3709c76514aeb4874c55e9dcf9fe433ac208589b`, `47b3bddb4b3532bb0645c3e2da33a1d2ba980509`, `aeee0c82f437797e61223a1e90942736a3dc9caa`, `b6d0388dda2ff6c1ddf353adc743469968372c01`, `586a8fe350032338574797c6097b19bc2e07c96b`, `5b8f922cb013ae260aa3e27f27070aae6edab339`, `b7bacf59214ff35240e8bcf8c2b51aef266dc9c9`, `78d24d67c07eb4fb07b07d75f7d0cd103a1ef8ce`.
+- Latest verified PR preflight head: `78d24d67c07eb4fb07b07d75f7d0cd103a1ef8ce`.
+- **STATUS: IMPLEMENTED / OFFLINE TESTS PASS / ACTIONLINT PASS / RENDER NOT RUN / MP4 NOT YET VERIFIED.**
+
+
+### Final source/workflow refinements — 2026-12-10
+- Removed the unused manual topic input; the committed jungle-friends composition is a fixed, reviewable source artifact.
+- Adjusted the closing title pulse so the GSAP timeline completes within the 20-second composition.
+- Final-code PR preflight: run https://github.com/sanskaroot/root-media-cloud/actions/runs/48587986519 — **SUCCESS** on code head `873734f2368f9d968b95e469b09e916810e905ed`.
+- Final-code scene validation PASS; offline tests 3/3 PASS; provider/workflow guards 4/4 PASS; actionlint PASS.
+- Render job SKIPPED because this was a pull-request preflight, not a manual render dispatch. MP4/QC artifact remains NOT GENERATED.
+
+
+## Visual remediation — automatic Jungle Friends render review — 2026-12-10
+
+### REGISTERED BEFORE IMPLEMENTATION
+- Automatic push-triggered run #9 (`48605996958`) completed successfully on merge commit `6e2f722bba3e8c9d6bf458dc065dd84bd21fe3c6`; MP4 and QC artifact were downloaded for inspection.
+- Automated technical QC passed: 20.000s, 1280x720, 24fps, H.264/yuv420p, AAC 48kHz, non-empty MP4, motion detected, no black-frame events.
+- Human frame review found a visual defect not covered by current QC: GSAP x/y transforms applied directly to SVG groups carrying SVG transform="translate(...)" attributes, causing rabbit/lion positions to be overridden and characters to leave the frame.
+- Planned remediation: retain static SVG positioning on outer character groups; move GSAP animation to nested inner groups with no SVG transform attribute. Extend deterministic scene validation to require both animation wrapper groups and add a lightweight static regression test for this transform ownership boundary.
+- Preserve GitHub Actions as the render host; use feature branch → commit → PR → merge → automatic push render. No laptop rendering, provider APIs, paid runners, publishing, or secret changes.
+
+### ACCEPTANCE GATES
+1. Register committed before scene implementation.
+2. Scene source validates and static tests cover nested transform separation.
+3. PR preflight and actionlint pass.
+4. Automatic push render succeeds; final MP4 and QC artifact are retrieved.
+5. Inspect representative frames to confirm rabbit and lion remain fully visible and composition is acceptable; record run ID, artifact, SHA-256 and final status.
+
+
+
 ## FFmpeg built-in effects benchmark — registered and implementation in progress — 2026-12-08
 - Detailed register: `register/FFMPEG_BUILTIN_EFFECTS_BENCHMARK.md`.
 - Register-first commit: `838721ff585e8e355295b4b271909388c8b37c8d` on feature branch `feat/ffmpeg-built-in-effects-benchmark`.
