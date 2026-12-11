@@ -36,6 +36,8 @@ jobs:
       - name: Run Character and Background contract tests when present
         if: ${{ hashFiles('production-library/character-system/validate-character.js', 'production-library/background-system/validate-background.js') != '' }}
         run: |
+          node production-library/character-system/validate-character.js production-library/character-system/fixtures/character-manifest.v1.json production-library/character-background-fixtures/asset-manifest.v1.json
+          node production-library/background-system/validate-background.js production-library/background-system/fixtures/background-manifest.v1.json production-library/character-background-fixtures/asset-manifest.v1.json
           node production-library/character-system/test-character.js
           node production-library/background-system/test-background.js
       - name: Upload source and test evidence
