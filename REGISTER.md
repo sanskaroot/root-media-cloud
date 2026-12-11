@@ -2299,3 +2299,15 @@ Hosted render completes; all QC checks pass; artifact uploads; ffprobe and sampl
 - Corrective plan: bundle the required Noto Sans Devanagari WOFF2 subsets as a workflow-generated capture asset from the pinned `@fontsource/noto-sans-devanagari` package; define explicit `@font-face` declarations pointing to those local WOFF2 files; include the SIL Open Font License 1.1 text in the repository.
 - The font is published under OFL 1.1, which permits embedding and redistribution when the license notice accompanies the font. This license does not remove the need for correct attribution and license inclusion.
 - Do not proceed to final visual acceptance until a new hosted render passes HyperFrames lint and extracted Hindi frames are visually reviewed.
+
+
+### Batch 3 Devanagari font remediation — hosted verification PASS / visual review PASS
+- First font attempt run **48818379319 FAILURE** at HyperFrames lint: system font was installed but not bundled as a captured WOFF2 asset. No render occurred.
+- Corrected implementation pins `@fontsource/noto-sans-devanagari@5.3.2`, copies the 400-weight Devanagari and Latin subsets into `capture/assets/fonts`, defines explicit `@font-face` declarations, and includes the exact upstream SIL OFL 1.1 notice plus source attribution.
+- Hosted run **48819162533 SUCCESS**: component tests, font package install/copy, HyperFrames lint, 10-second render, all media/motion/black-frame/hash QC and artifact upload passed.
+- Artifact ID **16538798461**, size **4,754,785 bytes**, expires 2026-12-14.
+- MP4: 10.0 seconds, 1280×720, 24fps, H.264/yuv420p, 571,719 bytes.
+- QC: **8/8 PASS**; visible motion PASS; black-frame events: none.
+- MP4 SHA-256: `cf04705a1d40e7b9d03f0d8da496721ca14e421d05db3e259f12c6735dbea0db`.
+- Extracted frames 1, 3, 5, 7 and 9 visually inspected: Hindi headline and supporting line now render with correctly shaped Devanagari glyphs; Latin closing caption is legible. Motion is visible across samples.
+- Batch 3 synthetic component pilot remediation acceptance: **PASS**. This does not by itself certify production lesson typography, all Hindi fonts, or all future compositions.
