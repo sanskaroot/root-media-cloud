@@ -2287,3 +2287,13 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - License gate: format is not a license. Future assets require per-item provenance, commercial permission, attribution and redistribution/modification rights review. Pilot contains only original authored geometry.
 - Security/cost boundary: no paid APIs/assets, secrets, private voice/audio, TTS, deployment/publishing, accepted-video changes, RME/Worker or BullRoot.
 - Current implementation branch head recorded after the final PR preparation commit; PR review/merge remains separate and requires explicit user approval.
+
+ 
+## Runtime acceptance extension — REGISTERED BEFORE IMPLEMENTATION — 2026-12-12
+- Extend the original shape-only fixture pilot with a real browser runtime render using official `airbnb/lottie-web` (MIT) pinned to an exact package version and integrity hash.
+- Use a disposable Ubuntu 24.04 hosted runner, one worker, browser-based SVG renderer, and a fixed frame capture at known timestamps; validate rendered SVG nodes/non-empty frame output and compare against known fixture geometry.
+- Do not treat the existing hand-authored SVG reference as runtime evidence. Preserve its explicit reference-only label.
+- No third-party animation asset; original authored JSON only. No external images/fonts/audio, expressions, scripts, paid API, secrets, or production video.
+- Record package version/license, browser version, render logs, frame artifact and SHA-256. No production adoption until visual frame review and user approval.
+- Architecture remains Lottie asset input only; HyperFrames + GSAP own scene composition/timeline, FFmpeg owns final encoding.
+- **REGISTERED FIRST; runtime implementation not yet started.**
