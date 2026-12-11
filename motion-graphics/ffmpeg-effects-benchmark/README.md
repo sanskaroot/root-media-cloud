@@ -22,3 +22,8 @@ The Devanagari sample is diagnostic only. The shaping-option and font selection 
 ## Boundaries
 
 No private assets, voice recordings, secrets, paid APIs, publishing, external storage, laptop rendering, RME/BullRoot changes, or modification of accepted benchmarks. FFmpeg is installed only inside the temporary GitHub-hosted job.
+
+
+## Runner correction — 2026-12-11
+
+The first hosted run confirmed that the selected Ubuntu 24.04 image did not have `ffmpeg` on PATH (exit 127). The workflow now installs the distro `ffmpeg` package in the disposable job and records its package version. This does not install anything on the user's laptop or add a persistent application dependency.
