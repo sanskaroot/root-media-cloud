@@ -1,5 +1,11 @@
 name: GSAP Reusable Components — Batch 3
 on:
+  push:
+    branches:
+      - 'register/gsap-reusable-components-batch3'
+    paths:
+      - 'motion-graphics/gsap-components-batch3/**'
+      - '.github/workflows/gsap-reusable-components-batch3.yml'
   pull_request:
     paths:
       - 'motion-graphics/gsap-components-batch3/**'
