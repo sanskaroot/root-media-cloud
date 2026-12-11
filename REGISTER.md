@@ -2426,3 +2426,14 @@ Implement a deterministic, dependency-free Story Engine that converts a supplied
 
 - Batch 9 first hosted render: run **48841915026 SUCCESS**, lint 0 errors/0 warnings, HyperFrames render and FFmpeg mux PASS, all 9 technical QC checks PASS. MP4 SHA-256 `6fbce9586db5da7a91fa196ca9874efbad3d06e528c220ff44356c36090f2bd4`; artifact ID `16555060170`.
 - Visual inspection found blank exact scene-boundary frames at 5s and 10s because entrance opacity begins at zero. Registered visible-start correction in `register/PRODUCTION_LIBRARY_BATCH9_HYPERFRAMES_FONT_REMEDIATION_20261211.md`; final visual acceptance pending.
+
+## Batch 9 — FINAL VERIFIED RESULT — 2026-12-11
+- Final PR Actions run **48842440920 SUCCESS** on head `f3df59b9edfa9ad30f5bdd58065ba9929014ed51`.
+- Story 13/13, Storyboard 15/15, Integration 20/20, Render Adapter 17/17 PASS.
+- HyperFrames 0.10.18 lint: 0 errors / 0 warnings; render succeeded (15 seconds / 360 frames / 1 worker); FFmpeg final mux succeeded.
+- Noto Sans Devanagari WOFF2 bundled with license; font SHA-256 `1df7e1229a5806e9e116324ff063e7528fc3fac14f89e7217a5d390f8aa06b56`.
+- Final QC **9/9 PASS**: 1280×720, 24fps, H.264/yuv420p, AAC, 15.0s, A/V aligned, visible motion, nonempty file, no black frames.
+- MP4 SHA-256 `1cdae9e062487236f60aae598c8dabd99795293876be36abc4187c12e38e76a6`; 820,131 bytes.
+- Artifact ID `16552229441`; archive 3,897,513 bytes; expires 2026-12-14.
+- Actual frames 1s/5s/10s/14s inspected; Hindi shaping correct and scene-boundary frames visible after opacity remediation.
+- **GREEN: synthetic Batch 9 render benchmark only.** Production lesson content/audio, long-form throughput and full Production Library adoption remain separate acceptance gates. PR #87 is still open/unmerged; no main change.
