@@ -2392,3 +2392,30 @@ Register and brief committed before implementation; local tests and hosted Actio
 - Artifact ID **16538643366**, size **5,386 bytes**, expires 2026-12-14.
 - Synthetic SVG checksum was verified against its exact fixture bytes. Path traversal and checksum mismatch were rejected. Pending/rejected rights could not enable commercial use or redistribution; explicit approved rights passed the positive test.
 - PR #83 remains open/unmerged. No third-party or production assets have been approved by this batch.
+
+
+## Batch 9 — Character and Background Systems v1 (registered before implementation)
+**Status:** REGISTERED — implementation pending.  
+**Branch:** register/character-background-systems-batch9; based on Asset Library Batch 8 head d3efb6c3a89d05eb937b9fbc882f78ea23f36ee2.
+
+### Objective
+Define reusable Character and Background manifests that reference verified Asset Library IDs. This batch establishes identity and environment contracts only; it does not create or animate production art.
+
+### Scope
+- Character v1 schema and validator: stable character ID, display name, visual style, primary character asset ID, optional expression asset IDs, and permitted scene roles.
+- Background v1 schema and validator: stable background ID, display name, environment type, primary background asset ID, ordered layer asset IDs and bounded parallax metadata.
+- Validate all references against Asset Manifest v1; require matching asset roles (character or background).
+- Reject missing/duplicate IDs, invalid asset references, wrong roles, invalid parallax ranges/order, unknown properties and missing provenance.
+- Include small original synthetic SVG character/background fixtures and a manifest with exact checksums.
+- CPU-only tests and GitHub Actions using existing Asset Library CI; no extra renderer or queue.
+
+### Ownership and boundaries
+- Character System owns identity, visual style, approved asset references and expression variants.
+- Background System owns environment identity, layer ordering and background asset references.
+- Asset Library remains source of truth for checksums, provenance and rights.
+- No AI image generation, third-party assets, Lottie/GSAP animation, camera movement, audio/TTS/ASR, captions, FFmpeg render, publishing or real lesson content.
+- No ROOT Media Engine/Windows Worker or BullRoot changes.
+- No paid APIs, credentials, billing, private media or destructive actions.
+
+### Acceptance
+Register and detailed brief before implementation; exact fixture checksums; reference/role validation; local and hosted tests pass. Rights status remains pending unless separately approved.
