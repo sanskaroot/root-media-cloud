@@ -2293,3 +2293,59 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Corrected assertion commit: `4e77837fb6be13e631e1fbe1d5474c001c82081c`.
 - Re-executed local Node 22.16.0 checks after correction: JSON Schema syntax PASS; both JS syntax checks PASS; 4 valid + 9 rejected = **13/13 PASS**.
 - Hosted rerun pending; GitHub App-authored correction commit did not automatically trigger Actions. Do not claim hosted GREEN.
+
+
+## Batch 6 — Story Engine v1 (registered before implementation)
+**Status:** REGISTERED — implementation pending.  
+**Branch:** `register/story-engine-batch6` (based on Batch 5 contract branch; Batch 5 PR #79 remains open and unmerged).
+
+### Objective
+Implement a deterministic, dependency-free Story Engine that converts a supplied structured chapter/script into a validated, ordered story document for the Storyboard Engine. It does not create scenes, visuals, narration audio, captions, or rendered video.
+
+### Scope
+- Define a versioned Story v1 JSON contract with project/story IDs, language, title, chapter order, narration text, and source provenance.
+- Normalize only safe structural whitespace; preserve Hindi Unicode text, matras, punctuation, paragraph boundaries and complete strings.
+- Validate required fields, stable IDs, chapter ordering, non-empty narration, bounded text size, duplicate IDs, and provenance.
+- Provide deterministic CLI validation and machine-readable success/error output.
+- Add fixtures covering Hindi Devanagari, multiple chapters, punctuation, matras, invalid ordering, duplicate IDs, empty narration, oversized text and missing provenance.
+- Add CPU-only GitHub Actions contract tests; one worker, no external services.
+
+### Ownership and boundaries
+- Story Engine owns script/chapter structure and narration text only.
+- Storyboard Engine remains separate and will consume validated Story v1 in a later batch.
+- No TTS, transcription, ASR, audio ingest, visual asset generation, scene rendering, FFmpeg, publishing, private lesson content or voice samples.
+- No changes to ROOT Media Engine/Windows Worker or BullRoot.
+- No paid APIs, new credentials, billing, laptop rendering or destructive operations.
+
+### Acceptance criteria
+1. Register and brief committed before implementation.
+2. Versioned Story v1 schema and validator reject malformed/unsafe documents.
+3. Hindi Unicode text is preserved byte-for-byte through validation/serialization.
+4. Deterministic fixtures cover valid and invalid cases.
+5. Hosted CPU-only Actions run passes and uploads source/test evidence.
+6. Production adoption remains pending until real chapter content is explicitly approved and reviewed.
+
+
+
+### Batch 5 hosted verification correction — 2026-12-11
+- Hosted GitHub Actions run **48787561220 SUCCESS** on the Batch 6 dependent PR head.
+- Job `contract-validation` completed; schema/contract validation and evidence artifact upload both succeeded.
+- This supersedes the earlier "hosted rerun pending" note above. PR #79 remains open and unmerged.
+
+### Batch 6 Story Engine hosted verification — 2026-12-11
+- Hosted GitHub Actions run **48787561338 SUCCESS** for Story Engine v1.
+- Job `story-contracts`: JSON schema/fixture parse, Story Engine contract tests (13/13), and evidence artifact upload succeeded.
+- PR #80 remains open and unmerged. Verification is contract-level only; no production lesson content has been adopted.
+
+### Batch 3 GSAP visual-motion QC — remediation required
+- Hosted run **48785521985 FAILURE**. HyperFrames rendered the 10-second 1280×720, 24fps H.264/yuv420p MP4 successfully; ffprobe, file-size and black-frame checks passed.
+- Only failed assertion: `visible_motion`. The coarse 32×18 sample differences were [1.1997, 2.3333, 0.0017, 3.2205, 4.0156, 0.2778, 0.7535, 0.0156]; current threshold counted fewer than five intervals above 0.8.
+- This indicates the render completed but the current motion-QC threshold is too strict for subtle motion in some sampled intervals; it is not evidence that all motion is absent. No artifact was uploaded because the fail-closed QC step stopped before upload.
+- Batch 3 remains **PARTIAL** until the QC sampling/threshold is corrected and a new hosted render plus frame inspection passes. Do not mark it GREEN based only on code or this diagnosis.
+
+### Batch 7 Storyboard Engine v1 — IMPLEMENTED / LOCAL PASS / HOSTED PENDING
+- Detailed brief: `register/STORYBOARD_ENGINE_BATCH7.md`.
+- Added Storyboard v1 schema, deterministic scene planner, source chapter/paragraph references, duration bounds, 500-scene/3,600-second limits, Hindi heading preservation and source immutability.
+- Added 15 deterministic tests covering ordering, exact Hindi heading preservation, immutable source, missing/duplicate references, duplicate chapter IDs, malformed source, scene/runtime limits and deterministic output.
+- Local Node contract execution: **15/15 PASS**; syntax checks PASS.
+- Hosted Actions verification pending; no production adoption claim.
