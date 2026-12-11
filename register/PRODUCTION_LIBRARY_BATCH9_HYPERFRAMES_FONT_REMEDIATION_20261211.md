@@ -30,3 +30,9 @@ Synthetic-only. GitHub-hosted Ubuntu 24.04, one worker. No paid APIs, credential
 - Latest hosted run **48841240958** showed the updated 16-case adapter suite at 15/16. The Hindi preservation assertion looked only at scene 0, while the target matra/conjunct sentence is in scene 1 after the storyboard planner splits each narration paragraph into its own scene.
 - Production source and manifest validation are not implicated. Correct the assertion to inspect scene 1 and retain exact Devanagari preservation checks; do not weaken the implementation.
 - Then rerun all hosted gates. Status remains PARTIAL until actual MP4/QC/frame inspection passes.
+
+## Root timeline registry correction — 2026-12-11
+- Hosted run **48841487595** passed all contracts (Story 13/13, Storyboard 15/15, Integration 20/20, Render Adapter 16/16), packaged Noto Sans Devanagari WOFF2 and then failed lint with one error: `missing_timeline_registry` in `index.html`.
+- External scene compositions already register their own GSAP timelines. The root composition must also initialize `window.__timelines` and register its root timeline.
+- Keep the fix in the generated root HTML; rerun lint and continue render/FFmpeg/QC.
+- Status remains PARTIAL until MP4, technical QC and representative-frame review pass.
