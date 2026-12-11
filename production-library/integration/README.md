@@ -20,3 +20,6 @@ node production-library/integration/test-integration.js
 - Asset provenance, license, commercial-use, redistribution and SHA-256 are mandatory.
 
 This manifest is a contract output only. It does not execute HyperFrames or FFmpeg and does not claim an MP4 was rendered.
+
+
+The workflow runs on feature-branch pushes and pull-request changes; hosted execution is required before any runtime status is reported.
