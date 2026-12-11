@@ -52,7 +52,7 @@ function validateTypography(doc){
     if(!["Deva","Latn","Mixed","Other"].includes(b.script))fail(label+": invalid script");
     const actual=detectScript(b.text);
     if(actual!==b.script)fail(label+": declared script does not match text content");
-    const font=fonts.get(b.font_id);if(!font)fail(label+": unknown font reference");
+    const font=fonts.get(b.font_id);if(!font)fail(label+": unknown font reference");if(font.rights_review_status==="rejected")fail(label+": rejected font cannot be referenced");
     const needed=b.script==="Mixed"?["Deva","Latn"]:[b.script];
     if(!needed.every(s=>font.script_coverage.includes(s)))fail(label+": font does not cover declared script");
     if(!WEIGHTS.includes(b.weight)||!font.weights.includes(b.weight))fail(label+": unsupported font weight");
