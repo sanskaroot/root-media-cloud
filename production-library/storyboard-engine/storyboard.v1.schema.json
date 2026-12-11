@@ -8,7 +8,7 @@
   "properties": {
     "schema_version": { "const": "1.0.0" },
     "kind": { "const": "storyboard" },
-    "storyboard_id": { "$ref": "#/$defs/id" },
+    "storyboard_id": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{2,66}$" },
     "story_id": { "$ref": "#/$defs/id" },
     "total_duration_seconds": { "type": "integer", "minimum": 1, "maximum": 3600 },
     "scenes": {
