@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "asset_manifest",
+  "manifest_id": "synthetic-assets",
+  "assets": [
+    {
+      "asset_id": "synthetic-circle",
+      "role": "illustration",
+      "media_type": "image/svg+xml",
+      "sha256": "39fc267705769892f77d8c72b53e0bcb9f370aa7b7369eee490dc6ca6cdf7903",
+      "source_kind": "generated_fixture",
+      "source_reference": "original synthetic contract-test geometry",
+      "asset_path": "synthetic-circle.svg",
+      "license_id": "internal-synthetic-fixture",
+      "attribution": "Original synthetic fixture for ROOT Media Cloud contract tests",
+      "commercial_use": false,
+      "redistribution_allowed": false,
+      "rights_review_status": "pending"
+    }
+  ]
+}
