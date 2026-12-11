@@ -31,14 +31,50 @@ function planStoryboard(story) {
   }
   const total = scenes.reduce((sum, scene) => sum + scene.duration_seconds, 0);
   assert(total <= MAX_RUNTIME, "storyboard exceeds maximum total runtime");
-  return {
+  const storyboard = {
     schema_version: "1.0.0",
     kind: "storyboard",
-    storyboard_id: "storyboard-" + story.story_id,
+    storyboard_id: "sb-" + story.story_id,
     story_id: story.story_id,
     total_duration_seconds: total,
     scenes
   };
+  validateStoryboard(storyboard, story);
+  return storyboard;
+}
+
+function validateStoryboard(board, story) {
+  validateStory(story);
+  assert(board && typeof board === "object" && !Array.isArray(board), "storyboard must be an object");
+  assert(board.schema_version === "1.0.0" && board.kind === "storyboard", "unsupported storyboard contract");
+  assert(board.story_id === story.story_id, "storyboard story_id does not match source story");
+  assert(typeof board.storyboard_id === "string" && /^([a-z][a-z0-9_-]{2,66})$/.test(board.storyboard_id), "invalid storyboard_id");
+  assert(Array.isArray(board.scenes) && board.scenes.length > 0 && board.scenes.length <= MAX_SCENES, "invalid storyboard scene count");
+  const chapterMap = new Map(story.chapters.map(chapter => [chapter.chapter_id, chapter]));
+  const seenIds = new Set(), seenRefs = new Set();
+  let total = 0;
+  for (let i=0; i<board.scenes.length; i++) {
+    const scene = board.scenes[i];
+    assert(scene && typeof scene === "object", "scene must be an object");
+    assert(typeof scene.scene_id === "string" && /^[a-z][a-z0-9_-]{2,63}$/.test(scene.scene_id), "invalid scene_id");
+    assert(!seenIds.has(scene.scene_id), "duplicate scene_id");
+    seenIds.add(scene.scene_id);
+    assert(scene.sequence === i + 1, "scene sequence must be contiguous");
+    const chapter = chapterMap.get(scene.chapter_id);
+    assert(chapter, "scene references unknown chapter");
+    assert(Number.isInteger(scene.narration_paragraph_index) && scene.narration_paragraph_index >= 0 && scene.narration_paragraph_index < chapter.narration.length, "scene references unknown narration paragraph");
+    const refKey = scene.chapter_id + ":" + scene.narration_paragraph_index;
+    assert(!seenRefs.has(refKey), "duplicate narration reference");
+    seenRefs.add(refKey);
+    assert(Number.isInteger(scene.duration_seconds) && scene.duration_seconds >= 5 && scene.duration_seconds <= 20, "invalid scene duration");
+    assert(["chapter_opening","concept_explanation"].includes(scene.visual_intent), "invalid visual intent");
+    assert(Array.isArray(scene.on_screen_text) && scene.on_screen_text.length <= 1 && scene.on_screen_text.every(x => typeof x === "string" && x.length > 0 && x.length <= 160), "invalid on-screen text");
+    total += scene.duration_seconds;
+  }
+  const expectedRefs = story.chapters.reduce((sum, chapter) => sum + chapter.narration.length, 0);
+  assert(seenRefs.size === expectedRefs, "storyboard must reference every narration paragraph exactly once");
+  assert(total <= MAX_RUNTIME && board.total_duration_seconds === total, "storyboard total runtime mismatch or limit exceeded");
+  return { valid: true, scene_count: board.scenes.length, total_duration_seconds: total };
 }
 function main(argv) {
   const input = argv[2], output = argv[3];
@@ -53,4 +89,4 @@ if (require.main === module) {
   try { main(process.argv); }
   catch (error) { process.stderr.write(JSON.stringify({ valid: false, error: error.message }) + "\n"); process.exitCode = 1; }
 }
-module.exports = { planStoryboard, estimateDuration, MAX_SCENES, MAX_RUNTIME };
+module.exports = { planStoryboard, validateStoryboard, estimateDuration, MAX_SCENES, MAX_RUNTIME };
