@@ -43,3 +43,15 @@ Synthetic-only. GitHub-hosted Ubuntu 24.04, one worker. No paid APIs, credential
 - Visual inspection of actual frames confirmed correct Hindi shaping and scene content at 1s, 6s, 11s and 14s. Frames sampled exactly at scene starts 5s and 10s are blank because the entering scene's GSAP fromTo sets autoAlpha=0 on its first frame.
 - Remediation: start scene entrance at visible opacity (0.85) while retaining the small vertical movement and fade-in to 1.0; keep outgoing fade and clip ownership unchanged. Add a regression assertion for nonzero initial opacity and inspect exact boundary frames at 5s and 10s after rerender.
 - Acceptance remains pending until new MP4/QC and exact boundary-frame inspection pass.
+
+## FINAL VERIFIED RESULT — 2026-12-11
+- Final hosted PR run **48842440920 SUCCESS** on head `f3df59b9edfa9ad30f5bdd58065ba9929014ed51`.
+- Story **13/13**, Storyboard **15/15**, Batch 8 Integration **20/20**, Render Adapter **17/17** PASS.
+- HyperFrames 0.10.18 lint: **0 errors / 0 warnings**.
+- Noto Sans Devanagari WOFF2 packaged with license; font SHA-256: `1df7e1229a5806e9e116324ff063e7528fc3fac14f89e7217a5d390f8aa06b56`.
+- HyperFrames render: 15.0s, 360 frames, one worker; FFmpeg final MP4 generated.
+- QC: **9/9 PASS** — 1280×720, 24fps, H.264/yuv420p, AAC, duration 15.0s, A/V alignment, visible motion, non-empty output, zero black-frame events.
+- MP4 SHA-256: `1cdae9e062487236f60aae598c8dabd99795293876be36abc4187c12e38e76a6`; file size 820,131 bytes.
+- Artifact ID `16552229441`, ZIP size 3,897,513 bytes; retention until 2026-12-14.
+- Visual review of actual frames at 1s, 5s, 10s and 14s confirms all three scenes remain visible at exact boundaries and Hindi glyphs/matras/conjuncts are correctly rendered.
+- **STATUS: GREEN for the synthetic Batch 9 render benchmark only.** This does not certify production lesson visuals/audio or long-form rendering. PR #87 remains open/unmerged pending dependency-chain review and explicit main-merge approval.
