@@ -52,3 +52,13 @@ Record IMPLEMENTED / REUSED / INTEGRATED, tests, Actions evidence, fixture hash,
 - Hosted Actions run 48786473305: SUCCESS on Ubuntu 24.04 / Node 22.19.0. Fixture validator PASS (1280×720, 24fps, 10s, two shape layers); contract tests 10/10 PASS; SHA-256 capture and evidence artifact upload PASS. Fixture SHA-256: `7b40e4866f9bfdb46107337d05e38c2651bb8ad64fb9df043b10d63206cc2b80`; preview SHA-256: `a25a484dca695a6688e442930769ef0cb69dccc074ccbc4a7c3b16617fbebef4`; artifact ID 16523258806, ZIP SHA-256 `9ec1af2df1ad823271535c079eb951b9ad1f380a92fab922953e9c1e26e0b80c`, expires 2026-12-14. Run: https://github.com/sanskaroot/root-media-cloud/actions/runs/48786473305. Actual Lottie player rendering, HyperFrames runtime integration and visual review remain pending; no production adoption claim.
 - Security/license: original in-repository geometry only; empty assets array; no external fonts/images/audio/scripts/expressions, no downloaded asset, no paid API, secrets or private production media.
 - Status: **PARTIAL** until hosted workflow and actual Lottie runtime compatibility are independently verified.
+
+ 
+## Runtime acceptance extension — REGISTERED BEFORE IMPLEMENTATION — 2026-12-12
+- Extend the original shape-only fixture pilot with a real browser runtime render using official `airbnb/lottie-web` (MIT) pinned to an exact package version and integrity hash.
+- Use a disposable Ubuntu 24.04 hosted runner, one worker, browser-based SVG renderer, and a fixed frame capture at known timestamps; validate rendered SVG nodes/non-empty frame output and compare against known fixture geometry.
+- Do not treat the existing hand-authored SVG reference as runtime evidence. Preserve its explicit reference-only label.
+- No third-party animation asset; original authored JSON only. No external images/fonts/audio, expressions, scripts, paid API, secrets, or production video.
+- Record package version/license, browser version, render logs, frame artifact and SHA-256. No production adoption until visual frame review and user approval.
+- Architecture remains Lottie asset input only; HyperFrames + GSAP own scene composition/timeline, FFmpeg owns final encoding.
+- **REGISTERED FIRST; runtime implementation not yet started.**
