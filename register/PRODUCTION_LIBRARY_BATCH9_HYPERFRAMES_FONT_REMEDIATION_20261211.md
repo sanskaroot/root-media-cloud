@@ -25,3 +25,8 @@ No render acceptance until hosted MP4 exists, QC passes, and actual representati
 
 ## Boundaries
 Synthetic-only. GitHub-hosted Ubuntu 24.04, one worker. No paid APIs, credentials, private lesson assets, Suraj voice, TTS, publishing, deployment, RME/Windows Worker or BullRoot. No main merge.
+
+## Additional fixture assertion correction — 2026-12-11
+- Latest hosted run **48841240958** showed the updated 16-case adapter suite at 15/16. The Hindi preservation assertion looked only at scene 0, while the target matra/conjunct sentence is in scene 1 after the storyboard planner splits each narration paragraph into its own scene.
+- Production source and manifest validation are not implicated. Correct the assertion to inspect scene 1 and retain exact Devanagari preservation checks; do not weaken the implementation.
+- Then rerun all hosted gates. Status remains PARTIAL until actual MP4/QC/frame inspection passes.
