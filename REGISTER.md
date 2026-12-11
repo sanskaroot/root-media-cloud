@@ -2252,3 +2252,12 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - **Not verified:** real Hindi speech inference/accuracy, word alignment against actual speech, pronunciation/matra recognition quality, and model-weight license/provenance. Requires a rights-cleared Hindi WAV fixture and explicit model selection/license review.
 - PR [#76](https://github.com/sanskaroot/root-media-cloud/pull/76) remains OPEN / UNMERGED.
 - Status: **IMPLEMENTATION + CPU BUILD + CONTRACT TESTS VERIFIED PASS; REAL-ASR ACCEPTANCE PARTIAL/PENDING.**
+
+ 
+## Real Hindi ASR acceptance — REGISTERED / INPUT BLOCKED — 2026-12-12
+- CPU build and deterministic parser/serializer tests are already hosted-PASS; do not duplicate model downloads or claim speech quality from synthetic tones/silence.
+- A real inference acceptance requires a short rights-cleared Hindi speech WAV, a manually verified Devanagari reference transcript, and explicit approval to process that audio in a disposable GitHub-hosted runner.
+- Before inference, pin a multilingual model artifact to an immutable revision and SHA-256; review the upstream model-card/license and record its size. Do not download the 488 MB small model or any other weights until the user approves the hosted download/runtime cost and audio fixture.
+- On approval: CPU only, one worker/thread, Hindi forced language, word timestamps; compare WER/CER plus word-boundary timing tolerance against the human transcript, record wall time/peak RAM/model size/output hash, and delete/expire only the temporary test artifact under its retention policy.
+- No private Suraj Voice file in CI unless specifically supplied and authorized; no TTS, publishing, or production captions.
+- **BLOCKER:** no rights-cleared Hindi WAV/reference transcript is currently supplied or approved. Existing parser/build work remains PASS; real Hindi ASR acceptance cannot honestly be marked complete.
