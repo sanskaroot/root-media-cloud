@@ -2261,3 +2261,17 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Hosted HyperFrames lint/render, ffprobe/QC, frame inspection, black-frame scan and MP4 SHA-256 remain **PENDING**. The available GitHub connection has no workflow-dispatch action, and subsequent app-authored commits did not yield a new Actions run.
 - Status: **PARTIAL** — implementation integrated on main; production/render acceptance not yet verified. Do not report GREEN.
 - Security boundary unchanged: synthetic assets, one hosted worker, no paid APIs, private audio, TTS, secrets, publishing, RME/Worker or BullRoot changes.
+
+
+## Batch 5 — Production Library engine contracts — REGISTERED FIRST — 2026-12-11
+- Scope: ROOT MEDIA CLOUD / Sanskaroot Production House only; no RME/Windows Worker or BullRoot.
+- Feature branch: `feat/production-library-engine-contracts-batch5`; based on current main.
+- Objective: establish explicit contracts and ownership for the Production Library engines before implementation, preventing duplicate renderers, queues, asset stores or timeline owners.
+- Engine domains: Story, Storyboard, Character, Background, Animation, Camera, Typography, Caption, Transition, Audio, 3D Shot, Final Render (FFmpeg), QC, Asset Library and Orchestration.
+- Shared contracts: versioned project/scene/asset/job schemas; stable IDs; typed references; deterministic input manifests; provenance/license metadata; explicit human-approval gates; status/evidence outputs.
+- Ownership: HyperFrames scene composition; GSAP motion/timeline within HyperFrames; optional Lottie vector assets only; Blender selected 3D shots only after separate benchmark; FFmpeg final render; QC produces evidence, never silently modifies accepted outputs.
+- No duplicate worker/queue/daemon; no auto-publish; no new TTS engine; Suraj Voice WAV remains external input only.
+- Implementation planned: architecture README, versioned JSON Schema contracts and contract validator/tests; no production rendering engine or orchestration runtime in this batch.
+- Constraints: GitHub-hosted CPU checks only; no paid APIs/assets, new credentials, private audio, laptop-heavy work, publishing or accepted-video replacement.
+- Acceptance: schema validity, deterministic contract tests, ownership conflict checks, security/provenance boundary checks and Actions evidence where available. No GREEN without tests.
+- Register-first status: **REGISTERED; implementation not started.**
