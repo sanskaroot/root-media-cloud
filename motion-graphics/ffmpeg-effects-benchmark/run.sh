@@ -8,6 +8,7 @@ mkdir -p "$OUT_DIR/frames"
 cd "$ROOT_DIR"
 
 ffmpeg -version > "$OUT_DIR/ffmpeg-version.txt" 2>&1
+dpkg-query -W -f='${Version}\\n' ffmpeg > "$OUT_DIR/ffmpeg-package-version.txt"
 ffprobe -version > "$OUT_DIR/ffprobe-version.txt" 2>&1
 ffmpeg -buildconf > "$OUT_DIR/ffmpeg-buildconf.txt" 2>&1
 ffmpeg -filters > "$OUT_DIR/ffmpeg-filters.txt" 2>&1

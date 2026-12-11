@@ -15,7 +15,7 @@ Evaluate FFmpeg's existing built-in effects as reusable finishing/compositing to
 - GitHub-hosted `ubuntu-24.04`; push to the dedicated feature branch only; one job/worker.
 - 10.6-second target, 1280×720, 24 fps; synthetic `testsrc2` inputs only; no user recordings, story assets, copyrighted media, or external services.
 - Exercise `zoompan` camera movement, two `xfade` transitions, `drawtext` titles including a Devanagari shaping/font diagnostic, and a separate `overlay` layer.
-- Reuse runner-provided FFmpeg/FFprobe; do not install or upgrade FFmpeg. Install only the Noto font package on the disposable runner if needed for the Hindi diagnostic.
+- The first real run proved that the ubuntu-24.04 image did not contain FFmpeg (render script exited 127). Install Ubuntu's repository `ffmpeg` package only inside the disposable GitHub-hosted runner; do not install on the laptop or add a persistent repository dependency. Install Noto fonts on the disposable runner only if needed for the Hindi diagnostic.
 - Record exact FFmpeg/FFprobe versions, complete build configuration/license flags, available filter capabilities, drawtext shaping-option availability, font family/path, exact render command, wall time, output bytes, ffprobe JSON, black-frame scan, three sampled frame hashes, MP4 SHA-256 and QC JSON.
 - Preserve the MP4, representative PNG frames, command/build logs and reports in a three-day Actions artifact. No artifact cleanup/deletion is part of this task.
 

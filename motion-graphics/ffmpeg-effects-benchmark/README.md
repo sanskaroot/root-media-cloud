@@ -11,7 +11,7 @@ Synthetic-only test of the FFmpeg executable already present on a GitHub-hosted 
 
 ## Run
 
-Open **Actions → FFmpeg Built-in Effects Benchmark → Run workflow** on this feature branch. The workflow is manual-only, uses one Ubuntu 24.04 job and retains the MP4, preview frames, ffprobe JSON, black-frame log, FFmpeg/FFprobe versions, build configuration, drawtext help, license output, render command, hashes and QC report for three days.
+A push to the dedicated feature branch triggers one Ubuntu 24.04 job. The hosted image did not contain FFmpeg during the first run, so the workflow installs Ubuntu's `ffmpeg` package on the disposable runner only (no laptop or persistent environment change). It retains the MP4, preview frames, ffprobe JSON, black-frame log, FFmpeg/FFprobe versions, build configuration, drawtext help, license output, render command, hashes and QC report for three days.
 
 ## Expected output
 
@@ -21,4 +21,4 @@ The Devanagari sample is diagnostic only. The shaping-option and font selection 
 
 ## Boundaries
 
-No private assets, voice recordings, secrets, paid APIs, publishing, external storage, laptop rendering, RME/BullRoot changes, or modification of accepted benchmarks.
+No private assets, voice recordings, secrets, paid APIs, publishing, external storage, laptop rendering, RME/BullRoot changes, or modification of accepted benchmarks. FFmpeg is installed only inside the temporary GitHub-hosted job.
