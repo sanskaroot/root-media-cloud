@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROOT Motion Components — Synthetic Demo</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#20170f}
+#root{width:1280px;height:720px;position:relative;overflow:hidden;background:linear-gradient(145deg,#3b281d,#9a592e 58%,#e0a65d);color:#fff2d5;font-family:Arial,sans-serif}
+#svg-root{width:1280px;height:720px;display:block}
+#camera-inner{transform-box:fill-box;transform-origin:center}
+#headline{font-size:68px;font-weight:800;fill:#fff2d5}
+#copy{font-size:28px;fill:#ffe0a8}
+.card{fill:#6c4228;stroke:#f5c06a;stroke-width:5}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="root" data-start="0" data-width="1280" data-height="720" data-duration="10">
+<svg id="svg-root" viewBox="0 0 1280 720" role="img" aria-label="Synthetic Hindi motion component demonstration">
+<defs><linearGradient id="floor" x2="0" y2="1"><stop stop-color="#c27c3e"/><stop offset="1" stop-color="#57351f"/></linearGradient></defs>
+<rect width="1280" height="720" fill="transparent"/>
+<circle cx="1030" cy="150" r="88" fill="#ffd98d"/>
+<path d="M0 520 Q300 410 640 520T1280 500V720H0Z" fill="url(#floor)"/>
+<g id="camera-inner">
+<text id="headline" x="110" y="220">कहानी की नई शुरुआत</text>
+<text id="copy" x="115" y="285">हर दृश्य में गति, हर शब्द स्पष्ट</text>
+<g id="cards">
+<rect class="card" x="140" y="390" width="210" height="130" rx="24"/>
+<rect class="card" x="390" y="390" width="210" height="130" rx="24"/>
+<rect class="card" x="640" y="390" width="210" height="130" rx="24"/>
+</g>
+</g>
+<text id="end" x="920" y="610" font-size="34" font-weight="700" fill="#fff2d5">SANSKAROOT • CLOUD</text>
+</svg>
+<script src="./gsap-components.js"></script>
+<script src="./node_modules/gsap/dist/gsap.min.js"></script>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({paused:true});
+const motion = window.RootMotion;
+motion.addHindiSafeTextReveal(tl, "#headline", {at:0.2,duration:0.9});
+motion.addHindiSafeTextReveal(tl, "#copy", {at:1.0,duration:0.7});
+motion.addStaggerEntrance(tl, ["#cards rect:nth-child(1)","#cards rect:nth-child(2)","#cards rect:nth-child(3)"], {at:2.0,stagger:0.25});
+motion.addCameraMove(tl, "#camera-inner", "#svg-root", {at:4.0,x:-35,y:-12,scale:1.08,duration:2.2});
+motion.addSceneTransition(tl, "#end", {type:"fade",at:7.4,duration:0.8});
+if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  motion.applyReducedMotion(tl, true);
+}
+window.__timelines.root = tl;
+</script>
+</div>
+</body>
+</html>
