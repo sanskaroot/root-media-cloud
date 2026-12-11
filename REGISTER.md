@@ -2421,3 +2421,5 @@ Implement a deterministic, dependency-free Story Engine that converts a supplied
 - Status: **REGISTERED — implementation pending.**
 
 - Additional hosted evidence: run **48841240958** passed Story 13/13, Storyboard 15/15 and Integration 20/20; Render Adapter 15/16 because the Hindi preservation assertion checked scene 0 instead of scene 1, where the expected paragraph is planned. Registered the test-fixture correction in `register/PRODUCTION_LIBRARY_BATCH9_HYPERFRAMES_FONT_REMEDIATION_20261211.md`; implementation fix pending.
+
+- Hosted run **48841487595**: Story 13/13, Storyboard 15/15, Integration 20/20, Render Adapter 16/16 PASS; Hindi WOFF2 bundled and licensed. HyperFrames lint then found one blocking issue: root composition missing `window.__timelines` registration. Remediation registered in `register/PRODUCTION_LIBRARY_BATCH9_HYPERFRAMES_FONT_REMEDIATION_20261211.md`; fix pending.
