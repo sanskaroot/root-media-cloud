@@ -48,3 +48,14 @@ Evaluate FFmpeg's existing built-in effects as reusable finishing/compositing to
 ## Reconciliation note — 2026-12-11
 
 The original PR #18 branch was 101 commits behind current main and marked dirty. This implementation is ported onto a fresh feature branch from current main; no force merge or history rewrite was used. The benchmark workflow is configured to run only on pushes to this exact branch so the hosted render can be evidenced without requiring a manual-dispatch connector action.
+
+
+## Implementation result — 2026-12-11
+
+- First real run exposed missing FFmpeg on the Ubuntu 24.04 runner (exit 127); workflow corrected to install Ubuntu's FFmpeg package in the disposable job only.
+- Successful Actions run: https://github.com/sanskaroot/root-media-cloud/actions/runs/48689195287.
+- QC: **9/9 PASS** — 10.625s, 1280×720, 24fps, H.264/yuv420p, zero black-frame events, three distinct sample frames, non-empty MP4, font files present.
+- FFmpeg/FFprobe: 6.1.1-3ubuntu5. Drawtext reports text_shaping available.
+- Sample frames at 1s/5s/9s were visually inspected; Hindi diagnostic appears correctly shaped/readable in the first sample. This does not equal full video or production adoption approval.
+- Artifact ID: 16476096201; size 10,383,258 bytes; MP4 SHA-256: 2d76bf35bb7c00510a8b491bfd2c3f741457a054cee79ac618e3cc3a2b8940a6.
+- **Status: TECHNICAL PASS / SAMPLE VISUAL CHECK PASS / PRODUCTION ADOPTION PENDING.**

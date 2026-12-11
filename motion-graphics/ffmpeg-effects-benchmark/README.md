@@ -1,6 +1,6 @@
 # FFmpeg Built-in Effects Benchmark
 
-Synthetic-only test of the FFmpeg executable already present on a GitHub-hosted runner. It does not install or upgrade FFmpeg and does not replace HyperFrames as the default scene-authoring lane.
+Synthetic-only test using FFmpeg installed from Ubuntu's package repository inside the disposable GitHub-hosted runner. It does not install FFmpeg on the user's laptop or replace HyperFrames as the default scene-authoring lane.
 
 ## Effects covered
 
@@ -27,3 +27,8 @@ No private assets, voice recordings, secrets, paid APIs, publishing, external st
 ## Runner correction — 2026-12-11
 
 The first hosted run confirmed that the selected Ubuntu 24.04 image did not have `ffmpeg` on PATH (exit 127). The workflow now installs the distro `ffmpeg` package in the disposable job and records its package version. This does not install anything on the user's laptop or add a persistent application dependency.
+
+
+## Verified result
+
+Actions run #48689195287 completed successfully. QC passed 9/9 checks. Artifact ID 16476096201 contains the MP4, three sampled frames, probe/build/license/font reports, logs and hashes. The Hindi sample appears correctly shaped in the inspected 1-second frame; production adoption remains pending.
