@@ -2398,3 +2398,13 @@ Implement a deterministic, dependency-free Story Engine that converts a supplied
 - Exclusions: private JAIIB material, Suraj Voice WAV, TTS, model downloads, paid APIs/assets, new credentials, auto-publishing, external storage, laptop rendering, and accepted-video mutation.
 - Acceptance: register and detailed brief first; deterministic adapter tests; hosted HyperFrames render + FFmpeg final output; ffprobe/QC and artifact upload; inspect actual rendered frames. If any gate fails, report PARTIAL and fix before proceeding.
 - Registration status: **REGISTERED — implementation not started.** No merge without explicit user approval.
+
+
+## Batch 9 — Render gate remediation — REGISTERED FIRST — 2026-12-11
+- Evidence: hosted push run 48826001691 and PR run 48826016540 failed at Render Adapter test 4/14; Story 13/13, Storyboard 15/15 and Integration 20/20 passed.
+- Root cause: the hostile-text security test mutated the manifest but did not recompute its integrity digest. The production SHA-256 validator correctly failed closed; render and FFmpeg steps were skipped.
+- Detailed remediation brief: `register/PRODUCTION_LIBRARY_RENDER_GATE_REMEDIATION_20261211.md`.
+- Planned fix: recompute the fixture digest after controlled text mutation; preserve strict production SHA verification and assert hostile text is escaped.
+- Acceptance: adapter 14/14; all upstream contract suites remain green; hosted HyperFrames lint/render; FFmpeg mux; ffprobe/A-V/motion/black-frame QC; MP4 artifact and SHA-256; representative-frame visual inspection.
+- Boundaries: synthetic-only, GitHub-hosted single worker, no paid APIs, credentials, private lesson assets, voice/TTS, publishing, deployment, RME/Windows Worker or BullRoot. No main merge.
+- Status: **REGISTERED — implementation pending.**
