@@ -47,4 +47,4 @@ for (const c of calls) {
     assert.ok(c[3].duration >= 0.05 && c[3].duration <= 4, "duration must be bounded");
   }
 }
-console.log("GSAP component contract tests: 10 assertions passed");
+console.log("GSAP component contract tests: PASS (bounds, ownership, transitions, reduced motion)");
