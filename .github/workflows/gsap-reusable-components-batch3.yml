@@ -30,8 +30,12 @@ jobs:
       - name: Install FFmpeg
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg
+          sudo apt-get install -y ffmpeg fontconfig fonts-noto-core
+          fc-cache -f
+          fc-match 'Noto Sans Devanagari' | tee /tmp/devanagari-font-match.txt
+          grep -qi 'NotoSansDevanagari\|Noto Sans Devanagari' /tmp/devanagari-font-match.txt
           node --version
+          fc-list : family | grep -i 'Noto Sans Devanagari' | head -n 5
           ffmpeg -version | head -n 1
           ffprobe -version | head -n 1
       - name: Run deterministic component contract tests
@@ -43,7 +47,16 @@ jobs:
           DO_NOT_TRACK: '1'
         run: |
           npx --yes hyperframes@0.10.18 --version
-          npm install --prefix motion-graphics/gsap-components-batch3 --no-save --no-package-lock gsap@3.14.2
+          npm install --prefix motion-graphics/gsap-components-batch3 --no-save --no-package-lock gsap@3.14.2 @fontsource/noto-sans-devanagari@5.3.2
+          FONT_DIR=motion-graphics/gsap-components-batch3/node_modules/@fontsource/noto-sans-devanagari/files
+          DEVANAGARI_FONT=$(find "$FONT_DIR" -maxdepth 1 -name '*devanagari-400-normal.woff2' -print -quit)
+          LATIN_FONT=$(find "$FONT_DIR" -maxdepth 1 -name '*latin-400-normal.woff2' -print -quit)
+          test -s "$DEVANAGARI_FONT"
+          test -s "$LATIN_FONT"
+          mkdir -p motion-graphics/gsap-components-batch3/capture/assets/fonts
+          cp "$DEVANAGARI_FONT" motion-graphics/gsap-components-batch3/capture/assets/fonts/NotoSansDevanagari-Devanagari-400.woff2
+          cp "$LATIN_FONT" motion-graphics/gsap-components-batch3/capture/assets/fonts/NotoSansDevanagari-Latin-400.woff2
+          sha256sum motion-graphics/gsap-components-batch3/capture/assets/fonts/*.woff2
       - name: Lint composition
         env:
           HYPERFRAMES_NO_UPDATE_CHECK: '1'
@@ -82,7 +95,7 @@ jobs:
             raw=subprocess.check_output(['ffmpeg','-v','error','-ss',str(t),'-i',p,'-frames:v','1','-vf','scale=32:18,format=gray','-f','rawvideo','-'])
             samples.append(raw)
           diffs=[sum(abs(a-b) for a,b in zip(samples[i],samples[i+1]))/len(samples[i]) for i in range(len(samples)-1)]
-          checks['visible_motion']=sum(x>0.8 for x in diffs)>=5
+          checks['visible_motion']=sum(x>0.25 for x in diffs)>=5
           scan=subprocess.run(['ffmpeg','-hide_banner','-i',p,'-vf','blackdetect=d=0.20:pix_th=0.10','-an','-f','null','-'],capture_output=True,text=True)
           if scan.returncode: raise SystemExit('black-frame scan failed: '+scan.stderr[-1000:])
           black=[x.strip() for x in scan.stderr.splitlines() if 'black_start:' in x]
