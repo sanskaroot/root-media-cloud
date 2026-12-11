@@ -1,6 +1,6 @@
 # Batch 4 — Lottie Animation Asset Library Compatibility Pilot
 
-**Status:** REGISTERED FIRST; implementation pending.  
+**Status:** IMPLEMENTED; local contract verification PASS; hosted workflow pending.  
 **Repository:** `sanskaroot/root-media-cloud`  
 **Branch:** `feat/lottie-asset-library-batch4`  
 **Scope:** ROOT MEDIA CLOUD / Sanskaroot Production House only.
@@ -39,3 +39,16 @@ No paid assets/APIs, new credentials, new TTS, private scripts/audio, publishing
 
 ## Reporting
 Record IMPLEMENTED / REUSED / INTEGRATED, tests, Actions evidence, fixture hash, license/security review, commit SHA and blockers. Code-only is not GREEN.
+
+
+## Implementation record — 2026-12-11
+- Added original vector-only fixture: `motion-graphics/lottie-asset-library-batch4/original-shape-pilot.json` (two shape layers; 1280×720; 24 fps; 10 seconds; no external assets).
+- Added `validate-lottie.js`: strict pilot subset checks dimensions, frame rate, duration, layer bounds/IDs, shape-only layers, supported primitives, no external assets/references and no expressions.
+- Added `test-lottie.js`: 10 acceptance/rejection cases.
+- Added `reference-preview.svg`, explicitly labelled as a static reference preview and not a Lottie render.
+- Added CPU-only GitHub Actions workflow on Ubuntu 24.04, Node 22.19.0, no package installs/network dependencies, one worker; artifact retention 3 days.
+- Reused existing HyperFrames/GSAP architecture conceptually; no Lottie runtime dependency was installed or introduced.
+- Local verification using Node 22.16.0: validator source syntax PASS, test source syntax PASS, fixture contract PASS, **10/10 rejection/acceptance tests PASS**.
+- Hosted Actions evidence, actual Lottie player rendering, visual frame review and commercial integration remain pending. No production adoption claim.
+- Security/license: original in-repository geometry only; empty assets array; no external fonts/images/audio/scripts/expressions, no downloaded asset, no paid API, secrets or private production media.
+- Status: **PARTIAL** until hosted workflow and actual Lottie runtime compatibility are independently verified.
