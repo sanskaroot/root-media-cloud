@@ -2236,3 +2236,17 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Preserved existing HyperFrames pilot and jungle-intro files.
 - Security boundary: synthetic assets only; no private voice/media, TTS, secrets, paid APIs, deployment or publishing. One hosted runner; no laptop rendering.
 - Evidence gate remains pending: Actions result, artifact inspection, ffprobe, frame review, black-frame scan and MP4 SHA-256 must pass before GREEN.
+
+
+## Batch 3 — Reusable GSAP components (2026-12-11)
+**Status:** IMPLEMENTED — first hosted test exposed a syntax defect; correction committed; rerun pending.
+- Branch: `register/gsap-reusable-components-batch3`.
+- Reused existing GSAP 3.14.2 and HyperFrames 0.10.18; no parallel renderer or new runtime dependency.
+- Added Hindi-safe whole-node reveal, bounded stagger, nested SVG camera movement, fade/slide transitions and reduced-motion fallback.
+- Added synthetic 10-second 1280×720 composition, deterministic Node contract tests and scoped GitHub Actions validation.
+- Preserved existing HyperFrames pilot and jungle-intro files.
+- Security boundary: synthetic assets only; no private voice/media, TTS, secrets, paid APIs, deployment or publishing. One hosted runner; no laptop rendering.
+- First Actions run: `48725759942` failed at Node contract-test parsing because four camera assertions contained literal `\\n` text instead of line breaks; render/QC steps were skipped.
+- Corrective test commit: `50055e26b993a5b457aed25dd147d5095d9c585f`; split assertions into valid separate JavaScript lines.
+- Next evidence gate: rerun Actions, inspect artifact, ffprobe/QC, representative frames, black-frame scan and MP4 SHA-256. Do not report GREEN until these pass.
+- PR #77 remains open and unmerged; no merge without explicit approval.
