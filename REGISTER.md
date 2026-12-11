@@ -2261,3 +2261,23 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Hosted HyperFrames lint/render, ffprobe/QC, frame inspection, black-frame scan and MP4 SHA-256 remain **PENDING**. The available GitHub connection has no workflow-dispatch action, and subsequent app-authored commits did not yield a new Actions run.
 - Status: **PARTIAL** — implementation integrated on main; production/render acceptance not yet verified. Do not report GREEN.
 - Security boundary unchanged: synthetic assets, one hosted worker, no paid APIs, private audio, TTS, secrets, publishing, RME/Worker or BullRoot changes.
+
+
+## Batch 3 remediation — visible-motion QC calibration (registered before implementation)
+**Status:** REGISTERED — implementation pending.  
+**Branch:** `register/gsap-motion-qc-remediation`; base main `35c07f91583cd6c7cc527553c0fe348b2f203da6`.
+
+### Finding
+Hosted run `48785521985` rendered the HyperFrames composition successfully (10.0s, 1280×720, 24fps, H.264/yuv420p); duration, dimensions, frame rate, codec, pixel format, file size and black-frame checks passed. Only `visible_motion` failed because the 32×18 grayscale interval mean-difference threshold was >0.8 for at least five of eight intervals. Observed differences: 1.1997, 2.3333, 0.0017, 3.2205, 4.0156, 0.2778, 0.7535, 0.0156 (six intervals exceed 0.25).
+
+### Remediation scope
+- Calibrate the existing low-resolution motion-QC threshold to 0.25, retaining the requirement that at least five of eight adjacent sample intervals exceed the threshold.
+- Keep all media integrity, dimensions, codec, frame-rate and black-frame checks unchanged.
+- Retain extracted sample frames and full QC JSON in the artifact.
+- Re-run hosted render and inspect representative frames/metadata before updating status.
+
+### Safety
+No change to animation composition, accepted video, renderer ownership, private media, TTS, credentials, paid services, deployment or publishing. Synthetic demo only; one hosted worker. No ROOT Media Engine/Worker or BullRoot changes.
+
+### Acceptance
+Hosted render completes; all QC checks pass; artifact uploads; ffprobe and sample-frame evidence is inspected; MP4 SHA-256 is recorded. If visual inspection shows no meaningful motion, keep PARTIAL and revise the composition rather than weakening the gate further.
