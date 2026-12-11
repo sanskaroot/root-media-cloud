@@ -2383,3 +2383,12 @@ Implement a provenance-first asset registry manifest and validator for reusable 
 
 ### Acceptance
 Register and brief committed before implementation; local tests and hosted Actions pass; no asset is marked commercially usable without explicit rights approval. Production adoption requires per-asset rights review.
+
+
+### Batch 8 Asset Library Registry hosted verification — 2026-12-11
+- GitHub Actions run **48819414214 SUCCESS** on PR #83.
+- Manifest JSON/schema syntax and exact fixture SHA-256 verification passed.
+- Rights/provenance contract suite **16/16 PASS**; source/test evidence artifact upload passed.
+- Artifact ID **16538643366**, size **5,386 bytes**, expires 2026-12-14.
+- Synthetic SVG checksum was verified against its exact fixture bytes. Path traversal and checksum mismatch were rejected. Pending/rejected rights could not enable commercial use or redistribution; explicit approved rights passed the positive test.
+- PR #83 remains open/unmerged. No third-party or production assets have been approved by this batch.
