@@ -2281,3 +2281,14 @@ No change to animation composition, accepted video, renderer ownership, private 
 
 ### Acceptance
 Hosted render completes; all QC checks pass; artifact uploads; ffprobe and sample-frame evidence is inspected; MP4 SHA-256 is recorded. If visual inspection shows no meaningful motion, keep PARTIAL and revise the composition rather than weakening the gate further.
+
+
+### Batch 3 visual review — Devanagari font defect discovered (registered before remediation)
+- Motion-QC remediation run **48817894871 SUCCESS**: render, ffprobe checks, visible-motion check, black-frame scan and artifact upload all passed.
+- Artifact ID **16538533646**; archive size 3,575,281 bytes; expires 2026-12-14.
+- MP4: 10.0 seconds, 1280×720, 24fps, H.264/yuv420p, 707,746 bytes.
+- MP4 SHA-256: `0466c1073b63e56a2249ecfd253ec664c737ba31179578de480757fde52a7019`.
+- QC: 8/8 checks PASS; no black-frame events; visible motion passed with the evidence-calibrated 0.25 threshold.
+- Visual inspection of extracted frames 1, 3, 5, 7 and 9 found Hindi Devanagari glyphs rendered as missing-glyph boxes because the composition uses generic Arial and the Ubuntu runner did not provide the required Devanagari font.
+- Therefore Batch 3 remains **PARTIAL**, not GREEN. The motion/render checks pass, but Hindi typography visual acceptance fails.
+- New remediation registered: install and verify Noto Sans Devanagari on the hosted runner, set explicit Devanagari-capable font fallback in the SVG composition, rerender, and visually inspect representative frames. No threshold weakening beyond the measured 0.25 calibration.
