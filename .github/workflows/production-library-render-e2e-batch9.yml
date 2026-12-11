@@ -43,7 +43,7 @@ jobs:
       - name: Install runner media tools and Devanagari font
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-noto-core fontconfig
+          sudo apt-get install -y ffmpeg fonts-noto-core fontconfig woff2
           node --version
           ffmpeg -version | head -n 1
           ffprobe -version | head -n 1
@@ -63,6 +63,19 @@ jobs:
           node production-library/integration/build-manifest.js production-library/story-engine/fixtures/valid-hindi-story.json /tmp/batch9/storyboard.json production-library/integration/fixtures/execution.v1.json /tmp/batch9/manifest.json
           node production-library/render-adapter/manifest-to-hyperframes.js /tmp/batch9/manifest.json /tmp/batch9/hyperframes-project
           npm install --prefix /tmp/batch9/hyperframes-project --no-save --no-package-lock gsap@3.14.2
+      - name: Package licensed Devanagari font for HyperFrames capture
+        shell: bash
+        run: |
+          set -euo pipefail
+          font_file="$(fc-match -f '%{file}\\n' "Noto Sans Devanagari" | head -n 1)"
+          test -s "$font_file"
+          font_dir="/tmp/batch9/hyperframes-project/capture/assets/fonts"
+          mkdir -p "$font_dir"
+          cp "$font_file" "$font_dir/NotoSansDevanagari-Regular.ttf"
+          woff2_compress "$font_dir/NotoSansDevanagari-Regular.ttf"
+          test -s "$font_dir/NotoSansDevanagari-Regular.woff2"
+          cp /usr/share/doc/fonts-noto-core/copyright "$font_dir/Noto-Fonts-LICENSE.txt"
+          sha256sum "$font_dir/NotoSansDevanagari-Regular.woff2" | tee /tmp/batch9/font-sha256.txt
       - name: Install pinned HyperFrames and lint
         env:
           HYPERFRAMES_NO_UPDATE_CHECK: "1"
