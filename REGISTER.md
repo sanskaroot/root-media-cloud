@@ -2226,3 +2226,13 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Test plan: synthetic 8–12s 1280×720/24fps composition, deterministic timeline/transform/text/fallback tests, hosted HyperFrames lint/render, ffprobe, motion/black-frame checks, representative-frame review and MP4 SHA-256.
 - Boundaries: GitHub Actions only; one worker; synthetic/original assets; no new renderer/dependency, paid API, credentials, TTS, private audio, deployment, publishing, accepted-video modification, RME/Windows Worker or BullRoot changes.
 - Status: **REGISTERED ONLY — IMPLEMENTATION NOT STARTED.** No GREEN claim until hosted render and visual evidence pass; no merge to main without approval.
+
+\n## Batch 3 — Reusable GSAP components (2026-12-11)
+**Status:** IMPLEMENTED — runtime verification pending; PR review pending.
+- Branch: `register/gsap-reusable-components-batch3`.
+- Reused existing GSAP 3.14.2 and HyperFrames 0.10.18; no parallel renderer or new runtime dependency.
+- Added Hindi-safe whole-node reveal, bounded stagger, nested SVG camera movement, fade/slide transitions and reduced-motion fallback.
+- Added synthetic 10-second 1280×720 composition, deterministic Node contract tests and scoped GitHub Actions validation.
+- Preserved existing HyperFrames pilot and jungle-intro files.
+- Security boundary: synthetic assets only; no private voice/media, TTS, secrets, paid APIs, deployment or publishing. One hosted runner; no laptop rendering.
+- Evidence gate remains pending: Actions result, artifact inspection, ffprobe, frame review, black-frame scan and MP4 SHA-256 must pass before GREEN.
