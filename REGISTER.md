@@ -2286,3 +2286,10 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Local Node 22.16.0 execution: JSON Schema syntax PASS; validator/test JS syntax PASS; 4 valid + 9 invalid cases PASS (13/13). One test expectation was corrected to match the validator's required-field error message.
 - Hosted CI evidence remains pending; no GREEN claim.
 - No paid APIs/assets, private media, secrets, auto-publishing, accepted-video mutation, ROOT Media Engine/Worker or BullRoot changes.
+
+
+### Batch 5 CI correction
+- Initial hosted run 48786783758 failed at one test expectation: validator returned `missing license`, while the test expected `provenance/license`.
+- Corrected assertion commit: `4e77837fb6be13e631e1fbe1d5474c001c82081c`.
+- Re-executed local Node 22.16.0 checks after correction: JSON Schema syntax PASS; both JS syntax checks PASS; 4 valid + 9 rejected = **13/13 PASS**.
+- Hosted rerun pending; GitHub App-authored correction commit did not automatically trigger Actions. Do not claim hosted GREEN.
