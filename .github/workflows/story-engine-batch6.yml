@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "production-library/story-engine/**"
+      - "production-library/storyboard-engine/**"
       - ".github/workflows/story-engine-batch6.yml"
       - "register/STORY_ENGINE_BATCH6.md"
       - "REGISTER.md"
@@ -33,6 +34,13 @@ jobs:
           node production-library/story-engine/validate-story.js production-library/story-engine/fixtures/valid-hindi-story.json
       - name: Run deterministic contract tests
         run: node production-library/story-engine/test-story.js
+      - name: Run Storyboard Engine tests when present
+        if: ${{ hashFiles('production-library/storyboard-engine/plan-storyboard.js') != '' }}
+        run: |
+          node -e "const fs=require('node:fs'); JSON.parse(fs.readFileSync('production-library/storyboard-engine/storyboard.v1.schema.json','utf8')); JSON.parse(fs.readFileSync('production-library/storyboard-engine/fixtures/valid-hindi-storyboard.json','utf8')); console.log('Storyboard schema and fixture JSON PASS')"
+          node production-library/storyboard-engine/test-storyboard.js
+          node production-library/storyboard-engine/plan-storyboard.js production-library/storyboard-engine/fixtures/valid-hindi-storyboard.json /tmp/storyboard-output.json
+          node -e "const x=JSON.parse(require('node:fs').readFileSync('/tmp/storyboard-output.json','utf8')); if(x.kind!=='storyboard'||x.scenes.length!==3) process.exit(1); console.log('Storyboard generation PASS')"
       - name: Upload source and test evidence
         uses: actions/upload-artifact@v4
         with:
