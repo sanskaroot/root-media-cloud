@@ -1,6 +1,6 @@
 import importlib.util, json, tempfile, unittest
 from pathlib import Path
-spec=importlib.util.spec_from_file_location("word_timing",Path(__file__).parents[1]/"transcription"/"word_timing.py")
+spec=importlib.util.spec_from_file_location("word_timing",Path(__file__).parents[2]/"transcription"/"word_timing.py")
 m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 
 class WordTimingTests(unittest.TestCase):
