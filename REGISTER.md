@@ -2357,3 +2357,38 @@ Implement a deterministic, dependency-free Story Engine that converts a supplied
 - Dependent Story Engine run **48817148445 SUCCESS** (13/13 tests); Batch 5 contract workflow **48817148566 SUCCESS**.
 - Storyboard output maps every narration paragraph to one scene, references chapter/paragraph IDs, preserves Hindi chapter headings, and leaves the source Story unchanged.
 - PR #81 remains open/unmerged; production visual/render adoption is not implied.
+
+## Batch 8 — Asset Library Registry v1 (registered before implementation)
+**Status:** REGISTERED — implementation pending.  
+**Branch:** `register/asset-library-batch8`; based on Storyboard Engine Batch 7 head `9fc839a2eaa350b67d78a773e80ad448fadac54b`.
+
+### Objective
+Implement a provenance-first asset registry manifest and validator for reusable production assets. This batch records metadata and rights decisions; it does not generate or render assets.
+
+### Scope
+- Versioned Asset Manifest v1 JSON Schema.
+- Asset records with stable ID, role, media type, SHA-256, source kind/reference, license identifier, attribution, commercial-use and redistribution flags, and rights-review status.
+- Reject duplicate IDs, malformed checksums, missing provenance/license, invalid role/type, and any commercial/redistribution permission unless rights status is explicitly approved.
+- Provide deterministic CLI validation and machine-readable report.
+- Include one tiny original synthetic SVG fixture with a checksum computed from its exact bytes.
+- Tests cover valid fixture, duplicate IDs, invalid SHA, missing source/license, unreviewed commercial rights, unreviewed redistribution, rejected rights, invalid media/role and unknown fields.
+- CPU-only GitHub Actions; one worker; no dependency install.
+
+### Ownership and boundaries
+- Asset Library owns metadata, stable references, checksums, provenance, license/rights review status.
+- Character/Background systems consume asset references but are not implemented in this batch.
+- No third-party assets are downloaded or bundled. No private audio, lesson media, fonts or customer data.
+- No image generation, animation, TTS/ASR, audio processing, rendering, publishing, paid APIs, credentials, or external storage.
+- No ROOT Media Engine/Windows Worker or BullRoot changes.
+
+### Acceptance
+Register and brief committed before implementation; local tests and hosted Actions pass; no asset is marked commercially usable without explicit rights approval. Production adoption requires per-asset rights review.
+
+
+### Batch 8 Asset Library Registry hosted verification — 2026-12-11
+- GitHub Actions run **48819414214 SUCCESS** on PR #83.
+- Manifest JSON/schema syntax and exact fixture SHA-256 verification passed.
+- Rights/provenance contract suite **16/16 PASS**; source/test evidence artifact upload passed.
+- Artifact ID **16538643366**, size **5,386 bytes**, expires 2026-12-14.
+- Synthetic SVG checksum was verified against its exact fixture bytes. Path traversal and checksum mismatch were rejected. Pending/rejected rights could not enable commercial use or redistribution; explicit approved rights passed the positive test.
+- PR #83 remains open/unmerged. No third-party or production assets have been approved by this batch.
