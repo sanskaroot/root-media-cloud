@@ -2419,3 +2419,5 @@ Implement a deterministic, dependency-free Story Engine that converts a supplied
 - No render GREEN until MP4/QC/artifact/frame review passes.
 - Boundaries: synthetic-only, one hosted worker, no paid APIs, credentials, private media, TTS, publishing, deployment, RME/Worker or BullRoot. No main merge.
 - Status: **REGISTERED — implementation pending.**
+
+- Additional hosted evidence: run **48841240958** passed Story 13/13, Storyboard 15/15 and Integration 20/20; Render Adapter 15/16 because the Hindi preservation assertion checked scene 0 instead of scene 1, where the expected paragraph is planned. Registered the test-fixture correction in `register/PRODUCTION_LIBRARY_BATCH9_HYPERFRAMES_FONT_REMEDIATION_20261211.md`; implementation fix pending.
