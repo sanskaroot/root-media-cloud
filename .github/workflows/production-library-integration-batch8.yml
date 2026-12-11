@@ -55,7 +55,7 @@ jobs:
       - name: Capture checksums and upload evidence
         if: always()
         run: |
-          sha256sum /tmp/storyboard.v1.json /tmp/render-manifest.v1.json > /tmp/batch8-sha256.txt 2>/dev/null || true
+          if [ -f /tmp/storyboard.v1.json ] && [ -f /tmp/render-manifest.v1.json ]; then\n            sha256sum /tmp/storyboard.v1.json /tmp/render-manifest.v1.json > /tmp/batch8-sha256.txt\n          else\n            echo 'Manifest generation incomplete; inspect prior job step.' > /tmp/batch8-sha256.txt\n          fi
           node --version > /tmp/batch8-node-version.txt
       - name: Upload integration evidence
         if: always()
