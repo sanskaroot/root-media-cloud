@@ -16,7 +16,7 @@ instance.addEventListener("DOMLoaded", () => { instance.goToAndStop(120, true); 
  const browser = await chromium.launch({headless:true,args:["--no-sandbox"]});
  try {
   const page = await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1});
-  await page.setContent(html,{waitUntil:"load"});
+  const htmlPath = path.join(out,"runtime-harness.html");\n  fs.writeFileSync(htmlPath,html);\n  await page.goto("file://"+htmlPath,{waitUntil:"load"});
   await page.waitForFunction(() => window.__renderReady === true, {timeout:15000});
   const info = await page.locator("#stage svg").evaluate(svg => ({width:svg.getAttribute("width"),height:svg.getAttribute("height"),nodes:svg.querySelectorAll("*").length}));
   if (!info.width || !info.height || info.nodes < 5) throw new Error("Lottie SVG renderer produced no meaningful vector DOM: "+JSON.stringify(info));
