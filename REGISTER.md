@@ -2437,3 +2437,15 @@ Implement a deterministic, dependency-free Story Engine that converts a supplied
 - Artifact ID `16552229441`; archive 3,897,513 bytes; expires 2026-12-14.
 - Actual frames 1s/5s/10s/14s inspected; Hindi shaping correct and scene-boundary frames visible after opacity remediation.
 - **GREEN: synthetic Batch 9 render benchmark only.** Production lesson content/audio, long-form throughput and full Production Library adoption remain separate acceptance gates. PR #87 is still open/unmerged; no main change.
+
+
+## Batch 9 — Render gate remediation closure — 2026-12-11 (latest branch-head rerun)
+- Remediation register: `register/PRODUCTION_LIBRARY_RENDER_GATE_REMEDIATION_20261211.md` — CLOSED with evidence.
+- Latest hosted push run **48842940995 SUCCESS** on branch head `166cbc45f7cc40446a491f1ca32255fa101e6844`.
+- Contract suites: Story 13/13, Storyboard 15/15, Integration 20/20, Render Adapter 17/17 PASS.
+- HyperFrames 0.10.18 lint 0 errors/0 warnings; 15s / 360-frame render completed; FFmpeg final mux completed.
+- QC 9/9 PASS: 1280×720, 24fps, H.264/yuv420p, AAC, 15.000s, A/V aligned, visible motion, nonempty output, no black frames.
+- Representative frames at 1s, 5s, 10s and 14s inspected; Hindi shaping and scene-boundary visibility PASS.
+- MP4 SHA-256 `1cdae9e062487236f60aae598c8dabd99795293876be36abc4187c12e38e76a6`; 820,131 bytes.
+- Latest artifact ID `16552324932`, archive digest `sha256:c60925a6de326924f291093e128fea23d70bbfba66ce4bdeb09fb8dfb704c155`, 3,897,513 bytes.
+- **GREEN: Batch 9 synthetic technical render benchmark only.** PR #87 remains OPEN / UNMERGED. No main merge. Production content/audio, long-form throughput and full Production Library adoption remain separate acceptance gates.
