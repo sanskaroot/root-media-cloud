@@ -2349,3 +2349,30 @@ Implement a deterministic, dependency-free Story Engine that converts a supplied
 - Added 15 deterministic tests covering ordering, exact Hindi heading preservation, immutable source, missing/duplicate references, duplicate chapter IDs, malformed source, scene/runtime limits and deterministic output.
 - Local Node contract execution: **15/15 PASS**; syntax checks PASS.
 - Hosted Actions verification pending; no production adoption claim.
+
+
+## Batch 8 — Asset Library Registry v1 (registered before implementation)
+**Status:** REGISTERED — implementation pending.  
+**Branch:** `register/asset-library-batch8`; based on Storyboard Engine Batch 7 head `9fc839a2eaa350b67d78a773e80ad448fadac54b`.
+
+### Objective
+Implement a provenance-first asset registry manifest and validator for reusable production assets. This batch records metadata and rights decisions; it does not generate or render assets.
+
+### Scope
+- Versioned Asset Manifest v1 JSON Schema.
+- Asset records with stable ID, role, media type, SHA-256, source kind/reference, license identifier, attribution, commercial-use and redistribution flags, and rights-review status.
+- Reject duplicate IDs, malformed checksums, missing provenance/license, invalid role/type, and any commercial/redistribution permission unless rights status is explicitly approved.
+- Provide deterministic CLI validation and machine-readable report.
+- Include one tiny original synthetic SVG fixture with a checksum computed from its exact bytes.
+- Tests cover valid fixture, duplicate IDs, invalid SHA, missing source/license, unreviewed commercial rights, unreviewed redistribution, rejected rights, invalid media/role and unknown fields.
+- CPU-only GitHub Actions; one worker; no dependency install.
+
+### Ownership and boundaries
+- Asset Library owns metadata, stable references, checksums, provenance, license/rights review status.
+- Character/Background systems consume asset references but are not implemented in this batch.
+- No third-party assets are downloaded or bundled. No private audio, lesson media, fonts or customer data.
+- No image generation, animation, TTS/ASR, audio processing, rendering, publishing, paid APIs, credentials, or external storage.
+- No ROOT Media Engine/Windows Worker or BullRoot changes.
+
+### Acceptance
+Register and brief committed before implementation; local tests and hosted Actions pass; no asset is marked commercially usable without explicit rights approval. Production adoption requires per-asset rights review.
