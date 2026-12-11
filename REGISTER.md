@@ -2216,3 +2216,70 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 3. PR preflight and actionlint pass.
 4. Automatic push render succeeds; final MP4 and QC artifact are retrieved.
 5. Inspect representative frames to confirm rabbit and lion remain fully visible and composition is acceptable; record run ID, artifact, SHA-256 and final status.
+
+
+## Blueprint Completion Program — registered 2026-12-11
+
+**Status:** REGISTERED — staged implementation program; not complete yet.  
+**User direction:** Complete the existing ROOT Media Cloud / ROOT Media Engine Production Blueprint promptly; prioritize finishing the registered production capabilities before adding unrelated tools.  
+**Base:** `61f6960faf294dec841b8856e119e82d197cae36` on `main`; feature branch: `program/production-blueprint-completion`.  
+**Program register:** `register/BLUEPRINT_COMPLETION_PROGRAM.md`.
+
+### Repository audit snapshot (read-only; 2026-12-11)
+- Default branch head at registration: `61f6960faf294dec841b8856e119e82d197cae36`.
+- Open PR #18, FFmpeg built-in effects benchmark: implementation exists on `feat/ffmpeg-built-in-effects-benchmark`; runtime remains unverified. Reuse this work; do not duplicate it.
+- Open PR #57, Script Schema v1 registration: preserve and reconcile as an independent registered task; do not overwrite or silently close it.
+- Goose-related remnants remain in the current default-branch tree under `.github/goose/`, `.github/scripts/*goose*`, `.github/scripts/groq_credential_proxy.py`, and `docs/goose-worker-pilot/`. These are historical source/configuration, not evidence of an active Goose workflow. They are small text files; no deletion is authorized by this program. A later cleanup proposal must distinguish active references from historical records and preserve Git history.
+- The current default branch contains the provider-free 20-second Jungle Friends workflow and its source; latest visual review accepted it as a useful test prototype, not as production-quality proof.
+- The production blueprint already defines the HyperFrames + GSAP + FFmpeg backbone, selected-shot Blender lane, speech-recognition feasibility, Lottie, Manim, Asset Ledger, Production Library and end-to-end automation. These are not all implemented merely because they are documented.
+
+### Ordered execution plan and gates
+1. **Reconcile existing work:** inspect PR #18 and #57, branch heads, workflow definitions and artifacts; preserve both. Run the existing FFmpeg benchmark from its feature branch only after confirming workflow safety and its manual trigger; record actual artifact and visual evidence.
+2. **Production contracts:** reconcile the already-registered Production Brief schema PR #56 merge and PR #57 Script Schema v1. Validate schema examples and connect the approved brief → script → storyboard data contracts. No LLM or paid provider is implied.
+3. **GSAP/HyperFrames reusable motion:** create a small original character-motion component set (idle, blink, look, anticipation, action, settle, camera move, kinetic text); pin/reuse current dependencies; demonstrate continuity in a rendered scene.
+4. **Hindi typography and speech lane:** reuse the verified Devanagari font evidence; separately test whisper.cpp and model licensing/accuracy with synthetic or explicitly authorized audio. Captions remain optional and are not auto-burned.
+5. **Audio lane:** document and test authorized narration, original ambience/effects, loudness/peak checks, A/V sync and mux; no private voice samples in this public repository.
+6. **Asset Ledger and template catalog:** track provenance, license, checksum, version, attribution, permitted use and review status for original characters, backgrounds, props, fonts and templates.
+7. **Specialist lanes:** test Lottie only for licensed small vector assets; test Manim only against a concrete finance/JAIIB storyboard; Blender remains shot-specific. Motion Canvas is contingency; Remotion remains excluded pending separate licensing/business review and explicit approval.
+8. **End-to-end pilot:** brief → script → storyboard → asset resolution → HyperFrames scenes → authorized audio → FFmpeg encode → technical QC → sampled-frame and human review → short-retention artifact. No auto-publish.
+9. **Production acceptance:** two distinct user-reviewed pilot videos, reproducible commands/workflows, machine QC, visual/audio review, SHA-256, and security/cost evidence.
+
+### Mandatory boundaries
+- One bounded stage at a time; feature branch + PR; register before each implementation stage.
+- GitHub Actions remains the video render host; no heavy rendering or model inference on the user's laptop.
+- Free-first; no paid APIs, paid runners, external storage, new credentials, billing changes or subscriptions without explicit approval.
+- Do not call Gemini, NVIDIA, Groq or Goose in the active production path. Their credentials/accounts are not to be deleted or rotated as part of this task.
+- No secrets or private/proprietary media in this public repository; no auto-publishing.
+- Preserve finished videos, accepted benchmarks, historical runs and source history. No destructive cleanup.
+- Do not modify the separate private `root-media-engine` or BullRoot repositories under this public-cloud task.
+- No feature is GREEN based only on code or mock tests. Runtime artifact, QC and required visual/audio review are separate gates.
+
+### Result section (leave pending until evidence)
+- REGISTER: this program entry and `register/BLUEPRINT_COMPLETION_PROGRAM.md` committed before implementation.
+- IMPLEMENTED / INTEGRATED / REUSED: PENDING.
+- TEST EVIDENCE: PENDING.
+- SECURITY & EXECUTION-BOUNDARY EVIDENCE: PENDING.
+- SHA / PR: PENDING.
+- BLOCKERS: Existing PR #18 runtime/merge state and PR #57 registered schema task require reconciliation; program completion requires multiple independently verified stages.
+- **Overall status: PARTIAL / REGISTERED — NOT COMPLETE.**
+
+
+## Master blueprint batch expansion — registered 2026-12-11
+- Detailed batch register: `register/BLUEPRINT_COMPLETION_PROGRAM.md`, section 7.
+- Scope explicitly covers Sanskaroot Production House / Production Library (public cloud repo) and a separately governed ROOT Media Engine Windows Worker audit/implementation stream (private repo; no private-repo changes are made by this PR).
+- Registered batches B0–B12: baseline/capability map; FFmpeg effects; whisper.cpp Hindi + word timing; Windows Worker Hindi typography and A/V sync; reusable GSAP/HyperFrames; Lottie + Asset Ledger; Production Library construction; Manim/Blender/alternatives; advanced editing and visual storytelling; audio/subtitles; Shorts; QC/automation; two-pilot acceptance.
+- Reference reuse matrix recorded for Reelwright, Orkas VideoStudio, VibeFrame, Claude Motion and YouTube/Social Content Skills. These are patterns to audit, not bulk installs.
+- First target for Windows Worker is JAIIB Hindi slide typography and narration synchronization. Existing Worker/queue/daemon and TTS must be reused; no duplicate worker, queue, daemon or new TTS.
+- Current B1 gate: PR #18 is open with head `1519d551b6cc7c95dbdf4ba42371b6c5d35d05b6`, old base `8842c5bd9a253d6d041075be9062164bbe15e08c`, GitHub reports `mergeable=false`; its manual workflow has no verified runtime artifact. Reconcile safely before merge; no force merge. Connected GitHub actions expose no workflow-dispatch operation, so do not claim a benchmark run until an authorized dispatch and artifact review exist.
+- Register-first commit for this expansion: `eb8e6a0b483350f3fca33660a59c0654e07c69d0`.
+- Overall status remains **PARTIAL / REGISTERED**; implementation and runtime evidence are pending.
+
+
+## Scope correction — 2026-12-11 (authoritative)
+- The complete Sanskaroot Production House / Production Library blueprint belongs **only to `sanskaroot/root-media-cloud`**.
+- ROOT Media Engine / Windows Worker is explicitly OUT OF SCOPE. No Worker audit, register, code, branch dependency or integration belongs in this program.
+- Canonical correction and exact batch sequence: `register/BLUEPRINT_COMPLETION_PROGRAM.md`, section 8.
+- Keep the cloud-only sequence: FFmpeg effects benchmark → whisper.cpp Hindi/word timing → reusable GSAP/HyperFrames → Lottie test → Production Library construction → Manim educational test → optional Motion Canvas/Remotion review → end-to-end automation and two-pilot acceptance.
+- The previous separate RME documentation branch/PR was created due to my scope misunderstanding; it is not part of the Production House plan and must not be treated as project work.
+- This entry supersedes all earlier wording in this register that described the Windows Worker as a co-equal workstream.
+- Correction commit: `3646414fe2eeb9f1f41981437e423b0f35e5b15b`.
