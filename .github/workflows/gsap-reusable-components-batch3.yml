@@ -30,7 +30,9 @@ jobs:
       - name: Install FFmpeg
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg
+          sudo apt-get install -y ffmpeg fontconfig fonts-noto-core
+          fc-match -f "%{family}\\n" "Noto Sans Devanagari" | grep -qi "Noto Sans Devanagari"
+          fc-match "Noto Sans Devanagari"
           node --version
           ffmpeg -version | head -n 1
           ffprobe -version | head -n 1
