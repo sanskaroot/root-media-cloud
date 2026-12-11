@@ -147,3 +147,18 @@ For each: inspect license, dependencies, security, overlap and resource cost; ex
 - PR #18 workflow is manual `workflow_dispatch`, with `contents: read`, Ubuntu 24.04, runner FFmpeg reuse, one benchmark job and 3-day artifact retention. Its Actions render has not been verified.
 - The connected GitHub action set has no workflow-dispatch operation. Do not claim the benchmark ran or invent an artifact. After a safe merge, dispatch must be performed through an authorized GitHub Actions UI/API route; then capture actual run/artifact and QC.
 - Current B1 status: **PARTIAL / IMPLEMENTATION EXISTS / MERGE BLOCKED BY STALE BASE / RUNTIME NOT VERIFIED**.
+
+
+## 8. Scope clarification — canonical Production House blueprint (2026-12-11)
+
+The user's complete blueprint in this conversation applies **only to this repository, `sanskaroot/root-media-cloud`**, which is the Sanskaroot Production House / Production Library.
+
+- The Windows Worker / ROOT Media Engine is OUT OF SCOPE. Do not audit it, register it here, change it, or make this cloud program depend on it.
+- This repository alone owns the Production House capabilities: reusable story/script/storyboard/scene planning; characters, backgrounds and assets; HyperFrames + GSAP motion; camera and typography; FFmpeg effects/rendering; whisper.cpp feasibility and Hindi transcription/word timing; captions; audio synchronization; transitions; Blender shot lane; Manim educational lane; Lottie asset lane; Shorts/reframing; QC; cloud automation; artifact delivery and human approval.
+- The eight Windows Worker enhancements and R17 references are not a separate project to mix into this plan. Any applicable ideas can be evaluated as design patterns only if they directly improve this cloud Production House; do not create Worker tasks or dependencies.
+- Existing cloud production work already registered in this repository remains valid, including the FFmpeg benchmark, script/brief/scene schemas, HyperFrames video workflow and reusable Production Library roadmap.
+- Correct execution sequence: (1) reconcile and complete FFmpeg effects benchmark PR #18; (2) whisper.cpp Hindi + word timing test; (3) reusable GSAP/HyperFrames components; (4) Lottie isolated licensed asset test; (5) build the Production Library; (6) Manim finance/JAIIB test; (7) review Motion Canvas and Remotion only as optional alternatives; (8) end-to-end automation and two-pilot acceptance.
+- Batches must remain cloud-repository feature branches and PRs. No laptop rendering, no Windows Worker involvement, no duplicate infrastructure, no paid API or runner without approval, no auto-publishing, and no overwriting accepted artifacts.
+- The previous cross-repository Windows Worker batch register was a scope error and is superseded by this clarification. Do not treat that separate RME documentation branch/PR as part of this Production House blueprint.
+
+**Canonical scope: ROOT MEDIA CLOUD ONLY.**
