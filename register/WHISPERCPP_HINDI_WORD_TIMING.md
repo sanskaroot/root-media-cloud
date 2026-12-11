@@ -17,3 +17,12 @@ Upstream repository license: MIT. Model weights are separate artifacts; this bat
 - CI compiles the pinned CPU CLI and checks supported flags.
 - **Not yet verified:** Hindi speech recognition quality, actual model inference, word alignment accuracy, matra/pronunciation accuracy, and performance on Suraj Voice WAV. No licensed Hindi speech fixture is currently registered; silence/tone must never be presented as a Hindi ASR test.
 - Production use remains gated on a user-provided/approved rights-cleared Hindi WAV and a separately verified multilingual model.
+
+ 
+## Real Hindi ASR acceptance — REGISTERED / INPUT BLOCKED — 2026-12-12
+- CPU build and deterministic parser/serializer tests are already hosted-PASS; do not duplicate model downloads or claim speech quality from synthetic tones/silence.
+- A real inference acceptance requires a short rights-cleared Hindi speech WAV, a manually verified Devanagari reference transcript, and explicit approval to process that audio in a disposable GitHub-hosted runner.
+- Before inference, pin a multilingual model artifact to an immutable revision and SHA-256; review the upstream model-card/license and record its size. Do not download the 488 MB small model or any other weights until the user approves the hosted download/runtime cost and audio fixture.
+- On approval: CPU only, one worker/thread, Hindi forced language, word timestamps; compare WER/CER plus word-boundary timing tolerance against the human transcript, record wall time/peak RAM/model size/output hash, and delete/expire only the temporary test artifact under its retention policy.
+- No private Suraj Voice file in CI unless specifically supplied and authorized; no TTS, publishing, or production captions.
+- **BLOCKER:** no rights-cleared Hindi WAV/reference transcript is currently supplied or approved. Existing parser/build work remains PASS; real Hindi ASR acceptance cannot honestly be marked complete.
