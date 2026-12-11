@@ -39,3 +39,11 @@ Record IMPLEMENTED / REUSED / INTEGRATED, tests and actual Actions evidence, art
 - GSAP and HyperFrames already exist in the repository's pilot; this batch is a reuse/integration task, not a fresh dependency installation.
 - Batch 2 CPU build and parser tests passed, but real Hindi ASR accuracy remains pending a rights-cleared Hindi audio fixture and model-license review.
 - Batch 3 is registered only; implementation has not started.
+
+\n## Implementation record — code added; runtime verification pending
+- Feature branch: `register/gsap-reusable-components-batch3`.
+- Added reusable helpers in `motion-graphics/gsap-components-batch3/gsap-components.js`: Hindi-safe whole-node text reveal (no grapheme splitting), bounded stagger, nested SVG camera motion, fade/slide scene transitions, and reduced-motion final-frame fallback.
+- Added synthetic 10-second Hindi SVG composition and deterministic Node contract tests.
+- Added GitHub Actions workflow reusing HyperFrames 0.10.18 and GSAP 3.14.2, one worker, 1280×720, 24 fps; scoped pull-request validation plus manual dispatch.
+- Existing pilot and jungle-intro source files were not modified. No private voice, scripts, TTS, model, paid API, secret, deployment or publishing.
+- Current status: implementation committed; Actions runtime, render artifact, ffprobe/QC, frame inspection and MP4 SHA-256 **PENDING**. Do not report GREEN until evidence is inspected.
