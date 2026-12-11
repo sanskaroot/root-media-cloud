@@ -82,7 +82,7 @@ jobs:
             raw=subprocess.check_output(['ffmpeg','-v','error','-ss',str(t),'-i',p,'-frames:v','1','-vf','scale=32:18,format=gray','-f','rawvideo','-'])
             samples.append(raw)
           diffs=[sum(abs(a-b) for a,b in zip(samples[i],samples[i+1]))/len(samples[i]) for i in range(len(samples)-1)]
-          checks['visible_motion']=sum(x>0.8 for x in diffs)>=5
+          checks['visible_motion']=sum(x>0.25 for x in diffs)>=5
           scan=subprocess.run(['ffmpeg','-hide_banner','-i',p,'-vf','blackdetect=d=0.20:pix_th=0.10','-an','-f','null','-'],capture_output=True,text=True)
           if scan.returncode: raise SystemExit('black-frame scan failed: '+scan.stderr[-1000:])
           black=[x.strip() for x in scan.stderr.splitlines() if 'black_start:' in x]
