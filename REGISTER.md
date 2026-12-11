@@ -2292,3 +2292,10 @@ Hosted render completes; all QC checks pass; artifact uploads; ffprobe and sampl
 - Visual inspection of extracted frames 1, 3, 5, 7 and 9 found Hindi Devanagari glyphs rendered as missing-glyph boxes because the composition uses generic Arial and the Ubuntu runner did not provide the required Devanagari font.
 - Therefore Batch 3 remains **PARTIAL**, not GREEN. The motion/render checks pass, but Hindi typography visual acceptance fails.
 - New remediation registered: install and verify Noto Sans Devanagari on the hosted runner, set explicit Devanagari-capable font fallback in the SVG composition, rerender, and visually inspect representative frames. No threshold weakening beyond the measured 0.25 calibration.
+
+
+### Devanagari font bundling correction — registered before implementation
+- Hosted run **48818379319 FAILURE** stopped at HyperFrames lint, before rendering. The Ubuntu fontconfig check found Noto Sans Devanagari, but HyperFrames lint rejected a system-only font because cloud rendering requires an embedded `@font-face` asset under the composition's captured font assets.
+- Corrective plan: bundle the required Noto Sans Devanagari WOFF2 subsets as a workflow-generated capture asset from the pinned `@fontsource/noto-sans-devanagari` package; define explicit `@font-face` declarations pointing to those local WOFF2 files; include the SIL Open Font License 1.1 text in the repository.
+- The font is published under OFL 1.1, which permits embedding and redistribution when the license notice accompanies the font. This license does not remove the need for correct attribution and license inclusion.
+- Do not proceed to final visual acceptance until a new hosted render passes HyperFrames lint and extracted Hindi frames are visually reviewed.
