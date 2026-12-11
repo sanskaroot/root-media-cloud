@@ -43,6 +43,6 @@ test("requires idempotency key and checkpoint",()=>{const e=execution();e.job.id
 test("rejects unsafe output destination",()=>{const e=execution();e.output.destination="../private.mp4";assert.throws(()=>build(story,planStoryboard(story),e),/safe relative path/);});
 test("rejects accepted-output overwrite",()=>{const e=execution();e.output.overwrite_accepted=true;assert.throws(()=>build(story,planStoryboard(story),e),/immutable/);});
 test("rejects unsupported asset digest",()=>{const e=execution();e.assets[0].sha256="not-a-hash";assert.throws(()=>build(story,planStoryboard(story),e),/sha256/);});
-test("rejects invalid Story before manifest generation",()=>{const s=JSON.parse(JSON.stringify(story));s.chapters[0].narration[0]="";assert.throws(()=>build(s,planStoryboard(story),execution()),/must not be blank/);});
+test("rejects invalid Story before manifest generation",()=>{const s=JSON.parse(JSON.stringify(story));s.chapters[0].narration[0]="";assert.throws(()=>build(s,planStoryboard(story),execution()),/invalid string length\/type/);});
 process.stdout.write("RESULT "+passed+"/20 tests passed\n");
 if(passed!==20)process.exitCode=1;
