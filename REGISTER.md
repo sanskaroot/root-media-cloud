@@ -2325,3 +2325,44 @@ Implement a deterministic, dependency-free Story Engine that converts a supplied
 5. Hosted CPU-only Actions run passes and uploads source/test evidence.
 6. Production adoption remains pending until real chapter content is explicitly approved and reviewed.
 
+
+
+### Batch 5 hosted verification update — 2026-12-11
+- GitHub Actions run **48787561220 SUCCESS** on Batch 6 PR head; job `contract-validation` completed successfully, including schema/contract validation and evidence artifact upload.
+- Batch 5 contract suite therefore has hosted CI evidence on the dependent PR head. PR #79 itself remains open/unmerged; no merge performed.
+
+### Batch 6 Story Engine hosted verification update — 2026-12-11
+- GitHub Actions run **48787561338 SUCCESS** on Story Engine PR head `e4808ab3c2214a60ce24f1965fe429a48ad3b769`.
+- Job `story-contracts`: JSON schema/fixture validation PASS; deterministic tests PASS (13/13); source/test evidence artifact upload PASS.
+- PR #80 remains open/unmerged. Contract verification only; no production chapter adoption.
+
+### Batch 7 — Storyboard Engine v1 (registered before implementation)
+**Status:** REGISTERED — implementation pending.  
+**Branch:** `register/storyboard-engine-batch7` (based on Story Engine Batch 6 PR head).
+
+#### Objective
+Create a deterministic Storyboard Engine that consumes a validated Story v1 document and emits a versioned, ordered Storyboard v1 scene plan. This is a scene-planning contract and does not author graphics or render video.
+
+#### Scope
+- Define Storyboard v1 JSON Schema and dependency-free Node validator.
+- Convert each chapter into a bounded ordered scene list using explicit scene intent, duration, narration paragraph references, and visual description placeholders.
+- Preserve Hindi narration and Devanagari text exactly; no text normalization, token splitting, or rewriting.
+- Validate unique stable IDs, contiguous sequence, duration bounds, chapter references, narration references, scene count limits, and total runtime limits.
+- Deterministic output; input story remains immutable.
+- Synthetic Hindi fixture and valid/invalid tests.
+- CPU-only GitHub Actions workflow, one worker, no dependency install/network service.
+
+#### Ownership and boundaries
+- Storyboard Engine owns scene order, durations, visual intent and source paragraph references only.
+- Story Engine remains source-of-truth for chapter/narration text.
+- No character/background asset generation, GSAP/HyperFrames animation, Lottie rendering, audio/TTS/ASR, caption timing, FFmpeg render, publishing or private JAIIB source content.
+- No ROOT Media Engine/Windows Worker or BullRoot changes.
+- No paid APIs/assets, new credentials, billing, laptop rendering or destructive operations.
+
+#### Acceptance criteria
+1. Register and detailed brief committed before implementation.
+2. Schema and validator enforce stable references, sequence and runtime limits.
+3. Hindi strings remain byte-for-byte unchanged; story input remains unmodified.
+4. Tests cover valid multi-chapter plan, missing references, duplicate IDs, sequence gaps, invalid durations, excessive scenes/runtime, and unknown fields.
+5. Hosted CPU-only Actions pass and upload evidence.
+6. Production adoption remains pending until an explicitly approved real lesson is reviewed.
