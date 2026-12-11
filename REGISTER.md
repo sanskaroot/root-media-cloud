@@ -2325,3 +2325,27 @@ Implement a deterministic, dependency-free Story Engine that converts a supplied
 5. Hosted CPU-only Actions run passes and uploads source/test evidence.
 6. Production adoption remains pending until real chapter content is explicitly approved and reviewed.
 
+
+
+### Batch 5 hosted verification correction — 2026-12-11
+- Hosted GitHub Actions run **48787561220 SUCCESS** on the Batch 6 dependent PR head.
+- Job `contract-validation` completed; schema/contract validation and evidence artifact upload both succeeded.
+- This supersedes the earlier "hosted rerun pending" note above. PR #79 remains open and unmerged.
+
+### Batch 6 Story Engine hosted verification — 2026-12-11
+- Hosted GitHub Actions run **48787561338 SUCCESS** for Story Engine v1.
+- Job `story-contracts`: JSON schema/fixture parse, Story Engine contract tests (13/13), and evidence artifact upload succeeded.
+- PR #80 remains open and unmerged. Verification is contract-level only; no production lesson content has been adopted.
+
+### Batch 3 GSAP visual-motion QC — remediation required
+- Hosted run **48785521985 FAILURE**. HyperFrames rendered the 10-second 1280×720, 24fps H.264/yuv420p MP4 successfully; ffprobe, file-size and black-frame checks passed.
+- Only failed assertion: `visible_motion`. The coarse 32×18 sample differences were [1.1997, 2.3333, 0.0017, 3.2205, 4.0156, 0.2778, 0.7535, 0.0156]; current threshold counted fewer than five intervals above 0.8.
+- This indicates the render completed but the current motion-QC threshold is too strict for subtle motion in some sampled intervals; it is not evidence that all motion is absent. No artifact was uploaded because the fail-closed QC step stopped before upload.
+- Batch 3 remains **PARTIAL** until the QC sampling/threshold is corrected and a new hosted render plus frame inspection passes. Do not mark it GREEN based only on code or this diagnosis.
+
+### Batch 7 Storyboard Engine v1 — IMPLEMENTED / LOCAL PASS / HOSTED PENDING
+- Detailed brief: `register/STORYBOARD_ENGINE_BATCH7.md`.
+- Added Storyboard v1 schema, deterministic scene planner, source chapter/paragraph references, duration bounds, 500-scene/3,600-second limits, Hindi heading preservation and source immutability.
+- Added 15 deterministic tests covering ordering, exact Hindi heading preservation, immutable source, missing/duplicate references, duplicate chapter IDs, malformed source, scene/runtime limits and deterministic output.
+- Local Node contract execution: **15/15 PASS**; syntax checks PASS.
+- Hosted Actions verification pending; no production adoption claim.
