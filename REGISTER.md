@@ -2427,3 +2427,38 @@ Register and detailed brief before implementation; exact fixture checksums; refe
 - Artifact ID **16542350095**; archive SHA-256 `8d7dbe50e9624aa71b861353b296260134931bade67f913c4848d2debc09edf6`; size 5,386 bytes; expires 2026-12-14.
 - Both fixture assets are original synthetic SVGs with pending rights status; no commercial/redistribution permission granted.
 - PR #84 remains open/unmerged. No production art or animation has been created.
+
+
+## Batch 10 — Typography Engine v1 (registered before implementation)
+**Status:** REGISTERED — implementation pending.  
+**Branch:** register/typography-engine-batch10; based on Character/Background Batch 9 head 965774c24f4ba4472039aeeb1a4aec2cd9b7834f.
+
+### Objective
+Implement a Hindi-safe typography contract and validator for text blocks used by later scene renderers. The engine validates font metadata, script coverage, layout bounds and text integrity; it does not render text.
+
+### Scope
+- Versioned Typography Manifest v1 with font family, source reference, license identifier, script coverage, supported weights and rights-review state.
+- Versioned Text Block v1 with complete Unicode text, declared script (Deva/Latn/Mixed/Other), font reference, weight, size, line-height, max-lines, alignment, fit policy and safe-area bounds.
+- Detect declared-script mismatch using Unicode script properties; preserve text exactly and do not normalize, split or rewrite grapheme clusters.
+- Use Intl.Segmenter only to count grapheme clusters for bounded layout checks; never use it to split/transform output text.
+- Validate font references, script coverage, weight availability, line-height, font size, max lines, safe area and overflow policy.
+- Synthetic Hindi/Latin fixtures and positive/negative tests; CPU-only GitHub Actions.
+
+### Ownership and boundaries
+- Typography Engine owns font metadata and text layout constraints.
+- Story Engine owns narration text; Storyboard Engine owns scene ordering; Caption Engine later owns timed captions.
+- No font downloads, third-party font bundles, text rendering, animation, TTS/ASR, audio, captions, FFmpeg, publishing or private lesson content in this batch.
+- No ROOT Media Engine/Windows Worker or BullRoot changes.
+- No paid APIs, credentials, billing or destructive actions.
+
+### Acceptance
+Register and detailed brief before implementation; deterministic text-integrity tests; Hindi Unicode and grapheme boundaries preserved; local and hosted checks pass. Production visual acceptance remains a separate render/frame-review gate.
+
+
+## Batch 10 — Typography Engine v1 — HOSTED CONTRACTS VERIFIED — 2026-12-11
+- Dedicated workflow: `.github/workflows/typography-engine-batch10.yml`.
+- PR Actions run **48899909920 SUCCESS** on tested head `8806a7bf0fdc1d169ed1f3233a6e5dadb1ba007e`.
+- Syntax/schema/fixture validation PASS; 1 font / 2 text blocks; Hindi typography tests **16/16 PASS**.
+- Dependent Story, Storyboard and Asset Registry checks passed (runs 48899910016, 48899909924, 48899910089).
+- Artifact ID `16581154298`, 7,668 bytes; SHA-256 `14f7d6078f15b7b765e968a9ba83d51d0e1bc69bd3c1071d1bdce4074957f34e`.
+- **GREEN: typography metadata/contracts only**; rendered glyph shaping and visual typography acceptance remain future integration gates. No merge performed.
