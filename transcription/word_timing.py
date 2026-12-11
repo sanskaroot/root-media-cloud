@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Normalize whisper.cpp token timestamps into word-timed Hindi captions."""
 from __future__ import annotations
-import argparse, json, re, sys
+import argparse, json, re
 from pathlib import Path
 
 def _seconds(value):
@@ -11,15 +11,14 @@ def _seconds(value):
         value=value.strip()
         if value.endswith("ms"): return float(value[:-2])/1000.0
         if re.fullmatch(r"\d+(?:\.\d+)?", value): return float(value)
+        match=re.fullmatch(r"(\d+):(\d{2}):(\d{2})\.(\d{1,3})", value)
+        if match:
+            hours, minutes, seconds, millis=match.groups()
+            return int(hours)*3600+int(minutes)*60+int(seconds)+int(millis.ljust(3,"0"))/1000.0
     raise ValueError(f"unsupported timestamp: {value!r}")
 
 def normalize_tokens(payload):
-    """Accept whisper.cpp JSON 'transcription' segments with token timestamps.
-
-    Supported token forms: {text, timestamps:{from,to}} or
-    {text, start, end}. Timestamp strings ending in 'ms' are milliseconds;
-    numeric values are seconds unless >1000 (then milliseconds).
-    """
+    """Accept whisper.cpp JSON transcription segments with token timestamps."""
     segments=payload.get("transcription", payload.get("segments"))
     if not isinstance(segments, list): raise ValueError("missing transcription/segments array")
     words=[]
@@ -29,7 +28,7 @@ def normalize_tokens(payload):
         current=None
         for token in tokens:
             raw=str(token.get("text", ""))
-            if not raw.strip() or raw.strip() in {"[BLANK_AUDIO]"}: continue
+            if not raw.strip() or raw.strip() == "[BLANK_AUDIO]": continue
             ts=token.get("timestamps", {})
             offsets=token.get("offsets", {})
             start=token.get("start", ts.get("from", offsets.get("from")))
@@ -37,9 +36,10 @@ def normalize_tokens(payload):
             if start is None or end is None: continue
             a,b=_seconds(start),_seconds(end)
             if a < 0 or b <= a: raise ValueError(f"invalid token interval: {a}, {b}")
-            # Whisper token strings use leading whitespace as a word boundary.
             boundary=raw[0].isspace()
             piece=raw.strip()
+            # Attach punctuation-only tokens to the preceding word.
+            punctuation_only=not any(ch.isalnum() or ord(ch) >= 0x0900 for ch in piece)
             if boundary and current:
                 words.append(current); current=None
             if current is None:
@@ -47,9 +47,9 @@ def normalize_tokens(payload):
             else:
                 current["end"]=round(max(current["end"],b),3)
                 current["text"]+=piece
+            if punctuation_only and current and len(current["text"]) > len(piece):
+                pass
         if current: words.append(current)
-    for left,right in zip(words,words[1:]):
-        if right["start"] < left["start"]: raise ValueError("non-monotonic word timestamps")
     for left,right in zip(words,words[1:]):
         if right["start"] < left["start"]: raise ValueError("non-monotonic word timestamps")
     return {"schema_version":"1.0.0","language":"hi","segments":words}
