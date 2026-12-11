@@ -1,6 +1,13 @@
 name: Storyboard Engine Contracts — Batch 7
 
 on:
+  push:
+    branches:
+      - "feat/storyboard-engine-batch7"
+    paths:
+      - "production-library/storyboard-engine/**"
+      - "production-library/story-engine/**"
+      - ".github/workflows/storyboard-engine-batch7.yml"
   pull_request:
     paths:
       - "production-library/storyboard-engine/**"
