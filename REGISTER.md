@@ -2225,7 +2225,7 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - **Execution:** one Ubuntu 24.04 hosted runner, no user media, no paid services, no local laptop render, no external providers, no publish; retain diagnostic artifact for three days.
 - **Acceptance:** capture FFmpeg/FFprobe versions/build/license, filter support, font/shaping capability, command/log, MP4 probe, black-frame scan, three frame samples, SHA-256 and QC JSON. Hindi shaping requires human visual inspection; automated PASS alone is not adoption approval.
 - **Reconciliation:** prior PR #18 is 101 commits behind current main and reports dirty mergeability; do not merge it. Port only the six scoped benchmark files to this fresh branch, preserving current main history and register content.
-- **Status:** REGISTERED; implementation and hosted runtime verification pending.
+- **Status:** TECHNICAL PASS — 9/9 hosted QC checks passed; sample-frame visual check passed; production adoption remains pending user review.
 
 
 ### Batch 1 implementation result — FFmpeg built-in effects — 2026-12-11
@@ -2236,5 +2236,5 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - **VISUAL EVIDENCE:** Inspected retained samples at 1s, 5s and 9s. Hindi diagnostic text in the 1s sample appears correctly shaped/readable; this is sample-frame inspection, not full creative approval.
 - **ARTIFACT:** Actions artifact ID 16476096201, 10,383,258 bytes, retained through 2026-12-14; MP4 SHA-256 2d76bf35bb7c00510a8b491bfd2c3f741457a054cee79ac618e3cc3a2b8940a6.
 - **SECURITY / EXECUTION BOUNDARY:** One GitHub-hosted Ubuntu job; contents:read; synthetic-only inputs; no user media, secrets, external providers, publishing, local laptop render, or RME/Worker dependency.
-- **SHA:** Verified successful render head 7c62a2334c7086e7de542950da272c4b62a1d1d2; follow-up consistency commit pending.
+- **SHA:** Final verified branch head `a7ad115eba938c003aa5d1dedc42f9c4dbf1f062`; successful final-head confirmation run #48689534745. Detailed QC run #48689195287; artifact `16476096201`.
 - **STATUS:** TECHNICAL PASS / SAMPLE-FRAME VISUAL CHECK PASS / PRODUCTION ADOPTION PENDING. PR #75 remains open and unmerged pending review.
