@@ -1,0 +1,41 @@
+# Batch 4 — Lottie Animation Asset Library Compatibility Pilot
+
+**Status:** REGISTERED FIRST; implementation pending.  
+**Repository:** `sanskaroot/root-media-cloud`  
+**Branch:** `feat/lottie-asset-library-batch4`  
+**Scope:** ROOT MEDIA CLOUD / Sanskaroot Production House only.
+
+## Purpose
+Evaluate Lottie JSON as an optional reusable vector-animation asset format that can be authored/validated independently and later consumed by the existing HyperFrames scene-authoring lane.
+
+## Architecture decision
+- HyperFrames remains the scene composition/runtime lane.
+- Existing GSAP remains the timeline and camera/scene motion owner.
+- FFmpeg remains final render owner.
+- Lottie may supply bounded reusable vector assets only; it must not become a parallel renderer or job system.
+- Do not add a Lottie player/runtime dependency in this pilot. First establish asset contract, licensing and compatibility evidence.
+
+## Pilot deliverables
+1. Original hand-authored shape-only Lottie JSON fixture; no third-party downloaded artwork.
+2. Deterministic Node validator for dimensions, frame rate/duration, layer count, shape types, bounded geometry, and absence of external assets, fonts, expressions, scripts or embedded media.
+3. Human-readable asset admission/licensing policy.
+4. SVG reference preview generated from the same simple visual concept, clearly labelled as a reference preview rather than a Lottie render.
+5. GitHub Actions CPU-only validation, one worker, pinned Node, no network installs or external services.
+6. Register and PR evidence: test result, fixture SHA-256, dependency/security boundary, blockers.
+
+## License and provenance gate
+Lottie is a file format, not a blanket license for animations. Every future third-party asset needs its own source URL, creator, license text/version, commercial-use permission, attribution requirement, redistribution/modification rights and evidence date. Reject assets with unclear or non-commercial terms for production use. This pilot uses original geometry authored in-repository.
+
+## Acceptance gates
+- Fixture parses as JSON and conforms to the deliberately supported shape-only subset.
+- Validator rejects unsupported/external content and out-of-bounds metadata.
+- Node tests cover accepted and rejected cases.
+- Reference SVG is legible and its provenance is original; do not claim it was rendered by Lottie.
+- Hosted workflow passes when GitHub Actions actually runs.
+- No Lottie runtime integration or production adoption until a later real compatibility/render benchmark.
+
+## Boundaries
+No paid assets/APIs, new credentials, new TTS, private scripts/audio, publishing, accepted-video replacement, laptop-heavy rendering, parallel renderer, duplicate worker/queue/daemon, ROOT Media Engine/Worker or BullRoot changes. No merge without explicit user approval.
+
+## Reporting
+Record IMPLEMENTED / REUSED / INTEGRATED, tests, Actions evidence, fixture hash, license/security review, commit SHA and blockers. Code-only is not GREEN.
