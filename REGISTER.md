@@ -2216,3 +2216,39 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 3. PR preflight and actionlint pass.
 4. Automatic push render succeeds; final MP4 and QC artifact are retrieved.
 5. Inspect representative frames to confirm rabbit and lion remain fully visible and composition is acceptable; record run ID, artifact, SHA-256 and final status.
+
+
+## Batch 2 — whisper.cpp Hindi transcription and word-level timing
+
+### REGISTERED BEFORE IMPLEMENTATION — 2026-12-11
+- Scope: ROOT MEDIA CLOUD / Sanskaroot Production House only. No ROOT Media Engine, Windows Worker, or laptop rendering.
+- Objective: establish a CPU-only, multilingual whisper.cpp integration contract for Hindi audio; normalize model output into deterministic word-timed segments and export SRT/VTT with Devanagari text preserved.
+- Execution: dedicated feature branch `feat/whispercpp-hindi-word-timing-batch2`; GitHub Actions hosted runner; one CPU worker; no GPU.
+- Audio policy: Suraj Voice WAV remains externally supplied input only. Do not add a TTS engine, synthesize narration, commit private/voice WAV files, or use user audio in CI. No licensed sample audio is currently approved for this test.
+- Model policy: no model binaries committed; model downloads must be pinned, provenance/license documented, and fetched only in an explicitly scoped hosted test. No paid API or credentials.
+- Safety boundaries: no publishing, no secrets, no deployment, no modifications to accepted videos. Preserve human approval before production rendering.
+- Acceptance gates: (1) parser/serializer tests for Hindi Unicode, punctuation, word timestamps and monotonicity; (2) CLI invocation contract verified against upstream whisper.cpp; (3) hosted CPU smoke test without private media; (4) actual Hindi speech accuracy remains pending until a rights-cleared Hindi WAV fixture or approved external Suraj Voice input is supplied; never claim ASR accuracy from silence/tone.
+- Planned deliverables: reusable transcript JSON schema, robust SRT/VTT writer, whisper.cpp adapter, unit tests, hosted workflow and explicit evidence/blocker report.
+- Status at registration: REGISTERED; implementation not yet started.
+
+
+### Batch 2 implementation record — whisper.cpp Hindi timing adapter
+- Registered first on branch before implementation: `fc20fa698849e2f2a53fddc9cf2a37269c460b8a`.
+- Added a UTF-8 token-timing normalizer and SRT/VTT serializers; no TTS engine, audio fixture, model binary, or private voice file added.
+- Added deterministic unit tests and a GitHub Actions CPU-only preflight that builds upstream whisper.cpp from pinned commit `1cffd26ecde93c58913779ba22f66c90afc60ebd` and checks Hindi/JSON/word-output/CPU flags.
+- Acceptance boundary: CI build + parser tests do not prove Hindi ASR quality. Real speech inference and word alignment remain pending a rights-cleared Hindi WAV fixture and model-weight license/provenance check.
+- Status at implementation commit: code and tests committed; hosted Actions evidence pending.
+
+
+### Batch 2 hosted verification — CPU build and deterministic tests PASS — 2026-12-11
+- Latest verified feature-branch head: `1dfaee6a89ca1bf16626881e1f2af3725de5638a`.
+- GitHub Actions run: [#48692188884 — SUCCESS](https://github.com/sanskaroot/root-media-cloud/actions/runs/48692188884); job `cpu-preflight` completed successfully.
+- Pinned upstream whisper.cpp commit `1cffd26ecde93c58913779ba22f66c90afc60ebd` compiled successfully on Ubuntu 24.04 with CUDA disabled; CLI version reported `1.9.6-dev`.
+- CLI capability checks PASS for `--language`, `--output-json-full`, `--output-words`, and `--no-gpu`.
+- Deterministic Python tests: **10/10 PASS**, including Devanagari/matra preservation, punctuation attachment, native `HH:MM:SS.mmm` timestamp parsing, SRT/VTT formatting, missing timestamps, invalid intervals, non-monotonic timestamps, and long-duration formatting.
+- Evidence artifact: [whispercpp-hindi-cpu-preflight](https://github.com/sanskaroot/root-media-cloud/actions/runs/48692188884/artifacts/16475849590); artifact ID `16475849590`; archive SHA-256 `cf01186438823cf29a49bda1a74e177eb96f47ce31c89beb4e5934f8d32613cb`.
+- Fixes made after the first failed CI run: native clock timestamps now parse correctly; punctuation-only token is joined to the preceding word; serializer expectations now match word-level grouping. First failed run remains preserved as diagnostic history.
+- Security/execution boundary: hosted CPU runner only; CUDA disabled; no model weights downloaded; no private WAV/Suraj Voice data, TTS, paid API, credentials, publishing, or deployment.
+- **Not verified:** real Hindi speech inference/accuracy, word alignment against actual speech, pronunciation/matra recognition quality, and model-weight license/provenance. Requires a rights-cleared Hindi WAV fixture and explicit model selection/license review.
+- PR [#76](https://github.com/sanskaroot/root-media-cloud/pull/76) remains OPEN / UNMERGED.
+- Status: **IMPLEMENTATION + CPU BUILD + CONTRACT TESTS VERIFIED PASS; REAL-ASR ACCEPTANCE PARTIAL/PENDING.**
