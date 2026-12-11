@@ -2,7 +2,7 @@
 const assert=require("node:assert/strict");
 const crypto=require("node:crypto");
 const {buildManifest}=require("../integration/build-manifest");
-const {planStoryboard}=require("../../storyboard-engine/plan-storyboard");
+const {planStoryboard}=require("../storyboard-engine/plan-storyboard");
 const {buildHtml,validateManifest,escapeHtml}=require("./manifest-to-hyperframes");
 const story={schema_version:"1.0.0",kind:"story",story_id:"jaiib-intro",project_id:"jaiib-course",language:"hi",title:"भारतीय वित्तीय प्रणाली",source:{type:"original",reference:"synthetic-fixture"},chapters:[{chapter_id:"chapter-one",sequence:1,title:"परिचय",narration:["भारत की वित्तीय प्रणाली में अनेक संस्थाएँ शामिल हैं।","यह परिचय है—मात्राओं, विराम-चिह्नों और संयुक्ताक्षरों सहित।"]},{chapter_id:"chapter-two",sequence:2,title:"मुख्य अवधारणाएँ",narration:["बैंकिंग, ऋण और मुद्रा के बीच संबंध समझें।"]}]};
 const execution={schema_version:"1.0.0",kind:"execution",assets:[{asset_id:"hindi-title-svg",media_type:"image/svg+xml",sha256:"a".repeat(64),source:"original synthetic fixture",license:"CC0-1.0",commercial_use:true,redistribution_allowed:true}],job:{job_id:"render-job-001",idempotency_key:"batch9-render-test-001",concurrency:1,retry_limit:2,checkpoint:"manifest-validated",approval_required:true},approval:{before_render:true,before_publish:true,publish_approved:false},output:{version:"v1",destination:"artifacts/render/v1.mp4",overwrite_accepted:false}};
