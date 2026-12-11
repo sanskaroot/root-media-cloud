@@ -122,7 +122,8 @@
         "duration_seconds",
         "owner",
         "assets",
-        "text"
+        "text",
+        "motion_owner"
       ],
       "properties": {
         "schema_version": {
