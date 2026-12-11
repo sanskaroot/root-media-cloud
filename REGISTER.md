@@ -2282,7 +2282,8 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - No third-party asset or Lottie runtime dependency introduced; original geometry only. Lottie remains optional asset input, GSAP/HyperFrames scene owner, FFmpeg final renderer.
 - Local Node 22.16.0 evidence: syntax checks PASS; fixture contract PASS; 10/10 validator tests PASS.
 - Workflow uses Ubuntu 24.04, Node 22.19.0, one worker, no package installs or network runtime dependencies, artifact retention 3 days.
-- Hosted Actions, real Lottie player/render compatibility and visual review remain PENDING; no production adoption/Green claim.
+- Hosted Actions run 48786473305 SUCCESS: Node 22.19.0, fixture contract PASS, 10/10 tests PASS, SHA-256 capture and evidence artifact upload PASS. Fixture SHA-256 `7b40e4866f9bfdb46107337d05e38c2651bb8ad64fb9df043b10d63206cc2b80`; preview SHA-256 `a25a484dca695a6688e442930769ef0cb69dccc074ccbc4a7c3b16617fbebef4`; artifact ID 16523258806; artifact ZIP SHA-256 `9ec1af2df1ad823271535c079eb951b9ad1f380a92fab922953e9c1e26e0b80c`; expires 2026-12-14. Run: https://github.com/sanskaroot/root-media-cloud/actions/runs/48786473305.
+- Actual Lottie player rendering, HyperFrames runtime integration and visual review remain PENDING; no production adoption/Green claim.
 - License gate: format is not a license. Future assets require per-item provenance, commercial permission, attribution and redistribution/modification rights review. Pilot contains only original authored geometry.
 - Security/cost boundary: no paid APIs/assets, secrets, private voice/audio, TTS, deployment/publishing, accepted-video changes, RME/Worker or BullRoot.
 - Current implementation branch head recorded after the final PR preparation commit; PR review/merge remains separate and requires explicit user approval.
