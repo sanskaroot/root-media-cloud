@@ -2261,3 +2261,16 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Hosted HyperFrames lint/render, ffprobe/QC, frame inspection, black-frame scan and MP4 SHA-256 remain **PENDING**. The available GitHub connection has no workflow-dispatch action, and subsequent app-authored commits did not yield a new Actions run.
 - Status: **PARTIAL** — implementation integrated on main; production/render acceptance not yet verified. Do not report GREEN.
 - Security boundary unchanged: synthetic assets, one hosted worker, no paid APIs, private audio, TTS, secrets, publishing, RME/Worker or BullRoot changes.
+
+
+## Batch 4 — Lottie Animation Asset Library compatibility pilot — REGISTERED FIRST — 2026-12-11
+- Repository/scope: `sanskaroot/root-media-cloud` only.
+- Feature branch: `feat/lottie-asset-library-batch4`; based on current main.
+- Goal: test a small, original, shape-only Lottie JSON asset as a candidate reusable animation format within the existing HyperFrames/GSAP production lane.
+- Planned deliverables: license/provenance policy, one original vector-only Lottie fixture, deterministic JSON/schema/asset-reference checks, static preview harness/compatibility notes, and a GitHub-hosted CPU validation workflow if repository Actions can execute.
+- Licensing gate: no downloaded community asset. Record that Lottie JSON is a file format, not a blanket license; any future third-party animation must have per-asset commercial-use permission, attribution obligations, redistribution rights and source provenance checked before admission. Use original authored geometry for this pilot.
+- Technical gate: validate version/framerate/duration/layer bounds, supported shape-layer primitives, no external image/font/audio references, no expressions or scripts, and deterministic bounds. Do not introduce a Lottie runtime dependency until a separately evidenced compatibility need exists.
+- Integration policy: Lottie is an optional reusable asset source only; GSAP remains the existing scene/timeline owner inside HyperFrames, FFmpeg remains final renderer. No parallel renderer.
+- Constraints: one GitHub-hosted CPU worker, no laptop-heavy rendering, no paid APIs/assets, no new credentials, no private voice/WAV, no TTS, no publishing, no accepted-video replacement, no ROOT Media Engine/Worker or BullRoot.
+- Acceptance: deterministic tests, valid original fixture, inspectable preview/metadata, hosted evidence if available, security/dependency/license review. Code-only is not GREEN.
+- Register-first status: **REGISTERED; implementation not started.**
