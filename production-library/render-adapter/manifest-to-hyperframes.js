@@ -25,16 +25,37 @@ function validateManifest(m){
  if(total>3600)fail("total duration exceeds limit");
  return {scene_count:m.scenes.length,total_duration_seconds:total};
 }
+function buildSceneHtml(m,s,index,summary){
+ const sceneId="scene-"+index;
+ const title=s.on_screen_text.length?s.on_screen_text[0]:m.title;
+ const visual=s.visual_intent==="chapter_opening"?"नई शुरुआत":"मुख्य अवधारणा";
+ return '<template id="'+sceneId+'-template">\n'+
+ '<div data-composition-id="'+sceneId+'" data-width="1280" data-height="720">\n'+
+ '<div class="scene-card"><div class="eyebrow">अध्याय '+(index+1)+' / '+summary.scene_count+'</div><h1 class="headline">'+escapeHtml(title)+'</h1><p class="narration">'+escapeHtml(s.narration_text)+'</p><div class="scene-mark">'+visual+'</div></div>\n'+
+ '<script>const tl=gsap.timeline({paused:true});const card=\'[data-composition-id="'+sceneId+'"] .scene-card\';tl.fromTo(card,{autoAlpha:0,y:28},{autoAlpha:1,y:0,duration:0.65,ease:"power2.out"});tl.to(card,{autoAlpha:0,y:-16,duration:0.45,ease:"power1.in"},'+Math.max(0.7,s.duration_seconds-0.45)+');window.__timelines["'+sceneId+'"]=tl;</script>\n'+
+ '</div>\n</template>\n';
+}
 function buildHtml(m){
  const summary=validateManifest(m);
  let cursor=0;
- const sceneHtml=m.scenes.map((s,i)=>{
+ const clips=m.scenes.map((s,i)=>{
   const start=cursor;cursor+=s.duration_seconds;
-  const title=s.on_screen_text.length?s.on_screen_text[0]:m.title;
-  return '<section class="scene" id="scene-'+i+'" data-start="'+start+'" data-duration="'+s.duration_seconds+'"><div class="scene-card"><div class="eyebrow">अध्याय '+(i+1)+' / '+summary.scene_count+'</div><h1 class="headline">'+escapeHtml(title)+'</h1><p class="narration">'+escapeHtml(s.narration_text)+'</p><div class="scene-mark">'+escapeHtml(s.visual_intent==='chapter_opening'?'नई शुरुआत':'मुख्य अवधारणा')+'</div></div></section>';
+  const id="scene-"+i;
+  return '<div class="clip scene" id="'+id+'" data-composition-id="'+id+'" data-composition-src="compositions/'+id+'.html" data-start="'+start+'" data-duration="'+s.duration_seconds+'" data-playback-start="0" data-track-index="0"></div>';
  }).join("\n");
- return '<!doctype html>\n<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=1280,height=720,initial-scale=1"><title>'+escapeHtml(m.title)+'</title><style>*{box-sizing:border-box}html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#24180f;color:#fff4dc;font-family:"Noto Sans Devanagari",sans-serif}#root{position:relative;width:1280px;height:720px;overflow:hidden;background:linear-gradient(140deg,#281b12,#744526 58%,#c88a43)}.scene{position:absolute;inset:0;width:1280px;height:720px;display:flex;align-items:center;justify-content:center;opacity:0}.scene-card{width:1040px;min-height:440px;padding:64px 78px;border:3px solid #e7b66b;border-radius:32px;background:rgba(42,25,15,.88);box-shadow:0 24px 60px rgba(0,0,0,.25)}.eyebrow{font-size:26px;color:#f4c87c;margin-bottom:34px}.headline{font-size:62px;line-height:1.35;margin:0 0 32px;color:#fff4dc}.narration{font-size:34px;line-height:1.6;color:#ffe0ad;margin:0}.scene-mark{font-size:22px;color:#e7b66b;margin-top:34px}</style></head><body><main id="root" data-composition-id="root" data-start="0" data-width="1280" data-height="720" data-duration="'+summary.total_duration_seconds+'">'+sceneHtml+'</main><script src="./node_modules/gsap/dist/gsap.min.js"></script><script>window.__timelines=window.__timelines||{};const tl=gsap.timeline({paused:true});document.querySelectorAll(".scene").forEach((scene)=>{const start=Number(scene.dataset.start);const duration=Number(scene.dataset.duration);tl.fromTo(scene,{autoAlpha:0,y:24},{autoAlpha:1,y:0,duration:0.65,ease:"power2.out"},start);tl.to(scene,{autoAlpha:0,y:-16,duration:0.45,ease:"power1.in"},start+Math.max(0.7,duration-0.45));});window.__timelines.root=tl;</script></body></html>\n';
+ return '<!doctype html>\n<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=1280,height=720,initial-scale=1"><title>'+escapeHtml(m.title)+'</title><style>@font-face{font-family:"Noto Sans Devanagari";src:url("capture/assets/fonts/NotoSansDevanagari-Regular.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}*{box-sizing:border-box}html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#24180f;color:#fff4dc;font-family:"Noto Sans Devanagari",sans-serif}#root{position:relative;width:1280px;height:720px;overflow:hidden;background:linear-gradient(140deg,#281b12,#744526 58%,#c88a43)}.scene-card{width:1040px;min-height:440px;margin:140px auto 0;padding:64px 78px;border:3px solid #e7b66b;border-radius:32px;background:rgba(42,25,15,.88);box-shadow:0 24px 60px rgba(0,0,0,.25)}.eyebrow{font-size:26px;color:#f4c87c;margin-bottom:34px}.headline{font-size:62px;line-height:1.35;margin:0 0 32px;color:#fff4dc}.narration{font-size:34px;line-height:1.6;color:#ffe0ad;margin:0}.scene-mark{font-size:22px;color:#e7b66b;margin-top:34px}</style><script src="./node_modules/gsap/dist/gsap.min.js"></script></head><body><main id="root" data-composition-id="root" data-start="0" data-width="1280" data-height="720" data-duration="'+summary.total_duration_seconds+'">'+clips+'</main></body></html>\n';
 }
-function main(argv){if(argv.length<4)fail("usage: node manifest-to-hyperframes.js <manifest.json> <output-dir>");const m=JSON.parse(fs.readFileSync(argv[2],"utf8"));const html=buildHtml(m);fs.mkdirSync(argv[3],{recursive:true});fs.writeFileSync(path.join(argv[3],"index.html"),html,"utf8");process.stdout.write(JSON.stringify({valid:true,scene_count:m.scenes.length,manifest_sha256:m.manifest_sha256,html_sha256:crypto.createHash("sha256").update(html).digest("hex")})+"\n");}
+function main(argv){
+ if(argv.length<4)fail("usage: node manifest-to-hyperframes.js <manifest.json> <output-dir>");
+ const m=JSON.parse(fs.readFileSync(argv[2],"utf8"));
+ const summary=validateManifest(m);
+ const out=argv[3];
+ const html=buildHtml(m);
+ const compositionDir=path.join(out,"compositions");
+ fs.mkdirSync(compositionDir,{recursive:true});
+ fs.writeFileSync(path.join(out,"index.html"),html,"utf8");
+ m.scenes.forEach((scene,index)=>fs.writeFileSync(path.join(compositionDir,"scene-"+index+".html"),buildSceneHtml(m,scene,index,summary),"utf8"));
+ process.stdout.write(JSON.stringify({valid:true,scene_count:m.scenes.length,manifest_sha256:m.manifest_sha256,html_sha256:crypto.createHash("sha256").update(html).digest("hex"),composition_files:m.scenes.length})+"\n");
+}
 if(require.main===module){try{main(process.argv)}catch(e){process.stderr.write(JSON.stringify({valid:false,error:e.message})+"\n");process.exitCode=1;}}
-module.exports={buildHtml,validateManifest,escapeHtml};
+module.exports={buildHtml,buildSceneHtml,validateManifest,escapeHtml};
