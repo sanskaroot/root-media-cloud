@@ -2274,3 +2274,15 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Constraints: one GitHub-hosted CPU worker, no laptop-heavy rendering, no paid APIs/assets, no new credentials, no private voice/WAV, no TTS, no publishing, no accepted-video replacement, no ROOT Media Engine/Worker or BullRoot.
 - Acceptance: deterministic tests, valid original fixture, inspectable preview/metadata, hosted evidence if available, security/dependency/license review. Code-only is not GREEN.
 - Register-first status: **REGISTERED; implementation not started.**
+
+
+## Batch 4 — Lottie Animation Asset Library compatibility pilot — IMPLEMENTED / PARTIAL — 2026-12-11
+- Registration-first completed on branch `feat/lottie-asset-library-batch4`; detailed brief: `register/LOTTIE_ASSET_LIBRARY_BATCH4.md`.
+- Original shape-only JSON fixture, strict validator, 10-case test suite, labelled static SVG reference preview and CPU-only GitHub Actions workflow added.
+- No third-party asset or Lottie runtime dependency introduced; original geometry only. Lottie remains optional asset input, GSAP/HyperFrames scene owner, FFmpeg final renderer.
+- Local Node 22.16.0 evidence: syntax checks PASS; fixture contract PASS; 10/10 validator tests PASS.
+- Workflow uses Ubuntu 24.04, Node 22.19.0, one worker, no package installs or network runtime dependencies, artifact retention 3 days.
+- Hosted Actions, real Lottie player/render compatibility and visual review remain PENDING; no production adoption/Green claim.
+- License gate: format is not a license. Future assets require per-item provenance, commercial permission, attribution and redistribution/modification rights review. Pilot contains only original authored geometry.
+- Security/cost boundary: no paid APIs/assets, secrets, private voice/audio, TTS, deployment/publishing, accepted-video changes, RME/Worker or BullRoot.
+- Current implementation branch head recorded after the final PR preparation commit; PR review/merge remains separate and requires explicit user approval.
