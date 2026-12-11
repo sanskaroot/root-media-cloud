@@ -45,3 +45,12 @@ Build the first executable integration seam for ROOT Media Cloud's Production Li
 
 ## Status and reporting
 Registration is committed before implementation. Report implementation, tests, security/execution boundaries, hosted run/artifact, commit SHA and blockers separately. GREEN is prohibited until all acceptance gates relevant to this batch are verified. Contract pass does not imply visual/render production acceptance.
+
+
+## Implementation and hosted evidence — 2026-12-11
+- Implementation: `production-library/integration/build-manifest.js`, `manifest.v1.schema.json`, `test-integration.js`, execution fixture, README and GitHub Actions workflow.
+- Hosted run **48823487140 SUCCESS**, Node 22.19.0, Ubuntu 24.04. Story Engine 13/13; Storyboard Engine 15/15; integration suite **20/20**; manifest generation and artifact upload PASS.
+- Manifest SHA-256: `500ab21192f660d8314dba96d6a21e74aa3f7f056208af236ee332e22158a5ac`; 3 scenes / 15 seconds.
+- Artifact ID `16542723067`; archive SHA-256 `851b296d5b5287e974875a5a5cbee2595454a4b0f78723f752101267ce3736c9`.
+- PR #86 is open/unmerged. No merge approval was requested or acted on.
+- Contract integration is verified. Actual HyperFrames render, FFmpeg MP4, audio sync, captions, rendered-file QC and visual acceptance remain not verified.
