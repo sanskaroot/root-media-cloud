@@ -2283,5 +2283,6 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Contract suite covers 4 valid examples + 9 invalid cases, including approval gates, owner boundaries, provenance/license, references, idempotency and concurrency=1.
 - Added CPU-only Actions workflow (Ubuntu 24.04, Node 22.19.0, one worker; no dependency installation).
 - No runtime engines, queues, workers, TTS or new renderer implemented in this batch; FFmpeg final-render ownership and HyperFrames/GSAP architecture preserved.
-- Local test execution and hosted CI evidence are pending at register time; no GREEN claim.
+- Local Node 22.16.0 execution: JSON Schema syntax PASS; validator/test JS syntax PASS; 4 valid + 9 invalid cases PASS (13/13). One test expectation was corrected to match the validator's required-field error message.
+- Hosted CI evidence remains pending; no GREEN claim.
 - No paid APIs/assets, private media, secrets, auto-publishing, accepted-video mutation, ROOT Media Engine/Worker or BullRoot changes.
