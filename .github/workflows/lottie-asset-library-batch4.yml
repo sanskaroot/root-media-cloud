@@ -37,6 +37,12 @@ jobs:
           mkdir -p evidence/lottie-batch4
           node motion-graphics/lottie-asset-library-batch4/validate-lottie.js motion-graphics/lottie-asset-library-batch4/original-shape-pilot.json | tee evidence/lottie-batch4/validation.json
           node motion-graphics/lottie-asset-library-batch4/test-lottie.js
+      - name: Install pinned Lottie runtime and Playwright
+        run: npm install --no-save --no-audit --no-fund lottie-web@5.13.0 playwright@1.52.0
+      - name: Install Chromium for real SVG runtime render
+        run: npx playwright install --with-deps chromium
+      - name: Render original Lottie JSON with lottie-web SVG renderer
+        run: node motion-graphics/lottie-asset-library-batch4/test-runtime-render.js
       - name: Record fixture and preview hashes
         run: |
           sha256sum motion-graphics/lottie-asset-library-batch4/original-shape-pilot.json motion-graphics/lottie-asset-library-batch4/reference-preview.svg | tee evidence/lottie-batch4/sha256.txt
