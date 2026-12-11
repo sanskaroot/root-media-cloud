@@ -2230,3 +2230,11 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Acceptance gates: (1) parser/serializer tests for Hindi Unicode, punctuation, word timestamps and monotonicity; (2) CLI invocation contract verified against upstream whisper.cpp; (3) hosted CPU smoke test without private media; (4) actual Hindi speech accuracy remains pending until a rights-cleared Hindi WAV fixture or approved external Suraj Voice input is supplied; never claim ASR accuracy from silence/tone.
 - Planned deliverables: reusable transcript JSON schema, robust SRT/VTT writer, whisper.cpp adapter, unit tests, hosted workflow and explicit evidence/blocker report.
 - Status at registration: REGISTERED; implementation not yet started.
+
+
+### Batch 2 implementation record — whisper.cpp Hindi timing adapter
+- Registered first on branch before implementation: `fc20fa698849e2f2a53fddc9cf2a37269c460b8a`.
+- Added a UTF-8 token-timing normalizer and SRT/VTT serializers; no TTS engine, audio fixture, model binary, or private voice file added.
+- Added deterministic unit tests and a GitHub Actions CPU-only preflight that builds upstream whisper.cpp from pinned commit `1cffd26ecde93c58913779ba22f66c90afc60ebd` and checks Hindi/JSON/word-output/CPU flags.
+- Acceptance boundary: CI build + parser tests do not prove Hindi ASR quality. Real speech inference and word alignment remain pending a rights-cleared Hindi WAV fixture and model-weight license/provenance check.
+- Status at implementation commit: code and tests committed; hosted Actions evidence pending.
