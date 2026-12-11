@@ -1,0 +1,36 @@
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/devanagari)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License are to stimulate worldwide development of collaborative font projects and provide a free and open framework for sharing and improving fonts.
+
+The OFL allows the licensed fonts to be used, studied, modified and redistributed freely as long as they are not sold by themselves. Fonts, including derivative works, can be bundled, embedded, redistributed and/or sold with software provided the required notice and license are included. Fonts and derivatives must remain under this license. The requirement for fonts to remain under this license does not apply to documents created using the fonts.
+
+DEFINITIONS
+"Font Software" refers to the files released by the copyright holders under this license.
+"Reserved Font Name" refers to names specified as reserved in the copyright notice.
+"Original Version" refers to the font software as distributed by the copyright holders.
+"Modified Version" refers to a version changed by adding, deleting, substituting or changing format or environment.
+"Author" refers to any designer, engineer, programmer or other contributor.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining a copy of the Font Software, to use, study, copy, merge, embed, modify, redistribute, and sell modified and unmodified copies of the Font Software, subject to these conditions:
+
+1. Neither the Font Software nor any individual component may be sold by itself.
+2. Original or Modified Versions may be bundled, redistributed, or sold with software, provided each copy contains the copyright notice and this license.
+3. Modified Versions may not use Reserved Font Names without written permission.
+4. Copyright holders' or authors' names may not be used to promote or endorse a Modified Version, except to acknowledge their contribution or with permission.
+5. Font Software, modified or unmodified, must be distributed entirely under this license and not another license. This restriction does not apply to documents created using the fonts.
+
+TERMINATION
+This license becomes null and void if the above conditions are not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM USE OR INABILITY TO USE THE FONT SOFTWARE.
