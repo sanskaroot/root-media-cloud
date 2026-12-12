@@ -2604,3 +2604,12 @@ CPU-first, single worker by default, pinned Actions/dependencies, least-privileg
 - Corrected canonical schema for outline-only chapters with empty scenes before GATE 1; script review requires scenes. Added chapter claimRefs/sourceRefs and preserved hash-bound upstream approvals across downstream revision increments.
 - Live provider smoke run `48932012364` SUCCESS at `436a7e599af0b50d25945eb2941c439d6d24583a`: OpenAlex 3, Crossref 3, Wikimedia 3 candidate records for ancient pyramids topic. Metadata connectivity only, not research completion.
 - **PENDING:** exact-head offline Actions tests/artifact inspection; real Hindi model bakeoff; actual GitHub event integration for merge-backed GATE 1/GATE 2. No production LLM selected and no real topic outline/script acceptance yet.
+
+
+### Film Studio Batch 2 — hosted evidence / merge record (2026-12-12)
+- **MERGED:** PR #115; main SHA `b729dc67d6890a630dc87bd0ed3948a37e097081`.
+- **EXACT-HEAD TEST:** PR head `2e7108e730d0ead2a58c8821ff38ae190aa3b886`; Actions run `48932247855` SUCCESS; JSON schemas/fixtures, canonical validator and deterministic export diff passed; **57/57 tests PASS**.
+- **ARTIFACT:** ID `16597584996`, 49,722 bytes; SHA-256 `fb9c25f229dd28b58de4235e9d018144d0b191e2c6bdbafb753c0d9bc3da0051`; downloaded and inspected (50 files; all JSON parse; all expected files present; fixture exercises all eight scene types).
+- **LIVE SOURCE PROVIDER SMOKE:** run `48932012364` SUCCESS; OpenAlex 3, Crossref 3 and Wikimedia 3 metadata candidates for test topic. This does not prove a five-source fact-checked research ledger.
+- **SECURITY:** CPU-only Node 22.19.0; pinned Actions; public metadata APIs only; no credentials, paid APIs, model download, private media, GPU, publishing/deployment or other repo/device changes.
+- **STATUS: PARTIAL.** LLM model Hindi quality/resource bakeoff remains pending; actual GitHub event workflow to create/verify merge-backed gate PRs and write approval receipts remains pending; no real topic research/outline/script acceptance. The gate helper is not represented as end-to-end integrated.
