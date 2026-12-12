@@ -100,3 +100,10 @@ Batch 3 is GREEN only when one TTS engine is legally acceptable for the intended
 - Before implementation, compare the voice-core source against this clean base file-by-file. Preserve newer mainline audio-QC and engine-registry contracts; do not replace them with legacy CommonJS variants.
 - Scope: reapply only genuinely missing, compatible Batch 3 files/changes; keep GATE-2 approval hash stability fix; no PR merge, model download, paid API, new credential, deploy, or publish.
 - Status remains PARTIAL until exact-head CI, real Hindi WAV word-timing/alignment and pronunciation evidence, license review, and human listening acceptance are recorded.
+
+
+### CI failure and compatibility correction (2026-12-12)
+- Exact-head PR #124 run `48958306328` exposed four failures caused by stale Voice stage/test calls to `parseWav` and `validateVoiceWav`, while clean mainline Audio QC exports `inspectWavBuffer` and `assertAudioQc`.
+- Corrected `src/stages/voice/run-voice.js` to use the mainline inspector/QC gate and calculate an immutable WAV SHA-256; corrected `tests/voice-stage.test.js` to assert against the supported Audio QC contract (including accepted multichannel PCM inspection).
+- The original run reported 50/54 pass in the Voice contracts suite and 75/79 in the combined suite; GATE-2 regression passed. Fix commit(s): `b1734000835bb87001ee26bb5e0b1c32603f73b4`, `01e1dc589b9f975bd0626ff0bb573a36eb9d1706`.
+- Awaiting new exact-head Actions before claiming test pass. Real Hindi WAV, actual engine alignment, licensing and human listening evidence remain outstanding; Batch 3 remains PARTIAL.
