@@ -1,0 +1,98 @@
+name: Film Studio — Batch 5 Two-Chapter Render, Retry and Concat
+
+on:
+  pull_request:
+    paths:
+      - "src/render/chapter-pipeline.js"
+      - "tests/render-chapter-pipeline.test.js"
+      - "production-library/chapter-render/**"
+      - "production-library/story-engine/**"
+      - "production-library/storyboard-engine/**"
+      - "production-library/integration/**"
+      - "production-library/render-adapter/**"
+      - ".github/workflows/film-studio-batch5-chapter-e2e.yml"
+      - "register/FILM_STUDIO_BATCH5_CHAPTER_RENDER.md"
+      - "REGISTER.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: film-studio-batch5-chapter-e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  two-chapter-e2e:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.19.0"
+      - name: Install runner media tools and Devanagari font
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fontconfig woff2
+          node --version
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
+          fc-match "Noto Sans Devanagari" | grep -qi "Noto Sans Devanagari"
+      - name: Run chapter planner and renderer contract tests
+        run: |
+          node --test tests/render-chapter-pipeline.test.js
+          node --test production-library/chapter-render/test-executor-contract.js
+          node production-library/story-engine/test-story.js
+          node production-library/storyboard-engine/test-storyboard.js
+          node production-library/integration/test-integration.js
+          node production-library/render-adapter/test-render-adapter.js
+      - name: Inject one controlled chapter-two failure after chapter one succeeds
+        shell: bash
+        run: |
+          set +e
+          node production-library/chapter-render/execute-chapters.js --root /tmp/batch5 --fail-once chapter-two
+          status=$?
+          set -e
+          test "$status" -eq 42
+          test -s /tmp/batch5/chapters/film-studio-fixture/r1/chapter-one.mp4
+          test ! -e /tmp/batch5/chapters/film-studio-fixture/r1/chapter-two.mp4
+          test -s /tmp/batch5/receipts/chapter-one.json
+          test -s /tmp/batch5/failure-injection/chapter-two.failed-once.json
+          node -e "const x=require('/tmp/batch5/first-pass.json'); if(!/^[a-f0-9]{64}$/.test(x.chapterOneSha256)) process.exit(1)"
+          sha256sum /tmp/batch5/chapters/film-studio-fixture/r1/chapter-one.mp4 | tee /tmp/batch5/chapter-one-before-retry.sha256
+      - name: Resume and render only failed chapter two, then concatenate
+        run: node production-library/chapter-render/execute-chapters.js --root /tmp/batch5
+      - name: Verify retry-only evidence, final MP4 and hashes
+        run: |
+          node - <<'NODE'
+          const fs=require('node:fs');
+          const crypto=require('node:crypto');
+          const root='/tmp/batch5';
+          const report=JSON.parse(fs.readFileSync(root+'/e2e-report.json','utf8'));
+          const first=JSON.parse(fs.readFileSync(root+'/first-pass.json','utf8'));
+          const actual=crypto.createHash('sha256').update(fs.readFileSync(root+'/chapters/film-studio-fixture/r1/chapter-one.mp4')).digest('hex');
+          if(report.status!=='synthetic-chapter-e2e-passed') throw new Error('E2E status not passed');
+          if(!report.retryEvidence.chapterOneReused || !report.retryEvidence.chapterOneShaPreserved || actual!==first.chapterOneSha256) throw new Error('chapter one was not immutably reused');
+          if(!report.retryEvidence.chapterTwoFailureInjected) throw new Error('chapter two failure injection missing');
+          if(report.final.chapterCount!==2 || !/^[a-f0-9]{64}$/.test(report.final.sha256)) throw new Error('final concat receipt invalid');
+          if(!Object.values(report.final.qc.checks).every(Boolean)) throw new Error('final ffprobe QC incomplete');
+          console.log(JSON.stringify(report,null,2));
+          NODE
+      - name: Upload synthetic chapter MP4s and QC evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: film-studio-batch5-two-chapter-render-e2e
+          path: |
+            /tmp/batch5/chapters/**/*.mp4
+            /tmp/batch5/final-film.mp4
+            /tmp/batch5/receipts/**
+            /tmp/batch5/e2e-report.json
+            /tmp/batch5/first-pass.json
+            /tmp/batch5/failure-injection/**
+            /tmp/batch5/chapter-one-before-retry.sha256
+          retention-days: 3
+          if-no-files-found: warn

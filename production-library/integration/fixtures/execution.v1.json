@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "execution",
+  "assets": [
+    {
+      "asset_id": "hindi-title-svg",
+      "media_type": "image/svg+xml",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source": "original synthetic fixture",
+      "license": "CC0-1.0",
+      "commercial_use": true,
+      "redistribution_allowed": true
+    }
+  ],
+  "job": {
+    "job_id": "render-job-001",
+    "idempotency_key": "batch8-fixture-idempotency-001",
+    "concurrency": 1,
+    "retry_limit": 2,
+    "checkpoint": "storyboard-validated",
+    "approval_required": true
+  },
+  "approval": {
+    "before_render": true,
+    "before_publish": true,
+    "publish_approved": false
+  },
+  "output": {
+    "version": "v1",
+    "destination": "artifacts/render/v1.mp4",
+    "overwrite_accepted": false
+  }
+}

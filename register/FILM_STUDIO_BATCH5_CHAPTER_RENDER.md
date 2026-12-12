@@ -79,3 +79,44 @@ Batch 5 remains PARTIAL until the hosted two-chapter render, induced single-chap
 6. Before implementation, port/reuse audit must verify the Batch 9 renderer source and workflow dependencies against this branch. PR #125 is a separate branch based on an older base; do not merge, rebase or force-push it. Copy only the minimum reviewed renderer files/dependencies into a new isolated Batch 5 feature branch or implement a narrow adapter after checking dependencies.
 
 Security: synthetic-only fixture, max parallel 1, bounded timeouts, safe relative paths, no arbitrary shell input, no secrets, no model/package downloads, no production user videos, no publish/deploy/merge. Batch 5 stays PARTIAL until hosted E2E evidence passes.
+
+
+### Register-first implementation slice — real two-chapter execution (2026-12-12)
+- New feature branch: `feat/film-studio-batch5-execution-register-first-20261212`; exact base: `8f931bdebc449bca8dd287dab9bb0b46ae99dac1` (current clean Batch 3 PR #124 head).
+- Objective: close the gap between the existing chapter plan/receipt contracts and actual chapter MP4 execution. Reuse the reviewed Batch 9 HyperFrames/GSAP/FFmpeg implementation; do not add another renderer or final encoder.
+- Required implementation: isolated per-chapter render adapter; deterministic manifest/receipt binding; serial execution; safe output roots; immutable accepted chapter outputs; failure-only retry; resume/reuse; ordered concat; ffprobe and A/V QC.
+- Port rule: PR #125 is based on an obsolete intermediate Batch 3 commit and is not mergeable as-is. Inspect its exact source/workflow and copy only the minimum required renderer files into this branch; do not rebase, force-push, merge or alter PR #125.
+- Test plan: two synthetic Hindi chapters, one injected chapter failure, rerun only the failed chapter, unchanged successful chapter SHA, deterministic final concat, 1280x720/30fps/H.264/yuv420p/AAC, ffprobe, A/V tolerance and artifact SHA.
+- Runtime constraints: GitHub-hosted CPU runner, one worker, bounded job timeout, pinned HyperFrames version, no production assets, no TTS/model downloads, no paid services/credentials, no deployment/publishing. No local laptop changes.
+- Status before implementation: REGISTERED only. No render or execution acceptance claimed. Batch 5 remains PARTIAL until the complete hosted E2E evidence is inspected.
+
+
+### Implementation snapshot — real two-chapter executor submitted; hosted E2E pending (2026-12-12)
+- Ported the reviewed Story Engine / Storyboard Engine dependencies already present on the clean base, plus the minimum Batch 9 manifest builder, synthetic execution fixture, manifest schema/tests and HyperFrames adapter/tests from PR #125. No obsolete branch merge/rebase/force-push was performed.
+- Added `production-library/chapter-render/execute-chapters.js`: builds a GATE-3-bound synthetic chapter plan; renders each chapter in an isolated workspace using the existing HyperFrames/GSAP adapter; FFmpeg encodes each chunk as 1280×720/30fps H.264/yuv420p + AAC; writes immutable SHA-256 receipts; injects a one-time chapter-two failure; resumes by reusing chapter one and rendering only chapter two; concatenates in order; checks ffprobe profile, A/V duration and black-frame events; writes an E2E report.
+- Added executor contract tests for path traversal, profile validation, A/V drift and two-chapter plan binding. Added least-privilege hosted workflow using one CPU worker and short-retention synthetic artifacts.
+- Commits: executor `87a65eeff4f623dc817139c033cd15ff05c87c62`; hardening `11eb8d4cb9cb8ec6171de3e12d7bbd37f573195f`; tests `9b476392c1c3954ac9246a16d736a40d471248f8`; workflow `85ba7d60d34aa6998239a2af441262006094c27e`.
+- **NOT YET VERIFIED:** no Actions run has executed this workflow; no chapter MP4, retry evidence, final concat, ffprobe result or artifact SHA is claimed. Exact-head CI is required. This is synthetic fixture execution only, not a real approved film or production GREEN.
+- Safety: no private/production media, TTS/model weights, paid API, credentials, local device, deployment, publishing, merge or accepted user video was touched.
+
+
+### Hosted two-chapter render / retry / concat — exact-head evidence (2026-12-12)
+- Exact tested head: `5dd1ddfe6bbf250ac35aab94a6798388c49ce503`; PR #126 workflow run `48979071568`, job `150647279469`: SUCCESS; all 9 steps completed successfully.
+- Contract suites passed: chapter planner/receipt tests, executor contract tests, Story Engine, Storyboard Engine, manifest integration and HyperFrames adapter tests.
+- Actual synthetic chapter renders: chapter one 10.000s, chapter two 5.000s; each independently encoded as 1280×720, 30/1 fps, H.264/yuv420p + AAC.
+- Failure/retry proof: chapter two failed once by controlled injection after chapter one was accepted; resume reported `chapterOneReused=true`, `chapterOneShaPreserved=true`, `chapterTwoFailureInjected=true`. Chapter-one SHA remained `c57e696e4e1f7a2c3010b0cec5e2b1f65893dddde9b28d2ac9d74132ab522990`; chapter-two SHA `f601a04a3803650daca8f699dae6d672a8f294d51402af0220ba402a35bda872`.
+- Final concat: 2 chapters; 15.000s video / 15.021333s audio (21.333ms difference); H.264, 1280×720, 30/1 fps, yuv420p, AAC; all 9 ffprobe checks PASS; black-frame events 0; file size 871,832 bytes; final MP4 SHA-256 `4621c6825b2d74564425a50b6bcd5f173e98912b7950a14a0373467f98248041`.
+- Artifact ID `16618244400`, 7,132,821 bytes; ZIP SHA-256 `307f636316d500bf92775245e76d0199568347468073caa8851308112700edea`. Downloaded/unpacked; ZIP digest independently matched; chapter/final MP4 SHA values independently matched; final and chapter files independently ffprobed; two captured Devanagari frames visually inspected for readable glyphs/layout.
+- **Technical Batch 5 acceptance: GREEN for the synthetic two-chapter execution/retry/concat path only.** This is not a real approved film, real stills/voice, or production release certification.
+- Follow-up hygiene: the first artifact included temporary node_modules (385 files). Workflow was narrowed to upload only chapter/final MP4s, receipts and QC evidence; corrected concurrency expression. That workflow-only follow-up needs its own exact-head rerun before closure of the revised PR head.
+- Security: GitHub-hosted CPU worker, concurrency 1, synthetic-only media and 3-day artifact retention; no private assets, model downloads, credentials, paid APIs, local device, deployment or publishing.
+
+
+### Revised workflow exact-head rerun — minimal artifact independently inspected (2026-12-12)
+- Exact tested head: `68a73202d49f357efd57a40c0160516e44151762`; PR #126 run `48979344007`, job `150648196906`: SUCCESS; all steps completed, including contract tests, injected failure, resume, concat, verification and artifact upload.
+- Retry evidence again passed: chapter two failed once; chapter one was reused with its first-pass SHA unchanged; only chapter two rendered on resume.
+- Chapter one SHA-256 `48d9f88b8737fcac2468f652a26ca501b4436b07632d7825e37c0d5f3471c51f`; chapter two SHA-256 `f601a04a3803650daca8f699dae6d672a8f294d51402af0220ba402a35bda872`.
+- Final MP4 SHA-256 `a97d0a0f406514c8ea60a2ade05655ef0beb0f21725e2eec0a89ba57a41e8370`; 874,005 bytes; 15.000s video / 15.021333s audio; 1280×720, 30/1 fps, H.264/yuv420p + AAC; A/V difference 21.333ms; all ffprobe checks PASS; black-frame events 0.
+- Minimized artifact ID `16619201821`, 1,679,253 bytes, exactly 9 files; ZIP SHA-256 `840d5d532aa443b71c7ed237ff131b7f0d488c7678ab8b7a613fd9324c85f862`. Downloaded/unpacked; artifact ZIP hash and all three MP4 hashes independently matched; final MP4 independently ffprobed.
+- Workflow hygiene verified: artifact excludes temporary node_modules/project workspaces; concurrency expression corrected. Node 20 deprecation warnings from pinned GitHub actions remain maintenance-only; run passed.
+- **Batch 5 technical acceptance GREEN for the synthetic two-chapter execution/retry/concat path.** Real film still remains outside this synthetic test.

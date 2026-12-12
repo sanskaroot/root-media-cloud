@@ -2737,3 +2737,34 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Verified only deterministic chapter planning/receipt/retry/resume contracts. No MP4 chunk execution, real failure injection, concat, ffprobe or A/V acceptance yet; Batch 5 remains PARTIAL.
 - Next execution slice registered before implementation: reuse audited Batch 9 HyperFrames/FFmpeg renderer, implement isolated serial chapter executor with actual SHA receipts and immutable output; hosted synthetic two-chapter failure/retry/resume, concat, ffprobe/QC and artifact inspection. PR #125 is separate/older-base; no merge/rebase/force-push.
 - Security boundaries: synthetic only, concurrency 1, safe paths, no downloads/credentials/paid services, no production video changes, no merge/deploy/publish.
+
+
+## Film Studio v1.0 — Batch 5 real chapter execution slice register-first (2026-12-12)
+- Feature branch: `feat/film-studio-batch5-execution-register-first-20261212`; base clean Batch 3 PR #124 head `8f931bdebc449bca8dd287dab9bb0b46ae99dac1`.
+- Detailed register: `register/FILM_STUDIO_BATCH5_CHAPTER_RENDER.md`.
+- Scope: isolated HyperFrames chapter renders, immutable receipts, failure-only retry/resume, ordered FFmpeg concat, ffprobe/A-V QC and synthetic hosted artifact.
+- PR #125 is an obsolete-base draft; no rebase/force-push/merge. Port only reviewed renderer source into this branch.
+- Security: CPU-only, one worker, synthetic-only, no model/TTS downloads, credentials, paid APIs, deployment, publishing or local device changes.
+- **REGISTERED ONLY; implementation and E2E verification pending.**
+
+
+### Batch 5 real chapter execution implementation snapshot (2026-12-12)
+- Branch: `feat/film-studio-batch5-execution-register-first-20261212`; executor, retry/concat workflow and contract tests committed.
+- Reused Batch 9 HyperFrames/GSAP/FFmpeg code by reviewed source port; no merge/rebase/force-push of obsolete PR #125.
+- Hosted E2E pending: two chapter MP4s, injected chapter-two failure, chapter-one immutable reuse, final concat, ffprobe/A-V/black-frame QC and artifact SHA not yet verified.
+- **PARTIAL; no production readiness claim.** Synthetic-only, CPU single worker, no private media, paid services, credentials, deploy or publish.
+
+
+### Batch 5 synthetic two-chapter execution — hosted evidence (2026-12-12)
+- Exact tested head `5dd1ddfe6bbf250ac35aab94a6798388c49ce503`; PR #126 run `48979071568` SUCCESS, all steps passed.
+- Two real HyperFrames/FFmpeg chapter MP4s: 10s + 5s; injected chapter-two failure; chapter-one reused with unchanged SHA; final concat passed ffprobe 1280×720/30fps/H.264/yuv420p/AAC, A/V delta 21.333ms, zero black-frame events.
+- Final MP4 SHA-256 `4621c6825b2d74564425a50b6bcd5f173e98912b7950a14a0373467f98248041`; artifact ID `16618244400`, ZIP SHA-256 `307f636316d500bf92775245e76d0199568347468073caa8851308112700edea`; downloaded and independently inspected.
+- **Batch 5 technical synthetic acceptance GREEN only; real film production acceptance remains PARTIAL.** Workflow artifact-size/concurrency cleanup committed afterward and awaits exact-head rerun.
+
+
+### Batch 5 final exact-head technical evidence (2026-12-12)
+- Revised PR #126 head `68a73202d49f357efd57a40c0160516e44151762`; Actions run `48979344007` SUCCESS.
+- Failure/retry/resume proven; chapter one reused unchanged; chapter two rerendered; two chapter MP4s concatenated.
+- Final MP4 SHA-256 `a97d0a0f406514c8ea60a2ade05655ef0beb0f21725e2eec0a89ba57a41e8370`; FFprobe 1280×720/30fps/H.264/yuv420p/AAC, A/V delta 21.333ms, zero black-frame events.
+- Artifact `16619201821`, 9 files, ZIP SHA-256 `840d5d532aa443b71c7ed237ff131b7f0d488c7678ab8b7a613fd9324c85f862`; downloaded and independently inspected.
+- **Batch 5 synthetic technical acceptance GREEN; production-film acceptance remains PARTIAL.**
