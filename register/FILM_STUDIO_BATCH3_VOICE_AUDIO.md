@@ -118,3 +118,10 @@ Batch 3 is GREEN only when one TTS engine is legally acceptable for the intended
 - Batch 3 remains PARTIAL; actual Hindi TTS bakeoff, real audio/alignment, licensing decision and native-speaker listening acceptance are not yet demonstrated.
 
 - Follow-up exact-head run `48958618622` caught a syntax error in the new test regex (not a runtime defect); simplified the assertion to match stable error text without an escaped slash. Corrected test commit: `fe0a587c8504afd72277a4338923bc5e05220d51`. Rerun required.
+
+
+### Exact-head CI follow-up — malformed test regex persists (2026-12-12)
+- PR #124 exact head `a5ee2195c35748db24040b67927dc1fde6f7788d`: Voice Audio run `48958687754` and Voice Stage run `48958687736` both failed because `tests/voice-stage.test.js` line 6 still contains an unterminated regular-expression literal in the corrupt-WAV assertion. Logs: 69/70 pass in combined Voice Audio; 44/45 pass in Voice Stage. This is a test-source syntax defect; audio QC runtime tests that loaded passed.
+- The previous attempted regex simplification was not reflected in the committed file (the assertion still ends `|invalid RIFF);`). Corrective action: replace the regex assertion with a plain predicate/expected-message assertion that avoids regex escaping entirely; inspect the resulting exact file before commit.
+- Other exact-head workflows: 20-second Kids render SUCCESS; Batch 1, Batch 2 CPU preflight, Research/Outline/Script, Batch 4, Story Engine Batch 6/7, Asset Library Batch 8, Character/Background Batch 9 SUCCESS.
+- Register-first correction recorded before code edit. No merge/deploy/publish; Batch 3 remains PARTIAL until corrected exact-head CI plus real Hindi voice evidence.
