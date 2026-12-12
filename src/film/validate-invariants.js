@@ -1,33 +1,46 @@
 const {TYPES,schemaFor}=require("./scene-types");
 const {validateSchema}=require("./schema-validator");
 const {isApprovalValid}=require("./approval-receipts");
+const {isChapterRenderCurrent}=require("./chapter-render-receipts");
 function words(s){return String(s||"").trim().split(/\s+/u).filter(Boolean).length;}
 function validateInvariants(film,root=process.cwd()){
  const errors=[];const add=(path,code,message)=>errors.push({path,code,message});
- const sourceIds=new Set((film.sources||[]).map(s=>s.id));
- const sceneIds=new Set();const sceneTypes=new Set(TYPES);
- (film.sources||[]).forEach((s,i)=>{if(s.quote&&words(s.quote)>15)add(`$.sources[${i}].quote`,"QUOTE_TOO_LONG","Source quote exceeds 15 words");});
+ const sourceIds=new Set((film.sources||[]).map(s=>s.id));const claimIds=new Set((film.researchClaims||[]).map(c=>c.id));
+ const chapterIds=new Set(),sceneIds=new Set(),sceneTypes=new Set(TYPES);
+ (film.sources||[]).forEach((s,i)=>{if(s.quote&&words(s.quote)>15)add(`$.sources[${i}].quote`,"QUOTE_TOO_LONG","Source quote exceeds 15 words");for(const id of s.claimIds||[])if(!claimIds.has(id))add(`$.sources[${i}].claimIds`,"DANGLING_CLAIM_REF",`Unknown claim: ${id}`);});
  (film.researchClaims||[]).forEach((c,i)=>{for(const ref of c.sourceRefs||[])if(!sourceIds.has(ref))add(`$.researchClaims[${i}].sourceRefs`,"DANGLING_SOURCE_REF",`Unknown source: ${ref}`);});
  (film.chapters||[]).forEach((ch,ci)=>{
+  const cp=`$.chapters[${ci}]`;if(chapterIds.has(ch.id))add(cp+".id","DUPLICATE_CHAPTER_ID","Duplicate chapter id");chapterIds.add(ch.id);
+  if(ch.order!==ci+1)add(cp+".order","CHAPTER_ORDER","Chapter order must be contiguous starting at 1");
   (ch.scenes||[]).forEach((sc,si)=>{
-   const p=`$.chapters[${ci}].scenes[${si}]`;
-   if(sceneIds.has(sc.id))add(p+".id","DUPLICATE_SCENE_ID","Duplicate scene id");sceneIds.add(sc.id);
+   const p=`${cp}.scenes[${si}]`;if(sceneIds.has(sc.id))add(p+".id","DUPLICATE_SCENE_ID","Duplicate scene id");sceneIds.add(sc.id);
+   if(sc.order!==si+1)add(p+".order","SCENE_ORDER","Scene order must be contiguous within its chapter");
    if(!sceneTypes.has(sc.type)){add(p+".type","UNKNOWN_SCENE_TYPE",`Unsupported scene type: ${sc.type}`);return;}
    if(!Array.isArray(sc.sourceRefs)||sc.sourceRefs.length===0)add(p+".sourceRefs","SOURCE_REQUIRED","Every factual scene needs a sourceRef");
    for(const ref of sc.sourceRefs||[])if(!sourceIds.has(ref))add(p+".sourceRefs","DANGLING_SOURCE_REF",`Unknown source: ${ref}`);
    const schema=schemaFor(sc.type,root);for(const e of validateSchema(sc.props,schema,schema,p+".props",[]))errors.push(e);
-   const propRefs=[];if(sc.type==="quote-card")propRefs.push(sc.props.sourceRef);if(sc.type==="timeline")for(const ev of sc.props.events||[])propRefs.push(...(ev.sourceRefs||[]));if(sc.type==="compare-split"){propRefs.push(...(sc.props.left?.sourceRefs||[]),...(sc.props.right?.sourceRefs||[]));}
+   const propRefs=[];if(sc.type==="quote-card"||sc.type==="stat-counter")propRefs.push(sc.props.sourceRef);if(sc.type==="timeline")for(const ev of sc.props.events||[])propRefs.push(...(ev.sourceRefs||[]));if(sc.type==="compare-split")propRefs.push(...(sc.props.left?.sourceRefs||[]),...(sc.props.right?.sourceRefs||[]));
    for(const ref of propRefs)if(!sourceIds.has(ref))add(p+".props","DANGLING_PROP_SOURCE_REF",`Unknown source in props: ${ref}`);
+   if(sc.type==="quote-card"&&words(sc.props.quote)>15)add(p+".props.quote","QUOTE_TOO_LONG","Quote card text exceeds 15 words");
    if(sc.durationSec!==null&&(sc.durationSec<=0||sc.durationSec>25))add(p+".durationSec","SCENE_DURATION","Scene duration must be >0 and <=25 seconds");
   });
  });
  if(film.status?.research==="complete"&&(film.sources||[]).length<5)add("$.sources","SOURCE_MINIMUM","Completed research requires at least five sources");
- if(film.status?.voice==="complete")for(const [ci,ch] of (film.chapters||[]).entries())for(const [si,sc] of ch.scenes.entries())if(sc.durationSec===null||sc.durationSec<=0)add(`$.chapters[${ci}].scenes[${si}].durationSec`,"VOICE_DURATION_REQUIRED","Voice-complete scenes require measured duration");
+ if(film.status?.voice==="complete"){
+  const lineMap=new Map((film.voice?.lines||[]).map(l=>[l.id,l]));const sceneMap=new Map((film.chapters||[]).flatMap(c=>c.scenes).map(s=>[s.id,s]));
+  for(const [ci,ch] of (film.chapters||[]).entries())for(const [si,sc] of ch.scenes.entries()){
+   if(sc.durationSec===null||sc.durationSec<=0)add(`$.chapters[${ci}].scenes[${si}].durationSec`,"VOICE_DURATION_REQUIRED","Voice-complete scenes require measured duration");
+   if(sc.narration&&!sc.audioLineIds.length)add(`$.chapters[${ci}].scenes[${si}].audioLineIds`,"AUDIO_LINE_REQUIRED","Narrated scenes need at least one voice line");
+   for(const lineId of sc.audioLineIds||[]){const line=lineMap.get(lineId);if(!line)add("$.voice.lines","AUDIO_LINE_REF","Scene references an unknown voice line");else if(line.sceneId!==sc.id)add("$.voice.lines","AUDIO_SCENE_MISMATCH","Voice line belongs to a different scene");}
+  }
+  for(const line of film.voice?.lines||[]){if(!sceneMap.has(line.sceneId))add("$.voice.lines","VOICE_SCENE_REF",`Unknown scene ${line.sceneId}`);let last=-1;for(const t of line.wordTimings||[]){if(t.startMs<last||t.endMs<=t.startMs)add("$.voice.lines","WORD_TIMING_ORDER","Word timings must be ordered and have positive duration");last=t.endMs;}}
+ }
  if(film.status?.stills==="approved"){
   const byScene=new Map();for(const st of film.stills?.items||[])byScene.set(st.sceneId,(byScene.get(st.sceneId)||0)+1);
   for(const id of sceneIds)if(byScene.get(id)!==1)add("$.stills.items","STILL_COVERAGE",`Expected exactly one still for scene ${id}`);
-  for(const st of film.stills?.items||[])if(!sceneIds.has(st.sceneId))add("$.stills.items","ORPHAN_STILL",`Still references unknown scene ${st.sceneId}`);
+  for(const st of film.stills?.items||[]){if(!sceneIds.has(st.sceneId))add("$.stills.items","ORPHAN_STILL",`Still references unknown scene ${st.sceneId}`);if(st.reviewState!=="approved"||st.rightsStatus!=="approved")add("$.stills.items","STILL_NOT_APPROVED",`Still ${st.sceneId} is not review- and rights-approved`);}
  }
+ const rendered=new Set();for(const [i,r] of (film.render?.chapters||[]).entries()){if(rendered.has(r.chapterId))add(`$.render.chapters[${i}]`,"DUPLICATE_CHAPTER_RENDER","Duplicate render receipt for chapter");rendered.add(r.chapterId);if(!chapterIds.has(r.chapterId))add(`$.render.chapters[${i}]`,"UNKNOWN_RENDER_CHAPTER","Render receipt references unknown chapter");if(r.status==="complete"&&!isChapterRenderCurrent(film,r))add(`$.render.chapters[${i}]`,"STALE_CHAPTER_RENDER","Completed chapter render is stale or missing output hashes");}
  for(const gate of ["outline","script","stills"])if(film.status?.[gate]==="approved"&&!isApprovalValid(film,gate))add(`$.status.${gate}`,"APPROVAL_INVALID",`Status says ${gate} approved but no current revision-bound receipt exists`);
  if(film.publishPack?.ready&&film.qc?.status!=="passed")add("$.publishPack.ready","QC_REQUIRED","Publish pack cannot be ready unless QC passed");
  if(film.status?.publishPack==="ready"&&!film.publishPack?.ready)add("$.status.publishPack","PUBLISH_STATE","Ready status requires publishPack.ready=true");
