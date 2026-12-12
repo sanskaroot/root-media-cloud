@@ -3,13 +3,13 @@ name: Storyboard Engine Contracts — Batch 7
 on:
   push:
     branches:
-      - "feat/storyboard-engine-batch7"
+      - "fix/storyboard-engine-clean-mainline-20261212"
     paths:
       - "production-library/storyboard-engine/**"
-      - "production-library/asset-library/**"
-      - "register/ASSET_LIBRARY_BATCH8.md"
       - "production-library/story-engine/**"
       - ".github/workflows/storyboard-engine-batch7.yml"
+      - "register/STORYBOARD_ENGINE_BATCH7.md"
+      - "REGISTER.md"
   pull_request:
     paths:
       - "production-library/storyboard-engine/**"
@@ -46,11 +46,6 @@ jobs:
         run: |
           node production-library/storyboard-engine/plan-storyboard.js production-library/storyboard-engine/fixtures/valid-hindi-storyboard.json /tmp/storyboard-output.json
           node -e "const x=JSON.parse(require('node:fs').readFileSync('/tmp/storyboard-output.json','utf8')); if(x.kind!=='storyboard'||x.scenes.length!==3) process.exit(1); console.log('Generated storyboard output PASS')"
-      - name: Run Asset Library registry tests when present
-        if: ${{ hashFiles('production-library/asset-library/validate-manifest.js') != '' }}
-        run: |
-          node production-library/asset-library/validate-manifest.js production-library/asset-library/fixtures/manifest.v1.json
-          node production-library/asset-library/test-manifest.js
       - name: Upload source and test evidence
         uses: actions/upload-artifact@v4
         with:
