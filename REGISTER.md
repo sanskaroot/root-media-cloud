@@ -2394,3 +2394,20 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Implementation: `production-library/visual-editing/shot-manifest.v1.schema.json`, CLI validator, deterministic fixtures/tests and `.github/workflows/visual-editing-batch4.yml` added on the register-first branch.
 - Contract coverage: storyboard scene and source asset references; transitions, lower-thirds, PIP, B-roll, diagram/Manim visual kinds; asset-rights rejection; ordered/non-overlapping timing; visual duration bounds.
 - Local/hosted verification: pending. Do not mark GREEN until exact-head hosted run succeeds and artifact is inspected.
+
+
+## Batch 6 — Pilot Integration / Release Gates (2026-12-12)
+
+**IMPLEMENTED / INTEGRATED:** 11-stage pilot pipeline contract (brief → script → story → storyboard → assets → narration → animation → render → QC → human review → delivery), fail-closed validator, two pilot readiness records and pinned hosted verification workflow.
+
+**MERGED:** PR #106; merge SHA `0708ae4859624bb07bdeab390ceba98f42aef2e0`.
+
+**TEST EVIDENCE:** Exact PR-head Actions run `48927272316` SUCCESS at `00fecc6b033b1c74c2eeed1e8416396cf454eb64`; 16/16 deterministic tests PASS. Artifact ID `16596203578`; artifact SHA-256 `bab1b4fb8b56f76fb3adaeb6f22a7ece1f652d6f0e473ed3ca4d048deeba1af8`; downloaded and inspected (5 files).
+
+**SECURITY & EXECUTION-BOUNDARY EVIDENCE:** Ubuntu hosted runner; Node 22.19.0; pinned GitHub Actions; `contents: read`; CPU-only. No secrets, paid services, deployment, publishing, private media, local-device, ROOT Media Engine/Worker or BullRoot changes.
+
+**PILOT STATUS: PARTIAL / BLOCKED (not GREEN).**
+- Black Bear & Elephant Uncle: render source exists, but approved narration release currently has zero attached assets; no verified audio input, final MP4 or human A/V acceptance.
+- Jungle Friends 20s: render workflow exists but current PR checks ran preflight only; configured audio is synthetic ambience rather than approved Hindi narration; no final MP4 artifact or human A/V acceptance.
+
+**RELEASE BLOCKERS:** supply/restore rights-cleared narration assets for both distinct pilots; run actual renders; inspect final MP4/ffprobe/QC and SHA-256; record explicit human A/V acceptance. Do not mark the six-Blueprint program complete until these gates and remaining Batch 2 real Hindi ASR/audio QC are closed.
