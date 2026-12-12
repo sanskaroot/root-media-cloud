@@ -2355,3 +2355,11 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Historical PR #84 hosted run 48820162939 SUCCESS; Character 10/10 and Background 12/12; artifact 16542350095 SHA-256 8d7dbe50e9624aa71b861353b296260134931bade67f913c4848d2debc09edf6. New exact-head Actions/artifact inspection required.
 - Rights boundary: synthetic fixture rights remain pending; no production character art/background is approved. No image generation, third-party art, animation, audio/TTS/ASR, captions, rendering, publishing/deployment, paid APIs, secrets, ROOT Media Engine/Worker or BullRoot.
 - Acceptance: exact-head Actions success, artifact and fixture checksum inspection, ahead-only compare, mergeability and post-merge main verification.
+
+
+## Character & Background hosted-verification closure — 2026-12-12
+- Mainline contains Character/Background schemas, validators, fixtures and contract tests at `e44927fb703c8fbedff4f2424349b28c06507086`, but the dedicated workflow file is absent from main and no Actions run is recorded for that exact main commit.
+- Register-first correction branch: `fix/character-background-hosted-verification-20261212` from current main.
+- Scope: restore the pinned, CPU-only exact-head GitHub Actions workflow, run both validators and 22 deterministic tests, upload the complete fixture/register evidence, inspect artifact and confirm post-merge main.
+- Acceptance remains PARTIAL until exact-head hosted success, artifact inspection, ahead-only compare, mergeability and post-merge verification.
+- Boundaries: contents:read, pinned GitHub Actions, Node 22.19.0, synthetic SVG fixtures only; no production art approval, third-party assets, paid APIs, secrets, private media, rendering, publishing/deployment, RME/Worker or BullRoot.
