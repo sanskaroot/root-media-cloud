@@ -10,7 +10,18 @@ function gatePayload(film,gate){
 function createApproval(film,gate,reviewer,decision,timestamp=new Date().toISOString()){
  if(!["outline","script","stills"].includes(gate))throw new Error("Unknown approval gate");
  if(!reviewer||!["approved","rejected"].includes(decision))throw new Error("Reviewer and valid decision required");
+ if(gate==="script"&&!isApprovalValid(film,"outline"))throw new Error("GATE 1 approval required");
+ if(gate==="stills"&&!isApprovalValid(film,"script"))throw new Error("GATE 2 approval required");
  return {gate,decision,reviewer,timestamp,revision:film.revision,contentSha256:sha(gatePayload(film,gate))};
 }
-function isApprovalValid(film,gate){const hash=sha(gatePayload(film,gate));return (film.approvals||[]).some(a=>a.gate===gate&&a.decision==="approved"&&a.revision===film.revision&&a.contentSha256===hash);}
-module.exports={stable,sha,gatePayload,createApproval,isApprovalValid};
+function isApprovalValid(film,gate){
+ const hash=sha(gatePayload(film,gate));return (film.approvals||[]).some(a=>a.gate===gate&&a.decision==="approved"&&a.revision===film.revision&&a.contentSha256===hash);
+}
+function applyApproval(film,receipt){
+ if(!receipt||receipt.revision!==film.revision)throw new Error("Approval revision is stale");
+ if(receipt.contentSha256!==sha(gatePayload(film,receipt.gate)))throw new Error("Approval content hash mismatch");
+ if(receipt.gate==="script"&&!isApprovalValid(film,"outline"))throw new Error("GATE 1 approval required");
+ if(receipt.gate==="stills"&&!isApprovalValid(film,"script"))throw new Error("GATE 2 approval required");
+ const next=JSON.parse(JSON.stringify(film));next.approvals.push(receipt);next.status[receipt.gate]=receipt.decision==="approved"?"approved":"rejected";return next;
+}
+module.exports={stable,sha,gatePayload,createApproval,isApprovalValid,applyApproval};
