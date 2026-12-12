@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"title-card props","type":"object","additionalProperties":false,"required":["headline"],"properties":{"headline":{"type":"string","minLength":1,"maxLength":120},"subtitle":{"type":"string","maxLength":180},"chapterLabel":{"type":"string","maxLength":80}}}
