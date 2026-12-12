@@ -2338,3 +2338,12 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Historical runtime evidence: PR #88 code head 890060cadded6ba7e28715a84461b23bac4e608f, hosted run 48915196076 SUCCESS, 12/12 Node contracts and browser SVG geometry check; artifact 16589793468 ZIP SHA-256 37d5d1aa50b47b3c94cdf15c903456c79eaeb8434c81247113792a704ad48eb4. New exact-head hosted run and artifact inspection required.
 - Architecture: Lottie is optional vector input; GSAP/HyperFrames own scene/timeline; FFmpeg owns final encoding. Pilot does not claim broad Lottie feature compatibility or production asset adoption.
 - Security/cost: authored fixture only, pinned dependencies, CPU hosted workflow, no paid APIs/assets, secrets, private media, accepted-video changes, publishing/deployment, ROOT Media Engine/Worker or BullRoot.
+
+## Batch 3 — Asset Registry v1 clean-mainline refresh — 2026-12-12
+- Historical PR #83 is stacked on Storyboard Engine and not merged; reapply its nine scoped files onto current main 4b37ce355b7f8a170da4c0ba29f97e9b0c424477.
+- New branch: feat/asset-registry-clean-mainline-20261212. Register-first; Asset Registry v1 only in this PR. Character/Background systems will be refreshed separately after this PR merges.
+- Contracts: stable asset IDs, roles/media types, exact byte SHA-256 when a relative asset path is supplied, traversal rejection, source provenance, license/attribution, rights-review status; commercial use and redistribution fail closed unless approved.
+- Synthetic original SVG fixture only; no production/third-party asset is rights-approved by the registry contract tests.
+- Historical PR #83 hosted run 48819414214 SUCCESS; 16/16 contracts, exact fixture checksum, artifact 16538643366. New exact-head Actions/artifact inspection required.
+- Security: synthetic local fixture only, CPU hosted runner, contents:read, no secrets, paid APIs, private media/fonts/audio, TTS/ASR, rendering, publishing/deployment, RME/Worker or BullRoot.
+- Acceptance: exact-head Actions + artifact SHA inspection, ahead-only compare, mergeability and post-merge main verification.
