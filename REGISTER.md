@@ -2292,3 +2292,18 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Acceptance: exact-head hosted workflow success; schema/fixture validation; deterministic tests; generated storyboard validation; artifact inspection and SHA-256; ahead-only compare; GitHub mergeable; post-merge main verification.
 - Security boundary: CPU-only Node runner, read-only repository permission, no network/dependencies/secrets/TTS/ASR/render/publishing/deployment, no private assets, and no changes outside `sanskaroot/root-media-cloud`.
 - Storyboard planner acceptance is contract-level only; it does not prove animation, video rendering, audio, or production lesson readiness.
+
+
+## Batch 1 — Storyboard Engine clean-mainline integration result — 2026-12-12
+- PR #93 merged: `1bd76882a92635abdb4da45272bb81c3ecbf5ec9`; main ref verified at this SHA.
+- Exact-head PR Actions run `48918575797` SUCCESS: schema/fixture validation, Storyboard contract tests, CLI output generation/validation, artifact upload all passed.
+- Artifact `16592570556`, 12,064 bytes; downloaded and inspected. Archive SHA-256 `ac1c96c6299882a9b76f0a7b45b19e008bb6976b72e7293268c70832e90b9bf3`; JSON fixtures/schema parse; archive contains Story v1 + Storyboard v1 source and workflow.
+- Compare was ahead-only (10 ahead / 0 behind), GitHub mergeable true before merge. PR #81 remains historical/unmerged; no stacked merge.
+- Scope verified only contract planning. No render/audio/animation readiness claim.
+
+## Batch 1 — GSAP Hindi font + visible-motion QC clean-mainline refresh registration — 2026-12-12
+- Source PR #82 is based on old main SHA `35c07f91583cd6c7cc527553c0fe348b2f203da6`; do not merge it directly. Reapply only the registered GSAP font/QC source files to clean branch `fix/gsap-hindi-font-qc-clean-mainline-20261212` created from main `1bd76882a92635abdb4da45272bb81c3ecbf5ec9`.
+- Scope: bundled OFL Noto Sans Devanagari font/license, Hindi shaping notes, visible-motion QC threshold correction, and the existing synthetic GSAP component benchmark/workflow. Preserve accepted production videos and existing HyperFrames assets.
+- Acceptance: exact-head PR Actions; deterministic component tests; Hindi font license/file validation; HyperFrames render; ffprobe/QC; visible-motion/black-frame checks; artifact download/inspection; MP4 SHA-256; ahead-only compare and mergeability.
+- Boundary: synthetic content only, one GitHub-hosted worker, no secrets/paid APIs/TTS/private audio/publishing/deployment, no changes outside this repository.
+- Prior source evidence on old branch: Actions run `48820848599` PASS, QC 8/8, 10s 1280x720 24fps H.264/yuv420p; this is historical source evidence and must be rerun on clean head before integration.
