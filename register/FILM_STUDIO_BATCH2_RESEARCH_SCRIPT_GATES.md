@@ -1,0 +1,102 @@
+# Film Studio v1.0 — Batch 2 Detailed Work Register
+**Status:** REGISTERED — implementation not started  
+**Base main:** `d6e5073edd7bc6d1cd2ccd65843a41db95262977`  
+**Scope:** Research source adapters, claim/source trace, Hindi outline/script generation, GATE 1 and GATE 2 approval transport.
+
+## 1. Batch 2 objective
+From a topic, create a source-backed research ledger, chapter outline and Hindi narration/scene script. The stage must never invent citations or proceed past GATE 1 / GATE 2 without a verifiable human approval bound to the current film revision.
+
+## 2. Registered provider/tool evaluation
+
+### Research metadata adapters (no API key by default)
+- **OpenAlex public API:** keyless basic queries are available; rate limits and daily budget apply. Use metadata, work titles, DOI, publisher and landing-page URL; avoid copying abstracts into narration. Official docs: https://help.openalex.org/api/ and https://help.openalex.org/api/authentication/
+- **Crossref public REST API:** no signup/API key required for public access; use one request at a time for query endpoints, respect published rate limits, timeouts and backoff. Do not use the paid Metadata Plus pool. Official docs: https://www.crossref.org/documentation/retrieve-metadata/rest-api/ and https://www.crossref.org/documentation/retrieve-metadata/rest-api/access-and-authentication/
+- **Wikipedia/Wikimedia:** reference/discovery only, not the sole authority for a material claim. Extract references and prefer the cited primary/academic/reference sources. Do not treat repeated derivative pages as independent corroboration.
+- Dedupe by DOI and normalized canonical URL; keep original publisher landing URLs and metadata. Five records from two metadata APIs that point to the same underlying paper count as one source, not five.
+
+### LLM adapter candidates
+- **GitHub Models:** rejected as a current option. GitHub's official docs say GitHub Models was fully retired on 2026-07-30; no playground, model catalog or inference API remains. Official notice: https://docs.github.com/en/github-models
+- **Local CPU inference pilot:** evaluate `llama.cpp` with `Qwen2.5-0.5B-Instruct-GGUF` Q4_K_M as a no-key, Apache-2.0 candidate. Official model card states Apache-2.0 and provides the GGUF/llama.cpp route; the official Q4_K_M artifact is approximately 491 MB. Hindi is not explicitly named in the model card's example language list, so Hindi quality is UNKNOWN until measured. Sources: https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF and https://github.com/ggml-org/llama.cpp
+- The 0.5B model is a **candidate for structured extraction/outline drafting**, not assumed to be good enough for final Hindi narration. Benchmark five Hindi tasks (source-grounded summary, outline, spoken Hindi narration, strict JSON output, refusal to invent unsupported facts). Record model revision, file SHA-256, license, RAM, CPU time and output quality. Use one thread and CPU only.
+- If 0.5B quality fails, evaluate a larger quantized Qwen2.5-1.5B-Instruct candidate or a user-approved model adapter. Do not download multiple weights without first recording size, exact revision, checksum and resource impact.
+- **Manual ChatGPT-assisted import adapter** is the no-install fallback: structured reviewed JSON can be imported into the same canonical film.json schema. It does not pretend GitHub Actions can invoke this chat model automatically.
+- No API key, PAT, cloud LLM credential or paid provider is assumed. Do not request/store new credentials without a separate explicit user decision.
+
+## 3. Research stage contract
+Input: `film.json` containing topic/title/language/target duration and optional search hints.  
+Output: update canonical `sources[]` and `researchClaims[]`; `sources.json` is a derived export only.
+
+Rules:
+- Search at least two independent provider families where useful (e.g. OpenAlex + Crossref; Wikipedia is discovery).
+- Collect at least five credible distinct sources when the topic supports them; otherwise mark research PARTIAL and explain why.
+- Each source stores URL, title, publisher, author/date when available, access time, sourceKind, claim IDs, short quote (max 15 words), reliability notes and cross-check refs.
+- Each material claim has one or more sourceRefs; high-impact or disputed claims require independent corroboration and a confidence label.
+- Do not copy abstracts or publisher text into narration. Use short quotations only when necessary and within the 15-word limit.
+- Keep query URLs, provider name/version, response metadata, retrieval timestamp and source dedupe key in a research receipt. Raw provider responses are optional diagnostics and never become a second canonical truth.
+- Network access only in the research adapter workflow; fixed provider host allowlist, HTTPS only, timeout, response-size bound, JSON content-type check, retry/backoff and maximum request count. No arbitrary user-supplied URL fetch in this batch.
+- Fail closed on malformed URLs, redirects to non-allowlisted hosts, response size overflow, invalid JSON, unsupported scheme or unresolved source IDs.
+
+## 4. Outline stage and GATE 1
+- Generate ordered chapters with stable IDs, title, one-line goal, key claims, sourceRefs and estimated duration.
+- Produce `outline.md` from canonical film.json, not as a separate editable source.
+- Review packet includes source ledger, claim cross-check table, unresolved claims, chapter goals and estimated runtime.
+- GATE 1 is an explicit user decision. No script generation before approval.
+- Approval receipt records gate, decision, reviewer identity, UTC time, exact film revision and canonical content SHA-256.
+
+## 5. Script stage and GATE 2
+- Generate Hindi-first spoken narration, short conversational sentences, scene order, allowed scene type, props, visual direction, on-screen text, audio cues and sourceRefs.
+- Use only the eight Batch 1 scene types; every factual scene must resolve sourceRefs.
+- Script stage leaves durationSec null; actual duration comes from measured voice audio in Batch 3.
+- Each chapter has a clear narrative purpose; no unsupported dates, statistics, quotes or claims.
+- Script review packet includes narration, scene breakdown, claim-to-source trace, quote-length audit, allowed-scene-type audit and approximate runtime.
+- GATE 2 is an explicit user decision. Voice and still generation cannot begin before approval.
+- Approval receipt is revision/hash-bound; script changes invalidate the prior GATE 2 receipt and all downstream state.
+
+## 6. Approval transport decision (must be enforceable)
+- Preferred v1 transport: create a review pull request containing the derived outline/script review packet and the corresponding canonical film revision. The user approves by merging the gate PR from their authenticated GitHub account; the merge actor and merge commit are recorded in the approval receipt.
+- A workflow must verify that the PR is merged, the merge actor is an authorized human (not the automation bot), the reviewed content hash equals the current film gate hash, and the PR contains no unrelated code changes.
+- If repository permissions cannot enforce the intended reviewer identity, stop and mark gate transport BLOCKED; do not accept a free-form workflow_dispatch string as proof of identity.
+- Gate PRs are review artifacts, not a second canonical data store. After merge, the single-writer aggregator updates film.json with the approval receipt and increments revision only for content edits, not for a gate decision.
+
+## 7. Batch 2 implementation files (target)
+- `src/research/providers/openalex.js`
+- `src/research/providers/crossref.js`
+- `src/research/providers/wikimedia.js`
+- `src/research/source-normalize.js`, `source-dedupe.js`, `claim-audit.js`
+- `src/research/run-research.js`
+- `src/llm/adapter.js`, `src/llm/manual-import.js`, optional `src/llm/llama-cpp.js`
+- `src/stages/outline/generate-outline.js`, `src/stages/script/generate-script.js`
+- `src/film/gate-review-packet.js`, `src/film/gate-pr.js` or an equivalent safe GitHub approval integration
+- `schema/research-receipt.schema.json`, `schema/outline.schema.json`, `schema/script-stage.schema.json` only where Batch 1 canonical schema does not already express the fields; avoid duplicate truth.
+- Fixtures and tests for source dedupe, minimum source count, source cross-check, quote limits, unsupported claims, deterministic outline/script structure, gate ordering, approval actor/hash validation, stale gate rejection and resume behavior.
+- Pinned CPU-only GitHub Actions workflows for research/outline/script; no broad push trigger and no secret permission unless separately justified.
+
+## 8. Test and acceptance matrix
+- Provider adapter tests use committed synthetic fixtures; no test depends on live API uptime.
+- A separately controlled manual research smoke test verifies OpenAlex/Crossref responses with low request count and records response time/headers; no rate-limit bypass.
+- LLM bakeoff runs five Hindi prompts; check JSON validity, source faithfulness, no fabricated source IDs, spoken Hindi quality, hallucination rate, CPU/RAM/time. A model is not selected on model-card claims alone.
+- Research fixture has at least five unique sources; duplicate DOI/URL records collapse; source/claim cross-refs resolve; unsupported claims are rejected or marked disputed.
+- Outline export is deterministic and contains chapter goals and claim links.
+- Script fixture contains only allowed scene types; every factual scene has sourceRefs; quote text <=15 words; durationSec remains null.
+- GATE 1 and GATE 2: cannot skip, cannot approve stale hashes/revisions, cannot approve through bot identity, and downstream stage is blocked until the merge-backed receipt is present.
+- Exact-head hosted Actions success, tests, artifact upload/download/inspection, SHA-256, ahead-only PR, mergeability and post-merge main verification.
+- No production-ready claim from fixture-only provider mocks or a single model sample.
+
+## 9. Security/cost and limitations
+- Research APIs are public and unauthenticated in v1; no API key or email address is required. Respect provider rate limits and terms; no paid tier.
+- LLM model weights downloaded only to ephemeral runner storage for the benchmark; do not commit or upload model weights to GitHub artifacts/cache. Pin exact model file revision and SHA before any later production use.
+- One CPU worker/thread; no CUDA, GPU, PyTorch or CLIP.
+- Source URLs are untrusted data. Provider host allowlist and redirect validation prevent SSRF; never fetch arbitrary source URLs in a workflow.
+- No secrets, private scripts, personal voice, private media, paid APIs, public upload or deployment.
+- Research quality cannot be guaranteed for every topic using only scholarly metadata APIs. If five independent credible sources are unavailable, report PARTIAL instead of padding.
+- A 0.5B model may be inadequate for polished Hindi documentary narration. If it fails the bakeoff, use the manual ChatGPT-assisted import adapter temporarily and register a stronger free model candidate; do not quietly lower quality standards.
+
+## 10. Exit criteria
+Batch 2 is GREEN only when:
+1. Research adapter produces a deduplicated source ledger with five or more distinct credible sources on an appropriate test topic and a fully linked claim ledger.
+2. Hindi outline and script generation pass schema, source and quality checks.
+3. GATE 1 and GATE 2 are demonstrably enforceable through authenticated merge-backed approvals and stale approval rejection.
+4. Model/provider path is identified honestly as local CPU, manual fallback or BLOCKED; no fictional cloud LLM capability.
+5. Exact-head Actions, test logs, artifact inspection, SHA-256, security evidence and post-merge main verification are recorded.
+
+**Batch 2 status: REGISTERED; implementation pending.**

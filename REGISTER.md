@@ -2568,3 +2568,19 @@ CPU-first, single worker by default, pinned Actions/dependencies, least-privileg
 - **SECURITY:** CPU-only GitHub runner, Node 22.19.0, immutable action SHAs, contents:read, no external runtime deps/network/secrets/private assets/paid APIs/TTS/render/publish/deploy or other repository/device changes.
 - **LIMITATION:** validator supports only the explicitly registered schema keyword profile; unsupported keywords fail closed. It is not claimed as a full general-purpose JSON Schema implementation. GitHub Actions logged a Node 20 deprecation warning for pinned action releases (runner forced Node 24); run succeeded; Node 24-native action update is maintenance follow-up.
 - **STATUS:** GREEN for Batch 1 contract-core acceptance only. No end-to-end film/production readiness claim.
+
+
+---
+
+# Film Studio v1.0 — Batch 2 register-first (2026-12-12)
+- Detailed register: `register/FILM_STUDIO_BATCH2_RESEARCH_SCRIPT_GATES.md`.
+- Base main SHA: `d6e5073edd7bc6d1cd2ccd65843a41db95262977`; branch: `feat/film-studio-batch2-register-first-20261212`.
+- Scope: source research adapters (OpenAlex, Crossref, Wikimedia discovery), source normalization/dedupe, claim-to-source audit, Hindi outline and script generation, GATE 1 and GATE 2 merge-backed approvals.
+- Current research tools: OpenAlex keyless basic API access; Crossref public REST access without signup/API key. Use low request volume, no paid tiers, no API keys, provider rate limits, timeout/backoff, DOI/URL dedupe and independent source checks. Official docs: https://help.openalex.org/api/authentication/ and https://www.crossref.org/documentation/retrieve-metadata/rest-api/access-and-authentication/
+- GitHub Models is not a viable LLM provider: GitHub official docs state the service was retired on 2026-07-30. Do not implement against it.
+- LLM candidate: llama.cpp CPU-only + Qwen2.5-0.5B-Instruct-GGUF Q4_K_M (Apache-2.0, approx. 491MB official quantization). Hindi quality is not assumed; benchmark five Hindi tasks and record exact revision/SHA, RAM/CPU/time. It is a candidate only, not selected for production. Sources: https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF and https://github.com/ggml-org/llama.cpp
+- Manual ChatGPT-assisted structured import remains the no-install fallback; it does not pretend Actions can call this chat model. No new API key, PAT, email or paid provider assumed.
+- Approval transport: merge-backed review PRs; verify authenticated human merge actor, exact revision/content hash and no unrelated changes. A typed workflow_dispatch reviewer string is not proof of identity. If permissions cannot enforce this, mark gates BLOCKED.
+- Acceptance: five distinct credible sources where topic supports them; source/claim traceability; Hindi outline/script; all eight scene types only; quote <=15 words; durationSec null pre-voice; GATE 1/GATE 2 enforced and stale approvals rejected; exact-head hosted evidence/artifact inspection.
+- Security: allowlisted public provider hosts only; no arbitrary URL fetching/SSRF; CPU-only one worker; model weights ephemeral, not committed or uploaded; no secrets/private assets/paid APIs/GPU/publishing/deployment.
+- **Batch 2 status: REGISTERED; implementation pending.**
