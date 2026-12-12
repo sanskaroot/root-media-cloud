@@ -11,7 +11,7 @@ function validateInvariants(film,root=process.cwd()){
  (film.researchClaims||[]).forEach((c,i)=>{for(const ref of c.sourceRefs||[])if(!sourceIds.has(ref))add(`$.researchClaims[${i}].sourceRefs`,"DANGLING_SOURCE_REF",`Unknown source: ${ref}`);if(c.confidence==="high"){const pubs=new Set((c.sourceRefs||[]).map(id=>film.sources.find(s=>s.id===id)?.publisher?.toLowerCase()).filter(Boolean));if(pubs.size<2)add(`$.researchClaims[${i}].sourceRefs`,"INDEPENDENT_CROSSCHECK_REQUIRED","High-confidence claims require two distinct publishers");}if(c.confidence==="disputed"&&!c.notes)add(`$.researchClaims[${i}].notes`,"DISPUTED_CLAIM_NOTES","Disputed claims require explanatory notes");});
  (film.chapters||[]).forEach((ch,ci)=>{
   const cp=`$.chapters[${ci}]`;if(chapterIds.has(ch.id))add(cp+".id","DUPLICATE_CHAPTER_ID","Duplicate chapter id");chapterIds.add(ch.id);
-  if(ch.order!==ci+1)add(cp+".order","CHAPTER_ORDER","Chapter order must be contiguous starting at 1");
+  if(ch.order!==ci+1)add(cp+".order","CHAPTER_ORDER","Chapter order must be contiguous starting at 1");for(const id of ch.claimRefs||[])if(!claimIds.has(id))add(cp+".claimRefs","DANGLING_CLAIM_REF","Unknown chapter claim: "+id);for(const id of ch.sourceRefs||[])if(!sourceIds.has(id))add(cp+".sourceRefs","DANGLING_SOURCE_REF","Unknown chapter source: "+id);
   (ch.scenes||[]).forEach((sc,si)=>{
    const p=`${cp}.scenes[${si}]`;if(sceneIds.has(sc.id))add(p+".id","DUPLICATE_SCENE_ID","Duplicate scene id");sceneIds.add(sc.id);
    if(sc.order!==si+1)add(p+".order","SCENE_ORDER","Scene order must be contiguous within its chapter");
