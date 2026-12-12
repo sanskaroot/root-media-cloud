@@ -19,7 +19,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: film-studio-batch6-media-e2e
+  group: film-studio-batch6-media-e2e-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   render-and-qc:
