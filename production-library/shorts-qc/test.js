@@ -1,0 +1,22 @@
+"use strict";
+const assert = require("node:assert/strict");
+const profiles = require("./profiles.v1.json");
+const { validateDelivery, validateCheckpoint } = require("./validate");
+const sha = "a".repeat(64);
+const base = {schema_version:"1.0",profile_id:"portrait-9x16",width:720,height:1280,fps:30,duration_seconds:20,safe_area:{left:36,right:36,top:96,bottom:160},sources:[{asset_id:"asset-1",sha256:sha,rights_status:"approved"}]};
+let passed = 0;
+function test(name, fn) { fn(); passed++; process.stdout.write("PASS "+name+"\n"); }
+test("portrait delivery accepted",()=>assert.equal(validateDelivery(base,profiles).valid,true));
+test("landscape profile accepted",()=>assert.equal(validateDelivery({...base,profile_id:"landscape-16x9",width:1280,height:720,safe_area:{left:64,right:64,top:36,bottom:36}},profiles).valid,true));
+test("square profile accepted",()=>assert.equal(validateDelivery({...base,profile_id:"square-1x1",width:1080,height:1080,safe_area:{left:54,right:54,top:54,bottom:54}},profiles).valid,true));
+test("wrong dimensions rejected",()=>assert.throws(()=>validateDelivery({...base,width:1080},profiles),/dimensions/));
+test("unsafe title margin rejected",()=>assert.throws(()=>validateDelivery({...base,safe_area:{left:1,right:36,top:96,bottom:160}},profiles),/safe area/));
+test("missing source rejected",()=>assert.throws(()=>validateDelivery({...base,sources:[]},profiles),/traceability/));
+test("bad source hash rejected",()=>assert.throws(()=>validateDelivery({...base,sources:[{asset_id:"x",sha256:"bad",rights_status:"approved"}]},profiles),/SHA-256/));
+test("uncleared rights rejected",()=>assert.throws(()=>validateDelivery({...base,sources:[{asset_id:"x",sha256:sha,rights_status:"pending"}]},profiles),/rights/));
+const manifest={schema_version:"1.0",steps:[{id:"render",status:"complete",input_sha256:sha,output_sha256:sha,accepted:false,overwrite:false},{id:"qc",status:"pending"}]};
+test("checkpoint resumes pending work",()=>assert.equal(validateCheckpoint(manifest,{render:sha}).resumable_steps,1));
+test("changed input refuses resume",()=>assert.throws(()=>validateCheckpoint(manifest,{render:"b".repeat(64)}),/input changed/));
+test("accepted output cannot be overwritten",()=>assert.throws(()=>validateCheckpoint({schema_version:"1.0",steps:[{id:"publish",status:"complete",input_sha256:sha,output_sha256:sha,accepted:true,overwrite:true}]},{publish:sha}),/immutable/));
+test("duplicate checkpoint IDs rejected",()=>assert.throws(()=>validateCheckpoint({schema_version:"1.0",steps:[{id:"x",status:"pending"},{id:"x",status:"pending"}]},{}),/duplicate/));
+process.stdout.write(passed+"/12 tests passed\n");
