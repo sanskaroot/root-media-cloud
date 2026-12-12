@@ -2363,3 +2363,13 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Scope: restore the pinned, CPU-only exact-head GitHub Actions workflow, run both validators and 22 deterministic tests, upload the complete fixture/register evidence, inspect artifact and confirm post-merge main.
 - Acceptance remains PARTIAL until exact-head hosted success, artifact inspection, ahead-only compare, mergeability and post-merge verification.
 - Boundaries: contents:read, pinned GitHub Actions, Node 22.19.0, synthetic SVG fixtures only; no production art approval, third-party assets, paid APIs, secrets, private media, rendering, publishing/deployment, RME/Worker or BullRoot.
+
+
+## Character & Background Systems — hosted verification closed — 2026-12-12
+- PR #102 merged by squash; merge SHA: `4085a83eaf8a2ac4e70f359eb97fde53c09e175e`.
+- Exact PR head: `89f29bbe51ec2a711c2b576c61b6e19572b1b151`; compare before merge: ahead 2 / behind 0; PR mergeable true.
+- Hosted Actions run `48924274428`: SUCCESS. Both manifest validators returned valid=true; Character contracts 10/10; Background contracts 12/12; evidence upload succeeded.
+- Artifact `16595150335`, 96,900 bytes; downloaded and inspected. Archive SHA-256: `f55489f16a0734ef7878d096a51b569cd47ed8b000a780277b1d140381fbcdb3`; 15 expected files present, including both validators/tests, schemas, manifests, synthetic SVG bytes and registers.
+- Post-merge main verified at `4085a83eaf8a2ac4e70f359eb97fde53c09e175e`; dedicated workflow and implementation files present. No push workflow expected for this PR-only workflow.
+- Security/execution boundary: ubuntu-24.04, Node 22.19.0, pinned actions, contents:read, original synthetic fixtures only. Rights remain pending; no production art approval, paid APIs, secrets, private media, rendering, publishing/deployment, RME/Worker or BullRoot.
+- Status: Character/Background contract implementation and hosted verification integrated. This does not certify production art licensing or actual character animation/rendering.
