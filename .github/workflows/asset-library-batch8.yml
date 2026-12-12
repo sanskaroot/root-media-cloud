@@ -1,0 +1,48 @@
+name: Asset Library Registry — Batch 8
+
+on:
+  pull_request:
+    paths:
+      - "production-library/asset-library/**"
+      - "production-library/character-system/**"
+      - "production-library/background-system/**"
+      - "register/CHARACTER_BACKGROUND_SYSTEMS_BATCH9.md"
+      - ".github/workflows/asset-library-batch8.yml"
+      - "register/ASSET_LIBRARY_BATCH8.md"
+      - "REGISTER.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: asset-library-batch8-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  asset-registry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.19.0"
+      - name: Validate manifest and exact fixture checksum
+        run: node production-library/asset-library/validate-manifest.js production-library/asset-library/fixtures/manifest.v1.json
+      - name: Run rights and provenance tests
+        run: node production-library/asset-library/test-manifest.js
+      - name: Run Character and Background contract tests when present
+        if: ${{ hashFiles('production-library/character-system/validate-character.js', 'production-library/background-system/validate-background.js') != '' }}
+        run: |
+          node production-library/character-system/validate-character.js production-library/character-system/fixtures/character-manifest.v1.json production-library/character-background-fixtures/asset-manifest.v1.json
+          node production-library/background-system/validate-background.js production-library/background-system/fixtures/background-manifest.v1.json production-library/character-background-fixtures/asset-manifest.v1.json
+          node production-library/character-system/test-character.js
+          node production-library/background-system/test-background.js
+      - name: Upload source and test evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: asset-library-batch8-evidence
+          path: production-library/asset-library/
+          retention-days: 3

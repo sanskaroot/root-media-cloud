@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sanskaroot.in/schemas/asset-manifest.v1.schema.json",
+  "title": "ROOT Media Cloud Asset Manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version","kind","manifest_id","assets"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "kind": { "const": "asset_manifest" },
+    "manifest_id": { "$ref": "#/$defs/id" },
+    "assets": { "type": "array", "minItems": 1, "maxItems": 5000, "items": { "$ref": "#/$defs/asset" } }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{2,63}$" },
+    "asset": {
+      "type": "object", "additionalProperties": false,
+      "required": ["asset_id","role","media_type","sha256","source_kind","source_reference","license_id","commercial_use","redistribution_allowed","rights_review_status"],
+      "properties": {
+        "asset_id": { "$ref": "#/$defs/id" },
+        "role": { "enum": ["character","background","illustration","motion_asset","font","audio","footage","other"] },
+        "media_type": { "enum": ["image/svg+xml","image/png","image/jpeg","application/lottie+json","audio/wav","video/mp4","font/otf","font/ttf"] },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "source_kind": { "enum": ["original","generated_fixture","user_supplied","third_party","public_domain"] },
+        "source_reference": { "type": "string", "minLength": 1, "maxLength": 1024 },
+        "asset_path": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "license_id": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "attribution": { "type": "string", "maxLength": 1024 },
+        "commercial_use": { "type": "boolean" },
+        "redistribution_allowed": { "type": "boolean" },
+        "rights_review_status": { "enum": ["pending","approved","rejected"] }
+      }
+    }
+  }
+}
