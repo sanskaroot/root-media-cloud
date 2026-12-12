@@ -2305,3 +2305,11 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Corrective scope: write a syntactically valid harness file with actual line breaks, capture `pageerror`/console errors, fail fast if `window.lottie` or the animation instance is unavailable, and retain a bounded readiness timeout. Keep fixture, pinned runtime, Chromium, synthetic-only scope and security boundaries unchanged.
 - Re-run hosted Lottie SVG render, capture PNG + JSON + hashes and inspect artifact before acceptance. No production adoption until visual review.
 - **REGISTERED FIRST; corrective implementation pending.**
+
+
+## Lottie hosted runtime visual review — defect registered before remediation — 2026-12-12
+- Hosted run `48905178092` completed SUCCESS: pinned lottie-web + Playwright install, Chromium, SVG render, hashes and artifact upload all passed.
+- Artifact `16585266964`, SHA-256 `2b0e206c1e183c2b93061b29c2f54a5ca2c5dfa952e1f556e61c3d6a15432f25`, downloaded and inspected. Runtime JSON reports SVG 1280×720, 8 nodes, zero page errors.
+- Visual frame review found rendered artwork confined to a small top-left region of the 1280×720 frame; automated node-count/size checks are insufficient. This is a visual acceptance defect, not a browser execution failure.
+- Remediation required: inspect fixture composition/layer transforms and SVG viewBox/bounds; correct original authored fixture or renderer capture as appropriate; add meaningful visual bounds/coverage acceptance (not only SVG dimensions/node count); rerun and inspect frame before accepting.
+- Preserve original authored-only asset, pinned dependencies, no private media, no paid services, no production integration. **Runtime execution PASS; visual acceptance PARTIAL.**
