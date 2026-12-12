@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sanskaroot.in/schemas/background.v1.schema.json",
+  "title": "ROOT Media Cloud Background Manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version","kind","backgrounds"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "kind": { "const": "background_manifest" },
+    "backgrounds": {
+      "type": "array", "minItems": 1, "maxItems": 500,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["background_id","display_name","environment_type","layers"],
+        "properties": {
+          "background_id": { "$ref": "#/$defs/id" },
+          "display_name": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "environment_type": { "enum": ["forest","jungle","village","city","classroom","office","temple","abstract","other"] },
+          "layers": {
+            "type": "array", "minItems": 1, "maxItems": 32,
+            "items": {
+              "type": "object", "additionalProperties": false,
+              "required": ["asset_id","layer_order","parallax_factor"],
+              "properties": {
+                "asset_id": { "$ref": "#/$defs/id" },
+                "layer_order": { "type": "integer", "minimum": 0, "maximum": 31 },
+                "parallax_factor": { "type": "number", "minimum": 0, "maximum": 1 }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": { "id": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{2,63}$" } }
+}
