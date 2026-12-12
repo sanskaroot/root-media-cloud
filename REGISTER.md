@@ -2777,3 +2777,11 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Reuse existing eight `schema/scene-types/*.schema.json`, Batch 1 approvals/validator and Batch 5 HyperFrames/FFmpeg renderer; no duplicate schemas or renderer.
 - Synthetic-only vector fixtures; CPU single worker; no external assets, credentials, paid APIs, model downloads, deployment or publishing.
 - **REGISTERED ONLY; implementation pending.**
+
+## Film Studio v1.0 — Batch 4 visual system evidence (2026-12-12)
+- Detailed register: `register/FILM_STUDIO_BATCH4_VISUAL_SYSTEM.md`.
+- Exactly two styles and eight scene renderers; 16 deterministic Hindi HTML fixtures and HTML contact sheet.
+- GitHub Actions run `48980160041`, job `150650878324`: SUCCESS; schema, determinism, escaping and 16-combination tests passed.
+- Artifact id `16619402244`; 19 files / 37,762 bytes; manifest confirms 2×8, 1280×720, 30fps; SHA-256 digest `38f6da56b09585accba4238b8c3200589d9d4f4d5a78ee35f693a874e07d198e`; manifest-listed file hashes independently verified.
+- HTML contact sheet inspected at archive/manifest level; browser visual sign-off pending. No production assets, publishing or merge.
+- Status: **AUTOMATED GREEN / HUMAN VISUAL REVIEW PENDING**.
