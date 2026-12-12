@@ -30,7 +30,7 @@ function validatePilot(p){
  const hasVideo=!!(render.output&&render.output.media_type==="video/mp4"&&SHA.test(render.output.sha256||""));
  const hasAudio=render.output?.audio_stream===true;
  const qcPass=qc.status==="complete"&&qc.result==="PASS";
- const reviewAccepted=review.status==="complete"&&review.decision==="accepted"&&review.reviewer_id;
+ const reviewAccepted=review.status==="complete"&&review.decision==="accepted"&&!!review.reviewer_id;
  const immutable=delivery.status==="complete"&&delivery.immutable===true;
  const releaseReady=allComplete&&hasVideo&&hasAudio&&qcPass&&reviewAccepted&&immutable;
  return {valid:true,pilot_id:p.pilot_id,completed_stages:p.stages.filter(s=>s.status==="complete").length,total_stages:CONTRACT.stages.length,release_ready:releaseReady,blockers:p.stages.filter(s=>s.status==="blocked").map(s=>({stage:s.name,blocker:s.blocker})),release_checks:{all_stages_complete:allComplete,video_artifact:hasVideo,audio_stream:hasAudio,qc_pass:qcPass,human_acceptance:reviewAccepted,immutable_delivery:immutable}};
