@@ -2528,3 +2528,17 @@ Audit finding: current mainline is contract-first; no root package.json, runtime
 CPU-first, single worker by default, pinned Actions/dependencies, least-privilege workflow permissions, bounded inputs, path traversal rejection, immutable accepted output. No accepted final media deletion. No claims of GREEN from docs/mocks/unit tests alone. Each batch report must show IMPLEMENTED / INTEGRATED / REUSED, test evidence, artifact inventory + SHA-256, security/execution-boundary evidence, commit/PR, blockers and precise status.
 
 **BATCH 0: REGISTERED.** No runtime code implementation or production acceptance is claimed. Batch 1 starts only after this register-first update is merged and verified.
+
+
+## Film Studio v1.0 — Batch 1 register-first — 2026-12-12
+- Detailed batch register: `register/FILM_STUDIO_BATCH1_CONTRACT_CORE.md`.
+- Feature branch: `feat/film-studio-batch1-register-first-20261212`, based on exact main `ef37ba5a8e9bea56167fb3bf6a11c7271705002e`.
+- Scope: canonical `film.json` schema, eight scene-type props schemas, Ajv validator, cross-field invariants, lifecycle/state machine, revision/hash-bound approval receipts, deterministic derived exports and invalid/valid fixtures.
+- No runtime code implementation has started. Register-first is complete only when this planning update is merged and verified.
+- Existing Story/Storyboard/Asset/Visual Editing/QC contracts will be adapted, not duplicated. film.json is sole canonical state; sources.json and outline.md are deterministic exports.
+- Single-writer rule: stage/chapter workers never mutate film.json; future serial aggregator validates immutable worker outputs and writes next revision.
+- Three gates are revision/hash-bound; stale approvals invalidate downstream state. Rendering cannot start before GATE 3.
+- Test plan covers schema, all eight scene props contracts, source integrity, stale approvals, legal/illegal transitions, duration/audio/stills completeness, deterministic exports, stale chapter receipts and path traversal.
+- Acceptance requires exact-head Actions, full contract/invariant tests, deterministic CLI exports, inspected artifact + SHA-256, ahead-only PR, mergeability and post-merge verification.
+- Security: CPU-only validation, least-privilege Actions, no secrets/network APIs/TTS model downloads/private media/paid services/GPU/deployment/publishing or cross-repository changes.
+- **Batch 1 status: REGISTERED; implementation pending.**
