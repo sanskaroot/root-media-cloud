@@ -186,3 +186,12 @@ One CPU worker; synthetic text only; no downloads or installations; no public pr
 - Register-before-implementation commits: detailed register `e653dcf9801b1d3730eb91a991b5a4b2557a9ab0`, master register `6531884eb700237b486c6b567de6f0b64731b908`.
 - Verification limitation: exact-head PR workflow lookup returned no run for head `d4e8d63f7c1376f9df23033839bb738c38fe72fd` at inspection time. The new script has not yet executed in hosted CI; no WAV sample, QC pass or artifact is claimed.
 - No eSpeak installation, Piper/Mithi model download, private audio, production script, paid API, credential, GPU, merge, deployment or publishing occurred. No voice is selected. Batch 3 remains PARTIAL.
+
+
+### Hosted no-download eSpeak preflight — exact-head CI evidence (2026-12-12)
+- PR #124 exact feature head: `3acf702777403de2df121e4020848a6ebcd3de37`; pull-request merge ref used by CI: `5e79a202d1bceb471c78f088417e454a3556100d` (merge of feature head into base).
+- Correct workflow: `Film Studio — Voice Stage Contracts`, run `48964267402`, job `150600348496`: SUCCESS. The distinct Batch 3 Voice Audio Contracts run `48964267443` is also SUCCESS with **79/79 tests PASS**; it does not contain the runtime preflight step.
+- Voice Stage job log confirms the new no-download runtime probe executed and emitted exactly: `VOICE_PREFLIGHT=SKIPPED_RUNTIME_NOT_INSTALLED`. The hosted Ubuntu runner did not already have eSpeak NG. No package install or download was attempted; no WAVs were generated.
+- Preflight artifact `16612203095`, 555 bytes, ZIP SHA-256 `e3770cb18e98e90c359aa2070c7b5353fda9da34c8be5f0ec5252f83686f8ae4`, retained until 2026-12-15. Contract artifact `16612248185`, 22,310 bytes, ZIP SHA-256 `890d560aac64beb9f7b8dd91b2fad17e18aab693afffb071c456f88f243f3f3a`.
+- This closes the CI-trigger uncertainty and verifies fail-closed/no-download behavior, **not** real speech generation. eSpeak Hindi voice availability, five WAVs, WAV QC/SHA, native-Hindi listening and word timing remain unverified. Piper/Mithi remain NOT RUN; no production engine selected. Batch 3 remains PARTIAL.
+- Security/execution boundary verified: only synthetic test strings in the runner; no model weights, package installs, private narration/audio, paid services, credentials, GPU, merge, deploy or publish.
