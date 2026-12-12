@@ -1,0 +1,7 @@
+const fs=require("node:fs");const path=require("node:path");
+function stable(value){if(Array.isArray(value))return value.map(stable);if(value&&typeof value==="object")return Object.fromEntries(Object.keys(value).sort().map(k=>[k,stable(value[k])]));return value;}
+function exportSources(film){return {filmId:film.id,schemaVersion:film.schemaVersion,sources:stable(film.sources||[]),claims:stable(film.researchClaims||[])};}
+function exportOutline(film){const lines=[`# ${film.title}`,"",`Film ID: ${film.id}`,"", "## Chapters",""];for(const c of film.chapters||[])lines.push(`${c.order}. **${c.title}** — ${c.goal}`);return lines.join("\n")+"\n";}
+function exportDerived(film,outDir){fs.mkdirSync(outDir,{recursive:true});const sources=JSON.stringify(exportSources(film),null,2)+"\n";const outline=exportOutline(film);fs.writeFileSync(path.join(outDir,"sources.json"),sources);fs.writeFileSync(path.join(outDir,"outline.md"),outline);return {sources,outline};}
+if(require.main===module){const file=process.argv[2],out=process.argv[3]||"derived";if(!file){console.error("Usage: node src/film/export-derived.js <film.json> [out-dir]");process.exit(2);}const film=JSON.parse(fs.readFileSync(file,"utf8"));const r=exportDerived(film,out);console.log(JSON.stringify({sourcesBytes:Buffer.byteLength(r.sources),outlineBytes:Buffer.byteLength(r.outline)}));}
+module.exports={exportSources,exportOutline,exportDerived};
