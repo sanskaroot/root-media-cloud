@@ -4,7 +4,8 @@
 - OpenAlex public works metadata search.
 - Crossref public REST metadata search.
 - Wikimedia search as discovery/reference only.
-- Stable source IDs, URL normalization, DOI/URL deduplication and source provenance.\n- Claim audit requires five unique sources, resolves every sourceRef, updates reciprocal source.claimIds/crossCheckRefs, and requires high-confidence claims to cite two distinct publishers.
+- Stable source IDs, URL normalization, DOI/URL deduplication and source provenance.
+- Claim audit requires five unique sources, resolves every sourceRef, updates reciprocal source.claimIds/crossCheckRefs, and requires high-confidence claims to cite two distinct publishers.
 - Research remains PARTIAL until claims are extracted, cross-checked and linked; metadata search alone is not a completed research stage.
 
 ## CLI
