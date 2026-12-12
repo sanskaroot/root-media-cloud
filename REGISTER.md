@@ -2935,3 +2935,9 @@ REGISTERED ONLY. No Batch 7 implementation or runtime acceptance is implied by t
 - Synthetic two-chapter timeline is looped to 180s solely to satisfy the existing Batch 6 fixed-duration fixture contract; this is not a production film duration claim.
 - Detailed register records the integration design, human-approval blockers and workflow hashes. Workflow run `48993484251` queued at last poll; no integrated PASS yet.
 - Latest code commit before register update: `fb0d813196a3d36064f9abce7289f4d5f81686ed`. Batch 7 remains PARTIAL pending exact-head hosted verification and artifact inspection.
+
+
+## Batch 7 integration QC finding — 2026-12-12
+- Register-first detailed finding: `register/FILM_STUDIO_BATCH7_CHAPTER_PIPELINE_INTEGRATION.md`, commit `602b30f657d715e33d6325bcebd475e571534f22`.
+- Exact-head run `48993536241` passed upstream contracts, controlled Chapter 2 retry/reuse, and ordered concat; final 180s synthetic media QC failed closed on 36 freeze events caused by looping the short chapter fixture.
+- Remediation is registered: improve continuous motion in the synthetic integration fixture while preserving the freeze detector and zero-freeze acceptance. Batch 7 remains PARTIAL; no promotion/merge/deploy/publish.
