@@ -2684,3 +2684,11 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - This is a synthetic technical render, not a finished film. Still missing 30fps target, real Hindi voice, captions, 60–180s approval-gated real lesson and human production A/V acceptance. Detailed register records next work **before implementation**. PR #87 remains open/unmerged; no publishing/deploy.
 
 - Batch 2 fresh preflight run `48962894244` SUCCESS: whisper.cpp `1.9.6-dev` CPU CLI built, Hindi/JSON/word-timing flags PASS, timestamp parser **10/10 PASS**; artifact `16612017920`, ZIP SHA-256 `13d154562ff745ed61a0f06e56636e8969228abb66d5cc7cebefbb910d35d875`. No model weights or real Hindi audio inference; Batch 2 remains PARTIAL.
+
+
+## Batch 9 clean-mainline 30fps reapply — REGISTERED FIRST (2026-12-12)
+- Dedicated feature branch: feat/batch9-30fps-clean-mainline-20261212, based on the clean Batch 3 integration head; old PR #87 is 51 commits behind main and evidence-only.
+- Detailed register: register/PRODUCTION_LIBRARY_RENDER_E2E_BATCH9_30FPS_REAPPLY.md.
+- Baseline remains a synthetic 15s 24fps render, 9/9 QC; it does not satisfy 30fps or full-film acceptance.
+- Registered work: enforce one validated 30fps profile across manifest, HyperFrames, FFmpeg, ffprobe and QC; add negative tests for 24fps/malformed FPS; execute actual hosted render and record artifact/probe/frame evidence.
+- Safety: hosted CPU, one worker, synthetic-only, no paid services/credentials/private media, no deploy/publish/auto-publish, no merge without explicit approval. Status remains PARTIAL until actual 30fps E2E and human A/V review.
