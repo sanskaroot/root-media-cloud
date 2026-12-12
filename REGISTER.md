@@ -2650,3 +2650,9 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Artifacts downloaded and inspected: voice log artifact 16608488121, SHA-256 c18232da7b287b620e6e1e2b7a8dff983b1e13053dd1d72c8497a27595d51087; combined evidence artifact 16608452242, SHA-256 4437afff3a8976ccf4e8bb3641d16a420bd3e13c45b527f6e192106a49b50c3a.
 - No actual TTS engines run, no 15-sample bakeoff, no model downloads, no human listening or licensing clearance, and no real word alignment. Voice selection remains unmade.
 - Status: PARTIAL; contracts and automated tests only. No production voice or complete voice stage claim.
+
+
+## Film Studio Batch 3 clean-mainline reapplication (2026-12-12)
+- Register-first branch: `feat/film-studio-batch3-voice-reapply-20261212`, based on verified GATE-2 fix head `55aa5a81e72ed6df1a5a90e68ed5f64b9a482940`.
+- PR #118 is diverged (44 ahead / 4 behind) and must not be merged as-is. Reapply its voice-core files onto clean mainline while preserving the verified approval-receipt fix.
+- Batch 3 remains PARTIAL: GATE-2 regression contracts passed (66/66), but voice-core reapplication, real 3-engine bakeoff, licensing, human listening and real word timing remain pending.
