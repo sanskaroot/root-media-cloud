@@ -26,10 +26,11 @@ jobs:
           node-version: 22.19.0
       - name: Run Film Studio test suite
         run: |
+          set -o pipefail
           node --version
           node --test tests/*.test.js 2>&1 | tee voice-test.log
       - name: Upload voice contract evidence
-        uses: actions/upload-artifact@ea8dad8d7e2e5a7a0a8e4b5c0b1b9d7e9e3f6f5a
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: film-studio-batch3-voice-contract-evidence
           path: voice-test.log
