@@ -2465,3 +2465,66 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 **Hindi SR/ASR: DEFERRED TO USER'S NEXT PROJECT REVIEW.**
 
 **Final mainline at time of register update:** `78e0fbde1088627d501b2f77f132b1f2de33b077`.
+
+
+---
+
+# ROOT MEDIA CLOUD — FILM STUDIO v1.0 (NEW PROJECT REGISTER) — 2026-12-12
+
+**Status:** BATCH 0 — REGISTERED; implementation not started.  
+**Blueprint:** [register/FILM_STUDIO_BLUEPRINT_V1.md](FILM_STUDIO_BLUEPRINT_V1.md)  
+**Feature branch:** `feat/film-studio-blueprint-v1-register-first-20261212`  
+**Base main SHA:** `6da5c88c19923d14d6dfff49fbcd083215257020`
+
+## Objective and product acceptance
+Topic → research → outline (GATE 1) → Hindi script (GATE 2) → voice/word timings → one still per scene (GATE 3) → chapter-wise cloud render → mix/captions → automated QC → publish pack. Only three human content approvals. Publish means prepare metadata/assets; no automatic upload.
+
+v1 locked scope: Hindi-first; 1280×720, 30fps, H.264/yuv420p; exactly two styles (`paper-stage`, `scroll-stone`); exactly eight scene types (`title-card`, `narration-still`, `map-pan`, `timeline`, `quote-card`, `stat-counter`, `compare-split`, `outro-card`); chapter-level retry; default 3-minute end-to-end acceptance film.
+
+## Current repository audit — REUSE / ADAPT / NEW
+**REUSE:** Story Engine, Storyboard Engine, Asset Registry, Character/Background manifests, Visual Editing shot contracts, Typography Engine, GSAP/HyperFrames visual foundation, FFmpeg final encoding, Shorts/QC/Recovery contracts, QC schema and whisper.cpp word-timing preflight.
+
+**ADAPT:** existing script/story/storyboard/asset/QC contracts into a versioned canonical film.json model; existing shot manifests into eight scene adapters; GSAP/HyperFrames/Chromium for scene graphics and browser captions; FFmpeg remains sole final encoder.
+
+**NEW:** film.schema.json and strict validator; canonical film.json lifecycle/state machine; revision/hash-bound approval receipts; research/source ledger and claim trace; research/LLM/TTS/stills/render/storage adapter interfaces; two style packs; eight scene components and props schemas; exactly three approval gates; TTS evaluation/audio generation; still/contact-sheet approval; chapter matrix/concat/resume aggregator; mixing/caption pipeline; film-level QC; publish-pack generator; CLI and Actions orchestration; CLAUDE.md and .claude/skills/film-studio/SKILL.md.
+
+Audit finding: current mainline is contract-first; no root package.json, runtime orchestrator or end-to-end film pipeline is present. No end-to-end readiness is claimed.
+
+## Architecture decisions
+- `films/<id>/film.json` is the only canonical state; sources.json, outline.md and other human-readable files are derived projections.
+- Stage jobs consume immutable film revisions; parallel chapter jobs never write film.json. A serial aggregator is the only writer.
+- Approvals bind to exact revision/hash and are invalidated by relevant upstream changes.
+- Render retries only failed/stale chapter IDs; output files are immutable and SHA-256 addressed.
+- Research requires at least five credible sources where available, cross-checking and claim/source traceability; quotes max 15 words per source.
+- Every factual scene requires sourceRefs; scene duration is set from measured voice audio, not script estimates.
+- One still per scene; GATE 3 freezes approved still hashes before rendering.
+- Browser/Chromium HTML/SVG renders Hindi captions; FFmpeg drawtext is not used for Devanagari captions. FFmpeg owns final encode/mux.
+- Initial render matrix max-parallel=1; chapter jobs isolated; retry/resume is explicit.
+- Public repo/Actions artifacts are synthetic-only until an approved private storage route exists. No private voice, scripts, personal data, credentials or unreleased production media in public artifacts.
+- Remotion is optional, not a required dependency. Official terms currently state free use for individuals and orgs/teams up to 3 people, while paid Remotion for Automators applies to entities outside free eligibility. Verify project-owner eligibility before any adoption; no paid plan. <https://www.remotion.dev/docs/terms> and <https://www.remotion.dev/docs/license/pricing>.
+- No paid API, paid runner/storage, new credential, auto-upload, deployment, GPU workload or cross-repo changes.
+
+## Batch plan (register-first; no implementation yet)
+| Batch | Scope | Exit evidence |
+|---|---|---|
+| 0 | Blueprint, repo audit, architecture/risk register | This blueprint + master register merged |
+| 1 | film.json schema, eight scene schemas, validator, state machine, revision/approval receipts, deterministic exports | Valid/invalid contract tests, CLI fixture, exact-head hosted artifact |
+| 2 | Research/source ledger, outline/script generation, GATE 1 and GATE 2 | 5+ source trace, Hindi outline/script, two working revision-bound approval stops |
+| 3 | TTS adapter, 5 Hindi sample lines × 3 engines, audio, word timings, scene durations | License/cost/quality bakeoff + real sample audio/timing/QC |
+| 4 | Two style packs, eight scene components, one still per scene, contact sheet, GATE 3 | Both styles and all scene types; visual/Hindi/rights review; gate enforced |
+| 5 | GitHub Actions chapter matrix, FFmpeg chapter chunks, concat, isolated retry/resume | Two or more chapter chunks; induced failure retries only one chapter; ffprobe/hash |
+| 6 | Mix, music/SFX, Chromium captions, loudness/A-V/visual QC, fail-closed release | 3-minute synthetic Hindi render passes mandatory QC; negative QC blocks pack |
+| 7 | 5 titles, description, chapter timestamps, tags, thumbnail and 3 Shorts; full E2E | One 3-minute Hindi film completes all stages with exactly 3 human approvals and inspected output |
+
+## Open dependencies / fallback policy
+- Research/LLM adapter: no free cloud model or credential assumed. Use a structured manual/ChatGPT-assisted import adapter if no authorized no-cost runtime is available; do not fake Actions connectivity.
+- Hindi TTS: evaluate five sample lines across three candidates, including Piper `hi_IN-rohan-medium`; verify model license, redistribution, pronunciation and CPU runtime before selecting. whisper.cpp is ASR/diagnostic, not TTS.
+- Images/maps/music/fonts/voice: original, public-domain or rights-cleared assets only; rights ledger and hashes required.
+- Private production storage: blocked until safe approved private storage exists; public repository artifacts stay synthetic.
+- GitHub usage: standard hosted runners are free for public repositories under current GitHub docs; check current quotas/retention before long or parallel runs.
+- Goose remains a separate trial; Local Windows Worker is a later optional adapter. Neither is required for v1.
+
+## Security and test evidence rules
+CPU-first, single worker by default, pinned Actions/dependencies, least-privilege workflow permissions, bounded inputs, path traversal rejection, immutable accepted output. No accepted final media deletion. No claims of GREEN from docs/mocks/unit tests alone. Each batch report must show IMPLEMENTED / INTEGRATED / REUSED, test evidence, artifact inventory + SHA-256, security/execution-boundary evidence, commit/PR, blockers and precise status.
+
+**BATCH 0: REGISTERED.** No runtime code implementation or production acceptance is claimed. Batch 1 starts only after this register-first update is merged and verified.
