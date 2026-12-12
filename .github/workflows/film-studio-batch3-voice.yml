@@ -1,0 +1,36 @@
+name: Film Studio — Batch 3 Voice Audio Contracts
+on:
+  pull_request:
+    paths:
+      - 'src/voice/**'
+      - 'tests/voice-audio.test.js'
+      - '.github/workflows/film-studio-batch3-voice.yml'
+      - 'REGISTER.md'
+      - 'register/FILM_STUDIO_BATCH3_VOICE_AUDIO.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: film-studio-batch3-voice-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  voice-contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Set up Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.19.0
+      - name: Run Film Studio test suite
+        run: |
+          node --version
+          node --test tests/*.test.js 2>&1 | tee voice-test.log
+      - name: Upload voice contract evidence
+        uses: actions/upload-artifact@ea8dad8d7e2e5a7a0a8e4b5c0b1b9d7e9e3f6f5a
+        with:
+          name: film-studio-batch3-voice-contract-evidence
+          path: voice-test.log
+          retention-days: 3
