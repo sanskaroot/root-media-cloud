@@ -1,7 +1,8 @@
 const {createGateReviewPacket}=require("./gate-review-packet");const {createApproval,applyApproval}=require("./approval-receipts");
 function verifyMergeBackedApproval({pullRequest,gate,expectedFilmId,expectedRevision,expectedContentSha,changedFiles=[]}){
  if(!pullRequest||pullRequest.state!=="closed"||pullRequest.merged!==true)throw new Error("Gate review PR must be merged");
- if(!/^[a-f0-9]{40}$/u.test(pullRequest.merge_commit_sha||""))throw new Error("Gate PR merge commit SHA is missing or invalid");\n const reviewer=pullRequest.merged_by?.login;if(!reviewer||/\[bot\]$/iu.test(reviewer)||reviewer==="github-actions")throw new Error("Gate approval must be merged by an authenticated human");
+ if(!/^[a-f0-9]{40}$/u.test(pullRequest.merge_commit_sha||""))throw new Error("Gate PR merge commit SHA is missing or invalid");
+ const reviewer=pullRequest.merged_by?.login;if(!reviewer||/\[bot\]$/iu.test(reviewer)||reviewer==="github-actions")throw new Error("Gate approval must be merged by an authenticated human");
  const expectedBranch="film-gate-"+gate+"-"+expectedFilmId+"-r"+expectedRevision;
  if(pullRequest.head_ref!==expectedBranch)throw new Error("Gate PR branch does not exactly match film, gate and revision");
  if(!Array.isArray(changedFiles)||changedFiles.some(f=>f!=="films/"+expectedFilmId+"/film.json"&&f!=="films/"+expectedFilmId+"/review/"+gate+".md"))throw new Error("Gate PR contains unrelated file changes");
