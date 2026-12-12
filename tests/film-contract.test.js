@@ -1,0 +1,12 @@
+const test=require("node:test");const assert=require("node:assert/strict");const fs=require("node:fs");const path=require("node:path");
+const {validateFilm}=require("../src/film/validate-film");const {validateSchema}=require("../src/film/schema-validator");const {schemaFor,TYPES}=require("../src/film/scene-types");
+const fixture=()=>JSON.parse(fs.readFileSync(path.join(__dirname,"../films/fixtures/film.valid.json"),"utf8"));
+test("valid canonical film fixture passes schema and cross-field invariants",()=>{const errors=validateFilm(fixture());assert.deepEqual(errors,[]);});
+test("all eight scene type props schemas accept their fixture props",()=>{const film=fixture();const scenes=film.chapters.flatMap(c=>c.scenes);assert.equal(TYPES.length,8);for(const s of scenes){const schema=schemaFor(s.type);assert.deepEqual(validateSchema(s.props,schema,schema),[],s.type);}});
+test("unknown scene type and invalid props fail closed",()=>{const f=fixture();f.chapters[0].scenes[0].type="custom-scene";assert.ok(validateFilm(f).some(e=>e.code==="UNKNOWN_SCENE_TYPE"));const s=fixture();s.chapters[0].scenes[0].props.extra="no";assert.ok(validateFilm(s).some(e=>e.code==="ADDITIONAL_PROPERTY"));});
+test("dangling source references are rejected",()=>{const f=fixture();f.chapters[0].scenes[0].sourceRefs=["src-missing"];assert.ok(validateFilm(f).some(e=>e.code==="DANGLING_SOURCE_REF"));});
+test("source quote longer than fifteen words is rejected",()=>{const f=fixture();f.sources[0].quote="one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen";assert.ok(validateFilm(f).some(e=>e.code==="QUOTE_TOO_LONG"));});
+test("completed research requires five sources",()=>{const f=fixture();f.sources=f.sources.slice(0,4);assert.ok(validateFilm(f).some(e=>e.code==="SOURCE_MINIMUM"));});
+test("completed voice requires measured scene durations",()=>{const f=fixture();f.status.voice="complete";assert.ok(validateFilm(f).some(e=>e.code==="VOICE_DURATION_REQUIRED"));});
+test("ready publish pack is blocked unless QC passed",()=>{const f=fixture();f.publishPack.ready=true;assert.ok(validateFilm(f).some(e=>e.code==="QC_REQUIRED"));});
+test("unsupported schema keywords fail closed",()=>{const errors=validateSchema("x",{type:"string",mysteryKeyword:true});assert.ok(errors.some(e=>e.code==="SCHEMA_KEYWORD_UNSUPPORTED"));});
