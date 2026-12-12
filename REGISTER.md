@@ -2542,3 +2542,9 @@ CPU-first, single worker by default, pinned Actions/dependencies, least-privileg
 - Acceptance requires exact-head Actions, full contract/invariant tests, deterministic CLI exports, inspected artifact + SHA-256, ahead-only PR, mergeability and post-merge verification.
 - Security: CPU-only validation, least-privilege Actions, no secrets/network APIs/TTS model downloads/private media/paid services/GPU/deployment/publishing or cross-repository changes.
 - **Batch 1 status: REGISTERED; implementation pending.**
+
+
+### Batch 1 pre-implementation adaptation — dependency-free validator
+- No existing root package manifest/lockfile is present. To avoid an unpinned install, Batch 1 will use Node 22 built-in tests and a dependency-free, bounded JSON Schema 2020-12 profile validator for only the keywords used by Film Studio schemas.
+- Unsupported schema keywords fail closed. This is explicitly not advertised as a complete JSON Schema engine; full Ajv adoption remains a later pinned dependency decision.
+- This adjustment was registered before any Batch 1 runtime code.
