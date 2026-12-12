@@ -108,3 +108,22 @@ Batch 3 is GREEN only when one TTS engine is legally acceptable for the intended
 - No production film audio, private scripts or real media in public repository.
 
 **STATUS:** PARTIAL — voice contract and adapters implemented; real engine bakeoff, human selection and real word-alignment evidence remain pending.
+
+
+## Remediation registration — revision-bound GATE 2 receipt stability (2026-12-12)
+**Status: REGISTERED BEFORE IMPLEMENTATION — pending verification.**
+
+### Observed failure
+The exact-head voice workflow failed two tests because the voice stage adds measured `durationSec` and `audioLineIds` to scene records after GATE 2 approval. The current script approval payload hashes the entire `chapters` object, so these downstream voice-stage fields change the payload hash and invalidate an otherwise unchanged script receipt.
+
+### Approved remediation scope
+- Keep the revision-bound approval receipt and GATE 2 enforcement intact; do not bypass or weaken `isApprovalValid`.
+- Change only the script-gate canonical payload projection so it includes script-authored content (chapter identity/order/title/goal and scene identity/order/type/props/narration/sourceRefs) while excluding downstream-generated voice fields such as `audioLineIds` and measured `durationSec`.
+- Add regression coverage proving: (1) a valid GATE 2 receipt remains valid after voice-stage metadata is attached; (2) changing narration or other script-authored content invalidates the receipt; (3) an absent/stale receipt still blocks voice generation; (4) partial/complete voice status and resume behavior remain unchanged.
+- Update this register with commit SHA and exact-head CI evidence only after the hosted run completes.
+
+### Safety boundary
+Synthetic fixtures only; preserve private-output enforcement, immutable audio/hash checks, licensing and human-selection gates, CPU-only execution, no paid services, no private media, no merge, deployment or publishing.
+
+### Acceptance
+Focused voice-stage tests and full relevant test suite pass; exact-head GitHub Actions succeeds; artifact/log evidence inspected; approval tampering tests prove fail-closed behavior. Until then Batch 3 remains PARTIAL.
