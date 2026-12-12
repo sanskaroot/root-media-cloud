@@ -87,3 +87,10 @@ This scope was appended to REGISTER.md before Batch 7 implementation. Current st
 - Root cause: the short 15-second two-chapter fixture is looped to 180 seconds; static intervals in that repeated visual fixture trigger the freeze detector. This is a synthetic fixture adaptation issue, not evidence of a production film defect.
 - Register-first remediation plan: make the integration fixture's video motion continuously observable across the full 180-second test duration (without weakening freeze detection); retain real freeze detection and fail-closed release. Add a regression assertion that freeze events remain zero. Re-run exact-head CI and inspect output/QC/artifact hashes.
 - Status remains PARTIAL; no final integrated pass, no production approval, no promotion, no merge/deploy/publish.
+
+
+## Remediation implementation — continuous synthetic camera drift (2026-12-12)
+- Workflow change commit: `94aa7a73ff1ab17732c41bb380a93b348135f377`.
+- Updated only the synthetic integration fixture's FFmpeg video filter: upscale to 1408x792, apply bounded sinusoidal crop drift over time, then burn captions at the final 1280x720 frame. This preserves safe-area geometry and adds continuous visual change during the 180-second loop.
+- Freeze detector remains unchanged at `freezedetect=n=-45dB:d=4`; no QC threshold relaxation or bypass.
+- Regression acceptance remains `frozen_events=0` and all existing 17 media QC checks true. Runtime is pending exact-head CI; no pass claimed until report and output SHA are inspected.
