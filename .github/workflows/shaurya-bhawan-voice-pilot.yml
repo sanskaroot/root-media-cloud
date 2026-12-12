@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - feat/shaurya-bhawan-voice-film-pilot-20261212
+    paths:
+      - '.github/workflows/shaurya-bhawan-voice-pilot.yml'
+      - 'motion-film/**'
   workflow_dispatch:
 
 permissions:
@@ -65,6 +68,7 @@ jobs:
           set -euo pipefail
           npm install --no-audit --no-fund
           npx hyperframes info | tee ../output/hyperframes-info.txt
+          npx hyperframes doctor 2>&1 | tee ../output/hyperframes-doctor.txt
       - name: Transcribe Hindi narration locally with Whisper
         working-directory: motion-film
         run: |
