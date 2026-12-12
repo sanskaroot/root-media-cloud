@@ -103,3 +103,9 @@ A hosted exact-head run must produce a 180-second synthetic MP4 and mix/caption/
 - Lint finding: HyperFrames cloud capture requires explicit `@font-face` declarations with captured WOFF2 files; an OS-installed Noto font alone is not accepted. Root cause is cloud font packaging, not caption validation.
 - Correction registered before patch: reuse pinned `@fontsource/noto-sans-devanagari@5.3.2`; copy Devanagari and Latin 400 WOFF2 into `capture/assets/fonts`; declare explicit `@font-face` rules in generated composition; preserve OFL notice and verify font file hashes. Re-run lint before any full render.
 - Failed run and uploaded synthetic preparation artifact are retained. Status PARTIAL; no MP4/media QC PASS claimed.
+
+
+### Font remediation source review — CSS placement correction (2026-12-12)
+- Review of the first bundled-font implementation found `@font-face` rules inserted inside the `html,body` CSS declaration. This is invalid CSS placement and is an implementation defect, separate from the earlier cloud-font finding.
+- Register-first correction: put both font-face declarations at stylesheet top level and keep the html/body font-family rule independent. Rerun exact-head syntax, HyperFrames lint and media E2E; the queued run at head `528642...` is not acceptance evidence.
+- Status remains PARTIAL; no MP4 render/QC claim.
