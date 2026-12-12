@@ -71,3 +71,10 @@ This scope was appended to REGISTER.md before Batch 7 implementation. Current st
 - Added least-privilege Node 22.19.0 GitHub Actions workflow `.github/workflows/film-studio-batch7-integration.yml`, which runs Batch 7 tests plus reused Batch 5 executor and Batch 6 audio-caption contract suites; uploads text-only evidence.
 - Commits: validator `8c5f9986c72ee6d16e1143c1dd25bb93a395f514`; tests `046cd1ec0b5634f35cfc3e1e7e5102741af9b5fd`; workflow `7e81d30c379bbfff176c03b72d6ccd2f03b94fca`.
 - Runtime status: hosted exact-head verification pending. This slice does not yet invoke Batch 5 chapter rendering or Batch 6 FFmpeg finishing as one integrated multi-chapter execution; no full Batch 7 acceptance claim.
+
+## Implementation slice 2 — integrated execution workflow added (2026-12-12)
+- Added `.github/workflows/film-studio-batch7-integrated-e2e.yml` to execute the existing Batch 5 chapter runner with a controlled Chapter 2 failure, resume/reuse Chapter 1, verify ordered concat, then pass the resulting chapter film through Batch 6 synthetic audio generation, Hindi caption burn-in, FFmpeg final mux and media QC.
+- The two-chapter source fixture is shorter than Batch 6's fixed 180-second contract; for this synthetic integration test only, the ordered chapter concat is looped to 180 seconds before Hindi captions are burned in and the Batch 6 final audio/QC path is run. This is explicitly a pipeline integration fixture, not a claim that the real film's chapter timeline is 180 seconds.
+- Film-level manifest binds each immutable chapter receipt/hash/duration to concat, mix, caption and final-QC receipts using a chapter-input fingerprint. All three human approvals remain pending and production rights/human A/V review remain false; promotion is required to remain BLOCKED.
+- Workflow commit: `01c3451bde284a7b112777fda7bd207bf37f48f0`; Hindi caption burn-in correction commit: `fb0d813196a3d36064f9abce7289f4d5f81686ed`.
+- Exact-head hosted run for the integrated workflow: `48993484251`; queued at last poll. No integrated runtime acceptance claimed until job, MP4/QC receipts and artifact hashes are inspected.
