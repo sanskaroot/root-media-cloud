@@ -2650,3 +2650,10 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Artifacts downloaded and inspected: voice log artifact 16608488121, SHA-256 c18232da7b287b620e6e1e2b7a8dff983b1e13053dd1d72c8497a27595d51087; combined evidence artifact 16608452242, SHA-256 4437afff3a8976ccf4e8bb3641d16a420bd3e13c45b527f6e192106a49b50c3a.
 - No actual TTS engines run, no 15-sample bakeoff, no model downloads, no human listening or licensing clearance, and no real word alignment. Voice selection remains unmade.
 - Status: PARTIAL; contracts and automated tests only. No production voice or complete voice stage claim.
+
+
+### Batch 3 clean-mainline reapplication (2026-12-12)
+- Authoritative branch: `feat/film-studio-batch3-voice-clean-main-20261212`, created directly from current `main` at `ca242c89ba6628c1bf1cef5d5c696eeb51111d8c`.
+- Earlier evidence-branch-based candidate is not a clean-mainline branch; do not merge it.
+- Reapply only compatible missing voice-core changes after file-by-file comparison; preserve current mainline audio-QC and engine-registry implementations and GATE-2 receipt stability.
+- No merge/deploy/publish, paid APIs, credentials, or model downloads. Batch 3 stays PARTIAL pending real Hindi audio/alignment, license, and human listening evidence.
