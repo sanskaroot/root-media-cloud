@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "typography_manifest",
+  "fonts": [{
+    "font_id": "noto-deva-fixture",
+    "family": "Noto Sans Devanagari",
+    "source_reference": "synthetic metadata fixture; OFL-1.1 reference only",
+    "license_id": "OFL-1.1",
+    "script_coverage": ["Deva", "Latn"],
+    "weights": [400, 700],
+    "rights_review_status": "pending",
+    "commercial_use": false,
+    "redistribution_allowed": false
+  }],
+  "text_blocks": [
+    {
+      "text_id": "hindi-heading",
+      "text": "वित्तीय संस्थाएँ और बैंकिंग",
+      "script": "Deva",
+      "font_id": "noto-deva-fixture",
+      "weight": 700,
+      "font_size_px": 48,
+      "line_height": 1.25,
+      "max_lines": 2,
+      "max_graphemes_per_line": 24,
+      "alignment": "center",
+      "fit_policy": "wrap",
+      "safe_area": {"x": 0.08, "y": 0.08, "width": 0.84, "height": 0.28}
+    },
+    {
+      "text_id": "mixed-caption",
+      "text": "JAIIB — बैंकिंग परिचय",
+      "script": "Mixed",
+      "font_id": "noto-deva-fixture",
+      "weight": 400,
+      "font_size_px": 24,
+      "line_height": 1.3,
+      "max_lines": 2,
+      "max_graphemes_per_line": 32,
+      "alignment": "left",
+      "fit_policy": "shrink",
+      "safe_area": {"x": 0.05, "y": 0.65, "width": 0.9, "height": 0.25}
+    }
+  ]
+}

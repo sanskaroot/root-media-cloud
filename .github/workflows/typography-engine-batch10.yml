@@ -1,0 +1,47 @@
+name: Typography Engine Contracts — Batch 10
+on:
+  push:
+    branches:
+      - 'fix/typography-engine-clean-mainline-20261212'
+    paths:
+      - 'production-library/typography-engine/**'
+      - 'register/TYPOGRAPHY_ENGINE_BATCH10.md'
+      - '.github/workflows/typography-engine-batch10.yml'
+  pull_request:
+    paths:
+      - 'production-library/typography-engine/**'
+      - 'register/TYPOGRAPHY_ENGINE_BATCH10.md'
+      - '.github/workflows/typography-engine-batch10.yml'
+permissions:
+  contents: read
+concurrency:
+  group: typography-engine-clean-mainline-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  typography-contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.19.0'
+      - name: Validate syntax, schema and fixture
+        run: |
+          node --check production-library/typography-engine/validate-typography.js
+          node --check production-library/typography-engine/test-typography.js
+          node -e "JSON.parse(require('node:fs').readFileSync('production-library/typography-engine/typography.v1.schema.json','utf8')); console.log('Typography JSON Schema syntax: PASS')"
+          node production-library/typography-engine/validate-typography.js production-library/typography-engine/fixtures/typography-manifest.v1.json
+      - name: Run Hindi typography contracts
+        run: node production-library/typography-engine/test-typography.js
+      - name: Upload source and contract evidence
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: typography-engine-clean-mainline-evidence
+          path: |
+            production-library/typography-engine/
+            register/TYPOGRAPHY_ENGINE_BATCH10.md
+          retention-days: 3
+          if-no-files-found: error

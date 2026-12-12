@@ -2292,3 +2292,11 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Acceptance: exact-head hosted workflow success; schema/fixture validation; deterministic tests; generated storyboard validation; artifact inspection and SHA-256; ahead-only compare; GitHub mergeable; post-merge main verification.
 - Security boundary: CPU-only Node runner, read-only repository permission, no network/dependencies/secrets/TTS/ASR/render/publishing/deployment, no private assets, and no changes outside `sanskaroot/root-media-cloud`.
 - Storyboard planner acceptance is contract-level only; it does not prove animation, video rendering, audio, or production lesson readiness.
+
+## Batch 1 — Typography Engine clean-mainline refresh registration — 2026-12-12
+- Historical PR #85 is based on Character/Background Batch 9 (965774c24f4ba4472039aeeb1a4aec2cd9b7834f) and carries a stacked dependency; do not merge it directly.
+- New clean branch: fix/typography-engine-clean-mainline-20261212, created directly from current main 1bd76882a92635abdb4da45272bb81c3ecbf5ec9.
+- Reapply only the eight Typography Engine files from PR #85: scoped workflow, schema, validator, tests, fixture, README, detailed register, and this register evidence. Preserve all mainline content.
+- Existing PR #85 evidence (16/16 metadata contracts) is historical; new exact-head hosted Actions and artifact evidence are required. Typography remains metadata-only until real font shaping/render integration is separately verified.
+- Security boundary: Ubuntu CPU-only hosted job, contents:read, synthetic Hindi/Latin fixture, no font downloads, private audio/content, secrets, paid APIs, publishing, deployment, RME/Worker or BullRoot changes.
+- Acceptance: register-first commit, clean-mainline PR, exact-head Actions success, artifact inspection, ahead-only compare, mergeability and post-merge main verification. No automatic publish/deploy.
