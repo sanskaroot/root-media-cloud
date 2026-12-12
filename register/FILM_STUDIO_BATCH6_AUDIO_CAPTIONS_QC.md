@@ -66,3 +66,10 @@ Complete the post-chapter finishing line for a bounded 3-minute synthetic Hindi-
 - Root cause confirmed from trace: the test fixture created only two cues, while validator requires at least three. Corrective action is to retain the third fixture cue and shift second cue start from 4s to 2s; validator minimum remains unchanged.
 - No implementation defect is asserted from this test. Rerun must pass all 19 assertions and exact-head hosted CI before contract slice can be marked verified.
 - **Status: PARTIAL; remediation registered before code change.**
+
+
+## Hosted contract verification — PASS (2026-12-12)
+- Exact tested head `5148bb23ed82122bc814addbfd45a6181dcd84e3`; run `48982622323`, job `150658819200`: SUCCESS.
+- Node 22.19.0; syntax check passed; **19/19 tests passed**, including 12 negative-path release/caption/mix cases; artifact upload completed.
+- Artifact `16619768510`, 6,695 bytes, 3 files; SHA-256 `f3423d8aff0cd6cacdc20abed0f947eab33180561df2495141d2fecf8b134fed`. Downloaded and independently hashed; archive digest matches; archive contains validator, tests and register.
+- **Contract-validator slice GREEN only.** No 180s render, real audio mix, Chromium caption rendering, media-level FFmpeg QC or production acceptance claimed. Those remain next implementation slice.
