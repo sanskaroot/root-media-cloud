@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "src/voice/**"
+      - "scripts/voice-no-download-preflight.mjs"
       - "src/stages/voice/**"
       - "schema/film.schema.json"
       - "tests/voice-*.test.js"
