@@ -49,13 +49,33 @@ if (!window.lottie) {
     await page.waitForFunction(() => window.__renderReady === true || window.__renderError !== null, { timeout: 15000 });
     const state = await page.evaluate(() => ({ ready: window.__renderReady, error: window.__renderError, hasLottie: Boolean(window.lottie) }));
     if (!state.ready) throw new Error("Lottie runtime did not become ready: " + JSON.stringify({ state, pageErrors }));
-    const info = await page.locator("#stage svg").evaluate(svg => ({
-      width: svg.getAttribute("width"),
-      height: svg.getAttribute("height"),
-      nodes: svg.querySelectorAll("*").length
-    }));
+    const info = await page.locator("#stage svg").evaluate(svg => {
+      const rect = element => {
+        const r = element.getBoundingClientRect();
+        return { x: r.x, y: r.y, width: r.width, height: r.height };
+      };
+      return {
+        width: svg.getAttribute("width"),
+        height: svg.getAttribute("height"),
+        viewBox: svg.getAttribute("viewBox"),
+        preserveAspectRatio: svg.getAttribute("preserveAspectRatio"),
+        rootBounds: rect(svg),
+        nodes: svg.querySelectorAll("*").length,
+        groups: [...svg.querySelectorAll("g")].map((g, index) => ({
+          index, name: g.getAttribute("data-name"),
+          transform: g.getAttribute("transform"), bounds: rect(g)
+        })),
+        shapes: [...svg.querySelectorAll("path, ellipse, rect")].map((el, index) => ({
+          index, tag: el.tagName, name: el.getAttribute("data-name"),
+          transform: el.getAttribute("transform"), bounds: rect(el)
+        })),
+        outerHTML: svg.outerHTML
+      };
+    });
     if (!info.width || !info.height || info.nodes < 5) throw new Error("Lottie SVG renderer produced no meaningful vector DOM: " + JSON.stringify(info));
     await page.locator("#stage").screenshot({ path: path.join(out, "lottie-runtime-frame-5s.png") });
+    fs.writeFileSync(path.join(out, "runtime-svg-diagnostic.json"), JSON.stringify(info, null, 2) + "\n");
+    delete info.outerHTML;
     fs.writeFileSync(path.join(out, "runtime-render.json"), JSON.stringify({
       runtime: "lottie-web@5.13.0",
       renderer: "svg",
