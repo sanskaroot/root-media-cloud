@@ -28,5 +28,7 @@ const overlongLayer = structuredClone(fixture); overlongLayer.layers[0].op = 241
 assert.throws(() => validateLottie(overlongLayer), /timing/);
 const emptyShapes = structuredClone(fixture); emptyShapes.layers[0].shapes = [];
 assert.throws(() => validateLottie(emptyShapes), /must contain shapes/);
+const unwrappedShapes = structuredClone(fixture); unwrappedShapes.layers[0].shapes = unwrappedShapes.layers[0].shapes[0].it;
+assert.throws(() => validateLottie(unwrappedShapes), /standard shape groups/);
 
-console.log("Lottie asset contract tests: 10/10 PASS");
+console.log("Lottie asset contract tests: 11/11 PASS");
