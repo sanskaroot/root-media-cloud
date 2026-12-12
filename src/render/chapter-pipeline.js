@@ -72,7 +72,7 @@ function classifyChapterWork(plan, receipts, outputHashes) {
 function assertImmutableOutput(existingReceipt, nextInputFingerprint) {
   if (existingReceipt && existingReceipt.status === "accepted") {
     if (existingReceipt.inputFingerprint !== nextInputFingerprint) fail("accepted chapter output is immutable; write a new versioned destination");
-    fail("accepted chapter output already exists; reuse it instead of overwriting");
+    fail("accepted chapter output is immutable; reuse it instead of overwriting");
   }
   return true;
 }
