@@ -67,3 +67,11 @@
 
 ## Boundaries
 Documentation/schema/CPU-only validation only. No TTS model downloads, image generation, real user assets, paid APIs, credentials, public media uploads, GPU, deployment, auto-publish, local device, root-media-engine, BullRoot, Goose or external storage.
+
+
+## Pre-implementation dependency decision — 2026-12-12
+- Mainline audit confirms there is no existing root Node package manifest or lockfile.
+- To preserve the free-first and reproducible-build boundary, Batch 1 will use Node 22 built-in `node:test` and a small, dependency-free validator implementing only the JSON Schema 2020-12 keywords actually used by the committed Film Studio schemas (`$ref` local, `$defs`, `type`, `properties`, `required`, `additionalProperties`, `enum`, `const`, `pattern`, string/number/array bounds and `uniqueItems`).
+- This validator will be named and documented as a bounded Film Studio schema-profile validator, **not** as a complete JSON Schema implementation. Unsupported schema keywords fail closed. The schemas remain standards-shaped JSON Schema and can later be validated by Ajv or another full implementation when a pinned dependency/lockfile is introduced.
+- No runtime network fetch, npm install, external package, or unpinned dependency is introduced in Batch 1.
+- This is a scope adaptation, not a weakening: test fixtures cover every keyword used by our schemas, unsupported keywords reject, and invariant tests remain separate.
