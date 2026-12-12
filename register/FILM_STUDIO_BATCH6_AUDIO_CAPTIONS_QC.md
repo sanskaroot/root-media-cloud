@@ -118,3 +118,13 @@ A hosted exact-head run must produce a 180-second synthetic MP4 and mix/caption/
 - Release-gate test failed because `no_frozen_frames:false` is encountered before `approvals_current:false`; the test incorrectly assumed the approval error would be first. Correct the test by setting all checks true except approvals_current, then require the approvals_current failure explicitly.
 - Register-first remediation: increase freeze detector threshold to 4s (above intentional 2.7s caption holds), preserve >4s freeze detection, isolate approval-negative test as described, then rerun full media E2E. `approvals_current` remains false; synthetic run can never self-approve production.
 - Status PARTIAL; no production assets, publishing, deployment or merge.
+
+
+## Corrected exact-head 180-second media E2E — VERIFIED PASS (2026-12-12)
+- Register evidence commit for project-wide register: `0f65c5e14e069a1b067759e2118b2986a5e3b14b`.
+- Exact tested code head: `c17684c5f580639164839b3d9bad0bf481cbb015`; workflow [run 48987817958](https://github.com/sanskaroot/root-media-cloud/actions/runs/48987817958) completed SUCCESS; job `150676319472`; every job step succeeded, including HyperFrames lint, full 180s render, FFmpeg mux, QC and artifact upload.
+- Artifact `16623030020`; 19 files; 13,257,280 bytes; ZIP SHA-256 `d1c4f12da17d1867f1af316997c04628206e6720ded8ee6b6cc6f5010d5509ff`, independently recomputed and matched GitHub's artifact digest.
+- MP4 is exactly 180.000s; H.264 1280x720 30fps yuv420p + AAC 48kHz stereo; 6,265,370 bytes. MP4 SHA-256 `70829cd4e2f7e15e2a07a48edb5d1173ecbacfa3240c41cc8148e2651156a911` matches the embedded sidecar, QC report and independent local recomputation. ffprobe independently confirmed streams, profile, dimensions, frame rate, duration and size.
+- Actual media QC report: status `media-qc-passed`; 17/17 checks true; video/audio 180s; -17.96 LUFS integrated; -12.41 dBTP true peak; A/V sync 0ms; zero black events; zero frozen events; caption timing/safe-area/readability; inputs unchanged; SHA valid. The 4s freeze threshold correctly avoids treating designed 2.7s caption holds as frozen frames.
+- Release manifest remains fail-closed: `approvals_current:false`; `promotion_status: BLOCKED_HUMAN_APPROVALS_NOT_PROVIDED`. This is expected and correct. Human Outline, Script and Stills approvals are not fabricated. No production voice, rights-cleared music, human watch/listen review, public release, deployment or publishing is claimed.
+- **Status:** contract-validator slice GREEN; corrected synthetic 180s media E2E slice GREEN; overall Batch 6 production readiness PARTIAL/BLOCKED pending human approvals and real, rights-cleared assets plus human A/V review. PR #129 stays Draft; do not merge.
