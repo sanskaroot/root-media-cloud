@@ -2638,9 +2638,9 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - **TESTS PRESENT:** `tests/film-contract.test.js`, `tests/film-export.test.js`, `tests/film-state-machine.test.js`. These are the authoritative Batch 1 test suites; no duplicate test suite is required.
 - **WORKFLOW PRESENT:** `.github/workflows/film-studio-batch1.yml`, Node 22.19.0, Ubuntu 24.04, least-privilege contents:read, pinned action SHAs, schema/fixture parsing, CLI validation, Node built-in tests, deterministic export comparison and short-retention evidence artifact.
 - **REUSED:** Story Engine, Storyboard Engine, Asset Registry, Character/Background, Visual Editing and QC contracts; Node built-in test runner; existing GitHub Actions evidence conventions.
-- **NOT YET VERIFIED:** exact-current-head Actions run, full hosted test result, artifact download and SHA inspection, and post-merge verification of this status correction.
+- **VERIFIED:** PR #119 exact head `bba7963346af32a4834a3ad7af61b60538743c42`; Actions run `48953703996` SUCCESS; all 8 workflow steps passed. Artifact `16608001424`, ZIP SHA-256 `d0e416d280ca61abdd456d288faf2156ffca20052633c3b6f3e7ff77ca1237f9`; downloaded and inspected (27 files; schemas, validator, fixture, tests and deterministic exports present). PR #119 merged; main merge SHA `004c4de686f90c26d4cb2087f893d25c62120ee9`; post-merge main files verified.
 - **SECURITY:** no secrets, API keys, paid services, model downloads, real private voice/media, GPU, auto-publish or deployment. Unsupported schema keywords fail closed; validator is a bounded schema profile, not a complete JSON Schema 2020-12 implementation.
-- **STATUS: IMPLEMENTED / HOSTED VERIFICATION PENDING. Not GREEN.**
+- **STATUS: GREEN for Batch 1 contract-core acceptance only; no end-to-end production-film readiness claim.**
 
 
 ## Film Studio v1.0 — Batch 3 voice contracts implementation snapshot (2026-12-12)
