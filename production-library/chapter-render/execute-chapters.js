@@ -2,7 +2,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
-const { execFileSync } = require("node:child_process");
+const { execFileSync, spawnSync } = require("node:child_process");
 const { buildChapterPlan, classifyChapterWork, assertImmutableOutput, aggregateChapterReceipts } = require("../../src/render/chapter-pipeline");
 const { planStoryboard } = require("../storyboard-engine/plan-storyboard");
 const { buildManifest } = require("../integration/build-manifest");
@@ -113,8 +113,9 @@ function concatFinal(root, plan, receipts) {
   run("ffmpeg",["-v","error","-f","concat","-safe","0","-i",list,"-c","copy",output]);
   const expected=receipts.reduce((n,r)=>n+r.durationSeconds,0);
   const qc=verifyProbe(probe(output),expected);
-  const scan=execFileSync("ffmpeg",["-hide_banner","-i",output,"-vf","blackdetect=d=0.20:pix_th=0.10","-an","-f","null","-"],{encoding:"utf8",stdio:["ignore","pipe","pipe"],timeout:60000});
-  const blackEvents=scan.split("\n").filter(x=>x.includes("black_start:"));
+  const scan=spawnSync("ffmpeg",["-hide_banner","-i",output,"-vf","blackdetect=d=0.20:pix_th=0.10","-an","-f","null","-"],{encoding:"utf8",stdio:["ignore","pipe","pipe"],timeout:60000});
+  if(scan.error||scan.status!==0) fail("black-frame scan failed: "+(scan.error?.message||scan.stderr));
+  const blackEvents=scan.stderr.split("\n").filter(x=>x.includes("black_start:"));
   if (blackEvents.length) fail("black-frame events detected: "+blackEvents.join("; "));
   return { path:output, sha256:hashFile(output), qc, blackFrameEvents:blackEvents, chapterCount:aggregate.chapterCount };
 }
@@ -164,7 +165,7 @@ function main(argv) {
     const workDir=path.join(root,"work",chapterPlan.chapterId);
     const rendered=createProject(story,execution,chapter,workDir);
     fs.mkdirSync(path.dirname(output),{recursive:true});
-    fs.copyFileSync(rendered.output,output,{flag:"wx"});
+    fs.copyFileSync(rendered.output,output,fs.constants.COPYFILE_EXCL);
     const receipt={chapterId:chapterPlan.chapterId,sequence:chapterPlan.sequence,filmId:plan.filmId,filmRevision:plan.filmRevision,inputFingerprint:chapterPlan.inputFingerprint,outputPath:chapterPlan.outputPath,outputSha256:hashFile(output),durationSeconds:rendered.duration,qc:rendered.qc,status:"accepted",rendererVersion:RENDERER_VERSION};
     writeJson(receiptPath,receipt);
     accepted.push(receipt);
