@@ -120,3 +120,10 @@ Security: synthetic-only fixture, max parallel 1, bounded timeouts, safe relativ
 - Minimized artifact ID `16619201821`, 1,679,253 bytes, exactly 9 files; ZIP SHA-256 `840d5d532aa443b71c7ed237ff131b7f0d488c7678ab8b7a613fd9324c85f862`. Downloaded/unpacked; artifact ZIP hash and all three MP4 hashes independently matched; final MP4 independently ffprobed.
 - Workflow hygiene verified: artifact excludes temporary node_modules/project workspaces; concurrency expression corrected. Node 20 deprecation warnings from pinned GitHub actions remain maintenance-only; run passed.
 - **Batch 5 technical acceptance GREEN for the synthetic two-chapter execution/retry/concat path.** Real film still remains outside this synthetic test.
+
+
+### CI package-source failure and register-first remediation (2026-12-12)
+- Run `48980410735`, job `150651698621` failed before the test stage: `sudo apt-get update` hit HTTP 403 from `https://packages.microsoft.com/ubuntu/24.04/prod`; Ubuntu noble main/updates/security indexes themselves downloaded successfully.
+- This is an unrelated third-party apt source failure, not a chapter renderer/test failure. The artifact step found no files because no render/tests had started.
+- Registered remediation on `feat/batch5-apt-source-isolation-20261212`: constrain apt metadata refresh to `/etc/apt/sources.list.d/ubuntu.sources`; install the same required packages and keep every test/QC step unchanged.
+- **Status: REGISTERED ONLY; exact-head hosted rerun required.** Do not promote prior synthetic technical acceptance evidence to this new head until it passes.
