@@ -2650,3 +2650,18 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Artifacts downloaded and inspected: voice log artifact 16608488121, SHA-256 c18232da7b287b620e6e1e2b7a8dff983b1e13053dd1d72c8497a27595d51087; combined evidence artifact 16608452242, SHA-256 4437afff3a8976ccf4e8bb3641d16a420bd3e13c45b527f6e192106a49b50c3a.
 - No actual TTS engines run, no 15-sample bakeoff, no model downloads, no human listening or licensing clearance, and no real word alignment. Voice selection remains unmade.
 - Status: PARTIAL; contracts and automated tests only. No production voice or complete voice stage claim.
+
+
+---
+
+# Shaurya Bhawan narrated video pilot — register-first (2026-12-12)
+- Detailed register: `register/SHAURYA_BHAWAN_VOICE_FILM_PILOT.md`.
+- Feature branch: `feat/shaurya-bhawan-voice-film-pilot-20261212`; based on `main`. No main-branch writes or merge authorized.
+- User-approved workflow: reuse the proven Cloud Runner pattern from the merged Black Bear and Elephant Uncle render (PR #7; merge commit `9c342057a762283eb0aa2c32e5edd45dec9b4e68`), not a local laptop download. Prior source: `Voice.261204_210908.m4a`, 12m32s; prior renderer: `scripts/render_black_bear_story.py`; prior workflow: Black Bear and Elephant Uncle — Real Voice Story Render.
+- Current source recording: GitHub Release tag `Shaurya`, asset `shaurya.audio.mp3`, 6,494,385 bytes, SHA-256 `384ffb1ff5a24b1ae629c9abd18da1c7e188ecb8028b51fdfd806ac4dd4d5469`; browser URL `https://github.com/sanskaroot/root-media-cloud/releases/download/Shaurya/shaurya.audio.mp3`. Preserve original release asset; never overwrite/delete it.
+- Scope: a self-created Hindi narrated Shaurya Bhawan pilot using the user's own voice, original 2D/vector scenes and free GitHub-hosted tooling. Cloud Runner downloads the Release asset, verifies SHA-256, probes audio, creates a separate processed copy, renders scenes, muxes narration, runs media QC, and uploads MP4 + reports as a short-retention Actions artifact.
+- Audio processing is conservative and non-destructive: retain source, trim only clearly extraneous leading/trailing silence, apply gentle loudness leveling/EQ/noise treatment only if measurable and safe; no voice cloning, replacement, paid TTS or aggressive content cuts. Record before/after duration and loudness metrics.
+- Renderer must not reuse the bear/elephant story's hard-coded narration anchors or scene copy. Build Shaurya-specific original scene plan/timing from actual audio duration; do not invent factual claims. Reuse only the proven Cloud Runner, FFmpeg/FFprobe, SHA, QC and artifact-upload pattern.
+- Acceptance: release asset download succeeds; SHA matches exactly; ffprobe identifies valid audio; processed copy exists and source hash remains unchanged; MP4 is H.264 1280x720 with AAC narration; duration/A-V sync and black/freeze/audio QC recorded; artifact exists and is inspectable. If source narration cannot be safely segmented or scene facts remain unverified, report PARTIAL/BLOCKED rather than fabricate.
+- Security/execution boundary: public repo means no secrets/private credentials; use least-privilege contents:read and actions:write only if needed; no paid services, external paid APIs, publishing, deployment, public release, destructive changes, or main merge. Artifact retention short; original recording remains in its Release.
+- **STATUS: REGISTERED; implementation and hosted verification pending.**
