@@ -292,3 +292,12 @@ The user's complete blueprint in this conversation applies **only to this reposi
 - To keep the six-batch program moving without an unauthorized merge, this current register-first program explicitly supersedes that sequencing gate: implement the same registered Script Schema v1 scope on a fresh feature branch based on current `main`, preserving PR #57 unchanged and unmerged as historical registration evidence. The schema implementation PR must link PR #57 and this amendment; do not merge either PR without explicit user approval.
 - No requirements are weakened: strict Draft 2020-12 schema, positive/negative samples, exact-head secret-free Actions and security tests remain mandatory.
 - This amendment is registered before any Script Schema implementation. If the existing repo structure/workflow cannot support the registered scope without changing protected workflows or adding credentials, stop and report the precise blocker.
+
+
+## Batch 1 progress — Script Schema v1 verified as already implemented; FFmpeg refresh remains — 2026-12-12
+- Script Schema v1 was already implemented on current `main` by PR #58, merge commit `8ff388b27d324032e41c59b0bb8828cdba419b43`; implementation head `c6335e9e9d4def4f39e3d783e4ebe92fd12b0b4f`.
+- Exact PR-head hosted run **48345533211 SUCCESS**, job `tests` SUCCESS. Completed steps include pinned JSON Schema validator, Production Brief schema/sample validation, Production Script schema/sample validation, restricted MCP tests, trusted PR validator, credential-placement fail-closed check, secret-free workflow check and actionlint.
+- Current `main` contains `schemas/script.schema.json` and `tests/test_script_schema_samples.py`; PR #57 is redundant registration-only history and remains unmerged. Do not duplicate the schema or merge PR #57.
+- FFmpeg effects benchmark PR #75 exact-head run **48901351527 SUCCESS**, artifact **16584516208**, 9/9 QC and frame evidence previously recorded. However PR #75 is stale/diverged from main (11 commits ahead, 2 behind; mergeable=false). It needs a clean feature-branch refresh before Batch 1 can close; no force-merge or stale merge.
+- Lottie latest exact-head run for PR #88 **48915623857 SUCCESS**, artifact **16591055673**, ZIP SHA-256 `a3ed7aa30ca628b4f205272c827469c9deba1bd15a03c5d93b43859c7d7879f0`; current register-only head change did not alter implementation. Lottie pilot remains shape-only and isolated.
+- Batch 1 remains **PARTIAL / IN PROGRESS** until FFmpeg refresh/review and remaining engine/PR dependency reconciliation are complete.
