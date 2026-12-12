@@ -17,11 +17,11 @@ for(const s of m.shots){
  if(!Number.isFinite(s.start)||s.start<0||!Number.isFinite(s.duration)||s.duration<=0||s.duration>600)fail("invalid timing");
  if(s.start<previousStart)fail("shots must be ordered by start"); previousStart=s.start;
  if(!Array.isArray(s.source_asset_ids)||!s.source_asset_ids.length)fail("source assets required");
- for(const aid of s.source_asset_ids){const asset=assets.get(aid);if(!asset)fail("missing source asset: "+aid);if(asset.rights_status==="rejected")fail("rejected source asset: "+aid);}
+ for(const aid of s.source_asset_ids){const asset=assets.get(aid);if(!asset)fail("missing source asset: "+aid);if(asset.rights_review_status==="rejected")fail("rejected source asset: "+aid);}
  if(!Array.isArray(s.visuals)||!s.visuals.length)fail("visual treatment required");
  for(const v of s.visuals){
   if(!["transition","lower_third","pip","b_roll","diagram","manim"].includes(v.kind))fail("unsupported visual kind");
-  if(v.asset_id){const asset=assets.get(v.asset_id);if(!asset)fail("missing visual asset: "+v.asset_id);if(asset.rights_status==="rejected")fail("rejected visual asset: "+v.asset_id);}
+  if(v.asset_id){const asset=assets.get(v.asset_id);if(!asset)fail("missing visual asset: "+v.asset_id);if(asset.rights_review_status==="rejected")fail("rejected visual asset: "+v.asset_id);}
   if(v.duration!==undefined&&(!Number.isFinite(v.duration)||v.duration<=0||v.duration>s.duration))fail("visual duration exceeds shot");
   if(v.kind==="lower_third"&&(!v.text||!v.position))fail("lower third requires text and position");
   if(v.kind==="pip"&&(!v.asset_id||!v.position))fail("PIP requires asset and position");
