@@ -25,7 +25,7 @@ function validateInvariants(film,root=process.cwd()){
    if(sc.durationSec!==null&&(sc.durationSec<=0||sc.durationSec>25))add(p+".durationSec","SCENE_DURATION","Scene duration must be >0 and <=25 seconds");
   });
  });
- if(film.status?.research==="complete"&&(film.sources||[]).length<5)add("$.sources","SOURCE_MINIMUM","Completed research requires at least five sources");
+ if(film.status?.research==="complete"&&(film.sources||[]).length<5)add("$.sources","SOURCE_MINIMUM","Completed research requires at least five sources");\n if(["pending_review","approved"].includes(film.status?.script))for(const [i,ch] of (film.chapters||[]).entries())if(!ch.scenes||ch.scenes.length===0)add("$.chapters["+i+"].scenes","CHAPTER_SCENE_REQUIRED","Every chapter needs at least one scene before script review");
  if(film.status?.voice==="complete"){
   const lineMap=new Map((film.voice?.lines||[]).map(l=>[l.id,l]));const sceneMap=new Map((film.chapters||[]).flatMap(c=>c.scenes).map(s=>[s.id,s]));
   for(const [ci,ch] of (film.chapters||[]).entries())for(const [si,sc] of ch.scenes.entries()){
