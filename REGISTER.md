@@ -2629,3 +2629,15 @@ CPU-first, single worker by default, pinned Actions/dependencies, least-privileg
 - Privacy boundary: current repository is public; only synthetic test lines and short-retention sample artifacts are allowed. Real scripts/voice/media require private storage; no public repo uploads.
 - Acceptance: 15 synthetic WAV samples, QC + SHA, license/attribution review, native Hindi listening review, deterministic per-line audio and verified word timing; otherwise PARTIAL.
 - **Batch 3 status: REGISTERED; implementation pending.**
+
+
+## Film Studio v1.0 — Batch 1 implementation status correction (2026-12-12)
+The Batch 1 runtime foundation is now present on main; this supersedes the earlier "implementation pending" statement above, while hosted verification remains pending for this exact current head.
+
+- **IMPLEMENTED (source present on main):** canonical film schema; all eight scene props schemas; bounded fail-closed schema validator; cross-field source/claim/quote/order/scene/duration/voice/still/rights/QC invariants; CLI validation; lifecycle transitions and downstream invalidation; revision/content-hash-bound gate approvals; chapter render input receipts and stale-result detection; deterministic derived sources/outline exports; valid synthetic fixture.
+- **TESTS PRESENT:** `tests/film-contract.test.js`, `tests/film-export.test.js`, `tests/film-state-machine.test.js`. These are the authoritative Batch 1 test suites; no duplicate test suite is required.
+- **WORKFLOW PRESENT:** `.github/workflows/film-studio-batch1.yml`, Node 22.19.0, Ubuntu 24.04, least-privilege contents:read, pinned action SHAs, schema/fixture parsing, CLI validation, Node built-in tests, deterministic export comparison and short-retention evidence artifact.
+- **REUSED:** Story Engine, Storyboard Engine, Asset Registry, Character/Background, Visual Editing and QC contracts; Node built-in test runner; existing GitHub Actions evidence conventions.
+- **NOT YET VERIFIED:** exact-current-head Actions run, full hosted test result, artifact download and SHA inspection, and post-merge verification of this status correction.
+- **SECURITY:** no secrets, API keys, paid services, model downloads, real private voice/media, GPU, auto-publish or deployment. Unsupported schema keywords fail closed; validator is a bounded schema profile, not a complete JSON Schema 2020-12 implementation.
+- **STATUS: IMPLEMENTED / HOSTED VERIFICATION PENDING. Not GREEN.**
