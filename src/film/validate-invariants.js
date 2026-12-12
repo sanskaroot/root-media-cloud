@@ -31,11 +31,11 @@ function validateInvariants(film,root=process.cwd()){
  const voiceLines=film.voice?.lines||[];const lineMap=new Map(),sceneMap=new Map((film.chapters||[]).flatMap(c=>c.scenes).map(s=>[s.id,s]));
  for(const [li,line] of voiceLines.entries()){
   if(lineMap.has(line.id))add("$.voice.lines["+li+"].id","DUPLICATE_VOICE_LINE_ID","Duplicate voice line id");lineMap.set(line.id,line);
-  if(!sceneMap.has(line.sceneId))add("$.voice.lines["+li+"].sceneId","VOICE_SCENE_REF","Voice line references an unknown scene");
+  if(!sceneMap.has(line.sceneId))add("$.voice.lines["+li+"].sceneId","VOICE_SCENE_REF","Voice line references an unknown scene");else if(!(sceneMap.get(line.sceneId).audioLineIds||[]).includes(line.id))add("$.voice.lines["+li+"].sceneId","VOICE_LINE_NOT_ATTACHED","Voice line must be attached to its scene");
   if(Math.abs((line.sampleCount*1000/line.sampleRate)-line.durationMs)>1.5)add("$.voice.lines["+li+"].durationMs","AUDIO_DURATION_MISMATCH","Duration must agree with sample count and sample rate");
   let last=-1;for(const [ti,t] of (line.wordTimings||[]).entries()){if(t.startMs<last||t.endMs<=t.startMs||t.endMs>line.durationMs)add("$.voice.lines["+li+"].wordTimings["+ti+"]","WORD_TIMING_ORDER","Word timings must be ordered, positive and within audio duration");last=t.endMs;}
   if(line.alignmentStatus==="verified"&&(line.wordTimings||[]).length!==words(line.text))add("$.voice.lines["+li+"].wordTimings","WORD_TIMING_COVERAGE","Verified word timing must cover every spoken word");
-  if(line.alignmentStatus==="verified"&&line.alignmentMethod==="none")add("$.voice.lines["+li+"].alignmentMethod","ALIGNMENT_METHOD_REQUIRED","Verified alignment needs a concrete method");
+  if(line.alignmentStatus==="verified"&&line.alignmentMethod==="none")add("$.voice.lines["+li+"].alignmentMethod","ALIGNMENT_METHOD_REQUIRED","Verified alignment needs a concrete method");\n  if(film.status?.voice==="complete"&&line.licenseStatus!=="approved")add("$.voice.lines["+li+"].licenseStatus","VOICE_LICENSE_PENDING","Voice-complete output requires approved model/engine licensing");
  }
  for(const [ci,ch] of (film.chapters||[]).entries())for(const [si,sc] of ch.scenes.entries()){
   const refs=sc.audioLineIds||[];for(const lineId of refs){const line=lineMap.get(lineId);if(!line)add("$.chapters["+ci+"].scenes["+si+"].audioLineIds","AUDIO_LINE_REF","Scene references an unknown voice line");else if(line.sceneId!==sc.id)add("$.chapters["+ci+"].scenes["+si+"].audioLineIds","AUDIO_SCENE_MISMATCH","Voice line belongs to a different scene");}
@@ -46,7 +46,7 @@ function validateInvariants(film,root=process.cwd()){
    if(lines.length&&Math.abs(sc.durationSec-(lines.reduce((n,l)=>n+l.durationMs,0)/1000))>0.2)add("$.chapters["+ci+"].scenes["+si+"].durationSec","SCENE_AUDIO_DURATION_MISMATCH","Scene duration must match its line audio within 200ms");
   }
  }
- if(film.status?.voice==="complete"&&voiceLines.length===0)add("$.voice.lines","VOICE_LINES_REQUIRED","Voice-complete film requires line audio records");
+ if(film.status?.voice==="complete"&&voiceLines.length===0)add("$.voice.lines","VOICE_LINES_REQUIRED","Voice-complete film requires line audio records");\n if(film.status?.voice==="complete"&&film.voice?.selectionStatus!=="approved")add("$.voice.selectionStatus","VOICE_SELECTION_PENDING","Voice-complete film requires human-approved engine selection");
  if(film.status?.stills==="approved"){
   const byScene=new Map();for(const st of film.stills?.items||[])byScene.set(st.sceneId,(byScene.get(st.sceneId)||0)+1);
   for(const id of sceneIds)if(byScene.get(id)!==1)add("$.stills.items","STILL_COVERAGE",`Expected exactly one still for scene ${id}`);
