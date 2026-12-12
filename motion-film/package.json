@@ -1,0 +1,12 @@
+{
+  "name": "shaurya-bhawan-motion-film",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "python3 build.py"
+  },
+  "dependencies": {
+    "gsap": "3.14.2",
+    "hyperframes": "latest"
+  }
+}
