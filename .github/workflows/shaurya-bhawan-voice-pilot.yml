@@ -30,6 +30,7 @@ jobs:
       - name: Install free cloud-render dependencies
         run: |
           set -euo pipefail
+          mkdir -p output
           sudo apt-get update
           sudo apt-get install --yes ffmpeg fonts-noto-core fonts-ibm-plex fonts-dejavu-core
           fc-cache -f
