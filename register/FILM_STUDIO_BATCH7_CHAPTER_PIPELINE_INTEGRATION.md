@@ -1,0 +1,64 @@
+# Film Studio Batch 7 — Chapter Pipeline and Production Integration
+
+**Status:** REGISTERED ONLY — implementation has not started  
+**Date:** 2026-12-12  
+**Repository:** sanskaroot/root-media-cloud  
+**Working branch:** feat/film-studio-batch6-audio-captions-qc-20261212  
+**PR:** #129 (Draft; do not merge)  
+**Register-first commit:** 439af340cce4d930213adbee89456a2f5259f542
+
+## Goal
+Integrate the verified Batch 5 chapter pipeline with Batch 6 audio/caption finishing and fail-closed release validation. Produce one deterministic film-level manifest binding ordered chapter outputs to hashes/durations, finishing receipts, approval receipts and promotion state.
+
+## Reused components and ownership
+- Batch 5 owns chapter planning, chapter rendering, retry-only-failed behavior, ordered concat and chapter receipts. No second chapter renderer.
+- Batch 6 owns mix/caption/release validation, media QC and FFmpeg finishing. FFmpeg remains the sole final encoder/muxer.
+- Batch 1 owns approval receipt semantics. Exactly three human gates remain: Outline, Script, Stills.
+- Reuse pinned CI dependencies, one serial CPU worker and existing Ubuntu apt-source isolation.
+
+## Planned implementation
+1. Inspect current planner/renderer schemas, chapter receipts, Batch 6 mix/caption/QC receipts and tests.
+2. Define a versioned film-level integration manifest referencing ordered chapter IDs, immutable output SHA-256, durations, media profile, mix/caption/final QC receipt IDs, approval receipt IDs and promotion state.
+3. Validate missing/duplicate/out-of-order chapters, duration drift, stale/mismatched hashes, profile mismatch, missing finishing receipts and stale/missing approvals.
+4. Preserve resumability: reuse only verified unchanged chapter outputs; rerender only failed/invalidated chapters; invalidate downstream concat/mix/QC receipts when upstream hashes change.
+5. Concatenate in manifest order, run shared finishing once, validate final MP4 and release manifest; never promote partial output.
+6. Add positive/negative tests for manifest integrity, ordering, retry reuse, upstream invalidation and approval gates.
+7. Add exact-head hosted CI using synthetic-only fixtures; upload machine-readable receipts and synthetic MP4 evidence.
+
+## Security and execution boundaries
+- Synthetic fixtures only in CI; no production voice, private scripts/assets, voice samples, licensed music/SFX or customer data.
+- No paid APIs/services, billing, new credentials, GPU-heavy workload, external storage, deployment, publishing or automatic release.
+- One serial CPU worker; 1280x720/30fps synthetic CI profile; pinned dependencies.
+- FFmpeg sole final encoder/muxer. No competing renderer.
+- Never overwrite/delete accepted outputs; use content-addressed immutable outputs and receipts.
+- No changes outside this repository; no ROOT Media Engine, BullRoot or local-device changes.
+- All media stays in GitHub Actions artifacts. Chat remains text-only; never display review frames.
+- No merge, main push or destructive Git operation without explicit approval.
+
+## Acceptance criteria
+- [ ] Inspect and document existing schemas and ownership before implementation.
+- [ ] Versioned integration manifest validates chapter identity/order/hash/duration and finishing receipt references.
+- [ ] Positive/negative tests cover malformed manifests, duplicate/out-of-order chapters, stale hashes and duration/profile mismatch.
+- [ ] Controlled single-chapter failure proves verified chapters are reused and only the failed chapter rerenders.
+- [ ] Upstream hash change invalidates downstream concat/mix/caption/QC receipts.
+- [ ] Final MP4 is concatenated in exact manifest order and finished through existing Batch 6 FFmpeg path.
+- [ ] ffprobe/QC/release receipts are generated; manifest, sidecar and artifact hashes agree.
+- [ ] Promotion remains blocked without all three current human approvals and real production asset/rights evidence.
+- [ ] Exact-head hosted CI passes and artifact evidence is independently inspected.
+
+## Test evidence plan
+- Contract tests: Node syntax and deterministic positive/negative fixtures.
+- Failure injection: fail one selected chapter after another chapter succeeds; resume and verify reuse ledger.
+- Integrity tests: mutate an upstream hash and prove downstream receipts are rejected.
+- Media tests: ffprobe duration/profile/streams, final SHA-256, audio/caption/QC receipts and artifact SHA-256.
+- Workflow tests: exact PR head SHA, all job steps, artifact existence/expiry and least permissions.
+- Synthetic CI passing does not constitute human creative approval or production acceptance.
+
+## Blockers and non-goals
+- Production Hindi narration and real listening acceptance are not supplied by synthetic fixtures.
+- Rights-cleared production music/SFX and approved production visuals are not supplied by synthetic fixtures.
+- Human Outline, Script and Stills approvals remain required; CI cannot fabricate them.
+- This batch does not deploy, publish, connect external storage or authorize production release.
+
+## Register-first state
+This scope was appended to REGISTER.md before Batch 7 implementation. Current state is REGISTERED ONLY. Batch 5 two-chapter E2E and Batch 6 180-second synthetic media E2E passed at source head c82b7c68abc4c2d67909988d59fe16014c171a77; those results do not imply Batch 7 implementation.
