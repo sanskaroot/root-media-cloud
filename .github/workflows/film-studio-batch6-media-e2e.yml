@@ -1,0 +1,77 @@
+name: Film Studio Batch 6 — 180s Synthetic Audio Caption E2E
+on:
+  push:
+    branches:
+      - 'feat/film-studio-batch6-audio-captions-qc-20261212'
+    paths:
+      - 'production-library/audio-caption-qc/**'
+      - 'motion-graphics/batch6-caption-composition/**'
+      - '.github/workflows/film-studio-batch6-media-e2e.yml'
+      - 'register/FILM_STUDIO_BATCH6_AUDIO_CAPTIONS_QC.md'
+      - 'REGISTER.md'
+  pull_request:
+    paths:
+      - 'production-library/audio-caption-qc/**'
+      - 'motion-graphics/batch6-caption-composition/**'
+      - '.github/workflows/film-studio-batch6-media-e2e.yml'
+      - 'register/FILM_STUDIO_BATCH6_AUDIO_CAPTIONS_QC.md'
+      - 'REGISTER.md'
+permissions:
+  contents: read
+concurrency:
+  group: film-studio-batch6-media-e2e
+  cancel-in-progress: false
+jobs:
+  render-and-qc:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.19.0'
+      - name: Install pinned media and Devanagari tools
+        run: |
+          sudo apt-get update -o Dir::Etc::sourcelist="sources.list.d/ubuntu.sources" -o Dir::Etc::sourceparts="-" -o APT::Get::List-Cleanup="0"
+          sudo apt-get install -y ffmpeg fonts-noto-core fontconfig python3
+          fc-match "Noto Sans Devanagari" | grep -qi "Noto Sans Devanagari"
+          node --version
+          ffmpeg -version | head -n 1
+      - name: Prepare synthetic tracks, captions and HyperFrames composition
+        run: |
+          node production-library/audio-caption-qc/render-e2e.js prepare
+          npm install --prefix motion-graphics/batch6-caption-composition --no-save --no-package-lock gsap@3.14.2
+      - name: Lint HyperFrames composition
+        env:
+          HYPERFRAMES_NO_UPDATE_CHECK: '1'
+          HYPERFRAMES_SKIP_SKILLS: '1'
+          DO_NOT_TRACK: '1'
+        run: npx --yes hyperframes@0.10.18 lint ./motion-graphics/batch6-caption-composition
+      - name: Render 180-second 1280x720 30fps synthetic visual layer
+        env:
+          HYPERFRAMES_NO_UPDATE_CHECK: '1'
+          HYPERFRAMES_SKIP_SKILLS: '1'
+          DO_NOT_TRACK: '1'
+        run: |
+          npx --yes hyperframes@0.10.18 render ./motion-graphics/batch6-caption-composition --output batch6-e2e-output/hyperframes-video.mp4 --fps 30 --quality draft --workers 1
+      - name: Mix proxy audio and mux final MP4 with FFmpeg
+        run: |
+          ffmpeg -hide_banner -loglevel error -y \
+            -i batch6-e2e-output/narration-proxy.wav \
+            -i batch6-e2e-output/music-proxy.wav \
+            -i batch6-e2e-output/sfx-proxy.wav \
+            -filter_complex "[0:a]volume=0.50[n];[1:a]volume=0.18[m];[2:a]volume=0.30[s];[n][m][s]amix=inputs=3:duration=longest:normalize=0,loudnorm=I=-18:TP=-1.5:LRA=7[a]" \
+            -map "[a]" -t 180 -ar 48000 -ac 2 -c:a pcm_s16le batch6-e2e-output/mix.wav
+          node production-library/audio-caption-qc/render-e2e.js finalize
+      - name: Upload synthetic MP4 and QC evidence
+        if: always()
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: film-studio-batch6-180s-synthetic-media-e2e
+          path: |
+            batch6-e2e-output/
+            motion-graphics/batch6-caption-composition/index.html
+          retention-days: 3
+          if-no-files-found: error
