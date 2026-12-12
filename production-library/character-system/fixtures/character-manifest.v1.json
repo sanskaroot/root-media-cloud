@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "character_manifest",
+  "characters": [
+    {
+      "character_id": "story-guide",
+      "display_name": "कहानी मार्गदर्शक",
+      "style": "2d_vector",
+      "primary_asset_id": "character-sample",
+      "expression_asset_ids": [],
+      "allowed_scene_roles": ["chapter_opening","concept_explanation"]
+    }
+  ]
+}
