@@ -1,6 +1,6 @@
 # Batch 4 — Educational Storytelling and Advanced Visual Editing
 
-**Status:** REGISTERED FIRST — implementation pending.
+**Status:** Implementation added; exact-head hosted verification pending.
 **Branch:** feat/batch4-visual-editing-register-first-20261212
 **Base:** 90f1415624debcd0c0759723fc6ef973a77a584a
 
@@ -10,7 +10,7 @@
 - Validate timing bounds, safe defaults, required source references, overlap rules and unsupported effects; fail closed on missing provenance.
 - Keep FFmpeg as final renderer; visual specs remain renderer-neutral and do not introduce a second render owner.
 
-## Acceptance
+## Implemented files\n- `production-library/visual-editing/shot-manifest.v1.schema.json`\n- `production-library/visual-editing/validate-shot.js`\n- `production-library/visual-editing/test-shot.js`\n- `production-library/visual-editing/fixtures/shot-manifest.v1.json`\n- `.github/workflows/visual-editing-batch4.yml`\n\n## Acceptance
 - JSON schema plus CLI validator and deterministic positive/negative tests.
 - Hosted exact-head GitHub Actions on pinned actions, CPU-only, contents:read.
 - Artifact includes schemas, validator, tests, fixtures and register; download and inspect it.
