@@ -2297,3 +2297,11 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Record package version/license, browser version, render logs, frame artifact and SHA-256. No production adoption until visual frame review and user approval.
 - Architecture remains Lottie asset input only; HyperFrames + GSAP own scene composition/timeline, FFmpeg owns final encoding.
 - **REGISTERED FIRST; runtime implementation not yet started.**
+
+
+## Lottie runtime timeout diagnosis and correction — REGISTERED FIRST — 2026-12-12
+- Failed hosted run `48901514149`: package installation and Chromium installation succeeded; the browser render step timed out waiting for `window.__renderReady` (30 seconds); artifact/hash steps were skipped.
+- Root cause identified from committed harness: two JavaScript source lines contained literal `\\n` escape text between statements after the harness-file navigation change. This makes the generated browser harness invalid, so the `DOMLoaded` event never sets the ready flag. The failure is in the test harness, not evidence of a Lottie player defect.
+- Corrective scope: write a syntactically valid harness file with actual line breaks, capture `pageerror`/console errors, fail fast if `window.lottie` or the animation instance is unavailable, and retain a bounded readiness timeout. Keep fixture, pinned runtime, Chromium, synthetic-only scope and security boundaries unchanged.
+- Re-run hosted Lottie SVG render, capture PNG + JSON + hashes and inspect artifact before acceptance. No production adoption until visual review.
+- **REGISTERED FIRST; corrective implementation pending.**
