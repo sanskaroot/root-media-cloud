@@ -2276,3 +2276,10 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Register-first correction: re-apply only the six additive Production Library contract files from PR #90 onto this clean branch; preserve current main REGISTER content and append this record before implementation. Original PR #79 and replacement PR #90 remain open/unmerged as historical sources.
 - Acceptance: PR-triggered hosted Actions on exact head; schema syntax; four valid + nine rejected contract tests (13/13); artifact upload; inspect run/jobs/artifact; GitHub must report mergeable and compare must be ahead-only before merge.
 - Security: contents:read, one Ubuntu hosted job, no secrets, external APIs, paid services, publishing, deployment, private assets, laptop rendering, or changes outside `sanskaroot/root-media-cloud`.
+
+
+## Batch 1 — Story Engine clean-mainline refresh registration — 2026-12-12
+- Original PR #80 was retargeted from its dependency branch to main, but compare showed 25 commits ahead / 2 behind with merge base `35c07f91583cd6c7cc527553c0fe348b2f203da6`; it unintentionally carried Production Library and older stack history. Do not merge PR #80.
+- Rebuild Story Engine as a clean additive change from current main `c1f0b9902ce3dea75508e0366c5b7c677e2c3826`, copying only the six Story Engine files defined in `register/STORY_ENGINE_BATCH6.md` and preserving the exact registered scope.
+- Acceptance: exact-head Actions success, story contract tests and artifact, ahead-only compare, GitHub mergeable, then merge with post-merge verification. PR #80 remains open/unmerged as historical source.
+- Security: Node CPU-only hosted runner, no dependencies/network/secrets/private scripts/TTS/render/publishing; no changes outside this repository.
