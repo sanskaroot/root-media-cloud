@@ -2,7 +2,7 @@
   "schema_version":"1.0.0","kind":"visual_editing_shot_manifest",
   "canvas":{"width":1280,"height":720,"fps":24},
   "shots":[
-    {"shot_id":"intro-shot-001","scene_id":"forest-intro","start":0,"duration":5,"source_asset_ids":["asset-forest-bg","asset-rabbit"],"narration_ref":"narration-intro-001","visuals":[{"kind":"transition","duration":0.5},{"kind":"lower_third","template_id":"name-tag","text":"जंगल की पाठशाला","position":"bottom_left"}]},
-    {"shot_id":"lesson-shot-002","scene_id":"lesson-point-01","start":5,"duration":8,"source_asset_ids":["asset-lion","asset-diagram-01"],"visuals":[{"kind":"pip","asset_id":"asset-lion","position":"bottom_right","duration":8},{"kind":"diagram","asset_id":"asset-diagram-01","duration":8}]}
+    {"shot_id":"intro-shot-001","scene_id":"forest-intro","start":0,"duration":5,"source_asset_ids":["background-sample","character-sample"],"narration_ref":"narration-intro-001","visuals":[{"kind":"transition","duration":0.5},{"kind":"lower_third","template_id":"name-tag","text":"जंगल की पाठशाला","position":"bottom_left"}]},
+    {"shot_id":"lesson-shot-002","scene_id":"lesson-point-01","start":5,"duration":8,"source_asset_ids":["character-sample","background-sample"],"visuals":[{"kind":"pip","asset_id":"character-sample","position":"bottom_right","duration":8},{"kind":"diagram","asset_id":"background-sample","duration":8}]}
   ]
 }
