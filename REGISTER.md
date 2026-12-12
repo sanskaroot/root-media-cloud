@@ -2798,3 +2798,11 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Acceptance: hosted exact-head workflow produces one 180s synthetic 1280x720 30fps MP4 with audio and caption track/overlay; deterministic mix report and caption manifest; loudness/true-peak/A-V/black/frozen/profile/safe-area/readability checks; negative fixtures prove each critical QC failure blocks release; artifact downloaded, inspected, hashes independently checked.
 - Synthetic fixtures only; no production voice, licensed music, private media, real claims or human acceptance inferred. Real TTS bakeoff and licensing remain separate blockers; no paid APIs, credentials, model downloads, GPU, deployment, publishing, destructive overwrite or accepted-media deletion.
 - Status: REGISTERED ONLY. No Batch 6 implementation or runtime PASS claimed until exact-head hosted evidence and artifact inspection.
+
+
+### Batch 6 contract implementation snapshot — render E2E pending (2026-12-12)
+- **IMPLEMENTED:** dependency-free Node validators for deterministic audio mix track manifests, SHA/rights/gain/timing bounds, Hindi caption cue ordering/readability/safe-area rules, and fail-closed release checks covering A/V sync, integrated loudness, true peak, clipping, black/frozen frames, caption QC, approval freshness, immutable inputs and output SHA.
+- **TESTS:** 19 deterministic tests added, including negative cases for duplicate tracks, missing hashes, uncleared rights, gain overflow, track duration, overlapping/English/too-long/unsafe captions, stale approvals, frozen-frame gate, A/V drift, loudness, true peak and missing output hash. Hosted exact-head workflow is the next verification gate.
+- **REUSED:** Batch 1 approvals/revision, Batch 3 WAV/audio receipts, Batch 4 visual/text primitives, Batch 5 chapter execution and Batch 9 HyperFrames/FFmpeg architecture; no new renderer introduced.
+- **NOT IMPLEMENTED YET:** 180-second media rendering/mixing, Chromium caption burn-in, actual FFmpeg loudness/true-peak/black/frozen scans, downloadable final MP4 and release artifact inspection. This is a contract slice only; no Batch 6 E2E GREEN claim.
+- **SECURITY:** synthetic fixture values only; Node built-ins; pinned GitHub Actions; contents:read; CPU-only; no secrets, private voice/media, paid services, models, deployment or publishing.
