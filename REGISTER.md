@@ -2261,3 +2261,10 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Hosted HyperFrames lint/render, ffprobe/QC, frame inspection, black-frame scan and MP4 SHA-256 remain **PENDING**. The available GitHub connection has no workflow-dispatch action, and subsequent app-authored commits did not yield a new Actions run.
 - Status: **PARTIAL** — implementation integrated on main; production/render acceptance not yet verified. Do not report GREEN.
 - Security boundary unchanged: synthetic assets, one hosted worker, no paid APIs, private audio, TTS, secrets, publishing, RME/Worker or BullRoot changes.
+
+
+## Batch 1 FFmpeg refresh branch registration — 2026-12-12
+- Feature branch: `fix/ffmpeg-effects-batch1-refresh-20261212`, created directly from current `main` SHA `35c07f91583cd6c7cc527553c0fe348b2f203da6`.
+- Purpose: refresh the six-file FFmpeg built-in effects benchmark previously stranded on diverged PR #75. No old commits are merged or rebased blindly; only the registered six-file implementation is being re-applied to the current base.
+- Acceptance: hosted secret-free GitHub Actions execution; FFmpeg output MP4 with ffprobe metadata; verify H.264/yuv420p, 1280x720, 24fps and expected duration; inspect representative frames; assert no black frames and required effects; upload artifact and record SHA-256; no narration/audio claims unless real audio is present.
+- Supersedes old PR #75 branch only if the refreshed exact-head run and artifact pass. Keep PR #75 open/unmerged until refresh evidence is complete; do not merge either without explicit user approval.
