@@ -5,7 +5,7 @@ function verifyMergeBackedApproval({pullRequest,gate,expectedFilmId,expectedRevi
  const expectedBranch="film-gate-"+gate+"-"+expectedFilmId+"-r"+expectedRevision;
  if(pullRequest.head_ref!==expectedBranch)throw new Error("Gate PR branch does not exactly match film, gate and revision");
  if(!Array.isArray(changedFiles)||changedFiles.some(f=>f!=="films/"+expectedFilmId+"/film.json"&&f!=="films/"+expectedFilmId+"/review/"+gate+".md"))throw new Error("Gate PR contains unrelated file changes");
- const bodyHash=pullRequest.gate_content_sha256||(pullRequest.body||"").match(/Gate content SHA-256:\\s*([a-f0-9]{64})/iu)?.[1];
+ const bodyHash=pullRequest.gate_content_sha256||(pullRequest.body||"").match(/Gate content SHA-256:\s*([a-f0-9]{64})/iu)?.[1];
  if(bodyHash!==expectedContentSha)throw new Error("Gate PR content hash does not match reviewed content");
  return {reviewer,mergedAt:pullRequest.merged_at,mergeCommitSha:pullRequest.merge_commit_sha};
 }
