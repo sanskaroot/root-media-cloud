@@ -94,3 +94,9 @@ This scope was appended to REGISTER.md before Batch 7 implementation. Current st
 - Updated only the synthetic integration fixture's FFmpeg video filter: upscale to 1408x792, apply bounded sinusoidal crop drift over time, then burn captions at the final 1280x720 frame. This preserves safe-area geometry and adds continuous visual change during the 180-second loop.
 - Freeze detector remains unchanged at `freezedetect=n=-45dB:d=4`; no QC threshold relaxation or bypass.
 - Regression acceptance remains `frozen_events=0` and all existing 17 media QC checks true. Runtime is pending exact-head CI; no pass claimed until report and output SHA are inspected.
+
+
+## Remediation follow-up — filtergraph quoting defect (register before fix)
+- Exact-head integrated run `48994232860`, job `150695867676`, failed in FFmpeg before media QC. Log showed crop expressions contained literal `\\u0027` text, which FFmpeg parsed as an unknown function. This was introduced by JSON-safe quoting in the workflow edit; camera-drift logic itself was not evaluated.
+- Upstream Batch 5 retry/concat passed again; Batch 6 contract tests passed. Artifact uploaded despite the failure for diagnostic evidence (artifact `16624697738`, ZIP digest `aba3e0430c64fcf51cd8c838589da52a481c1c5050f9eb391573f1f699e2d4e4`).
+- Register-first fix: remove unnecessary quote characters from crop expressions (no commas in either expression), preserve sinusoidal drift and unchanged freeze detector. Re-run integrated workflow; acceptance still requires zero freeze events and all 17 QC checks.
