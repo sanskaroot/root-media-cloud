@@ -2283,3 +2283,12 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Rebuild Story Engine as a clean additive change from current main `c1f0b9902ce3dea75508e0366c5b7c677e2c3826`, copying only the six Story Engine files defined in `register/STORY_ENGINE_BATCH6.md` and preserving the exact registered scope.
 - Acceptance: exact-head Actions success, story contract tests and artifact, ahead-only compare, GitHub mergeable, then merge with post-merge verification. PR #80 remains open/unmerged as historical source.
 - Security: Node CPU-only hosted runner, no dependencies/network/secrets/private scripts/TTS/render/publishing; no changes outside this repository.
+
+
+## Batch 1 — Storyboard Engine clean-mainline refresh registration — 2026-12-12
+- Source PR #81 was based on the Story Engine feature branch rather than current main. Do not merge PR #81 directly; preserve it as historical source.
+- Rebuild only the six Storyboard Engine files from PR #81 onto clean branch `fix/storyboard-engine-clean-mainline-20261212`, created from current main SHA `cc2470925c4333d49b0ac18ba438d0cf2cb8d0d8` after Story Engine v1 merged.
+- Scope: deterministic Story v1 → storyboard v1 planner, schema, Hindi fixture, CLI, README, tests, and isolated Actions contract workflow. Story Engine is a required upstream dependency.
+- Acceptance: exact-head hosted workflow success; schema/fixture validation; deterministic tests; generated storyboard validation; artifact inspection and SHA-256; ahead-only compare; GitHub mergeable; post-merge main verification.
+- Security boundary: CPU-only Node runner, read-only repository permission, no network/dependencies/secrets/TTS/ASR/render/publishing/deployment, no private assets, and no changes outside `sanskaroot/root-media-cloud`.
+- Storyboard planner acceptance is contract-level only; it does not prove animation, video rendering, audio, or production lesson readiness.
