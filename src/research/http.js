@@ -7,13 +7,13 @@ async function fetchJson(raw,fetchImpl=fetch,{timeoutMs=10000,maxBytes=MAX_RESPO
   try{
    const response=await fetchImpl(url.toString(),{method:"GET",redirect:"error",signal:AbortSignal.timeout(timeoutMs),headers:{"accept":"application/json","user-agent":"Sanskaroot-FilmStudio/1.0 (research metadata adapter)"}});
    if(response.url){const finalUrl=validateProviderUrl(response.url);if(finalUrl.hostname!==url.hostname)throw new Error("Provider redirect host mismatch");}
-   if(response.status===429||response.status>=500){if(attempt<2){await new Promise(r=>setTimeout(r,250*(2**attempt)));continue;}}
+   if(response.status===429||response.status>=500){if(attempt<2){await new Promise(r=>setTimeout(r,250*(2**attempt)));continue;}throw new Error("Research provider temporarily unavailable: HTTP "+response.status);}
    if(!response.ok)throw new Error("Research provider HTTP "+response.status);
    const length=Number(response.headers?.get?.("content-length")||0);if(length>maxBytes)throw new Error("Research provider response exceeds size limit");
    const text=await response.text();if(Buffer.byteLength(text,"utf8")>maxBytes)throw new Error("Research provider response exceeds size limit");
    const type=response.headers?.get?.("content-type")||"";if(type&&!type.toLowerCase().includes("json"))throw new Error("Research provider returned non-JSON content");
    return JSON.parse(text);
-  }catch(e){last=e;if(attempt===2)break;if(e.name==="AbortError"||e.name==="TimeoutError")continue;}
+  }catch(e){last=e;if(attempt===2)break;if(e.name==="AbortError"||e.name==="TimeoutError"||e.name==="TypeError"){await new Promise(r=>setTimeout(r,250*(2**attempt)));continue;}throw e;}
  }
  throw last||new Error("Research provider request failed");
 }
