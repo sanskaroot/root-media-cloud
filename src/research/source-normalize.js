@@ -1,6 +1,6 @@
 const crypto=require("node:crypto");
 function cleanText(v,max=300){return String(v??"").replace(/\s+/gu," ").trim().slice(0,max);}
-function normalizeUrl(raw){const u=new URL(raw);u.hash="";u.search="";u.hostname=u.hostname.toLowerCase();u.pathname=u.pathname.replace(/\/$/u,"");return u.toString();}
+function normalizeUrl(raw){const u=new URL(raw);if(!["https:","http:"].includes(u.protocol)||u.username||u.password)throw new Error("Source URL must be HTTP(S) without embedded credentials");u.hash="";u.search="";u.hostname=u.hostname.toLowerCase();u.pathname=u.pathname.replace(/\/$/u,"");return u.toString();}
 function stableSourceId(url){return "src-"+crypto.createHash("sha256").update(normalizeUrl(url)).digest("hex").slice(0,16);}
 function makeSource({url,title,publisher,author,publishedAt,sourceKind,provider,accessedAt=new Date().toISOString(),reliabilityNotes=""}){
  const normalized=normalizeUrl(url);return {id:stableSourceId(normalized),url:normalized,title:cleanText(title),publisher:cleanText(publisher,160)||"Unknown publisher",...(author?{author:cleanText(author,160)}:{}),...(publishedAt?{publishedAt:cleanText(publishedAt,40)}:{}),accessedAt,claimIds:[],sourceKind,reliabilityNotes:cleanText("provider="+provider+"; "+reliabilityNotes,1000),crossCheckRefs:[]};
