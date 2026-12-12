@@ -52,3 +52,8 @@ Batch 5 remains PARTIAL until the hosted two-chapter render, induced single-chap
 - Added dedicated least-privilege GitHub Actions workflow, Node 22.19.0, synthetic-only artifact retention 3 days.
 - Implementation commits: module `6345056b972b825e7440708586136af2c00f3a2a`; tests `3ef804fd084ffb6bbd4a4d1e16847663bf37b7e1`; workflow `b7f2395f9cd2d49548c9e0093a95f9e42f643fd9`.
 - Important limitation: this is the deterministic chapter planning/receipt/resume contract layer. It does **not yet** execute HyperFrames/FFmpeg per chapter, induce a real render failure, concatenate MP4 chunks, or prove ffprobe/A-V alignment. Do not claim full Batch 5 acceptance.
+
+
+### Hosted contract run — first attempt found one assertion mismatch
+- Run `48975097632`, job `150634654375`: 19/20 contract assertions passed. The only failure was test wording: the immutable-output guard correctly rejected an accepted output, but the test expected the error text to contain “immutable”; implementation message said “already exists; reuse it instead of overwriting”.
+- No renderer/receipt behavior failure was observed. Register the wording alignment before changing code; rerun exact-head CI after correction. Current status remains PARTIAL.
