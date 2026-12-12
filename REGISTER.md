@@ -2347,3 +2347,9 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 
 ### Overall status
 **PARTIAL — core contracts and one synthetic end-to-end render are verified; complete production blueprint is not yet accepted.** Remaining production gates are real authorized Hindi audio/model validation, full narration/A/V/caption lane, advanced educational/visual lanes, shorts, asset-byte/provenance resolution, resumable operator workflow, and two distinct real pilots with human acceptance. No GREEN claim for the overall blueprint.
+
+
+## Legacy PR reconciliation — 2026-12-12
+- PR #18 (original FFmpeg effects benchmark) remains open on stale base / mergeable=false. Its benchmark work is now reproduced and verified on PR #75 exact head `d25be1cfa3c1c5fd5bee2270c085942511a301f0` with hosted run `48901351527` and artifact `16584516208`. Treat PR #75 as the current verified implementation; do not force-merge or rewrite PR #18.
+- PR #57 is a separate **registration-only** Script Schema v1 task, open on stale base / mergeable=false. PR #80 Story Engine v1 does not fully replace it: Script Schema v1 explicitly requires target audience band, estimated duration, premise, learning goal, tone, ordered scene beats, rights/originality declaration and focused Draft 2020-12 samples. PR #80 instead defines chapter/narration story structure. Therefore Script Schema v1 remains **NOT IMPLEMENTED**. Its registration acceptance requires PR #57 to be merged before implementation; no merge was authorized here. **BLOCKED pending explicit approval to merge PR #57** (or a revised register-first decision).
+- No stale PR was force-merged, closed or deleted in this reconciliation.
