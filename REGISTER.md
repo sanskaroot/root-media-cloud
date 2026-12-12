@@ -2390,3 +2390,7 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Implementation and hosted verification are pending; no completion is claimed at registration.
 - Renderer ownership: FFmpeg remains the final renderer; no second rendering engine is introduced.
 - Boundaries: synthetic fixtures only, CPU-only, pinned actions, contents:read; no paid APIs, secrets, third-party assets, image generation, GPU, heavy ML/CLIP/PyTorch, publishing/deployment, ROOT Media Engine/Worker, BullRoot or local-device changes.
+
+- Implementation: `production-library/visual-editing/shot-manifest.v1.schema.json`, CLI validator, deterministic fixtures/tests and `.github/workflows/visual-editing-batch4.yml` added on the register-first branch.
+- Contract coverage: storyboard scene and source asset references; transitions, lower-thirds, PIP, B-roll, diagram/Manim visual kinds; asset-rights rejection; ordered/non-overlapping timing; visual duration bounds.
+- Local/hosted verification: pending. Do not mark GREEN until exact-head hosted run succeeds and artifact is inspected.
