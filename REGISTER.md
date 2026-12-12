@@ -2556,3 +2556,15 @@ CPU-first, single worker by default, pinned Actions/dependencies, least-privileg
 - Added canonical Hindi fixture with five clearly synthetic source fixtures and all eight scene types; Node built-in tests; Batch 1 GitHub Actions workflow.
 - All nine new JSON documents were fetched from the feature branch and parsed successfully. This is JSON syntax evidence only; runtime tests and exact-head Actions are pending.
 - No TTS, actual research, image generation, audio/video render, external APIs, private media, paid services, credentials, deployment or publishing in Batch 1.
+
+
+### Film Studio Batch 1 — FINAL CLOSURE (2026-12-12)
+- **IMPLEMENTED / INTEGRATED:** canonical film.json schema; eight scene props schemas; bounded dependency-free schema-profile validator; cross-field source/claim/quote/order/audio/stills/rights/approval/chapter-render/QC invariants; stage machine; revision/hash-bound approval receipts; chapter input SHA and stale render detection; deterministic sources.json and outline.md exports.
+- **REUSED:** Story, Storyboard, Asset Registry, Character/Background, Visual Editing, Typography, QC and word-timing contracts retained; adapters are future batches.
+- **MERGED:** PR #112; main merge SHA `78fbd63139c6b867a76a91e8397848062da75f56`.
+- **EXACT-HEAD TEST:** PR head `b08d3754f33f4f5b28f0b2c59543216d1eca763a`; Actions run `48930562614` SUCCESS; Node 22.19.0; **25/25 tests PASS, 0 FAIL**; schema/fixture syntax, CLI validator and deterministic export diff passed.
+- **ARTIFACT:** ID `16597678416`, 23,852 bytes; SHA-256 `edbdcc4c47d8d056c91480a816ceaeef25fb068ed372c4a55e81045d34dca781`; downloaded and inspected (24 files); all JSON parsed; fixture covers all eight scene types.
+- **POST-MERGE:** main verified at `78fbd63139c6b867a76a91e8397848062da75f56`; expected schema, validator, render receipt, tests, workflow and register files present.
+- **SECURITY:** CPU-only GitHub runner, Node 22.19.0, immutable action SHAs, contents:read, no external runtime deps/network/secrets/private assets/paid APIs/TTS/render/publish/deploy or other repository/device changes.
+- **LIMITATION:** validator supports only the explicitly registered schema keyword profile; unsupported keywords fail closed. It is not claimed as a full general-purpose JSON Schema implementation. GitHub Actions logged a Node 20 deprecation warning for pinned action releases (runner forced Node 24); run succeeded; Node 24-native action update is maintenance follow-up.
+- **STATUS:** GREEN for Batch 1 contract-core acceptance only. No end-to-end film/production readiness claim.
