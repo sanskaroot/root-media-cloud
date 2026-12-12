@@ -39,7 +39,7 @@ jobs:
         run: |
           set -euo pipefail
           for pilot in kids-black-bear-elephant-longform kids-jungle-friends-20s; do
-            node -e "const p=require('./production-library/pilot-integration/pilots.v1.json').pilots.find(x=>x.pilot_id==='\${pilot}'); if(!p) process.exit(1); if(p.status==='released') process.exit(1); console.log(p.pilot_id+': '+p.status+'; '+p.blockers.length+' explicit blockers')"
+            node -e "const p=require('./production-library/pilot-integration/pilots.v1.json').pilots.find(x=>x.pilot_id==='${pilot}'); if(!p) process.exit(1); if(p.status==='released') process.exit(1); console.log(p.pilot_id+': '+p.status+'; '+p.blockers.length+' explicit blockers')"
           done
       - name: Upload Batch 6 evidence
         uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
