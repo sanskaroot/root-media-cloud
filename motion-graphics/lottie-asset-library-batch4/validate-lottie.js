@@ -34,6 +34,10 @@ function validateLottie(doc) {
     ids.add(layer.ind);
     if (!Number.isFinite(layer.ip) || !Number.isFinite(layer.op) || layer.ip < doc.ip || layer.op > doc.op || layer.op <= layer.ip) fail("layer timing outside composition bounds");
     if (!Array.isArray(layer.shapes) || layer.shapes.length === 0) fail("shape layer must contain shapes");
+    for (const group of layer.shapes) {
+      if (!group || group.ty !== "gr" || !Array.isArray(group.it) || group.it.length < 2) fail("shape layers must contain standard shape groups with an it array");
+      if (group.it[group.it.length - 1]?.ty !== "tr") fail("shape group must end with a transform element");
+    }
     walk(layer.shapes, (node, trail) => {
       if (!node || typeof node !== "object" || Array.isArray(node)) return;
       if (node.ty && !SUPPORTED_SHAPES.has(node.ty)) fail("unsupported shape primitive at " + trail + ": " + node.ty);

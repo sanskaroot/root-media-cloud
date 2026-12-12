@@ -40,9 +40,7 @@ if (!window.lottie) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
     const pageErrors = [];
     page.on("pageerror", error => pageErrors.push(error.message));
-    page.on("console", message => {
-      if (message.type() === "error") pageErrors.push(message.text());
-    });
+    page.on("console", message => { if (message.type() === "error") pageErrors.push(message.text()); });
     const htmlPath = path.join(out, "runtime-harness.html");
     fs.writeFileSync(htmlPath, html);
     await page.goto("file://" + htmlPath, { waitUntil: "load" });
@@ -62,26 +60,20 @@ if (!window.lottie) {
         rootBounds: rect(svg),
         nodes: svg.querySelectorAll("*").length,
         groups: [...svg.querySelectorAll("g")].map((g, index) => ({
-          index, name: g.getAttribute("data-name"),
-          transform: g.getAttribute("transform"), bounds: rect(g)
+          index, transform: g.getAttribute("transform"), bounds: rect(g)
         })),
-        shapes: [...svg.querySelectorAll("path, ellipse, rect")].map((el, index) => ({
-          index, tag: el.tagName, name: el.getAttribute("data-name"),
-          fill: getComputedStyle(el).fill,
-          transform: el.getAttribute("transform"), bounds: rect(el),
-          svgBBox: (() => { try { const b = el.getBBox(); return { x: b.x, y: b.y, width: b.width, height: b.height }; } catch (error) { return { error: error.message }; } })()
-        })),
-        outerHTML: svg.outerHTML
+        shapes: [...svg.querySelectorAll("path")].map((el, index) => ({
+          index, fill: getComputedStyle(el).fill, bounds: rect(el),
+          svgBBox: (() => { try { const b = el.getBBox(); return { x:b.x, y:b.y, width:b.width, height:b.height }; } catch (error) { return { error:error.message }; } })()
+        }))
       };
     });
     await page.locator("#stage").screenshot({ path: path.join(out, "lottie-runtime-frame-5s.png") });
-    fs.writeFileSync(path.join(out, "runtime-svg-diagnostic.json"), JSON.stringify(info, null, 2) + "\\n");
-    const compactInfo = { ...info };
-    delete compactInfo.outerHTML;
+    fs.writeFileSync(path.join(out, "runtime-svg-diagnostic.json"), JSON.stringify(info, null, 2) + "\n");
     fs.writeFileSync(path.join(out, "runtime-render.json"), JSON.stringify({
       runtime: "lottie-web@5.13.0", renderer: "svg", browser: "Chromium (Playwright)",
-      frame: 120, timeSeconds: 5, svg: compactInfo, pageErrors
-    }, null, 2) + "\\n");
+      frame: 120, timeSeconds: 5, svg: info, pageErrors
+    }, null, 2) + "\n");
     const expectedCenters = [
       { fill: "rgb(255, 198, 89)", name: "golden-circle", x: 940, y: 300 },
       { fill: "rgb(249, 232, 196)", name: "cream-card", x: 640, y: 480 }
@@ -95,24 +87,10 @@ if (!window.lottie) {
         throw new Error("Rendered geometry mismatch for " + expected.name + ": expected center [" + expected.x + "," + expected.y + "], got [" + centerX + "," + centerY + "]");
       }
     }
-    if (!info.width || !info.height || info.nodes < 5) throw new Error("Lottie SVG renderer produced no meaningful vector DOM: " + JSON.stringify(info));
-    await page.locator("#stage").screenshot({ path: path.join(out, "lottie-runtime-frame-5s.png") });
-    fs.writeFileSync(path.join(out, "runtime-svg-diagnostic.json"), JSON.stringify(info, null, 2) + "\n");
-    delete info.outerHTML;
-    fs.writeFileSync(path.join(out, "runtime-render.json"), JSON.stringify({
-      runtime: "lottie-web@5.13.0",
-      renderer: "svg",
-      browser: "Chromium (Playwright)",
-      frame: 120,
-      timeSeconds: 5,
-      svg: info,
-      pageErrors
-    }, null, 2) + "\n");
+    if (!info.width || !info.height || info.nodes < 8) throw new Error("Lottie SVG renderer produced no meaningful vector DOM: " + JSON.stringify(info));
+    if (pageErrors.length) throw new Error("Browser console/page errors: " + JSON.stringify(pageErrors));
     console.log("Lottie runtime SVG render: PASS " + JSON.stringify(info));
   } finally {
     await browser.close();
   }
-})().catch(error => {
-  console.error(error);
-  process.exit(1);
-});
+})().catch(error => { console.error(error); process.exit(1); });

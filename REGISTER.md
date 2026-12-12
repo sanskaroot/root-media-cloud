@@ -2319,3 +2319,36 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Run `48906006969` SUCCESS, diagnostic artifact `16585529984`, ZIP digest `sha256:4690ba673748a863065f91cb164c8fddd568624ae8b6d8c157a37eafa2f5132f`.
 - Root SVG/viewBox and 1280×720 browser bounds are correct; both layer groups render with identity transforms and paths remain centered at origin. The authored fixture's layer positions are missing from the rendered transforms. This isolates the defect to layer transform serialization/application, not viewport sizing.
 - Next: compare fixture `ks` transform serialization against a known-valid shape-layer fixture accepted by pinned lottie-web@5.13.0; correct the source JSON only after confirmation; add object-center/bounds assertions, rerun and inspect PNG. Visual acceptance remains FAIL/PARTIAL until then.
+
+
+## Batch 4 Lottie runtime geometry correction — registered before implementation — 2026-12-12
+- Scope remains ROOT Media Cloud / Batch 4 only; feature branch `fix/lottie-runtime-geometry-evidence-batch4` from PR #78 head `f15ec3b7f02c102e0ab6ba829dd8a32eb4a7ca3a`.
+- Latest hosted runtime run `48911089485` failed closed at the rendered-geometry assertion: golden-circle expected center [940,300], actual browser bounds center [0,0]. Chromium installation and runtime launch succeeded; contract/preflight job passed; render job failed. Evidence artifact `16587713434` was uploaded.
+- Do not treat a non-empty SVG or reference-preview SVG as Lottie runtime acceptance. Preserve the fixture and pinned runtime while inspecting SVG DOM matrices, native getBBox, client rects and the serialized layer transform.
+- Next implementation must persist screenshot/diagnostics before assertions, identify the actual transform serialization defect, correct only that cause, retain fail-closed expected-center assertions, then rerun hosted Chromium and inspect the artifact/PNG.
+- No production adoption, PR merge, main update, publish, paid service, credential, external asset or unrelated project change. Status remains PARTIAL until visual geometry and hosted evidence pass.
+
+
+## Confirmed Lottie shape-layer structure defect — registered before implementation — 2026-12-12
+- Inspection of the hosted failure artifact `16587713434` confirms the layer SVG transforms are identity and vector paths are centered at the origin; the rendered PNG shows the clipped objects. The failure is in the fixture structure, not viewport scaling or screenshot crop.
+- Compared the fixture against the pinned upstream lottie-web test fixture `test/animations/lights.json` at commit `bede03d25d232826e0c9dca1733d542d8a7754fb`: standard shape layers place geometry inside a `ty:"gr"` group whose `it` array contains shape/style/terminal transform. Our fixture placed `el/rc`, fill and `tr` directly in the layer `shapes` array, omitting the group wrapper.
+- Corrective change: wrap each original shape/fill/transform triplet in one standard Lottie shape group (`ty:"gr", it:[...]`), keep each layer's `ks` position unchanged, and strengthen the validator to reject malformed/unwrapped shape groups. Keep runtime center assertions fail-closed and persist screenshot/diagnostics before assertions.
+- Re-run the same pinned lottie-web 5.13.0 + Playwright 1.52.0 + Chromium hosted render. Inspect the artifact PNG and report observed centers, runtime/fixture SHA and exact run. No reference-SVG substitution, production adoption, merge, publishing or paid services.
+
+
+## Batch 4 validator regression-test correction — registered before fix — 2026-12-12
+- Hosted run `48915080960` confirms the new standard shape-group fixture and validator reached the contract suite, but the suite failed because the pre-existing unsupported-shape test still mutated the old unwrapped layer-level path (`shapes[0]`) instead of the nested group path (`shapes[0].it[0]`). The validator correctly rejected that malformed layer structure first.
+- Correct the test target to mutate the nested shape primitive, add a negative case for a group missing its terminal `tr` transform, and rerun the same hosted workflow. This is a test-fixture correction; runtime geometry remains unverified until the browser render step runs and the artifact is inspected.
+- Preserve fail-closed behavior and all existing scope/security boundaries.
+
+
+## Batch 4 runtime geometry correction — hosted acceptance passed — 2026-12-12
+- Corrective PR #88: https://github.com/sanskaroot/root-media-cloud/pull/88; branch `fix/lottie-runtime-geometry-evidence-batch4`; head `98edd6a93ed91b3b928fa2842f37556043e9343d`.
+- Register-first sequence: root and detailed registers were updated before the shape-group correction and before the subsequent test-fixture correction.
+- IMPLEMENTED: wrapped original shape/style/terminal-transform triplets in standard Lottie `ty:"gr"` groups; validator now rejects unwrapped layer shapes and groups missing terminal transforms; regression suite expanded to **12/12 PASS**. Runtime harness captures PNG/SVG diagnostics before geometry assertions.
+- Hosted Actions run **48915196076 — SUCCESS** on exact head above. Ubuntu 24.04, Node 22.19.0, lottie-web 5.13.0, Playwright 1.52.0, Chromium SVG renderer. Source validation PASS, 12/12 contracts PASS, browser render PASS, artifact upload PASS.
+- Runtime geometry evidence: cream panel bounds x=380,y=390,w=520,h=180 → center [640,480]; gold circle bounds x=850,y=210,w=180,h=180 → center [940,300]; SVG 1280×720; 10 DOM nodes; zero page/console errors. PNG inspected and both original vector objects are correctly placed and visible.
+- Artifact ID **16589793468**, ZIP SHA-256 `37d5d1aa50b47b3c94cdf15c903456c79eaeb8434c81247113792a704ad48eb4`; expires 2026-12-15. Fixture SHA-256 `b3c85f4a90313c6b539310caf8029eb37c5a7b0b5f7e22b7fad3821e114fd37a`; reference-preview SHA-256 `a25a484dca695a6688e442930769ef0cb69dccc074ccbc4a7c3b16617fbebef4`.
+- REUSED: official lottie-web MIT runtime pinned at 5.13.0; original in-repository geometry only; no external animation assets.
+- SECURITY / EXECUTION: one Ubuntu hosted job, contents:read, one worker, no credentials, paid APIs, external media, TTS, publish or deployment.
+- Status: **GREEN for the isolated shape-only Lottie runtime compatibility pilot**. Not yet adopted in the Production Library; PR #88 is a draft stacked correction against the open Batch 4 branch and remains unmerged pending explicit approval. Third-party asset admission still requires per-asset license/provenance review.

@@ -101,3 +101,40 @@ Record IMPLEMENTED / REUSED / INTEGRATED, tests, Actions evidence, fixture hash,
 - Next controlled correction: persist SVG diagnostic JSON, screenshot and compact runtime report immediately after DOMLoaded and before geometry assertions; include group transforms, path getBBox() values and getBoundingClientRect() values. Keep the assertions fail-closed and keep the run failed if geometry is wrong.
 - Inspect both SVG-native getBBox and browser client rects before changing fixture indices again. Do not infer transform root cause from [0,0] alone. Preserve pinned lottie-web/Playwright, Chromium hosted runner, original shape geometry, no external assets and no production adoption.
 - Current status remains PARTIAL; visual acceptance and actual PNG review pending.
+
+
+## Current hosted failure — registered before corrective implementation — 2026-12-12
+- Current PR #78 head `f15ec3b7f02c102e0ab6ba829dd8a32eb4a7ca3a`; hosted run `48911089485` (runtime job) fails at geometry validation: expected golden-circle center [940,300], observed [0,0]. The validator/10-case contract checks and PR preflight job pass; actual runtime render acceptance does not.
+- Evidence artifact `16587713434` is uploaded even though the render step fails. Preserve it as failure evidence.
+- Corrective implementation must first write the screenshot and full SVG diagnostics before geometry assertions; inspect group transforms, getBBox and client rects, then correct only the confirmed fixture/runtime cause. Keep assertions fail-closed and rerun on GitHub Actions.
+- No reference-SVG substitution, screenshot crop manipulation, production adoption, merge or publish. Current status PARTIAL.
+
+
+## Confirmed Lottie shape-layer structure defect — registered before implementation — 2026-12-12
+- Inspection of the hosted failure artifact `16587713434` confirms the layer SVG transforms are identity and vector paths are centered at the origin; the rendered PNG shows the clipped objects. The failure is in the fixture structure, not viewport scaling or screenshot crop.
+- Compared the fixture against the pinned upstream lottie-web test fixture `test/animations/lights.json` at commit `bede03d25d232826e0c9dca1733d542d8a7754fb`: standard shape layers place geometry inside a `ty:"gr"` group whose `it` array contains shape/style/terminal transform. Our fixture placed `el/rc`, fill and `tr` directly in the layer `shapes` array, omitting the group wrapper.
+- Corrective change: wrap each original shape/fill/transform triplet in one standard Lottie shape group (`ty:"gr", it:[...]`), keep each layer's `ks` position unchanged, and strengthen the validator to reject malformed/unwrapped shape groups. Keep runtime center assertions fail-closed and persist screenshot/diagnostics before assertions.
+- Re-run the same pinned lottie-web 5.13.0 + Playwright 1.52.0 + Chromium hosted render. Inspect the artifact PNG and report observed centers, runtime/fixture SHA and exact run. No reference-SVG substitution, production adoption, merge, publishing or paid services.
+
+
+## Batch 4 validator regression-test correction — registered before fix — 2026-12-12
+- Hosted run `48915080960` confirms the new standard shape-group fixture and validator reached the contract suite, but the suite failed because the pre-existing unsupported-shape test still mutated the old unwrapped layer-level path (`shapes[0]`) instead of the nested group path (`shapes[0].it[0]`). The validator correctly rejected that malformed layer structure first.
+- Correct the test target to mutate the nested shape primitive, add a negative case for a group missing its terminal `tr` transform, and rerun the same hosted workflow. This is a test-fixture correction; runtime geometry remains unverified until the browser render step runs and the artifact is inspected.
+- Preserve fail-closed behavior and all existing scope/security boundaries.
+
+
+## Batch 4 runtime geometry correction — hosted acceptance passed — 2026-12-12
+- Corrective PR #88: https://github.com/sanskaroot/root-media-cloud/pull/88; branch `fix/lottie-runtime-geometry-evidence-batch4`; head `98edd6a93ed91b3b928fa2842f37556043e9343d`.
+- Register-first sequence: root and detailed registers were updated before the shape-group correction and before the subsequent test-fixture correction.
+- IMPLEMENTED: wrapped original shape/style/terminal-transform triplets in standard Lottie `ty:"gr"` groups; validator now rejects unwrapped layer shapes and groups missing terminal transforms; regression suite expanded to **12/12 PASS**. Runtime harness captures PNG/SVG diagnostics before geometry assertions.
+- Hosted Actions run **48915196076 — SUCCESS** on exact head above. Ubuntu 24.04, Node 22.19.0, lottie-web 5.13.0, Playwright 1.52.0, Chromium SVG renderer. Source validation PASS, 12/12 contracts PASS, browser render PASS, artifact upload PASS.
+- Runtime geometry evidence: cream panel bounds x=380,y=390,w=520,h=180 → center [640,480]; gold circle bounds x=850,y=210,w=180,h=180 → center [940,300]; SVG 1280×720; 10 DOM nodes; zero page/console errors. PNG inspected and both original vector objects are correctly placed and visible.
+- Artifact ID **16589793468**, ZIP SHA-256 `37d5d1aa50b47b3c94cdf15c903456c79eaeb8434c81247113792a704ad48eb4`; expires 2026-12-15. Fixture SHA-256 `b3c85f4a90313c6b539310caf8029eb37c5a7b0b5f7e22b7fad3821e114fd37a`; reference-preview SHA-256 `a25a484dca695a6688e442930769ef0cb69dccc074ccbc4a7c3b16617fbebef4`.
+- REUSED: official lottie-web MIT runtime pinned at 5.13.0; original in-repository geometry only; no external animation assets.
+- SECURITY / EXECUTION: one Ubuntu hosted job, contents:read, one worker, no credentials, paid APIs, external media, TTS, publish or deployment.
+- Status: **GREEN for the isolated shape-only Lottie runtime compatibility pilot**. Not yet adopted in the Production Library; PR #88 is a draft stacked correction against the open Batch 4 branch and remains unmerged pending explicit approval. Third-party asset admission still requires per-asset license/provenance review.
+
+
+## Latest Batch 4 exact-head rerun — 2026-12-12
+- After the final register/PR description update, PR #88 head `c605523aa9153d4873377565660c0f8da558e83e` received a fresh exact-head hosted run **48915373780 — SUCCESS**.
+- Artifact **16591055673**, ZIP SHA-256 `a3ed7aa30ca628b4f205272c827469c9deba1bd15a03c5d93b43859c7d7879f0`; the rerun's machine-readable SVG report again confirms the cream panel center [640,480], gold circle center [940,300], and zero browser errors. The earlier code-head artifact/PNG visual review remains applicable because the two commits after code head modify only `REGISTER.md` and this detailed register (no implementation files).
