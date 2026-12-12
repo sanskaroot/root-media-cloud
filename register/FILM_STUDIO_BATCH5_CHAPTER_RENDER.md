@@ -79,3 +79,13 @@ Batch 5 remains PARTIAL until the hosted two-chapter render, induced single-chap
 6. Before implementation, port/reuse audit must verify the Batch 9 renderer source and workflow dependencies against this branch. PR #125 is a separate branch based on an older base; do not merge, rebase or force-push it. Copy only the minimum reviewed renderer files/dependencies into a new isolated Batch 5 feature branch or implement a narrow adapter after checking dependencies.
 
 Security: synthetic-only fixture, max parallel 1, bounded timeouts, safe relative paths, no arbitrary shell input, no secrets, no model/package downloads, no production user videos, no publish/deploy/merge. Batch 5 stays PARTIAL until hosted E2E evidence passes.
+
+
+### Register-first implementation slice — real two-chapter execution (2026-12-12)
+- New feature branch: `feat/film-studio-batch5-execution-register-first-20261212`; exact base: `8f931bdebc449bca8dd287dab9bb0b46ae99dac1` (current clean Batch 3 PR #124 head).
+- Objective: close the gap between the existing chapter plan/receipt contracts and actual chapter MP4 execution. Reuse the reviewed Batch 9 HyperFrames/GSAP/FFmpeg implementation; do not add another renderer or final encoder.
+- Required implementation: isolated per-chapter render adapter; deterministic manifest/receipt binding; serial execution; safe output roots; immutable accepted chapter outputs; failure-only retry; resume/reuse; ordered concat; ffprobe and A/V QC.
+- Port rule: PR #125 is based on an obsolete intermediate Batch 3 commit and is not mergeable as-is. Inspect its exact source/workflow and copy only the minimum required renderer files into this branch; do not rebase, force-push, merge or alter PR #125.
+- Test plan: two synthetic Hindi chapters, one injected chapter failure, rerun only the failed chapter, unchanged successful chapter SHA, deterministic final concat, 1280x720/30fps/H.264/yuv420p/AAC, ffprobe, A/V tolerance and artifact SHA.
+- Runtime constraints: GitHub-hosted CPU runner, one worker, bounded job timeout, pinned HyperFrames version, no production assets, no TTS/model downloads, no paid services/credentials, no deployment/publishing. No local laptop changes.
+- Status before implementation: REGISTERED only. No render or execution acceptance claimed. Batch 5 remains PARTIAL until the complete hosted E2E evidence is inspected.
