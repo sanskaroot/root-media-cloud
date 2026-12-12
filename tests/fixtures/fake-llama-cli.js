@@ -1,0 +1,1 @@
+process.stdout.write("runner log\n"+(process.env.LLM_FAKE_JSON||"{}")+"\n");
