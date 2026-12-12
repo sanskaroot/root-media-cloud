@@ -18,7 +18,7 @@ const externalAsset = structuredClone(fixture); externalAsset.assets = [{id:"ima
 assert.throws(() => validateLottie(externalAsset), /assets/);
 const textLayer = structuredClone(fixture); textLayer.layers[0].ty = 5;
 assert.throws(() => validateLottie(textLayer), /vector shape/);
-const unsupportedShape = structuredClone(fixture); unsupportedShape.layers[0].shapes[0].ty = "sh";
+const unsupportedShape = structuredClone(fixture); unsupportedShape.layers[0].shapes[0].it[0].ty = "sh";
 assert.throws(() => validateLottie(unsupportedShape), /unsupported shape/);
 const expression = structuredClone(fixture); expression.layers[0].shapes[0].x = "time*10";
 assert.throws(() => validateLottie(expression), /expressions/);
@@ -30,5 +30,7 @@ const emptyShapes = structuredClone(fixture); emptyShapes.layers[0].shapes = [];
 assert.throws(() => validateLottie(emptyShapes), /must contain shapes/);
 const unwrappedShapes = structuredClone(fixture); unwrappedShapes.layers[0].shapes = unwrappedShapes.layers[0].shapes[0].it;
 assert.throws(() => validateLottie(unwrappedShapes), /standard shape groups/);
+const missingGroupTransform = structuredClone(fixture); missingGroupTransform.layers[0].shapes[0].it.pop();
+assert.throws(() => validateLottie(missingGroupTransform), /must end with a transform/);
 
-console.log("Lottie asset contract tests: 11/11 PASS");
+console.log("Lottie asset contract tests: 12/12 PASS");
