@@ -246,6 +246,15 @@
             "$ref": "#/$defs/voiceLine"
           },
           "maxItems": 5000
+        },
+        "selectionStatus": {
+          "type": "string",
+          "enum": [
+            "candidate",
+            "approved",
+            "rejected",
+            "review_required"
+          ]
         }
       }
     },
