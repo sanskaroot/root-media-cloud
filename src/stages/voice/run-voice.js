@@ -5,7 +5,7 @@ async function runVoiceStage(film,adapter,{outputDir}={}){
  const approval=film.approvals.find(a=>a.gate==="script");const scriptSha256=approval.contentSha256;const results=[];const sceneUpdates=new Map();
  for(const chapter of film.chapters)for(const scene of chapter.scenes){if(!scene.narration)continue;const lineId="voice-"+scene.id;const fileName=lineId+"-"+scriptSha256.slice(0,12)+".wav";const filePath=path.join(out,fileName);const existing=film.voice.lines.find(l=>l.id===lineId&&l.scriptSha256===scriptSha256);let wavBuffer,meta,writeAfterQc=false;
   if(fs.existsSync(filePath)){if(!existing)throw new Error("Untracked voice output exists; refusing to reuse or overwrite "+fileName);wavBuffer=fs.readFileSync(filePath);meta=existing;}
-  else{const generated=await adapter.synthesize({text:scene.narration,lineId,voiceId:film.voice.voiceId,rate:film.voice.rate});wavBuffer=Buffer.from(generated.wavBuffer||[]);meta=generated;writeAfterQc=true;if(!wavBuffer.length)throw new Error("Voice engine returned an empty audio buffer");}
+  else{const generated=await adapter.synthesize({text:scene.narration,lineId,voiceId:results[0]?.voiceId||film.voice.voiceId,rate:film.voice.rate});wavBuffer=Buffer.from(generated.wavBuffer||[]);meta=generated;writeAfterQc=true;if(!wavBuffer.length)throw new Error("Voice engine returned an empty audio buffer");}
   const qc=validateVoiceWav(wavBuffer);if(!qc.valid)throw new Error("Voice audio QC failed for "+lineId+": "+qc.errors.join("; "));
   if(existing&&existing.audioSha256!==qc.audioSha256)throw new Error("Existing immutable voice output hash mismatch for "+lineId);
   if(writeAfterQc){const tmp=filePath+".tmp";fs.writeFileSync(tmp,wavBuffer,{flag:"wx"});fs.renameSync(tmp,filePath);}
