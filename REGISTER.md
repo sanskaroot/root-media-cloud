@@ -2848,3 +2848,9 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Root cause from lint: cloud capture rejects reliance on OS-installed Noto Sans Devanagari without an explicit `@font-face` and captured WOFF2 asset. This is a font packaging/integration defect, not a caption validator defect.
 - Register-first correction: reuse the repository's existing pinned `@fontsource/noto-sans-devanagari@5.3.2` process; copy Devanagari and Latin 400-weight WOFF2 assets into the composition capture font directory; declare both `@font-face` rules and reference those exact assets. Preserve OFL notice in evidence/artifact. Rerun lint before starting 180-second render.
 - Preserve the failed run and uploaded synthetic preparation artifact. Status remains PARTIAL; no MP4 render or media QC claimed.
+
+
+### Batch 6 font remediation implementation review — CSS placement correction (2026-12-12)
+- Before accepting the bundled-font patch, source inspection found the generated `@font-face` declarations had been inserted inside the `html,body` CSS rule rather than at stylesheet top level.
+- This is an implementation defect in the remediation patch; the prior hosted run at head `d202349...` had already failed for missing font declarations. The subsequent queued run at `528642...` must not be treated as verification until this correction is tested.
+- Register-first action: move both `@font-face` rules to stylesheet top level, keep html/body font-family declaration separate, then rerun HyperFrames lint. Preserve the previous lint failure; no render acceptance claimed.
