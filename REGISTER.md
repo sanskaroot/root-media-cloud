@@ -2324,3 +2324,9 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - QC: all 8/8 checks true, visible motion true, no black-frame events. Downloaded artifact and visually inspected frame 9: `SANSKAROOT • CLOUD` is fully visible, right-aligned with safe margin; Hindi headline/body text and three cards are visible.
 - This verifies only the synthetic GSAP composition. It is not a full educational video, audio/narration acceptance, or complete Batch 3 asset-provenance acceptance.
 - Security boundary remains synthetic CPU render on GitHub-hosted runner; no secrets, paid APIs, private media, publishing, or deployment.
+
+## Typography Engine — refresh after GSAP merge — 2026-12-12
+- First clean Typography PR #95 was validated on mainline 1bd7688 but became one commit behind when GSAP PR #94 merged during its hosted run; compare now reports diverged (8 ahead / 1 behind). Do not merge PR #95.
+- Recreate the same registered Typography Engine files on clean branch fix/typography-engine-mainline-refresh2-20261212 from post-GSAP main 52fa7f4d1e7669b20a56e560ffc0dd954e8ff125.
+- Preserve the successful prior artifact as historical evidence only: run 48919818276 SUCCESS, 16/16 tests, artifact 16592852413 (ZIP SHA-256 3f77ebd7a10039481bcb915008b264c887de5526905466c6da8646ed2a9c4780). New exact-head run and artifact required.
+- Metadata/contract only; no actual font shaping/render claim. Security boundary remains synthetic fixture, CPU-only hosted runner, contents:read, no secrets, paid APIs, private audio/content, publishing/deployment, RME/Worker or BullRoot.
