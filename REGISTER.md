@@ -2787,3 +2787,173 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Artifact [`16619424250`](https://github.com/sanskaroot/root-media-cloud/actions/runs/48981327152/artifacts/16619424250), 1,679,253 bytes, 9 files; ZIP SHA-256 `5d637a4ac10f5f75b5a1aaee7f68d6029ed226404b615b3c3571acec801c8d6d`. Downloaded and independently inspected: archive digest matched; all three MP4 SHA-256 values matched receipts/report; all three MP4s independently ffprobed with expected video/audio streams and profile.
 - **Batch 5 synthetic two-chapter execution/retry/concat technical acceptance: GREEN for this exact tested head.** Production film, real user voice/stills, full documentary workflow and human creative review remain PARTIAL / not certified by this synthetic fixture.
 - Boundaries maintained: Ubuntu package-source isolation only; no secrets, paid APIs, production media, deployment, publishing, merge or force-push. PR #128 remains Draft.
+
+
+## Film Studio v1.0 — Batch 6 register-first: mix, captions and mandatory QC (2026-12-12)
+- Feature branch: `feat/film-studio-batch6-audio-captions-qc-20261212`, created from exact Batch 5 verified head `577ec0a5aaf8367dbffd49ae89d9c7e564402a98`; no mainline changes.
+- Detailed register: `register/FILM_STUDIO_BATCH6_AUDIO_CAPTIONS_QC.md`.
+- Scope: serial CPU-only 3-minute synthetic Hindi-titled render; deterministic narration/music/SFX mix fixtures; Chromium caption burn-in/overlay; loudness, true-peak, A/V sync, duration, profile, black/frozen-frame, caption readability/safe-area and SHA-256 QC; fail-closed release manifest.
+- Reuse Batch 1 canonical film/approval receipts, Batch 3 voice/audio contracts (no real voice selection), Batch 4 visual styles/components, Batch 5 chapter executor/retry/concat, Batch 9 HyperFrames + FFmpeg final encode. FFmpeg remains sole final encoder; one worker.
+- Human approval remains exactly three gates: Outline, Script, Stills. No additional approval gate is added by Batch 6; release package cannot bypass existing gates.
+- Acceptance: hosted exact-head workflow produces one 180s synthetic 1280x720 30fps MP4 with audio and caption track/overlay; deterministic mix report and caption manifest; loudness/true-peak/A-V/black/frozen/profile/safe-area/readability checks; negative fixtures prove each critical QC failure blocks release; artifact downloaded, inspected, hashes independently checked.
+- Synthetic fixtures only; no production voice, licensed music, private media, real claims or human acceptance inferred. Real TTS bakeoff and licensing remain separate blockers; no paid APIs, credentials, model downloads, GPU, deployment, publishing, destructive overwrite or accepted-media deletion.
+- Status: REGISTERED ONLY. No Batch 6 implementation or runtime PASS claimed until exact-head hosted evidence and artifact inspection.
+
+
+### Batch 6 contract implementation snapshot — render E2E pending (2026-12-12)
+- **IMPLEMENTED:** dependency-free Node validators for deterministic audio mix track manifests, SHA/rights/gain/timing bounds, Hindi caption cue ordering/readability/safe-area rules, and fail-closed release checks covering A/V sync, integrated loudness, true peak, clipping, black/frozen frames, caption QC, approval freshness, immutable inputs and output SHA.
+- **TESTS:** 19 deterministic tests added, including negative cases for duplicate tracks, missing hashes, uncleared rights, gain overflow, track duration, overlapping/English/too-long/unsafe captions, stale approvals, frozen-frame gate, A/V drift, loudness, true peak and missing output hash. Hosted exact-head workflow is the next verification gate.
+- **REUSED:** Batch 1 approvals/revision, Batch 3 WAV/audio receipts, Batch 4 visual/text primitives, Batch 5 chapter execution and Batch 9 HyperFrames/FFmpeg architecture; no new renderer introduced.
+- **NOT IMPLEMENTED YET:** 180-second media rendering/mixing, Chromium caption burn-in, actual FFmpeg loudness/true-peak/black/frozen scans, downloadable final MP4 and release artifact inspection. This is a contract slice only; no Batch 6 E2E GREEN claim.
+- **SECURITY:** synthetic fixture values only; Node built-ins; pinned GitHub Actions; contents:read; CPU-only; no secrets, private voice/media, paid services, models, deployment or publishing.
+
+
+### Batch 6 first hosted CI finding — test fixture correction registered before patch (2026-12-12)
+- Exact PR head `aae0c9eac40b255fb4d2bf679a074865854f7040`; Actions run `48982551566`, job `150658559396`: FAILED at overlap test. First 7 assertions passed.
+- Root cause: overlap negative fixture accidentally supplied only two caption cues while the validator correctly requires at least three. This is a test-fixture defect, not evidence of validator failure.
+- Registered correction: retain all three cues and move cue 2 start to 2s so it overlaps cue 1 (0–3s). Rerun exact-head tests and full PR checks. Do not loosen the validator's minimum cue count.
+- Status: PARTIAL; correction pending and no green claim.
+
+
+### Batch 6 hosted contract verification — PASS (2026-12-12)
+- Exact head `5148bb23ed82122bc814addbfd45a6181dcd84e3`; workflow [run `48982622323`](https://github.com/sanskaroot/root-media-cloud/actions/runs/48982622323), job `150658819200`: SUCCESS.
+- Node 22.19.0 syntax check PASS; all **19/19** audio-mix, Hindi-caption and fail-closed release assertions PASS; artifact upload succeeded.
+- Artifact `16619768510`, 6,695 bytes, 3 files; ZIP SHA-256 `f3423d8aff0cd6cacdc20abed0f947eab33180561df2495141d2fecf8b134fed`; downloaded and independently recomputed archive SHA matches; archive listing confirms validator, tests and detailed register.
+- **GREEN only for Batch 6 contract-validator slice at this exact head.** 180-second MP4/audio mix/Chromium captions/real FFmpeg loudness, true-peak, black/frozen QC and final release artifact remain NOT IMPLEMENTED / NOT VERIFIED. No production readiness claim.
+- Initial fixture failure and register-first correction are preserved in the record; validator minimum of three cues was not weakened.
+
+
+### Batch 6 post-remediation exact-head rerun — PASS (2026-12-12)
+- Register-updated exact head `4e5360f2826c2557ca811f7da772e11c8fb72818`; Actions run `48982701242`, job completed SUCCESS; syntax and **19/19 tests PASS**; artifact upload succeeded.
+- Artifact `16619823622`, 7,016 bytes, 3 files; ZIP SHA-256 `95fc92d20ea8569f138e4ab634991ae46a03f45c5f12be178cfa9218a13d0f40`; downloaded and independently hashed; archive digest matched; validator/test/register files present.
+- The same exact head also started the related Batch 1–5/voice/story/asset workflows; their aggregate checks are not all closed at this record's time. Batch 6 dedicated contract workflow is PASS.
+- Technical GREEN remains limited to the validator contract slice; actual 180s render, mix, Chromium captions and media-level QC are pending.
+
+
+### Batch 6 — registered media E2E implementation slice (2026-12-12)
+- REGISTER FIRST: this scope is recorded before adding executable media-render code.
+- Implement a deterministic 180-second synthetic-only finishing fixture on the existing Batch 6 feature branch: generated narration/music/SFX proxy WAVs, Hindi Devanagari timed captions, Chromium/HyperFrames caption/scene render path where the repository's pinned renderer permits, and FFmpeg as the sole final encoder/muxer.
+- Reuse Batch 5 chapter render/concat and apt-source isolation, existing HyperFrames manifest adapter, existing audio/caption validators, pinned Noto Devanagari fonts and CPU-only hosted runner. No second final renderer and no paid dependency.
+- One serial worker; 1280x720, 30fps, H.264/yuv420p + AAC; bounded 180 seconds; synthetic test content only. If existing adapter cannot support caption overlay without a new renderer, stop and register the smallest ownership-safe change before implementation.
+- Media QC must execute against the actual MP4: ffprobe stream/profile/duration, loudness and true-peak measurements, clipping, A/V duration/sync, black/frozen-frame scans, caption timing/safe-area evidence, input/output SHA-256 and immutable release manifest. Every required command fails closed.
+- Negative fixture tests must demonstrate that malformed mix/caption/release inputs block artifact promotion. Upload only synthetic evidence with short retention; download and independently verify artifact and MP4 hashes.
+- No production voice, real/licensed music, private assets, new credentials, paid APIs, deployment, publishing, accepted-output overwrite/deletion, or changes outside this repository. Existing approvals remain Outline, Script, Stills; synthetic CI cannot fabricate human approval.
+- Acceptance target: hosted exact-head run emits a 180-second synthetic MP4 plus machine-readable mix/caption/QC/release receipts; artifact is downloaded and hashes/ffprobe independently inspected. If a full-duration hosted run exceeds the bounded runner/time budget, record the failure and register a phased execution change rather than silently shortening the acceptance.
+- Status at registration: REGISTERED ONLY; no E2E runtime PASS implied.
+
+
+### Batch 6 media E2E first CI finding — Devanagari font must be bundled (2026-12-12)
+- Exact head `d202349b056fef6638b9b684e017d164c0b42155`; run `48984625882`, job `150665142830`: FAILED at HyperFrames lint; rendering and media QC correctly did not start.
+- Passed before failure: Node 22.19 syntax check, all 19/19 existing Batch 6 contract tests, generation of three 180-second synthetic WAV tracks, 60 Hindi caption cues, and HyperFrames composition preparation.
+- Root cause from lint: cloud capture rejects reliance on OS-installed Noto Sans Devanagari without an explicit `@font-face` and captured WOFF2 asset. This is a font packaging/integration defect, not a caption validator defect.
+- Register-first correction: reuse the repository's existing pinned `@fontsource/noto-sans-devanagari@5.3.2` process; copy Devanagari and Latin 400-weight WOFF2 assets into the composition capture font directory; declare both `@font-face` rules and reference those exact assets. Preserve OFL notice in evidence/artifact. Rerun lint before starting 180-second render.
+- Preserve the failed run and uploaded synthetic preparation artifact. Status remains PARTIAL; no MP4 render or media QC claimed.
+
+
+### Batch 6 font remediation implementation review — CSS placement correction (2026-12-12)
+- Before accepting the bundled-font patch, source inspection found the generated `@font-face` declarations had been inserted inside the `html,body` CSS rule rather than at stylesheet top level.
+- This is an implementation defect in the remediation patch; the prior hosted run at head `d202349...` had already failed for missing font declarations. The subsequent queued run at `528642...` must not be treated as verification until this correction is tested.
+- Register-first action: move both `@font-face` rules to stylesheet top level, keep html/body font-family declaration separate, then rerun HyperFrames lint. Preserve the previous lint failure; no render acceptance claimed.
+
+
+### Batch 6 180s media E2E result and QC remediation — register first (2026-12-12)
+- Exact head `26d31c120ec14f796b6b58f5036934e2942bb265`; run `48984950252`; artifact `16621202134` (19 files, 13,257,289 bytes; ZIP SHA-256 `183389d9b13149ca66eb15cc7d45b11343b2826d578a3b81acd8ac66efb07c94`).
+- HyperFrames rendered 180.0s, 5400 frames at 1280x720/30fps; render completed successfully in 1m56.6s. FFmpeg mux completed and generated a 6,265,370-byte H.264/yuv420p + AAC MP4. MP4 SHA-256 `70829cd4e2f7e15e2a07a48edb5d1173ecbacfa3240c41cc8148e2651156a911`.
+- Media QC measured video/audio duration 180s each, A/V sync 0ms, integrated loudness -17.96 LUFS, true peak -12.41 dBTP, zero black events; all profile/stream/caption/safe-area/input-hash checks passed. `no_frozen_frames` failed with 60 events because the current 2s freeze detector counts designed static caption holds (each cue is visible 2.7s) as frozen; first/middle/last extracted PNGs visually confirm the intended Hindi caption changes and moving sun/horizon.
+- Finalize then failed the approval-gate negative test: the report correctly had `approvals_current:false`, but `no_frozen_frames:false` is encountered earlier in the validator, so the test incorrectly expected the first thrown error to mention approvals. This is a test-order/isolation defect, not evidence that the release was approved.
+- Register-first remediation: (1) adjust freeze threshold to 4s, longer than the designed 2.7s caption hold, and retain freeze detection for sustained >4s stills; (2) isolate approval-gate test by cloning the report with every other required check true and only `approvals_current:false`, then assert it fails specifically for that gate; (3) preserve actual media QC `no_frozen_frames` result and rerun the full 180s E2E. Human approvals remain false, so release remains blocked regardless of synthetic media QC.
+- Current Batch 6 status PARTIAL. No production Hindi narration, licensed music, human approval, merge, deployment or publishing claimed.
+
+
+## Batch 6 — corrected 180-second synthetic media E2E verified (2026-12-12)
+- Exact tested head: `c17684c5f580639164839b3d9bad0bf481cbb015`; workflow run [48987817958 — SUCCESS](https://github.com/sanskaroot/root-media-cloud/actions/runs/48987817958); job `150676319472`. All 14 job steps completed successfully, including pinned tool install, 19 contract tests, HyperFrames lint, 180s/5400-frame render, FFmpeg audio mux, review-frame extraction and artifact upload.
+- Artifact `16623030020`, `film-studio-batch6-180s-synthetic-media-e2e`, 19 files, 13,257,280 bytes; GitHub digest and independently recomputed ZIP SHA-256: `d1c4f12da17d1867f1af316997c04628206e6720ded8ee6b6cc6f5010d5509ff`.
+- Downloaded and inspected machine-readable reports. MP4: 180.000s, H.264 1280x720 30fps yuv420p + AAC 48kHz stereo, 6,265,370 bytes. MP4 SHA-256 in report, sidecar and independently recomputed digest agree: `70829cd4e2f7e15e2a07a48edb5d1173ecbacfa3240c41cc8148e2651156a911`.
+- Media QC: 17/17 checks true; integrated loudness -17.96 LUFS; true peak -12.41 dBTP; A/V sync 0ms; zero black events and zero frozen events; caption timing/safe-area/readability and unchanged-input checks true. This confirms the 4s freeze-threshold correction no longer flags intended 2.7s caption holds.
+- Release manifest deliberately remains `approvals_current:false` and `promotion_status: BLOCKED_HUMAN_APPROVALS_NOT_PROVIDED`. Synthetic media cannot approve itself. No real Hindi narration, licensed music/SFX, production media, human watch/listen acceptance, deployment or publishing is claimed.
+- **Batch 6 synthetic media E2E technical slice: VERIFIED PASS. Overall film production/release: PARTIAL/BLOCKED at human approvals and real-asset gates.** PR #129 remains Draft; no merge.
+
+
+## Batch 6 final exact-head aggregate verification — PASS (2026-12-12)
+- Tested source head: `c82b7c68abc4c2d67909988d59fe16014c171a77`; PR #129 remains Draft and unmerged.
+- Batch 5 two-chapter render/retry/concat workflow run [48990308467](https://github.com/sanskaroot/root-media-cloud/actions/runs/48990308467): SUCCESS; job `150683082790`; controlled Chapter 2 failure, Chapter 2-only resume, ordered concat, retry evidence and final MP4/hash verification all succeeded.
+- Batch 6 180-second synthetic media workflow run [48990308537](https://github.com/sanskaroot/root-media-cloud/actions/runs/48990308537): SUCCESS; job `150683946497`; all steps passed including HyperFrames lint, 180s 1280x720/30fps render, FFmpeg mux, review-frame extraction and artifact upload.
+- Batch 6 artifact `16624156090`, `film-studio-batch6-180s-synthetic-media-e2e`, 13,257,280 bytes, not expired at verification. Artifact is synthetic-only; no media preview is surfaced in chat.
+- At exact source head, all 13 PR check workflows are completed successfully. PR #129 head is still `c82b7c68abc4c2d67909988d59fe16014c171a77`; base is Batch 5 feature branch; draft=true; merged=false.
+- Acceptance is limited to the synthetic technical pipeline. Human Outline/Script/Stills approvals, real rights-cleared media and human watch/listen review remain mandatory before production promotion. No deployment, publishing or merge.
+
+## Batch 7 — Chapter Pipeline and Production Integration (REGISTERED 2026-12-12)
+### Goal
+Connect the proven Batch 5 chapter planner/renderer/retry/concat pipeline to the Batch 6 finishing contracts and media QC so a multi-chapter film has one deterministic, auditable production manifest and one fail-closed final output.
+
+### Reuse / ownership
+- Reuse Batch 5 chapter plan, per-chapter immutable render receipts, retry-only-failed-chapter behavior, ordered concatenation and final MP4 QC. Do not create a competing chapter renderer.
+- Reuse Batch 6 mix/caption/release validators and FFmpeg finishing path. FFmpeg remains the sole final encoder/muxer.
+- Reuse Batch 1 approval receipt model and existing three human gates: Outline, Script, Stills. Synthetic CI must never fabricate approval.
+- Keep one serial CPU worker, 1280x720/30fps synthetic CI profile, pinned dependencies and existing Ubuntu apt-source isolation.
+
+### Implementation scope
+1. Inspect current chapter planner/renderer outputs, Batch 6 mix/caption/QC receipts and register schemas before changing code.
+2. Define a versioned film-level integration manifest that references ordered chapter IDs, each chapter's immutable output SHA-256 and duration, shared audio-mix receipt, caption receipt, final mux/QC receipt, approval receipt IDs and promotion state.
+3. Add a deterministic integration runner that rejects missing/duplicate/out-of-order chapters, duration drift, stale or mismatched hashes, mismatched media profile, missing audio/caption receipts and stale/missing approvals.
+4. Preserve resumability: if one chapter fails, reuse only previously verified unchanged chapter outputs; rerender only failed/invalidated chapters; invalidate downstream concat/mix/QC receipts when an upstream input hash changes.
+5. Concatenate in declared chapter order, apply the shared finishing stage once, then run final MP4 and release-manifest validation. Do not silently accept partial output.
+6. Add positive and negative tests for manifest integrity, chapter ordering, retry reuse, upstream hash invalidation, approval gating and fail-closed promotion.
+7. Add an exact-head GitHub Actions integration workflow using synthetic fixtures only; upload machine-readable receipts and synthetic MP4 evidence with bounded retention.
+
+### Security / execution boundaries
+- No production voice, private scripts, private assets, voice samples, real/licensed music or SFX in CI.
+- No paid APIs/services, billing, new credentials, GPU-heavy workload, deployment, publishing, external storage or automatic public release.
+- Never overwrite/delete accepted outputs; use content-addressed immutable outputs and receipts.
+- No edits outside `sanskaroot/root-media-cloud`; no changes to ROOT Media Engine, BullRoot or local devices.
+- Keep all images/video inside GitHub Actions artifacts; user-facing chat must remain text-only. Do not display extracted review frames.
+- No branch merge or main push without explicit approval.
+
+### Acceptance criteria
+- [ ] Schema and integration contracts are registered and validated.
+- [ ] Positive/negative tests prove chapter identity/order/hash/duration and downstream invalidation rules.
+- [ ] Controlled single-chapter failure proves verified chapters are reused and only the failed chapter rerenders.
+- [ ] Final multi-chapter MP4 is concatenated in exact manifest order and finished through the existing Batch 6 FFmpeg path.
+- [ ] Final ffprobe/QC/release receipts are generated and independently checked; hashes agree across manifest, sidecars and artifact.
+- [ ] Promotion remains blocked when any human approval or production asset/rights evidence is absent.
+- [ ] Exact-head hosted CI and artifact inspection succeed.
+
+### Status at registration
+REGISTERED ONLY. No Batch 7 implementation or runtime acceptance is implied by this entry. Batch 5/6 technical slices above are verified; overall production readiness remains PARTIAL/BLOCKED pending human approvals and real rights-cleared assets plus human A/V review.
+
+
+### Batch 7 implementation slice 1 — hosted verification pending (2026-12-12)
+- Register-first scope: `register/FILM_STUDIO_BATCH7_CHAPTER_PIPELINE_INTEGRATION.md`; registration commit `af5cf3b49c1e8e77f5dc794e604647845ecdd234`.
+- Added `production-library/film-integration/validate.js` for ordered chapter receipts, SHA-256/duration/profile validation, downstream receipt freshness and fail-closed promotion gates.
+- Added 16 positive/negative tests and `.github/workflows/film-studio-batch7-integration.yml`; workflow also reruns reused Batch 5 executor and Batch 6 audio-caption contract suites.
+- Implementation commits: validator `8c5f9986c72ee6d16e1143c1dd25bb93a395f514`, tests `046cd1ec0b5634f35cfc3e1e7e5102741af9b5fd`, workflow `7e81d30c379bbfff176c03b72d6ccd2f03b94fca`, implementation register `48a8df56a5c7fc5d2578fdf4b828bfc2b1635098`.
+- Exact-head hosted verification is pending. This contract slice does not yet run the actual multi-chapter render + Batch 6 finishing as one integrated execution; Batch 7 remains PARTIAL.
+
+
+### Batch 7 integrated chapter-to-finish workflow — verification pending
+- Added `.github/workflows/film-studio-batch7-integrated-e2e.yml`: actual Batch 5 chapter execution + controlled failure/retry + ordered concat, followed by Batch 6 synthetic audio, Hindi caption burn-in, FFmpeg final mux and QC, then film-level receipt binding.
+- Synthetic two-chapter timeline is looped to 180s solely to satisfy the existing Batch 6 fixed-duration fixture contract; this is not a production film duration claim.
+- Detailed register records the integration design, human-approval blockers and workflow hashes. Workflow run `48993484251` queued at last poll; no integrated PASS yet.
+- Latest code commit before register update: `fb0d813196a3d36064f9abce7289f4d5f81686ed`. Batch 7 remains PARTIAL pending exact-head hosted verification and artifact inspection.
+
+
+## Batch 7 integration QC finding — 2026-12-12
+- Register-first detailed finding: `register/FILM_STUDIO_BATCH7_CHAPTER_PIPELINE_INTEGRATION.md`, commit `602b30f657d715e33d6325bcebd475e571534f22`.
+- Exact-head run `48993536241` passed upstream contracts, controlled Chapter 2 retry/reuse, and ordered concat; final 180s synthetic media QC failed closed on 36 freeze events caused by looping the short chapter fixture.
+- Remediation is registered: improve continuous motion in the synthetic integration fixture while preserving the freeze detector and zero-freeze acceptance. Batch 7 remains PARTIAL; no promotion/merge/deploy/publish.
+
+- Remediation implemented: continuous bounded sinusoidal camera drift added to the synthetic 180s integration fixture before caption burn-in; freeze detector threshold unchanged. Workflow commit `94aa7a73ff1ab17732c41bb380a93b348135f377`; detailed register commit `cef9d47435d9471c0894c1a31cdfc68b5940f3a9`. Exact-head rerun pending; Batch 7 remains PARTIAL until all 17 QC checks and artifact hashes verify.
+
+- Batch 7 remediation follow-up: integrated run `48994232860` confirmed upstream retry/concat and Batch 6 contracts pass, but FFmpeg failed because crop expressions carried literal `\\u0027` characters. Detailed failure registered in commit `6e0146eec3a81770ed16018a589035f3b1d2cdc9`; remove unnecessary quoting, retain freeze threshold, rerun. Batch 7 remains PARTIAL.
+
+- Batch 7 filtergraph fix implemented in workflow commit `bd242d3905d78d67bc29b2628bb0e66581fd48dd`; unnecessary escaped quote characters removed from camera-drift crop expressions. Freeze detector unchanged. Detailed register commit `0734cb66a4c5a0b190a3efcbb3364aedf8982eb2`; exact-head rerun pending.
+
+
+### Batch 7 integrated E2E — exact-head verification PASS (2026-12-12)
+- Exact tested head before evidence-register commit: `80096156e5f2ffbb6180929cca27bd3f8e76a2d8`. Batch 7 contracts run `48994698853`, integrated E2E `48994698813`, Batch 5 chapter E2E `48994698965`, Batch 6 media E2E `48994698803`, and Batch 6 audio-caption contracts `48994698858`: all SUCCESS. Integrated job `150697244803` completed every step successfully.
+- Batch 7 integrated artifact `16625318213`, 35,593,475 bytes, SHA-256 `20b744e9eb2e297efcff40a440f96d72774a588d86cd7377807cc9b74a73f8f6`; downloaded ZIP hash independently matched GitHub digest. Batch 6 media artifact `16625800282`, 13,257,280 bytes, SHA-256 `0dd1a60e38efa15652213faa9154f568410cde1844d8b30e9968e98c03e5338d`; independently matched.
+- Retry proof: Chapter 2 controlled one-time failure recorded; Chapter 1 was reused with unchanged SHA `b547dd4db9aedb8a7e5197dded8b25d7be19d20311ff6ee1130d6801749216a9`; Chapter 2 subsequently accepted; manifest order and final 15s H.264/AAC concat confirmed by independent SHA and ffprobe.
+- Integrated 180s synthetic finishing MP4: SHA-256 `cade48d4d5161767635f15f4342ae467cb543d1d7ff507da5283c1086d0be08c`, 16,684,370 bytes; independently recomputed and matches QC/release manifests. ffprobe: H.264 1280x720 30fps yuv420p + AAC 48kHz stereo, exactly 180s.
+- Media QC 17/17 true; -17.96 LUFS, -12.41 dBTP, 0ms A/V sync, zero black/frozen events, Hindi caption checks pass, unchanged inputs and SHA valid. Film integration manifest valid; chapter/concat/mix/caption/final-QC receipts are bound to the same upstream fingerprint.
+- Fail-closed gate correctly BLOCKED: Outline/Script/Stills approvals pending, rights-cleared production assets absent, human A/V review absent. Batch 7 synthetic technical integration slice VERIFIED PASS; production readiness remains BLOCKED. No merge/deploy/publish. Media stays in GitHub artifacts; chat remains text-only.
+- Detailed evidence: `register/FILM_STUDIO_BATCH7_CHAPTER_PIPELINE_INTEGRATION.md`.
