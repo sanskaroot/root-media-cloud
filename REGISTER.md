@@ -2724,3 +2724,5 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Added 20 contract tests and dedicated least-privilege Actions workflow. Implementation commits: `6345056`, `3ef804f`, `b7f2395`; detailed implementation record `5eceec5`.
 - Hosted exact-head Actions and artifact inspection pending. This is a contract layer only; no per-chapter HyperFrames/FFmpeg render, induced real render failure, MP4 concat or ffprobe A/V acceptance claimed.
 - CPU-first, concurrency 1, synthetic-only evidence, no model/API/credential/download/private media, no finished-video deletion, no merge/deploy/publish. **Batch 5 remains PARTIAL.**
+
+- First hosted Batch 5 contract run `48975097632`: **19/20 assertions passed**; one test expected “immutable” in the error wording while the guard already rejected overwrite. Detailed register records this finding (commit `282d965`); wording/test alignment is registered before correction. No render E2E acceptance claimed.
