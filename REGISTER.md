@@ -2330,3 +2330,11 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Recreate the same registered Typography Engine files on clean branch fix/typography-engine-mainline-refresh2-20261212 from post-GSAP main 52fa7f4d1e7669b20a56e560ffc0dd954e8ff125.
 - Preserve the successful prior artifact as historical evidence only: run 48919818276 SUCCESS, 16/16 tests, artifact 16592852413 (ZIP SHA-256 3f77ebd7a10039481bcb915008b264c887de5526905466c6da8646ed2a9c4780). New exact-head run and artifact required.
 - Metadata/contract only; no actual font shaping/render claim. Security boundary remains synthetic fixture, CPU-only hosted runner, contents:read, no secrets, paid APIs, private audio/content, publishing/deployment, RME/Worker or BullRoot.
+
+## Batch 4 — Lottie shape-only runtime pilot clean-mainline refresh — 2026-12-12
+- Historical PR #78 shape-only Lottie contracts and PR #88 browser runtime geometry correction were stacked/diverged; neither is merged. Reapply onto current main after Typography integration: cc194e8c1bb414e55357124f3f56119d2e5750f7.
+- New clean branch: feat/lottie-shape-runtime-clean-mainline-20261212. Register this scope before implementation.
+- Scope: original authored vector shape-only fixture; strict validator rejects external references/expressions; Node contract tests; pinned lottie-web/Playwright/Chromium browser render harness; machine-readable geometry and PNG/SVG diagnostics.
+- Historical runtime evidence: PR #88 code head 890060cadded6ba7e28715a84461b23bac4e608f, hosted run 48915196076 SUCCESS, 12/12 Node contracts and browser SVG geometry check; artifact 16589793468 ZIP SHA-256 37d5d1aa50b47b3c94cdf15c903456c79eaeb8434c81247113792a704ad48eb4. New exact-head hosted run and artifact inspection required.
+- Architecture: Lottie is optional vector input; GSAP/HyperFrames own scene/timeline; FFmpeg owns final encoding. Pilot does not claim broad Lottie feature compatibility or production asset adoption.
+- Security/cost: authored fixture only, pinned dependencies, CPU hosted workflow, no paid APIs/assets, secrets, private media, accepted-video changes, publishing/deployment, ROOT Media Engine/Worker or BullRoot.
