@@ -2382,3 +2382,11 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Acceptance: exact-head CPU build, 10/10 tests, artifact download/inspection, ahead-only compare, mergeability and post-merge main verification.
 - Real Hindi ASR remains separately blocked: no rights-cleared Hindi WAV/reference transcript supplied or approved; no model weights download until provenance/license, immutable revision, SHA and runtime cost are reviewed. Do not claim real inference accuracy from synthetic fixtures.
 - Boundaries: CPU-only, one worker/thread for any future inference, no GPU, paid APIs, secrets, TTS, publishing/deployment, private voice data, RME/Worker or BullRoot.
+
+
+## Batch 4 — Educational Storytelling / Advanced Visual Editing — 2026-12-12
+- REGISTER FIRST on feature branch `feat/batch4-visual-editing-register-first-20261212`, based on mainline commit `90f1415624debcd0c0759723fc6ef973a77a584a`.
+- Scope: shot-to-storyboard/source traceability, transition/lower-third/PIP/B-roll/diagram shot specifications, timing/provenance validation, and renderer-neutral contracts.
+- Implementation and hosted verification are pending; no completion is claimed at registration.
+- Renderer ownership: FFmpeg remains the final renderer; no second rendering engine is introduced.
+- Boundaries: synthetic fixtures only, CPU-only, pinned actions, contents:read; no paid APIs, secrets, third-party assets, image generation, GPU, heavy ML/CLIP/PyTorch, publishing/deployment, ROOT Media Engine/Worker, BullRoot or local-device changes.
