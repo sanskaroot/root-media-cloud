@@ -1,0 +1,69 @@
+name: Film Studio — Research Adapter Contracts
+
+on:
+  pull_request:
+    paths:
+      - "src/research/**"
+      - "tests/research-*.test.js"
+      - ".github/workflows/film-studio-research-adapters.yml"
+      - "register/FILM_STUDIO_BATCH2_RESEARCH_SCRIPT_GATES.md"
+      - "REGISTER.md"
+  workflow_dispatch:
+    inputs:
+      live_smoke:
+        description: "Run one low-volume live metadata smoke test"
+        required: true
+        type: boolean
+        default: false
+      topic:
+        description: "Topic for live metadata smoke test"
+        required: false
+        type: string
+        default: "history of ancient pyramids"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: film-studio-research-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contracts:
+    if: github.event_name == 'pull_request' || inputs.live_smoke == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.19.0"
+      - name: Run offline research adapter tests
+        run: node --test tests/research-*.test.js
+
+  live-smoke:
+    if: github.event_name == 'workflow_dispatch' && inputs.live_smoke == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.19.0"
+      - name: Query public providers with bounded request volume
+        env:
+          TOPIC: ${{ inputs.topic }}
+        run: |
+          node - <<'NODE'
+          const {searchOpenAlex}=require('./src/research/providers/openalex');
+          const {searchCrossref}=require('./src/research/providers/crossref');
+          const {searchWikimedia}=require('./src/research/providers/wikimedia');
+          (async()=>{
+            const topic=process.env.TOPIC || 'history of ancient pyramids';
+            const at=new Date().toISOString();
+            for (const [name,fn] of [['openalex',searchOpenAlex],['crossref',searchCrossref],['wikimedia',searchWikimedia]]) {
+              try { const items=await fn(topic,{accessedAt:at,limit:3}); console.log(JSON.stringify({provider:name,count:items.length,sample:items.slice(0,2).map(x=>({id:x.id,title:x.title,url:x.url,sourceKind:x.sourceKind}))})); }
+              catch(e) { console.log(JSON.stringify({provider:name,error:String(e.message).slice(0,200)})); }
+            }
+          })().catch(e=>{console.error(e);process.exit(1);});
+          NODE
