@@ -1,27 +1,37 @@
 const PREREQUISITES={research:[],outline:["research"],script:["outline"],voice:["script"],stills:["script"],render:["voice","stills"],mix:["render"],qc:["mix"],publishPack:["qc"]};
 const INVALIDATES={research:["outline","script","voice","stills","render","mix","qc","publishPack"],outline:["script","voice","stills","render","mix","qc","publishPack"],script:["voice","stills","render","mix","qc","publishPack"],voice:["render","mix","qc","publishPack"],stills:["render","mix","qc","publishPack"],render:["mix","qc","publishPack"],mix:["qc","publishPack"],qc:["publishPack"],publishPack:[]};
-function gateApproved(film,gate){return (film.approvals||[]).some(a=>a.gate===gate&&a.decision==="approved"&&a.revision===film.revision);}
+const {isApprovalValid}=require("./approval-receipts");
+function prerequisiteSatisfied(film,p){
+ if(p==="outline")return isApprovalValid(film,"outline");
+ if(p==="script")return isApprovalValid(film,"script");
+ if(p==="stills")return isApprovalValid(film,"stills");
+ if(p==="qc")return film.qc?.status==="passed";
+ return film.status?.[p]==="complete";
+}
 function canComplete(film,stage){
  const prereqs=PREREQUISITES[stage];if(!prereqs)return {ok:false,reason:"Unknown stage"};
- for(const p of prereqs){if(p==="outline"&&!gateApproved(film,"outline"))return {ok:false,reason:"GATE 1 outline approval required"};if(p==="script"&&!gateApproved(film,"script"))return {ok:false,reason:"GATE 2 script approval required"};if(p==="stills"&&!gateApproved(film,"stills"))return {ok:false,reason:"GATE 3 stills approval required"};if(p==="qc"&&film.qc?.status!=="passed")return {ok:false,reason:"QC PASS required"};if(!["outline","script","stills","qc"].includes(p)&&film.status?.[p]!=="complete")return {ok:false,reason:`${p} must be complete`};}
+ for(const p of prereqs)if(!prerequisiteSatisfied(film,p))return {ok:false,reason:p==="outline"?"GATE 1 outline approval required":p==="script"?"GATE 2 script approval required":p==="stills"?"GATE 3 stills approval required":p==="qc"?"QC PASS required":`${p} must be complete`};
  return {ok:true,reason:"Prerequisites satisfied"};
 }
 function invalidateDownstream(film,stage){
- const next=JSON.parse(JSON.stringify(film));for(const s of INVALIDATES[stage]||[]){if(s==="outline"||s==="script"||s==="stills")next.status[s]="draft";else if(s==="qc")next.status.qc="not_run";else if(s==="publishPack"){next.status.publishPack="pending";next.publishPack.ready=false;next.publishPack.status="pending";}else next.status[s]="pending";}
- if(stage==="research")next.approvals=[];else if(stage==="outline")next.approvals=next.approvals.filter(a=>a.gate==="outline");else if(stage==="script")next.approvals=next.approvals.filter(a=>a.gate!=="script"&&a.gate!=="stills");else if(stage==="stills")next.approvals=next.approvals.filter(a=>a.gate!=="stills");
+ const next=JSON.parse(JSON.stringify(film));for(const s of INVALIDATES[stage]||[]){if(["outline","script"].includes(s))next.status[s]="draft";else if(s==="stills")next.status[s]="pending";else if(s==="qc"){next.status.qc="not_run";next.qc.status="not_run";}else if(s==="publishPack"){next.status.publishPack="pending";next.publishPack.ready=false;next.publishPack.status="pending";}else next.status[s]="pending";}
+ const keep={research:[],outline:["outline"],script:["outline","script"],voice:["outline","script"],stills:["outline","script"],render:["outline","script","stills"],mix:["outline","script","stills"],qc:["outline","script","stills"],publishPack:["outline","script","stills"]}[stage]||[];
+ next.approvals=(next.approvals||[]).filter(a=>keep.includes(a.gate));
  next.revision+=1;return next;
 }
 function transitionStage(film,stage,status){
- const allowed={research:["complete","partial","blocked"],outline:["draft","pending_review","approved","rejected"],script:["draft","pending_review","approved","rejected"],voice:["complete","partial","blocked"],stills:["pending","pending_review","approved","rejected"],render:["running","partial","complete","blocked"],mix:["complete","blocked"],qc:["passed","failed","partial"],publishPack:["ready","blocked"]};
- if(!allowed[stage]||!allowed[stage].includes(status))throw new Error("Illegal stage/status");
- const gateMap={outline:"outline",script:"script",stills:"stills"};
- if(status==="complete"||status==="approved"||status==="ready"||status==="passed"){
-  const check=canComplete(film,stage);if(!check.ok)throw new Error(check.reason);
- }
- const next=invalidateDownstream(film,stage);next.status[stage]=status;
+ const allowed={research:["complete","partial","blocked"],outline:["draft","pending_review","rejected"],script:["draft","pending_review","rejected"],voice:["complete","partial","blocked"],stills:["pending","pending_review","rejected"],render:["running","partial","complete","blocked"],mix:["complete","blocked"],qc:["passed","failed","partial"],publishPack:["ready","blocked"]};
+ if(!allowed[stage]||!allowed[stage].includes(status))throw new Error("Illegal stage/status; gate approvals must use applyApproval()");
+ if(["pending_review","complete","running","passed","ready"].includes(status)){const check=canComplete(film,stage);if(!check.ok)throw new Error(check.reason);}
+ if(stage==="publishPack"&&status==="ready"&&film.qc?.status!=="passed")throw new Error("QC PASS required");
+ const next=JSON.parse(JSON.stringify(film));next.status[stage]=status;
+ if(stage==="mix")next.mix.status=status;
  if(stage==="qc")next.qc.status=status;
- if(stage==="publishPack"){if(status==="ready"&&next.qc.status!=="passed")throw new Error("QC PASS required");next.publishPack.ready=status==="ready";next.publishPack.status=status;}
- if(gateMap[stage]&&status==="approved")next.status[stage]="approved";
+ if(stage==="publishPack"){next.publishPack.status=status;next.publishPack.ready=status==="ready";}
  return next;
 }
-module.exports={PREREQUISITES,INVALIDATES,canComplete,transitionStage,invalidateDownstream};
+function reviseContent(film,stage,mutator){
+ if(typeof mutator!=="function")throw new Error("mutator function required");
+ const next=JSON.parse(JSON.stringify(film));mutator(next);return invalidateDownstream(next,stage);
+}
+module.exports={PREREQUISITES,INVALIDATES,canComplete,transitionStage,invalidateDownstream,reviseContent};
