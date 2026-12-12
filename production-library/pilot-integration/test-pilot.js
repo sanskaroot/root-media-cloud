@@ -7,7 +7,7 @@ function completeStages(){return names.map(name=>({name,status:"complete",input_
 function pilot(stages=completeStages()){return {schema_version:"1.0",kind:"sanskaroot.production-pilot",pilot_id:"pilot-fixture",channel:"Sanskaroot Kids",title:"Fixture-only educational pilot",stages};}
 let n=0;function t(name,fn){fn();n++;console.log("PASS "+name);}
 t("complete accepted pilot reaches release-ready",()=>assert.equal(validatePilot(pilot()).release_ready,true));
-t("missing stage rejected",()=>assert.throws(()=>validatePilot(pilot().stages.slice(1)),/all pipeline stages/));
+t("missing stage rejected",()=>assert.throws(()=>validatePilot(pilot(pilot().stages.slice(1))),/all pipeline stages/));
 t("out-of-order stages rejected",()=>{const s=completeStages();[s[0],s[1]]=[s[1],s[0]];assert.throws(()=>validatePilot(pilot(s),),/out of order/);});
 t("duplicate stage rejected",()=>{const s=completeStages();s[1].name="brief";assert.throws(()=>validatePilot(pilot(s)),/out of order|duplicate/);});
 t("unknown status rejected",()=>{const s=completeStages();s[2].status="done";assert.throws(()=>validatePilot(pilot(s)),/invalid status/);});
