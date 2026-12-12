@@ -127,3 +127,7 @@ Batch 3 is GREEN only when one TTS engine is legally acceptable for the intended
 - Register-first correction recorded before code edit. No merge/deploy/publish; Batch 3 remains PARTIAL until corrected exact-head CI plus real Hindi voice evidence.
 
 - Corrective implementation committed: `c986a8ee5a60be6f996bb54559eff2d0d9ec8b06`. Replaced the malformed regex with an exact error-message predicate; inspected the committed source and confirmed the unterminated regex fragment is absent. New exact-head PR workflows are running; no test pass is claimed yet.
+
+
+### Exact-head CI: canonical voice selection state + QC assertion (2026-12-12)
+- Exact head `21a97903c9a2592e7eba2da42a74681669e14c19` Voice Audio run `48959094672`: 76/79 pass; Voice Stage run `48959094697`: 51/54 pass. Failure 1: corrupt-WAV error is prefixed `AUDIO_QC:`, so test predicate must match the stable suffix rather than exact whole message. Failures 2–3: `runVoiceStage` persists `voice.selectionStatus` (`candidate` by default; `approved` for selected voice), but canonical `voice` schema disallows it. Corrective plan: add bounded enum for `candidate|approved|rejected|review_required` to the existing canonical voice schema; update predicate to `endsWith("WAV is missing or too short")`. No runtime QC weakening. Register-first recorded before edits.
