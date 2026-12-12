@@ -109,3 +109,12 @@ A hosted exact-head run must produce a 180-second synthetic MP4 and mix/caption/
 - Review of the first bundled-font implementation found `@font-face` rules inserted inside the `html,body` CSS declaration. This is invalid CSS placement and is an implementation defect, separate from the earlier cloud-font finding.
 - Register-first correction: put both font-face declarations at stylesheet top level and keep the html/body font-family rule independent. Rerun exact-head syntax, HyperFrames lint and media E2E; the queued run at head `528642...` is not acceptance evidence.
 - Status remains PARTIAL; no MP4 render/QC claim.
+
+
+## 180-second media E2E findings and remediation (register-first, 2026-12-12)
+- Exact head `26d31c120ec14f796b6b58f5036934e2942bb265`; workflow `48984950252`; artifact `16621202134`, 19 files / 13,257,289 bytes, ZIP SHA-256 `183389d9b13149ca66eb15cc7d45b11343b2826d578a3b81acd8ac66efb07c94`.
+- HyperFrames completed 5400 frames / 180s / 1280x720 / 30fps; FFmpeg completed final H.264/yuv420p + AAC mux. MP4 6,265,370 bytes; SHA-256 `70829cd4e2f7e15e2a07a48edb5d1173ecbacfa3240c41cc8148e2651156a911`.
+- Media metrics: 180s video and audio, 0ms A/V sync, -17.96 LUFS, -12.41 dBTP, zero black events. Profile, stream, caption timing, safe-area, readability and input immutability passed. Freeze detector returned 60 events because 2s threshold is shorter than designed 2.7s caption holds; visual frame review at 1s/90s/179s shows changing Hindi captions and moving background elements.
+- Release-gate test failed because `no_frozen_frames:false` is encountered before `approvals_current:false`; the test incorrectly assumed the approval error would be first. Correct the test by setting all checks true except approvals_current, then require the approvals_current failure explicitly.
+- Register-first remediation: increase freeze detector threshold to 4s (above intentional 2.7s caption holds), preserve >4s freeze detection, isolate approval-negative test as described, then rerun full media E2E. `approvals_current` remains false; synthetic run can never self-approve production.
+- Status PARTIAL; no production assets, publishing, deployment or merge.
