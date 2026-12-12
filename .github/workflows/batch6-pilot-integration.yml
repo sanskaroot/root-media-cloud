@@ -1,0 +1,52 @@
+name: Batch 6 Pilot Integration Release Gates
+on:
+  push:
+    branches:
+      - 'feat/batch6-production-pilots-release-gates-20261212'
+    paths:
+      - 'production-library/pilot-integration/**'
+      - 'register/BATCH6_PRODUCTION_PILOTS_RELEASE.md'
+      - '.github/workflows/batch6-pilot-integration.yml'
+  pull_request:
+    paths:
+      - 'production-library/pilot-integration/**'
+      - 'register/BATCH6_PRODUCTION_PILOTS_RELEASE.md'
+      - '.github/workflows/batch6-pilot-integration.yml'
+permissions:
+  contents: read
+concurrency:
+  group: batch6-pilot-integration
+  cancel-in-progress: false
+jobs:
+  pilot-release-gates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.19.0'
+      - name: Validate integration contract and pilot register
+        run: |
+          node --check production-library/pilot-integration/validate-pilot.js
+          node -e "const c=require('./production-library/pilot-integration/pipeline.v1.json'); const p=require('./production-library/pilot-integration/pilots.v1.json'); if(c.stages.length!==11||p.pilots.length!==2) process.exit(1); console.log('11 stages; 2 registered pilots')"
+      - name: Run fail-closed release gate tests
+        run: node production-library/pilot-integration/test-pilot.js
+      - name: Validate both registered pilot states
+        shell: bash
+        run: |
+          set -euo pipefail
+          for pilot in kids-black-bear-elephant-longform kids-jungle-friends-20s; do
+            node -e "const p=require('./production-library/pilot-integration/pilots.v1.json').pilots.find(x=>x.pilot_id==='${pilot}'); if(!p) process.exit(1); if(p.status==='released') process.exit(1); console.log(p.pilot_id+': '+p.status+'; '+p.blockers.length+' explicit blockers')"
+          done
+      - name: Upload Batch 6 evidence
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: batch6-pilot-integration-evidence
+          path: |
+            production-library/pilot-integration/
+            register/BATCH6_PRODUCTION_PILOTS_RELEASE.md
+          retention-days: 3
+          if-no-files-found: error

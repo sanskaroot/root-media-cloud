@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "pilots": [
+    {
+      "pilot_id": "kids-black-bear-elephant-longform",
+      "channel": "Sanskaroot Kids",
+      "title": "काला भालू और हाथी अंकल",
+      "format": "longform-16x9",
+      "status": "blocked",
+      "blockers": [
+        "Existing render workflow references approved narration URL, but GitHub release API currently reports zero attached release assets; audio source availability must be restored/verified before render.",
+        "No downloaded final MP4 or human visual/audio acceptance evidence is currently registered."
+      ],
+      "reuse": [
+        "scripts/render_black_bear_story.py",
+        ".github/workflows/black-bear-elephant-story.yml",
+        "registered 8-scene original SVG story"
+      ]
+    },
+    {
+      "pilot_id": "kids-jungle-friends-20s",
+      "channel": "Sanskaroot Kids",
+      "title": "Jungle Friends — 20 second motion pilot",
+      "format": "landscape-16x9",
+      "status": "technical-render-existing-human-review-pending",
+      "blockers": [
+        "Existing workflow uses synthetic ambience/music, not approved Hindi narration.",
+        "Human visual/audio acceptance not recorded."
+      ],
+      "reuse": [
+        "motion-graphics/hyperframes-pilot/jungle-intro",
+        ".github/workflows/sanskaroot-kids-20s-video.yml"
+      ]
+    }
+  ]
+}
