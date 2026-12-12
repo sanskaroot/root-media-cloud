@@ -826,7 +826,10 @@
         "sampleCount",
         "alignmentStatus",
         "alignmentMethod",
-        "wordTimings"
+        "wordTimings",
+        "scriptRevision",
+        "scriptSha256",
+        "licenseStatus"
       ],
       "properties": {
         "id": {
@@ -953,6 +956,21 @@
         },
         "generationParams": {
           "type": "object"
+        },
+        "scriptRevision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "scriptSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "licenseStatus": {
+          "enum": [
+            "approved",
+            "pending",
+            "rejected"
+          ]
         }
       }
     },
