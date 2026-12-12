@@ -41,6 +41,19 @@ jobs:
         run: node src/film/validate-film.js films/fixtures/film.valid.json
       - name: Run voice, engine adapter and film contract tests
         run: node --test tests/voice-*.test.js tests/film-*.test.js
+
+      - name: Run no-download CPU Hindi voice preflight
+        run: |
+          mkdir -p /tmp/voice-preflight
+          node scripts/voice-no-download-preflight.mjs --out /tmp/voice-preflight
+      - name: Upload synthetic voice preflight evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: batch3-no-download-voice-preflight
+          path: /tmp/voice-preflight/
+          retention-days: 3
+
       - name: Upload voice contract evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
