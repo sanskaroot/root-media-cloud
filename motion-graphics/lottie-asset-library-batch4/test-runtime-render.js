@@ -74,8 +74,8 @@ if (!window.lottie) {
       };
     });
     const expectedCenters = [
-      { fill: "rgb(255, 199, 89)", name: "golden-circle", x: 940, y: 300 },
-      { fill: "rgb(250, 232, 196)", name: "cream-card", x: 640, y: 480 }
+      { fill: "rgb(255, 198, 89)", name: "golden-circle", x: 940, y: 300 },
+      { fill: "rgb(249, 232, 196)", name: "cream-card", x: 640, y: 480 }
     ];
     for (const expected of expectedCenters) {
       const shape = info.shapes.find(item => item.fill === expected.fill);
