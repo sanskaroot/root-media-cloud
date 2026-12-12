@@ -7,7 +7,7 @@ function escapeHtml(value){return String(value).replace(/&/g,"&amp;").replace(/<
 function validateManifest(m){
  if(!m||typeof m!=="object"||m.kind!=="render_manifest"||m.schema_version!=="1.0.0")fail("unsupported render manifest");
  if(!Array.isArray(m.scenes)||m.scenes.length<1||m.scenes.length>500)fail("invalid scene list");
- if(m.profile?.width!==1280||m.profile?.height!==720||m.profile?.fps!==24||m.profile?.video_codec!=="h264"||m.profile?.pixel_format!=="yuv420p")fail("unsupported render profile");
+ if(m.profile?.width!==1280||m.profile?.height!==720||m.profile?.fps!==30||m.profile?.video_codec!=="h264"||m.profile?.pixel_format!=="yuv420p")fail("unsupported render profile");
  if(m.final_renderer!=="ffmpeg"||m.audio_policy!=="external-asset-only-no-tts")fail("renderer/audio ownership mismatch");
  if(m.approvals?.before_render!==true||m.approvals?.render_approved!==true||m.publication?.enabled!==false)fail("render approval or publication gate invalid");
  const core={...m};delete core.manifest_sha256;
