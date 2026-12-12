@@ -2635,3 +2635,10 @@ CPU-first, single worker by default, pinned Actions/dependencies, least-privileg
 - Add `Oomni/mithi-v1-flash` as the primary Apache-2.0 alternative to Mithi Tiny: 99.1M parameters, 197MB, Hindi, 24kHz mono, Satvik/Charvi voices, CPU supported, one-thread server benchmark ~8s per 7s speech. Model card notes no published MOS/human listening study.
 - It exposes per-phoneme prosody duration (25ms units); word alignment feasibility must be tested, not assumed. Pin revision `0d126520c5068ab6c42e886571bed57cbe855356`; compute a bundle SHA-256 manifest; no weights in repo/artifacts.
 - Official: https://huggingface.co/Oomni/mithi-v1-flash
+
+
+### Film Studio Batch 3 — voice core implementation snapshot (2026-12-12; hosted verification pending)
+- Extended canonical voice-line schema with engine/model/license provenance, script revision/hash, sample format/count, duration, audio SHA, alignment method/status and word timings.
+- Implemented PCM16 WAV QC; Piper 1.9.0 in-memory alignment adapter and phoneme-to-word mapper; Mithi v1 Flash CPU adapter requiring a pinned model file-hash manifest; eSpeak NG Hindi baseline; GATE-2-protected voice runner that writes only outside the public repo.
+- Voice remains PARTIAL until human engine selection, license approval and verified word timings. No TTS model weights downloaded; no real audio/film content stored publicly.
+- Pending: exact-head hosted Actions, 5-line × 3-engine CPU bakeoff, audio artifact inspection/listening, real Piper alignment validation and Mithi timing evaluation.
