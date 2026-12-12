@@ -39,6 +39,10 @@ jobs:
           fc-match "Noto Sans Devanagari" | grep -qi "Noto Sans Devanagari"
           node --version
           ffmpeg -version | head -n 1
+      - name: Check renderer and validator contracts
+        run: |
+          node --check production-library/audio-caption-qc/render-e2e.js
+          node production-library/audio-caption-qc/test.js
       - name: Prepare synthetic tracks, captions and HyperFrames composition
         run: |
           node production-library/audio-caption-qc/render-e2e.js prepare
