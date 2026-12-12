@@ -95,3 +95,11 @@ Complete the post-chapter finishing line for a bounded 3-minute synthetic Hindi-
 
 ### Acceptance and status
 A hosted exact-head run must produce a 180-second synthetic MP4 and mix/caption/QC/release receipts, then pass independent artifact SHA-256 and ffprobe inspection. If runner time/resource bounds fail, preserve the failure and register a revised phased approach. STATUS: REGISTERED ONLY; no media E2E PASS claimed.
+
+
+## Media E2E first hosted finding and register-first correction — 2026-12-12
+- Exact head `d202349b056fef6638b9b684e017d164c0b42155`; run `48984625882`, job `150665142830`: failed at HyperFrames lint; render and final media QC were skipped.
+- Passed before failure: `node --check` on E2E runner; **19/19** Batch 6 contract tests; 3 synthetic 180s WAV tracks, 60 Hindi caption cues and composition generation.
+- Lint finding: HyperFrames cloud capture requires explicit `@font-face` declarations with captured WOFF2 files; an OS-installed Noto font alone is not accepted. Root cause is cloud font packaging, not caption validation.
+- Correction registered before patch: reuse pinned `@fontsource/noto-sans-devanagari@5.3.2`; copy Devanagari and Latin 400 WOFF2 into `capture/assets/fonts`; declare explicit `@font-face` rules in generated composition; preserve OFL notice and verify font file hashes. Re-run lint before any full render.
+- Failed run and uploaded synthetic preparation artifact are retained. Status PARTIAL; no MP4/media QC PASS claimed.
