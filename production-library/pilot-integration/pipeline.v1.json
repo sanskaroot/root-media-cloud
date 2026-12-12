@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "kind": "sanskaroot.production-pipeline",
+  "stages": [
+    "brief",
+    "script",
+    "story",
+    "storyboard",
+    "assets",
+    "narration",
+    "animation",
+    "render",
+    "qc",
+    "human_review",
+    "delivery"
+  ],
+  "stage_statuses": [
+    "pending",
+    "ready",
+    "blocked",
+    "complete"
+  ],
+  "artifact": {
+    "required_fields": [
+      "artifact_id",
+      "sha256",
+      "media_type"
+    ],
+    "sha256_pattern": "^[a-f0-9]{64}$"
+  },
+  "release_gate": {
+    "requires_all_stages_complete": true,
+    "requires_human_review": "accepted",
+    "requires_video_artifact": true,
+    "requires_audio_stream": true,
+    "requires_qc_pass": true,
+    "immutable_after_acceptance": true
+  }
+}
