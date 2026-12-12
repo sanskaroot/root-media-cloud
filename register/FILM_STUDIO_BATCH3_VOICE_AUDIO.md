@@ -125,3 +125,5 @@ Batch 3 is GREEN only when one TTS engine is legally acceptable for the intended
 - The previous attempted regex simplification was not reflected in the committed file (the assertion still ends `|invalid RIFF);`). Corrective action: replace the regex assertion with a plain predicate/expected-message assertion that avoids regex escaping entirely; inspect the resulting exact file before commit.
 - Other exact-head workflows: 20-second Kids render SUCCESS; Batch 1, Batch 2 CPU preflight, Research/Outline/Script, Batch 4, Story Engine Batch 6/7, Asset Library Batch 8, Character/Background Batch 9 SUCCESS.
 - Register-first correction recorded before code edit. No merge/deploy/publish; Batch 3 remains PARTIAL until corrected exact-head CI plus real Hindi voice evidence.
+
+- Corrective implementation committed: `c986a8ee5a60be6f996bb54559eff2d0d9ec8b06`. Replaced the malformed regex with an exact error-message predicate; inspected the committed source and confirmed the unterminated regex fragment is absent. New exact-head PR workflows are running; no test pass is claimed yet.
