@@ -37,6 +37,5 @@ jobs:
             production-library/background-system/
             production-library/character-background-fixtures/
             register/CHARACTER_BACKGROUND_SYSTEMS_BATCH9.md
-            REGISTER.md
           retention-days: 3
           if-no-files-found: error
