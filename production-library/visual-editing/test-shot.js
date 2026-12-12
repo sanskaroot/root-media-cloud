@@ -13,5 +13,5 @@ test("rejects missing source asset",m=>m.shots[0].source_asset_ids=["not-registe
 test("rejects missing visual asset",m=>m.shots[1].visuals[0].asset_id="not-registered",false);
 test("rejects PIP without position",m=>delete m.shots[1].visuals[0].position,false);
 test("rejects overlong transition",m=>m.shots[0].visuals[0].duration=4,false);
-test("rejects out-of-order shots",m=>m.shots[1].start=-0.5,false);
+test("rejects overlapping shot timeline",m=>m.shots[1].start=4,false);
 console.log("RESULT "+n+"/"+n+" tests passed");
