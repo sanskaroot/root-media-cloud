@@ -117,3 +117,23 @@ REGISTERED FIRST — cinematic motion upgrade scope committed before implementat
 
 
 - **LATEST RUN UPDATE (2026-12-12):** Run 49008007404 has passed dependency installation, original Release download/hash verification, and separate audio processing; currently in local Hindi Whisper transcription. Run 49008129473 is queued with the subsequent output-directory setup correction. No MP4 render or final QC is claimed yet.
+
+
+## Failure diagnosis and remediation registration — 2026-12-13
+
+### Verified failure evidence
+- Run 49011576147 (SHA `db790da9665fc53c69320d9be799c1945dce3c74`): original asset download + SHA verification PASS; processed audio PASS; Whisper small Hindi transcription PASS (486 words / 268.4s); storyboard build PASS (8 scenes / 97 caption groups); HyperFrames lint/validate FAIL before render. Validation reports 404 for both local Devanagari font files. Lint also reports one final core-ring tween extending beyond composition duration and several overlapping caption tweens.
+- Run 49011633839 (SHA `536c1b1b87349f111ba6302dcc9898be65532dc5`): fails in dependency/font setup before audio steps. Exact error: `No Devanagari WOFF2 found for noto-sans-devanagari`.
+- Root cause confirmed from workflow source: Python regex patterns are double-escaped inside raw strings (`r"@font-face\\s*\\{..."` and `r"url\\(..."`), so they search for literal backslashes rather than CSS whitespace/braces/parentheses. No font files are written; next validation reports 404.
+- This is a deterministic workflow code defect, not a GitHub runner stall or Whisper timeout. Whisper completed successfully in the earlier run in about 12 minutes.
+
+### Registered corrective work (before implementation)
+1. Correct CSS parsing regex to `r"@font-face\s*\{(.*?)\}"` and URL extraction to `r"url\((https://[^)]+)\)"`; add fail-closed assertions that both WOFF2 files exist and exceed a sane minimum size.
+2. Keep font downloads before composition validation; verify both local assets are present in the artifact.
+3. Address HyperFrames validation's 404 font errors and the end-of-composition core-ring tween boundary. Resolve caption overlap warnings only where they are true collisions; don't weaken validation or suppress errors.
+4. Re-run the full free hosted pipeline and require actual MP4, FFprobe QC, SHA-256, and artifact inspection before claiming completion.
+
+### Security / execution boundary
+- Feature branch only; least-privilege `contents: read`; no secrets, paid APIs, paid runners, TTS, deployment, merge, or public publishing.
+- Original Release MP3 remains immutable; all processing stays on separate copies.
+- Status remains PARTIAL / BLOCKED at render gate until a verified MP4 exists.
