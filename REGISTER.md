@@ -2548,3 +2548,11 @@ CPU-first, single worker by default, pinned Actions/dependencies, least-privileg
 - No existing root package manifest/lockfile is present. To avoid an unpinned install, Batch 1 will use Node 22 built-in tests and a dependency-free, bounded JSON Schema 2020-12 profile validator for only the keywords used by Film Studio schemas.
 - Unsupported schema keywords fail closed. This is explicitly not advertised as a complete JSON Schema engine; full Ajv adoption remains a later pinned dependency decision.
 - This adjustment was registered before any Batch 1 runtime code.
+
+
+### Film Studio Batch 1 — implementation snapshot (2026-12-12; hosted tests pending)
+- Added `schema/film.schema.json` and eight v1 scene props schemas.
+- Added dependency-free bounded schema-profile validator (unsupported keywords fail closed), scene type loader, cross-field invariant checks, three-gate approval receipts, stage state machine/revision invalidation and deterministic sources/outline exporters.
+- Added canonical Hindi fixture with five clearly synthetic source fixtures and all eight scene types; Node built-in tests; Batch 1 GitHub Actions workflow.
+- All nine new JSON documents were fetched from the feature branch and parsed successfully. This is JSON syntax evidence only; runtime tests and exact-head Actions are pending.
+- No TTS, actual research, image generation, audio/video render, external APIs, private media, paid services, credentials, deployment or publishing in Batch 1.
