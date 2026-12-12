@@ -2746,3 +2746,10 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - PR #125 is an obsolete-base draft; no rebase/force-push/merge. Port only reviewed renderer source into this branch.
 - Security: CPU-only, one worker, synthetic-only, no model/TTS downloads, credentials, paid APIs, deployment, publishing or local device changes.
 - **REGISTERED ONLY; implementation and E2E verification pending.**
+
+
+### Batch 5 real chapter execution implementation snapshot (2026-12-12)
+- Branch: `feat/film-studio-batch5-execution-register-first-20261212`; executor, retry/concat workflow and contract tests committed.
+- Reused Batch 9 HyperFrames/GSAP/FFmpeg code by reviewed source port; no merge/rebase/force-push of obsolete PR #125.
+- Hosted E2E pending: two chapter MP4s, injected chapter-two failure, chapter-one immutable reuse, final concat, ffprobe/A-V/black-frame QC and artifact SHA not yet verified.
+- **PARTIAL; no production readiness claim.** Synthetic-only, CPU single worker, no private media, paid services, credentials, deploy or publish.
