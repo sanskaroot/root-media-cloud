@@ -2941,3 +2941,5 @@ REGISTERED ONLY. No Batch 7 implementation or runtime acceptance is implied by t
 - Register-first detailed finding: `register/FILM_STUDIO_BATCH7_CHAPTER_PIPELINE_INTEGRATION.md`, commit `602b30f657d715e33d6325bcebd475e571534f22`.
 - Exact-head run `48993536241` passed upstream contracts, controlled Chapter 2 retry/reuse, and ordered concat; final 180s synthetic media QC failed closed on 36 freeze events caused by looping the short chapter fixture.
 - Remediation is registered: improve continuous motion in the synthetic integration fixture while preserving the freeze detector and zero-freeze acceptance. Batch 7 remains PARTIAL; no promotion/merge/deploy/publish.
+
+- Remediation implemented: continuous bounded sinusoidal camera drift added to the synthetic 180s integration fixture before caption burn-in; freeze detector threshold unchanged. Workflow commit `94aa7a73ff1ab17732c41bb380a93b348135f377`; detailed register commit `cef9d47435d9471c0894c1a31cdfc68b5940f3a9`. Exact-head rerun pending; Batch 7 remains PARTIAL until all 17 QC checks and artifact hashes verify.
