@@ -136,3 +136,10 @@ Focused voice-stage tests and full relevant test suite pass; exact-head GitHub A
 - Current exact head: `223032866b594b48d511e55514445313e3109779`.
 - Hosted workflow lookup for this exact head returned no runs for either `pull_request` or `push`; therefore runtime tests are **NOT VERIFIED**. Do not claim PASS until a run is available and its logs/artifact are inspected.
 - PR #118 remains open and mergeability is currently false; no merge attempted.
+
+
+### Verification refresh — 2026-12-12
+- Refetched PR #118: current head is `f2f89b44301ba0d7aa69be034e15bc2a177d7a8b` (branch `feat/film-studio-batch3-voice-core-20261212`); PR remains OPEN, not merged, and GitHub reports `mergeable=false`.
+- Rechecked Actions runs against the actual current head for both `pull_request` and `push`: no run records returned. Exact-head CI remains NOT VERIFIED; no workflow dispatch action is available through the connected GitHub integration.
+- Inspected current approval module, voice runner, fixture and regression test file. The new tests use the actual exported `createApproval`, `applyApproval`, `isApprovalValid` and `runVoiceStage` APIs; fixture contains eight narration scenes. This is a source review only, not execution evidence.
+- Current status remains **PARTIAL / BLOCKED ON HOSTED TEST EXECUTION**. Do not merge. Required next evidence: execute `node --test tests/voice-*.test.js tests/film-*.test.js` and fixture validation on exact head, inspect run logs/artifact, then perform real CPU engine bakeoff and human Hindi listening/license review.
