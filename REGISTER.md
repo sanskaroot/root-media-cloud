@@ -2698,3 +2698,6 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - **REMEDIATION:** move HyperFrames info/doctor checks after composition build; disable HyperFrames telemetry; capture transcript files; avoid npm cache lockfile assumption. Latest retry run 49008007404 is queued/pending as of this register update.
 - **SECURITY & EXECUTION-BOUNDARY EVIDENCE:** contents:read; original source immutable; no paid APIs/TTS, no secrets, no publishing/deployment, no destructive changes, no main merge.
 - **STATUS: PARTIAL.** Motion implementation is on PR #130 feature branch; successful full render, QC, artifact inspection and human review remain pending.
+
+
+- **LATEST RUN UPDATE (2026-12-12):** Run 49008007404 has passed dependency installation, original Release download/hash verification, and separate audio processing; currently in local Hindi Whisper transcription. Run 49008129473 is queued with the subsequent output-directory setup correction. No MP4 render or final QC is claimed yet.
