@@ -67,7 +67,6 @@ jobs:
         run: |
           set -euo pipefail
           npm install --no-audit --no-fund
-          npx hyperframes info | tee ../output/hyperframes-info.txt
           npx hyperframes doctor 2>&1 | tee ../output/hyperframes-doctor.txt
       - name: Transcribe Hindi narration locally with Whisper
         working-directory: motion-film
@@ -84,6 +83,7 @@ jobs:
           python3 build.py | tee ../output/storyboard-build.log
           cp storyboard.json ../output/storyboard.json
           cp index.html ../output/index.html
+          npx hyperframes info | tee ../output/hyperframes-info.txt
       - name: HyperFrames lint, validation and visual inspection
         working-directory: motion-film
         run: |
