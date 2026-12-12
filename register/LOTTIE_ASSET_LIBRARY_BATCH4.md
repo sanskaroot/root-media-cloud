@@ -101,3 +101,10 @@ Record IMPLEMENTED / REUSED / INTEGRATED, tests, Actions evidence, fixture hash,
 - Next controlled correction: persist SVG diagnostic JSON, screenshot and compact runtime report immediately after DOMLoaded and before geometry assertions; include group transforms, path getBBox() values and getBoundingClientRect() values. Keep the assertions fail-closed and keep the run failed if geometry is wrong.
 - Inspect both SVG-native getBBox and browser client rects before changing fixture indices again. Do not infer transform root cause from [0,0] alone. Preserve pinned lottie-web/Playwright, Chromium hosted runner, original shape geometry, no external assets and no production adoption.
 - Current status remains PARTIAL; visual acceptance and actual PNG review pending.
+
+
+## Current hosted failure — registered before corrective implementation — 2026-12-12
+- Current PR #78 head `f15ec3b7f02c102e0ab6ba829dd8a32eb4a7ca3a`; hosted run `48911089485` (runtime job) fails at geometry validation: expected golden-circle center [940,300], observed [0,0]. The validator/10-case contract checks and PR preflight job pass; actual runtime render acceptance does not.
+- Evidence artifact `16587713434` is uploaded even though the render step fails. Preserve it as failure evidence.
+- Corrective implementation must first write the screenshot and full SVG diagnostics before geometry assertions; inspect group transforms, getBBox and client rects, then correct only the confirmed fixture/runtime cause. Keep assertions fail-closed and rerun on GitHub Actions.
+- No reference-SVG substitution, screenshot crop manipulation, production adoption, merge or publish. Current status PARTIAL.
