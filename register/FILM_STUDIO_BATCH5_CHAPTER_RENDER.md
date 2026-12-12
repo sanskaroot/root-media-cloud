@@ -57,3 +57,8 @@ Batch 5 remains PARTIAL until the hosted two-chapter render, induced single-chap
 ### Hosted contract run — first attempt found one assertion mismatch
 - Run `48975097632`, job `150634654375`: 19/20 contract assertions passed. The only failure was test wording: the immutable-output guard correctly rejected an accepted output, but the test expected the error text to contain “immutable”; implementation message said “already exists; reuse it instead of overwriting”.
 - No renderer/receipt behavior failure was observed. Register the wording alignment before changing code; rerun exact-head CI after correction. Current status remains PARTIAL.
+
+
+### Assertion wording correction
+- Corrected the accepted-output guard message to explicitly state “accepted chapter output is immutable” (commit `f103f40fb1687ca2d2302438d48bc48956f53bb0`). This aligns the emitted diagnostic with the existing fail-closed behavior and the contract assertion.
+- The first run's 19/20 result is retained as history. Exact-head rerun after this fix has not yet appeared in the workflow-run lookup; no corrected CI pass is claimed.
