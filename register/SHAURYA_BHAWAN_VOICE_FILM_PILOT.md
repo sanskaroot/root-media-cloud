@@ -137,3 +137,10 @@ REGISTERED FIRST — cinematic motion upgrade scope committed before implementat
 - Feature branch only; least-privilege `contents: read`; no secrets, paid APIs, paid runners, TTS, deployment, merge, or public publishing.
 - Original Release MP3 remains immutable; all processing stays on separate copies.
 - Status remains PARTIAL / BLOCKED at render gate until a verified MP4 exists.
+
+
+### Follow-up setup-script defect — 2026-12-13
+- Retest run 49013828568 confirmed the CSS regex correction was reached, but the job failed with Python `SyntaxError: invalid syntax`.
+- Exact cause: shell `test -s` / `ls` assertions were inserted before the heredoc terminator and therefore parsed as Python source.
+- Corrective plan registered before the next code change: move shell assertions below the closing `PY` delimiter, keep only Python statements inside the heredoc, and validate the workflow block structure before rerunning.
+- Status remains PARTIAL / BLOCKED; no MP4 exists.
