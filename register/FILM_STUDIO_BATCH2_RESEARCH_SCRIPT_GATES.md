@@ -107,3 +107,10 @@ Batch 2 is GREEN only when:
 - Batch 2 will amend the canonical chapter schema to allow `scenes: []` during research/outline draft states. Cross-field invariants will require at least one scene in every chapter once script enters `pending_review` or `approved`.
 - This preserves one canonical film.json and does not create a second outline source. The outline PR can contain chapter IDs/titles/goals with empty scene arrays; the script PR fills them.
 - Add positive tests for outline draft with empty scenes and negative tests for script review with empty scenes. This is a compatibility correction, not a relaxation of script acceptance.
+
+
+## Approval revision semantics correction — 2026-12-12 (registered before implementation)
+- A single global film revision increments when downstream script/voice/stills data is added. Requiring every approval receipt's revision to equal the latest global revision would incorrectly invalidate an unchanged GATE 1 outline approval as soon as script generation updates the film.
+- New rule: a receipt is valid when its recorded revision is not newer than the current film revision **and** its gate-specific content SHA-256 still matches. Any mutation to the gate's own content must use the revision/invalidation helper, which removes that gate's receipt and all downstream receipts.
+- Invalidation map: research change removes all approvals; outline change removes all; script change retains outline only; stills change retains outline + script; voice/render/mix/QC/publish-pack changes retain all three content approvals.
+- Add tests proving GATE 1 remains valid after script content is added, but is invalidated when outline content changes; GATE 2 remains valid after stills/voice stages only where its script hash is unchanged.
