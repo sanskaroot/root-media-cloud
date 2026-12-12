@@ -2706,3 +2706,12 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Separate Batch 3 Voice Audio Contracts run `48964267443`: SUCCESS, **79/79 tests PASS**. Do not confuse contract success with actual TTS audio.
 - Preflight artifact `16612203095` (555 bytes), ZIP SHA-256 `e3770cb18e98e90c359aa2070c7b5353fda9da34c8be5f0ec5252f83686f8ae4`; contract artifact `16612248185` (22,310 bytes), ZIP SHA-256 `890d560aac64beb9f7b8dd91b2fad17e18aab693afffb071c456f88f243f3f3a`.
 - Batch 3 remains PARTIAL: no eSpeak WAVs, Piper/Mithi samples, human Hindi review, licensing decision or real-audio word alignment. No voice selected; no merge/deploy/publish.
+
+
+## Film Studio v1.0 — Batch 5 chapter-wise render pipeline (register-first, 2026-12-12)
+- Detailed register: `register/FILM_STUDIO_BATCH5_CHAPTER_RENDER.md` (commit `b30bcdc9ed5b198773613f8da52f742db0e6b9af`).
+- Scope: frozen revision + GATE 3 still hashes → independent chapter chunks → serial validation/concat → fingerprint-based resume; failed chapter retry only; immutable accepted outputs.
+- Reuse: canonical film/chapter receipts, existing HyperFrames 30fps render foundation and FFmpeg as sole final encoder. No second renderer or Remotion adoption.
+- Acceptance: at least two synthetic chapter chunks; induced failure proves only one chapter retries; unchanged successful output SHA stays stable; idempotent resume; final ffprobe/QC/A-V alignment/hash; exact-head hosted artifact inspection.
+- CPU-only, max-parallel=1, synthetic public artifacts only; no paid services, credentials, model downloads, GPU, private media, deletion of finished videos, merge, deployment or publishing.
+- **Status: REGISTERED; implementation not yet claimed.** Batch 5 remains PARTIAL until all hosted E2E acceptance evidence is observed.
