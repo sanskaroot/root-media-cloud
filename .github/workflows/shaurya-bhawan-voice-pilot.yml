@@ -74,7 +74,9 @@ jobs:
         run: |
           set -euo pipefail
           npx hyperframes transcribe assets/narration.wav --model small --language hi 2>&1 | tee ../output/transcription.log
-          find . -maxdepth 3 -type f \( -iname '*transcript*.json' -o -iname '*narration*.json' -o -iname '*.srt' -o -iname '*.vtt' \) -not -path './node_modules/*' -print | tee ../output/transcript-files.txt
+          find . -maxdepth 3 -type f \( -iname '*transcript*.json' -o -iname '*narration*.json' -o -iname '*.srt' -o -iname '*.vtt' \) -not -path './node_modules/*' -print > ../output/transcript-files.txt
+          mkdir -p ../output/transcripts
+          while IFS= read -r f; do [ -n "$f" ] && cp --parents "$f" ../output/transcripts/; done < ../output/transcript-files.txt
       - name: Build narration-timed 2D motion composition
         working-directory: motion-film
         run: |
