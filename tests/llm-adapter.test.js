@@ -1,0 +1,3 @@
+const test=require("node:test");const assert=require("node:assert/strict");const {createManualImportAdapter}=require("../src/llm/manual-import");const {generateStructured}=require("../src/llm/adapter");
+test("manual structured import adapter returns an isolated clone",async()=>{const data={chapters:[{id:"ch-one"}]};const adapter=createManualImportAdapter({outline:data});const out=await generateStructured(adapter,{task:"outline"});out.chapters[0].id="changed";assert.equal(data.chapters[0].id,"ch-one");});
+test("manual import adapter does not invent missing model output",async()=>{const adapter=createManualImportAdapter({});await assert.rejects(generateStructured(adapter,{task:"script"}),/No manual structured import/);});
