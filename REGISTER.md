@@ -2384,3 +2384,68 @@ Implement a deterministic, dependency-free Story Engine that converts a supplied
 - Verification boundary: **integration contract/manifest pipeline verified**. This does NOT verify actual HyperFrames scene rendering, FFmpeg MP4 generation, external audio sync, captioning, QC on a rendered file, or visual acceptance. Those remain subsequent batches/gates.
 - Security/execution boundary: synthetic fixtures only; no private JAIIB content, Suraj Voice WAV, TTS, model download, paid API/assets, new credentials, auto-publishing, laptop render, RME/Windows Worker or BullRoot changes. No merge performed.
 - Current status: **IMPLEMENTED / HOSTED CONTRACT TESTS PASS / RENDER INTEGRATION NOT YET VERIFIED**.
+
+
+## Batch 9 — HyperFrames + FFmpeg synthetic end-to-end render — REGISTERED FIRST — 2026-12-11
+- Scope lock: only `sanskaroot/root-media-cloud`; based on Batch 8 integration branch. No ROOT Media Engine/Windows Worker or BullRoot changes.
+- Objective: consume the Batch 8 render manifest, generate a deterministic multi-scene HyperFrames/GSAP composition, render it on GitHub-hosted Ubuntu, and use FFmpeg as the final mux/encode owner.
+- Synthetic Hindi-only content; install/check Noto Sans Devanagari on the hosted runner. Preserve whole Hindi text nodes; no grapheme splitting.
+- Render target: 1280×720, 24 fps, H.264/yuv420p, AAC audio track using synthetic tone only for the test, concurrency/workers=1. Keep short duration based on fixture manifest.
+- Add deterministic manifest-to-scene adapter and tests for escaping Hindi text/HTML, scene order, durations, transition ownership, font declaration, output settings and fail-closed input validation.
+- GitHub Actions: Ubuntu 24.04; Node 22.19.0; pinned HyperFrames 0.10.18 and GSAP 3.14.2; FFmpeg/FFprobe; Noto Sans Devanagari; upload MP4, generated HTML, ffprobe/QC, representative frames and SHA-256.
+- QC: expected scene count/duration, 1280×720, 24fps, H.264/yuv420p, AAC, A/V duration alignment, visible motion, no black frames, non-empty output and MP4 SHA-256. Inspect representative rendered frames for Devanagari glyphs/matras and scene transitions before claiming visual acceptance.
+- Human approval gate is required before final production render; this batch is a synthetic technical benchmark only. No publishing or private YouTube handoff.
+- Exclusions: private JAIIB material, Suraj Voice WAV, TTS, model downloads, paid APIs/assets, new credentials, auto-publishing, external storage, laptop rendering, and accepted-video mutation.
+- Acceptance: register and detailed brief first; deterministic adapter tests; hosted HyperFrames render + FFmpeg final output; ffprobe/QC and artifact upload; inspect actual rendered frames. If any gate fails, report PARTIAL and fix before proceeding.
+- Registration status: **REGISTERED — implementation not started.** No merge without explicit user approval.
+
+
+## Batch 9 — Render gate remediation — REGISTERED FIRST — 2026-12-11
+- Evidence: hosted push run 48826001691 and PR run 48826016540 failed at Render Adapter test 4/14; Story 13/13, Storyboard 15/15 and Integration 20/20 passed.
+- Root cause: the hostile-text security test mutated the manifest but did not recompute its integrity digest. The production SHA-256 validator correctly failed closed; render and FFmpeg steps were skipped.
+- Detailed remediation brief: `register/PRODUCTION_LIBRARY_RENDER_GATE_REMEDIATION_20261211.md`.
+- Planned fix: recompute the fixture digest after controlled text mutation; preserve strict production SHA verification and assert hostile text is escaped.
+- Acceptance: adapter 14/14; all upstream contract suites remain green; hosted HyperFrames lint/render; FFmpeg mux; ffprobe/A-V/motion/black-frame QC; MP4 artifact and SHA-256; representative-frame visual inspection.
+- Boundaries: synthetic-only, GitHub-hosted single worker, no paid APIs, credentials, private lesson assets, voice/TTS, publishing, deployment, RME/Windows Worker or BullRoot. No main merge.
+- Status: **REGISTERED — implementation pending.**
+
+
+## Batch 9 — HyperFrames font capture and clip ownership remediation — REGISTERED FIRST — 2026-12-11
+- Hosted run **48840439024** passed Story 13/13, Storyboard 15/15, Integration 20/20 and Render Adapter 14/14, then failed HyperFrames lint.
+- Blocking lint finding: Noto Sans Devanagari had no project-packaged `@font-face`; OS installation alone is insufficient for cloud capture.
+- Additional lint warnings: timed scene elements need `class="clip"`; nested scene content may need sub-composition treatment.
+- Detailed brief: `register/PRODUCTION_LIBRARY_BATCH9_HYPERFRAMES_FONT_REMEDIATION_20261211.md`.
+- Planned fix: bundle rights-cleared Noto Sans Devanagari WOFF2 into `capture/assets/fonts`, add exact `@font-face`, mark timed elements `clip`, then rerun lint/render and inspect real frames.
+- No render GREEN until MP4/QC/artifact/frame review passes.
+- Boundaries: synthetic-only, one hosted worker, no paid APIs, credentials, private media, TTS, publishing, deployment, RME/Worker or BullRoot. No main merge.
+- Status: **REGISTERED — implementation pending.**
+
+- Additional hosted evidence: run **48841240958** passed Story 13/13, Storyboard 15/15 and Integration 20/20; Render Adapter 15/16 because the Hindi preservation assertion checked scene 0 instead of scene 1, where the expected paragraph is planned. Registered the test-fixture correction in `register/PRODUCTION_LIBRARY_BATCH9_HYPERFRAMES_FONT_REMEDIATION_20261211.md`; implementation fix pending.
+
+- Hosted run **48841487595**: Story 13/13, Storyboard 15/15, Integration 20/20, Render Adapter 16/16 PASS; Hindi WOFF2 bundled and licensed. HyperFrames lint then found one blocking issue: root composition missing `window.__timelines` registration. Remediation registered in `register/PRODUCTION_LIBRARY_BATCH9_HYPERFRAMES_FONT_REMEDIATION_20261211.md`; fix pending.
+
+- Batch 9 first hosted render: run **48841915026 SUCCESS**, lint 0 errors/0 warnings, HyperFrames render and FFmpeg mux PASS, all 9 technical QC checks PASS. MP4 SHA-256 `6fbce9586db5da7a91fa196ca9874efbad3d06e528c220ff44356c36090f2bd4`; artifact ID `16555060170`.
+- Visual inspection found blank exact scene-boundary frames at 5s and 10s because entrance opacity begins at zero. Registered visible-start correction in `register/PRODUCTION_LIBRARY_BATCH9_HYPERFRAMES_FONT_REMEDIATION_20261211.md`; final visual acceptance pending.
+
+## Batch 9 — FINAL VERIFIED RESULT — 2026-12-11
+- Final PR Actions run **48842440920 SUCCESS** on head `f3df59b9edfa9ad30f5bdd58065ba9929014ed51`.
+- Story 13/13, Storyboard 15/15, Integration 20/20, Render Adapter 17/17 PASS.
+- HyperFrames 0.10.18 lint: 0 errors / 0 warnings; render succeeded (15 seconds / 360 frames / 1 worker); FFmpeg final mux succeeded.
+- Noto Sans Devanagari WOFF2 bundled with license; font SHA-256 `1df7e1229a5806e9e116324ff063e7528fc3fac14f89e7217a5d390f8aa06b56`.
+- Final QC **9/9 PASS**: 1280×720, 24fps, H.264/yuv420p, AAC, 15.0s, A/V aligned, visible motion, nonempty file, no black frames.
+- MP4 SHA-256 `1cdae9e062487236f60aae598c8dabd99795293876be36abc4187c12e38e76a6`; 820,131 bytes.
+- Artifact ID `16552229441`; archive 3,897,513 bytes; expires 2026-12-14.
+- Actual frames 1s/5s/10s/14s inspected; Hindi shaping correct and scene-boundary frames visible after opacity remediation.
+- **GREEN: synthetic Batch 9 render benchmark only.** Production lesson content/audio, long-form throughput and full Production Library adoption remain separate acceptance gates. PR #87 is still open/unmerged; no main change.
+
+
+## Batch 9 — Render gate remediation closure — 2026-12-11 (latest branch-head rerun)
+- Remediation register: `register/PRODUCTION_LIBRARY_RENDER_GATE_REMEDIATION_20261211.md` — CLOSED with evidence.
+- Latest hosted push run **48842940995 SUCCESS** on branch head `166cbc45f7cc40446a491f1ca32255fa101e6844`.
+- Contract suites: Story 13/13, Storyboard 15/15, Integration 20/20, Render Adapter 17/17 PASS.
+- HyperFrames 0.10.18 lint 0 errors/0 warnings; 15s / 360-frame render completed; FFmpeg final mux completed.
+- QC 9/9 PASS: 1280×720, 24fps, H.264/yuv420p, AAC, 15.000s, A/V aligned, visible motion, nonempty output, no black frames.
+- Representative frames at 1s, 5s, 10s and 14s inspected; Hindi shaping and scene-boundary visibility PASS.
+- MP4 SHA-256 `1cdae9e062487236f60aae598c8dabd99795293876be36abc4187c12e38e76a6`; 820,131 bytes.
+- Latest artifact ID `16552324932`, archive digest `sha256:c60925a6de326924f291093e128fea23d70bbfba66ce4bdeb09fb8dfb704c155`, 3,897,513 bytes.
+- **GREEN: Batch 9 synthetic technical render benchmark only.** PR #87 remains OPEN / UNMERGED. No main merge. Production content/audio, long-form throughput and full Production Library adoption remain separate acceptance gates.
