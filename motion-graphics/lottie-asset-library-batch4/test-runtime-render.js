@@ -68,11 +68,20 @@ if (!window.lottie) {
         shapes: [...svg.querySelectorAll("path, ellipse, rect")].map((el, index) => ({
           index, tag: el.tagName, name: el.getAttribute("data-name"),
           fill: getComputedStyle(el).fill,
-          transform: el.getAttribute("transform"), bounds: rect(el)
+          transform: el.getAttribute("transform"), bounds: rect(el),
+          svgBBox: (() => { try { const b = el.getBBox(); return { x: b.x, y: b.y, width: b.width, height: b.height }; } catch (error) { return { error: error.message }; } })()
         })),
         outerHTML: svg.outerHTML
       };
     });
+    await page.locator("#stage").screenshot({ path: path.join(out, "lottie-runtime-frame-5s.png") });
+    fs.writeFileSync(path.join(out, "runtime-svg-diagnostic.json"), JSON.stringify(info, null, 2) + "\\n");
+    const compactInfo = { ...info };
+    delete compactInfo.outerHTML;
+    fs.writeFileSync(path.join(out, "runtime-render.json"), JSON.stringify({
+      runtime: "lottie-web@5.13.0", renderer: "svg", browser: "Chromium (Playwright)",
+      frame: 120, timeSeconds: 5, svg: compactInfo, pageErrors
+    }, null, 2) + "\\n");
     const expectedCenters = [
       { fill: "rgb(255, 198, 89)", name: "golden-circle", x: 940, y: 300 },
       { fill: "rgb(249, 232, 196)", name: "cream-card", x: 640, y: 480 }
