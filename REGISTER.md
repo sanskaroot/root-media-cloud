@@ -2728,3 +2728,12 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - First hosted Batch 5 contract run `48975097632`: **19/20 assertions passed**; one test expected “immutable” in the error wording while the guard already rejected overwrite. Detailed register records this finding (commit `282d965`); wording/test alignment is registered before correction. No render E2E acceptance claimed.
 
 - Correction: immutable-output diagnostic now explicitly contains “immutable” (implementation commit `f103f40`); detailed register records fix commit `75bb481`. Exact-head post-fix CI rerun is still pending; first 19/20 run is not represented as a pass.
+
+
+### Batch 5 — hosted chapter-contract verification and next execution registration (2026-12-12)
+- Detailed register verification appended in commit `134734d7df0f99dbf1377dc2868d4bb98a777e05`.
+- Exact latest feature head `ed11d23c01ffecdc74d2f0df36714efdafa8ebcd`; Chapter Render Contracts run `48975233206`, job `150635078383`: SUCCESS; logs confirm **20/20 tests PASS, 0 fail**.
+- Synthetic-only artifact `16616639480`, 7,213 bytes; SHA-256 `baf11c6b56cd22ea9be167566ddab3f487d378a55e670dbb4b8026c8b2e2d39b`, expiry 2026-12-15.
+- Verified only deterministic chapter planning/receipt/retry/resume contracts. No MP4 chunk execution, real failure injection, concat, ffprobe or A/V acceptance yet; Batch 5 remains PARTIAL.
+- Next execution slice registered before implementation: reuse audited Batch 9 HyperFrames/FFmpeg renderer, implement isolated serial chapter executor with actual SHA receipts and immutable output; hosted synthetic two-chapter failure/retry/resume, concat, ffprobe/QC and artifact inspection. PR #125 is separate/older-base; no merge/rebase/force-push.
+- Security boundaries: synthetic only, concurrency 1, safe paths, no downloads/credentials/paid services, no production video changes, no merge/deploy/publish.
