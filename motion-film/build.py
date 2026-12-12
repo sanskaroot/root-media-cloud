@@ -243,12 +243,12 @@ for i, b in enumerate(clean, 1):
     kind = b[0]
     target = {
         "opening": f'"#scene-{i} .orbit-a", {{ rotation: 360, duration: {dur:.3f}, repeat: 1, yoyo: true, ease: "sine.inOut", transformOrigin: "50% 50%" }}',
-        "map": f'"#scene-{i} .map-wrap", {{ x: -38, y: -12, duration: {dur:.3f}, repeat: 1, yoyo: true, ease: "sine.inOut" }}',
+        "map": f'"#scene-{i} .map-pin", {{ y: -16, duration: {dur:.3f}, repeat: 1, yoyo: true, ease: "sine.inOut" }}',
         "legacy": f'"#scene-{i} .legacy-split", {{ y: -18, duration: {dur:.3f}, repeat: 1, yoyo: true, ease: "sine.inOut" }}',
         "location": f'"#scene-{i} .location-stage", {{ x: -22, duration: {dur:.3f}, repeat: 1, yoyo: true, ease: "sine.inOut" }}',
         "reveal": f'"#scene-{i} .building-stage", {{ y: -16, duration: {dur:.3f}, repeat: 1, yoyo: true, ease: "sine.inOut" }}',
         "scale": f'"#scene-{i} .stat-grid", {{ x: -18, duration: {dur:.3f}, repeat: 1, yoyo: true, ease: "sine.inOut" }}',
-        "design": f'"#scene-{i} .core-ring", {{ rotation: 360, duration: {dur:.3f}, repeat: 1, yoyo: true, ease: "sine.inOut", transformOrigin: "50% 50%" }}',
+        "design": f'"#scene-{i} .building-stage", {{ x: -18, duration: {dur:.3f}, repeat: 1, yoyo: true, ease: "sine.inOut" }}',
         "green": f'"#scene-{i} .green-grid", {{ y: -14, duration: {dur:.3f}, repeat: 1, yoyo: true, ease: "sine.inOut" }}',
         "integration": f'"#scene-{i} .network-hub", {{ y: -16, duration: {dur:.3f}, repeat: 1, yoyo: true, ease: "sine.inOut" }}',
         "outro": f'"#scene-{i} .building-stage", {{ scale: 1.035, duration: {dur:.3f}, repeat: 1, yoyo: true, ease: "sine.inOut" }}'
