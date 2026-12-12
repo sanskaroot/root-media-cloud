@@ -21,3 +21,20 @@
 
 ## Release decision
 GREEN only after both distinct pilots pass hosted exact-head workflow, final artifacts are downloaded and inspected, SHA evidence is registered, human A/V acceptance is recorded, and no blockers remain. Otherwise report PARTIAL/BLOCKED with exact evidence and missing inputs.
+
+
+## Verification record — 2026-12-12
+
+**Integration contract:** MERGED / hosted contract verification PASS; **real pilots: PARTIAL / BLOCKED**.
+
+- PR #106 merged to main: `0708ae4859624bb07bdeab390ceba98f42aef2e0`.
+- Exact-head PR workflow: run `48927272316`, head `00fecc6b033b1c74c2eeed1e8416396cf454eb64`, SUCCESS.
+- Tests: 16/16 deterministic release-gate tests passed; both pilot records validated with explicit blockers.
+- Artifact: `batch6-pilot-integration-evidence`, ID `16596203578`, SHA-256 `bab1b4fb8b56f76fb3adaeb6f22a7ece1f652d6f0e473ed3ca4d048deeba1af8`; downloaded and inspected (5 files).
+- Security: hosted Ubuntu runner, Node 22.19.0, pinned Actions, `contents: read`; no secrets, paid services, deployment, publishing, private audio or GPU work.
+
+### Pilot evidence and blockers
+- **Black Bear & Elephant Uncle:** original 8-scene SVG render script and workflow exist. The referenced GitHub release currently reports zero attached assets; no verified source narration download, final MP4 artifact or human A/V acceptance is available. Status BLOCKED.
+- **Jungle Friends 20s:** workflow and scene exist, but previous PR runs executed preflight only (render job skipped); the workflow's render audio is synthetic ambience, not approved Hindi narration. No final MP4 artifact or human A/V acceptance is registered. Status PARTIAL/BLOCKED.
+
+No pilot is labelled production accepted. Release remains blocked until two distinct real MP4s with supplied/approved narration, inspected ffprobe/QC evidence, SHA-256 and recorded human A/V acceptance exist.
