@@ -56,9 +56,7 @@
       "title": "Fixture source 3",
       "publisher": "Fixture publisher 3",
       "accessedAt": "2026-12-12T00:00:00Z",
-      "claimIds": [
-        "claim-fixture-1"
-      ],
+      "claimIds": [],
       "sourceKind": "fixture",
       "quote": "A short synthetic fixture quote."
     },
@@ -68,9 +66,7 @@
       "title": "Fixture source 4",
       "publisher": "Fixture publisher 4",
       "accessedAt": "2026-12-12T00:00:00Z",
-      "claimIds": [
-        "claim-fixture-1"
-      ],
+      "claimIds": [],
       "sourceKind": "fixture",
       "quote": "A short synthetic fixture quote."
     },
@@ -80,9 +76,7 @@
       "title": "Fixture source 5",
       "publisher": "Fixture publisher 5",
       "accessedAt": "2026-12-12T00:00:00Z",
-      "claimIds": [
-        "claim-fixture-1"
-      ],
+      "claimIds": [],
       "sourceKind": "fixture",
       "quote": "A short synthetic fixture quote."
     }
