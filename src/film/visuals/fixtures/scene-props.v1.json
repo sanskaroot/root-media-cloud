@@ -1,0 +1,86 @@
+{
+  "title-card": {
+    "headline": "भारत की वित्तीय प्रणाली",
+    "subtitle": "एक सरल परिचय",
+    "chapterLabel": "अध्याय 1"
+  },
+  "narration-still": {
+    "assetId": "fixture-landscape",
+    "motion": "ken-burns-in",
+    "focalPoint": {
+      "x": 0.52,
+      "y": 0.46
+    }
+  },
+  "map-pan": {
+    "mapAssetId": "fixture-map",
+    "route": [
+      {
+        "x": 0.12,
+        "y": 0.78,
+        "label": "दिल्ली"
+      },
+      {
+        "x": 0.5,
+        "y": 0.45,
+        "label": "मध्य भारत"
+      },
+      {
+        "x": 0.86,
+        "y": 0.22,
+        "label": "कोलकाता"
+      }
+    ],
+    "camera": "fit-route"
+  },
+  "timeline": {
+    "events": [
+      {
+        "dateLabel": "1947",
+        "label": "स्वतंत्रता",
+        "sourceRefs": [
+          "src-history-01"
+        ]
+      },
+      {
+        "dateLabel": "1950",
+        "label": "संविधान लागू",
+        "sourceRefs": [
+          "src-history-02"
+        ]
+      }
+    ]
+  },
+  "quote-card": {
+    "quote": "ज्ञान ही सबसे बड़ा प्रकाश है।",
+    "attribution": "शैक्षिक उदाहरण",
+    "sourceRef": "src-quote-01"
+  },
+  "stat-counter": {
+    "value": 1947,
+    "unit": "वर्ष",
+    "label": "ऐतिहासिक संदर्भ",
+    "sourceRef": "src-stat-01"
+  },
+  "compare-split": {
+    "left": {
+      "title": "पहले",
+      "body": "पुरानी व्यवस्था का उदाहरण",
+      "sourceRefs": [
+        "src-compare-01"
+      ]
+    },
+    "right": {
+      "title": "बाद में",
+      "body": "नई व्यवस्था का उदाहरण",
+      "sourceRefs": [
+        "src-compare-02"
+      ]
+    }
+  },
+  "outro-card": {
+    "message": "सीखते रहिए, आगे बढ़ते रहिए।",
+    "nextTopic": "अगला अध्याय",
+    "brandMark": "ROOT MEDIA CLOUD"
+  }
+}

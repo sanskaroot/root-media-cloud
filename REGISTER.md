@@ -2768,3 +2768,20 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Final MP4 SHA-256 `a97d0a0f406514c8ea60a2ade05655ef0beb0f21725e2eec0a89ba57a41e8370`; FFprobe 1280×720/30fps/H.264/yuv420p/AAC, A/V delta 21.333ms, zero black-frame events.
 - Artifact `16619201821`, 9 files, ZIP SHA-256 `840d5d532aa443b71c7ed237ff131b7f0d488c7678ab8b7a613fd9324c85f862`; downloaded and independently inspected.
 - **Batch 5 synthetic technical acceptance GREEN; production-film acceptance remains PARTIAL.**
+
+
+## Film Studio v1.0 — Batch 4 visual system register-first (2026-12-12)
+- Detailed register: `register/FILM_STUDIO_BATCH4_VISUAL_SYSTEM.md`.
+- Branch: `feat/film-studio-batch4-visual-system-register-first-20261212`; exact base: `eee123b153eb247264cbbeaaf17d0c939696497c`.
+- Scope: exactly two style packs (`paper-stage`, `scroll-stone`), eight schema-backed scene components, deterministic HTML/SVG, 16-cell contact sheet and visual security tests.
+- Reuse existing eight `schema/scene-types/*.schema.json`, Batch 1 approvals/validator and Batch 5 HyperFrames/FFmpeg renderer; no duplicate schemas or renderer.
+- Synthetic-only vector fixtures; CPU single worker; no external assets, credentials, paid APIs, model downloads, deployment or publishing.
+- **REGISTERED ONLY; implementation pending.**
+
+## Film Studio v1.0 — Batch 4 visual system evidence (2026-12-12)
+- Detailed register: `register/FILM_STUDIO_BATCH4_VISUAL_SYSTEM.md`.
+- Exactly two styles and eight scene renderers; 16 deterministic Hindi HTML fixtures and HTML contact sheet.
+- GitHub Actions run `48980160041`, job `150650878324`: SUCCESS; schema, determinism, escaping and 16-combination tests passed.
+- Artifact id `16619402244`; 19 files / 37,762 bytes; manifest confirms 2×8, 1280×720, 30fps; SHA-256 digest `38f6da56b09585accba4238b8c3200589d9d4f4d5a78ee35f693a874e07d198e`; manifest-listed file hashes independently verified.
+- HTML contact sheet inspected at archive/manifest level; browser visual sign-off pending. No production assets, publishing or merge.
+- Status: **AUTOMATED GREEN / HUMAN VISUAL REVIEW PENDING**.
