@@ -34,6 +34,27 @@ jobs:
           sudo apt-get update
           sudo apt-get install --yes ffmpeg fonts-noto-core fonts-ibm-plex fonts-dejavu-core
           fc-cache -f
+          mkdir -p motion-film/capture/assets/fonts
+          python3 - <<'PY'
+          import re, urllib.request
+          from pathlib import Path
+          families = {
+            "noto-sans-devanagari": "https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap",
+            "noto-serif-devanagari": "https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&display=swap",
+          }
+          out=Path("motion-film/capture/assets/fonts")
+          for name,url in families.items():
+            req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"})
+            css=urllib.request.urlopen(req,timeout=30).read().decode()
+            blocks=re.findall(r"@font-face\\s*\\{(.*?)\\}",css,re.S)
+            chosen=next((b for b in blocks if "U+0900" in b and "src:" in b),None)
+            if not chosen: raise SystemExit("No Devanagari WOFF2 found for "+name)
+            src=re.search(r"url\\((https://[^)]+)\\)",chosen).group(1)
+            data=urllib.request.urlopen(src,timeout=30).read()
+            if len(data)<10000: raise SystemExit("Font file unexpectedly small: "+name)
+            (out/(name+".woff2")).write_bytes(data)
+            print(name,len(data),"bytes")
+          PY
           node --version
           npm --version
           ffmpeg -version | head -n 2
@@ -162,5 +183,6 @@ jobs:
             motion-film/index.html
             motion-film/storyboard.json
             motion-film/assets/narration.wav
+            motion-film/capture/assets/fonts/
           if-no-files-found: warn
           retention-days: 7
