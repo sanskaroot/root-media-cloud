@@ -78,3 +78,12 @@ This scope was appended to REGISTER.md before Batch 7 implementation. Current st
 - Film-level manifest binds each immutable chapter receipt/hash/duration to concat, mix, caption and final-QC receipts using a chapter-input fingerprint. All three human approvals remain pending and production rights/human A/V review remain false; promotion is required to remain BLOCKED.
 - Workflow commit: `01c3451bde284a7b112777fda7bd207bf37f48f0`; Hindi caption burn-in correction commit: `fb0d813196a3d36064f9abce7289f4d5f81686ed`.
 - Exact-head hosted run for the integrated workflow: `48993484251`; queued at last poll. No integrated runtime acceptance claimed until job, MP4/QC receipts and artifact hashes are inspected.
+
+
+## Integrated E2E failure finding — 2026-12-12 (register before remediation)
+- Exact PR head tested: `65d7383c37b7097ebcea94656e07c57a1645e7da`; integrated workflow run `48993536241`, job `150693507453`.
+- Upstream contract suites passed; controlled Chapter 2 failure injection passed; resume reused Chapter 1 with unchanged SHA; ordered concat passed.
+- Batch 6 prepare passed (3 synthetic tracks, 60 Hindi cues). Final media QC correctly failed closed: `frozen_events=36`, `no_frozen_frames=false`; remaining 16 QC checks true.
+- Root cause: the short 15-second two-chapter fixture is looped to 180 seconds; static intervals in that repeated visual fixture trigger the freeze detector. This is a synthetic fixture adaptation issue, not evidence of a production film defect.
+- Register-first remediation plan: make the integration fixture's video motion continuously observable across the full 180-second test duration (without weakening freeze detection); retain real freeze detection and fail-closed release. Add a regression assertion that freeze events remain zero. Re-run exact-head CI and inspect output/QC/artifact hashes.
+- Status remains PARTIAL; no final integrated pass, no production approval, no promotion, no merge/deploy/publish.
