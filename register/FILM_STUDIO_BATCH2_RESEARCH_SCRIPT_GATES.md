@@ -100,3 +100,10 @@ Batch 2 is GREEN only when:
 5. Exact-head Actions, test logs, artifact inspection, SHA-256, security evidence and post-merge main verification are recorded.
 
 **Batch 2 status: REGISTERED; implementation pending.**
+
+
+## Pre-outline schema correction — 2026-12-12 (registered before schema change)
+- Batch 1's current chapter schema requires at least one scene. That prevents a legitimate Outline-only revision from passing validation before GATE 1, even though scenes are not created until after outline approval.
+- Batch 2 will amend the canonical chapter schema to allow `scenes: []` during research/outline draft states. Cross-field invariants will require at least one scene in every chapter once script enters `pending_review` or `approved`.
+- This preserves one canonical film.json and does not create a second outline source. The outline PR can contain chapter IDs/titles/goals with empty scene arrays; the script PR fills them.
+- Add positive tests for outline draft with empty scenes and negative tests for script review with empty scenes. This is a compatibility correction, not a relaxation of script acceptance.
