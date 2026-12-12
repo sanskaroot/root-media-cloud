@@ -338,3 +338,9 @@ The user's complete blueprint in this conversation applies **only to this reposi
 - **Batch 1 implementation and hosted technical verification: COMPLETE.**
 - **Batch 1 integration into main: PARTIAL / BLOCKED pending explicit user approval** for the open dependent PR chain (#79 → #80 → #81 → #86, plus #82/#85/#89 and Lottie #78/#88 as separately scoped). No merge performed because approval is not recorded. No PR is marked production-adopted solely from contract tests.
 - Batch 1 is not GREEN until the user-approved merge/integration decision and post-merge verification are complete. The next batch must not silently bypass this dependency gate.
+
+
+## Batch 1 merge-conflict remediation authorization — 2026-12-12
+- PR #79 has exact-head hosted contract runs successful but GitHub merge endpoint returned HTTP 405 "Pull Request has merge conflicts". A compare against current main reports 15 commits ahead / 0 behind and seven changed files; the conflict is isolated to the stale shared register path/branch mergeability state and must not be force-merged.
+- Authorized remediation: create a clean feature branch from current main, re-apply the six additive Production Library implementation files from PR #79 verbatim, and append the already-registered Production Library scope to current REGISTER.md. Create a replacement PR, run hosted Actions on exact head, then merge only after GitHub confirms mergeable and all checks pass. Keep PR #79 open/unmerged as historical source until replacement is merged; do not force push or rewrite history.
+- Once replacement is merged, retarget dependent PR #80 to the replacement branch or main as appropriate, then verify and integrate the remaining dependency chain sequentially. No merge conflict bypass.
