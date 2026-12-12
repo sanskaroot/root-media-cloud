@@ -2768,3 +2768,12 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Final MP4 SHA-256 `a97d0a0f406514c8ea60a2ade05655ef0beb0f21725e2eec0a89ba57a41e8370`; FFprobe 1280×720/30fps/H.264/yuv420p/AAC, A/V delta 21.333ms, zero black-frame events.
 - Artifact `16619201821`, 9 files, ZIP SHA-256 `840d5d532aa443b71c7ed237ff131b7f0d488c7678ab8b7a613fd9324c85f862`; downloaded and independently inspected.
 - **Batch 5 synthetic technical acceptance GREEN; production-film acceptance remains PARTIAL.**
+
+
+## Film Studio v1.0 — Batch 4 visual system register-first (2026-12-12)
+- Detailed register: `register/FILM_STUDIO_BATCH4_VISUAL_SYSTEM.md`.
+- Branch: `feat/film-studio-batch4-visual-system-register-first-20261212`; exact base: `eee123b153eb247264cbbeaaf17d0c939696497c`.
+- Scope: exactly two style packs (`paper-stage`, `scroll-stone`), eight schema-backed scene components, deterministic HTML/SVG, 16-cell contact sheet and visual security tests.
+- Reuse existing eight `schema/scene-types/*.schema.json`, Batch 1 approvals/validator and Batch 5 HyperFrames/FFmpeg renderer; no duplicate schemas or renderer.
+- Synthetic-only vector fixtures; CPU single worker; no external assets, credentials, paid APIs, model downloads, deployment or publishing.
+- **REGISTERED ONLY; implementation pending.**
