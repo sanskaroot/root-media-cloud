@@ -114,3 +114,31 @@ Batch 2 is GREEN only when:
 - New rule: a receipt is valid when its recorded revision is not newer than the current film revision **and** its gate-specific content SHA-256 still matches. Any mutation to the gate's own content must use the revision/invalidation helper, which removes that gate's receipt and all downstream receipts.
 - Invalidation map: research change removes all approvals; outline change removes all; script change retains outline only; stills change retains outline + script; voice/render/mix/QC/publish-pack changes retain all three content approvals.
 - Add tests proving GATE 1 remains valid after script content is added, but is invalidated when outline content changes; GATE 2 remains valid after stills/voice stages only where its script hash is unchanged.
+
+
+## Implementation snapshot — 2026-12-12 (offline hosted verification pending)
+
+**IMPLEMENTED**
+- OpenAlex, Crossref and Wikimedia discovery adapters with fixed HTTPS host allowlist, redirect rejection, timeout, bounded retry, response-size/content-type/JSON checks and no arbitrary URL fetching.
+- Stable source IDs, canonical URL normalization (tracking-only parameters removed; meaningful query retained), DOI/URL dedupe and source provenance.
+- Research runner updates canonical film.json with source candidates and deliberately leaves research PARTIAL until claim extraction/cross-check is complete.
+- Claim audit requires five unique source records, validates reciprocal claim/source links, records cross-check refs, requires two distinct publishers for high-confidence claims and explanatory notes for disputed claims.
+- LLM adapter interface, in-memory manual-import fallback and optional llama.cpp CPU adapter that verifies model SHA-256 and schema-validates structured output. No model weights are downloaded or selected.
+- Outline/script JSON schemas, prompt builders and stage generators. Outline supports chapter-only records with empty scenes before GATE 1; script generation fills the same chapters with allowed scene types and leaves durationSec null.
+- Gate review packet, merge-backed PR metadata verifier and approval receipt recorder. Human identity, exact branch, exact content hash, merge SHA and changed-file allowlist are checked by the helper.
+- Batch 1 schema extension: chapter claimRefs/sourceRefs; empty scenes allowed before script review; script review requires scenes.
+- Gate revision semantics corrected: downstream additions preserve unchanged upstream approvals by content hash; editing a gate's own content invalidates its receipt.
+
+**LIVE PROVIDER SMOKE**
+- Temporary feature-branch-only push trigger was used for one bounded smoke and then removed; workflow restored to manual-only for future live smoke.
+- Run `48932012364` SUCCESS on commit `436a7e599af0b50d25945eb2941c439d6d24583a`.
+- Topic: history of ancient pyramids. OpenAlex returned 3 metadata candidates; Crossref returned 3; Wikimedia returned 3 reference/discovery candidates. All three provider requests completed without credentials.
+- This is connectivity/metadata evidence only; not five-source research acceptance or factual claim validation.
+
+**PENDING**
+- Exact-head PR offline Actions for all Film Studio, research, LLM adapter and gate tests; artifact download/inspection; PR merge and post-merge verification.
+- Real Hindi LLM quality/resource bakeoff. Qwen2.5-0.5B + llama.cpp remains candidate only; no claim of production Hindi narration.
+- Automated GitHub workflow that creates gate PRs and records actual GitHub merge events is not yet wired. The verifier/receipt helper is contract-tested only; until the event integration is proven, GATE 1/2 transport remains PARTIAL.
+- No complete research claims, outline/script generated for a real topic, or end-to-end production film is claimed.
+
+**SECURITY:** CPU-only; no API keys, PATs, paid providers, secrets, arbitrary URL fetch, private production media, model weights in repository/artifacts, GPU, deployment or publishing.
