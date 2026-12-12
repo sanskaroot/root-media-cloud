@@ -59,3 +59,10 @@ Complete the post-chapter finishing line for a bounded 3-minute synthetic Hindi-
 - Commits: validator `bd70538a36efee4a656b74e73f5fb1c9c87ec6a2`; tests `1cfd3f999d4f334bb34739810e920005211b82fa`; workflow `0f0176f4fbba0493c8d7d940774d30f0d976d04d`.
 - **NOT YET IMPLEMENTED/VERIFIED:** actual 180s render, audio mixing, Chromium captions, FFmpeg loudness/true-peak/black/frozen scans, final MP4 and artifact inspection. Do not mark Batch 6 E2E GREEN based on contract tests.
 - Status: PARTIAL pending exact-head hosted contract verification and subsequent render E2E slice.
+
+
+## Hosted test finding and register-first correction (2026-12-12)
+- Run `48982551566`, job `150658559396`, exact head `aae0c9eac40b255fb4d2bf679a074865854f7040`: first 7 tests passed; overlap negative test failed before reaching overlap validation.
+- Root cause confirmed from trace: the test fixture created only two cues, while validator requires at least three. Corrective action is to retain the third fixture cue and shift second cue start from 4s to 2s; validator minimum remains unchanged.
+- No implementation defect is asserted from this test. Rerun must pass all 19 assertions and exact-head hosted CI before contract slice can be marked verified.
+- **Status: PARTIAL; remediation registered before code change.**
