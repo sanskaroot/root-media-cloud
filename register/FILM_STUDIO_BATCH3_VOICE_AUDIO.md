@@ -78,3 +78,17 @@ For each narration line:
 Batch 3 is GREEN only when one TTS engine is legally acceptable for the intended publishing/distribution model, five Hindi samples pass human review, per-line WAV/QC and word timing are verified, and all evidence is registered.
 
 **Batch 3 status: REGISTERED; implementation pending.**
+
+
+## Implementation snapshot — voice contracts (2026-12-12)
+- Added PCM WAV inspection for integer PCM (8/16/24/32-bit), sample rate/channels/duration, peak/clipping and silence ratio; strict QC bounds and SHA-256 receipt.
+- Added word-timing validator. Missing, unordered, overlapping or out-of-bounds timing never becomes complete; audio-only lines remain PARTIAL.
+- Added candidate registry for Piper, Mithi Tiny and eSpeak NG with licensing/alignment caveats; this registry is metadata only and does not imply any engine was executed or selected.
+- Added per-line audio receipt helper with safe line IDs, measured duration and SHA-256.
+- Hosted run 48955042582 SUCCESS on source head bf6e7bc0bccb3b5e2766ca1b6334ee65d1f8ec03; artifact log contains 65/65 repository tests PASS, including 8 new voice tests.
+- Integrated Batch 3 voice tests into the existing Batch 1 PR workflow; run 48955042591 SUCCESS on the same source head; all steps passed, including voice tests and deterministic exports.
+- Voice contract artifact 16608488121, 2,856 bytes; ZIP SHA-256 c18232da7b287b620e6e1e2b7a8dff983b1e13053dd1d72c8497a27595d51087; downloaded and inspected; contains voice-test.log with TAP summary 65/65 pass.
+- Combined contract artifact 16608452242, 33,516 bytes; ZIP SHA-256 4437afff3a8976ccf4e8bb3641d16a420bd3e13c45b527f6e192106a49b50c3a; downloaded and inspected; 32 files including voice sources and tests.
+- NOT DONE: no 15 WAV samples synthesized; no actual engine/model versions or model hashes measured; no human Hindi listening review; no production licensing decision; no verified word-level alignment from real audio. Piper alignments remain experimental; Mithi/eSpeak word timing remains undocumented.
+- Security boundary: CPU-only Node contract tests, no model downloads, no private voice/audio/scripts, no credentials, paid services, GPU, publish or deploy.
+- Status: PARTIAL — voice contracts implemented and hosted-tested; real bakeoff, human review, license clearance and verified timings remain pending.
