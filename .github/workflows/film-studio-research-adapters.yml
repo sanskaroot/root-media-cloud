@@ -1,10 +1,19 @@
-name: Film Studio — Research Adapter Contracts
+name: Film Studio — Research, Outline and Script Contracts
 
 on:
   pull_request:
     paths:
       - "src/research/**"
+      - "src/llm/**"
+      - "src/stages/outline/**"
+      - "src/stages/script/**"
+      - "src/film/**"
+      - "schema/**"
+      - "tests/film-*.test.js"
       - "tests/research-*.test.js"
+      - "tests/llm-*.test.js"
+      - "tests/llama-cpp-adapter.test.js"
+      - "tests/gate-review.test.js"
       - ".github/workflows/film-studio-research-adapters.yml"
       - "register/FILM_STUDIO_BATCH2_RESEARCH_SCRIPT_GATES.md"
       - "REGISTER.md"
@@ -25,21 +34,59 @@ permissions:
   contents: read
 
 concurrency:
-  group: film-studio-research-${{ github.ref }}
+  group: film-studio-batch2-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   contracts:
     if: github.event_name == 'pull_request' || inputs.live_smoke == false
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "22.19.0"
-      - name: Run offline research adapter tests
-        run: node --test tests/research-*.test.js
+      - name: Validate all Film Studio schemas and fixtures
+        run: |
+          node - <<'NODE'
+          const fs=require('node:fs'),path=require('node:path');
+          const files=[];
+          function walk(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name);if(e.isDirectory())walk(p);else if(p.endsWith('.json')&&(p.startsWith('schema')||p.startsWith('films/fixtures')))files.push(p);}}
+          walk('schema');walk('films/fixtures');for(const f of files)JSON.parse(fs.readFileSync(f,'utf8'));
+          console.log('JSON syntax PASS: '+files.length+' files');
+          NODE
+      - name: Validate canonical fixture
+        run: node src/film/validate-film.js films/fixtures/film.valid.json
+      - name: Run Film Studio contract, research, LLM and gate tests
+        run: node --test tests/film-*.test.js tests/research-*.test.js tests/llm-*.test.js tests/llama-cpp-adapter.test.js tests/gate-review.test.js
+      - name: Verify derived exports remain deterministic
+        run: |
+          node src/film/export-derived.js films/fixtures/film.valid.json /tmp/derived-a
+          node src/film/export-derived.js films/fixtures/film.valid.json /tmp/derived-b
+          diff -u /tmp/derived-a/sources.json /tmp/derived-b/sources.json
+          diff -u /tmp/derived-a/outline.md /tmp/derived-b/outline.md
+      - name: Upload Batch 2 contract evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: film-studio-batch2-contract-evidence
+          path: |
+            schema/
+            src/film/
+            src/research/
+            src/llm/
+            src/stages/outline/
+            src/stages/script/
+            tests/film-*.test.js
+            tests/research-*.test.js
+            tests/llm-*.test.js
+            tests/llama-cpp-adapter.test.js
+            tests/gate-review.test.js
+            tests/fixtures/fake-llama-cli.js
+            films/fixtures/
+            /tmp/derived-a/
+          retention-days: 3
 
   live-smoke:
     if: github.event_name == 'workflow_dispatch' && inputs.live_smoke == true
@@ -60,10 +107,11 @@ jobs:
           const {searchWikimedia}=require('./src/research/providers/wikimedia');
           (async()=>{
             const topic=process.env.TOPIC || 'history of ancient pyramids';
-            const at=new Date().toISOString();
+            const at=new Date().toISOString();let total=0;
             for (const [name,fn] of [['openalex',searchOpenAlex],['crossref',searchCrossref],['wikimedia',searchWikimedia]]) {
-              try { const items=await fn(topic,{accessedAt:at,limit:3}); console.log(JSON.stringify({provider:name,count:items.length,sample:items.slice(0,2).map(x=>({id:x.id,title:x.title,url:x.url,sourceKind:x.sourceKind}))})); }
+              try { const items=await fn(topic,{accessedAt:at,limit:3});total+=items.length;console.log(JSON.stringify({provider:name,count:items.length,sample:items.slice(0,2).map(x=>({id:x.id,title:x.title,url:x.url,sourceKind:x.sourceKind}))})); }
               catch(e) { console.log(JSON.stringify({provider:name,error:String(e.message).slice(0,200)})); }
             }
+            if(total===0)throw new Error('No public provider returned any candidate source');
           })().catch(e=>{console.error(e);process.exit(1);});
           NODE
