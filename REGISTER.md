@@ -2334,3 +2334,9 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Compared the fixture against the pinned upstream lottie-web test fixture `test/animations/lights.json` at commit `bede03d25d232826e0c9dca1733d542d8a7754fb`: standard shape layers place geometry inside a `ty:"gr"` group whose `it` array contains shape/style/terminal transform. Our fixture placed `el/rc`, fill and `tr` directly in the layer `shapes` array, omitting the group wrapper.
 - Corrective change: wrap each original shape/fill/transform triplet in one standard Lottie shape group (`ty:"gr", it:[...]`), keep each layer's `ks` position unchanged, and strengthen the validator to reject malformed/unwrapped shape groups. Keep runtime center assertions fail-closed and persist screenshot/diagnostics before assertions.
 - Re-run the same pinned lottie-web 5.13.0 + Playwright 1.52.0 + Chromium hosted render. Inspect the artifact PNG and report observed centers, runtime/fixture SHA and exact run. No reference-SVG substitution, production adoption, merge, publishing or paid services.
+
+
+## Batch 4 validator regression-test correction — registered before fix — 2026-12-12
+- Hosted run `48915080960` confirms the new standard shape-group fixture and validator reached the contract suite, but the suite failed because the pre-existing unsupported-shape test still mutated the old unwrapped layer-level path (`shapes[0]`) instead of the nested group path (`shapes[0].it[0]`). The validator correctly rejected that malformed layer structure first.
+- Correct the test target to mutate the nested shape primitive, add a negative case for a group missing its terminal `tr` transform, and rerun the same hosted workflow. This is a test-fixture correction; runtime geometry remains unverified until the browser render step runs and the artifact is inspected.
+- Preserve fail-closed behavior and all existing scope/security boundaries.
