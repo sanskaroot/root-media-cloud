@@ -75,3 +75,15 @@ Documentation/schema/CPU-only validation only. No TTS model downloads, image gen
 - This validator will be named and documented as a bounded Film Studio schema-profile validator, **not** as a complete JSON Schema implementation. Unsupported schema keywords fail closed. The schemas remain standards-shaped JSON Schema and can later be validated by Ajv or another full implementation when a pinned dependency/lockfile is introduced.
 - No runtime network fetch, npm install, external package, or unpinned dependency is introduced in Batch 1.
 - This is a scope adaptation, not a weakening: test fixtures cover every keyword used by our schemas, unsupported keywords reject, and invariant tests remain separate.
+
+
+## Implementation status — 2026-12-12 (hosted verification pending)
+**IMPLEMENTED:** canonical film schema; eight scene props schemas; bounded dependency-free schema validator; scene-type registry; cross-document source/quote/scene/stills/voice/QC invariants; stage state machine; revision/hash-bound approval receipts; deterministic sources.json and outline.md exporters; valid Hindi fixture; Node built-in test suites; Batch 1 Actions workflow and usage README.
+
+**REUSED:** existing repository source/asset/shot/QC contracts were referenced and mapped in the architecture; no old production contract was deleted or rewritten.
+
+**JSON SYNTAX TEST EVIDENCE:** all nine new JSON documents fetched from the feature branch and parsed successfully: film schema, eight scene schemas and canonical fixture. This is syntax evidence only, not yet runtime test evidence.
+
+**PENDING:** exact-head GitHub Actions execution, all Node tests, validator CLI, deterministic export diff, artifact download/inspection, PR mergeability and post-merge main verification.
+
+**Security boundary:** Node 22 CPU-only, no external packages, no network calls in runtime validator, no secrets, TTS/model downloads, media render, private assets, paid services, deployment or publishing.
