@@ -2307,3 +2307,10 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Acceptance: exact-head PR Actions; deterministic component tests; Hindi font license/file validation; HyperFrames render; ffprobe/QC; visible-motion/black-frame checks; artifact download/inspection; MP4 SHA-256; ahead-only compare and mergeability.
 - Boundary: synthetic content only, one GitHub-hosted worker, no secrets/paid APIs/TTS/private audio/publishing/deployment, no changes outside this repository.
 - Prior source evidence on old branch: Actions run `48820848599` PASS, QC 8/8, 10s 1280x720 24fps H.264/yuv420p; this is historical source evidence and must be rerun on clean head before integration.
+
+
+## GSAP Batch 3 — visual review correction registered before implementation — 2026-12-12
+- Exact-head PR render run `48918844292` succeeded: 10s, 1280x720, 24fps, H.264/yuv420p, visible-motion true, no black-frame events, artifact `16592433277`.
+- Downloaded artifact and visually inspected frames 1, 5 and 9. Hindi font/matras are legible, but frame 9 shows the closing Latin label `SANSKAROOT • CLOUD` clipped at the right edge because its SVG text begins at x=920 with no end anchor.
+- Correction: right-anchor the closing label within the 1280px canvas (x=1235, text-anchor=end) while preserving its baseline, font size, motion timing and overall composition.
+- Acceptance: rerun exact-head PR workflow, inspect new artifact frame 9 for full text and safe right margin, confirm QC/MP4 SHA and artifact archive SHA. No merge until the corrected frame passes.
