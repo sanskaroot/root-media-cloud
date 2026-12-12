@@ -2682,3 +2682,5 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Validated manifest → HyperFrames 0.10.18 → FFmpeg final mux → ffprobe/QC → frames/artifact. Output 15.0s, 1280×720, H.264/yuv420p, **24fps**, AAC; A/V durations aligned; visible motion PASS; zero black frames; 9/9 QC PASS.
 - MP4 SHA-256 `1cdae9e062487236f60aae598c8dabd99795293876be36abc4187c12e38e76a6`; artifact `16580414616`, ZIP SHA-256 `47f34d1fa1155f18a9485fcf79f7f694fe099e1e4b38cc9af0f1f2db81ed4883`.
 - This is a synthetic technical render, not a finished film. Still missing 30fps target, real Hindi voice, captions, 60–180s approval-gated real lesson and human production A/V acceptance. Detailed register records next work **before implementation**. PR #87 remains open/unmerged; no publishing/deploy.
+
+- Batch 2 fresh preflight run `48962894244` SUCCESS: whisper.cpp `1.9.6-dev` CPU CLI built, Hindi/JSON/word-timing flags PASS, timestamp parser **10/10 PASS**; artifact `16612017920`, ZIP SHA-256 `13d154562ff745ed61a0f06e56636e8969228abb66d5cc7cebefbb910d35d875`. No model weights or real Hindi audio inference; Batch 2 remains PARTIAL.
