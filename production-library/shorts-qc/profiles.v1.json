@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "profiles": [
+    {
+      "id": "landscape-16x9",
+      "width": 1280,
+      "height": 720,
+      "aspect_ratio": "16:9",
+      "safe_area": {
+        "left": 64,
+        "right": 64,
+        "top": 36,
+        "bottom": 36
+      }
+    },
+    {
+      "id": "portrait-9x16",
+      "width": 720,
+      "height": 1280,
+      "aspect_ratio": "9:16",
+      "safe_area": {
+        "left": 36,
+        "right": 36,
+        "top": 96,
+        "bottom": 160
+      }
+    },
+    {
+      "id": "square-1x1",
+      "width": 1080,
+      "height": 1080,
+      "aspect_ratio": "1:1",
+      "safe_area": {
+        "left": 54,
+        "right": 54,
+        "top": 54,
+        "bottom": 54
+      }
+    }
+  ]
+}
