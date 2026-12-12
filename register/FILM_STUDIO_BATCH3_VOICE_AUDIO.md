@@ -156,3 +156,25 @@ Batch 3 is GREEN only when one TTS engine is legally acceptable for the intended
 - Built pinned whisper.cpp `1.9.6-dev` CPU CLI; Hindi/JSON/word-timing flags PASS. Deterministic timestamp parser tests **10/10 PASS**.
 - Artifact `16612017920`, 2,223 bytes; ZIP SHA-256 `13d154562ff745ed61a0f06e56636e8969228abb66d5cc7cebefbb910d35d875`.
 - This is a fresh CPU build + parser preflight only; no Hindi model weights, real Hindi WAV inference, accuracy measurement, or real-audio word alignment. Batch 2 remains PARTIAL.
+
+
+## Next execution slice — no-download CPU runtime preflight (2026-12-12)
+
+### Register-first decision
+The full 15-WAV / three-engine bakeoff is **not** authorized to fetch model weights or add paid/cloud inference. This repository is public; no private narration, production audio, voice samples or scripts may be uploaded. The earlier registry mentions Mithi Tiny while the current adapter is `mithi-v1-flash`; this identity mismatch must be resolved against a pinned official model card/revision before any model is obtained or executed. Piper voice terms also require distribution-model legal review before commercial production selection.
+
+### Scope of this slice
+1. Inspect the current CI runner for preinstalled `espeak-ng`, `piper`, and Python runtime; do not download model weights or install a TTS model.
+2. If eSpeak NG is already present, synthesize only five synthetic Hindi test lines with one worker, run WAV QC and SHA-256, and upload a short-retention artifact containing only synthetic WAVs/report.
+3. If an executable or model is absent, record an explicit SKIPPED/BLOCKED result; never substitute silence, a tone or fixture WAV and call it TTS.
+4. Verify exact engine version, locale/voice availability, output format, duration, silence/clipping and artifact hashes. No production voice selection from this preflight.
+5. Add a machine-readable report and test the no-download/fail-closed behavior. No apt/pip/npm install, model download, credential, paid service, GPU, user-device install, merge, deployment or publishing.
+
+### Acceptance and honest status
+- A real eSpeak sample set may establish only a baseline for that engine, not the three-engine bakeoff.
+- Piper/Mithi remain NOT RUN unless their exact model files are already present in an explicitly approved private runner/storage environment and SHA-verified; this public workflow must not fetch them.
+- Human native-Hindi listening and legal review remain mandatory. No voice becomes production-selected here.
+- Overall Batch 3 remains PARTIAL until all acceptance criteria in Section 8 are met.
+
+### Safety boundary
+One CPU worker; synthetic text only; no downloads or installations; no public production audio; no merge/deploy/publish. Keep raw samples short-retention and never delete finished videos.
