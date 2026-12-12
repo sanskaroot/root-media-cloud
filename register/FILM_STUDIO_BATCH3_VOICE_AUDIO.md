@@ -115,3 +115,12 @@ Batch 3 is GREEN only when one TTS engine is legally acceptable for the intended
 - Batch 2 contract artifact `16609173678`, 49,945 bytes; ZIP SHA-256 `10ff80e9fbe110560254e04f893f8f7a4d3c4045423912067b1682fdfe399e83`. Its `live-smoke` job was SKIPPED; do not count as live provider smoke evidence.
 - Security boundary: synthetic fixture/contracts only; no model weights, real voice audio, private script/media, credentials, paid services, GPU, deployment or publishing.
 - This proves the approval-stability regression and contract suite only. Batch 3 remains PARTIAL until actual three-engine Hindi audio bakeoff, legal review, human listening and real-audio word timing are accepted.
+
+
+## Clean-mainline reapplication — Batch 3 voice core (2026-12-12)
+- Register-first scope: reapply the voice-core implementation from superseded/diverged PR #118 onto current clean mainline after the independently verified GATE-2 stability fix in PR #123.
+- Source PR #118 is 44 commits ahead and 4 commits behind main, so it is NOT safe to merge as-is. Do not merge it; preserve its implementation as source material only.
+- Reapply only Batch 3 voice files: canonical voice schema/invariants, private-output voice runner, adapter interface and CPU candidates, WAV QC, timing mapper, hash helper, tests and voice workflow. Keep the current mainline approval-receipt implementation and existing film state machine intact.
+- Verification: exact-head Actions for the GATE-2 fix on PR #123 passed at source head `84e243c29c6cc1820f574a6f6c9a4bbd867ef9bd` (66/66 voice tests); evidence-refresh head `55aa5a81e72ed6df1a5a90e68ed5f64b9a482940` also passed Batch 1, Batch 3 voice and Research/Outline/Script workflows. Voice artifact SHA-256: `08ed91f51e5e961810c2b2a7927af176b72b7222c78aabba196ae3de31580d4d`.
+- Safety: no merge, no model downloads, no real voice media, no paid APIs, no secrets, no GPU, no publishing/deployment. Keep Batch 3 PARTIAL until real bakeoff, license review, human Hindi listening and verified real-audio word timings.
+- **Status: REGISTERED BEFORE REAPPLICATION — implementation and clean-head CI pending.**
