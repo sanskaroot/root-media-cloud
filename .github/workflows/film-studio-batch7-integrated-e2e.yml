@@ -83,7 +83,15 @@ jobs:
           cp motion-graphics/gsap-components-batch3/fonts/OFL.txt motion-graphics/batch6-caption-composition/capture/assets/fonts/OFL.txt
       - name: Finish ordered chapter film with Batch 6 audio and QC contracts
         run: |
-          ffmpeg -hide_banner -loglevel error -y -stream_loop -1 -i /tmp/batch7/final-film.mp4 -t 180 -an -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -r 30 batch6-e2e-output/hyperframes-video.mp4
+          node - <<'NODE'
+          const fs=require('node:fs');
+          const m=JSON.parse(fs.readFileSync('batch6-e2e-output/caption-manifest.json','utf8'));
+          const ts=s=>{const cs=Math.round(s*100),h=Math.floor(cs/360000),mi=Math.floor((cs%360000)/6000),se=Math.floor((cs%6000)/100),cc=cs%100;return h+':'+String(mi).padStart(2,'0')+':'+String(se).padStart(2,'0')+'.'+String(cc).padStart(2,'0')};
+          const esc=s=>s.replace(/\\\\/g,'\\\\\\\\').replace(/{/g,'\\\\{').replace(/}/g,'\\\\}').replace(/\\n/g,' ');
+          const header='[Script Info]\\nScriptType: v4.00+\\nPlayResX: 1280\\nPlayResY: 720\\n[V4+ Styles]\\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\\nStyle: Default,Noto Sans Devanagari,38,&H00FFFFFF,&H000000FF,&H0016140E,&HAA16140E,1,0,0,0,100,100,0,0,1,2,1,2,100,100,110,1\\n[Events]\\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\\n';
+          fs.writeFileSync('batch6-e2e-output/captions.ass',header+m.cues.map(q=>'Dialogue: 0,'+ts(q.start_seconds)+','+ts(q.end_seconds)+',Default,,0,0,0,,'+esc(q.text)).join('\\n')+'\\n');
+          NODE
+          ffmpeg -hide_banner -loglevel error -y -stream_loop -1 -i /tmp/batch7/final-film.mp4 -t 180 -an -vf "subtitles=batch6-e2e-output/captions.ass:fontsdir=motion-graphics/batch6-caption-composition/capture/assets/fonts" -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -r 30 batch6-e2e-output/hyperframes-video.mp4
           ffmpeg -hide_banner -loglevel error -y \
             -i batch6-e2e-output/narration-proxy.wav \
             -i batch6-e2e-output/music-proxy.wav \
