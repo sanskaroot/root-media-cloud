@@ -2347,3 +2347,11 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Historical PR #83 hosted run 48819414214 SUCCESS; 16/16 contracts, exact fixture checksum, artifact 16538643366. New exact-head Actions/artifact inspection required.
 - Security: synthetic local fixture only, CPU hosted runner, contents:read, no secrets, paid APIs, private media/fonts/audio, TTS/ASR, rendering, publishing/deployment, RME/Worker or BullRoot.
 - Acceptance: exact-head Actions + artifact SHA inspection, ahead-only compare, mergeability and post-merge main verification.
+
+## Batch 3 — Character & Background Systems v1 clean-mainline refresh — 2026-12-12
+- Historical PR #84 is stacked on Asset Registry PR #83 and is not merged. Asset Registry v1 is now integrated on main at a419f27a0e9909c185bc521f1851010ccd7b9c0e; reapply Character/Background files onto this dependency-complete mainline.
+- New branch: feat/character-background-clean-mainline-20261212. Register-first. Character and Background v1 manifests resolve asset IDs/roles against the merged Asset Registry; rejected assets blocked, pending rights not promoted.
+- Scope: Character manifest schema/validator and Background manifest schema/validator; two original synthetic SVG fixtures with exact SHA-256; 10 character + 12 background tests.
+- Historical PR #84 hosted run 48820162939 SUCCESS; Character 10/10 and Background 12/12; artifact 16542350095 SHA-256 8d7dbe50e9624aa71b861353b296260134931bade67f913c4848d2debc09edf6. New exact-head Actions/artifact inspection required.
+- Rights boundary: synthetic fixture rights remain pending; no production character art/background is approved. No image generation, third-party art, animation, audio/TTS/ASR, captions, rendering, publishing/deployment, paid APIs, secrets, ROOT Media Engine/Worker or BullRoot.
+- Acceptance: exact-head Actions success, artifact and fixture checksum inspection, ahead-only compare, mergeability and post-merge main verification.
