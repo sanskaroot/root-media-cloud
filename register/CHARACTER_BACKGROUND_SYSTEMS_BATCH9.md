@@ -1,8 +1,8 @@
 # Batch 9 — Character and Background Systems v1
 
-**Status:** Clean-mainline refresh; implementation reapplied after Asset Registry v1 merge. New exact-head verification pending.  
+**Status:** Clean-mainline refresh; validators and contract tests re-applied.  
 **Repository:** sanskaroot/root-media-cloud  
-**Base:** Asset Registry v1 merged main a419f27a0e9909c185bc521f1851010ccd7b9c0e.
+**Base:** Asset Registry merged main a419f27a0e9909c185bc521f1851010ccd7b9c0e.
 
 ## Goal
 Create typed Character and Background records that reference existing Asset Library IDs. These are reusable production metadata contracts, not art-generation or animation engines.
