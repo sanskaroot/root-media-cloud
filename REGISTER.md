@@ -2411,3 +2411,57 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Jungle Friends 20s: render workflow exists but current PR checks ran preflight only; configured audio is synthetic ambience rather than approved Hindi narration; no final MP4 artifact or human A/V acceptance.
 
 **RELEASE BLOCKERS:** supply/restore rights-cleared narration assets for both distinct pilots; run actual renders; inspect final MP4/ffprobe/QC and SHA-256; record explicit human A/V acceptance. Do not mark the six-Blueprint program complete until these gates and remaining Batch 2 real Hindi ASR/audio QC are closed.
+
+
+---
+
+# FINAL CODING FOUNDATION HANDOFF — 2026-12-12
+
+**Scope:** Six-Blueprint coding foundation in `sanskaroot/root-media-cloud`. This entry supersedes older interim entries that still say implementation/hosted verification is pending where later merged evidence below proves otherwise. Historical entries are retained as audit history.
+
+## Final implementation / integration register
+
+| Area | Final code status | Verified evidence / limitation |
+|---|---|---|
+| Batch 1 — Core engines and schema | INTEGRATED | FFmpeg refresh PR #89; Script Schema v1; Production Library contracts PR #91; Story Engine PR #92; Storyboard Engine PR #93; Typography Engine PR #96; GSAP Hindi/font-motion fix PR #94; Lottie shape-only pilot PR #97. Each merged; hosted test evidence recorded in this register. Typography remains metadata/contracts, not a full shaping/render acceptance. Lottie evidence is shape-only, not broad compatibility. |
+| Batch 2 — Hindi speech/audio/timing | PARTIAL / DEFERRED | whisper.cpp CPU adapter and word-timing contracts PR #103 merged; exact-head run #48924526319 SUCCESS, 10 deterministic timestamp tests; artifact #16595450729, SHA-256 `78e3b91a8ea524f74650fa17b8d4408de4b4554c9098a635d4a08e2685bc08bd`, downloaded/inspected. CPU preflight only; no model weights or real Hindi audio inference. User explicitly deferred real Hindi SR/ASR review to a later project. |
+| Batch 3 — Assets, rights, characters/backgrounds | INTEGRATED (contract layer) | Asset Registry PR #98 merged; 16 deterministic tests, fixture SHA, traversal rejection, provenance/licensing/attribution and fail-closed rights checks; artifact #16592543817 inspected. Character/Background contracts and hosted verification are recorded in the earlier #102 evidence; the later reconciliation PR #107 merged at `78e0fbde1088627d501b2f77f132b1f2de33b077`. Synthetic fixtures only; pending rights are not commercial approval and no production art/animation is certified. |
+| Batch 4 — Educational storytelling / visual editing | INTEGRATED (contract layer) | Visual Editing PR #104 merged; exact-head run #48925714063 SUCCESS, 11/11 tests; artifact #16595711462, SHA-256 `84aacd2940a98f76a432dffd47e09cf5075d6951ffc616effa3a7a582963dbb1`. Shot traceability, transitions, lower thirds, PIP, B-roll and diagram/Manim specifications are contracts; not proof of every feature in a complete production render. |
+| Batch 5 — Shorts, QC, resumability | INTEGRATED (contract layer) | PR #105 merged; exact-head run #48926810058 SUCCESS, 12 tests; artifact #16595354590, SHA-256 `7f3f1778fd7add56bf7bdb66ab6644f4fcc2ec28ff041d2c210301d73b2060aa7`. 16:9/9:16/1:1 profiles, safe-area/source traceability, checkpoints, recovery/idempotence and immutable accepted-output rules. |
+| Batch 6 — Full integration and two pilots | INTEGRATED release-gate framework; PILOTS NOT ACCEPTED | PR #106 merged; exact-head run #48927272316 SUCCESS, 16/16 tests; artifact #16596203578, SHA-256 `bab1b4fb8b56f76fb3adaeb6f22a7ece1f652d6f0e473ed3ca4d048deeba1af8`, inspected. Two real production MP4s, approved narration, final media inspection and human acceptance remain future project execution gates. |
+
+## Additional merged implementation evidence
+- PR #89 FFmpeg refresh: merge SHA `57170e5fbc11b387a56e30542dfedcb18683e107`; run #48916698698 SUCCESS; synthetic 10.6s MP4 1280x720/24fps H.264/yuv420p, 9/9 QC; artifact #16591625250.
+- PR #91 Production Library contracts: merge SHA `c1f0b9902ce3dea75508e0365c6b7c677e2c3826`; run #48917915143 SUCCESS, 13/13; artifact #16592455879.
+- PR #92 Story Engine: merge SHA `cc2470925c4333d49b0ac18ba438d0cf2cb8d0d8`; run #48918088696 SUCCESS; artifact #16592026533.
+- PR #93 Storyboard Engine: merge SHA `1bd76882a92635abdb4da45272bb81c3ecbf5ec9`; run #48918575797 SUCCESS; artifact #16592570556.
+- PR #94 GSAP Hindi/font-motion correction: merge SHA `52fa7f4d1e7669b20a56e560ffc0dd954e8ff125`; run #48919455544 SUCCESS; 8/8 QC, zero black-frame events; artifact #16592782230.
+- PR #96 Typography Engine: merge SHA `cc194e8c1bb414e55357124f3f56119d2e5750f7`; run #48920017106 SUCCESS, 16/16; artifact #16592183796, SHA-256 `49d3ea8cb92cc9c57ac4f7d0dc55890bc91e3044af5becf613ac08983dc5579e`.
+- PR #97 Lottie shape-only runtime: merge SHA `4b37ce355b7f8a170da4c0ba29f97e9b0c424477`; run #48920289029 SUCCESS, 12/12 and Chromium SVG render PASS; artifact #16591999433, SHA-256 `d93a96e11f1c26811a019375afbd2edaa75552eda6e7bf47adcd97e95082b42c`.
+- PR #98 Asset Registry: merge SHA `a419f27a0e9909c185bc5211851010ccd7b9c0e`; run #48920502976 SUCCESS, 16 deterministic tests; artifact #16592543817 inspected.
+- PR #103 whisper.cpp adapter: merge SHA `90f1415624debcd0c0759723fc6ef973a77a584a`; run #48924526319 SUCCESS; 10 deterministic timestamp tests; artifact #16595450729 inspected.
+- PR #104 Visual Editing: merge SHA `8ab8c497ae4c9f1d8880dae56538e01b6afa2d8a`; exact-head #e1d39d20414c550d9a27f4973150d5cff26c5dd7; run #48925714063 SUCCESS, 11/11; artifact #16595711462 inspected.
+- PR #105 Shorts/QC/Recovery: merge SHA `183938e7096cc0e07ed39b74665c88b2115c1fe3`; exact-head #f58e81d2076800b0fb409fc167f7231016d6a282; run #48926810058 SUCCESS, 12 tests; artifact #16595354590 inspected.
+- PR #106 Pilot Integration/Release Gates: merge SHA `0708ae4859624bb07bdeab390ceba98f42aef2e0`; exact-head #00fecc6b033b1c74c2eeed1e8416396cf454eb64; run #48927272316 SUCCESS, 16/16; artifact #16596203578 inspected.
+- PR #107 Character/Background mainline reconciliation: merged SHA `78e0fbde1088627d501b2f77f132b1f2de33b077`; hosted run #48929036774 SUCCESS (asset-registry job and conditional contract checks). Historical PR #101 is CLOSED / NOT MERGED as superseded. PR #107 is a small reconciliation commit (2 additions / 3 deletions); do not misrepresent it as a fresh 22-test implementation run. Earlier PR #102 is the detailed 10+12 test evidence for Character/Background validators.
+
+## Final coding handoff decision
+- **Coding foundation:** READY FOR NEXT PROJECT IMPLEMENTATION. No further broad coding expansion is scheduled before a real project brief. Fix any concrete integration defects discovered during actual project execution.
+- **Not production-certified:** two distinct production pilots have not yet been rendered and accepted; synthetic contract tests do not replace real media verification.
+- **Deferred by user:** real Hindi SR/ASR/audio review will be performed during a later project; no model weights downloaded and no real Hindi inference claimed.
+- **Rights:** synthetic fixture tests do not approve production art, fonts, music, voice or third-party assets. Resolve provenance and commercial rights per actual project.
+- **Release gates for the next project:** use actual approved inputs; run the full script/story/storyboard/assets/audio/visual/FFmpeg/QC path; inspect MP4 with ffprobe and visual/audio review; record SHA-256 and human acceptance. Do not auto-publish.
+- **Architecture:** FFmpeg remains final encoder; CPU-first/free-first; one worker/concurrency by default; no paid API, new credentials, GPU-heavy workload, deployment or publishing without explicit approval.
+- **Scope isolation:** this work touched only `sanskaroot/root-media-cloud`; no local laptop, `root-media-engine`, BullRoot, trading, broker, EXZA/Desktop Alsalibi or other repository changes.
+
+## Security & execution-boundary evidence
+- Contract and hosted verification used GitHub-hosted CPU runners and restricted repository permissions as recorded in each batch.
+- No paid APIs/services, new secrets/credentials, private production media, live publishing, deployment, broker/trading systems or local-device modifications were introduced.
+- Accepted finished user videos were not deleted or overwritten.
+
+## Final status
+**CODING FOUNDATION: READY.**  
+**REAL PROJECT / TWO-PILOT PRODUCTION ACCEPTANCE: PENDING FUTURE EXECUTION.**  
+**Hindi SR/ASR: DEFERRED TO USER'S NEXT PROJECT REVIEW.**
+
+**Final mainline at time of register update:** `78e0fbde1088627d501b2f77f132b1f2de33b077`.
