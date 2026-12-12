@@ -1,44 +1,32 @@
 # Film Studio v1.0 — Batch 4 Visual System and Style Packs
 
-**Status:** REGISTERED — implementation not started.
+**Status:** IMPLEMENTED — automated verification GREEN; human visual review still required.
 **Feature branch:** `feat/film-studio-batch4-visual-system-register-first-20261212`
-**Exact base:** `eee123b153eb247264cbbeaaf17d0c939696497c` (Batch 5 execution branch head).
+**Base:** `eee123b153eb247264cbbeaaf17d0c939696497c`.
 
-## Objective
-Implement the two locked Film Studio visual styles and eight locked scene components as deterministic, reusable HTML/SVG renderers. Generate a reviewable 16-cell contact sheet (2 styles × 8 scene types) and prove every component accepts only its matching schema props.
+## Delivered
+- Exactly two style packs: `paper-stage` and `scroll-stone`.
+- Exactly eight scene renderers: `title-card`, `narration-still`, `map-pan`, `timeline`, `quote-card`, `stat-counter`, `compare-split`, `outro-card`.
+- Existing canonical `schema/scene-types/*.schema.json` files reused; strict props validation, unknown-key rejection, HTML escaping and reduced-motion handling.
+- Synthetic Hindi fixture props, 16 deterministic HTML scene compositions, and an HTML contact sheet (2 styles × 8 scenes).
+- Node contract tests and hosted CPU CI workflow.
 
-## Locked scope
-- Styles: exactly `paper-stage` and `scroll-stone`; no third style.
-- Scene types: exactly `title-card`, `narration-still`, `map-pan`, `timeline`, `quote-card`, `stat-counter`, `compare-split`, `outro-card`.
-- Canvas: 1280×720, 30fps, Hindi-first, Devanagari-safe typography.
-- One canonical props schema per scene type already exists under `schema/scene-types/`; reuse and validate those schemas rather than creating duplicates.
-- Reuse Batch 1 canonical `film.json`, approval receipts and the existing Batch 5 HyperFrames/FFmpeg renderer; this batch does not add a final renderer.
+## Test evidence
+- GitHub Actions run `48980160041`, job `150650878324`: SUCCESS.
+- Tests: exact two-style/eight-scene inventories; all 16 combinations render; 1280×720 and Hindi document checks; deterministic output; unsupported styles/types and unknown props rejected; malformed map coordinates rejected; HTML injection escaped.
+- Artifact `film-studio-batch4-visual-contact-sheet`, id `16619402244`, 19 files, 37,762 bytes; downloaded and inspected. Manifest confirms 2 styles, 8 types, 16 tiles, 1280×720, 30fps.
+- Artifact SHA-256: `38f6da56b09585accba4238b8c3200589d9d4f4d5a78ee35f693a874e07d198e`. All 18 manifest-listed HTML/JSON hashes verified against `SHA256SUMS`.
+- Contact sheet is HTML, not a raster PNG; browser-based human review remains outstanding.
 
-## Implementation plan
-1. Register the two style token packs (palette, surface, border, typography, spacing and motion defaults).
-2. Implement eight scene components with safe text escaping, bounded props, reduced-motion fallback and deterministic HTML/SVG output.
-3. Validate scene props against the existing eight schema files; reject unknown style/type/props and missing required assets/source references.
-4. Generate a contact-sheet SVG and PNG with all 16 style/type combinations, plus individual HTML/SVG fixture renders.
-5. Add visual contract tests for exact style/type inventories, deterministic output, Hindi glyph/text preservation, HTML injection rejection, required props, style token separation and dimensions.
-6. Run hosted CPU CI and inspect the contact-sheet artifact and hashes. No production stills or third-party assets are used.
+## Boundaries and exclusions
+- Synthetic text and original CSS/SVG only; no external images, fonts, maps, logos or copyrighted material.
+- CPU-only single job; no paid APIs, credentials, model downloads, GPU, deployment or publishing.
+- No production media modified or deleted.
+- Draft PR only; no merge to main. Human GATE 3 approval and real stills/rights remain separate.
 
-## Acceptance
-- Exactly two style packs and eight scene components, with complete 2×8 coverage.
-- Each scene validates against its existing schema; unsupported/malformed props fail closed.
-- Contact sheet includes all 16 combinations at the expected 16:9 canvas; Devanagari text is readable in rendered samples.
-- Deterministic output hashes, escaped untrusted text and no external image/font/network dependencies.
-- Exact-head Actions success and artifact download/inspection with SHA-256.
-- This is a visual-system fixture acceptance only; real stills, rights and human GATE 3 approval remain separate.
+## Reuse
+- Existing eight scene schemas and Batch 1 validator/approval contracts.
+- Batch 5 HyperFrames/GSAP/FFmpeg remains the downstream final renderer; this batch does not create a competing final renderer.
+- Existing renderer-neutral `production-library/visual-editing` contracts remain intact.
 
-## Security and execution boundaries
-- Synthetic text and original vector geometry only; no external images, fonts, maps, logos or copyrighted material.
-- CPU-only, one worker, no model downloads, GPU, paid APIs, new credentials, deployment, publishing or local device changes.
-- No accepted video or existing production asset is modified/deleted.
-- No merge to main; draft feature PR only.
-
-## Reuse / integration
-- Reuse `schema/scene-types/*.schema.json`, Batch 1 validator/state machine/approval receipts, Typography Engine and Character/Background asset provenance contracts.
-- Reuse Batch 5 HyperFrames/GSAP/FFmpeg path as the downstream render owner; this batch produces scene compositions and visual fixture evidence.
-- Existing `production-library/visual-editing` is a separate renderer-neutral shot contract and remains intact; adapt its source/rights validation where useful.
-
-**BATCH 4 STATUS: REGISTERED ONLY.** No implementation or visual acceptance is claimed yet.
+**BATCH 4: IMPLEMENTED / AUTOMATED CI GREEN / HUMAN VISUAL REVIEW PENDING.**
