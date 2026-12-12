@@ -92,3 +92,25 @@ The existing scripts/render_shaurya_bhawan_pilot.py creates eight largely static
 
 ### Status
 REGISTERED FIRST — cinematic motion upgrade scope committed before implementation. Production remains PARTIAL until actual motion render, QC, artifact inspection and human review are evidenced.
+
+
+## Implementation and first cloud test evidence — 2026-12-12
+### Implemented
+- Added motion-film/DESIGN.md (dark premium editorial identity: midnight ink, ivory, antique gold, vermilion accent; Devanagari serif + mono data labels).
+- Added motion-film/package.json (GSAP 3.14.2; HyperFrames CLI).
+- Added motion-film/build.py: reads local Whisper transcript timestamps, derives narrative beat anchors from spoken Hindi keywords, builds animated scenes and timed caption groups, writes storyboard.json and index.html.
+- Upgraded .github/workflows/shaurya-bhawan-voice-pilot.yml to use Node 22, FFmpeg/FFprobe, separate audio processing, HyperFrames/GSAP, local Whisper Hindi transcription, lint/validate/inspect, 1080p/30fps high-quality render, technical QC and 7-day artifact.
+- Visual system: original vector map journey, Delhi Cantonment locator, South Block timeline, conceptual isometric building with East/West wings and central circular/Ashoka-Chakra motif, 40-acre/8-storey/approx. 5,500-person counters, green-building callouts, directorate network, and patriotic close. Scene transitions and finite scene-specific ambient motion; no still-image slideshow.
+- Blender intentionally not used in this first design: the required story is better served by a 2D conceptual/isometric illustration and the runner stays free/fast.
+
+### Hosted evidence
+- Run 49007867649 — FAILED before transcription/render. Source Release asset downloaded successfully; expected size and SHA-256 matched. FFprobe source duration 268.458667 seconds, AAC, 48kHz, stereo. Separate processed WAV was created successfully.
+- Failure cause: HyperFrames info was invoked before the dynamic index.html existed; CLI correctly reported no composition. This was a workflow ordering issue, not an audio, checksum, or rendering failure.
+- Diagnostic artifact 16630724262: 52,825,213 bytes; archive SHA-256 6c94925bf9edbf8235a41f639de613ba12e920a9e065af4c4b5e58e0cb212280. Contains source and processed audio/evidence only; no video was rendered.
+- Remediation moved CLI metadata/doctor checks after composition build, disabled telemetry, preserved transcript outputs, and removed setup-node cache dependency on a missing lockfile.
+- Retry run 49008007404 queued/pending at the time of this update. No successful render/QC/artifact claim yet.
+
+### Security and status
+- Original Release MP3 remains unchanged; processing only writes a separate WAV.
+- No secrets, paid services, TTS, publishing, deployment, destructive action or main-branch write.
+- **STATUS: PARTIAL — implementation present; hosted retry, full render, QC and artifact inspection pending.**
