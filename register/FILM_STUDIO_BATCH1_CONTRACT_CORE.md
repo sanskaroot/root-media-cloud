@@ -87,3 +87,37 @@ Documentation/schema/CPU-only validation only. No TTS model downloads, image gen
 **PENDING:** exact-head GitHub Actions execution, all Node tests, validator CLI, deterministic export diff, artifact download/inspection, PR mergeability and post-merge main verification.
 
 **Security boundary:** Node 22 CPU-only, no external packages, no network calls in runtime validator, no secrets, TTS/model downloads, media render, private assets, paid services, deployment or publishing.
+
+
+## Final Batch 1 closure — 2026-12-12
+
+**IMPLEMENTED / INTEGRATED**
+- Canonical Film Studio v1 film.schema.json and eight scene-type props schemas.
+- Bounded dependency-free schema-profile validator; unsupported keywords fail closed and it is explicitly not a full general-purpose JSON Schema engine.
+- Cross-document invariants for source/claim references, 15-word quote limit, unique/ordered chapter and scene IDs, voice/audio line and word timing, exact one-still coverage and rights/review state, approval receipts, chapter render input hashes/stale receipts, and QC-gated publish readiness.
+- Three revision/hash-bound approval receipts and stage state machine; deterministic sources.json and outline.md projections.
+- Chapter input hash helper; changes to chapter/voice/still inputs invalidate a prior completed chunk.
+- Valid Hindi fixture exercises all eight scene types; Node built-in test suites; Batch 1 GitHub Actions workflow and CLI README.
+
+**REUSED**
+- Existing Story Engine, Storyboard Engine, Asset Registry, Visual Editing, Typography, QC and word-timing contracts remain in place; Batch 1 does not fork or delete them. Their runtime adapters are future batches.
+
+**TEST EVIDENCE**
+- PR #112 merged; merge SHA: `78fbd63139c6b867a76a91e8397848062da75f56`.
+- Exact final PR-head SHA: `b08d3754f33f4f5b28f0b2c59543216d1eca763a`.
+- Hosted Actions run `48930562614`: SUCCESS; Node 22.19.0; JSON syntax, canonical fixture validator, deterministic Node tests and export diff all PASS.
+- Test summary: **25/25 PASS, 0 FAIL**.
+- Artifact `16597678416`, 23,852 bytes; SHA-256 `edbdcc4c47d8d056c91480a816ceaeef25fb068ed372c4a55e81045d34dca781`; downloaded and inspected: 24 files, all JSON parse, valid fixture contains eight scenes covering all eight allowed types; all expected implementation/test files present.
+- Post-merge main verified at `78fbd63139c6b867a76a91e8397848062da75f56`; schema, validator, chapter receipt helper, tests, workflow and register files present.
+- Compare before merge: ahead-only (35 commits / 0 behind); PR mergeable true.
+
+**SECURITY & EXECUTION-BOUNDARY EVIDENCE**
+- Ubuntu 24.04 GitHub-hosted CPU runner; Node 22.19.0; Actions pinned to immutable SHAs; `contents: read`; no npm packages or runtime network calls.
+- Synthetic fixture only; no TTS model download, real source research, generated stills, private voice/media, paid APIs, new credentials, publishing, deployment, local-device, RME or BullRoot changes.
+- Artifact is a public synthetic test fixture; no production/private media was included.
+
+**LIMITATIONS / FOLLOW-UP**
+- Schema validator intentionally supports only the registered keyword subset; it is not a complete JSON Schema implementation.
+- Research/LLM, real TTS, still generation, chapter render, mix and publish-pack runtime are not part of Batch 1.
+- Current GitHub Actions emitted a Node 20 deprecation warning for the pinned third-party action releases (GitHub forced Node 24); run succeeded. Track Node 24-native action updates before long-term workflow maintenance.
+- Batch 1 status: **GREEN for its stated contract-core acceptance only**; not an end-to-end Film Studio or production film GREEN.
