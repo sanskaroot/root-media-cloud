@@ -20,7 +20,7 @@ test("uncleared music rights rejected",()=>assert.throws(()=>validateMix({...mix
 test("track gain above ceiling rejected",()=>assert.throws(()=>validateMix({...mix,tracks:[{...mix.tracks[0],gain_db:7},mix.tracks[1]]}),/gain/));
 test("track beyond film duration rejected",()=>assert.throws(()=>validateMix({...mix,tracks:[{...mix.tracks[0],end_seconds:181},mix.tracks[1]]}),/timeline/));
 test("valid Hindi caption cues accepted",()=>assert.equal(validateCaptions(captions).valid,true));
-test("overlapping captions rejected",()=>assert.throws(()=>validateCaptions({...captions,cues:[captions.cues[0],{...captions.cues[1],start_seconds:2}]}),/overlap/));
+test("overlapping captions rejected",()=>assert.throws(()=>validateCaptions({...captions,cues:[captions.cues[0],{...captions.cues[1],start_seconds:2},captions.cues[2]]}),/overlap/));
 test("non-Hindi caption rejected",()=>assert.throws(()=>validateCaptions({...captions,cues:[{...captions.cues[0],text:"Hello world"},...captions.cues.slice(1)]}),/Hindi/));
 test("caption too long rejected",()=>assert.throws(()=>validateCaptions({...captions,cues:[{...captions.cues[0],text:"क".repeat(73)},...captions.cues.slice(1)]}),/too long/));
 test("caption safe-area violation rejected",()=>assert.throws(()=>validateCaptions({...captions,cues:[{...captions.cues[0],safe_bottom_px:20},...captions.cues.slice(1)]}),/safe-area/));
