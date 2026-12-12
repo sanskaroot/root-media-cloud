@@ -2701,3 +2701,12 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 
 
 - **LATEST RUN UPDATE (2026-12-12):** Run 49008007404 has passed dependency installation, original Release download/hash verification, and separate audio processing; currently in local Hindi Whisper transcription. Run 49008129473 is queued with the subsequent output-directory setup correction. No MP4 render or final QC is claimed yet.
+
+
+### Shaurya Bhawan failure diagnosis — 2026-12-13
+- **TEST EVIDENCE:** run 49011576147 proves source download/SHA, processed audio, Whisper Hindi (486 words / 268.4s), and storyboard build (8 scenes / 97 caption groups) all succeeded; HyperFrames validation then failed because both local Devanagari font files returned 404. Run 49011633839 failed earlier with exact setup error `No Devanagari WOFF2 found for noto-sans-devanagari`.
+- **ROOT CAUSE:** workflow's raw Python regexes double-escaped CSS syntax, preventing @font-face and WOFF2 URL extraction. This is a workflow defect, not a stalled runner.
+- **REGISTER → IMPLEMENT:** detailed register updated first (commit `783e61b34bfc98244aa0a786309338f421aa1e77`); font parser corrected and file-existence assertions added (commit `6f23d99750928708923d5680c3334640b9e97bad`).
+- **CURRENT RETEST:** run `49013828568` is in progress; dependency/font setup currently running. No MP4/artifact/QC is claimed yet.
+- **SECURITY:** feature branch only, contents:read, no secrets/paid services/TTS/publish/deploy/merge; original MP3 unchanged.
+- **STATUS: PARTIAL / BLOCKED at render gate** until the new run passes validation, produces an MP4, and QC/artifact inspection succeeds.
