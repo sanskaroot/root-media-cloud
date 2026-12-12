@@ -2613,3 +2613,19 @@ CPU-first, single worker by default, pinned Actions/dependencies, least-privileg
 - **LIVE SOURCE PROVIDER SMOKE:** run `48932012364` SUCCESS; OpenAlex 3, Crossref 3 and Wikimedia 3 metadata candidates for test topic. This does not prove a five-source fact-checked research ledger.
 - **SECURITY:** CPU-only Node 22.19.0; pinned Actions; public metadata APIs only; no credentials, paid APIs, model download, private media, GPU, publishing/deployment or other repo/device changes.
 - **STATUS: PARTIAL.** LLM model Hindi quality/resource bakeoff remains pending; actual GitHub event workflow to create/verify merge-backed gate PRs and write approval receipts remains pending; no real topic research/outline/script acceptance. The gate helper is not represented as end-to-end integrated.
+
+
+---
+
+# Film Studio v1.0 — Batch 3 register-first (2026-12-12)
+- Detailed register: `register/FILM_STUDIO_BATCH3_VOICE_AUDIO.md`.
+- Base main SHA: `39d0d822cd73ffa85fa9b22ebbc3719cc334c935`; branch: `feat/film-studio-batch3-voice-register-first-20261212`.
+- Scope: five-line × three-engine Hindi TTS bakeoff, per-line audio, audio QC, model/license provenance and word/phoneme timing.
+- Candidate A: Piper 1.9.0 GPL-3.0-or-later + `hi_IN-rohan-medium` 63.2MB, voice file SHA-256 `e82106e40596a508ee0fabea75cdcd0386cb2a7df87a26e81aef9b08d79eb592`. Voice uses IITM IndicTTS EULA: royalty-free commercial derivative rights but buyer restrictions and required notice; not unrestricted downstream resale/sublicensing. Official sources: https://github.com/OHF-Voice/piper1-gpl and https://huggingface.co/rhasspy/piper-voices/blob/main/hi/hi_IN/rohan/medium/MODEL_CARD
+- Candidate B: Oomni Mithi Tiny Apache-2.0, 13.2M parameters, under 10MB weights, CPU, Hindi, two voices; model card notes no human listening/MOS study and possible rare-word mispronunciations. https://huggingface.co/Oomni/mithi-tiny
+- Candidate C: eSpeak NG GPL-3.0-or-later Hindi baseline, lightweight but not presumed natural documentary narration. https://github.com/espeak-ng/espeak-ng
+- Optional fallback: AI4Bharat Indic Parler-TTS Apache-2.0, 0.9B, Hindi support; CPU resource trial only if small candidates fail. https://huggingface.co/ai4bharat/indic-parler-tts
+- Piper experimental phoneme/sample alignments may support word timing after deterministic mapping; Mithi/eSpeak word-level alignment is not documented. Do not invent word timings. https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/ALIGNMENTS.md
+- Privacy boundary: current repository is public; only synthetic test lines and short-retention sample artifacts are allowed. Real scripts/voice/media require private storage; no public repo uploads.
+- Acceptance: 15 synthetic WAV samples, QC + SHA, license/attribution review, native Hindi listening review, deterministic per-line audio and verified word timing; otherwise PARTIAL.
+- **Batch 3 status: REGISTERED; implementation pending.**
