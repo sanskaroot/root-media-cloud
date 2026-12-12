@@ -2691,3 +2691,10 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Public CI may probe preinstalled eSpeak NG/Piper/Python only; no package installation, model download, private audio or production script. Five synthetic Hindi lines only if a genuine eSpeak executable and Hindi voice are already present; otherwise report SKIPPED/BLOCKED, never substitute fixture audio.
 - Resolve the Mithi Tiny vs Mithi v1 Flash identity mismatch before any model execution. Piper license/dataset restrictions remain subject to legal review. No voice selection, merge, deployment or publishing.
 - Acceptance remains PARTIAL until 15 real WAVs across three engines, QC/hashes, model provenance/license review, human Hindi listening and verified real-audio word timing are complete.
+
+
+## Batch 3 no-download preflight implementation report (2026-12-12)
+- Added existing-runtime-only eSpeak NG harness and CI artifact step; register-first plan is in `register/FILM_STUDIO_BATCH3_VOICE_AUDIO.md`.
+- Implementation commits: harness `d3c18b3`, regex correction `83763b2`, workflow integration `cf6bab4`, workflow path filter `d4e8d63`.
+- Exact-head CI lookup returned no run at inspection; script execution, WAV output, QC and artifact remain UNVERIFIED. No TTS audio or production voice selection claimed.
+- No package/model install/download, private media, paid API, credentials, GPU, merge, deployment or publishing. Batch 3 remains PARTIAL.
