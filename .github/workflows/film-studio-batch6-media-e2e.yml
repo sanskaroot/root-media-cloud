@@ -79,6 +79,14 @@ jobs:
             -filter_complex "[0:a]volume=0.50[n];[1:a]volume=0.18[m];[2:a]volume=0.30[s];[n][m][s]amix=inputs=3:duration=longest:normalize=0,loudnorm=I=-18:TP=-1.5:LRA=7[a]" \
             -map "[a]" -t 180 -ar 48000 -ac 2 -c:a pcm_s16le batch6-e2e-output/mix.wav
           node production-library/audio-caption-qc/render-e2e.js finalize
+      - name: Extract beginning, midpoint and ending review frames
+        if: always()
+        run: |
+          if test -s batch6-e2e-output/final-synthetic-film.mp4; then
+            mkdir -p batch6-e2e-output/frames
+            for t in 1 90 179; do ffmpeg -y -v error -ss "$t" -i batch6-e2e-output/final-synthetic-film.mp4 -frames:v 1 "batch6-e2e-output/frames/frame-${t}s.png"; done
+            sha256sum batch6-e2e-output/final-synthetic-film.mp4 > batch6-e2e-output/final-mp4.sha256
+          fi
       - name: Upload synthetic MP4 and QC evidence
         if: always()
         uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
