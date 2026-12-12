@@ -2657,3 +2657,13 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Earlier evidence-branch-based candidate is not a clean-mainline branch; do not merge it.
 - Reapply only compatible missing voice-core changes after file-by-file comparison; preserve current mainline audio-QC and engine-registry implementations and GATE-2 receipt stability.
 - No merge/deploy/publish, paid APIs, credentials, or model downloads. Batch 3 stays PARTIAL pending real Hindi audio/alignment, license, and human listening evidence.
+
+
+## Batch 3 — clean-mainline exact-head contract verification (2026-12-12)
+- PR #124 branch `feat/film-studio-batch3-voice-clean-main-20261212`, exact head `7acb471145580f0bf003428cbc11e79756e9d872`; draft/open/unmerged.
+- Voice Stage run `48962591880`: SUCCESS, **54/54 tests PASS**; artifact `16611614482`, SHA-256 `4945465763a8045980ab8a497aac1c45510d3e64a7726a85dbeac1e61d97fa5a`.
+- Voice Audio run `48962592000`: SUCCESS, **79/79 tests PASS**; artifact `16612085867`, SHA-256 `1fa3d9a9a34f8e2d30d87ef2f422f29b302de69d396ba6223d07d3acb3774be3`.
+- Batch 4 run `48962591976`, Batch 1 `48962591980`, Research/Outline/Script `48962591903`, Story Engine Batch 6 `48962591888`, Storyboard Batch 7 `48962591915`, Asset Registry Batch 8 `48962591918`, Character/Background Batch 9 `48962591921`: SUCCESS.
+- 20s Kids workflow `48962591953`: preflight succeeded but render job skipped; not a new rendered MP4. Batch 2 whisper.cpp preflight was still building at inspection.
+- **Batch 3 remains PARTIAL** pending real 15-WAV/3-engine bakeoff, actual model hashes, human Hindi listening, legal distribution review and real-audio verified word alignment. No TTS engine selected.
+- Security: no model download, private media, credentials, paid API, GPU, deployment, publishing or merge.
