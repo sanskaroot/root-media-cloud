@@ -2556,3 +2556,13 @@ CPU-first, single worker by default, pinned Actions/dependencies, least-privileg
 - Added canonical Hindi fixture with five clearly synthetic source fixtures and all eight scene types; Node built-in tests; Batch 1 GitHub Actions workflow.
 - All nine new JSON documents were fetched from the feature branch and parsed successfully. This is JSON syntax evidence only; runtime tests and exact-head Actions are pending.
 - No TTS, actual research, image generation, audio/video render, external APIs, private media, paid services, credentials, deployment or publishing in Batch 1.
+
+
+## Film Studio Batch 1 — implementation progress (2026-12-12)
+- **IMPLEMENTED (code, pending hosted verification):** canonical `schema/film.schema.json`; eight scene props schemas; bounded fail-closed schema-profile validator; source/claim/quote/scene/duration/still/QC invariants; film CLI validator; stage transition/invalidation model; revision + gate-content-hash approval receipts; deterministic sources.json and outline.md export; valid fixture; Node built-in contract tests; Batch 1 Actions workflow.
+- **INTEGRATED:** reuses repository's Node 22 workflow conventions and existing Story/Storyboard/Asset/Visual Editing/QC contracts by reference; no duplicate rendering engine or paid dependency added.
+- **REUSED:** Node built-in test runner; existing GitHub Actions artifact pattern.
+- **NOT YET VERIFIED:** Actions exact-head pass, all tests, CLI fixture pass, artifact download/inspection, post-merge main SHA.
+- **SECURITY BOUNDARY:** no secrets, external API, network request, paid dependency, model download, private media, GPU, publishing or deployment. Actions permissions contents:read; pinned action commit SHAs in workflow; 3-day evidence artifact retention.
+- **Known scope limitation:** the dependency-free validator implements only the schema keywords used by the committed schemas and rejects unsupported keywords. It is not a complete JSON Schema 2020-12 engine.
+- **Batch 1 status: IMPLEMENTED — VERIFICATION PENDING; not GREEN.**
