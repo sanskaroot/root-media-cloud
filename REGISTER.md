@@ -2292,3 +2292,35 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Acceptance: exact-head hosted workflow success; schema/fixture validation; deterministic tests; generated storyboard validation; artifact inspection and SHA-256; ahead-only compare; GitHub mergeable; post-merge main verification.
 - Security boundary: CPU-only Node runner, read-only repository permission, no network/dependencies/secrets/TTS/ASR/render/publishing/deployment, no private assets, and no changes outside `sanskaroot/root-media-cloud`.
 - Storyboard planner acceptance is contract-level only; it does not prove animation, video rendering, audio, or production lesson readiness.
+
+
+## Batch 1 — Storyboard Engine clean-mainline integration result — 2026-12-12
+- PR #93 merged: `1bd76882a92635abdb4da45272bb81c3ecbf5ec9`; main ref verified at this SHA.
+- Exact-head PR Actions run `48918575797` SUCCESS: schema/fixture validation, Storyboard contract tests, CLI output generation/validation, artifact upload all passed.
+- Artifact `16592570556`, 12,064 bytes; downloaded and inspected. Archive SHA-256 `ac1c96c6299882a9b76f0a7b45b19e008bb6976b72e7293268c70832e90b9bf3`; JSON fixtures/schema parse; archive contains Story v1 + Storyboard v1 source and workflow.
+- Compare was ahead-only (10 ahead / 0 behind), GitHub mergeable true before merge. PR #81 remains historical/unmerged; no stacked merge.
+- Scope verified only contract planning. No render/audio/animation readiness claim.
+
+## Batch 1 — GSAP Hindi font + visible-motion QC clean-mainline refresh registration — 2026-12-12
+- Source PR #82 is based on old main SHA `35c07f91583cd6c7cc527553c0fe348b2f203da6`; do not merge it directly. Reapply only the registered GSAP font/QC source files to clean branch `fix/gsap-hindi-font-qc-clean-mainline-20261212` created from main `1bd76882a92635abdb4da45272bb81c3ecbf5ec9`.
+- Scope: bundled OFL Noto Sans Devanagari font/license, Hindi shaping notes, visible-motion QC threshold correction, and the existing synthetic GSAP component benchmark/workflow. Preserve accepted production videos and existing HyperFrames assets.
+- Acceptance: exact-head PR Actions; deterministic component tests; Hindi font license/file validation; HyperFrames render; ffprobe/QC; visible-motion/black-frame checks; artifact download/inspection; MP4 SHA-256; ahead-only compare and mergeability.
+- Boundary: synthetic content only, one GitHub-hosted worker, no secrets/paid APIs/TTS/private audio/publishing/deployment, no changes outside this repository.
+- Prior source evidence on old branch: Actions run `48820848599` PASS, QC 8/8, 10s 1280x720 24fps H.264/yuv420p; this is historical source evidence and must be rerun on clean head before integration.
+
+
+## GSAP Batch 3 — visual review correction registered before implementation — 2026-12-12
+- Exact-head PR render run `48918844292` succeeded: 10s, 1280x720, 24fps, H.264/yuv420p, visible-motion true, no black-frame events, artifact `16592433277`.
+- Downloaded artifact and visually inspected frames 1, 5 and 9. Hindi font/matras are legible, but frame 9 shows the closing Latin label `SANSKAROOT • CLOUD` clipped at the right edge because its SVG text begins at x=920 with no end anchor.
+- Correction: right-anchor the closing label within the 1280px canvas (x=1235, text-anchor=end) while preserving its baseline, font size, motion timing and overall composition.
+- Acceptance: rerun exact-head PR workflow, inspect new artifact frame 9 for full text and safe right margin, confirm QC/MP4 SHA and artifact archive SHA. No merge until the corrected frame passes.
+
+
+## GSAP Batch 3 — corrected render evidence — 2026-12-12
+- Corrected source commit `4ebc8eded47a86ffef7f7dc7cf9b21fe33ffc9fa` moved the closing brand label to x=1235 with `text-anchor=end`.
+- Exact-head hosted Actions run `48919064938` SUCCESS; all steps passed: deterministic component tests, pinned HyperFrames/GSAP setup, composition lint, synthetic render, ffprobe/media/motion/black-frame/hash QC, evidence upload.
+- Artifact `16592986390`, size 4,755,128 bytes; archive SHA-256 `ce52e799471d642ae412dbe8cbd5840d16de2e3a7409563403bed318d60a2c77`.
+- MP4: 10.0s, 1280x720, 24fps, H.264, yuv420p, 572,162 bytes; MP4 SHA-256 `264ca4bae6c20839bdebbdd6a216159f1248dcb41ed84a700d79d3a28f28bdf0`.
+- QC: all 8/8 checks true, visible motion true, no black-frame events. Downloaded artifact and visually inspected frame 9: `SANSKAROOT • CLOUD` is fully visible, right-aligned with safe margin; Hindi headline/body text and three cards are visible.
+- This verifies only the synthetic GSAP composition. It is not a full educational video, audio/narration acceptance, or complete Batch 3 asset-provenance acceptance.
+- Security boundary remains synthetic CPU render on GitHub-hosted runner; no secrets, paid APIs, private media, publishing, or deployment.
