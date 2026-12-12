@@ -2261,3 +2261,9 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Hosted HyperFrames lint/render, ffprobe/QC, frame inspection, black-frame scan and MP4 SHA-256 remain **PENDING**. The available GitHub connection has no workflow-dispatch action, and subsequent app-authored commits did not yield a new Actions run.
 - Status: **PARTIAL** — implementation integrated on main; production/render acceptance not yet verified. Do not report GREEN.
 - Security boundary unchanged: synthetic assets, one hosted worker, no paid APIs, private audio, TTS, secrets, publishing, RME/Worker or BullRoot changes.
+
+
+## Batch 1 — Production Library contract foundation (clean-main refresh)
+- Re-applied the six additive Production Library contract files from original PR #79 onto clean current-main branch `fix/production-library-contracts-clean-batch1-20261212` after GitHub rejected the original PR with a merge conflict. Original PR #79 remains untouched and unmerged.
+- Preserved the registered engine ownership boundaries: HyperFrames scene composition; GSAP motion; optional Lottie inputs; FFmpeg final render; QC evidence only; supplied audio only; human approval gates; single-worker execution; checkpoint/idempotency requirements.
+- Required hosted verification: JSON Schema contract validator; four valid and nine rejected cases (13/13); exact-head workflow; secret-free permissions; actionlint. Do not merge unless the new PR is mergeable and exact-head hosted checks pass.
