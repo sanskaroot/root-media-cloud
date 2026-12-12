@@ -98,3 +98,15 @@ Security: synthetic-only fixture, max parallel 1, bounded timeouts, safe relativ
 - Commits: executor `87a65eeff4f623dc817139c033cd15ff05c87c62`; hardening `11eb8d4cb9cb8ec6171de3e12d7bbd37f573195f`; tests `9b476392c1c3954ac9246a16d736a40d471248f8`; workflow `85ba7d60d34aa6998239a2af441262006094c27e`.
 - **NOT YET VERIFIED:** no Actions run has executed this workflow; no chapter MP4, retry evidence, final concat, ffprobe result or artifact SHA is claimed. Exact-head CI is required. This is synthetic fixture execution only, not a real approved film or production GREEN.
 - Safety: no private/production media, TTS/model weights, paid API, credentials, local device, deployment, publishing, merge or accepted user video was touched.
+
+
+### Hosted two-chapter render / retry / concat — exact-head evidence (2026-12-12)
+- Exact tested head: `5dd1ddfe6bbf250ac35aab94a6798388c49ce503`; PR #126 workflow run `48979071568`, job `150647279469`: SUCCESS; all 9 steps completed successfully.
+- Contract suites passed: chapter planner/receipt tests, executor contract tests, Story Engine, Storyboard Engine, manifest integration and HyperFrames adapter tests.
+- Actual synthetic chapter renders: chapter one 10.000s, chapter two 5.000s; each independently encoded as 1280×720, 30/1 fps, H.264/yuv420p + AAC.
+- Failure/retry proof: chapter two failed once by controlled injection after chapter one was accepted; resume reported `chapterOneReused=true`, `chapterOneShaPreserved=true`, `chapterTwoFailureInjected=true`. Chapter-one SHA remained `c57e696e4e1f7a2c3010b0cec5e2b1f65893dddde9b28d2ac9d74132ab522990`; chapter-two SHA `f601a04a3803650daca8f699dae6d672a8f294d51402af0220ba402a35bda872`.
+- Final concat: 2 chapters; 15.000s video / 15.021333s audio (21.333ms difference); H.264, 1280×720, 30/1 fps, yuv420p, AAC; all 9 ffprobe checks PASS; black-frame events 0; file size 871,832 bytes; final MP4 SHA-256 `4621c6825b2d74564425a50b6bcd5f173e98912b7950a14a0373467f98248041`.
+- Artifact ID `16618244400`, 7,132,821 bytes; ZIP SHA-256 `307f636316d500bf92775245e76d0199568347468073caa8851308112700edea`. Downloaded/unpacked; ZIP digest independently matched; chapter/final MP4 SHA values independently matched; final and chapter files independently ffprobed; two captured Devanagari frames visually inspected for readable glyphs/layout.
+- **Technical Batch 5 acceptance: GREEN for the synthetic two-chapter execution/retry/concat path only.** This is not a real approved film, real stills/voice, or production release certification.
+- Follow-up hygiene: the first artifact included temporary node_modules (385 files). Workflow was narrowed to upload only chapter/final MP4s, receipts and QC evidence; corrected concurrency expression. That workflow-only follow-up needs its own exact-head rerun before closure of the revised PR head.
+- Security: GitHub-hosted CPU worker, concurrency 1, synthetic-only media and 3-day artifact retention; no private assets, model downloads, credentials, paid APIs, local device, deployment or publishing.
