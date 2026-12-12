@@ -142,3 +142,34 @@ Batch 2 is GREEN only when:
 - No complete research claims, outline/script generated for a real topic, or end-to-end production film is claimed.
 
 **SECURITY:** CPU-only; no API keys, PATs, paid providers, secrets, arbitrary URL fetch, private production media, model weights in repository/artifacts, GPU, deployment or publishing.
+
+
+## Batch 2 hosted verification and merge record — 2026-12-12
+
+**IMPLEMENTED / INTEGRATED**
+- OpenAlex, Crossref and Wikimedia metadata candidate adapters; fixed HTTPS provider allowlist; redirect, timeout, response-size, content-type and JSON checks; bounded retries; source normalization/DOI dedupe.
+- Claim audit, source reciprocity, five-source minimum, high-confidence independent-publisher requirement and disputed-claim notes.
+- LLM interface, manual import fallback and optional llama.cpp CPU adapter with exact model SHA verification; no model chosen or downloaded.
+- Outline/script schemas and generators; outline-only chapter records supported; script requires scenes and uses only the eight scene contracts; scene durations remain null pre-voice.
+- Gate review packets and merge-backed approval verification/receipt helper; global revision semantics preserve unchanged upstream gate hashes.
+- Canonical film schema extension for chapter claimRefs/sourceRefs and outline-to-script transition.
+
+**TEST EVIDENCE**
+- PR #115 merged; merge SHA: `b729dc67d6890a630dc87bd0ed3948a37e097081`.
+- Exact PR head: `2e7108e730d0ead2a58c8821ff38ae190aa3b886`.
+- Hosted Actions run `48932247855`: SUCCESS; all JSON schemas/fixtures parsed; canonical fixture validator passed; deterministic export diff passed; **57/57 tests PASS, 0 FAIL**.
+- Artifact `16597584996`, 49,722 bytes; SHA-256 `fb9c25f229dd28b58de4235e9d018144d0b191e2c6bdbafb753c0d9bc3da0051`; downloaded and inspected: 50 files, all JSON parse, all expected adapters/schemas/tests present, fixture covers all eight scene types.
+- Live public-provider smoke run `48932012364`: SUCCESS on `436a7e599af0b50d25945eb2941c439d6d24583a`; OpenAlex 3, Crossref 3, Wikimedia 3 candidates for the ancient-pyramids test topic. This is API connectivity/metadata evidence only.
+- Post-merge main verified at `b729dc67d6890a630dc87bd0ed3948a37e097081`; expected research, LLM, outline/script and gate helper files present.
+- Compare before merge: ahead-only 78 / behind 0; PR mergeable true.
+
+**SECURITY & EXECUTION-BOUNDARY EVIDENCE**
+- CPU-only Ubuntu 24.04, Node 22.19.0; immutable action SHAs; contents:read; public metadata APIs only; no API keys/PATs/secrets; no npm dependencies or model weight download.
+- No private scripts/voice/media, paid services, GPU, deployment, publishing, local-device, ROOT Media Engine or BullRoot changes.
+
+**REMAINING BLOCKERS — BATCH 2 NOT GREEN**
+1. The 0.5B Hindi LLM quality/resource/license bakeoff has not run. llama.cpp adapter is contract-tested with a synthetic CLI fixture only; no production model selected.
+2. Merge-backed approval helper is implemented and contract-tested, but a GitHub Actions event workflow that creates/recognizes real gate PRs, verifies actual merged_by/changed files/body hash and writes the receipt is not yet wired end-to-end.
+3. Research API smoke tested metadata discovery only. No real five-source claim ledger, cross-check audit, Hindi outline or script for a real documentary topic has been accepted.
+
+**STATUS:** **PARTIAL — research adapter foundation and outline/script/gate contracts merged; actual LLM selection and live gate workflow remain pending.** Do not claim Batch 2 complete or Film Studio end-to-end ready.
