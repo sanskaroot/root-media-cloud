@@ -1,0 +1,150 @@
+name: Production Library Render E2E — Batch 9
+
+on:
+  push:
+    branches:
+      - "feat/batch9-30fps-clean-mainline-20261212"
+    paths:
+      - "production-library/render-adapter/**"
+      - "production-library/integration/**"
+      - "production-library/story-engine/**"
+      - "production-library/storyboard-engine/**"
+      - ".github/workflows/production-library-render-e2e-batch9.yml"
+      - "REGISTER.md"
+      - "register/PRODUCTION_LIBRARY_RENDER_E2E_BATCH9.md"
+  pull_request:
+    paths:
+      - "production-library/render-adapter/**"
+      - "production-library/integration/**"
+      - "production-library/story-engine/**"
+      - "production-library/storyboard-engine/**"
+      - ".github/workflows/production-library-render-e2e-batch9.yml"
+      - "REGISTER.md"
+      - "register/PRODUCTION_LIBRARY_RENDER_E2E_BATCH9.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-library-render-e2e-batch9-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  synthetic-render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.19.0"
+      - name: Install runner media tools and Devanagari font
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fontconfig woff2
+          node --version
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
+          fc-match "Noto Sans Devanagari" | tee /tmp/font-check.txt
+          fc-match "Noto Sans Devanagari" | grep -qi "Noto Sans Devanagari"
+      - name: Run Story and Storyboard contracts
+        run: |
+          node production-library/story-engine/validate-story.js production-library/story-engine/fixtures/valid-hindi-story.json
+          node production-library/story-engine/test-story.js
+          node production-library/storyboard-engine/test-storyboard.js
+          node production-library/integration/test-integration.js
+          node production-library/render-adapter/test-render-adapter.js
+      - name: Build validated manifest and HyperFrames project
+        run: |
+          mkdir -p /tmp/batch9
+          node production-library/storyboard-engine/plan-storyboard.js production-library/story-engine/fixtures/valid-hindi-story.json /tmp/batch9/storyboard.json
+          node production-library/integration/build-manifest.js production-library/story-engine/fixtures/valid-hindi-story.json /tmp/batch9/storyboard.json production-library/integration/fixtures/execution.v1.json /tmp/batch9/manifest.json
+          node production-library/render-adapter/manifest-to-hyperframes.js /tmp/batch9/manifest.json /tmp/batch9/hyperframes-project
+          npm install --prefix /tmp/batch9/hyperframes-project --no-save --no-package-lock gsap@3.14.2
+      - name: Package licensed Devanagari font for HyperFrames capture
+        shell: bash
+        run: |
+          set -euo pipefail
+          font_file="$(fc-match -f '%{file}' "Noto Sans Devanagari")"
+          test -s "$font_file"
+          font_dir="/tmp/batch9/hyperframes-project/capture/assets/fonts"
+          mkdir -p "$font_dir"
+          cp "$font_file" "$font_dir/NotoSansDevanagari-Regular.ttf"
+          woff2_compress "$font_dir/NotoSansDevanagari-Regular.ttf"
+          test -s "$font_dir/NotoSansDevanagari-Regular.woff2"
+          cp /usr/share/doc/fonts-noto-core/copyright "$font_dir/Noto-Fonts-LICENSE.txt"
+          sha256sum "$font_dir/NotoSansDevanagari-Regular.woff2" | tee /tmp/batch9/font-sha256.txt
+      - name: Install pinned HyperFrames and lint
+        env:
+          HYPERFRAMES_NO_UPDATE_CHECK: "1"
+          HYPERFRAMES_SKIP_SKILLS: "1"
+          DO_NOT_TRACK: "1"
+        run: npx --yes hyperframes@0.10.18 lint /tmp/batch9/hyperframes-project
+      - name: Render scene timeline with HyperFrames
+        env:
+          HYPERFRAMES_NO_UPDATE_CHECK: "1"
+          HYPERFRAMES_SKIP_SKILLS: "1"
+          DO_NOT_TRACK: "1"
+        run: |
+          fps=$(node -e "const m=require('/tmp/batch9/manifest.json'); process.stdout.write(String(m.profile.fps))")
+          npx --yes hyperframes@0.10.18 render /tmp/batch9/hyperframes-project --output /tmp/batch9/scenes-silent.mp4 --fps "$fps" --quality draft --workers 1
+      - name: FFmpeg final mux and encode
+        run: |
+          duration=$(node -e "const m=require('/tmp/batch9/manifest.json'); process.stdout.write(String(m.scenes.reduce((n,s)=>n+s.duration_seconds,0)))")
+          fps=$(node -e "const m=require('/tmp/batch9/manifest.json'); process.stdout.write(String(m.profile.fps))")
+          ffmpeg -y -v error -i /tmp/batch9/scenes-silent.mp4 -f lavfi -i "sine=frequency=440:sample_rate=48000:duration=${duration}" -t "${duration}" -map 0:v:0 -map 1:a:0 -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -r "$fps" -c:a aac -b:a 192k -shortest /tmp/batch9/production-library-batch9.mp4
+      - name: Probe, QC and capture visual frames
+        shell: bash
+        run: |
+          set -euo pipefail
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,codec_type,width,height,r_frame_rate,pix_fmt,duration -of json /tmp/batch9/production-library-batch9.mp4 | tee /tmp/batch9/ffprobe.json
+          python3 - <<'PY'
+          import json, subprocess, sys
+          p='/tmp/batch9/production-library-batch9.mp4'
+          m=json.load(open('/tmp/batch9/manifest.json'))
+          d=json.load(open('/tmp/batch9/ffprobe.json'))
+          v=next((s for s in d['streams'] if s.get('codec_type')=='video'),None)
+          a=next((s for s in d['streams'] if s.get('codec_type')=='audio'),None)
+          expected=sum(s['duration_seconds'] for s in m['scenes'])
+          expected_fps=int(m['profile']['fps'])
+          duration=float(d['format']['duration'])
+          vd=float(v.get('duration',duration)) if v else 0
+          ad=float(a.get('duration',0)) if a else 0
+          checks={
+            'duration_matches_manifest':abs(duration-expected)<=0.15,
+            'resolution_1280x720':bool(v and v.get('width')==1280 and v.get('height')==720),
+            'frame_rate_matches_manifest':bool(v and v.get('r_frame_rate')==f'{expected_fps}/1'),
+            'h264_yuv420p':bool(v and v.get('codec_name')=='h264' and v.get('pix_fmt')=='yuv420p'),
+            'aac_audio':bool(a and a.get('codec_name')=='aac'),
+            'av_duration_aligned':abs(vd-ad)<=0.15,
+            'nonempty_output':int(d['format'].get('size',0))>20000
+          }
+          frames=[]
+          for t in (1,5,10,14):
+            raw=subprocess.check_output(['ffmpeg','-v','error','-ss',str(t),'-i',p,'-frames:v','1','-vf','scale=32:18,format=gray','-f','rawvideo','-'])
+            frames.append(raw)
+          diffs=[sum(abs(x-y) for x,y in zip(frames[i],frames[i+1]))/len(frames[i]) for i in range(len(frames)-1)]
+          checks['visible_motion']=sum(x>0.8 for x in diffs)>=2
+          scan=subprocess.run(['ffmpeg','-hide_banner','-i',p,'-vf','blackdetect=d=0.20:pix_th=0.10','-an','-f','null','-'],capture_output=True,text=True)
+          if scan.returncode: raise SystemExit('black-frame scan failed: '+scan.stderr[-1000:])
+          black=[x.strip() for x in scan.stderr.splitlines() if 'black_start:' in x]
+          checks['no_black_frames']=not black
+          report={'expected_duration_seconds':expected,'actual_duration_seconds':duration,'video_duration_seconds':vd,'audio_duration_seconds':ad,'size_bytes':int(d['format'].get('size',0)),'frame_differences':diffs,'black_frame_events':black,'checks':checks}
+          json.dump(report,open('/tmp/batch9/qc.json','w'),indent=2)
+          print(json.dumps(report,indent=2))
+          if not all(checks.values()): sys.exit('QC failed')
+          PY
+          for t in 1 5 10 14; do ffmpeg -y -v error -ss "$t" -i /tmp/batch9/production-library-batch9.mp4 -frames:v 1 "/tmp/batch9/frame-$t.png"; done
+          sha256sum /tmp/batch9/production-library-batch9.mp4 | tee /tmp/batch9/sha256.txt
+      - name: Upload render and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-library-render-e2e-batch9
+          path: |
+            /tmp/batch9/
+            /tmp/font-check.txt
+          retention-days: 3
+          if-no-files-found: warn
