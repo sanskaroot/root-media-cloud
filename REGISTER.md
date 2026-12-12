@@ -2945,3 +2945,5 @@ REGISTERED ONLY. No Batch 7 implementation or runtime acceptance is implied by t
 - Remediation implemented: continuous bounded sinusoidal camera drift added to the synthetic 180s integration fixture before caption burn-in; freeze detector threshold unchanged. Workflow commit `94aa7a73ff1ab17732c41bb380a93b348135f377`; detailed register commit `cef9d47435d9471c0894c1a31cdfc68b5940f3a9`. Exact-head rerun pending; Batch 7 remains PARTIAL until all 17 QC checks and artifact hashes verify.
 
 - Batch 7 remediation follow-up: integrated run `48994232860` confirmed upstream retry/concat and Batch 6 contracts pass, but FFmpeg failed because crop expressions carried literal `\\u0027` characters. Detailed failure registered in commit `6e0146eec3a81770ed16018a589035f3b1d2cdc9`; remove unnecessary quoting, retain freeze threshold, rerun. Batch 7 remains PARTIAL.
+
+- Batch 7 filtergraph fix implemented in workflow commit `bd242d3905d78d67bc29b2628bb0e66581fd48dd`; unnecessary escaped quote characters removed from camera-drift crop expressions. Freeze detector unchanged. Detailed register commit `0734cb66a4c5a0b190a3efcbb3364aedf8982eb2`; exact-head rerun pending.
