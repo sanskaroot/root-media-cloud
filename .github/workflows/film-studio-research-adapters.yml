@@ -1,6 +1,9 @@
 name: Film Studio — Research, Outline and Script Contracts
 
 on:
+  push:
+    branches:
+      - "feat/film-studio-batch2-research-adapters-20261212"
   pull_request:
     paths:
       - "src/research/**"
@@ -39,7 +42,7 @@ concurrency:
 
 jobs:
   contracts:
-    if: github.event_name == 'pull_request' || inputs.live_smoke == false
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.live_smoke == false)
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
@@ -89,7 +92,7 @@ jobs:
           retention-days: 3
 
   live-smoke:
-    if: github.event_name == 'workflow_dispatch' && inputs.live_smoke == true
+    if: (github.event_name == 'workflow_dispatch' && inputs.live_smoke == true) || github.event_name == 'push'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
