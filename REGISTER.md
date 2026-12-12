@@ -2355,3 +2355,11 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Historical PR #84 hosted run 48820162939 SUCCESS; Character 10/10 and Background 12/12; artifact 16542350095 SHA-256 8d7dbe50e9624aa71b861353b296260134931bade67f913c4848d2debc09edf6. New exact-head Actions/artifact inspection required.
 - Rights boundary: synthetic fixture rights remain pending; no production character art/background is approved. No image generation, third-party art, animation, audio/TTS/ASR, captions, rendering, publishing/deployment, paid APIs, secrets, ROOT Media Engine/Worker or BullRoot.
 - Acceptance: exact-head Actions success, artifact and fixture checksum inspection, ahead-only compare, mergeability and post-merge main verification.
+
+## Batch 2 — whisper.cpp Hindi word-timing adapter clean-mainline refresh — 2026-12-12
+- Historical PR #76 is open and has a CPU build + parser/serializer contract tests, but no real speech run, Hindi WAV or model weights. Reapply five scoped files onto current main e44927fb703c8fbedff4f2424349b28c06507086.
+- New branch: feat/whispercpp-hindi-timing-clean-mainline-20261212. Register-first; no model weights or audio are added.
+- Scope: UTF-8/Devanagari timing normalizer, native HH:MM:SS.mmm parsing, deterministic word grouping, SRT/WebVTT serializers, monotonic/interval validation; CPU-only whisper.cpp build pinned to upstream commit.
+- Historical PR #76 run 48692188884 SUCCESS, 10/10 parser/serializer tests; artifact 16475849590 SHA-256 cf01186438823cf29a49bda1a74e177eb96f47ce31c89beb4e5934f8d32613cb. New exact-head Actions/artifact required.
+- HARD BLOCKER: no rights-cleared Hindi WAV fixture, no model-weight provenance/license review, no actual recognition/word alignment/accuracy evidence. This PR cannot be called Hindi ASR production-ready.
+- Security: CPU only, CUDA disabled, no model downloads, no private audio, no TTS, paid APIs, credentials, publishing/deployment, RME/Worker or BullRoot.
