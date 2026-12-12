@@ -133,3 +133,14 @@ Batch 3 is GREEN only when one TTS engine is legally acceptable for the intended
 - Exact head `21a97903c9a2592e7eba2da42a74681669e14c19` Voice Audio run `48959094672`: 76/79 pass; Voice Stage run `48959094697`: 51/54 pass. Failure 1: corrupt-WAV error is prefixed `AUDIO_QC:`, so test predicate must match the stable suffix rather than exact whole message. Failures 2–3: `runVoiceStage` persists `voice.selectionStatus` (`candidate` by default; `approved` for selected voice), but canonical `voice` schema disallows it. Corrective plan: add bounded enum for `candidate|approved|rejected|review_required` to the existing canonical voice schema; update predicate to `endsWith("WAV is missing or too short")`. No runtime QC weakening. Register-first recorded before edits.
 
 - Implemented corrections: canonical `voice.selectionStatus` enum added to `schema/film.schema.json` (commit `29f84948bdfb7f47a3eddd01d53520e53c57a95a`); corrupt-WAV assertion now accepts the stable suffix of the prefixed QC message (commit `03819eddaa7b8dc933b7975282b38c254ab7148c`). Runtime QC behavior unchanged. Awaiting exact-head CI.
+
+
+### Exact-head contract verification — clean-mainline PR #124 (2026-12-12)
+- Exact feature head: `7acb471145580f0bf003428cbc11e79756e9d872`; PR #124 remains draft/open/unmerged and mergeable.
+- Voice Stage workflow run `48962591880`: SUCCESS; job log confirms **54/54 tests PASS**, 0 failures; evidence artifact ID `16611614482`, ZIP SHA-256 `4945465763a8045980ab8a497aac1c45510d3e64a7726a85dbeac1e61d97fa5a`.
+- Batch 3 Voice Audio workflow run `48962592000`: SUCCESS; job log confirms **79/79 tests PASS**, 0 failures; evidence artifact ID `16612085867`, ZIP SHA-256 `1fa3d9a9a34f8e2d30d87ef2f422f29b302de69d396ba6223d07d3acb3774be3`.
+- Batch 4 Educational Visual Editing contracts run `48962591976`: SUCCESS. Batch 1 `48962591980`, Research/Outline/Script `48962591903`, Story Engine Batch 6 `48962591888`, Storyboard Batch 7 `48962591915`, Asset Registry Batch 8 `48962591918`, Character/Background Batch 9 `48962591921`: SUCCESS.
+- 20s Kids render workflow `48962591953`: workflow SUCCESS but the render job was **SKIPPED** (preflight passed). Do not count this run as a new rendered MP4.
+- Batch 2 whisper.cpp CPU preflight run `48962591969` was still building pinned whisper.cpp when inspected; no completion claimed.
+- **Status remains PARTIAL:** hosted contract suites are now verified, but 15 real synthetic TTS WAVs across three engines, actual engine/model hashes, native Hindi listening, legal distribution clearance and real-audio word alignment are not complete. No engine is production-selected.
+- Security/execution boundary: hosted Node tests and metadata-only fixtures; no model download, private voice/script/media, paid service, credentials, GPU, deploy, publish or merge.
