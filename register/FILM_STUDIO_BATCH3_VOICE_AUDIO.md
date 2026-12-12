@@ -92,3 +92,14 @@ Batch 3 is GREEN only when one TTS engine is legally acceptable for the intended
 - NOT DONE: no 15 WAV samples synthesized; no actual engine/model versions or model hashes measured; no human Hindi listening review; no production licensing decision; no verified word-level alignment from real audio. Piper alignments remain experimental; Mithi/eSpeak word timing remains undocumented.
 - Security boundary: CPU-only Node contract tests, no model downloads, no private voice/audio/scripts, no credentials, paid services, GPU, publish or deploy.
 - Status: PARTIAL — voice contracts implemented and hosted-tested; real bakeoff, human review, license clearance and verified timings remain pending.
+
+
+## Register-first remediation — script approval stability across voice enrichment (2026-12-12)
+
+**Observed defect:** the script GATE-2 receipt currently hashes the entire `chapters` object. Voice-stage enrichment writes `audioLineIds` and measured `durationSec` into scenes, which changes the script hash even when no script-authored content changed. This can make a valid human approval appear stale after downstream processing.
+
+**Approved narrow fix:** canonicalize the script gate over authored fields only: chapter id/order/title/goal and scene id/order/type/props/narration/sourceRefs. Exclude downstream voice metadata. Keep revision-bound receipt checks and fail-closed approval enforcement intact.
+
+**Regression acceptance:** (1) voice metadata enrichment does not invalidate an unchanged script receipt; (2) narration/props/source edits invalidate it; (3) missing/stale receipts remain invalid; (4) existing film state-machine and voice-audio contracts continue passing.
+
+**Boundaries:** synthetic fixture only; no voice generation, model downloads, private scripts/audio, paid services, credentials, GPU, publishing or deployment. This register entry precedes implementation. Exact-head CI and artifact inspection are required before acceptance; Batch 3 remains PARTIAL until real engine bakeoff, legal review, human Hindi listening and verified real-audio word timing are complete.
