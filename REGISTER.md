@@ -2629,3 +2629,9 @@ CPU-first, single worker by default, pinned Actions/dependencies, least-privileg
 - Privacy boundary: current repository is public; only synthetic test lines and short-retention sample artifacts are allowed. Real scripts/voice/media require private storage; no public repo uploads.
 - Acceptance: 15 synthetic WAV samples, QC + SHA, license/attribution review, native Hindi listening review, deterministic per-line audio and verified word timing; otherwise PARTIAL.
 - **Batch 3 status: REGISTERED; implementation pending.**
+
+
+### Batch 3 candidate refinement — Mithi v1 Flash
+- Add `Oomni/mithi-v1-flash` as the primary Apache-2.0 alternative to Mithi Tiny: 99.1M parameters, 197MB, Hindi, 24kHz mono, Satvik/Charvi voices, CPU supported, one-thread server benchmark ~8s per 7s speech. Model card notes no published MOS/human listening study.
+- It exposes per-phoneme prosody duration (25ms units); word alignment feasibility must be tested, not assumed. Pin revision `0d126520c5068ab6c42e886571bed57cbe855356`; compute a bundle SHA-256 manifest; no weights in repo/artifacts.
+- Official: https://huggingface.co/Oomni/mithi-v1-flash
