@@ -144,3 +144,8 @@ Batch 3 is GREEN only when one TTS engine is legally acceptable for the intended
 - Batch 2 whisper.cpp CPU preflight run `48962591969` was still building pinned whisper.cpp when inspected; no completion claimed.
 - **Status remains PARTIAL:** hosted contract suites are now verified, but 15 real synthetic TTS WAVs across three engines, actual engine/model hashes, native Hindi listening, legal distribution clearance and real-audio word alignment are not complete. No engine is production-selected.
 - Security/execution boundary: hosted Node tests and metadata-only fixtures; no model download, private voice/script/media, paid service, credentials, GPU, deploy, publish or merge.
+
+
+### Batch 2 CPU preflight evidence observed on the shared PR head (2026-12-12)
+- Run `48962591969` SUCCESS. Pinned whisper.cpp `1.9.6-dev` compiled into `whisper-cli`; CPU CLI advertises Hindi/JSON/word-timing flags. Deterministic Hindi timestamp suite: **10/10 tests PASS**; artifact `16611589300`, 2,223 bytes, ZIP SHA-256 `f120e70f4f6105926b97b530633a27a7fbdbe9f6d9207ca50769bf3d00073fb4`.
+- This is CPU build + timestamp-parser preflight only. No Hindi model weights downloaded and no real Hindi audio inference/accuracy or real-audio alignment demonstrated. Batch 2 remains PARTIAL.
