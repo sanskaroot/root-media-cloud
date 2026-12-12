@@ -69,3 +69,11 @@ Record IMPLEMENTED / REUSED / INTEGRATED, tests, Actions evidence, fixture hash,
 - Root cause: the harness script contains literal backslash-n characters between JavaScript statements when writing/navigating to `runtime-harness.html`; the browser harness therefore fails to execute correctly and never emits the ready event.
 - Corrective implementation: replace those literal sequences with real source newlines, capture page errors, assert the Lottie global exists, and retain a bounded 15-second readiness timeout. Keep the existing pinned lottie-web and Playwright versions, original fixture, CPU-only hosted runner, no private media, no paid APIs and no production video.
 - Re-run and inspect PNG/JSON/hash artifact. Actual runtime acceptance remains pending until successful render evidence and visual review.
+
+
+## Runtime visual inspection — defect confirmed — 2026-12-12
+- Latest hosted run `48905178092` completed successfully; artifact `16585266964` inspected locally.
+- Runtime report confirms lottie-web `5.13.0`, Chromium SVG renderer, frame 120 / 5 seconds, SVG 1280×720, 8 DOM nodes, and no browser page errors.
+- Actual PNG inspection **FAILS visual composition**: both expected objects render clipped/overlapped at the upper-left rather than at fixture coordinates (gold circle expected center [940,300], cream panel expected center [640,480]). This is a real runtime visual defect, not a pass.
+- Registered remediation before implementation: instrument the browser harness to capture SVG root attributes, layer/group transform matrices, SVG element bounding boxes, and a serialized SVG snapshot; compare observed object bounds against expected geometry. Determine whether fixture layer transforms or renderer sizing are responsible; fix only the confirmed cause, add fail-closed geometry assertions, rerun hosted Chromium render, and inspect the resulting PNG. Keep original authored geometry, pinned runtime, CPU-only runner, and no production adoption.
+- Current status: runtime execution PASS; visual acceptance FAIL/PARTIAL pending diagnosis and corrective rerun.
