@@ -25,7 +25,7 @@ test("PCM WAV inspection measures duration, peak and silence",()=>{
 test("audio QC rejects silence and clipping",()=>{
  const silent=inspectWavBuffer(wav(new Array(4410).fill(0)));
  assert.throws(()=>assertAudioQc(silent),/predominantly silent/);
- const clipped=inspectWavBuffer(wav([32767,0,0]));
+ const clipped=inspectWavBuffer(wav([32767,...new Array(4409).fill(0)]));
  assert.throws(()=>assertAudioQc(clipped),/clipped peak/);
 });
 test("audio QC rejects malformed and truncated WAV",()=>{
