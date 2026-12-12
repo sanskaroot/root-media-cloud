@@ -120,3 +120,21 @@ Security: synthetic-only fixture, max parallel 1, bounded timeouts, safe relativ
 - Minimized artifact ID `16619201821`, 1,679,253 bytes, exactly 9 files; ZIP SHA-256 `840d5d532aa443b71c7ed237ff131b7f0d488c7678ab8b7a613fd9324c85f862`. Downloaded/unpacked; artifact ZIP hash and all three MP4 hashes independently matched; final MP4 independently ffprobed.
 - Workflow hygiene verified: artifact excludes temporary node_modules/project workspaces; concurrency expression corrected. Node 20 deprecation warnings from pinned GitHub actions remain maintenance-only; run passed.
 - **Batch 5 technical acceptance GREEN for the synthetic two-chapter execution/retry/concat path.** Real film still remains outside this synthetic test.
+
+
+### CI package-source failure and register-first remediation (2026-12-12)
+- Run `48980410735`, job `150651698621` failed before the test stage: `sudo apt-get update` hit HTTP 403 from `https://packages.microsoft.com/ubuntu/24.04/prod`; Ubuntu noble main/updates/security indexes themselves downloaded successfully.
+- This is an unrelated third-party apt source failure, not a chapter renderer/test failure. The artifact step found no files because no render/tests had started.
+- Registered remediation on `feat/batch5-apt-source-isolation-20261212`: constrain apt metadata refresh to `/etc/apt/sources.list.d/ubuntu.sources`; install the same required packages and keep every test/QC step unchanged.
+- **Status: REGISTERED ONLY; exact-head hosted rerun required.** Do not promote prior synthetic technical acceptance evidence to this new head until it passes.
+
+
+### APT source isolation remediation — exact-head hosted E2E PASS (2026-12-12)
+- Feature branch: `feat/batch5-apt-source-isolation-20261212`; tested head `89335e3a80741e13b84d35d196f7ceb26fc0c070`.
+- Workflow [run `48981327152`](https://github.com/sanskaroot/root-media-cloud/actions/runs/48981327152), job `150654656272`: SUCCESS; all steps successful, including Ubuntu-only apt update, contract tests, controlled Chapter 2 failure, resume/retry, concat, QC and artifact upload.
+- Retry proof: `chapterOneReused=true`, `chapterOneShaPreserved=true`, `chapterTwoFailureInjected=true`; Chapter 1 SHA `48d9f88b8737fcac2468f652a26ca501b4436b07632d7825e37c0d5f3471c51f`; Chapter 2 SHA `f601a04a3803650daca8f699dae6d672a8f294d51402af0220ba402a35bda872`.
+- Final MP4 SHA `a97d0a0f406514c8ea60a2ade05655ef0beb0f21725e2eec0a89ba57a41e8370`; 874,005 bytes; 15.000s video / 15.021333s audio; 1280×720, 30/1 fps, H.264/yuv420p + AAC; all 9 ffprobe QC checks true; black-frame events 0.
+- Artifact `16619424250`, 1,679,253 bytes, 9 files; archive SHA-256 `5d637a4ac10f5f75b5a1aaee7f68d6029ed226404b615b3c3571acec801c8d6d`. Downloaded, archive hash independently matched, file list inspected, and chapter/final MP4 SHA values plus ffprobe streams/profile independently verified.
+- **Synthetic Batch 5 technical acceptance GREEN for this exact head.** Real film production and creative review remain outside this test; no production GREEN claimed.
+- APT fix scopes apt metadata refresh to Ubuntu noble source list only; third-party Microsoft source remains untouched. Existing package set and all downstream test/QC gates unchanged.
+- No private media, credentials, paid services, deployment, publishing, merge or force-push. PR #128 remains Draft.

@@ -35,7 +35,7 @@ jobs:
           node-version: "22.19.0"
       - name: Install runner media tools and Devanagari font
         run: |
-          sudo apt-get update
+          sudo apt-get update -o Dir::Etc::sourcelist="sources.list.d/ubuntu.sources" -o Dir::Etc::sourceparts="-" -o APT::Get::List-Cleanup="0"
           sudo apt-get install -y ffmpeg fonts-noto-core fontconfig woff2
           node --version
           ffmpeg -version | head -n 1

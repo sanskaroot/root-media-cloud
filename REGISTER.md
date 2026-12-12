@@ -2768,3 +2768,22 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Final MP4 SHA-256 `a97d0a0f406514c8ea60a2ade05655ef0beb0f21725e2eec0a89ba57a41e8370`; FFprobe 1280×720/30fps/H.264/yuv420p/AAC, A/V delta 21.333ms, zero black-frame events.
 - Artifact `16619201821`, 9 files, ZIP SHA-256 `840d5d532aa443b71c7ed237ff131b7f0d488c7678ab8b7a613fd9324c85f862`; downloaded and independently inspected.
 - **Batch 5 synthetic technical acceptance GREEN; production-film acceptance remains PARTIAL.**
+
+
+## Batch 5 CI runner package-source isolation — register-first (2026-12-12)
+- Feature branch: `feat/batch5-apt-source-isolation-20261212`, based on verified Batch 5 feature head `eee123b153eb247264cbbeaaf17d0c939696497c`.
+- Observed failure: Actions run `48980410735`, job `150651698621`; Ubuntu noble package indexes downloaded, but unrelated Microsoft production repository returned HTTP 403 and made global `apt-get update` exit 100 before tests started.
+- Planned correction: run apt metadata refresh against the runner's Ubuntu noble source file only (`/etc/apt/sources.list.d/ubuntu.sources`), leaving the third-party Microsoft source untouched; install existing FFmpeg, Noto, fontconfig and woff2 packages; keep all downstream tests and artifact gates unchanged.
+- Acceptance: exact-head workflow must complete chapter contracts, injected chapter-two failure, chapter-one SHA-preserving reuse, chapter-two retry, concat, ffprobe QC and artifact upload. No GREEN based on YAML change alone.
+- Boundaries: CI workflow and register only; no production media, secrets, paid services, local devices, deployment, publishing, merge or force-push.
+- Status: REGISTERED; implementation and hosted verification pending.
+
+
+### Batch 5 APT source isolation — exact-head E2E PASS (2026-12-12)
+- Tested branch head: `89335e3a80741e13b84d35d196f7ceb26fc0c070`; Actions run [`48981327152`](https://github.com/sanskaroot/root-media-cloud/actions/runs/48981327152), job `150654656272`: SUCCESS; all 12 job steps completed successfully.
+- Ubuntu-only apt metadata refresh succeeded; chapter planner/renderer contract tests passed; controlled Chapter 2 failure injection passed; resume reused Chapter 1 and rendered only Chapter 2; ordered concat, retry-only/hash evidence verification, final MP4 QC and artifact upload all passed.
+- Chapter 1 SHA-256 `48d9f88b8737fcac2468f652a26ca501b4436b07632d7825e37c0d5f3471c51f`; Chapter 2 SHA-256 `f601a04a3803650daca8f699dae6d672a8f294d51402af0220ba402a35bda872`; Chapter 1 immutable reuse and pre/post retry SHA preservation both true.
+- Final MP4 SHA-256 `a97d0a0f406514c8ea60a2ade05655ef0beb0f21725e2eec0a89ba57a41e8370`; 874,005 bytes; 15.000s video / 15.021333s audio; H.264, 1280×720, 30fps, yuv420p, AAC; all 9 QC checks true; black-frame events 0.
+- Artifact [`16619424250`](https://github.com/sanskaroot/root-media-cloud/actions/runs/48981327152/artifacts/16619424250), 1,679,253 bytes, 9 files; ZIP SHA-256 `5d637a4ac10f5f75b5a1aaee7f68d6029ed226404b615b3c3571acec801c8d6d`. Downloaded and independently inspected: archive digest matched; all three MP4 SHA-256 values matched receipts/report; all three MP4s independently ffprobed with expected video/audio streams and profile.
+- **Batch 5 synthetic two-chapter execution/retry/concat technical acceptance: GREEN for this exact tested head.** Production film, real user voice/stills, full documentary workflow and human creative review remain PARTIAL / not certified by this synthetic fixture.
+- Boundaries maintained: Ubuntu package-source isolation only; no secrets, paid APIs, production media, deployment, publishing, merge or force-push. PR #128 remains Draft.
