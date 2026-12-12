@@ -62,3 +62,12 @@ Integrate the verified Batch 5 chapter pipeline with Batch 6 audio/caption finis
 
 ## Register-first state
 This scope was appended to REGISTER.md before Batch 7 implementation. Current state is REGISTERED ONLY. Batch 5 two-chapter E2E and Batch 6 180-second synthetic media E2E passed at source head c82b7c68abc4c2d67909988d59fe16014c171a77; those results do not imply Batch 7 implementation.
+
+## Implementation slice 1 — film-level manifest contract (2026-12-12)
+- Added `production-library/film-integration/validate.js`: versioned film manifest validation for ordered unique accepted chapters, immutable SHA-256 references, chapter duration sum, 720p/30fps H.264/yuv420p + AAC profile, four downstream receipts bound to a chapter-input fingerprint, and promotion gates.
+- Added `downstreamInvalidation(previous,next)`: any chapter ID/order/hash/duration change invalidates concat, mix, captions and final QC receipts; unchanged chapter inputs preserve them.
+- Promotion is fail-closed: all three current revision-bound approvals (Outline, Script, Stills), rights-cleared production assets and human A/V review are required. A synthetic fixture cannot mark itself promoted.
+- Added `test.js` with 16 positive/negative assertions, including duplicate/order/hash/duration/profile errors, missing/stale downstream receipts, invalidation, stale approvals and rights/A/V review gates.
+- Added least-privilege Node 22.19.0 GitHub Actions workflow `.github/workflows/film-studio-batch7-integration.yml`, which runs Batch 7 tests plus reused Batch 5 executor and Batch 6 audio-caption contract suites; uploads text-only evidence.
+- Commits: validator `8c5f9986c72ee6d16e1143c1dd25bb93a395f514`; tests `046cd1ec0b5634f35cfc3e1e7e5102741af9b5fd`; workflow `7e81d30c379bbfff176c03b72d6ccd2f03b94fca`.
+- Runtime status: hosted exact-head verification pending. This slice does not yet invoke Batch 5 chapter rendering or Batch 6 FFmpeg finishing as one integrated multi-chapter execution; no full Batch 7 acceptance claim.
