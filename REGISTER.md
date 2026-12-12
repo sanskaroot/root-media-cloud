@@ -2429,3 +2429,33 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Do not merge this branch. Refresh the exact six-file FFmpeg benchmark change onto a new feature branch created from current main; register the refresh branch and acceptance gate before copying/implementing code. Preserve the old PR and its successful benchmark artifact as historical evidence only.
 - Required refresh verification: secret-free hosted FFmpeg workflow; real MP4/ffprobe metadata; frame-level QC; no black frames; artifact SHA; no audio claim unless an audio stream is actually present. Keep 1280x720/24fps existing benchmark target unless the registered spec explicitly says otherwise.
 - Remaining Batch 1 engine contracts already have successful hosted runs: Story #80 run 48817429489; Storyboard #81 run 48819330686; GSAP #82 run 48821762809; Typography #85 run 48899993298; integration #86 run 48823655082. These are reused only for their proven contracts, not full production acceptance.
+
+
+## Batch 1 closeout assessment — implementation/hosted verification complete; merge integration awaits approval — 2026-12-12
+
+### IMPLEMENTED
+- FFmpeg benchmark refreshed on clean current-main feature branch `fix/ffmpeg-effects-batch1-refresh-20261212`; stale PR #75 was not merged or rewritten.
+- New PR #89: https://github.com/sanskaroot/root-media-cloud/pull/89; exact head `032d473e7833428835f379d1bafbc665b2aa00a6`; base main; mergeable=true; open/unmerged.
+- The six benchmark files are now on the clean branch. Workflow runs only on the dedicated branch, permissions contents:read, one hosted job, no secrets.
+
+### INTEGRATED / REUSED
+- Script Schema v1 already merged by PR #58, merge SHA `8ff388b27d324032e41c59b0bb8828cdba419b43`; exact PR-head run `48345533211` SUCCESS, schema/sample tests and fail-closed credential/security workflow checks PASS.
+- Story Engine PR #80 run `48817429489` SUCCESS; Storyboard PR #81 run `48819330686` SUCCESS; GSAP calibration PR #82 run `48821762809` SUCCESS; Typography PR #85 run `48899993298` SUCCESS; Production Library integration PR #86 run `48823655082` SUCCESS. These prove their respective contract scopes, not full production acceptance.
+- GSAP renderer PR #77 was previously merged with user approval (merge SHA `33af77e46a656d5116c128896c505c9187a87ddf`); its hosted motion-render evidence remains recorded.
+- Lottie fix PR #88 exact-head run `48915623857` SUCCESS; artifact `16591055673`; it is stacked on PR #78 and remains open/unmerged. Shape-only runtime geometry scope only.
+
+### TEST EVIDENCE — FFmpeg refresh
+- GitHub Actions run **48916698698 — SUCCESS** on exact head `032d473e7833428835f379d1bafbc665b2aa00a6`.
+- Job `Render and QC isolated effects sample`: SUCCESS; all steps SUCCESS.
+- FFmpeg/FFprobe 6.1.1-3ubuntu5, installed only on disposable Ubuntu 24.04 runner.
+- 10.6-second synthetic MP4, 1280x720, 24fps, H.264/yuv420p, intentionally no audio; zoompan, xfade, drawtext, overlay exercised.
+- QC **9/9 PASS**; zero black-frame events; three distinct sample frames; output non-empty; fonts present; render wall time 1 second.
+- Artifact ID **16591625250**, size 10,383,258 bytes; ZIP SHA-256 `ae86a7f995fdb7807994d52459bf7bcffb7ba70e31a1295f98a2abbd7c9c7699`. Artifact retained three days. MP4 SHA and QC JSON are inside artifact.
+
+### SECURITY & EXECUTION-BOUNDARY EVIDENCE
+- Hosted ephemeral runner only; contents:read; one job; no credentials/secrets; no provider/API calls; no paid service; no laptop/local rendering; no publishing/deployment. Synthetic-only media. FFmpeg and Noto fonts installed only in ephemeral runner.
+
+### STATUS
+- **Batch 1 implementation and hosted technical verification: COMPLETE.**
+- **Batch 1 integration into main: PARTIAL / BLOCKED pending explicit user approval** for the open dependent PR chain (#79 → #80 → #81 → #86, plus #82/#85/#89 and Lottie #78/#88 as separately scoped). No merge performed because approval is not recorded. No PR is marked production-adopted solely from contract tests.
+- Batch 1 is not GREEN until the user-approved merge/integration decision and post-merge verification are complete. The next batch must not silently bypass this dependency gate.
