@@ -210,7 +210,7 @@ for i, b in enumerate(clean, 1):
       tl.from("#scene-{i} .central-core", {{ scale: 0.2, rotation: -90, transformOrigin: "50% 50%", opacity: 0, duration: 0.85, ease: "back.out(1.5)" }}, {start+1.25:.3f});
       tl.from("#scene-{i} .building-lines path", {{ scaleX: 0, transformOrigin: "left center", stagger: 0.13, duration: 0.4, ease: "power2.out" }}, {start+1.55:.3f});
       tl.from("#scene-{i} .wing-tag", {{ y: 30, opacity: 0, stagger: 0.16, duration: 0.5, ease: "power2.out" }}, {start+2.0:.3f});
-      tl.to("#scene-{i} .core-ring", {{ rotation: 360, transformOrigin: "50% 50%", duration: 8, ease: "none" }}, {start+2.0:.3f});
+      tl.to("#scene-{i} .core-ring", {{ rotation: 360, transformOrigin: "50% 50%", duration: {min(8.0,max(0.5,DURATION-start-2.2)):.3f}, ease: "none" }}, {min(start+2.0,DURATION-0.5):.3f});
         ''')
     elif b[0] == "scale":
         scene_js.append(f'''
