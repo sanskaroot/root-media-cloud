@@ -44,3 +44,15 @@ Produce a short narrated Hindi Shaurya Bhawan pilot using the user's recorded vo
 
 ### Status
 REGISTERED. Implementation, Actions run and artifact inspection pending.
+
+
+## Implementation snapshot — 2026-12-12
+
+- Master register and this detailed register were committed before implementation.
+- Added `.github/workflows/shaurya-bhawan-voice-pilot.yml`: Cloud Runner downloads the exact `Shaurya/shaurya.audio.mp3` Release asset, checks size (6,494,385 bytes) and SHA-256, probes the source, processes a separate WAV copy using conservative high-pass/low-pass and EBU loudness normalization, renders original scenes, muxes narration, runs FFprobe/black/freeze QC, and uploads an artifact with seven-day retention.
+- Added `scripts/render_shaurya_bhawan_pilot.py`: eight original symbolic vector scenes, duration-derived timing, 1280x720/24fps H.264, AAC narration. No bear/elephant copy or fixed anchors; no unverified Shaurya Bhawan facts are asserted.
+- Commits: master register `e273d4dd1df264514ee2b911546b2d77e1b000c1`; detailed register `50b0e20e5bc6a2ac273c542487c0f180710982e6`; workflow `5827e382a7acf28c921760dfaec2a1f96bf9a82b`; renderer `a14850310750be98ba7a2d0c65a2ad17b762b262`.
+- Original Release asset is read-only to this workflow; processing writes a separate file. No silence is removed, no voice cloning/replacement, no TTS.
+- Hosted run and media inspection are pending. No result is claimed for download, audio quality, render, QC or artifact until Actions executes.
+- Security: least-privilege `contents: read`, no secrets, paid services, deployment, public publishing or main-branch mutation.
+- Status: PARTIAL — implementation present on feature branch; execution and human review pending.
