@@ -2584,3 +2584,23 @@ CPU-first, single worker by default, pinned Actions/dependencies, least-privileg
 - Acceptance: five distinct credible sources where topic supports them; source/claim traceability; Hindi outline/script; all eight scene types only; quote <=15 words; durationSec null pre-voice; GATE 1/GATE 2 enforced and stale approvals rejected; exact-head hosted evidence/artifact inspection.
 - Security: allowlisted public provider hosts only; no arbitrary URL fetching/SSRF; CPU-only one worker; model weights ephemeral, not committed or uploaded; no secrets/private assets/paid APIs/GPU/publishing/deployment.
 - **Batch 2 status: REGISTERED; implementation pending.**
+
+
+### Batch 2 schema compatibility amendment — register-first
+- Batch 1's chapter schema currently requires scenes, but Outline/GATE 1 occurs before Script and therefore legitimately has no scenes yet.
+- Before changing the schema, register the correction: permit empty chapter scenes during research/outline draft; enforce at least one scene per chapter when script enters pending_review/approved. Add positive/negative tests.
+- This preserves film.json as the only canonical state and does not weaken script acceptance.
+
+
+### Batch 2 approval revision semantics — registered before code change
+- Downstream script/voice/stills additions increment the global film revision but must not invalidate an unchanged earlier gate. Receipt validity therefore requires receipt revision <= current film revision plus exact gate-content SHA match.
+- Any mutation to a gate's own content removes that gate receipt and all downstream receipts: research/outline changes remove all; script change keeps only GATE 1; stills change keeps GATE 1+2; voice/render/mix/QC changes keep all three approvals.
+- This preserves hash-bound review and avoids a false invalidation when the canonical film advances to the next stage.
+
+
+### Film Studio Batch 2 — implementation snapshot (2026-12-12; offline verification pending)
+- Implemented public metadata adapters for OpenAlex, Crossref and Wikimedia discovery; source normalization/dedupe; HTTPS host allowlist, redirect rejection, bounded retries/timeouts/response sizes; claim/source audit.
+- Implemented manual structured import and optional llama.cpp CPU adapter (pinned model SHA required; no model weights downloaded); outline/script schemas and generators; gate review packets and merge-backed approval verifier/receipt helper.
+- Corrected canonical schema for outline-only chapters with empty scenes before GATE 1; script review requires scenes. Added chapter claimRefs/sourceRefs and preserved hash-bound upstream approvals across downstream revision increments.
+- Live provider smoke run `48932012364` SUCCESS at `436a7e599af0b50d25945eb2941c439d6d24583a`: OpenAlex 3, Crossref 3, Wikimedia 3 candidate records for ancient pyramids topic. Metadata connectivity only, not research completion.
+- **PENDING:** exact-head offline Actions tests/artifact inspection; real Hindi model bakeoff; actual GitHub event integration for merge-backed GATE 1/GATE 2. No production LLM selected and no real topic outline/script acceptance yet.
