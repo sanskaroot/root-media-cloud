@@ -36,15 +36,15 @@ Integrate the verified Batch 5 chapter pipeline with Batch 6 audio/caption finis
 - No merge, main push or destructive Git operation without explicit approval.
 
 ## Acceptance criteria
-- [ ] Inspect and document existing schemas and ownership before implementation.
-- [ ] Versioned integration manifest validates chapter identity/order/hash/duration and finishing receipt references.
-- [ ] Positive/negative tests cover malformed manifests, duplicate/out-of-order chapters, stale hashes and duration/profile mismatch.
-- [ ] Controlled single-chapter failure proves verified chapters are reused and only the failed chapter rerenders.
-- [ ] Upstream hash change invalidates downstream concat/mix/caption/QC receipts.
-- [ ] Final MP4 is concatenated in exact manifest order and finished through existing Batch 6 FFmpeg path.
-- [ ] ffprobe/QC/release receipts are generated; manifest, sidecar and artifact hashes agree.
-- [ ] Promotion remains blocked without all three current human approvals and real production asset/rights evidence.
-- [ ] Exact-head hosted CI passes and artifact evidence is independently inspected.
+- [x] Inspect and document existing schemas and ownership before implementation.
+- [x] Versioned integration manifest validates chapter identity/order/hash/duration and finishing receipt references.
+- [x] Positive/negative tests cover malformed manifests, duplicate/out-of-order chapters, stale hashes and duration/profile mismatch.
+- [x] Controlled single-chapter failure proves verified chapters are reused and only the failed chapter rerenders.
+- [x] Upstream hash change invalidates downstream concat/mix/caption/QC receipts (covered by deterministic contract tests and hosted Batch 7 contract workflow).
+- [x] Final MP4 is concatenated in exact manifest order and finished through existing Batch 6 FFmpeg path (synthetic integration fixture).
+- [x] ffprobe/QC/release receipts are generated; manifest, sidecar and artifact hashes agree (independently verified).
+- [x] Promotion remains blocked without all three current human approvals and real production asset/rights evidence.
+- [x] Exact-head hosted CI passes and artifact evidence is independently inspected.
 
 ## Test evidence plan
 - Contract tests: Node syntax and deterministic positive/negative fixtures.
@@ -118,3 +118,9 @@ This scope was appended to REGISTER.md before Batch 7 implementation. Current st
 - Film integration manifest validates true; two ordered chapter receipts total 15s; concat/mix/caption/final-QC receipts share the expected chapter-input fingerprint. Release manifest and film manifest correctly remain BLOCKED: Outline, Script and Stills approvals pending; production rights-cleared assets=false; human A/V review=false. No self-approval or promotion.
 - Artifact contents and JSON receipts inspected locally; no image/video previews surfaced in chat. This is a synthetic integration acceptance only, not a production film acceptance.
 - Batch 7 implementation and synthetic hosted integration slice: VERIFIED PASS. Production release readiness: BLOCKED pending all three human approvals, rights-cleared production assets and human watch/listen review. No merge, deployment or publishing.
+
+
+## Batch 7 technical closure — synthetic integration verified (2026-12-12)
+- Technical acceptance checklist above is complete for the synthetic pipeline. See exact run IDs, artifact digests, MP4 hashes, ffprobe and QC results in the independent verification section immediately above.
+- Batch 7 production readiness is intentionally NOT GREEN: human Outline/Script/Stills approvals, rights-cleared production assets and human watch/listen acceptance are still outstanding. The synthetic 15s chapter fixture looped to the 180s Batch 6 finishing contract is a test harness adaptation only.
+- PR #129 remains Draft and unmerged; no deployment or publishing.
