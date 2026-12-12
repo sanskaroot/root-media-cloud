@@ -1,0 +1,45 @@
+name: Batch 5 Shorts QC and Recovery
+on:
+  push:
+    branches:
+      - 'feat/batch5-shorts-qc-recovery-20261212'
+    paths:
+      - 'production-library/shorts-qc/**'
+      - 'register/BATCH5_SHORTS_QC_RECOVERY.md'
+      - '.github/workflows/batch5-shorts-qc-recovery.yml'
+  pull_request:
+    paths:
+      - 'production-library/shorts-qc/**'
+      - 'register/BATCH5_SHORTS_QC_RECOVERY.md'
+      - '.github/workflows/batch5-shorts-qc-recovery.yml'
+permissions:
+  contents: read
+concurrency:
+  group: batch5-shorts-qc-recovery
+  cancel-in-progress: false
+jobs:
+  shorts-qc-recovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.19.0'
+      - name: Syntax and profile validation
+        run: |
+          node --check production-library/shorts-qc/validate.js
+          node -e "const p=require('./production-library/shorts-qc/profiles.v1.json'); if(p.profiles.length!==3) process.exit(1); console.log('3 delivery profiles: PASS')"
+      - name: Deterministic QC and recovery tests
+        run: node production-library/shorts-qc/test.js
+      - name: Upload evidence
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: batch5-shorts-qc-recovery-evidence
+          path: |
+            production-library/shorts-qc/
+            register/BATCH5_SHORTS_QC_RECOVERY.md
+          retention-days: 3
+          if-no-files-found: error
