@@ -78,3 +78,33 @@ For each narration line:
 Batch 3 is GREEN only when one TTS engine is legally acceptable for the intended publishing/distribution model, five Hindi samples pass human review, per-line WAV/QC and word timing are verified, and all evidence is registered.
 
 **Batch 3 status: REGISTERED; implementation pending.**
+
+
+## Candidate B refinement — Mithi v1 Flash (registered before model download)
+- Prefer benchmarking `Oomni/mithi-v1-flash` before Tiny: 99.1M parameters, 197 MB, 24 kHz mono, Hindi plus ten other Indic languages, Satvik/Charvi voices, Apache-2.0; commercial use permitted with license/credit retention. CPU inference is supported; model card reports roughly 8 seconds per 7 seconds of speech on a high-end server CPU with one thread, so the laptop is not a target for this model.
+- The model generates per-phoneme prosody durations in 25 ms units, which may support deterministic word alignment if phoneme-to-word mapping can be verified. No public MOS or human listening study is published; human review remains mandatory.
+- Pin model revision `0d126520c5068ab6c42e886571bed57cbe855356`; use the model's `inference.py` CPU mode, one thread. Compute and register a bundle SHA-256 manifest over every downloaded model/code file; no weights in Git or artifacts.
+- Official model card: https://huggingface.co/Oomni/mithi-v1-flash ; source commit: https://huggingface.co/Oomni/mithi-v1-flash/commit/0d126520c5068ab6c42e886571bed57cbe855356
+- Mithi Tiny remains a lightweight fallback (13.2M params, <10MB, Apache-2.0) if Flash is too slow; it is not counted as a distinct engine from Mithi.
+
+
+## Implementation snapshot — voice contract/core (2026-12-12; hosted tests pending)
+
+**IMPLEMENTED**
+- Canonical voice-line provenance fields: engine/version, model/revision/SHA, model license/license status, voice ID, script revision/hash, sample rate/channels/count, measured duration, audio SHA, alignment status/method and word timings.
+- PCM16 mono WAV QC parser: duration, sample rate/count, peak/RMS, silence ratio, clipping count and SHA-256; rejects corrupt, silent, clipped, stereo or unsupported sample-rate audio.
+- Piper 1.9.0 CPU adapter and Python runner. Uses `PiperVoice.load(..., include_alignments=True)` to patch the ONNX model in memory (requires `piper-tts[alignment]`); collects per-phoneme sample counts and maps them to words using actual space boundaries. If the model has no alignment output or mapping fails, word timing remains pending.
+- Mithi v1 Flash CPU adapter with one-thread limit, pinned revision input and required file/bundle SHA manifest; helper uses model-provided `Mithi` Python API. Apache-2.0; no weights downloaded.
+- eSpeak NG Hindi baseline adapter; records exact runtime version; no word alignment claimed.
+- Voice stage requires valid GATE 2, writes WAVs only to a private output directory outside the public repo, records per-line provenance, fills measured scene duration and is PARTIAL until voice selection, license and word timing are all approved/verified. It refuses untracked or hash-changed outputs.
+- Contract tests for audio QC, Piper phoneme-to-word mapping, model manifest integrity, private-output boundary, GATE 2 enforcement, resumability and complete/partial voice status.
+
+**PENDING**
+- Exact-head hosted Actions and artifact inspection for this branch.
+- Real CPU bakeoff: five synthetic Hindi lines × Piper Rohan, Mithi v1 Flash and eSpeak NG; model download, checksums, runtime/RAM and 15 WAV outputs.
+- Human Hindi listening review and legal decision for Piper/IITM EULA downstream restrictions; no voice engine selected.
+- Real Piper model alignment has not yet been tested; synthetic mapper tests are not real alignment acceptance.
+- Mithi v1 Flash has no verified word-timing extraction yet; remains line-audio-only pending.
+- No production film audio, private scripts or real media in public repository.
+
+**STATUS:** PARTIAL — voice contract and adapters implemented; real engine bakeoff, human selection and real word-alignment evidence remain pending.
