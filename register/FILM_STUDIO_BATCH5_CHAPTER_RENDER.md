@@ -62,3 +62,20 @@ Batch 5 remains PARTIAL until the hosted two-chapter render, induced single-chap
 ### Assertion wording correction
 - Corrected the accepted-output guard message to explicitly state “accepted chapter output is immutable” (commit `f103f40fb1687ca2d2302438d48bc48956f53bb0`). This aligns the emitted diagnostic with the existing fail-closed behavior and the contract assertion.
 - The first run's 19/20 result is retained as history. Exact-head rerun after this fix has not yet appeared in the workflow-run lookup; no corrected CI pass is claimed.
+
+
+### Hosted exact-head contract verification — correction confirmed
+- Latest feature head: `ed11d23c01ffecdc74d2f0df36714efdafa8ebcd`.
+- Chapter Render Contracts run `48975233206`, job `150635078383`: SUCCESS. Logs explicitly report **20/20 tests passed**, 0 failed, including immutable-output rejection, stale-only retry classification, exact-hash reuse, ordered aggregation and traversal/duplicate-receipt guards.
+- Synthetic-only artifact `16616639480`, 7,213 bytes, SHA-256 `baf11c6b56cd22ea9be167566ddab3f487d378a55e670dbb4b8026c8b2e2d39b`; expires 2026-12-15.
+- This verifies the planning/receipt contract only. No chapter MP4 render, real failure injection, concat or ffprobe A/V acceptance is implied. Batch 5 remains PARTIAL.
+
+### Next registered slice — real two-chapter synthetic execution
+1. Reuse the existing Batch 9 HyperFrames manifest builder and `manifest-to-hyperframes.js` adapter plus FFmpeg final encoder; no new renderer, no second encoder, no new dependency.
+2. Implement a Batch 5 executor that accepts only the frozen approved plan and an injected render adapter; each chapter receives a deterministic isolated output directory and receipt. Workers cannot write `film.json` or another chapter's path.
+3. Serialize execution (concurrency=1), calculate output SHA-256 from actual bytes, and preserve accepted outputs as immutable. Failure injection is test-only and must not delete or overwrite a successful chapter.
+4. Run at least two tiny synthetic Hindi chapter chunks through HyperFrames/Chromium and FFmpeg in hosted CI; fail chapter 2 once, resume, and prove chapter 1's SHA remains identical and only chapter 2 reruns.
+5. Validate concat stream compatibility and final MP4 with ffprobe/QC; upload synthetic-only artifact and inspect exact-head logs/artifact digest.
+6. Before implementation, port/reuse audit must verify the Batch 9 renderer source and workflow dependencies against this branch. PR #125 is a separate branch based on an older base; do not merge, rebase or force-push it. Copy only the minimum reviewed renderer files/dependencies into a new isolated Batch 5 feature branch or implement a narrow adapter after checking dependencies.
+
+Security: synthetic-only fixture, max parallel 1, bounded timeouts, safe relative paths, no arbitrary shell input, no secrets, no model/package downloads, no production user videos, no publish/deploy/merge. Batch 5 stays PARTIAL until hosted E2E evidence passes.
