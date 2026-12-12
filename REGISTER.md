@@ -2261,3 +2261,61 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Hosted HyperFrames lint/render, ffprobe/QC, frame inspection, black-frame scan and MP4 SHA-256 remain **PENDING**. The available GitHub connection has no workflow-dispatch action, and subsequent app-authored commits did not yield a new Actions run.
 - Status: **PARTIAL** — implementation integrated on main; production/render acceptance not yet verified. Do not report GREEN.
 - Security boundary unchanged: synthetic assets, one hosted worker, no paid APIs, private audio, TTS, secrets, publishing, RME/Worker or BullRoot changes.
+
+
+## Batch 4 — Lottie Animation Asset Library compatibility pilot — REGISTERED FIRST — 2026-12-11
+- Repository/scope: `sanskaroot/root-media-cloud` only.
+- Feature branch: `feat/lottie-asset-library-batch4`; based on current main.
+- Goal: test a small, original, shape-only Lottie JSON asset as a candidate reusable animation format within the existing HyperFrames/GSAP production lane.
+- Planned deliverables: license/provenance policy, one original vector-only Lottie fixture, deterministic JSON/schema/asset-reference checks, static preview harness/compatibility notes, and a GitHub-hosted CPU validation workflow if repository Actions can execute.
+- Licensing gate: no downloaded community asset. Record that Lottie JSON is a file format, not a blanket license; any future third-party animation must have per-asset commercial-use permission, attribution obligations, redistribution rights and source provenance checked before admission. Use original authored geometry for this pilot.
+- Technical gate: validate version/framerate/duration/layer bounds, supported shape-layer primitives, no external image/font/audio references, no expressions or scripts, and deterministic bounds. Do not introduce a Lottie runtime dependency until a separately evidenced compatibility need exists.
+- Integration policy: Lottie is an optional reusable asset source only; GSAP remains the existing scene/timeline owner inside HyperFrames, FFmpeg remains final renderer. No parallel renderer.
+- Constraints: one GitHub-hosted CPU worker, no laptop-heavy rendering, no paid APIs/assets, no new credentials, no private voice/WAV, no TTS, no publishing, no accepted-video replacement, no ROOT Media Engine/Worker or BullRoot.
+- Acceptance: deterministic tests, valid original fixture, inspectable preview/metadata, hosted evidence if available, security/dependency/license review. Code-only is not GREEN.
+- Register-first status: **REGISTERED; implementation not started.**
+
+
+## Batch 4 — Lottie Animation Asset Library compatibility pilot — IMPLEMENTED / PARTIAL — 2026-12-11
+- Registration-first completed on branch `feat/lottie-asset-library-batch4`; detailed brief: `register/LOTTIE_ASSET_LIBRARY_BATCH4.md`.
+- Original shape-only JSON fixture, strict validator, 10-case test suite, labelled static SVG reference preview and CPU-only GitHub Actions workflow added.
+- No third-party asset or Lottie runtime dependency introduced; original geometry only. Lottie remains optional asset input, GSAP/HyperFrames scene owner, FFmpeg final renderer.
+- Local Node 22.16.0 evidence: syntax checks PASS; fixture contract PASS; 10/10 validator tests PASS.
+- Workflow uses Ubuntu 24.04, Node 22.19.0, one worker, no package installs or network runtime dependencies, artifact retention 3 days.
+- Hosted Actions run 48786473305 SUCCESS: Node 22.19.0, fixture contract PASS, 10/10 tests PASS, SHA-256 capture and evidence artifact upload PASS. Fixture SHA-256 `7b40e4866f9bfdb46107337d05e38c2651bb8ad64fb9df043b10d63206cc2b80`; preview SHA-256 `a25a484dca695a6688e442930769ef0cb69dccc074ccbc4a7c3b16617fbebef4`; artifact ID 16523258806; artifact ZIP SHA-256 `9ec1af2df1ad823271535c079eb951b9ad1f380a92fab922953e9c1e26e0b80c`; expires 2026-12-14. Run: https://github.com/sanskaroot/root-media-cloud/actions/runs/48786473305.
+- Actual Lottie player rendering, HyperFrames runtime integration and visual review remain PENDING; no production adoption/Green claim.
+- License gate: format is not a license. Future assets require per-item provenance, commercial permission, attribution and redistribution/modification rights review. Pilot contains only original authored geometry.
+- Security/cost boundary: no paid APIs/assets, secrets, private voice/audio, TTS, deployment/publishing, accepted-video changes, RME/Worker or BullRoot.
+- Current implementation branch head recorded after the final PR preparation commit; PR review/merge remains separate and requires explicit user approval.
+
+ 
+## Runtime acceptance extension — REGISTERED BEFORE IMPLEMENTATION — 2026-12-12
+- Extend the original shape-only fixture pilot with a real browser runtime render using official `airbnb/lottie-web` (MIT) pinned to an exact package version and integrity hash.
+- Use a disposable Ubuntu 24.04 hosted runner, one worker, browser-based SVG renderer, and a fixed frame capture at known timestamps; validate rendered SVG nodes/non-empty frame output and compare against known fixture geometry.
+- Do not treat the existing hand-authored SVG reference as runtime evidence. Preserve its explicit reference-only label.
+- No third-party animation asset; original authored JSON only. No external images/fonts/audio, expressions, scripts, paid API, secrets, or production video.
+- Record package version/license, browser version, render logs, frame artifact and SHA-256. No production adoption until visual frame review and user approval.
+- Architecture remains Lottie asset input only; HyperFrames + GSAP own scene composition/timeline, FFmpeg owns final encoding.
+- **REGISTERED FIRST; runtime implementation not yet started.**
+
+
+## Lottie runtime timeout diagnosis and correction — REGISTERED FIRST — 2026-12-12
+- Failed hosted run `48901514149`: package installation and Chromium installation succeeded; the browser render step timed out waiting for `window.__renderReady` (30 seconds); artifact/hash steps were skipped.
+- Root cause identified from committed harness: two JavaScript source lines contained literal `\\n` escape text between statements after the harness-file navigation change. This makes the generated browser harness invalid, so the `DOMLoaded` event never sets the ready flag. The failure is in the test harness, not evidence of a Lottie player defect.
+- Corrective scope: write a syntactically valid harness file with actual line breaks, capture `pageerror`/console errors, fail fast if `window.lottie` or the animation instance is unavailable, and retain a bounded readiness timeout. Keep fixture, pinned runtime, Chromium, synthetic-only scope and security boundaries unchanged.
+- Re-run hosted Lottie SVG render, capture PNG + JSON + hashes and inspect artifact before acceptance. No production adoption until visual review.
+- **REGISTERED FIRST; corrective implementation pending.**
+
+
+## Lottie hosted runtime visual review — defect registered before remediation — 2026-12-12
+- Hosted run `48905178092` completed SUCCESS: pinned lottie-web + Playwright install, Chromium, SVG render, hashes and artifact upload all passed.
+- Artifact `16585266964`, SHA-256 `2b0e206c1e183c2b93061b29c2f54a5ca2c5dfa952e1f556e61c3d6a15432f25`, downloaded and inspected. Runtime JSON reports SVG 1280×720, 8 nodes, zero page errors.
+- Visual frame review found rendered artwork confined to a small top-left region of the 1280×720 frame; automated node-count/size checks are insufficient. This is a visual acceptance defect, not a browser execution failure.
+- Remediation required: inspect fixture composition/layer transforms and SVG viewBox/bounds; correct original authored fixture or renderer capture as appropriate; add meaningful visual bounds/coverage acceptance (not only SVG dimensions/node count); rerun and inspect frame before accepting.
+- Preserve original authored-only asset, pinned dependencies, no private media, no paid services, no production integration. **Runtime execution PASS; visual acceptance PARTIAL.**
+
+
+## Lottie SVG geometry diagnosis — REGISTERED BEFORE CORRECTION — 2026-12-12
+- Run `48906006969` SUCCESS, diagnostic artifact `16585529984`, ZIP digest `sha256:4690ba673748a863065f91cb164c8fddd568624ae8b6d8c157a37eafa2f5132f`.
+- Root SVG/viewBox and 1280×720 browser bounds are correct; both layer groups render with identity transforms and paths remain centered at origin. The authored fixture's layer positions are missing from the rendered transforms. This isolates the defect to layer transform serialization/application, not viewport sizing.
+- Next: compare fixture `ks` transform serialization against a known-valid shape-layer fixture accepted by pinned lottie-web@5.13.0; correct the source JSON only after confirmation; add object-center/bounds assertions, rerun and inspect PNG. Visual acceptance remains FAIL/PARTIAL until then.
