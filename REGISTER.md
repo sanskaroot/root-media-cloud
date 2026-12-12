@@ -2584,3 +2584,9 @@ CPU-first, single worker by default, pinned Actions/dependencies, least-privileg
 - Acceptance: five distinct credible sources where topic supports them; source/claim traceability; Hindi outline/script; all eight scene types only; quote <=15 words; durationSec null pre-voice; GATE 1/GATE 2 enforced and stale approvals rejected; exact-head hosted evidence/artifact inspection.
 - Security: allowlisted public provider hosts only; no arbitrary URL fetching/SSRF; CPU-only one worker; model weights ephemeral, not committed or uploaded; no secrets/private assets/paid APIs/GPU/publishing/deployment.
 - **Batch 2 status: REGISTERED; implementation pending.**
+
+
+### Batch 2 schema compatibility amendment — register-first
+- Batch 1's chapter schema currently requires scenes, but Outline/GATE 1 occurs before Script and therefore legitimately has no scenes yet.
+- Before changing the schema, register the correction: permit empty chapter scenes during research/outline draft; enforce at least one scene per chapter when script enters pending_review/approved. Add positive/negative tests.
+- This preserves film.json as the only canonical state and does not weaken script acceptance.
