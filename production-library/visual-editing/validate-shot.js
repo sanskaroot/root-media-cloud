@@ -10,12 +10,12 @@ if(m.schema_version!=="1.0.0"||m.kind!=="visual_editing_shot_manifest")fail("uns
 if(!m.canvas||![m.canvas.width,m.canvas.height,m.canvas.fps].every(Number.isFinite))fail("invalid canvas");
 if(!Array.isArray(m.shots)||!m.shots.length)fail("shots required");
 const assets=new Map((a.assets||[]).map(x=>[x.asset_id,x]));
-const seen=new Set(); let previousStart=-1;
+const seen=new Set(); let previousStart=-1, previousEnd=0;
 for(const s of m.shots){
  if(!id.test(s.shot_id||"")||!id.test(s.scene_id||""))fail("invalid shot/scene id");
  if(seen.has(s.shot_id))fail("duplicate shot id"); seen.add(s.shot_id);
  if(!Number.isFinite(s.start)||s.start<0||!Number.isFinite(s.duration)||s.duration<=0||s.duration>600)fail("invalid timing");
- if(s.start<previousStart)fail("shots must be ordered by start"); previousStart=s.start;
+ if(s.start<previousStart)fail("shots must be ordered by start"); if(s.start<previousEnd)fail("shot timeline overlap"); previousStart=s.start; previousEnd=s.start+s.duration;
  if(!Array.isArray(s.source_asset_ids)||!s.source_asset_ids.length)fail("source assets required");
  for(const aid of s.source_asset_ids){const asset=assets.get(aid);if(!asset)fail("missing source asset: "+aid);if(asset.rights_review_status==="rejected")fail("rejected source asset: "+aid);}
  if(!Array.isArray(s.visuals)||!s.visuals.length)fail("visual treatment required");
