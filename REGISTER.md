@@ -2590,3 +2590,9 @@ CPU-first, single worker by default, pinned Actions/dependencies, least-privileg
 - Batch 1's chapter schema currently requires scenes, but Outline/GATE 1 occurs before Script and therefore legitimately has no scenes yet.
 - Before changing the schema, register the correction: permit empty chapter scenes during research/outline draft; enforce at least one scene per chapter when script enters pending_review/approved. Add positive/negative tests.
 - This preserves film.json as the only canonical state and does not weaken script acceptance.
+
+
+### Batch 2 approval revision semantics — registered before code change
+- Downstream script/voice/stills additions increment the global film revision but must not invalidate an unchanged earlier gate. Receipt validity therefore requires receipt revision <= current film revision plus exact gate-content SHA match.
+- Any mutation to a gate's own content removes that gate receipt and all downstream receipts: research/outline changes remove all; script change keeps only GATE 1; stills change keeps GATE 1+2; voice/render/mix/QC changes keep all three approvals.
+- This preserves hash-bound review and avoids a false invalidation when the canonical film advances to the next stage.
