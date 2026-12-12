@@ -1,0 +1,35 @@
+name: Batch 4 — Educational Visual Editing Contracts
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "production-library/visual-editing/**"
+      - "production-library/character-background-fixtures/**"
+      - "register/BATCH4_EDUCATIONAL_VISUAL_EDITING.md"
+      - ".github/workflows/visual-editing-batch4.yml"
+      - "REGISTER.md"
+permissions:
+  contents: read
+jobs:
+  visual-editing:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.19.0"
+      - name: Validate shot manifest and source provenance
+        run: node production-library/visual-editing/validate-shot.js production-library/visual-editing/fixtures/shot-manifest.v1.json production-library/character-background-fixtures/asset-manifest.v1.json
+      - name: Run visual editing contract tests
+        run: node production-library/visual-editing/test-shot.js
+      - name: Upload evidence
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: visual-editing-batch4-evidence
+          path: |
+            production-library/visual-editing/
+            register/BATCH4_EDUCATIONAL_VISUAL_EDITING.md
+            REGISTER.md
+          retention-days: 3
+          if-no-files-found: error
