@@ -2373,3 +2373,12 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Post-merge main verified at `4085a83eaf8a2ac4e70f359eb97fde53c09e175e`; dedicated workflow and implementation files present. No push workflow expected for this PR-only workflow.
 - Security/execution boundary: ubuntu-24.04, Node 22.19.0, pinned actions, contents:read, original synthetic fixtures only. Rights remain pending; no production art approval, paid APIs, secrets, private media, rendering, publishing/deployment, RME/Worker or BullRoot.
 - Status: Character/Background contract implementation and hosted verification integrated. This does not certify production art licensing or actual character animation/rendering.
+
+
+## Batch 2 — whisper.cpp Hindi word-timing clean-mainline refresh — 2026-12-12
+- Historical PR #76 is 1+ commits behind current main and not mergeable; do not merge the stale branch. Its parser, 10 deterministic tests and pinned upstream CPU build are reusable source material only.
+- Register-first branch: `feat/whispercpp-hindi-word-timing-clean-mainline-20261212` from current main `c0ca54d0c550c3b579ef63e3eacae34930189fea`.
+- Reapply only transcription adapter, deterministic tests, batch register and CPU preflight workflow; pin GitHub Actions by immutable SHA and preserve all unrelated current register entries.
+- Acceptance: exact-head CPU build, 10/10 tests, artifact download/inspection, ahead-only compare, mergeability and post-merge main verification.
+- Real Hindi ASR remains separately blocked: no rights-cleared Hindi WAV/reference transcript supplied or approved; no model weights download until provenance/license, immutable revision, SHA and runtime cost are reviewed. Do not claim real inference accuracy from synthetic fixtures.
+- Boundaries: CPU-only, one worker/thread for any future inference, no GPU, paid APIs, secrets, TTS, publishing/deployment, private voice data, RME/Worker or BullRoot.
