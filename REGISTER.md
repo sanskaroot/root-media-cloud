@@ -2650,3 +2650,90 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Artifacts downloaded and inspected: voice log artifact 16608488121, SHA-256 c18232da7b287b620e6e1e2b7a8dff983b1e13053dd1d72c8497a27595d51087; combined evidence artifact 16608452242, SHA-256 4437afff3a8976ccf4e8bb3641d16a420bd3e13c45b527f6e192106a49b50c3a.
 - No actual TTS engines run, no 15-sample bakeoff, no model downloads, no human listening or licensing clearance, and no real word alignment. Voice selection remains unmade.
 - Status: PARTIAL; contracts and automated tests only. No production voice or complete voice stage claim.
+
+
+### Batch 3 clean-mainline reapplication (2026-12-12)
+- Authoritative branch: `feat/film-studio-batch3-voice-clean-main-20261212`, created directly from current `main` at `ca242c89ba6628c1bf1cef5d5c696eeb51111d8c`.
+- Earlier evidence-branch-based candidate is not a clean-mainline branch; do not merge it.
+- Reapply only compatible missing voice-core changes after file-by-file comparison; preserve current mainline audio-QC and engine-registry implementations and GATE-2 receipt stability.
+- No merge/deploy/publish, paid APIs, credentials, or model downloads. Batch 3 stays PARTIAL pending real Hindi audio/alignment, license, and human listening evidence.
+
+
+## Batch 3 — clean-mainline exact-head contract verification (2026-12-12)
+- PR #124 branch `feat/film-studio-batch3-voice-clean-main-20261212`, exact head `7acb471145580f0bf003428cbc11e79756e9d872`; draft/open/unmerged.
+- Voice Stage run `48962591880`: SUCCESS, **54/54 tests PASS**; artifact `16611614482`, SHA-256 `4945465763a8045980ab8a497aac1c45510d3e64a7726a85dbeac1e61d97fa5a`.
+- Voice Audio run `48962592000`: SUCCESS, **79/79 tests PASS**; artifact `16612085867`, SHA-256 `1fa3d9a9a34f8e2d30d87ef2f422f29b302de69d396ba6223d07d3acb3774be3`.
+- Batch 4 run `48962591976`, Batch 1 `48962591980`, Research/Outline/Script `48962591903`, Story Engine Batch 6 `48962591888`, Storyboard Batch 7 `48962591915`, Asset Registry Batch 8 `48962591918`, Character/Background Batch 9 `48962591921`: SUCCESS.
+- 20s Kids workflow `48962591953`: preflight succeeded but render job skipped; not a new rendered MP4. Batch 2 whisper.cpp preflight was still building at inspection.
+- **Batch 3 remains PARTIAL** pending real 15-WAV/3-engine bakeoff, actual model hashes, human Hindi listening, legal distribution review and real-audio verified word alignment. No TTS engine selected.
+- Security: no model download, private media, credentials, paid API, GPU, deployment, publishing or merge.
+
+- Additional Batch 2 evidence on PR #124 shared head `7acb471145580f0bf003428cbc11e79756e9d872`: whisper.cpp CPU preflight run `48962591969` SUCCESS; version `1.9.6-dev` CLI built, Hindi/JSON/word-timing flags passed, timestamp tests **10/10 PASS**; artifact `16611589300`, ZIP SHA-256 `f120e70f4f6105926b97b530633a27a7fbdbe9f6d9207ca50769bf3d00073fb4`. This is not real Hindi inference; Batch 2 stays PARTIAL.
+
+
+## Batch 4 — isolated Lottie runtime and GSAP motion evidence (2026-12-12)
+- Lottie PR #88 exact head `890060cadded6ba7e28715a84461b23bac4e608f`, run `48915623857` SUCCESS. Real lottie-web 5.13.0 + Chromium SVG runtime: 1280×720; panel center [640,480], circle center [940,300]; fixture SHA-256 `b3c85f4a90313c6b539310caf8029eb37c5a7b0b5f7e22b7fad3821e114fd37a`; artifact `16589663874`, ZIP SHA-256 `5846de2e246cf22fe9b1950b5356a176a29efd48c599a6d5f55264bfd30c496e`. GREEN only for isolated shape-only Lottie runtime compatibility; not production-library adoption or full film.
+- GSAP PR #82 run `48821762809` SUCCESS: 10s synthetic H.264 1280×720, yuv420p, **24fps**, visible motion/no black frames; MP4 SHA-256 `03112f03fd5a54d47bf4990f19b1f55495d121597533a0fb72d6c932a47f3fc3`; artifact `16543991249`, ZIP SHA-256 `82e3611e0dd4e7312a8fd664a2c25a6e418e5a82a4f3bdc8cad41c2bcd631c53`. This does not meet 30fps target; PR #82 is non-mergeable/out-of-date and remains evidence only.
+- No merge/deploy/publish; stacked PR #88 depends on PR #78. Reapply any required visual changes on clean mainline after register-first and resolve the 30fps contract before claiming production integration.
+
+
+## Batch 9 — fresh hosted HyperFrames + FFmpeg E2E evidence (2026-12-12)
+- PR #87 exact head `74eb9ab9aa70001dbe38748cf36e06860e501e22`; run `48899433703`, job `150386359191` SUCCESS.
+- Validated manifest → HyperFrames 0.10.18 → FFmpeg final mux → ffprobe/QC → frames/artifact. Output 15.0s, 1280×720, H.264/yuv420p, **24fps**, AAC; A/V durations aligned; visible motion PASS; zero black frames; 9/9 QC PASS.
+- MP4 SHA-256 `1cdae9e062487236f60aae598c8dabd99795293876be36abc4187c12e38e76a6`; artifact `16580414616`, ZIP SHA-256 `47f34d1fa1155f18a9485fcf79f7f694fe099e1e4b38cc9af0f1f2db81ed4883`.
+- This is a synthetic technical render, not a finished film. Still missing 30fps target, real Hindi voice, captions, 60–180s approval-gated real lesson and human production A/V acceptance. Detailed register records next work **before implementation**. PR #87 remains open/unmerged; no publishing/deploy.
+
+- Batch 2 fresh preflight run `48962894244` SUCCESS: whisper.cpp `1.9.6-dev` CPU CLI built, Hindi/JSON/word-timing flags PASS, timestamp parser **10/10 PASS**; artifact `16612017920`, ZIP SHA-256 `13d154562ff745ed61a0f06e56636e8969228abb66d5cc7cebefbb910d35d875`. No model weights or real Hindi audio inference; Batch 2 remains PARTIAL.
+
+
+## Batch 3 next slice — no-download CPU runtime preflight (2026-12-12)
+- Register-first entry: `register/FILM_STUDIO_BATCH3_VOICE_AUDIO.md`, section “Next execution slice — no-download CPU runtime preflight”.
+- Public CI may probe preinstalled eSpeak NG/Piper/Python only; no package installation, model download, private audio or production script. Five synthetic Hindi lines only if a genuine eSpeak executable and Hindi voice are already present; otherwise report SKIPPED/BLOCKED, never substitute fixture audio.
+- Resolve the Mithi Tiny vs Mithi v1 Flash identity mismatch before any model execution. Piper license/dataset restrictions remain subject to legal review. No voice selection, merge, deployment or publishing.
+- Acceptance remains PARTIAL until 15 real WAVs across three engines, QC/hashes, model provenance/license review, human Hindi listening and verified real-audio word timing are complete.
+
+
+## Batch 3 no-download preflight implementation report (2026-12-12)
+- Added existing-runtime-only eSpeak NG harness and CI artifact step; register-first plan is in `register/FILM_STUDIO_BATCH3_VOICE_AUDIO.md`.
+- Implementation commits: harness `d3c18b3`, regex correction `83763b2`, workflow integration `cf6bab4`, workflow path filter `d4e8d63`.
+- Exact-head CI lookup returned no run at inspection; script execution, WAV output, QC and artifact remain UNVERIFIED. No TTS audio or production voice selection claimed.
+- No package/model install/download, private media, paid API, credentials, GPU, merge, deployment or publishing. Batch 3 remains PARTIAL.
+
+
+## Batch 3 hosted voice preflight — verified fail-closed result (2026-12-12)
+- Register-first detailed evidence appended to `register/FILM_STUDIO_BATCH3_VOICE_AUDIO.md` (commit `30a53072391a5c395361edfc7c3786debaa7810a`).
+- Exact feature head `3acf702777403de2df121e4020848a6ebcd3de37`; Voice Stage Contracts run `48964267402`, job `150600348496`: SUCCESS. Log explicitly reports `VOICE_PREFLIGHT=SKIPPED_RUNTIME_NOT_INSTALLED`; hosted runner lacks preinstalled eSpeak NG. No WAV was generated and no install/download was attempted.
+- Separate Batch 3 Voice Audio Contracts run `48964267443`: SUCCESS, **79/79 tests PASS**. Do not confuse contract success with actual TTS audio.
+- Preflight artifact `16612203095` (555 bytes), ZIP SHA-256 `e3770cb18e98e90c359aa2070c7b5353fda9da34c8be5f0ec5252f83686f8ae4`; contract artifact `16612248185` (22,310 bytes), ZIP SHA-256 `890d560aac64beb9f7b8dd91b2fad17e18aab693afffb071c456f88f243f3f3a`.
+- Batch 3 remains PARTIAL: no eSpeak WAVs, Piper/Mithi samples, human Hindi review, licensing decision or real-audio word alignment. No voice selected; no merge/deploy/publish.
+
+
+## Film Studio v1.0 — Batch 5 chapter-wise render pipeline (register-first, 2026-12-12)
+- Detailed register: `register/FILM_STUDIO_BATCH5_CHAPTER_RENDER.md` (commit `b30bcdc9ed5b198773613f8da52f742db0e6b9af`).
+- Scope: frozen revision + GATE 3 still hashes → independent chapter chunks → serial validation/concat → fingerprint-based resume; failed chapter retry only; immutable accepted outputs.
+- Reuse: canonical film/chapter receipts, existing HyperFrames 30fps render foundation and FFmpeg as sole final encoder. No second renderer or Remotion adoption.
+- Acceptance: at least two synthetic chapter chunks; induced failure proves only one chapter retries; unchanged successful output SHA stays stable; idempotent resume; final ffprobe/QC/A-V alignment/hash; exact-head hosted artifact inspection.
+- CPU-only, max-parallel=1, synthetic public artifacts only; no paid services, credentials, model downloads, GPU, private media, deletion of finished videos, merge, deployment or publishing.
+- **Status: REGISTERED; implementation not yet claimed.** Batch 5 remains PARTIAL until all hosted E2E acceptance evidence is observed.
+
+
+### Batch 5 — chapter planning / retry / resume contract implementation (2026-12-12)
+- Detailed register: `register/FILM_STUDIO_BATCH5_CHAPTER_RENDER.md`; register-first plan commit `b30bcdc9ed5b198773613f8da52f742db0e6b9af`.
+- Added deterministic chapter plan and SHA-256 input fingerprints; binds frozen film revision/content, GATE 3 approval, 1280×720/30fps profile, renderer version, scene order, still hashes and voice hashes.
+- Added accepted-output reuse, retry-only-stale/failed chapter classification, immutable-output guard and ordered receipt aggregation with path/hash/revision checks.
+- Added 20 contract tests and dedicated least-privilege Actions workflow. Implementation commits: `6345056`, `3ef804f`, `b7f2395`; detailed implementation record `5eceec5`.
+- Hosted exact-head Actions and artifact inspection pending. This is a contract layer only; no per-chapter HyperFrames/FFmpeg render, induced real render failure, MP4 concat or ffprobe A/V acceptance claimed.
+- CPU-first, concurrency 1, synthetic-only evidence, no model/API/credential/download/private media, no finished-video deletion, no merge/deploy/publish. **Batch 5 remains PARTIAL.**
+
+- First hosted Batch 5 contract run `48975097632`: **19/20 assertions passed**; one test expected “immutable” in the error wording while the guard already rejected overwrite. Detailed register records this finding (commit `282d965`); wording/test alignment is registered before correction. No render E2E acceptance claimed.
+
+- Correction: immutable-output diagnostic now explicitly contains “immutable” (implementation commit `f103f40`); detailed register records fix commit `75bb481`. Exact-head post-fix CI rerun is still pending; first 19/20 run is not represented as a pass.
+
+
+### Batch 5 — hosted chapter-contract verification and next execution registration (2026-12-12)
+- Detailed register verification appended in commit `134734d7df0f99dbf1377dc2868d4bb98a777e05`.
+- Exact latest feature head `ed11d23c01ffecdc74d2f0df36714efdafa8ebcd`; Chapter Render Contracts run `48975233206`, job `150635078383`: SUCCESS; logs confirm **20/20 tests PASS, 0 fail**.
+- Synthetic-only artifact `16616639480`, 7,213 bytes; SHA-256 `baf11c6b56cd22ea9be167566ddab3f487d378a55e670dbb4b8026c8b2e2d39b`, expiry 2026-12-15.
+- Verified only deterministic chapter planning/receipt/retry/resume contracts. No MP4 chunk execution, real failure injection, concat, ffprobe or A/V acceptance yet; Batch 5 remains PARTIAL.
+- Next execution slice registered before implementation: reuse audited Batch 9 HyperFrames/FFmpeg renderer, implement isolated serial chapter executor with actual SHA receipts and immutable output; hosted synthetic two-chapter failure/retry/resume, concat, ffprobe/QC and artifact inspection. PR #125 is separate/older-base; no merge/rebase/force-push.
+- Security boundaries: synthetic only, concurrency 1, safe paths, no downloads/credentials/paid services, no production video changes, no merge/deploy/publish.

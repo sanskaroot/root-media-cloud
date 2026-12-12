@@ -138,3 +138,14 @@ Record IMPLEMENTED / REUSED / INTEGRATED, tests, Actions evidence, fixture hash,
 ## Latest Batch 4 exact-head rerun — 2026-12-12
 - After the final register/PR description update, PR #88 head `c605523aa9153d4873377565660c0f8da558e83e` received a fresh exact-head hosted run **48915373780 — SUCCESS**.
 - Artifact **16591055673**, ZIP SHA-256 `a3ed7aa30ca628b4f205272c827469c9deba1bd15a03c5d93b43859c7d7879f0`; the rerun's machine-readable SVG report again confirms the cream panel center [640,480], gold circle center [940,300], and zero browser errors. The earlier code-head artifact/PNG visual review remains applicable because the two commits after code head modify only `REGISTER.md` and this detailed register (no implementation files).
+
+
+## Fresh independent PR #88 runtime verification — 2026-12-12
+- PR #88 head `890060cadded6ba7e28715a84461b23bac4e608f`; hosted run `48915623857` SUCCESS. Job `validate-original-asset` completed all steps, including real lottie-web 5.13.0 SVG runtime render in Chromium.
+- Runtime geometry: SVG 1280×720; cream panel bounds (380,390,520,180), center [640,480]; gold circle bounds (850,210,180,180), center [940,300]; expected layer translations observed; 10 DOM nodes. Fixture SHA-256 `b3c85f4a90313c6b539310caf8029eb37c5a7b0b5f7e22b7fad3821e114fd37a`.
+- Artifact `16589663874`, 23,207 bytes; ZIP SHA-256 `5846de2e246cf22fe9b1950b5356a176a29efd48c599a6d5f55264bfd30c496e`.
+- Scope of GREEN: isolated original shape-only Lottie runtime compatibility. This does not prove adoption into Production Library/HyperFrames, complex character animation, or a full film render. PR #88 is stacked on PR #78 and remains unmerged; do not merge it independently.
+
+## GSAP motion render review — existing PR #82 evidence (2026-12-12)
+- Run `48821762809` SUCCESS; 10-second synthetic HyperFrames/GSAP composition rendered and passed FFmpeg/ffprobe checks: H.264, 1280×720, yuv420p, 24fps, non-empty, visible motion, no black frames. MP4 SHA-256 `03112f03fd5a54d47bf4990f19b1f55495d121597533a0fb72d6c932a47f3fc3`; artifact `16543991249`, ZIP SHA-256 `82e3611e0dd4e7312a8fd664a2c25a6e418e5a82a4f3bdc8cad41c2bcd631c53`.
+- This proves a synthetic 24fps motion/QC pilot, not the project target 30fps or a real story scene. PR #82 is non-mergeable/out-of-date; preserve as evidence only until a clean-mainline reapplication is registered.

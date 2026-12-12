@@ -1,0 +1,68 @@
+name: Film Studio — Voice Stage Contracts
+
+on:
+  pull_request:
+    paths:
+      - "src/voice/**"
+      - "scripts/voice-no-download-preflight.mjs"
+      - "src/stages/voice/**"
+      - "schema/film.schema.json"
+      - "tests/voice-*.test.js"
+      - "tests/film-*.test.js"
+      - ".github/workflows/film-studio-voice-contracts.yml"
+      - "register/FILM_STUDIO_BATCH3_VOICE_AUDIO.md"
+      - "REGISTER.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: film-studio-voice-contracts-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  voice-contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.19.0"
+      - name: Parse canonical schema and fixture
+        run: |
+          node - <<'NODE'
+          const fs=require('node:fs');
+          JSON.parse(fs.readFileSync('schema/film.schema.json','utf8'));
+          JSON.parse(fs.readFileSync('films/fixtures/film.valid.json','utf8'));
+          console.log('Voice schema and fixture JSON PASS');
+          NODE
+      - name: Validate canonical film fixture
+        run: node src/film/validate-film.js films/fixtures/film.valid.json
+      - name: Run voice, engine adapter and film contract tests
+        run: node --test tests/voice-*.test.js tests/film-*.test.js
+
+      - name: Run no-download CPU Hindi voice preflight
+        run: |
+          mkdir -p /tmp/voice-preflight
+          node scripts/voice-no-download-preflight.mjs --out /tmp/voice-preflight
+      - name: Upload synthetic voice preflight evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: batch3-no-download-voice-preflight
+          path: /tmp/voice-preflight/
+          retention-days: 3
+
+      - name: Upload voice contract evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: film-studio-batch3-voice-contract-evidence
+          path: |
+            schema/film.schema.json
+            src/voice/
+            src/stages/voice/
+            tests/voice-*.test.js
+          retention-days: 3

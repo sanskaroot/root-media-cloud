@@ -1,0 +1,39 @@
+name: Film Studio — Chapter Render Contracts
+
+on:
+  pull_request:
+    paths:
+      - "src/render/**"
+      - "tests/render-chapter-pipeline.test.js"
+      - ".github/workflows/film-studio-chapter-render-contracts.yml"
+      - "register/FILM_STUDIO_BATCH5_CHAPTER_RENDER.md"
+      - "REGISTER.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: film-studio-chapter-render-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  chapter-contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.19.0"
+      - name: Run chapter planning, retry, resume and immutability contracts
+        run: node --test tests/render-chapter-pipeline.test.js
+      - name: Upload synthetic chapter contract evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: film-studio-batch5-chapter-contracts
+          path: |
+            src/render/chapter-pipeline.js
+            tests/render-chapter-pipeline.test.js
+            register/FILM_STUDIO_BATCH5_CHAPTER_RENDER.md
+          retention-days: 3
