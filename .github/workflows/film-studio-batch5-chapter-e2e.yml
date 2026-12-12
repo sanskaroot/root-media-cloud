@@ -19,7 +19,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: film-studio-batch5-chapter-e2e-\${{ github.ref }}
+  group: film-studio-batch5-chapter-e2e-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -86,6 +86,13 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: film-studio-batch5-two-chapter-render-e2e
-          path: /tmp/batch5/
+          path: |
+            /tmp/batch5/chapters/**/*.mp4
+            /tmp/batch5/final-film.mp4
+            /tmp/batch5/receipts/**
+            /tmp/batch5/e2e-report.json
+            /tmp/batch5/first-pass.json
+            /tmp/batch5/failure-injection/**
+            /tmp/batch5/chapter-one-before-retry.sha256
           retention-days: 3
           if-no-files-found: warn
