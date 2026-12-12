@@ -78,3 +78,11 @@ For each narration line:
 Batch 3 is GREEN only when one TTS engine is legally acceptable for the intended publishing/distribution model, five Hindi samples pass human review, per-line WAV/QC and word timing are verified, and all evidence is registered.
 
 **Batch 3 status: REGISTERED; implementation pending.**
+
+
+## Candidate B refinement — Mithi v1 Flash (registered before model download)
+- Prefer benchmarking `Oomni/mithi-v1-flash` before Tiny: 99.1M parameters, 197 MB, 24 kHz mono, Hindi plus ten other Indic languages, Satvik/Charvi voices, Apache-2.0; commercial use permitted with license/credit retention. CPU inference is supported; model card reports roughly 8 seconds per 7 seconds of speech on a high-end server CPU with one thread, so the laptop is not a target for this model.
+- The model generates per-phoneme prosody durations in 25 ms units, which may support deterministic word alignment if phoneme-to-word mapping can be verified. No public MOS or human listening study is published; human review remains mandatory.
+- Pin model revision `0d126520c5068ab6c42e886571bed57cbe855356`; use the model's `inference.py` CPU mode, one thread. Compute and register a bundle SHA-256 manifest over every downloaded model/code file; no weights in Git or artifacts.
+- Official model card: https://huggingface.co/Oomni/mithi-v1-flash ; source commit: https://huggingface.co/Oomni/mithi-v1-flash/commit/0d126520c5068ab6c42e886571bed57cbe855356
+- Mithi Tiny remains a lightweight fallback (13.2M params, <10MB, Apache-2.0) if Flash is too slow; it is not counted as a distinct engine from Mithi.
