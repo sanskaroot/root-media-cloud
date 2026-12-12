@@ -89,3 +89,12 @@ Security: synthetic-only fixture, max parallel 1, bounded timeouts, safe relativ
 - Test plan: two synthetic Hindi chapters, one injected chapter failure, rerun only the failed chapter, unchanged successful chapter SHA, deterministic final concat, 1280x720/30fps/H.264/yuv420p/AAC, ffprobe, A/V tolerance and artifact SHA.
 - Runtime constraints: GitHub-hosted CPU runner, one worker, bounded job timeout, pinned HyperFrames version, no production assets, no TTS/model downloads, no paid services/credentials, no deployment/publishing. No local laptop changes.
 - Status before implementation: REGISTERED only. No render or execution acceptance claimed. Batch 5 remains PARTIAL until the complete hosted E2E evidence is inspected.
+
+
+### Implementation snapshot — real two-chapter executor submitted; hosted E2E pending (2026-12-12)
+- Ported the reviewed Story Engine / Storyboard Engine dependencies already present on the clean base, plus the minimum Batch 9 manifest builder, synthetic execution fixture, manifest schema/tests and HyperFrames adapter/tests from PR #125. No obsolete branch merge/rebase/force-push was performed.
+- Added `production-library/chapter-render/execute-chapters.js`: builds a GATE-3-bound synthetic chapter plan; renders each chapter in an isolated workspace using the existing HyperFrames/GSAP adapter; FFmpeg encodes each chunk as 1280×720/30fps H.264/yuv420p + AAC; writes immutable SHA-256 receipts; injects a one-time chapter-two failure; resumes by reusing chapter one and rendering only chapter two; concatenates in order; checks ffprobe profile, A/V duration and black-frame events; writes an E2E report.
+- Added executor contract tests for path traversal, profile validation, A/V drift and two-chapter plan binding. Added least-privilege hosted workflow using one CPU worker and short-retention synthetic artifacts.
+- Commits: executor `87a65eeff4f623dc817139c033cd15ff05c87c62`; hardening `11eb8d4cb9cb8ec6171de3e12d7bbd37f573195f`; tests `9b476392c1c3954ac9246a16d736a40d471248f8`; workflow `85ba7d60d34aa6998239a2af441262006094c27e`.
+- **NOT YET VERIFIED:** no Actions run has executed this workflow; no chapter MP4, retry evidence, final concat, ffprobe result or artifact SHA is claimed. Exact-head CI is required. This is synthetic fixture execution only, not a real approved film or production GREEN.
+- Safety: no private/production media, TTS/model weights, paid API, credentials, local device, deployment, publishing, merge or accepted user video was touched.
