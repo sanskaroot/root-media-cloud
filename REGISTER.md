@@ -2813,3 +2813,11 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Root cause: overlap negative fixture accidentally supplied only two caption cues while the validator correctly requires at least three. This is a test-fixture defect, not evidence of validator failure.
 - Registered correction: retain all three cues and move cue 2 start to 2s so it overlaps cue 1 (0–3s). Rerun exact-head tests and full PR checks. Do not loosen the validator's minimum cue count.
 - Status: PARTIAL; correction pending and no green claim.
+
+
+### Batch 6 hosted contract verification — PASS (2026-12-12)
+- Exact head `5148bb23ed82122bc814addbfd45a6181dcd84e3`; workflow [run `48982622323`](https://github.com/sanskaroot/root-media-cloud/actions/runs/48982622323), job `150658819200`: SUCCESS.
+- Node 22.19.0 syntax check PASS; all **19/19** audio-mix, Hindi-caption and fail-closed release assertions PASS; artifact upload succeeded.
+- Artifact `16619768510`, 6,695 bytes, 3 files; ZIP SHA-256 `f3423d8aff0cd6cacdc20abed0f947eab33180561df2495141d2fecf8b134fed`; downloaded and independently recomputed archive SHA matches; archive listing confirms validator, tests and detailed register.
+- **GREEN only for Batch 6 contract-validator slice at this exact head.** 180-second MP4/audio mix/Chromium captions/real FFmpeg loudness, true-peak, black/frozen QC and final release artifact remain NOT IMPLEMENTED / NOT VERIFIED. No production readiness claim.
+- Initial fixture failure and register-first correction are preserved in the record; validator minimum of three cues was not weakened.
