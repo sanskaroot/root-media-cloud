@@ -2710,3 +2710,6 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - **CURRENT RETEST:** run `49013828568` is in progress; dependency/font setup currently running. No MP4/artifact/QC is claimed yet.
 - **SECURITY:** feature branch only, contents:read, no secrets/paid services/TTS/publish/deploy/merge; original MP3 unchanged.
 - **STATUS: PARTIAL / BLOCKED at render gate** until the new run passes validation, produces an MP4, and QC/artifact inspection succeeds.
+
+
+- **FOLLOW-UP TEST:** run 49013828568 reached corrected CSS parsing but failed with Python `SyntaxError`: shell font-file assertions had accidentally been placed inside the Python heredoc. This is now separately registered in the detailed Shaurya register before correction. Next change moves shell assertions after the heredoc terminator; no MP4 is claimed.
