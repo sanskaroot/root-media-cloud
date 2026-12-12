@@ -2928,3 +2928,10 @@ REGISTERED ONLY. No Batch 7 implementation or runtime acceptance is implied by t
 - Added 16 positive/negative tests and `.github/workflows/film-studio-batch7-integration.yml`; workflow also reruns reused Batch 5 executor and Batch 6 audio-caption contract suites.
 - Implementation commits: validator `8c5f9986c72ee6d16e1143c1dd25bb93a395f514`, tests `046cd1ec0b5634f35cfc3e1e7e5102741af9b5fd`, workflow `7e81d30c379bbfff176c03b72d6ccd2f03b94fca`, implementation register `48a8df56a5c7fc5d2578fdf4b828bfc2b1635098`.
 - Exact-head hosted verification is pending. This contract slice does not yet run the actual multi-chapter render + Batch 6 finishing as one integrated execution; Batch 7 remains PARTIAL.
+
+
+### Batch 7 integrated chapter-to-finish workflow — verification pending
+- Added `.github/workflows/film-studio-batch7-integrated-e2e.yml`: actual Batch 5 chapter execution + controlled failure/retry + ordered concat, followed by Batch 6 synthetic audio, Hindi caption burn-in, FFmpeg final mux and QC, then film-level receipt binding.
+- Synthetic two-chapter timeline is looped to 180s solely to satisfy the existing Batch 6 fixed-duration fixture contract; this is not a production film duration claim.
+- Detailed register records the integration design, human-approval blockers and workflow hashes. Workflow run `48993484251` queued at last poll; no integrated PASS yet.
+- Latest code commit before register update: `fb0d813196a3d36064f9abce7289f4d5f81686ed`. Batch 7 remains PARTIAL pending exact-head hosted verification and artifact inspection.
