@@ -2669,3 +2669,9 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Security: no model download, private media, credentials, paid API, GPU, deployment, publishing or merge.
 
 - Additional Batch 2 evidence on PR #124 shared head `7acb471145580f0bf003428cbc11e79756e9d872`: whisper.cpp CPU preflight run `48962591969` SUCCESS; version `1.9.6-dev` CLI built, Hindi/JSON/word-timing flags passed, timestamp tests **10/10 PASS**; artifact `16611589300`, ZIP SHA-256 `f120e70f4f6105926b97b530633a27a7fbdbe9f6d9207ca50769bf3d00073fb4`. This is not real Hindi inference; Batch 2 stays PARTIAL.
+
+
+## Batch 4 — isolated Lottie runtime and GSAP motion evidence (2026-12-12)
+- Lottie PR #88 exact head `890060cadded6ba7e28715a84461b23bac4e608f`, run `48915623857` SUCCESS. Real lottie-web 5.13.0 + Chromium SVG runtime: 1280×720; panel center [640,480], circle center [940,300]; fixture SHA-256 `b3c85f4a90313c6b539310caf8029eb37c5a7b0b5f7e22b7fad3821e114fd37a`; artifact `16589663874`, ZIP SHA-256 `5846de2e246cf22fe9b1950b5356a176a29efd48c599a6d5f55264bfd30c496e`. GREEN only for isolated shape-only Lottie runtime compatibility; not production-library adoption or full film.
+- GSAP PR #82 run `48821762809` SUCCESS: 10s synthetic H.264 1280×720, yuv420p, **24fps**, visible motion/no black frames; MP4 SHA-256 `03112f03fd5a54d47bf4990f19b1f55495d121597533a0fb72d6c932a47f3fc3`; artifact `16543991249`, ZIP SHA-256 `82e3611e0dd4e7312a8fd664a2c25a6e418e5a82a4f3bdc8cad41c2bcd631c53`. This does not meet 30fps target; PR #82 is non-mergeable/out-of-date and remains evidence only.
+- No merge/deploy/publish; stacked PR #88 depends on PR #78. Reapply any required visual changes on clean mainline after register-first and resolve the 30fps contract before claiming production integration.
