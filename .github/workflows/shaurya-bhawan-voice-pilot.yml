@@ -56,10 +56,10 @@ jobs:
             if len(data)<10000: raise SystemExit("Font file unexpectedly small: "+name)
             (out/(name+".woff2")).write_bytes(data)
             print(name,len(data),"bytes")
+          PY
           test -s motion-film/capture/assets/fonts/noto-sans-devanagari.woff2
           test -s motion-film/capture/assets/fonts/noto-serif-devanagari.woff2
           ls -lh motion-film/capture/assets/fonts/
-          PY
           node --version
           npm --version
           ffmpeg -version | head -n 2
