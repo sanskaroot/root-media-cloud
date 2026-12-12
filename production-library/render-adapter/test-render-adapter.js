@@ -8,9 +8,7 @@ const story={schema_version:"1.0.0",kind:"story",story_id:"jaiib-intro",project_
 const execution={schema_version:"1.0.0",kind:"execution",assets:[{asset_id:"hindi-title-svg",media_type:"image/svg+xml",sha256:"a".repeat(64),source:"original synthetic fixture",license:"CC0-1.0",commercial_use:true,redistribution_allowed:true}],job:{job_id:"render-job-001",idempotency_key:"batch9-render-test-001",concurrency:1,retry_limit:2,checkpoint:"manifest-validated",approval_required:true},approval:{before_render:true,before_publish:true,publish_approved:false},output:{version:"v1",destination:"artifacts/render/v1.mp4",overwrite_accepted:false}};
 const manifest=buildManifest(story,planStoryboard(story),execution);
 function reseal(m){const core={...m};delete core.manifest_sha256;m.manifest_sha256=crypto.createHash("sha256").update(JSON.stringify(core),"utf8").digest("hex");return m;}
-let passed=0;function test(n,f){try{f();passed++;process.stdout.write("PASS "+n+"
-")}catch(e){process.stderr.write("FAIL "+n+": "+e.message+"
-");process.exitCode=1}}
+let passed=0;function test(n,f){try{f();passed++;process.stdout.write("PASS "+n+"\n")}catch(e){process.stderr.write("FAIL "+n+": "+e.message+"\n");process.exitCode=1}}
 test("generates one HyperFrames clip per manifest scene",()=>{const h=buildHtml(manifest);assert.equal((h.match(/class="clip scene"/g)||[]).length,3)});
 test("preserves Hindi matras and conjuncts in scene composition",()=>{const h=buildSceneHtml(manifest,manifest.scenes[1],1,{scene_count:3});assert.ok(h.includes("मात्राओं, विराम-चिह्नों और संयुक्ताक्षरों"))});
 test("escapes HTML metacharacters",()=>{assert.equal(escapeHtml("<script>&\"'"),"&lt;script&gt;&amp;&quot;&#39;")});
@@ -29,7 +27,6 @@ test("rejects missing narration",()=>{const m=JSON.parse(JSON.stringify(manifest
 test("rejects unapproved render or enabled publication",()=>{const m=JSON.parse(JSON.stringify(manifest));m.publication.enabled=true;reseal(m);assert.throws(()=>validateManifest(m),/approval or publication gate/)});
 test("accepts the canonical 30fps profile",()=>{assert.equal(validateManifest(manifest).scene_count,3);assert.equal(manifest.profile.fps,30)});
 test("rejects legacy 24fps profile",()=>{const m=JSON.parse(JSON.stringify(manifest));m.profile.fps=24;reseal(m);assert.throws(()=>validateManifest(m),/render profile/)});
-test("rejects malformed frame-rate profile",()=>{for(const fps of [0,29.97,"30",61]){const m=JSON.parse(JSON.stringify(manifest));m.profile.fps=fps;reseal(m);assert.throws(()=>validateManifest(m),/render profile/)}});
+test("rejects malformed frame-rate profile",()=>{for(const fps of [0,29.97,"30",61]){const m=JSON.parse(JSON.stringify(manifest));m.profile.fps=fps;reseal(m);assert.throws(()=>validateManifest(m),/render profile/)}}); 
 test("rejects unsupported resolution profile",()=>{const m=JSON.parse(JSON.stringify(manifest));m.profile.width=1920;reseal(m);assert.throws(()=>validateManifest(m),/render profile/)});
-process.stdout.write("RESULT "+passed+"/20 tests passed
-");if(passed!==20)process.exitCode=1;
+process.stdout.write("RESULT "+passed+"/20 tests passed\n");if(passed!==20)process.exitCode=1;
