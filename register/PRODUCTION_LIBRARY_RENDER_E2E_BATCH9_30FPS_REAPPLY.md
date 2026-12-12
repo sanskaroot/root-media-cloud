@@ -33,3 +33,16 @@ Reapply the Batch 9 manifest → HyperFrames → FFmpeg synthetic render path on
 
 ### Current state
 REGISTERED FIRST — implementation not yet started. Branch is based on PR #124 clean-mainline head 0a979e5ffe0f6143c697ca4ec3b08a26ec3217d6; PR #124 remains open/draft and unmerged. This work is a separate feature branch.
+
+
+## Verification report — 2026-12-12 (exact PR head)
+
+- PR #125 head: `b08d492778d6e52eb2494aa798a1242d3b31adf1`; exact-head Batch 9 workflow run `48963592153` completed SUCCESS; job `150598198795` completed SUCCESS. The job executed the actual HyperFrames render (450 frames at 30fps), FFmpeg mux/encode, ffprobe, QC, frame capture and artifact upload — not preflight-only.
+- Contract test outputs in the same job: story `13/13`, storyboard `15/15`, integration `20/20`, render adapter `20/20` tests passed.
+- ffprobe: 1280×720, H.264, yuv420p, `r_frame_rate=30/1`; AAC audio; video/audio/overall duration all 15.000s.
+- QC: 9/9 checks true — duration matches manifest, 1280×720, 30fps, H.264/yuv420p, AAC, A/V duration aligned, nonempty output, visible motion, no black-frame events.
+- MP4 SHA-256: `27cea11597c9d4f682620d518b8e1c5155838871ad10d161b0ab42696f5ee066`.
+- Artifact: `production-library-render-e2e-batch9`, ID `16611434720`, 3,975,474 bytes; artifact ZIP SHA-256 `e2da57e2a9087929794fa3cc6a59c563d5c4b7bf81cf8164a8fbbe0711fb63e1`; retention expires 2026-12-15.
+- Other exact-head workflows: 14/14 completed SUCCESS. Separate 20s Kids render workflow `48963592171` had preflight SUCCESS but render job SKIPPED; it produced no artifact and is not counted as a rendered video.
+- Scope status: PARTIAL for Film Studio overall. The 30fps synthetic render acceptance is technically verified, but it is only a 15s synthetic fixture with 440Hz tone, not a real Hindi lesson. Human visual inspection of the captured frames and listening review remain outstanding; real narration, captions, 60–180s approval-gated lesson and end-to-end three-gate workflow remain outstanding.
+- PR #125 remains OPEN/DRAFT and unmerged. Its current target is `feat/film-studio-batch3-voice-clean-main-20261212` (stacked on PR #124), not `main`; do not describe it as a direct-to-main PR. No merge, deployment or publishing performed.
