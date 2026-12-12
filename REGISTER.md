@@ -2943,3 +2943,5 @@ REGISTERED ONLY. No Batch 7 implementation or runtime acceptance is implied by t
 - Remediation is registered: improve continuous motion in the synthetic integration fixture while preserving the freeze detector and zero-freeze acceptance. Batch 7 remains PARTIAL; no promotion/merge/deploy/publish.
 
 - Remediation implemented: continuous bounded sinusoidal camera drift added to the synthetic 180s integration fixture before caption burn-in; freeze detector threshold unchanged. Workflow commit `94aa7a73ff1ab17732c41bb380a93b348135f377`; detailed register commit `cef9d47435d9471c0894c1a31cdfc68b5940f3a9`. Exact-head rerun pending; Batch 7 remains PARTIAL until all 17 QC checks and artifact hashes verify.
+
+- Batch 7 remediation follow-up: integrated run `48994232860` confirmed upstream retry/concat and Batch 6 contracts pass, but FFmpeg failed because crop expressions carried literal `\\u0027` characters. Detailed failure registered in commit `6e0146eec3a81770ed16018a589035f3b1d2cdc9`; remove unnecessary quoting, retain freeze threshold, rerun. Batch 7 remains PARTIAL.
