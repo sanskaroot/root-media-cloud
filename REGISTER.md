@@ -2726,3 +2726,5 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - CPU-first, concurrency 1, synthetic-only evidence, no model/API/credential/download/private media, no finished-video deletion, no merge/deploy/publish. **Batch 5 remains PARTIAL.**
 
 - First hosted Batch 5 contract run `48975097632`: **19/20 assertions passed**; one test expected “immutable” in the error wording while the guard already rejected overwrite. Detailed register records this finding (commit `282d965`); wording/test alignment is registered before correction. No render E2E acceptance claimed.
+
+- Correction: immutable-output diagnostic now explicitly contains “immutable” (implementation commit `f103f40`); detailed register records fix commit `75bb481`. Exact-head post-fix CI rerun is still pending; first 19/20 run is not represented as a pass.
