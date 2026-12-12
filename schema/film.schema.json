@@ -889,7 +889,8 @@
             "piper",
             "mithi-tiny",
             "espeak-ng",
-            "indic-parler"
+            "indic-parler",
+            "mithi-v1-flash"
           ]
         },
         "engineVersion": {
