@@ -8,7 +8,7 @@ function createLlamaCppAdapter({command,commandArgs=[],modelPath,modelSha256,thr
   const actual=await hashFile(modelPath);if(actual!==modelSha256)throw new Error("Local model SHA-256 mismatch");
   const schemaText=JSON.stringify(schema);
   const fullPrompt=prompt+"\nReturn exactly one JSON object matching this schema. Do not add markdown or unsupported facts. Schema: "+schemaText;
-  const args=[...commandArgs,"-m",modelPath,"-p",fullPrompt,"-n",String(maxTokens),"-t",String(threads),"-c",String(contextSize),"--temp","0.2","--simple-io","--no-display-prompt"];
+  const args=[...commandArgs,"-m",modelPath,"-p",fullPrompt,"-n",String(maxTokens),"-t",String(threads),"-c",String(contextSize),"--temp","0.2","--simple-io","--no-display-prompt","--single-turn","--json-schema",schemaText];
   const result=spawnSync(command,args,{encoding:"utf8",timeout:timeoutMs,maxBuffer:4*1024*1024,windowsHide:true});
   if(result.error)throw result.error;if(result.status!==0)throw new Error("llama.cpp exited with status "+result.status+": "+String(result.stderr||"").slice(0,500));
   const data=extractJson(result.stdout||"");const errors=validateSchema(data,schema,schema,"$",[]);if(errors.length)throw new Error("Local model JSON failed schema validation: "+JSON.stringify(errors.slice(0,8)));
