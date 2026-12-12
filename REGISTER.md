@@ -2665,3 +2665,14 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Acceptance: release asset download succeeds; SHA matches exactly; ffprobe identifies valid audio; processed copy exists and source hash remains unchanged; MP4 is H.264 1280x720 with AAC narration; duration/A-V sync and black/freeze/audio QC recorded; artifact exists and is inspectable. If source narration cannot be safely segmented or scene facts remain unverified, report PARTIAL/BLOCKED rather than fabricate.
 - Security/execution boundary: public repo means no secrets/private credentials; use least-privilege contents:read and actions:write only if needed; no paid services, external paid APIs, publishing, deployment, public release, destructive changes, or main merge. Artifact retention short; original recording remains in its Release.
 - **STATUS: REGISTERED; implementation and hosted verification pending.**
+
+
+## Shaurya Bhawan pilot — implementation snapshot (2026-12-12)
+- **REGISTERED FIRST:** detailed pilot register and master `REGISTER.md` committed before implementation on feature branch.
+- **IMPLEMENTED:** `.github/workflows/shaurya-bhawan-voice-pilot.yml` downloads the exact GitHub Release asset in Ubuntu Cloud Runner, checks expected byte size and SHA-256, probes source, creates a separate processed WAV with conservative high-pass/low-pass + EBU loudness normalization, renders eight original vector scenes, muxes the user's narration, runs FFprobe/black/freeze/QC and uploads a 7-day artifact.
+- **IMPLEMENTED:** `scripts/render_shaurya_bhawan_pilot.py` creates original Shaurya-themed symbolic visuals; it does not reuse bear/elephant story text or fixed time anchors and avoids asserting unverified building facts.
+- **COMMITS:** register `e273d4dd1df264514ee2b911546b2d77e1b000c1`; detailed register `50b0e20e5bc6a2ac273c542487c0f180710982e6`; workflow `5827e382a7acf28c921760dfaec2a1f96bf9a82b`; renderer `a14850310750be98ba7a2d0c65a2ad17b762b262`.
+- **REUSED:** proven Black Bear/Elephant Cloud Runner pattern, FFmpeg/FFprobe, SHA verification, original vector-scene rendering and Actions artifact retention. Original source release asset is untouched.
+- **TEST EVIDENCE:** source-level implementation only. Workflow has not been dispatched; no MP3 download, audio probe, render, hosted QC or artifact has yet been executed/verified.
+- **SECURITY & EXECUTION-BOUNDARY EVIDENCE:** contents:read; no credentials/secrets, paid APIs, TTS, public publishing, deployment, release mutation, destructive operation or main-branch write. Feature branch only.
+- **STATUS: PARTIAL.** Implementation committed to feature branch; hosted execution awaits workflow availability/dispatch permission. Human A/V review also pending.
