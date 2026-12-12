@@ -2422,3 +2422,10 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - FFmpeg effects benchmark PR #75 exact-head run **48901351527 SUCCESS**, artifact **16584516208**, 9/9 QC and frame evidence previously recorded. However PR #75 is stale/diverged from main (11 commits ahead, 2 behind; mergeable=false). It needs a clean feature-branch refresh before Batch 1 can close; no force-merge or stale merge.
 - Lottie latest exact-head run for PR #88 **48915623857 SUCCESS**, artifact **16591055673**, ZIP SHA-256 `a3ed7aa30ca628b4f205272c827469c9deba1bd15a03c5d93b43859c7d7879f0`; current register-only head change did not alter implementation. Lottie pilot remains shape-only and isolated.
 - Batch 1 remains **PARTIAL / IN PROGRESS** until FFmpeg refresh/review and remaining engine/PR dependency reconciliation are complete.
+
+
+## Batch 1 execution note — FFmpeg stale-branch refresh gate — 2026-12-12
+- PR #75 branch `feat/ffmpeg-effects-rebased-20261211` at `d25be1cfa3c1c5fd5bee2270c085942511a301f0` is diverged from current main (11 ahead / 2 behind; GitHub reports mergeable=false). No PR #75 exact-head Actions run was found.
+- Do not merge this branch. Refresh the exact six-file FFmpeg benchmark change onto a new feature branch created from current main; register the refresh branch and acceptance gate before copying/implementing code. Preserve the old PR and its successful benchmark artifact as historical evidence only.
+- Required refresh verification: secret-free hosted FFmpeg workflow; real MP4/ffprobe metadata; frame-level QC; no black frames; artifact SHA; no audio claim unless an audio stream is actually present. Keep 1280x720/24fps existing benchmark target unless the registered spec explicitly says otherwise.
+- Remaining Batch 1 engine contracts already have successful hosted runs: Story #80 run 48817429489; Storyboard #81 run 48819330686; GSAP #82 run 48821762809; Typography #85 run 48899993298; integration #86 run 48823655082. These are reused only for their proven contracts, not full production acceptance.
