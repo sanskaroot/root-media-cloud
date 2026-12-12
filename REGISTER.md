@@ -2313,3 +2313,9 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Visual frame review found rendered artwork confined to a small top-left region of the 1280×720 frame; automated node-count/size checks are insufficient. This is a visual acceptance defect, not a browser execution failure.
 - Remediation required: inspect fixture composition/layer transforms and SVG viewBox/bounds; correct original authored fixture or renderer capture as appropriate; add meaningful visual bounds/coverage acceptance (not only SVG dimensions/node count); rerun and inspect frame before accepting.
 - Preserve original authored-only asset, pinned dependencies, no private media, no paid services, no production integration. **Runtime execution PASS; visual acceptance PARTIAL.**
+
+
+## Lottie SVG geometry diagnosis — REGISTERED BEFORE CORRECTION — 2026-12-12
+- Run `48906006969` SUCCESS, diagnostic artifact `16585529984`, ZIP digest `sha256:4690ba673748a863065f91cb164c8fddd568624ae8b6d8c157a37eafa2f5132f`.
+- Root SVG/viewBox and 1280×720 browser bounds are correct; both layer groups render with identity transforms and paths remain centered at origin. The authored fixture's layer positions are missing from the rendered transforms. This isolates the defect to layer transform serialization/application, not viewport sizing.
+- Next: compare fixture `ks` transform serialization against a known-valid shape-layer fixture accepted by pinned lottie-web@5.13.0; correct the source JSON only after confirmation; add object-center/bounds assertions, rerun and inspect PNG. Visual acceptance remains FAIL/PARTIAL until then.
