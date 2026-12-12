@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "id": "sample-documentary",
+  "id": "sample-film-v1",
   "revision": 1,
-  "title": "पिरामिड कैसे बने?",
+  "title": "नमूना डॉक्यूमेंट्री",
   "language": "hi-IN",
   "style": "paper-stage",
   "resolution": {
@@ -15,85 +15,64 @@
   "targetMinutes": 3,
   "status": {
     "research": "complete",
-    "outline": "draft",
-    "script": "draft",
-    "voice": "pending",
-    "stills": "pending",
-    "render": "pending",
-    "mix": "pending",
-    "qc": "not_run",
+    "outline": "approved",
+    "script": "approved",
+    "voice": "complete",
+    "stills": "approved",
+    "render": "complete",
+    "mix": "complete",
+    "qc": "passed",
     "publishPack": "pending"
   },
   "approvals": [],
   "sources": [
     {
-      "id": "src-fixture-1",
-      "url": "https://example.org/fixture-1",
-      "title": "Fixture source 1",
-      "publisher": "Example fixture publisher",
-      "accessedAt": "2026-12-12T00:00:00Z",
-      "claimIds": [
-        "claim-fixture-1"
-      ],
-      "sourceKind": "fixture",
-      "quote": "A short synthetic fixture quote."
+      "id": "src-ref-1",
+      "url": "https://example.org/1",
+      "title": "Reference 1",
+      "publisher": "Example Institute",
+      "accessedAt": "2026-12-12T00:00:00.000Z",
+      "sourceKind": "fixture"
     },
     {
-      "id": "src-fixture-2",
-      "url": "https://example.org/fixture-2",
-      "title": "Fixture source 2",
-      "publisher": "Example fixture publisher",
-      "accessedAt": "2026-12-12T00:00:00Z",
-      "claimIds": [
-        "claim-fixture-1"
-      ],
-      "sourceKind": "fixture",
-      "quote": "A short synthetic fixture quote."
+      "id": "src-ref-2",
+      "url": "https://example.org/2",
+      "title": "Reference 2",
+      "publisher": "Example Institute",
+      "accessedAt": "2026-12-12T00:00:00.000Z",
+      "sourceKind": "fixture"
     },
     {
-      "id": "src-fixture-3",
-      "url": "https://example.org/fixture-3",
-      "title": "Fixture source 3",
-      "publisher": "Example fixture publisher",
-      "accessedAt": "2026-12-12T00:00:00Z",
-      "claimIds": [
-        "claim-fixture-1"
-      ],
-      "sourceKind": "fixture",
-      "quote": "A short synthetic fixture quote."
+      "id": "src-ref-3",
+      "url": "https://example.org/3",
+      "title": "Reference 3",
+      "publisher": "Example Institute",
+      "accessedAt": "2026-12-12T00:00:00.000Z",
+      "sourceKind": "fixture"
     },
     {
-      "id": "src-fixture-4",
-      "url": "https://example.org/fixture-4",
-      "title": "Fixture source 4",
-      "publisher": "Example fixture publisher",
-      "accessedAt": "2026-12-12T00:00:00Z",
-      "claimIds": [
-        "claim-fixture-1"
-      ],
-      "sourceKind": "fixture",
-      "quote": "A short synthetic fixture quote."
+      "id": "src-ref-4",
+      "url": "https://example.org/4",
+      "title": "Reference 4",
+      "publisher": "Example Institute",
+      "accessedAt": "2026-12-12T00:00:00.000Z",
+      "sourceKind": "fixture"
     },
     {
-      "id": "src-fixture-5",
-      "url": "https://example.org/fixture-5",
-      "title": "Fixture source 5",
-      "publisher": "Example fixture publisher",
-      "accessedAt": "2026-12-12T00:00:00Z",
-      "claimIds": [
-        "claim-fixture-1"
-      ],
-      "sourceKind": "fixture",
-      "quote": "A short synthetic fixture quote."
+      "id": "src-ref-5",
+      "url": "https://example.org/5",
+      "title": "Reference 5",
+      "publisher": "Example Institute",
+      "accessedAt": "2026-12-12T00:00:00.000Z",
+      "sourceKind": "fixture"
     }
   ],
   "researchClaims": [
     {
-      "id": "claim-fixture-1",
-      "text": "Synthetic fixture claim for schema validation only.",
+      "id": "claim-one",
+      "text": "A sourced factual claim.",
       "sourceRefs": [
-        "src-fixture-1",
-        "src-fixture-2"
+        "src-ref-1"
       ],
       "confidence": "high"
     }
@@ -102,216 +81,80 @@
     {
       "id": "ch-opening",
       "order": 1,
-      "title": "शुरुआत",
-      "goal": "दर्शक को विषय से परिचित कराना",
+      "title": "प्रारंभ",
+      "goal": "विषय का परिचय देना",
       "scenes": [
         {
-          "id": "sc-title",
+          "id": "sc-opening",
           "order": 1,
           "type": "title-card",
           "props": {
-            "headline": "पिरामिड",
-            "subtitle": "एक ऐतिहासिक रहस्य",
-            "chapterLabel": "शुरुआत"
+            "headline": "नमूना"
           },
-          "narration": "आज हम इस विषय को समझेंगे।",
+          "narration": "आज हम विषय जानेंगे।",
           "sourceRefs": [
-            "src-fixture-1"
+            "src-ref-1"
           ],
-          "durationSec": null,
-          "audioLineIds": []
-        },
-        {
-          "id": "sc-still",
-          "order": 2,
-          "type": "narration-still",
-          "props": {
-            "assetId": "still-fixture",
-            "motion": "ken-burns-in",
-            "focalPoint": {
-              "x": 0.5,
-              "y": 0.5
-            }
-          },
-          "narration": "यह केवल एक परीक्षण दृश्य है।",
-          "sourceRefs": [
-            "src-fixture-1"
-          ],
-          "durationSec": null,
-          "audioLineIds": []
-        },
-        {
-          "id": "sc-map",
-          "order": 3,
-          "type": "map-pan",
-          "props": {
-            "mapAssetId": "map-fixture",
-            "route": [
-              {
-                "x": 0.2,
-                "y": 0.4,
-                "label": "A"
-              },
-              {
-                "x": 0.8,
-                "y": 0.6,
-                "label": "B"
-              }
-            ],
-            "camera": "fit-route"
-          },
-          "narration": "यह नक्शा दृश्य का परीक्षण है।",
-          "sourceRefs": [
-            "src-fixture-2"
-          ],
-          "durationSec": null,
-          "audioLineIds": []
-        },
-        {
-          "id": "sc-timeline",
-          "order": 4,
-          "type": "timeline",
-          "props": {
-            "events": [
-              {
-                "dateLabel": "प्राचीन काल",
-                "label": "कालक्रम परीक्षण",
-                "sourceRefs": [
-                  "src-fixture-2"
-                ]
-              }
-            ]
-          },
-          "narration": "यह समयरेखा का परीक्षण है।",
-          "sourceRefs": [
-            "src-fixture-2"
-          ],
-          "durationSec": null,
-          "audioLineIds": []
-        },
-        {
-          "id": "sc-quote",
-          "order": 5,
-          "type": "quote-card",
-          "props": {
-            "quote": "A short quote.",
-            "attribution": "Fixture",
-            "sourceRef": "src-fixture-3"
-          },
-          "narration": "यह उद्धरण कार्ड का परीक्षण है।",
-          "sourceRefs": [
-            "src-fixture-3"
-          ],
-          "durationSec": null,
-          "audioLineIds": []
-        },
-        {
-          "id": "sc-stat",
-          "order": 6,
-          "type": "stat-counter",
-          "props": {
-            "value": 12,
-            "unit": "उदाहरण",
-            "label": "परीक्षण संख्या",
-            "sourceRef": "src-fixture-3"
-          },
-          "narration": "यह आंकड़ा दृश्य का परीक्षण है।",
-          "sourceRefs": [
-            "src-fixture-3"
-          ],
-          "durationSec": null,
-          "audioLineIds": []
-        },
-        {
-          "id": "sc-compare",
-          "order": 7,
-          "type": "compare-split",
-          "props": {
-            "left": {
-              "title": "पहला",
-              "body": "परीक्षण पक्ष एक",
-              "sourceRefs": [
-                "src-fixture-4"
-              ]
-            },
-            "right": {
-              "title": "दूसरा",
-              "body": "परीक्षण पक्ष दो",
-              "sourceRefs": [
-                "src-fixture-5"
-              ]
-            }
-          },
-          "narration": "यह तुलना दृश्य का परीक्षण है।",
-          "sourceRefs": [
-            "src-fixture-4",
-            "src-fixture-5"
-          ],
-          "durationSec": null,
-          "audioLineIds": []
-        },
-        {
-          "id": "sc-outro",
-          "order": 8,
-          "type": "outro-card",
-          "props": {
-            "message": "धन्यवाद",
-            "nextTopic": "अगला विषय",
-            "brandMark": "Sanskaroot"
-          },
-          "narration": "फिर मिलेंगे।",
-          "sourceRefs": [
-            "src-fixture-5"
-          ],
-          "durationSec": null,
+          "durationSec": 5,
           "audioLineIds": []
         }
       ]
     }
   ],
   "voice": {
-    "adapterId": "unselected",
-    "adapterVersion": "0",
-    "voiceId": "unselected",
+    "adapterId": "fixture",
+    "adapterVersion": "1",
+    "voiceId": "fixture-hi",
     "rate": 1,
     "lines": []
   },
   "stills": {
-    "items": []
+    "items": [
+      {
+        "sceneId": "sc-opening",
+        "assetId": "still-1",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "style": "paper-stage",
+        "provenance": "Original fixture",
+        "rightsStatus": "approved",
+        "reviewState": "approved"
+      }
+    ]
   },
   "render": {
-    "rendererId": "gsap-ffmpeg",
-    "rendererVersion": "unselected",
+    "rendererId": "fixture",
+    "rendererVersion": "1",
     "workerCount": 1,
     "chapters": []
   },
   "mix": {
-    "status": "pending",
+    "status": "complete",
     "musicTrackId": null,
     "duckDb": -14,
-    "captionAdapter": "chromium-svg",
-    "finalMediaSha256": null
+    "captionAdapter": "chromium"
   },
   "qc": {
-    "status": "not_run",
+    "status": "passed",
     "checks": [],
-    "issues": [],
-    "finalMediaSha256": null
+    "issues": []
   },
   "publishPack": {
     "status": "pending",
     "ready": false,
-    "titles": [],
+    "titles": [
+      "नमूना डॉक्यूमेंट्री"
+    ],
     "description": "",
-    "chapters": [],
     "tags": [],
     "thumbnail": {
-      "concepts": []
+      "concepts": [
+        "प्राचीन इतिहास"
+      ]
     },
     "shorts": []
   },
   "rights": {
-    "status": "pending",
-    "notes": "Fixture only. No production asset rights are approved."
+    "status": "approved",
+    "notes": "Fixture-only"
   }
 }
