@@ -178,3 +178,11 @@ The full 15-WAV / three-engine bakeoff is **not** authorized to fetch model weig
 
 ### Safety boundary
 One CPU worker; synthetic text only; no downloads or installations; no public production audio; no merge/deploy/publish. Keep raw samples short-retention and never delete finished videos.
+
+
+### No-download voice preflight harness — implementation submitted (2026-12-12)
+- Added `scripts/voice-no-download-preflight.mjs` (commit `d3c18b3144fd0d023f422aa47d9eaacecd07c6ff`; regex correction `83763b2521de7caac6a1dfbe5932f9447a277afd`). It checks only an already-installed eSpeak NG binary and confirmed Hindi voice, then would synthesize five synthetic lines and record WAV metrics, QC and SHA-256. If the runtime/voice is absent, it writes an explicit SKIPPED report and exits without installing/downloading anything.
+- Integrated the harness and short-retention evidence artifact into `.github/workflows/film-studio-voice-contracts.yml` (commits `cf6bab4e1973adc36a0e84f5e8262661fc9f8ac9`, `d4e8d63f7c1376f9df23033839bb738c38fe72fd`); added script path filter.
+- Register-before-implementation commits: detailed register `e653dcf9801b1d3730eb91a991b5a4b2557a9ab0`, master register `6531884eb700237b486c6b567de6f0b64731b908`.
+- Verification limitation: exact-head PR workflow lookup returned no run for head `d4e8d63f7c1376f9df23033839bb738c38fe72fd` at inspection time. The new script has not yet executed in hosted CI; no WAV sample, QC pass or artifact is claimed.
+- No eSpeak installation, Piper/Mithi model download, private audio, production script, paid API, credential, GPU, merge, deployment or publishing occurred. No voice is selected. Batch 3 remains PARTIAL.
