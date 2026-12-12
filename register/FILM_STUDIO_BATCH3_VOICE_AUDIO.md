@@ -92,3 +92,11 @@ Batch 3 is GREEN only when one TTS engine is legally acceptable for the intended
 - NOT DONE: no 15 WAV samples synthesized; no actual engine/model versions or model hashes measured; no human Hindi listening review; no production licensing decision; no verified word-level alignment from real audio. Piper alignments remain experimental; Mithi/eSpeak word timing remains undocumented.
 - Security boundary: CPU-only Node contract tests, no model downloads, no private voice/audio/scripts, no credentials, paid services, GPU, publish or deploy.
 - Status: PARTIAL — voice contracts implemented and hosted-tested; real bakeoff, human review, license clearance and verified timings remain pending.
+
+
+## Clean-mainline verification — Batch 3 voice core (2026-12-12)
+- Fresh reapplication branch created directly from current `main` (`ca242c89ba6628c1bf1cef5d5c696eeb51111d8c`); this is the authoritative clean base.
+- Earlier candidate branch was based on the evidence PR branch, not directly on `main`; it is not treated as a clean-mainline reapplication and will not be proposed for merge.
+- Before implementation, compare the voice-core source against this clean base file-by-file. Preserve newer mainline audio-QC and engine-registry contracts; do not replace them with legacy CommonJS variants.
+- Scope: reapply only genuinely missing, compatible Batch 3 files/changes; keep GATE-2 approval hash stability fix; no PR merge, model download, paid API, new credential, deploy, or publish.
+- Status remains PARTIAL until exact-head CI, real Hindi WAV word-timing/alignment and pronunciation evidence, license review, and human listening acceptance are recorded.
