@@ -1,0 +1,49 @@
+name: Batch 2 — whisper.cpp Hindi word timing CPU preflight
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "transcription/**"
+      - "tests/transcription/**"
+      - ".github/workflows/whispercpp-hindi-word-timing.yml"
+      - "register/WHISPERCPP_HINDI_WORD_TIMING.md"
+      - "REGISTER.md"
+permissions:
+  contents: read
+jobs:
+  cpu-preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes cmake build-essential git
+      - name: Build pinned whisper.cpp CPU CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone https://github.com/ggml-org/whisper.cpp.git upstream
+          git -C upstream checkout 1cffd26ecde93c58913779ba22f66c90afc60ebd
+          cmake -S upstream -B upstream/build -DGGML_CUDA=OFF -DWHISPER_BUILD_TESTS=OFF -DWHISPER_BUILD_EXAMPLES=ON
+          cmake --build upstream/build --config Release --target whisper-cli -j2
+          upstream/build/bin/whisper-cli --version | tee whisper-version.txt
+          upstream/build/bin/whisper-cli --help > whisper-help.txt 2>&1
+          grep -q -- '--language' whisper-help.txt
+          grep -q -- '--output-json-full' whisper-help.txt
+          grep -q -- '--output-words' whisper-help.txt
+          grep -q -- '--no-gpu' whisper-help.txt
+          echo "CPU CLI build and Hindi/JSON/word-timing flags: PASS"
+      - name: Run deterministic Hindi timestamp tests
+        run: python3 -m unittest discover -s tests/transcription -v
+      - name: Upload preflight evidence
+        if: always()
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: whispercpp-hindi-cpu-preflight
+          path: |
+            whisper-version.txt
+            whisper-help.txt
+          if-no-files-found: warn
+          retention-days: 7
