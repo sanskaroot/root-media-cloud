@@ -2737,3 +2737,12 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Verified only deterministic chapter planning/receipt/retry/resume contracts. No MP4 chunk execution, real failure injection, concat, ffprobe or A/V acceptance yet; Batch 5 remains PARTIAL.
 - Next execution slice registered before implementation: reuse audited Batch 9 HyperFrames/FFmpeg renderer, implement isolated serial chapter executor with actual SHA receipts and immutable output; hosted synthetic two-chapter failure/retry/resume, concat, ffprobe/QC and artifact inspection. PR #125 is separate/older-base; no merge/rebase/force-push.
 - Security boundaries: synthetic only, concurrency 1, safe paths, no downloads/credentials/paid services, no production video changes, no merge/deploy/publish.
+
+
+## Film Studio v1.0 — Batch 5 real chapter execution slice register-first (2026-12-12)
+- Feature branch: `feat/film-studio-batch5-execution-register-first-20261212`; base clean Batch 3 PR #124 head `8f931bdebc449bca8dd287dab9bb0b46ae99dac1`.
+- Detailed register: `register/FILM_STUDIO_BATCH5_CHAPTER_RENDER.md`.
+- Scope: isolated HyperFrames chapter renders, immutable receipts, failure-only retry/resume, ordered FFmpeg concat, ffprobe/A-V QC and synthetic hosted artifact.
+- PR #125 is an obsolete-base draft; no rebase/force-push/merge. Port only reviewed renderer source into this branch.
+- Security: CPU-only, one worker, synthetic-only, no model/TTS downloads, credentials, paid APIs, deployment, publishing or local device changes.
+- **REGISTERED ONLY; implementation and E2E verification pending.**
