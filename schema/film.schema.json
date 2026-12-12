@@ -4,118 +4,1120 @@
   "title": "Root Media Cloud Film Studio v1",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schemaVersion","id","revision","title","language","style","resolution","targetMinutes","status","approvals","sources","researchClaims","chapters","voice","stills","render","mix","qc","publishPack","rights"],
+  "required": [
+    "schemaVersion",
+    "id",
+    "revision",
+    "title",
+    "language",
+    "style",
+    "resolution",
+    "targetMinutes",
+    "status",
+    "approvals",
+    "sources",
+    "researchClaims",
+    "chapters",
+    "voice",
+    "stills",
+    "render",
+    "mix",
+    "qc",
+    "publishPack",
+    "rights"
+  ],
   "properties": {
-    "schemaVersion": {"const":"1.0"},
-    "id": {"type":"string","pattern":"^[a-z0-9][a-z0-9-]{2,63}$"},
-    "revision": {"type":"integer","minimum":1},
-    "title": {"type":"string","minLength":3,"maxLength":160},
-    "language": {"enum":["hi-IN","en-IN"]},
-    "style": {"enum":["paper-stage","scroll-stone"]},
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{2,63}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 160
+    },
+    "language": {
+      "enum": [
+        "hi-IN",
+        "en-IN"
+      ]
+    },
+    "style": {
+      "enum": [
+        "paper-stage",
+        "scroll-stone"
+      ]
+    },
     "resolution": {
-      "type":"object","additionalProperties":false,
-      "required":["width","height","fps","videoCodec","pixelFormat"],
-      "properties":{"width":{"const":1280},"height":{"const":720},"fps":{"const":30},"videoCodec":{"const":"h264"},"pixelFormat":{"const":"yuv420p"}}
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "width",
+        "height",
+        "fps",
+        "videoCodec",
+        "pixelFormat"
+      ],
+      "properties": {
+        "width": {
+          "const": 1280
+        },
+        "height": {
+          "const": 720
+        },
+        "fps": {
+          "const": 30
+        },
+        "videoCodec": {
+          "const": "h264"
+        },
+        "pixelFormat": {
+          "const": "yuv420p"
+        }
+      }
     },
-    "targetMinutes": {"type":"number","exclusiveMinimum":0,"maximum":180},
+    "targetMinutes": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 180
+    },
     "status": {
-      "type":"object","additionalProperties":false,
-      "required":["research","outline","script","voice","stills","render","mix","qc","publishPack"],
-      "properties":{
-        "research":{"enum":["pending","complete","partial","blocked"]},
-        "outline":{"enum":["draft","pending_review","approved","rejected"]},
-        "script":{"enum":["draft","pending_review","approved","rejected"]},
-        "voice":{"enum":["pending","complete","partial","blocked"]},
-        "stills":{"enum":["pending","pending_review","approved","rejected"]},
-        "render":{"enum":["pending","running","partial","complete","blocked"]},
-        "mix":{"enum":["pending","complete","blocked"]},
-        "qc":{"enum":["not_run","passed","failed","partial"]},
-        "publishPack":{"enum":["pending","ready","blocked"]}
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "research",
+        "outline",
+        "script",
+        "voice",
+        "stills",
+        "render",
+        "mix",
+        "qc",
+        "publishPack"
+      ],
+      "properties": {
+        "research": {
+          "enum": [
+            "pending",
+            "complete",
+            "partial",
+            "blocked"
+          ]
+        },
+        "outline": {
+          "enum": [
+            "draft",
+            "pending_review",
+            "approved",
+            "rejected"
+          ]
+        },
+        "script": {
+          "enum": [
+            "draft",
+            "pending_review",
+            "approved",
+            "rejected"
+          ]
+        },
+        "voice": {
+          "enum": [
+            "pending",
+            "complete",
+            "partial",
+            "blocked"
+          ]
+        },
+        "stills": {
+          "enum": [
+            "pending",
+            "pending_review",
+            "approved",
+            "rejected"
+          ]
+        },
+        "render": {
+          "enum": [
+            "pending",
+            "running",
+            "partial",
+            "complete",
+            "blocked"
+          ]
+        },
+        "mix": {
+          "enum": [
+            "pending",
+            "complete",
+            "blocked"
+          ]
+        },
+        "qc": {
+          "enum": [
+            "not_run",
+            "passed",
+            "failed",
+            "partial"
+          ]
+        },
+        "publishPack": {
+          "enum": [
+            "pending",
+            "ready",
+            "blocked"
+          ]
+        }
       }
     },
-    "approvals":{"type":"array","items":{"$ref":"#/$defs/approval"},"maxItems":20},
-    "sources":{"type":"array","items":{"$ref":"#/$defs/source"},"maxItems":500},
-    "researchClaims":{"type":"array","items":{"$ref":"#/$defs/claim"},"maxItems":1000},
-    "chapters":{"type":"array","minItems":1,"maxItems":100,"items":{"$ref":"#/$defs/chapter"}},
-    "voice":{
-      "type":"object","additionalProperties":false,
-      "required":["adapterId","adapterVersion","voiceId","rate","lines"],
-      "properties":{
-        "adapterId":{"type":"string","minLength":1,"maxLength":80},
-        "adapterVersion":{"type":"string","minLength":1,"maxLength":80},
-        "voiceId":{"type":"string","minLength":1,"maxLength":120},
-        "rate":{"type":"number","minimum":0.5,"maximum":2},
-        "modelLicense":{"type":"string","maxLength":200},
-        "lines":{"type":"array","items":{"$ref":"#/$defs/voiceLine"},"maxItems":5000}
+    "approvals": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/approval"
+      },
+      "maxItems": 20
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      },
+      "maxItems": 500
+    },
+    "researchClaims": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/claim"
+      },
+      "maxItems": 1000
+    },
+    "chapters": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "$ref": "#/$defs/chapter"
       }
     },
-    "stills":{
-      "type":"object","additionalProperties":false,
-      "required":["items"],
-      "properties":{"items":{"type":"array","items":{"$ref":"#/$defs/still"},"maxItems":1000}}
-    },
-    "render":{
-      "type":"object","additionalProperties":false,
-      "required":["rendererId","rendererVersion","workerCount","chapters"],
-      "properties":{
-        "rendererId":{"type":"string","minLength":1,"maxLength":80},
-        "rendererVersion":{"type":"string","minLength":1,"maxLength":80},
-        "workerCount":{"const":1},
-        "chapters":{"type":"array","items":{"$ref":"#/$defs/chapterRender"},"maxItems":100}
+    "voice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "adapterId",
+        "adapterVersion",
+        "voiceId",
+        "rate",
+        "lines"
+      ],
+      "properties": {
+        "adapterId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "adapterVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "voiceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "rate": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 2
+        },
+        "modelLicense": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/voiceLine"
+          },
+          "maxItems": 5000
+        },
+        "selectionStatus": {
+          "enum": [
+            "candidate",
+            "approved",
+            "blocked"
+          ]
+        }
       }
     },
-    "mix":{
-      "type":"object","additionalProperties":false,
-      "required":["status","musicTrackId","duckDb","captionAdapter"],
-      "properties":{
-        "status":{"enum":["pending","complete","blocked"]},
-        "musicTrackId":{"type":["string","null"]},
-        "duckDb":{"type":"number","minimum":-40,"maximum":0},
-        "captionAdapter":{"type":"string","minLength":1,"maxLength":80},
-        "finalMediaSha256":{"type":["string","null"],"pattern":"^[a-f0-9]{64}$"}
+    "stills": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "items"
+      ],
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/still"
+          },
+          "maxItems": 1000
+        }
       }
     },
-    "qc":{
-      "type":"object","additionalProperties":false,
-      "required":["status","checks","issues"],
-      "properties":{
-        "status":{"enum":["not_run","passed","failed","partial"]},
-        "checks":{"type":"array","items":{"$ref":"#/$defs/qcCheck"},"maxItems":200},
-        "issues":{"type":"array","items":{"type":"string","maxLength":500},"maxItems":200},
-        "finalMediaSha256":{"type":["string","null"],"pattern":"^[a-f0-9]{64}$"}
+    "render": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rendererId",
+        "rendererVersion",
+        "workerCount",
+        "chapters"
+      ],
+      "properties": {
+        "rendererId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "rendererVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "workerCount": {
+          "const": 1
+        },
+        "chapters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/chapterRender"
+          },
+          "maxItems": 100
+        }
       }
     },
-    "publishPack":{
-      "type":"object","additionalProperties":false,
-      "required":["status","ready","titles","description","tags","thumbnail","shorts"],
-      "properties":{
-        "status":{"enum":["pending","ready","blocked"]},
-        "ready":{"type":"boolean"},
-        "titles":{"type":"array","items":{"type":"string","minLength":3,"maxLength":120},"maxItems":5},
-        "description":{"type":"string","maxLength":10000},
-        "chapters":{"type":"array","items":{"$ref":"#/$defs/publishChapter"},"maxItems":100},
-        "tags":{"type":"array","items":{"type":"string","maxLength":60},"maxItems":50},
-        "thumbnail":{"type":"object","additionalProperties":false,"required":["concepts"],"properties":{"concepts":{"type":"array","items":{"type":"string","maxLength":300},"maxItems":3},"assetId":{"type":"string","maxLength":120}}},
-        "shorts":{"type":"array","items":{"$ref":"#/$defs/short"},"maxItems":3}
+    "mix": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "musicTrackId",
+        "duckDb",
+        "captionAdapter"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "complete",
+            "blocked"
+          ]
+        },
+        "musicTrackId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "duckDb": {
+          "type": "number",
+          "minimum": -40,
+          "maximum": 0
+        },
+        "captionAdapter": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "finalMediaSha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        }
       }
     },
-    "rights":{
-      "type":"object","additionalProperties":false,
-      "required":["status","notes"],
-      "properties":{"status":{"enum":["pending","approved","rejected"]},"notes":{"type":"string","maxLength":2000}}
+    "qc": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "checks",
+        "issues"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "not_run",
+            "passed",
+            "failed",
+            "partial"
+          ]
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/qcCheck"
+          },
+          "maxItems": 200
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "maxItems": 200
+        },
+        "finalMediaSha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "publishPack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "ready",
+        "titles",
+        "description",
+        "tags",
+        "thumbnail",
+        "shorts"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "ready",
+            "blocked"
+          ]
+        },
+        "ready": {
+          "type": "boolean"
+        },
+        "titles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 120
+          },
+          "maxItems": 5
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 10000
+        },
+        "chapters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/publishChapter"
+          },
+          "maxItems": 100
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "maxItems": 50
+        },
+        "thumbnail": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "concepts"
+          ],
+          "properties": {
+            "concepts": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 300
+              },
+              "maxItems": 3
+            },
+            "assetId": {
+              "type": "string",
+              "maxLength": 120
+            }
+          }
+        },
+        "shorts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/short"
+          },
+          "maxItems": 3
+        }
+      }
+    },
+    "rights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "notes"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "approved",
+            "rejected"
+          ]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      }
     }
   },
-  "$defs":{
-    "approval":{"type":"object","additionalProperties":false,"required":["gate","decision","reviewer","timestamp","revision","contentSha256"],"properties":{"gate":{"enum":["outline","script","stills"]},"decision":{"enum":["approved","rejected"]},"reviewer":{"type":"string","minLength":1,"maxLength":120},"timestamp":{"type":"string","format":"date-time"},"revision":{"type":"integer","minimum":1},"contentSha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},"mergeCommitSha":{"type":"string","pattern":"^[a-f0-9]{40}$"},"comments":{"type":"string","maxLength":2000}}},
-    "source":{"type":"object","additionalProperties":false,"required":["id","url","title","publisher","accessedAt","sourceKind"],"properties":{"id":{"type":"string","pattern":"^src-[a-z0-9-]{2,60}$"},"url":{"type":"string","pattern":"^https?://"},"title":{"type":"string","minLength":2,"maxLength":300},"publisher":{"type":"string","minLength":1,"maxLength":160},"author":{"type":"string","maxLength":160},"publishedAt":{"type":"string","maxLength":40},"accessedAt":{"type":"string","format":"date-time"},"claimIds":{"type":"array","items":{"type":"string"},"maxItems":100},"quote":{"type":"string","maxLength":300},"sourceKind":{"enum":["primary","academic","news","reference","user_supplied","fixture"]},"reliabilityNotes":{"type":"string","maxLength":1000},"crossCheckRefs":{"type":"array","items":{"type":"string"},"maxItems":30}}},
-    "claim":{"type":"object","additionalProperties":false,"required":["id","text","sourceRefs","confidence"],"properties":{"id":{"type":"string","pattern":"^claim-[a-z0-9-]{2,60}$"},"text":{"type":"string","minLength":3,"maxLength":1000},"sourceRefs":{"type":"array","items":{"type":"string"},"minItems":1,"maxItems":30},"confidence":{"enum":["high","medium","low","disputed"]},"notes":{"type":"string","maxLength":1000}}},
-    "chapter":{"type":"object","additionalProperties":false,"required":["id","order","title","goal","scenes"],"properties":{"id":{"type":"string","pattern":"^ch-[a-z0-9-]{2,50}$"},"order":{"type":"integer","minimum":1},"title":{"type":"string","minLength":1,"maxLength":160},"goal":{"type":"string","minLength":3,"maxLength":500},"claimRefs":{"type":"array","items":{"type":"string"},"maxItems":100},"sourceRefs":{"type":"array","items":{"type":"string"},"maxItems":100},"estimatedDurationSec":{"type":["number","null"],"minimum":0},"scenes":{"type":"array","minItems":0,"maxItems":500,"items":{"$ref":"#/$defs/scene"}}}},
-    "scene":{"type":"object","additionalProperties":false,"required":["id","order","type","props","narration","sourceRefs","durationSec","audioLineIds"],"properties":{"id":{"type":"string","pattern":"^sc-[a-z0-9-]{2,60}$"},"order":{"type":"integer","minimum":1},"type":{"enum":["title-card","narration-still","map-pan","timeline","quote-card","stat-counter","compare-split","outro-card"]},"props":{"type":"object"},"narration":{"type":"string","maxLength":5000},"sourceRefs":{"type":"array","items":{"type":"string"},"minItems":1,"maxItems":30},"durationSec":{"type":["number","null"],"minimum":0},"audioLineIds":{"type":"array","items":{"type":"string"},"maxItems":100},"visualDirection":{"type":"string","maxLength":1000},"onScreenText":{"type":"array","items":{"type":"string","maxLength":200},"maxItems":20},"sfx":{"type":"array","items":{"type":"string"},"maxItems":20}}},
-    "voiceLine":{"type":"object","additionalProperties":false,"required":["id","sceneId","text","audioAssetId","audioSha256","wordTimings"],"properties":{"id":{"type":"string","minLength":2,"maxLength":100},"sceneId":{"type":"string","minLength":2,"maxLength":100},"text":{"type":"string","minLength":1,"maxLength":5000},"audioAssetId":{"type":"string","minLength":1,"maxLength":160},"audioSha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},"wordTimings":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["word","startMs","endMs"],"properties":{"word":{"type":"string","minLength":1,"maxLength":100},"startMs":{"type":"integer","minimum":0},"endMs":{"type":"integer","minimum":1}}},"maxItems":1000}}},
-    "still":{"type":"object","additionalProperties":false,"required":["sceneId","assetId","sha256","style","provenance","rightsStatus","reviewState"],"properties":{"sceneId":{"type":"string","minLength":2,"maxLength":100},"assetId":{"type":"string","minLength":1,"maxLength":160},"sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},"style":{"enum":["paper-stage","scroll-stone"]},"provenance":{"type":"string","minLength":1,"maxLength":1000},"rightsStatus":{"enum":["pending","approved","rejected"]},"reviewState":{"enum":["pending_review","approved","rejected"]}}},
-    "chapterRender":{"type":"object","additionalProperties":false,"required":["chapterId","inputSha256","status","attempts"],"properties":{"chapterId":{"type":"string"},"inputSha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},"status":{"enum":["pending","running","complete","failed"]},"attempts":{"type":"integer","minimum":0,"maximum":20},"outputAssetId":{"type":"string"},"outputSha256":{"type":"string","pattern":"^[a-f0-9]{64}$"}}},
-    "qcCheck":{"type":"object","additionalProperties":false,"required":["id","result","message"],"properties":{"id":{"type":"string","minLength":2,"maxLength":80},"result":{"enum":["pass","fail","warning","skipped"]},"message":{"type":"string","minLength":1,"maxLength":500}}},
-    "publishChapter":{"type":"object","additionalProperties":false,"required":["title","startSec"],"properties":{"title":{"type":"string","maxLength":160},"startSec":{"type":"number","minimum":0}}},
-    "short":{"type":"object","additionalProperties":false,"required":["title","startSec","endSec"],"properties":{"title":{"type":"string","maxLength":120},"startSec":{"type":"number","minimum":0},"endSec":{"type":"number","exclusiveMinimum":0}}}
+  "$defs": {
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gate",
+        "decision",
+        "reviewer",
+        "timestamp",
+        "revision",
+        "contentSha256"
+      ],
+      "properties": {
+        "gate": {
+          "enum": [
+            "outline",
+            "script",
+            "stills"
+          ]
+        },
+        "decision": {
+          "enum": [
+            "approved",
+            "rejected"
+          ]
+        },
+        "reviewer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "contentSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "mergeCommitSha": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "comments": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "url",
+        "title",
+        "publisher",
+        "accessedAt",
+        "sourceKind"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^src-[a-z0-9-]{2,60}$"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https?://"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 300
+        },
+        "publisher": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "author": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "publishedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "accessedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "claimIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 100
+        },
+        "quote": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "sourceKind": {
+          "enum": [
+            "primary",
+            "academic",
+            "news",
+            "reference",
+            "user_supplied",
+            "fixture"
+          ]
+        },
+        "reliabilityNotes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "crossCheckRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 30
+        }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "text",
+        "sourceRefs",
+        "confidence"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^claim-[a-z0-9-]{2,60}$"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 1000
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "maxItems": 30
+        },
+        "confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low",
+            "disputed"
+          ]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000
+        }
+      }
+    },
+    "chapter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "order",
+        "title",
+        "goal",
+        "scenes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^ch-[a-z0-9-]{2,50}$"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "goal": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 500
+        },
+        "claimRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 100
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 100
+        },
+        "estimatedDurationSec": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "scenes": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 500,
+          "items": {
+            "$ref": "#/$defs/scene"
+          }
+        }
+      }
+    },
+    "scene": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "order",
+        "type",
+        "props",
+        "narration",
+        "sourceRefs",
+        "durationSec",
+        "audioLineIds"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^sc-[a-z0-9-]{2,60}$"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "type": {
+          "enum": [
+            "title-card",
+            "narration-still",
+            "map-pan",
+            "timeline",
+            "quote-card",
+            "stat-counter",
+            "compare-split",
+            "outro-card"
+          ]
+        },
+        "props": {
+          "type": "object"
+        },
+        "narration": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "maxItems": 30
+        },
+        "durationSec": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "audioLineIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 100
+        },
+        "visualDirection": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "onScreenText": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "maxItems": 20
+        },
+        "sfx": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20
+        }
+      }
+    },
+    "voiceLine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "sceneId",
+        "text",
+        "audioAssetId",
+        "audioSha256",
+        "engineId",
+        "engineVersion",
+        "modelId",
+        "modelRevision",
+        "modelSha256",
+        "modelLicense",
+        "voiceId",
+        "durationMs",
+        "sampleRate",
+        "channels",
+        "sampleCount",
+        "alignmentStatus",
+        "alignmentMethod",
+        "wordTimings"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "sceneId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 5000
+        },
+        "audioAssetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "audioSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "wordTimings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "word",
+              "startMs",
+              "endMs"
+            ],
+            "properties": {
+              "word": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "startMs": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "endMs": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          "maxItems": 1000
+        },
+        "engineId": {
+          "enum": [
+            "piper",
+            "mithi-tiny",
+            "espeak-ng",
+            "indic-parler"
+          ]
+        },
+        "engineVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "modelId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "modelRevision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "modelSha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "modelLicense": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "voiceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sampleRate": {
+          "type": "integer",
+          "minimum": 8000,
+          "maximum": 96000
+        },
+        "channels": {
+          "const": 1
+        },
+        "sampleCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "alignmentStatus": {
+          "enum": [
+            "verified",
+            "pending",
+            "unavailable"
+          ]
+        },
+        "alignmentMethod": {
+          "enum": [
+            "piper-phoneme-map",
+            "whisper-word-timestamps",
+            "none"
+          ]
+        },
+        "generationParams": {
+          "type": "object"
+        }
+      }
+    },
+    "still": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sceneId",
+        "assetId",
+        "sha256",
+        "style",
+        "provenance",
+        "rightsStatus",
+        "reviewState"
+      ],
+      "properties": {
+        "sceneId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "assetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "style": {
+          "enum": [
+            "paper-stage",
+            "scroll-stone"
+          ]
+        },
+        "provenance": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "rightsStatus": {
+          "enum": [
+            "pending",
+            "approved",
+            "rejected"
+          ]
+        },
+        "reviewState": {
+          "enum": [
+            "pending_review",
+            "approved",
+            "rejected"
+          ]
+        }
+      }
+    },
+    "chapterRender": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "chapterId",
+        "inputSha256",
+        "status",
+        "attempts"
+      ],
+      "properties": {
+        "chapterId": {
+          "type": "string"
+        },
+        "inputSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "running",
+            "complete",
+            "failed"
+          ]
+        },
+        "attempts": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "outputAssetId": {
+          "type": "string"
+        },
+        "outputSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "qcCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "result",
+        "message"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "result": {
+          "enum": [
+            "pass",
+            "fail",
+            "warning",
+            "skipped"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        }
+      }
+    },
+    "publishChapter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "startSec"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "startSec": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "short": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "startSec",
+        "endSec"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "startSec": {
+          "type": "number",
+          "minimum": 0
+        },
+        "endSec": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    }
   }
 }
