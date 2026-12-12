@@ -2840,3 +2840,11 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - No production voice, real/licensed music, private assets, new credentials, paid APIs, deployment, publishing, accepted-output overwrite/deletion, or changes outside this repository. Existing approvals remain Outline, Script, Stills; synthetic CI cannot fabricate human approval.
 - Acceptance target: hosted exact-head run emits a 180-second synthetic MP4 plus machine-readable mix/caption/QC/release receipts; artifact is downloaded and hashes/ffprobe independently inspected. If a full-duration hosted run exceeds the bounded runner/time budget, record the failure and register a phased execution change rather than silently shortening the acceptance.
 - Status at registration: REGISTERED ONLY; no E2E runtime PASS implied.
+
+
+### Batch 6 media E2E first CI finding — Devanagari font must be bundled (2026-12-12)
+- Exact head `d202349b056fef6638b9b684e017d164c0b42155`; run `48984625882`, job `150665142830`: FAILED at HyperFrames lint; rendering and media QC correctly did not start.
+- Passed before failure: Node 22.19 syntax check, all 19/19 existing Batch 6 contract tests, generation of three 180-second synthetic WAV tracks, 60 Hindi caption cues, and HyperFrames composition preparation.
+- Root cause from lint: cloud capture rejects reliance on OS-installed Noto Sans Devanagari without an explicit `@font-face` and captured WOFF2 asset. This is a font packaging/integration defect, not a caption validator defect.
+- Register-first correction: reuse the repository's existing pinned `@fontsource/noto-sans-devanagari@5.3.2` process; copy Devanagari and Latin 400-weight WOFF2 assets into the composition capture font directory; declare both `@font-face` rules and reference those exact assets. Preserve OFL notice in evidence/artifact. Rerun lint before starting 180-second render.
+- Preserve the failed run and uploaded synthetic preparation artifact. Status remains PARTIAL; no MP4 render or media QC claimed.
