@@ -44,3 +44,11 @@ Turn the canonical approved film revision into independently renderable chapter 
 
 ## Status rule
 Batch 5 remains PARTIAL until the hosted two-chapter render, induced single-chapter retry, immutable reuse, final ffprobe/QC and artifact SHA evidence are all observed.
+
+## Implementation snapshot — hosted verification pending
+- Added `src/render/chapter-pipeline.js`: deterministic chapter fingerprints bind film ID/revision/content SHA, GATE 3 approval, 1280×720/30fps profile, renderer version, ordered scene IDs, approved still hashes and voice hashes.
+- Added `buildChapterPlan`, `classifyChapterWork`, `assertImmutableOutput`, and `aggregateChapterReceipts`. Resume reuses only accepted receipts with matching revision/fingerprint and actual output SHA; a mismatched/missing output schedules only that chapter for render. Aggregation rejects missing, duplicate, stale, hash-invalid and unsafe-path receipts.
+- Added 20 Node contract tests covering two chapters, input fingerprint invalidation, gate enforcement, 30fps, retry-only-failed-chapter, idempotent reuse, revision mismatch, immutable outputs, ordered aggregation and path safety.
+- Added dedicated least-privilege GitHub Actions workflow, Node 22.19.0, synthetic-only artifact retention 3 days.
+- Implementation commits: module `6345056b972b825e7440708586136af2c00f3a2a`; tests `3ef804fd084ffb6bbd4a4d1e16847663bf37b7e1`; workflow `b7f2395f9cd2d49548c9e0093a95f9e42f643fd9`.
+- Important limitation: this is the deterministic chapter planning/receipt/resume contract layer. It does **not yet** execute HyperFrames/FFmpeg per chapter, induce a real render failure, concatenate MP4 chunks, or prove ffprobe/A-V alignment. Do not claim full Batch 5 acceptance.
