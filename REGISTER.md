@@ -2675,3 +2675,10 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Lottie PR #88 exact head `890060cadded6ba7e28715a84461b23bac4e608f`, run `48915623857` SUCCESS. Real lottie-web 5.13.0 + Chromium SVG runtime: 1280×720; panel center [640,480], circle center [940,300]; fixture SHA-256 `b3c85f4a90313c6b539310caf8029eb37c5a7b0b5f7e22b7fad3821e114fd37a`; artifact `16589663874`, ZIP SHA-256 `5846de2e246cf22fe9b1950b5356a176a29efd48c599a6d5f55264bfd30c496e`. GREEN only for isolated shape-only Lottie runtime compatibility; not production-library adoption or full film.
 - GSAP PR #82 run `48821762809` SUCCESS: 10s synthetic H.264 1280×720, yuv420p, **24fps**, visible motion/no black frames; MP4 SHA-256 `03112f03fd5a54d47bf4990f19b1f55495d121597533a0fb72d6c932a47f3fc3`; artifact `16543991249`, ZIP SHA-256 `82e3611e0dd4e7312a8fd664a2c25a6e418e5a82a4f3bdc8cad41c2bcd631c53`. This does not meet 30fps target; PR #82 is non-mergeable/out-of-date and remains evidence only.
 - No merge/deploy/publish; stacked PR #88 depends on PR #78. Reapply any required visual changes on clean mainline after register-first and resolve the 30fps contract before claiming production integration.
+
+
+## Batch 9 — fresh hosted HyperFrames + FFmpeg E2E evidence (2026-12-12)
+- PR #87 exact head `74eb9ab9aa70001dbe38748cf36e06860e501e22`; run `48899433703`, job `150386359191` SUCCESS.
+- Validated manifest → HyperFrames 0.10.18 → FFmpeg final mux → ffprobe/QC → frames/artifact. Output 15.0s, 1280×720, H.264/yuv420p, **24fps**, AAC; A/V durations aligned; visible motion PASS; zero black frames; 9/9 QC PASS.
+- MP4 SHA-256 `1cdae9e062487236f60aae598c8dabd99795293876be36abc4187c12e38e76a6`; artifact `16580414616`, ZIP SHA-256 `47f34d1fa1155f18a9485fcf79f7f694fe099e1e4b38cc9af0f1f2db81ed4883`.
+- This is a synthetic technical render, not a finished film. Still missing 30fps target, real Hindi voice, captions, 60–180s approval-gated real lesson and human production A/V acceptance. Detailed register records next work **before implementation**. PR #87 remains open/unmerged; no publishing/deploy.
