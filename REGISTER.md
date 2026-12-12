@@ -2760,3 +2760,11 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Two real HyperFrames/FFmpeg chapter MP4s: 10s + 5s; injected chapter-two failure; chapter-one reused with unchanged SHA; final concat passed ffprobe 1280×720/30fps/H.264/yuv420p/AAC, A/V delta 21.333ms, zero black-frame events.
 - Final MP4 SHA-256 `4621c6825b2d74564425a50b6bcd5f173e98912b7950a14a0373467f98248041`; artifact ID `16618244400`, ZIP SHA-256 `307f636316d500bf92775245e76d0199568347468073caa8851308112700edea`; downloaded and independently inspected.
 - **Batch 5 technical synthetic acceptance GREEN only; real film production acceptance remains PARTIAL.** Workflow artifact-size/concurrency cleanup committed afterward and awaits exact-head rerun.
+
+
+### Batch 5 final exact-head technical evidence (2026-12-12)
+- Revised PR #126 head `68a73202d49f357efd57a40c0160516e44151762`; Actions run `48979344007` SUCCESS.
+- Failure/retry/resume proven; chapter one reused unchanged; chapter two rerendered; two chapter MP4s concatenated.
+- Final MP4 SHA-256 `a97d0a0f406514c8ea60a2ade05655ef0beb0f21725e2eec0a89ba57a41e8370`; FFprobe 1280×720/30fps/H.264/yuv420p/AAC, A/V delta 21.333ms, zero black-frame events.
+- Artifact `16619201821`, 9 files, ZIP SHA-256 `840d5d532aa443b71c7ed237ff131b7f0d488c7678ab8b7a613fd9324c85f862`; downloaded and independently inspected.
+- **Batch 5 synthetic technical acceptance GREEN; production-film acceptance remains PARTIAL.**
