@@ -72,6 +72,19 @@ if (!window.lottie) {
         outerHTML: svg.outerHTML
       };
     });
+    const expectedCenters = [
+      { fill: "rgb(255,198,89)", name: "golden-circle", x: 940, y: 300 },
+      { fill: "rgb(249,232,196)", name: "cream-card", x: 640, y: 480 }
+    ];
+    for (const expected of expectedCenters) {
+      const shape = info.shapes.find(item => item.fill === expected.fill);
+      if (!shape) throw new Error("Missing rendered shape " + expected.name + ": " + JSON.stringify(info.shapes));
+      const centerX = shape.bounds.x + shape.bounds.width / 2;
+      const centerY = shape.bounds.y + shape.bounds.height / 2;
+      if (Math.abs(centerX - expected.x) > 2 || Math.abs(centerY - expected.y) > 2) {
+        throw new Error("Rendered geometry mismatch for " + expected.name + ": expected center [" + expected.x + "," + expected.y + "], got [" + centerX + "," + centerY + "]");
+      }
+    }
     if (!info.width || !info.height || info.nodes < 5) throw new Error("Lottie SVG renderer produced no meaningful vector DOM: " + JSON.stringify(info));
     await page.locator("#stage").screenshot({ path: path.join(out, "lottie-runtime-frame-5s.png") });
     fs.writeFileSync(path.join(out, "runtime-svg-diagnostic.json"), JSON.stringify(info, null, 2) + "\n");
