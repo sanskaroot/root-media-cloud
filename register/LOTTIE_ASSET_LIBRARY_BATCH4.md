@@ -62,3 +62,10 @@ Record IMPLEMENTED / REUSED / INTEGRATED, tests, Actions evidence, fixture hash,
 - Record package version/license, browser version, render logs, frame artifact and SHA-256. No production adoption until visual frame review and user approval.
 - Architecture remains Lottie asset input only; HyperFrames + GSAP own scene composition/timeline, FFmpeg owns final encoding.
 - **REGISTERED FIRST; runtime implementation not yet started.**
+
+
+## Runtime harness failure diagnosis and corrective plan — 2026-12-12
+- Hosted run `48901514149` failed only at the browser render step after Chromium installation passed. The wait for `window.__renderReady` timed out; evidence upload was skipped.
+- Root cause: the harness script contains literal backslash-n characters between JavaScript statements when writing/navigating to `runtime-harness.html`; the browser harness therefore fails to execute correctly and never emits the ready event.
+- Corrective implementation: replace those literal sequences with real source newlines, capture page errors, assert the Lottie global exists, and retain a bounded 15-second readiness timeout. Keep the existing pinned lottie-web and Playwright versions, original fixture, CPU-only hosted runner, no private media, no paid APIs and no production video.
+- Re-run and inspect PNG/JSON/hash artifact. Actual runtime acceptance remains pending until successful render evidence and visual review.
