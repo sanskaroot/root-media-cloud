@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"stat-counter props","type":"object","additionalProperties":false,"required":["value","unit","label","sourceRef"],"properties":{"value":{"type":"number"},"unit":{"type":"string","maxLength":40},"label":{"type":"string","minLength":1,"maxLength":120},"sourceRef":{"type":"string","minLength":1,"maxLength":100}}}

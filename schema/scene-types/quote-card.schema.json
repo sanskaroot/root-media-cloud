@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"quote-card props","type":"object","additionalProperties":false,"required":["quote","attribution","sourceRef"],"properties":{"quote":{"type":"string","minLength":1,"maxLength":300},"attribution":{"type":"string","minLength":1,"maxLength":160},"sourceRef":{"type":"string","minLength":1,"maxLength":100}}}
