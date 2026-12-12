@@ -37,7 +37,7 @@ jobs:
           npm --version
           ffmpeg -version | head -n 2
           ffprobe -version | head -n 1
-          fc-list | grep -Ei 'Noto Serif Devanagari|Noto Sans Devanagari|IBM Plex Mono' | head -n 20
+          fc-list | grep -Ei 'Noto Serif Devanagari|Noto Sans Devanagari|IBM Plex Mono' > output/font-list.txt || true
       - name: Download and verify original narration
         shell: bash
         run: |
