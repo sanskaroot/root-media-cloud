@@ -23,7 +23,7 @@ if(version.error||version.status!==0){
  process.exit(0);
 }
 const voices=spawnSync(command,["--voices=hi"],{encoding:"utf8",timeout:10000});
-if(voices.status!==0||!/(^|\\s)hi(\\s|$)/m.test((voices.stdout||"")+"\n"+(voices.stderr||""))){
+if(voices.status!==0||!/(^|\s)hi(\s|$)/m.test((voices.stdout||"")+"\n"+(voices.stderr||""))){
  report.status="SKIPPED_HINDI_VOICE_UNAVAILABLE";
  report.engineVersion=(version.stdout||version.stderr||"").trim().split(/\r?\n/u)[0];
  report.reason="eSpeak NG is installed but its Hindi voice was not confirmed; no substitution was attempted.";
