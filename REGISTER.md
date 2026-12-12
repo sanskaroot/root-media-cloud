@@ -2268,3 +2268,11 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Purpose: refresh the six-file FFmpeg built-in effects benchmark previously stranded on diverged PR #75. No old commits are merged or rebased blindly; only the registered six-file implementation is being re-applied to the current base.
 - Acceptance: hosted secret-free GitHub Actions execution; FFmpeg output MP4 with ffprobe metadata; verify H.264/yuv420p, 1280x720, 24fps and expected duration; inspect representative frames; assert no black frames and required effects; upload artifact and record SHA-256; no narration/audio claims unless real audio is present.
 - Supersedes old PR #75 branch only if the refreshed exact-head run and artifact pass. Keep PR #75 open/unmerged until refresh evidence is complete; do not merge either without explicit user approval.
+
+
+## Batch 1 — Production Library clean-mainline correction — 2026-12-12
+- PR #90 was not actually based on the current mainline merge-base: GitHub compare reports `diverged`, 7 commits ahead / 1 behind, with merge base `35c07f91583cd6c7cc527553c0fe348b2f203da6` while current main is `57170e5fbc11b387a56e30542dfedcb18683e107`. No exact-head Actions run exists for PR #90. Do not merge PR #90.
+- Corrective branch `fix/production-library-contracts-mainline-20261212` is created directly from exact current-main SHA `57170e5fbc11b387a56e30542dfedcb18683e107`.
+- Register-first correction: re-apply only the six additive Production Library contract files from PR #90 onto this clean branch; preserve current main REGISTER content and append this record before implementation. Original PR #79 and replacement PR #90 remain open/unmerged as historical sources.
+- Acceptance: PR-triggered hosted Actions on exact head; schema syntax; four valid + nine rejected contract tests (13/13); artifact upload; inspect run/jobs/artifact; GitHub must report mergeable and compare must be ahead-only before merge.
+- Security: contents:read, one Ubuntu hosted job, no secrets, external APIs, paid services, publishing, deployment, private assets, laptop rendering, or changes outside `sanskaroot/root-media-cloud`.
