@@ -108,3 +108,10 @@ Record IMPLEMENTED / REUSED / INTEGRATED, tests, Actions evidence, fixture hash,
 - Evidence artifact `16587713434` is uploaded even though the render step fails. Preserve it as failure evidence.
 - Corrective implementation must first write the screenshot and full SVG diagnostics before geometry assertions; inspect group transforms, getBBox and client rects, then correct only the confirmed fixture/runtime cause. Keep assertions fail-closed and rerun on GitHub Actions.
 - No reference-SVG substitution, screenshot crop manipulation, production adoption, merge or publish. Current status PARTIAL.
+
+
+## Confirmed Lottie shape-layer structure defect — registered before implementation — 2026-12-12
+- Inspection of the hosted failure artifact `16587713434` confirms the layer SVG transforms are identity and vector paths are centered at the origin; the rendered PNG shows the clipped objects. The failure is in the fixture structure, not viewport scaling or screenshot crop.
+- Compared the fixture against the pinned upstream lottie-web test fixture `test/animations/lights.json` at commit `bede03d25d232826e0c9dca1733d542d8a7754fb`: standard shape layers place geometry inside a `ty:"gr"` group whose `it` array contains shape/style/terminal transform. Our fixture placed `el/rc`, fill and `tr` directly in the layer `shapes` array, omitting the group wrapper.
+- Corrective change: wrap each original shape/fill/transform triplet in one standard Lottie shape group (`ty:"gr", it:[...]`), keep each layer's `ks` position unchanged, and strengthen the validator to reject malformed/unwrapped shape groups. Keep runtime center assertions fail-closed and persist screenshot/diagnostics before assertions.
+- Re-run the same pinned lottie-web 5.13.0 + Playwright 1.52.0 + Chromium hosted render. Inspect the artifact PNG and report observed centers, runtime/fixture SHA and exact run. No reference-SVG substitution, production adoption, merge, publishing or paid services.
