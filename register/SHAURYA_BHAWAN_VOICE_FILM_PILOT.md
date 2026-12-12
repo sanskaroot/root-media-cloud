@@ -114,3 +114,6 @@ REGISTERED FIRST — cinematic motion upgrade scope committed before implementat
 - Original Release MP3 remains unchanged; processing only writes a separate WAV.
 - No secrets, paid services, TTS, publishing, deployment, destructive action or main-branch write.
 - **STATUS: PARTIAL — implementation present; hosted retry, full render, QC and artifact inspection pending.**
+
+
+- **LATEST RUN UPDATE (2026-12-12):** Run 49008007404 has passed dependency installation, original Release download/hash verification, and separate audio processing; currently in local Hindi Whisper transcription. Run 49008129473 is queued with the subsequent output-directory setup correction. No MP4 render or final QC is claimed yet.
