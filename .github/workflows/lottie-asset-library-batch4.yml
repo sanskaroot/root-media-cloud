@@ -44,9 +44,11 @@ jobs:
       - name: Render original Lottie JSON with lottie-web SVG renderer
         run: node motion-graphics/lottie-asset-library-batch4/test-runtime-render.js
       - name: Record fixture and preview hashes
+        if: always()
         run: |
           sha256sum motion-graphics/lottie-asset-library-batch4/original-shape-pilot.json motion-graphics/lottie-asset-library-batch4/reference-preview.svg | tee evidence/lottie-batch4/sha256.txt
       - name: Upload validation evidence
+        if: always()
         uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
         with:
           name: lottie-asset-library-batch4-evidence
