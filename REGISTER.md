@@ -2787,3 +2787,14 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Artifact [`16619424250`](https://github.com/sanskaroot/root-media-cloud/actions/runs/48981327152/artifacts/16619424250), 1,679,253 bytes, 9 files; ZIP SHA-256 `5d637a4ac10f5f75b5a1aaee7f68d6029ed226404b615b3c3571acec801c8d6d`. Downloaded and independently inspected: archive digest matched; all three MP4 SHA-256 values matched receipts/report; all three MP4s independently ffprobed with expected video/audio streams and profile.
 - **Batch 5 synthetic two-chapter execution/retry/concat technical acceptance: GREEN for this exact tested head.** Production film, real user voice/stills, full documentary workflow and human creative review remain PARTIAL / not certified by this synthetic fixture.
 - Boundaries maintained: Ubuntu package-source isolation only; no secrets, paid APIs, production media, deployment, publishing, merge or force-push. PR #128 remains Draft.
+
+
+## Film Studio v1.0 — Batch 6 register-first: mix, captions and mandatory QC (2026-12-12)
+- Feature branch: `feat/film-studio-batch6-audio-captions-qc-20261212`, created from exact Batch 5 verified head `577ec0a5aaf8367dbffd49ae89d9c7e564402a98`; no mainline changes.
+- Detailed register: `register/FILM_STUDIO_BATCH6_AUDIO_CAPTIONS_QC.md`.
+- Scope: serial CPU-only 3-minute synthetic Hindi-titled render; deterministic narration/music/SFX mix fixtures; Chromium caption burn-in/overlay; loudness, true-peak, A/V sync, duration, profile, black/frozen-frame, caption readability/safe-area and SHA-256 QC; fail-closed release manifest.
+- Reuse Batch 1 canonical film/approval receipts, Batch 3 voice/audio contracts (no real voice selection), Batch 4 visual styles/components, Batch 5 chapter executor/retry/concat, Batch 9 HyperFrames + FFmpeg final encode. FFmpeg remains sole final encoder; one worker.
+- Human approval remains exactly three gates: Outline, Script, Stills. No additional approval gate is added by Batch 6; release package cannot bypass existing gates.
+- Acceptance: hosted exact-head workflow produces one 180s synthetic 1280x720 30fps MP4 with audio and caption track/overlay; deterministic mix report and caption manifest; loudness/true-peak/A-V/black/frozen/profile/safe-area/readability checks; negative fixtures prove each critical QC failure blocks release; artifact downloaded, inspected, hashes independently checked.
+- Synthetic fixtures only; no production voice, licensed music, private media, real claims or human acceptance inferred. Real TTS bakeoff and licensing remain separate blockers; no paid APIs, credentials, model downloads, GPU, deployment, publishing, destructive overwrite or accepted-media deletion.
+- Status: REGISTERED ONLY. No Batch 6 implementation or runtime PASS claimed until exact-head hosted evidence and artifact inspection.
