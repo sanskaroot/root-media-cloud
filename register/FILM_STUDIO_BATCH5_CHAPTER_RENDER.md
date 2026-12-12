@@ -110,3 +110,13 @@ Security: synthetic-only fixture, max parallel 1, bounded timeouts, safe relativ
 - **Technical Batch 5 acceptance: GREEN for the synthetic two-chapter execution/retry/concat path only.** This is not a real approved film, real stills/voice, or production release certification.
 - Follow-up hygiene: the first artifact included temporary node_modules (385 files). Workflow was narrowed to upload only chapter/final MP4s, receipts and QC evidence; corrected concurrency expression. That workflow-only follow-up needs its own exact-head rerun before closure of the revised PR head.
 - Security: GitHub-hosted CPU worker, concurrency 1, synthetic-only media and 3-day artifact retention; no private assets, model downloads, credentials, paid APIs, local device, deployment or publishing.
+
+
+### Revised workflow exact-head rerun — minimal artifact independently inspected (2026-12-12)
+- Exact tested head: `68a73202d49f357efd57a40c0160516e44151762`; PR #126 run `48979344007`, job `150648196906`: SUCCESS; all steps completed, including contract tests, injected failure, resume, concat, verification and artifact upload.
+- Retry evidence again passed: chapter two failed once; chapter one was reused with its first-pass SHA unchanged; only chapter two rendered on resume.
+- Chapter one SHA-256 `48d9f88b8737fcac2468f652a26ca501b4436b07632d7825e37c0d5f3471c51f`; chapter two SHA-256 `f601a04a3803650daca8f699dae6d672a8f294d51402af0220ba402a35bda872`.
+- Final MP4 SHA-256 `a97d0a0f406514c8ea60a2ade05655ef0beb0f21725e2eec0a89ba57a41e8370`; 874,005 bytes; 15.000s video / 15.021333s audio; 1280×720, 30/1 fps, H.264/yuv420p + AAC; A/V difference 21.333ms; all ffprobe checks PASS; black-frame events 0.
+- Minimized artifact ID `16619201821`, 1,679,253 bytes, exactly 9 files; ZIP SHA-256 `840d5d532aa443b71c7ed237ff131b7f0d488c7678ab8b7a613fd9324c85f862`. Downloaded/unpacked; artifact ZIP hash and all three MP4 hashes independently matched; final MP4 independently ffprobed.
+- Workflow hygiene verified: artifact excludes temporary node_modules/project workspaces; concurrency expression corrected. Node 20 deprecation warnings from pinned GitHub actions remain maintenance-only; run passed.
+- **Batch 5 technical acceptance GREEN for the synthetic two-chapter execution/retry/concat path.** Real film still remains outside this synthetic test.
