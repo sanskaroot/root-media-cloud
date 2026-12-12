@@ -1,0 +1,52 @@
+# Film Studio v1.0 — Batch 6: Audio Mix, Captions, Mandatory QC and Release Gate
+
+**Status:** REGISTERED ONLY — implementation not started.
+**Feature branch:** `feat/film-studio-batch6-audio-captions-qc-20261212`
+**Base:** Batch 5 exact-head technical verification commit `577ec0a5aaf8367dbffd49ae89d9c7e564402a98`
+**Register-first commit:** `5565e9edb4360228eb3046621b1026022ddf301e`
+
+## Goal
+Complete the post-chapter finishing line for a bounded 3-minute synthetic Hindi-titled film: mix supplied/fixture audio, create and burn/render readable captions, run mandatory audio/video/caption QC, and create a fail-closed immutable release manifest.
+
+## Pipeline and implementation scope
+1. Load frozen film revision, GATE 1/2/3 receipts, chapter receipts, source hashes and rights metadata. Reject stale or missing approvals.
+2. Assemble ordered chapter video/audio using the Batch 5 receipt/concat contract; never rewrite accepted chapter outputs.
+3. Mix narration, music and SFX using explicit per-track gain, fade and ducking metadata. For this technical pilot use deterministic synthetic narration proxy (non-linguistic test signal) and synthetic music/SFX only; do not claim real Hindi narration.
+4. Generate caption cues from a deterministic synthetic Hindi text fixture with explicit start/end times and source references; validate monotonic timing, duration bounds, line length, safe areas, font fallback and no overlap. Render captions through the existing Chromium/HyperFrames path; FFmpeg remains the sole final encoder.
+5. Produce exactly 180 seconds, 1280×720, 30fps H.264/yuv420p MP4 with AAC audio. Record all inputs, tool versions, mix settings, caption cue hash, chapter hashes, output hash and QC report.
+6. Run fail-closed QC: required video/audio streams; expected codec/profile/resolution/FPS/duration; A/V start and duration tolerance; integrated loudness and true-peak within explicitly registered tolerances; clipping/silence checks; black/frozen-frame scan; caption timing/readability/safe-area checks; non-empty artifact and SHA-256.
+7. Create immutable release manifest only when all required gates and approvals pass. Negative fixtures must prove release is blocked for missing audio, out-of-range loudness/true peak, A/V drift, black/frozen frames, invalid caption timing, unsafe caption placement, stale approvals and changed inputs.
+
+## Reuse — no duplicate engines
+- Batch 1 canonical film schema, lifecycle, revision/hash-bound approvals and deterministic exports.
+- Batch 3 voice/audio QC and receipt contracts; this batch does not select a TTS engine or prove a real voice.
+- Batch 4 style packs, scene components and typography primitives.
+- Batch 5 chapter executor, serial retry/resume, concat and immutable chapter receipts.
+- Batch 9 HyperFrames/GSAP composition path and FFmpeg sole final mux/encoder.
+- Existing hosted CI conventions, Node built-in tests and artifact SHA inspection.
+
+## Acceptance evidence
+- Exact-head hosted workflow SUCCESS, with all implementation and negative-gate tests.
+- One 180-second synthetic MP4; independently inspected ffprobe streams/profile/duration; frame inspection for captions and visible motion.
+- Machine-readable audio mix report, caption cue/manifest, QC report, release manifest, hashes and artifact inventory.
+- Loudness/true-peak/A-V limits are explicit in code and report; do not silently skip checks or swallow FFmpeg failures.
+- Download artifact and independently verify archive hash, MP4 hash and key metadata before technical acceptance.
+- Status can be GREEN only for this synthetic Batch 6 technical slice. Production film remains PARTIAL until real approved Hindi narration, rights-cleared music/SFX, human A/V review and real content pass.
+
+## Security and execution boundaries
+- Public repository artifacts contain synthetic-only material; no private scripts, audio, voice samples, credentials or proprietary assets.
+- CPU-only GitHub-hosted runner, one worker, bounded duration and serial rendering; no GPU-heavy model.
+- No paid APIs/services, billing, new credentials, model downloads, private storage, public deployment, auto-publishing or external upload.
+- Never overwrite/delete accepted outputs. Use content-addressed paths and immutable manifests.
+- No changes to ROOT Media Engine, BullRoot, local devices or other repositories.
+- Existing human approval count remains exactly three: Outline, Script, Stills. No approval is fabricated.
+
+## Blockers / explicit limitations
+- Real Hindi TTS engine remains unselected; Batch 3 is still PARTIAL pending real WAV bakeoff, license/provenance and human listening.
+- Real licensed music/SFX and production media are not available in this synthetic scope.
+- Synthetic proxy audio/captions test the finishing system only; they do not constitute a production film or user acceptance.
+
+## Change-control record
+- Register first → implementation → exact-head hosted verification → artifact inspection → report.
+- No merge, deployment, publishing or destructive actions without explicit user approval.
+- **Current result: REGISTERED ONLY.**
