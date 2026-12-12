@@ -1,3 +1,4 @@
+const {createGateReviewPacket}=require("./gate-review-packet");const {createApproval,applyApproval}=require("./approval-receipts");
 function verifyMergeBackedApproval({pullRequest,gate,expectedFilmId,expectedRevision,expectedContentSha,changedFiles=[]}){
  if(!pullRequest||pullRequest.state!=="closed"||pullRequest.merged!==true)throw new Error("Gate review PR must be merged");
  const reviewer=pullRequest.merged_by?.login;if(!reviewer||/\[bot\]$/iu.test(reviewer)||reviewer==="github-actions")throw new Error("Gate approval must be merged by an authenticated human");
@@ -7,4 +8,10 @@ function verifyMergeBackedApproval({pullRequest,gate,expectedFilmId,expectedRevi
  if(pullRequest.gate_content_sha256!==expectedContentSha)throw new Error("Gate PR content hash does not match reviewed content");
  return {reviewer,mergedAt:pullRequest.merged_at,mergeCommitSha:pullRequest.merge_commit_sha};
 }
-module.exports={verifyMergeBackedApproval};
+function recordMergedApproval(film,{pullRequest,changedFiles,gate}){
+ const packet=createGateReviewPacket(film,gate);
+ const verified=verifyMergeBackedApproval({pullRequest,changedFiles,gate,expectedFilmId:film.id,expectedRevision:film.revision,expectedContentSha:packet.contentSha256});
+ const receipt=createApproval(film,gate,verified.reviewer,"approved",verified.mergedAt||new Date().toISOString());
+ return {film:applyApproval(film,receipt),receipt,mergeCommitSha:verified.mergeCommitSha,reviewPacket:packet};
+}
+module.exports={verifyMergeBackedApproval,recordMergedApproval};
