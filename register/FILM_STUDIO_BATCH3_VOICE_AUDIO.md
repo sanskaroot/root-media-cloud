@@ -149,3 +149,10 @@ Batch 3 is GREEN only when one TTS engine is legally acceptable for the intended
 ### Batch 2 CPU preflight evidence observed on the shared PR head (2026-12-12)
 - Run `48962591969` SUCCESS. Pinned whisper.cpp `1.9.6-dev` compiled into `whisper-cli`; CPU CLI advertises Hindi/JSON/word-timing flags. Deterministic Hindi timestamp suite: **10/10 tests PASS**; artifact `16611589300`, 2,223 bytes, ZIP SHA-256 `f120e70f4f6105926b97b530633a27a7fbdbe9f6d9207ca50769bf3d00073fb4`.
 - This is CPU build + timestamp-parser preflight only. No Hindi model weights downloaded and no real Hindi audio inference/accuracy or real-audio alignment demonstrated. Batch 2 remains PARTIAL.
+
+
+### Fresh Batch 2 CPU preflight rerun — 2026-12-12
+- Run `48962894244` SUCCESS on shared exact PR #124 head before the subsequent register-only commits.
+- Built pinned whisper.cpp `1.9.6-dev` CPU CLI; Hindi/JSON/word-timing flags PASS. Deterministic timestamp parser tests **10/10 PASS**.
+- Artifact `16612017920`, 2,223 bytes; ZIP SHA-256 `13d154562ff745ed61a0f06e56636e8969228abb66d5cc7cebefbb910d35d875`.
+- This is a fresh CPU build + parser preflight only; no Hindi model weights, real Hindi WAV inference, accuracy measurement, or real-audio word alignment. Batch 2 remains PARTIAL.
