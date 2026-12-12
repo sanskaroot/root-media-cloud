@@ -2715,3 +2715,12 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Acceptance: at least two synthetic chapter chunks; induced failure proves only one chapter retries; unchanged successful output SHA stays stable; idempotent resume; final ffprobe/QC/A-V alignment/hash; exact-head hosted artifact inspection.
 - CPU-only, max-parallel=1, synthetic public artifacts only; no paid services, credentials, model downloads, GPU, private media, deletion of finished videos, merge, deployment or publishing.
 - **Status: REGISTERED; implementation not yet claimed.** Batch 5 remains PARTIAL until all hosted E2E acceptance evidence is observed.
+
+
+### Batch 5 — chapter planning / retry / resume contract implementation (2026-12-12)
+- Detailed register: `register/FILM_STUDIO_BATCH5_CHAPTER_RENDER.md`; register-first plan commit `b30bcdc9ed5b198773613f8da52f742db0e6b9af`.
+- Added deterministic chapter plan and SHA-256 input fingerprints; binds frozen film revision/content, GATE 3 approval, 1280×720/30fps profile, renderer version, scene order, still hashes and voice hashes.
+- Added accepted-output reuse, retry-only-stale/failed chapter classification, immutable-output guard and ordered receipt aggregation with path/hash/revision checks.
+- Added 20 contract tests and dedicated least-privilege Actions workflow. Implementation commits: `6345056`, `3ef804f`, `b7f2395`; detailed implementation record `5eceec5`.
+- Hosted exact-head Actions and artifact inspection pending. This is a contract layer only; no per-chapter HyperFrames/FFmpeg render, induced real render failure, MP4 concat or ffprobe A/V acceptance claimed.
+- CPU-first, concurrency 1, synthetic-only evidence, no model/API/credential/download/private media, no finished-video deletion, no merge/deploy/publish. **Batch 5 remains PARTIAL.**
