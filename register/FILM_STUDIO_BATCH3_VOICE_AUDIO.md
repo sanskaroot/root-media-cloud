@@ -127,3 +127,12 @@ Synthetic fixtures only; preserve private-output enforcement, immutable audio/ha
 
 ### Acceptance
 Focused voice-stage tests and full relevant test suite pass; exact-head GitHub Actions succeeds; artifact/log evidence inspected; approval tampering tests prove fail-closed behavior. Until then Batch 3 remains PARTIAL.
+
+
+### Remediation implementation record — hosted verification pending
+- Register-first remediation entry committed: `d6250cedd871d6486f9cf075c5f9bf99c92af66e`.
+- Script approval payload now hashes chapter/scene authored fields only (including narration, props and source references); downstream `audioLineIds` and measured `durationSec` are excluded: `e41dcda4aa351ad8f0c1ebf32f0244b1214e4783`.
+- Added regression tests for receipt stability after voice metadata, invalidation after narration edits, and rejection of missing GATE 2 approval: `223032866b594b48d511e55514445313e3109779`.
+- Current exact head: `223032866b594b48d511e55514445313e3109779`.
+- Hosted workflow lookup for this exact head returned no runs for either `pull_request` or `push`; therefore runtime tests are **NOT VERIFIED**. Do not claim PASS until a run is available and its logs/artifact are inspected.
+- PR #118 remains open and mergeability is currently false; no merge attempted.
