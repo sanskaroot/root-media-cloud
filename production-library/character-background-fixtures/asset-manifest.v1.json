@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "asset_manifest",
+  "manifest_id": "character-background-fixtures",
+  "assets": [
+    {
+      "asset_id": "character-sample",
+      "role": "character",
+      "media_type": "image/svg+xml",
+      "sha256": "49dc840cc049598df559e0f63f9cb2899437d9a27afdb10d3fbb5dbfc04a1413",
+      "source_kind": "generated_fixture",
+      "source_reference": "original synthetic character geometry for contract tests",
+      "asset_path": "assets/character.svg",
+      "license_id": "internal-synthetic-fixture",
+      "attribution": "Original synthetic fixture for ROOT Media Cloud contract tests",
+      "commercial_use": false,
+      "redistribution_allowed": false,
+      "rights_review_status": "pending"
+    },
+    {
+      "asset_id": "background-sample",
+      "role": "background",
+      "media_type": "image/svg+xml",
+      "sha256": "7767851c55265a02098610ea82a94717182ce4f0fff33c2ed7b8b908aeb7d3ab",
+      "source_kind": "generated_fixture",
+      "source_reference": "original synthetic landscape geometry for contract tests",
+      "asset_path": "assets/background.svg",
+      "license_id": "internal-synthetic-fixture",
+      "attribution": "Original synthetic fixture for ROOT Media Cloud contract tests",
+      "commercial_use": false,
+      "redistribution_allowed": false,
+      "rights_review_status": "pending"
+    }
+  ]
+}
