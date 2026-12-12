@@ -28,7 +28,7 @@ export function inspectWavBuffer(buffer) {
     else v=buffer.readInt32LE(p)/2147483648;
     const a=Math.abs(v); peak=Math.max(peak,a); if(a>0.001) nonSilent++; count++;
   }
-  return {codec:"pcm",channels:format.channels,sampleRate:format.sampleRate,bitsPerSample:format.bitsPerSample,sampleFrames,durationMs:Math.round(sampleFrames/format.sampleRate*1000),peak,clippedSamples:peak>=1?1:0,silenceRatio:count?1-nonSilent/count:1};
+  return {codec:"pcm",channels:format.channels,sampleRate:format.sampleRate,bitsPerSample:format.bitsPerSample,sampleFrames,durationMs:Math.round(sampleFrames/format.sampleRate*1000),peak,clippedSamples:peak>=0.999?1:0,silenceRatio:count?1-nonSilent/count:1};
 }
 export async function inspectWavFile(path){const b=await readFile(path);return {...inspectWavBuffer(b),bytes:b.length,sha256:createHash("sha256").update(b).digest("hex")};}
 export function assertAudioQc(m,{minDurationMs=100,maxDurationMs=120000,maxSilenceRatio=0.98}={}){if(m.durationMs<minDurationMs||m.durationMs>maxDurationMs)fail("duration outside configured bounds");if(m.clippedSamples!==0)fail("clipped peak detected");if(m.silenceRatio>maxSilenceRatio)fail("audio is predominantly silent");return {passed:true,checks:["duration","no-clipping","non-silent"],metrics:m};}
