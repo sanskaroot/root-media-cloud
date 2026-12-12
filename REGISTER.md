@@ -2753,3 +2753,10 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Reused Batch 9 HyperFrames/GSAP/FFmpeg code by reviewed source port; no merge/rebase/force-push of obsolete PR #125.
 - Hosted E2E pending: two chapter MP4s, injected chapter-two failure, chapter-one immutable reuse, final concat, ffprobe/A-V/black-frame QC and artifact SHA not yet verified.
 - **PARTIAL; no production readiness claim.** Synthetic-only, CPU single worker, no private media, paid services, credentials, deploy or publish.
+
+
+### Batch 5 synthetic two-chapter execution — hosted evidence (2026-12-12)
+- Exact tested head `5dd1ddfe6bbf250ac35aab94a6798388c49ce503`; PR #126 run `48979071568` SUCCESS, all steps passed.
+- Two real HyperFrames/FFmpeg chapter MP4s: 10s + 5s; injected chapter-two failure; chapter-one reused with unchanged SHA; final concat passed ffprobe 1280×720/30fps/H.264/yuv420p/AAC, A/V delta 21.333ms, zero black-frame events.
+- Final MP4 SHA-256 `4621c6825b2d74564425a50b6bcd5f173e98912b7950a14a0373467f98248041`; artifact ID `16618244400`, ZIP SHA-256 `307f636316d500bf92775245e76d0199568347468073caa8851308112700edea`; downloaded and independently inspected.
+- **Batch 5 technical synthetic acceptance GREEN only; real film production acceptance remains PARTIAL.** Workflow artifact-size/concurrency cleanup committed afterward and awaits exact-head rerun.
