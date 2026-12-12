@@ -56,3 +56,39 @@ REGISTERED. Implementation, Actions run and artifact inspection pending.
 - Hosted run and media inspection are pending. No result is claimed for download, audio quality, render, QC or artifact until Actions executes.
 - Security: least-privilege `contents: read`, no secrets, paid services, deployment, public publishing or main-branch mutation.
 - Status: PARTIAL — implementation present on feature branch; execution and human review pending.
+
+
+## Cinematic motion-film upgrade — register-first (2026-12-12)
+### Authorization and creative target
+User expressly authorized production and approved the previous PR's merge gate for this video. The creative brief is now a premium, original Hindi 2D motion-graphics documentary for YouTube, using the user's real narration. The reference is https://youtube.com/shorts/_Xya4TrLAwk (Professor Of How, “😍Finally! New Indian Army Headquarters (3D) by Professor of How”, 83 seconds). Use its pacing/storytelling principles only; do not reproduce its protected footage, graphics, script or audio.
+
+### Required visual language
+- No static-image slideshow. Motion must be visible throughout: animated camera travel, parallax depth, moving map routes and location markers, layered/isometric building construction/reveal, wing/central circular structure callouts, kinetic Hindi typography, counters, animated timeline, transitions and speech-synchronized emphasis.
+- Target meaningful visual beat/composition change every 2–4 seconds, while allowing longer holds for important narration.
+- Story structure: curiosity-led opening; India-to-Delhi-to-Delhi Cantonment geographic reveal; old South Block / dispersed offices context; Shaurya Bhawan reveal; 40-acre / eight-storey / approx. 5,500 personnel fact beats; East/West wings and central Ashoka-Chakra-inspired circular structure; smart/green features; unified directorates; strong patriotic close.
+- 16:9 landscape, target 1920x1080 at 30fps; 1280x720 fallback only when runner capacity requires it. Hindi-first, clean Devanagari type, restrained premium documentary palette, precise typography and cinematic sound accents.
+- Optional Blender 3D only for a small establishing shot if it materially adds value and can render on the free GitHub runner. Core film remains 2D.
+
+### Fact-check and editorial guardrails
+Verified by current ADGPI/Indian Army announcement and reporting: dedicated 1 Dec 2026 by COAS General Dhiraj Seth; Delhi Cantonment near Manekshaw Centre; 40 acres; eight storeys; approx. 5,500 personnel; interconnected East/West wings around a central circular structure inspired by Ashoka Chakra; GRIHA-compliant smart/green systems; multiple directorates under one roof; South Block legacy; foundation stone laid Feb 2020 as Thal Sena Bhawan. Use primary announcement wording for green features. Exclude unverified reference claims (₹800 crore, 100-year life, earthquake-resistance, precise museum/hutment/WWII claims) unless primary-source corroboration is added. No invented architectural reconstruction presented as an exact building depiction; label stylized/isometric illustration as conceptual.
+
+### Toolchain plan (actual usage must be logged)
+- Reuse cloud download + SHA-256 + FFprobe + artifact pattern proven by Black Bear/Elephant Uncle workflow.
+- Reuse FFmpeg/FFprobe, Python orchestration, SVG/vector scene layers, Noto Devanagari, and GitHub Actions.
+- Inspect and use existing HyperFrames/GSAP registered motion tooling if available and compatible; consider Blender headless only for a specific 3D shot. No paid APIs, paid TTS, paid cloud, laptop render, or external services.
+- Preserve source MP3 byte-for-byte; edit a separate copy only. No voice cloning or replacement. Music/SFX must be original, generated from free tools or appropriately licensed.
+- Chat is text-only; never place image/video previews in chat. Store outputs and test assets in GitHub Actions artifacts.
+
+### Required production gates
+1. Replace the eight-still slow-zoom placeholder with an actual motion scene system.
+2. Produce isolated motion tests: map journey, building reveal, kinetic typography/counters, parallax/transition sequence, audio sync.
+3. Build a narration-aligned storyboard/timeline from source transcript/audio; do not assume eight equal-duration scenes.
+4. Full cloud render, then FFprobe and black/freeze/audio/peak/loudness/A-V sync QC and SHA.
+5. Download and inspect the artifact's MP4 and evidence; record exact run/artifact/hash.
+6. Technical checks do not substitute for human visual/listening review. No public upload/publish without a separate explicit instruction.
+
+### Current implementation assessment
+The existing scripts/render_shaurya_bhawan_pilot.py creates eight largely static vector scenes with only a very slow zoom. This does not meet the newly clarified motion-film requirement. It remains a placeholder and must be upgraded before PR #130 is merged. The workflow's current 24fps/720p/45-minute configuration is also provisional; target 30fps and 1080p if free hosted-runner limits permit.
+
+### Status
+REGISTERED FIRST — cinematic motion upgrade scope committed before implementation. Production remains PARTIAL until actual motion render, QC, artifact inspection and human review are evidenced.
