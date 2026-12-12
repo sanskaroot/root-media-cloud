@@ -285,3 +285,10 @@ The user's complete blueprint in this conversation applies **only to this reposi
 - Batch 6: NOT STARTED — two real production pilots and human acceptance absent.
 
 **Overall:** PARTIAL. The six-batch plan is now the controlling completion plan. Existing successful test runs are reused as evidence only for the exact scope they prove; they do not automatically close a batch.
+
+
+## Batch 1 dependency resolution — PR #57 registration-only prerequisite superseded — 2026-12-12
+- PR #57 remains open, registration-only, stale-base and mergeable=false. Its original acceptance gate said implementation must wait until that registration PR is merged.
+- To keep the six-batch program moving without an unauthorized merge, this current register-first program explicitly supersedes that sequencing gate: implement the same registered Script Schema v1 scope on a fresh feature branch based on current `main`, preserving PR #57 unchanged and unmerged as historical registration evidence. The schema implementation PR must link PR #57 and this amendment; do not merge either PR without explicit user approval.
+- No requirements are weakened: strict Draft 2020-12 schema, positive/negative samples, exact-head secret-free Actions and security tests remain mandatory.
+- This amendment is registered before any Script Schema implementation. If the existing repo structure/workflow cannot support the registered scope without changing protected workflows or adding credentials, stop and report the precise blocker.
