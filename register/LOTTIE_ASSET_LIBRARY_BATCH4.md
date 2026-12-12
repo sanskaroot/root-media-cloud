@@ -133,3 +133,8 @@ Record IMPLEMENTED / REUSED / INTEGRATED, tests, Actions evidence, fixture hash,
 - REUSED: official lottie-web MIT runtime pinned at 5.13.0; original in-repository geometry only; no external animation assets.
 - SECURITY / EXECUTION: one Ubuntu hosted job, contents:read, one worker, no credentials, paid APIs, external media, TTS, publish or deployment.
 - Status: **GREEN for the isolated shape-only Lottie runtime compatibility pilot**. Not yet adopted in the Production Library; PR #88 is a draft stacked correction against the open Batch 4 branch and remains unmerged pending explicit approval. Third-party asset admission still requires per-asset license/provenance review.
+
+
+## Latest Batch 4 exact-head rerun — 2026-12-12
+- After the final register/PR description update, PR #88 head `c605523aa9153d4873377565660c0f8da558e83e` received a fresh exact-head hosted run **48915373780 — SUCCESS**.
+- Artifact **16591055673**, ZIP SHA-256 `a3ed7aa30ca628b4f205272c827469c9deba1bd15a03c5d93b43859c7d7879f0`; the rerun's machine-readable SVG report again confirms the cream panel center [640,480], gold circle center [940,300], and zero browser errors. The earlier code-head artifact/PNG visual review remains applicable because the two commits after code head modify only `REGISTER.md` and this detailed register (no implementation files).
