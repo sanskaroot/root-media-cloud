@@ -2698,3 +2698,11 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Implementation commits: harness `d3c18b3`, regex correction `83763b2`, workflow integration `cf6bab4`, workflow path filter `d4e8d63`.
 - Exact-head CI lookup returned no run at inspection; script execution, WAV output, QC and artifact remain UNVERIFIED. No TTS audio or production voice selection claimed.
 - No package/model install/download, private media, paid API, credentials, GPU, merge, deployment or publishing. Batch 3 remains PARTIAL.
+
+
+## Batch 3 hosted voice preflight — verified fail-closed result (2026-12-12)
+- Register-first detailed evidence appended to `register/FILM_STUDIO_BATCH3_VOICE_AUDIO.md` (commit `30a53072391a5c395361edfc7c3786debaa7810a`).
+- Exact feature head `3acf702777403de2df121e4020848a6ebcd3de37`; Voice Stage Contracts run `48964267402`, job `150600348496`: SUCCESS. Log explicitly reports `VOICE_PREFLIGHT=SKIPPED_RUNTIME_NOT_INSTALLED`; hosted runner lacks preinstalled eSpeak NG. No WAV was generated and no install/download was attempted.
+- Separate Batch 3 Voice Audio Contracts run `48964267443`: SUCCESS, **79/79 tests PASS**. Do not confuse contract success with actual TTS audio.
+- Preflight artifact `16612203095` (555 bytes), ZIP SHA-256 `e3770cb18e98e90c359aa2070c7b5353fda9da34c8be5f0ec5252f83686f8ae4`; contract artifact `16612248185` (22,310 bytes), ZIP SHA-256 `890d560aac64beb9f7b8dd91b2fad17e18aab693afffb071c456f88f243f3f3a`.
+- Batch 3 remains PARTIAL: no eSpeak WAVs, Piper/Mithi samples, human Hindi review, licensing decision or real-audio word alignment. No voice selected; no merge/deploy/publish.
