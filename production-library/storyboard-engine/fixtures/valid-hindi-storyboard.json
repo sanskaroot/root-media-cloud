@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "story",
+  "story_id": "jaiib-intro",
+  "project_id": "jaiib-course",
+  "language": "hi",
+  "title": "भारतीय वित्तीय प्रणाली",
+  "source": { "type": "original", "reference": "synthetic-fixture" },
+  "chapters": [
+    { "chapter_id": "chapter-one", "sequence": 1, "title": "परिचय", "narration": ["भारत की वित्तीय प्रणाली में अनेक संस्थाएँ शामिल हैं।", "यह परिचय है—मात्राओं, विराम-चिह्नों और संयुक्ताक्षरों सहित।"] },
+    { "chapter_id": "chapter-two", "sequence": 2, "title": "मुख्य अवधारणाएँ", "narration": ["बैंकिंग, ऋण और मुद्रा के बीच संबंध समझें।"] }
+  ]
+}

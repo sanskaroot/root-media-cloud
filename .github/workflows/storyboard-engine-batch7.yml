@@ -1,0 +1,57 @@
+name: Storyboard Engine Contracts — Batch 7
+
+on:
+  push:
+    branches:
+      - "fix/storyboard-engine-clean-mainline-20261212"
+    paths:
+      - "production-library/storyboard-engine/**"
+      - "production-library/story-engine/**"
+      - ".github/workflows/storyboard-engine-batch7.yml"
+      - "register/STORYBOARD_ENGINE_BATCH7.md"
+      - "REGISTER.md"
+  pull_request:
+    paths:
+      - "production-library/storyboard-engine/**"
+      - "production-library/story-engine/**"
+      - ".github/workflows/storyboard-engine-batch7.yml"
+      - "register/STORYBOARD_ENGINE_BATCH7.md"
+      - "REGISTER.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: storyboard-engine-batch7-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  storyboard-contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.19.0"
+      - name: Validate schemas and fixture
+        run: |
+          node -e "const fs=require('node:fs'); for(const p of ['production-library/story-engine/story.v1.schema.json','production-library/storyboard-engine/storyboard.v1.schema.json','production-library/storyboard-engine/fixtures/valid-hindi-storyboard.json']) JSON.parse(fs.readFileSync(p,'utf8')); console.log('JSON syntax PASS')"
+          node production-library/story-engine/validate-story.js production-library/storyboard-engine/fixtures/valid-hindi-storyboard.json
+      - name: Run deterministic storyboard tests
+        run: node production-library/storyboard-engine/test-storyboard.js
+      - name: Generate and validate storyboard output
+        run: |
+          node production-library/storyboard-engine/plan-storyboard.js production-library/storyboard-engine/fixtures/valid-hindi-storyboard.json /tmp/storyboard-output.json
+          node -e "const x=JSON.parse(require('node:fs').readFileSync('/tmp/storyboard-output.json','utf8')); if(x.kind!=='storyboard'||x.scenes.length!==3) process.exit(1); console.log('Generated storyboard output PASS')"
+      - name: Upload source and test evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: storyboard-engine-batch7-evidence
+          path: |
+            production-library/story-engine/
+            production-library/storyboard-engine/
+            .github/workflows/storyboard-engine-batch7.yml
+          retention-days: 3
