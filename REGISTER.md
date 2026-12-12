@@ -2768,3 +2768,12 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Final MP4 SHA-256 `a97d0a0f406514c8ea60a2ade05655ef0beb0f21725e2eec0a89ba57a41e8370`; FFprobe 1280×720/30fps/H.264/yuv420p/AAC, A/V delta 21.333ms, zero black-frame events.
 - Artifact `16619201821`, 9 files, ZIP SHA-256 `840d5d532aa443b71c7ed237ff131b7f0d488c7678ab8b7a613fd9324c85f862`; downloaded and independently inspected.
 - **Batch 5 synthetic technical acceptance GREEN; production-film acceptance remains PARTIAL.**
+
+
+## Batch 5 CI runner package-source isolation — register-first (2026-12-12)
+- Feature branch: `feat/batch5-apt-source-isolation-20261212`, based on verified Batch 5 feature head `eee123b153eb247264cbbeaaf17d0c939696497c`.
+- Observed failure: Actions run `48980410735`, job `150651698621`; Ubuntu noble package indexes downloaded, but unrelated Microsoft production repository returned HTTP 403 and made global `apt-get update` exit 100 before tests started.
+- Planned correction: run apt metadata refresh against the runner's Ubuntu noble source file only (`/etc/apt/sources.list.d/ubuntu.sources`), leaving the third-party Microsoft source untouched; install existing FFmpeg, Noto, fontconfig and woff2 packages; keep all downstream tests and artifact gates unchanged.
+- Acceptance: exact-head workflow must complete chapter contracts, injected chapter-two failure, chapter-one SHA-preserving reuse, chapter-two retry, concat, ffprobe QC and artifact upload. No GREEN based on YAML change alone.
+- Boundaries: CI workflow and register only; no production media, secrets, paid services, local devices, deployment, publishing, merge or force-push.
+- Status: REGISTERED; implementation and hosted verification pending.
