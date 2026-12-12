@@ -2319,3 +2319,11 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Run `48906006969` SUCCESS, diagnostic artifact `16585529984`, ZIP digest `sha256:4690ba673748a863065f91cb164c8fddd568624ae8b6d8c157a37eafa2f5132f`.
 - Root SVG/viewBox and 1280×720 browser bounds are correct; both layer groups render with identity transforms and paths remain centered at origin. The authored fixture's layer positions are missing from the rendered transforms. This isolates the defect to layer transform serialization/application, not viewport sizing.
 - Next: compare fixture `ks` transform serialization against a known-valid shape-layer fixture accepted by pinned lottie-web@5.13.0; correct the source JSON only after confirmation; add object-center/bounds assertions, rerun and inspect PNG. Visual acceptance remains FAIL/PARTIAL until then.
+
+
+## Batch 4 Lottie runtime geometry correction — registered before implementation — 2026-12-12
+- Scope remains ROOT Media Cloud / Batch 4 only; feature branch `fix/lottie-runtime-geometry-evidence-batch4` from PR #78 head `f15ec3b7f02c102e0ab6ba829dd8a32eb4a7ca3a`.
+- Latest hosted runtime run `48911089485` failed closed at the rendered-geometry assertion: golden-circle expected center [940,300], actual browser bounds center [0,0]. Chromium installation and runtime launch succeeded; contract/preflight job passed; render job failed. Evidence artifact `16587713434` was uploaded.
+- Do not treat a non-empty SVG or reference-preview SVG as Lottie runtime acceptance. Preserve the fixture and pinned runtime while inspecting SVG DOM matrices, native getBBox, client rects and the serialized layer transform.
+- Next implementation must persist screenshot/diagnostics before assertions, identify the actual transform serialization defect, correct only that cause, retain fail-closed expected-center assertions, then rerun hosted Chromium and inspect the artifact/PNG.
+- No production adoption, PR merge, main update, publish, paid service, credential, external asset or unrelated project change. Status remains PARTIAL until visual geometry and hosted evidence pass.
