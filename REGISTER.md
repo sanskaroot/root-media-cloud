@@ -2821,3 +2821,10 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Artifact `16619768510`, 6,695 bytes, 3 files; ZIP SHA-256 `f3423d8aff0cd6cacdc20abed0f947eab33180561df2495141d2fecf8b134fed`; downloaded and independently recomputed archive SHA matches; archive listing confirms validator, tests and detailed register.
 - **GREEN only for Batch 6 contract-validator slice at this exact head.** 180-second MP4/audio mix/Chromium captions/real FFmpeg loudness, true-peak, black/frozen QC and final release artifact remain NOT IMPLEMENTED / NOT VERIFIED. No production readiness claim.
 - Initial fixture failure and register-first correction are preserved in the record; validator minimum of three cues was not weakened.
+
+
+### Batch 6 post-remediation exact-head rerun — PASS (2026-12-12)
+- Register-updated exact head `4e5360f2826c2557ca811f7da772e11c8fb72818`; Actions run `48982701242`, job completed SUCCESS; syntax and **19/19 tests PASS**; artifact upload succeeded.
+- Artifact `16619823622`, 7,016 bytes, 3 files; ZIP SHA-256 `95fc92d20ea8569f138e4ab634991ae46a03f45c5f12be178cfa9218a13d0f40`; downloaded and independently hashed; archive digest matched; validator/test/register files present.
+- The same exact head also started the related Batch 1–5/voice/story/asset workflows; their aggregate checks are not all closed at this record's time. Batch 6 dedicated contract workflow is PASS.
+- Technical GREEN remains limited to the validator contract slice; actual 180s render, mix, Chromium captions and media-level QC are pending.
