@@ -92,3 +92,26 @@ Batch 3 is GREEN only when one TTS engine is legally acceptable for the intended
 - NOT DONE: no 15 WAV samples synthesized; no actual engine/model versions or model hashes measured; no human Hindi listening review; no production licensing decision; no verified word-level alignment from real audio. Piper alignments remain experimental; Mithi/eSpeak word timing remains undocumented.
 - Security boundary: CPU-only Node contract tests, no model downloads, no private voice/audio/scripts, no credentials, paid services, GPU, publish or deploy.
 - Status: PARTIAL — voice contracts implemented and hosted-tested; real bakeoff, human review, license clearance and verified timings remain pending.
+
+
+## Register-first remediation — script approval stability across voice enrichment (2026-12-12)
+
+**Observed defect:** the script GATE-2 receipt currently hashes the entire `chapters` object. Voice-stage enrichment writes `audioLineIds` and measured `durationSec` into scenes, which changes the script hash even when no script-authored content changed. This can make a valid human approval appear stale after downstream processing.
+
+**Approved narrow fix:** canonicalize the script gate over authored fields only: chapter id/order/title/goal and scene id/order/type/props/narration/sourceRefs. Exclude downstream voice metadata. Keep revision-bound receipt checks and fail-closed approval enforcement intact.
+
+**Regression acceptance:** (1) voice metadata enrichment does not invalidate an unchanged script receipt; (2) narration/props/source edits invalidate it; (3) missing/stale receipts remain invalid; (4) existing film state-machine and voice-audio contracts continue passing.
+
+**Boundaries:** synthetic fixture only; no voice generation, model downloads, private scripts/audio, paid services, credentials, GPU, publishing or deployment. This register entry precedes implementation. Exact-head CI and artifact inspection are required before acceptance; Batch 3 remains PARTIAL until real engine bakeoff, legal review, human Hindi listening and verified real-audio word timing are complete.
+
+
+## Script approval stability remediation — hosted verification evidence (2026-12-12)
+- Remediation PR: #123 — https://github.com/sanskaroot/root-media-cloud/pull/123
+- Verified source head: `84e243c29c6cc1820f574a6f6c9a4bbd867ef9bd`.
+- Exact-head GitHub Actions: Batch 1 Contract Core run `48956944722` SUCCESS; Batch 3 Voice Audio Contracts run `48956944740` SUCCESS; Research/Outline/Script Contracts run `48956944681` SUCCESS.
+- Voice test log: 66/66 PASS, 0 failures; includes downstream voice metadata preserving GATE-2 receipt, narration edit invalidating it, and missing approval rejection.
+- Voice evidence artifact `16609256176`, 2,890 bytes; ZIP SHA-256 `b7a8413d8ff6a5308c3563847888f763025eab4a929e34dbc68a1d20c8da6760`.
+- Batch 1 contract artifact `16608974724`, 33,739 bytes; ZIP SHA-256 `6104e19507dfe2938be4bc0be1eec88558996ef33d6560f355931ec66f9aa5f5`.
+- Batch 2 contract artifact `16609173678`, 49,945 bytes; ZIP SHA-256 `10ff80e9fbe110560254e04f893f8f7a4d3c4045423912067b1682fdfe399e83`. Its `live-smoke` job was SKIPPED; do not count as live provider smoke evidence.
+- Security boundary: synthetic fixture/contracts only; no model weights, real voice audio, private script/media, credentials, paid services, GPU, deployment or publishing.
+- This proves the approval-stability regression and contract suite only. Batch 3 remains PARTIAL until actual three-engine Hindi audio bakeoff, legal review, human listening and real-audio word timing are accepted.
