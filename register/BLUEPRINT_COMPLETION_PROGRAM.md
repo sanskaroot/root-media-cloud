@@ -237,3 +237,51 @@ The user's complete blueprint in this conversation applies **only to this reposi
 ## Latest Batch 4 exact-head rerun — 2026-12-12
 - After the final register/PR description update, PR #88 head `c605523aa9153d4873377565660c0f8da558e83e` received a fresh exact-head hosted run **48915373780 — SUCCESS**.
 - Artifact **16591055673**, ZIP SHA-256 `a3ed7aa30ca628b4f205272c827469c9deba1bd15a03c5d93b43859c7d7879f0`; the rerun's machine-readable SVG report again confirms the cream panel center [640,480], gold circle center [940,300], and zero browser errors. The earlier code-head artifact/PNG visual review remains applicable because the two commits after code head modify only `REGISTER.md` and this detailed register (no implementation files).
+
+
+# FIXED SIX-BATCH COMPLETION PLAN — ROOT MEDIA CLOUD ONLY — 2026-12-12
+
+**Execution contract:** exactly six execution batches are authorized as the working plan. Each batch is closed only after (1) register-first scope/acceptance is current, (2) implementation is committed on a feature branch, (3) exact-head GitHub Actions pass, (4) produced artifacts are inspected where applicable, (5) evidence and SHA are recorded, and (6) no unresolved blocker remains for that batch. A blocked batch is reported PARTIAL/BLOCKED, never marked complete by documentation or mocked tests. Batch order is sequential; independent work may be prepared in parallel only when dependencies and register entries permit. Scope changes require a register amendment first.
+
+## Batch 1 — Close existing core engines and schema foundation
+**Scope:** reconcile and finish existing FFmpeg Effects, Script Schema v1 (PR #57 registration-only), Story Engine, Storyboard Engine, render-manifest, Typography and current GSAP/Lottie integration. Resolve stale/stacked PR dependencies without force-merging or bypassing approvals. Reconcile PR #18 duplicate with PR #75; preserve prior approved PR #77. Ensure all schema fields required by the blueprint are represented and validated. Confirm current Lottie PR #88 exact-head hosted run 48915623857 SUCCESS and artifact 16591055673; retain shape-only pilot scope.
+**Acceptance:** canonical schema tests; exact-head CI for each implementation PR; real FFmpeg and Lottie render artifacts verified; dependency graph documented; no stale duplicate treated as production-ready; no unapproved main merge. Batch closes only when all Batch 1 PRs are reviewable and all required CI/artifact evidence is present.
+
+## Batch 2 — Hindi audio, speech recognition, narration and captions
+**Scope:** complete whisper.cpp CPU runtime with a rights-cleared Hindi WAV fixture and model provenance/license review; measure Hindi transcription and word alignment; define and implement local/free-first narration lane only if the existing registered project permits it; add audio normalization, silence/noise/peak/ducking checks, narration-to-scene timing, caption generation and subtitle burn/render or sidecar according to the registered output contract. No paid APIs, new credentials or external model calls.
+**Acceptance:** actual audio fixture SHA and rights record; model version/license record; WER or human-checked transcript/word-timing evidence; audio metrics (sample rate/channels/peak/loudness/silence/clipping); caption timing/overflow checks; hosted A/V render with audible playback reviewed; no synthetic sine-only claim as narration. If no authorized audio/model asset is available, report exactly which input is required and do not invent it.
+
+## Batch 3 — Asset registry, rights/provenance, fonts, characters and reusable visual components
+**Scope:** close Asset Registry and Production Library integration; replace placeholder asset digest with actual file-byte SHA resolution; enforce source, creator, license, attribution, allowed-use, redistribution and provenance records; wire Typography manifest/font resolver to render adapter; validate Hindi font rendering; complete character/background registry and Lottie/GSAP component admission gates. Third-party assets remain excluded unless license evidence is explicit.
+**Acceptance:** actual asset bytes match manifest SHA; missing/mismatched digest fails closed; all admitted assets have complete rights/provenance metadata; font resolver renders intended Hindi glyphs in hosted artifact; character/background manifests and Lottie/GSAP components pass contracts and render tests; no unlicensed third-party media.
+
+## Batch 4 — Storytelling, educational animation and advanced editing
+**Scope:** implement and validate the registered scene/storyboard production capabilities beyond the current simple scene cards: shot/scene traceability, script-to-visual mapping, reusable transitions, lower thirds, picture-in-picture, B-roll matching from the approved asset ledger, chart/diagram/Manim lane where required by actual educational content, and measured constraints for any alternative renderer. Keep FFmpeg as final renderer; do not add Blender/Remotion/Motion Canvas or heavyweight ML without a measured need and explicit register/license review.
+**Acceptance:** deterministic scene plan; each shot maps to script beat and rights-cleared asset; representative motion/transition/PIP/lower-third/diagram render artifacts; Hindi text legibility; render-time/RAM limits measured; visual QC with frame samples; no arbitrary external asset/model calls.
+
+## Batch 5 — Shorts, repurposing, QC, resumability and operator workflow
+**Scope:** implement 16:9 master plus 9:16 and 1:1 derivatives, reframing/crop safety, source-to-clip traceability, configurable QC, resumable checkpoints/idempotency, failure recovery and operator-visible progress/status for GitHub-hosted runs. Keep approval gates explicit; no auto-publish. Use small single-worker jobs and avoid paid runners.
+**Acceptance:** real derivative MP4s and ffprobe metadata; face/text safe-area and crop QC; source timeline traceability; forced-failure/resume test proving no duplicate/corrupt output; checkpoint recovery evidence; readable job status and artifact manifest; all QC failures block artifact promotion.
+
+## Batch 6 — Full integration, two production pilots and release readiness
+**Scope:** integrate Batches 1–5 through one reproducible provider-free GitHub Actions workflow; run two distinct end-to-end production pilots representative of Sanskaroot Kids and the second registered content format/channel; collect audio/visual review, metadata, artifact hashes and operator sign-off; close docs/registers and identify only genuinely optional future enhancements.
+**Acceptance:** two distinct full-length/intended-format pilot outputs (not 15-second synthetic-only demos); source/asset rights verified; complete audio/captions; 16:9 and required repurpose outputs; deterministic manifest, QC, resume and artifact checks; human visual/audio acceptance; reproducible exact-head workflow; no unresolved critical blocker. Only then may overall Blueprint be marked GREEN. Publishing/deployment remains disabled unless separately approved.
+
+## Batch reporting format (mandatory after each batch)
+- STATUS: GREEN / PARTIAL / BLOCKED with reason.
+- IMPLEMENTED / INTEGRATED / REUSED.
+- REGISTER updated first: files and commit SHA.
+- TEST EVIDENCE: exact commit SHA, GitHub Actions run IDs, job conclusions, artifact IDs, ffprobe/QC/frame/audio evidence.
+- SECURITY & EXECUTION-BOUNDARY EVIDENCE: hosted runner, permissions, concurrency, credentials, external network/provider use, publishing state.
+- OPEN BLOCKERS / exact user input needed (if any).
+- NEXT BATCH: one sentence naming the next registered scope.
+
+## Current batch position
+- Batch 1: IN PROGRESS — baseline/schema/PR dependency reconciliation; PR #57 Script Schema v1 is a known registered blocker pending explicit approval to merge its registration-only PR or a register-approved alternative. No forced merge.
+- Batch 2: NOT STARTED — depends on rights-cleared Hindi WAV and model/license verification.
+- Batch 3: PARTIAL — Asset Registry/TYPO contracts exist; actual asset-byte resolution and production resolver wiring remain.
+- Batch 4: NOT STARTED — advanced visual/storytelling acceptance beyond current synthetic scene pilot.
+- Batch 5: NOT STARTED — shorts/resume/operator evidence absent.
+- Batch 6: NOT STARTED — two real production pilots and human acceptance absent.
+
+**Overall:** PARTIAL. The six-batch plan is now the controlling completion plan. Existing successful test runs are reused as evidence only for the exact scope they prove; they do not automatically close a batch.
