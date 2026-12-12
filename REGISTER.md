@@ -2872,3 +2872,51 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Media QC: 17/17 checks true; integrated loudness -17.96 LUFS; true peak -12.41 dBTP; A/V sync 0ms; zero black events and zero frozen events; caption timing/safe-area/readability and unchanged-input checks true. This confirms the 4s freeze-threshold correction no longer flags intended 2.7s caption holds.
 - Release manifest deliberately remains `approvals_current:false` and `promotion_status: BLOCKED_HUMAN_APPROVALS_NOT_PROVIDED`. Synthetic media cannot approve itself. No real Hindi narration, licensed music/SFX, production media, human watch/listen acceptance, deployment or publishing is claimed.
 - **Batch 6 synthetic media E2E technical slice: VERIFIED PASS. Overall film production/release: PARTIAL/BLOCKED at human approvals and real-asset gates.** PR #129 remains Draft; no merge.
+
+
+## Batch 6 final exact-head aggregate verification — PASS (2026-12-12)
+- Tested source head: `c82b7c68abc4c2d67909988d59fe16014c171a77`; PR #129 remains Draft and unmerged.
+- Batch 5 two-chapter render/retry/concat workflow run [48990308467](https://github.com/sanskaroot/root-media-cloud/actions/runs/48990308467): SUCCESS; job `150683082790`; controlled Chapter 2 failure, Chapter 2-only resume, ordered concat, retry evidence and final MP4/hash verification all succeeded.
+- Batch 6 180-second synthetic media workflow run [48990308537](https://github.com/sanskaroot/root-media-cloud/actions/runs/48990308537): SUCCESS; job `150683946497`; all steps passed including HyperFrames lint, 180s 1280x720/30fps render, FFmpeg mux, review-frame extraction and artifact upload.
+- Batch 6 artifact `16624156090`, `film-studio-batch6-180s-synthetic-media-e2e`, 13,257,280 bytes, not expired at verification. Artifact is synthetic-only; no media preview is surfaced in chat.
+- At exact source head, all 13 PR check workflows are completed successfully. PR #129 head is still `c82b7c68abc4c2d67909988d59fe16014c171a77`; base is Batch 5 feature branch; draft=true; merged=false.
+- Acceptance is limited to the synthetic technical pipeline. Human Outline/Script/Stills approvals, real rights-cleared media and human watch/listen review remain mandatory before production promotion. No deployment, publishing or merge.
+
+## Batch 7 — Chapter Pipeline and Production Integration (REGISTERED 2026-12-12)
+### Goal
+Connect the proven Batch 5 chapter planner/renderer/retry/concat pipeline to the Batch 6 finishing contracts and media QC so a multi-chapter film has one deterministic, auditable production manifest and one fail-closed final output.
+
+### Reuse / ownership
+- Reuse Batch 5 chapter plan, per-chapter immutable render receipts, retry-only-failed-chapter behavior, ordered concatenation and final MP4 QC. Do not create a competing chapter renderer.
+- Reuse Batch 6 mix/caption/release validators and FFmpeg finishing path. FFmpeg remains the sole final encoder/muxer.
+- Reuse Batch 1 approval receipt model and existing three human gates: Outline, Script, Stills. Synthetic CI must never fabricate approval.
+- Keep one serial CPU worker, 1280x720/30fps synthetic CI profile, pinned dependencies and existing Ubuntu apt-source isolation.
+
+### Implementation scope
+1. Inspect current chapter planner/renderer outputs, Batch 6 mix/caption/QC receipts and register schemas before changing code.
+2. Define a versioned film-level integration manifest that references ordered chapter IDs, each chapter's immutable output SHA-256 and duration, shared audio-mix receipt, caption receipt, final mux/QC receipt, approval receipt IDs and promotion state.
+3. Add a deterministic integration runner that rejects missing/duplicate/out-of-order chapters, duration drift, stale or mismatched hashes, mismatched media profile, missing audio/caption receipts and stale/missing approvals.
+4. Preserve resumability: if one chapter fails, reuse only previously verified unchanged chapter outputs; rerender only failed/invalidated chapters; invalidate downstream concat/mix/QC receipts when an upstream input hash changes.
+5. Concatenate in declared chapter order, apply the shared finishing stage once, then run final MP4 and release-manifest validation. Do not silently accept partial output.
+6. Add positive and negative tests for manifest integrity, chapter ordering, retry reuse, upstream hash invalidation, approval gating and fail-closed promotion.
+7. Add an exact-head GitHub Actions integration workflow using synthetic fixtures only; upload machine-readable receipts and synthetic MP4 evidence with bounded retention.
+
+### Security / execution boundaries
+- No production voice, private scripts, private assets, voice samples, real/licensed music or SFX in CI.
+- No paid APIs/services, billing, new credentials, GPU-heavy workload, deployment, publishing, external storage or automatic public release.
+- Never overwrite/delete accepted outputs; use content-addressed immutable outputs and receipts.
+- No edits outside `sanskaroot/root-media-cloud`; no changes to ROOT Media Engine, BullRoot or local devices.
+- Keep all images/video inside GitHub Actions artifacts; user-facing chat must remain text-only. Do not display extracted review frames.
+- No branch merge or main push without explicit approval.
+
+### Acceptance criteria
+- [ ] Schema and integration contracts are registered and validated.
+- [ ] Positive/negative tests prove chapter identity/order/hash/duration and downstream invalidation rules.
+- [ ] Controlled single-chapter failure proves verified chapters are reused and only the failed chapter rerenders.
+- [ ] Final multi-chapter MP4 is concatenated in exact manifest order and finished through the existing Batch 6 FFmpeg path.
+- [ ] Final ffprobe/QC/release receipts are generated and independently checked; hashes agree across manifest, sidecars and artifact.
+- [ ] Promotion remains blocked when any human approval or production asset/rights evidence is absent.
+- [ ] Exact-head hosted CI and artifact inspection succeed.
+
+### Status at registration
+REGISTERED ONLY. No Batch 7 implementation or runtime acceptance is implied by this entry. Batch 5/6 technical slices above are verified; overall production readiness remains PARTIAL/BLOCKED pending human approvals and real rights-cleared assets plus human A/V review.
