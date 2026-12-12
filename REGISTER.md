@@ -2347,3 +2347,10 @@ REGISTER FIRST completed by this entry; implementation, CI evidence, commit SHA 
 - Historical PR #83 hosted run 48819414214 SUCCESS; 16/16 contracts, exact fixture checksum, artifact 16538643366. New exact-head Actions/artifact inspection required.
 - Security: synthetic local fixture only, CPU hosted runner, contents:read, no secrets, paid APIs, private media/fonts/audio, TTS/ASR, rendering, publishing/deployment, RME/Worker or BullRoot.
 - Acceptance: exact-head Actions + artifact SHA inspection, ahead-only compare, mergeability and post-merge main verification.
+
+
+## Batch 3 — Character & Background Systems v1 clean-mainline refresh v2 — 2026-12-12
+- Rebuild on Asset Registry main a419f27a0e9909c185bc521f1851010ccd7b9c0e; prior attempt did not create branch content because connector call quota was reached.
+- Branch: feat/character-background-clean-mainline-v2-20261212. Register-first. Reapply Character/Background manifests, validators, tests and original checksum-backed SVG fixtures from historical PR #84. Dedicated workflow includes all files in evidence artifact.
+- Acceptance: exact-head hosted Actions, checksum/reference tests, artifact inspection, ahead-only compare, mergeability and post-merge verification. Pending-rights fixtures remain non-commercial.
+- No third-party assets, paid APIs, secrets, private media, publishing/deployment, RME/Worker or BullRoot.
