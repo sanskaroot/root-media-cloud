@@ -93,3 +93,11 @@ Record IMPLEMENTED / REUSED / INTEGRATED, tests, Actions evidence, fixture hash,
 - Next controlled correction: normalize the fixture's static Lottie transform properties to the standard exported property schema, including stable property indices (ix) for opacity, rotation, position, anchor and scale, while preserving the intended layer positions and original geometry. Add a fail-closed runtime assertion that detects expected object centers from actual rendered SVG bounds; a merely non-empty SVG is insufficient.
 - Re-run the pinned Chromium runtime and inspect both machine-readable geometry and PNG. If transforms remain identity, keep the defect open and do not attempt visual acceptance through screenshot manipulation.
 - This is registered before implementation. No production adoption, merge, publishing or unrelated workflow changes.
+
+
+## Run #39 geometry assertion failure — evidence capture correction registered first — 2026-12-12
+- Hosted run 48909110686 completed FAILURE. Chromium installation succeeded; runtime render step failed because the harness measured the golden-circle center as [0,0] instead of [940,300]. Hash/artifact steps were skipped.
+- The current harness writes the SVG diagnostic, PNG screenshot and runtime JSON only after geometry assertions. Therefore a geometry failure destroys the very evidence needed to diagnose it.
+- Next controlled correction: persist SVG diagnostic JSON, screenshot and compact runtime report immediately after DOMLoaded and before geometry assertions; include group transforms, path getBBox() values and getBoundingClientRect() values. Keep the assertions fail-closed and keep the run failed if geometry is wrong.
+- Inspect both SVG-native getBBox and browser client rects before changing fixture indices again. Do not infer transform root cause from [0,0] alone. Preserve pinned lottie-web/Playwright, Chromium hosted runner, original shape geometry, no external assets and no production adoption.
+- Current status remains PARTIAL; visual acceptance and actual PNG review pending.
