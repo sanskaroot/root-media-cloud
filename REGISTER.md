@@ -2667,3 +2667,5 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - 20s Kids workflow `48962591953`: preflight succeeded but render job skipped; not a new rendered MP4. Batch 2 whisper.cpp preflight was still building at inspection.
 - **Batch 3 remains PARTIAL** pending real 15-WAV/3-engine bakeoff, actual model hashes, human Hindi listening, legal distribution review and real-audio verified word alignment. No TTS engine selected.
 - Security: no model download, private media, credentials, paid API, GPU, deployment, publishing or merge.
+
+- Additional Batch 2 evidence on PR #124 shared head `7acb471145580f0bf003428cbc11e79756e9d872`: whisper.cpp CPU preflight run `48962591969` SUCCESS; version `1.9.6-dev` CLI built, Hindi/JSON/word-timing flags passed, timestamp tests **10/10 PASS**; artifact `16611589300`, ZIP SHA-256 `f120e70f4f6105926b97b530633a27a7fbdbe9f6d9207ca50769bf3d00073fb4`. This is not real Hindi inference; Batch 2 stays PARTIAL.
