@@ -79,3 +79,19 @@ Complete the post-chapter finishing line for a bounded 3-minute synthetic Hindi-
 - Register-updated tested head `4e5360f2826c2557ca811f7da772e11c8fb72818`; workflow `48982701242`: completed SUCCESS; syntax check and **19/19 assertions PASS**; artifact upload success.
 - Artifact `16619823622`, 7,016 bytes, 3 files; SHA-256 `95fc92d20ea8569f138e4ab634991ae46a03f45c5f12be178cfa9218a13d0f40`. Downloaded, independently hashed and archive listing inspected; digest matches GitHub receipt.
 - Dedicated contract acceptance GREEN only. Full media render/mix/caption burn-in/FFmpeg QC remains unimplemented and unverified.
+
+
+## Registered next slice — actual 180-second synthetic media E2E (2026-12-12)
+
+### Scope (registered before implementation)
+- Generate deterministic synthetic narration/music/SFX proxy WAVs and timed Hindi Devanagari caption cues for a 180-second fixture; no TTS, voice cloning, licensed/production audio or private media.
+- Reuse Batch 5 chapter render/concat + Ubuntu apt source isolation, existing render-adapter/manifest-to-hyperframes.js, existing Batch 6 validators, Chromium/HyperFrames where supported by the pinned repo tooling, and FFmpeg as the only final encoder/muxer.
+- Single serial CPU worker; exactly 180 seconds; 1280x720, 30fps, H.264/yuv420p + AAC. No GPU, paid APIs, new credentials or extra renderer.
+- Execute media-level QC on the resulting MP4: ffprobe duration/streams/profile, integrated loudness, true peak, clipping, A/V sync, black/frozen-frame scans, caption timing/safe-area evidence, SHA-256 and immutable release manifest. Fail closed on missing or failed evidence.
+- Add negative tests proving invalid mix/caption/release data blocks promotion. Upload synthetic artifact only; download and independently verify archive/MP4 hashes and ffprobe metadata.
+- Existing human approval gates remain exactly Outline, Script, Stills. CI synthetic fixtures do not count as human approval or production acceptance.
+- If the current HyperFrames adapter cannot safely render the caption overlay, stop and register the minimal ownership-preserving change before adding code. Do not substitute a second renderer or silently shorten the 180s acceptance.
+- No deployment, publishing, production media, paid services, secrets, destructive overwrite/deletion or edits outside this repository.
+
+### Acceptance and status
+A hosted exact-head run must produce a 180-second synthetic MP4 and mix/caption/QC/release receipts, then pass independent artifact SHA-256 and ffprobe inspection. If runner time/resource bounds fail, preserve the failure and register a revised phased approach. STATUS: REGISTERED ONLY; no media E2E PASS claimed.
