@@ -73,3 +73,9 @@ Complete the post-chapter finishing line for a bounded 3-minute synthetic Hindi-
 - Node 22.19.0; syntax check passed; **19/19 tests passed**, including 12 negative-path release/caption/mix cases; artifact upload completed.
 - Artifact `16619768510`, 6,695 bytes, 3 files; SHA-256 `f3423d8aff0cd6cacdc20abed0f947eab33180561df2495141d2fecf8b134fed`. Downloaded and independently hashed; archive digest matches; archive contains validator, tests and register.
 - **Contract-validator slice GREEN only.** No 180s render, real audio mix, Chromium caption rendering, media-level FFmpeg QC or production acceptance claimed. Those remain next implementation slice.
+
+
+## Post-remediation exact-head rerun — PASS (2026-12-12)
+- Register-updated tested head `4e5360f2826c2557ca811f7da772e11c8fb72818`; workflow `48982701242`: completed SUCCESS; syntax check and **19/19 assertions PASS**; artifact upload success.
+- Artifact `16619823622`, 7,016 bytes, 3 files; SHA-256 `95fc92d20ea8569f138e4ab634991ae46a03f45c5f12be178cfa9218a13d0f40`. Downloaded, independently hashed and archive listing inspected; digest matches GitHub receipt.
+- Dedicated contract acceptance GREEN only. Full media render/mix/caption burn-in/FFmpeg QC remains unimplemented and unverified.
