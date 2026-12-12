@@ -86,3 +86,10 @@ Record IMPLEMENTED / REUSED / INTEGRATED, tests, Actions evidence, fixture hash,
 - PNG confirms both objects clipped at upper-left. Runtime execution PASS; visual acceptance FAIL.
 - Before fixture changes, inspect pinned lottie-web layer transform handling and compare the fixture's `ks` serialization with a known-valid minimal shape-layer JSON generated/accepted by the same pinned runtime. Then apply the smallest valid correction, add assertions for actual rendered object centers/bounds (not only root bounds), rerun Chromium and inspect PNG. Do not mask the defect by altering screenshot crop or changing only the reference SVG.
 - Keep synthetic-only scope, original geometry, pinned runtime, no external assets, no paid services, no production video/adoption.
+
+
+## Layer-transform root-cause follow-up — REGISTERED BEFORE IMPLEMENTATION — 2026-12-12
+- Artifact inspection confirms the generated SVG has no layer translation at all: the two root shape groups have identity matrices despite fixture ks.p values. Root SVG sizing is correct, so changing viewport/crop is explicitly rejected.
+- Next controlled correction: normalize the fixture's static Lottie transform properties to the standard exported property schema, including stable property indices (ix) for opacity, rotation, position, anchor and scale, while preserving the intended layer positions and original geometry. Add a fail-closed runtime assertion that detects expected object centers from actual rendered SVG bounds; a merely non-empty SVG is insufficient.
+- Re-run the pinned Chromium runtime and inspect both machine-readable geometry and PNG. If transforms remain identity, keep the defect open and do not attempt visual acceptance through screenshot manipulation.
+- This is registered before implementation. No production adoption, merge, publishing or unrelated workflow changes.
