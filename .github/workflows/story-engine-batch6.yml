@@ -1,0 +1,51 @@
+name: Story Engine Contracts — Batch 6
+
+on:
+  pull_request:
+    paths:
+      - "production-library/story-engine/**"
+      - "production-library/storyboard-engine/**"
+      - ".github/workflows/story-engine-batch6.yml"
+      - "register/STORY_ENGINE_BATCH6.md"
+      - "REGISTER.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: story-engine-batch6-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  story-contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.19.0"
+      - name: Validate JSON schema and fixture
+        run: |
+          node -e "const fs=require('node:fs'); JSON.parse(fs.readFileSync('production-library/story-engine/story.v1.schema.json','utf8')); JSON.parse(fs.readFileSync('production-library/story-engine/fixtures/valid-hindi-story.json','utf8')); console.log('JSON syntax PASS')"
+          node production-library/story-engine/validate-story.js production-library/story-engine/fixtures/valid-hindi-story.json
+      - name: Run deterministic contract tests
+        run: node production-library/story-engine/test-story.js
+      - name: Run Storyboard Engine tests when present
+        if: ${{ hashFiles('production-library/storyboard-engine/plan-storyboard.js') != '' }}
+        run: |
+          node -e "const fs=require('node:fs'); JSON.parse(fs.readFileSync('production-library/storyboard-engine/storyboard.v1.schema.json','utf8')); JSON.parse(fs.readFileSync('production-library/storyboard-engine/fixtures/valid-hindi-storyboard.json','utf8')); console.log('Storyboard schema and fixture JSON PASS')"
+          node production-library/storyboard-engine/test-storyboard.js
+          node production-library/storyboard-engine/plan-storyboard.js production-library/storyboard-engine/fixtures/valid-hindi-storyboard.json /tmp/storyboard-output.json
+          node -e "const x=JSON.parse(require('node:fs').readFileSync('/tmp/storyboard-output.json','utf8')); if(x.kind!=='storyboard'||x.scenes.length!==3) process.exit(1); console.log('Storyboard generation PASS')"
+      - name: Upload source and test evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: story-engine-batch6-evidence
+          path: |
+            production-library/story-engine/
+            .github/workflows/story-engine-batch6.yml
+          retention-days: 3
