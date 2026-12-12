@@ -1,0 +1,46 @@
+name: Production Library Engine Contracts — Batch 5
+on:
+  push:
+    branches:
+      - 'feat/production-library-engine-contracts-batch5'
+    paths:
+      - 'production-library/**'
+      - 'register/PRODUCTION_LIBRARY_BATCH5.md'
+      - '.github/workflows/production-library-contracts-batch5.yml'
+  pull_request:
+    paths:
+      - 'production-library/**'
+      - 'register/PRODUCTION_LIBRARY_BATCH5.md'
+      - '.github/workflows/production-library-contracts-batch5.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: production-library-contracts-batch5
+  cancel-in-progress: false
+jobs:
+  contract-validation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.19.0'
+      - name: Validate schema and contracts
+        run: |
+          node --check production-library/validate-contracts.js
+          node --check production-library/test-contracts.js
+          node -e "JSON.parse(require('node:fs').readFileSync('production-library/contracts.v1.schema.json','utf8')); console.log('JSON Schema syntax: PASS')"
+          node production-library/test-contracts.js
+      - name: Upload contract source evidence
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: production-library-contracts-batch5
+          path: |
+            production-library/
+            register/PRODUCTION_LIBRARY_BATCH5.md
+          retention-days: 3
+          if-no-files-found: error
