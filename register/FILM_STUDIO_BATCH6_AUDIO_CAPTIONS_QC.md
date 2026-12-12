@@ -50,3 +50,12 @@ Complete the post-chapter finishing line for a bounded 3-minute synthetic Hindi-
 - Register first → implementation → exact-head hosted verification → artifact inspection → report.
 - No merge, deployment, publishing or destructive actions without explicit user approval.
 - **Current result: REGISTERED ONLY.**
+
+
+## Implementation snapshot — contract validators only (2026-12-12)
+- Added `production-library/audio-caption-qc/validate.js`: mix track schema/bounds/hash/rights validation; Hindi caption cue timing, overlap, length and safe-area validation; fail-closed release validator requiring 180s 1280x720 30fps, 16 mandatory QC flags, LUFS -24..-14, true peak <= -1 dBTP, A/V sync <=80ms and output SHA-256.
+- Added `production-library/audio-caption-qc/test.js`: 19 deterministic positive/negative tests.
+- Added pinned Node 22.19.0 hosted workflow `.github/workflows/film-studio-batch6-audio-caption-qc.yml` with contents:read and synthetic contract artifact.
+- Commits: validator `bd70538a36efee4a656b74e73f5fb1c9c87ec6a2`; tests `1cfd3f999d4f334bb34739810e920005211b82fa`; workflow `0f0176f4fbba0493c8d7d940774d30f0d976d04d`.
+- **NOT YET IMPLEMENTED/VERIFIED:** actual 180s render, audio mixing, Chromium captions, FFmpeg loudness/true-peak/black/frozen scans, final MP4 and artifact inspection. Do not mark Batch 6 E2E GREEN based on contract tests.
+- Status: PARTIAL pending exact-head hosted contract verification and subsequent render E2E slice.
