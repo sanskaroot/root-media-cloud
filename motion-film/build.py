@@ -138,6 +138,8 @@ def scene_markup(kind, idx, title, subtitle):
         visual = '<div class="hero-emblem"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="chakra">✺</div><div class="hero-line"></div></div><div class="hero-side">INDIAN ARMY<br/>A NEW CHAPTER</div>'
     elif kind == "map":
         visual = '<div class="map-wrap"><svg viewBox="0 0 900 650"><path class="india-shape" d="M330 52 L410 80 455 135 520 170 548 238 600 276 565 340 535 392 500 460 445 535 400 600 360 540 325 490 290 430 255 380 220 330 238 270 270 230 260 175 300 130Z"/><path class="map-route" d="M365 170 Q450 240 500 310 T600 390"/><circle class="map-pin" cx="600" cy="390" r="15"/><circle class="map-pulse" cx="600" cy="390" r="35"/></svg><div class="map-label label-origin">INDIA</div><div class="map-label label-destination">DELHI CANTT</div><div class="map-coord">28.59° N  /  77.12° E</div></div>'
+    elif kind == "location":
+        visual = '<div class="location-stage"><div class="location-grid"></div><div class="location-pin"><i></i></div><div class="location-ring"></div><div class="location-route"></div><div class="location-label">DELHI CANTONMENT</div><div class="location-meta">NEAR MANEKSHAW CENTRE</div></div>'
     elif kind == "legacy":
         visual = '<div class="legacy-split"><div class="legacy-card old"><span>1931 — 2026</span><b>SOUTH<br/>BLOCK</b><i>HISTORIC CENTRE</i></div><div class="timeline-rail"><div class="timeline-dot"></div><div class="timeline-line"></div><div class="timeline-dot end"></div></div><div class="legacy-card new"><span>01 DEC 2026</span><b>SHAURYA<br/>BHAWAN</b><i>NEW HEADQUARTERS</i></div></div>'
     elif kind in ("reveal","design","outro"):
@@ -232,6 +234,28 @@ for i, b in enumerate(clean, 1):
       tl.fromTo("#scene-{i} .network-line", {{ strokeDashoffset: 650 }}, {{ strokeDashoffset: 0, duration: 1.1, ease: "power2.inOut" }}, {start+0.95:.3f});
         ''')
 
+# Keep a distinct, finite ambient motion alive through each scene's breathing phase.
+for i, b in enumerate(clean, 1):
+    start = b[1]
+    end = clean[i][1] if i < len(clean) else DURATION
+    span = max(3.0, end - start)
+    dur = max(0.7, (span - 2.2) / 2.0)
+    kind = b[0]
+    target = {
+        "opening": f'"#scene-{i} .orbit-a", {{ rotation: 360, duration: {dur:.3f}, repeat: 1, yoyo: true, ease: "sine.inOut", transformOrigin: "50% 50%" }}',
+        "map": f'"#scene-{i} .map-wrap", {{ x: -38, y: -12, duration: {dur:.3f}, repeat: 1, yoyo: true, ease: "sine.inOut" }}',
+        "legacy": f'"#scene-{i} .legacy-split", {{ y: -18, duration: {dur:.3f}, repeat: 1, yoyo: true, ease: "sine.inOut" }}',
+        "location": f'"#scene-{i} .location-stage", {{ x: -22, duration: {dur:.3f}, repeat: 1, yoyo: true, ease: "sine.inOut" }}',
+        "reveal": f'"#scene-{i} .building-stage", {{ y: -16, duration: {dur:.3f}, repeat: 1, yoyo: true, ease: "sine.inOut" }}',
+        "scale": f'"#scene-{i} .stat-grid", {{ x: -18, duration: {dur:.3f}, repeat: 1, yoyo: true, ease: "sine.inOut" }}',
+        "design": f'"#scene-{i} .core-ring", {{ rotation: 360, duration: {dur:.3f}, repeat: 1, yoyo: true, ease: "sine.inOut", transformOrigin: "50% 50%" }}',
+        "green": f'"#scene-{i} .green-grid", {{ y: -14, duration: {dur:.3f}, repeat: 1, yoyo: true, ease: "sine.inOut" }}',
+        "integration": f'"#scene-{i} .network-hub", {{ y: -16, duration: {dur:.3f}, repeat: 1, yoyo: true, ease: "sine.inOut" }}',
+        "outro": f'"#scene-{i} .building-stage", {{ scale: 1.035, duration: {dur:.3f}, repeat: 1, yoyo: true, ease: "sine.inOut" }}'
+    }.get(kind)
+    if target:
+        scene_js.append(f"      tl.to({target}, {start+2.0:.3f});")
+
 caption_js = []
 for i, c in enumerate(caption_items):
     st = max(0.0, c["start"])
@@ -253,7 +277,7 @@ html_doc = """<!doctype html>
 *{box-sizing:border-box} html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#101C2B;color:#F3EBDD}
 body{font-family:"Noto Serif Devanagari","Noto Sans Devanagari",serif}
 #root{position:relative;width:1920px;height:1080px;overflow:hidden;background:#101C2B}
-.scene{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;background:#101C2B;color:#F3EBDD}
+.scene{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;background:#101C2B;color:#F3EBDD}.scene:not(:first-of-type){opacity:0}
 .scene-grid{position:absolute;inset:0;opacity:.16;background-image:linear-gradient(rgba(143,168,184,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(143,168,184,.18) 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(90deg,black,transparent 95%)}
 .scene-glow{position:absolute;width:980px;height:980px;right:-240px;top:-340px;border-radius:50%;background:radial-gradient(circle,rgba(201,164,92,.16),rgba(201,164,92,0) 68%)}
 .scene-kicker{position:absolute;left:118px;top:94px;font:700 22px "IBM Plex Mono",monospace;letter-spacing:.22em;color:#C9A45C}
@@ -270,7 +294,7 @@ body{font-family:"Noto Serif Devanagari","Noto Sans Devanagari",serif}
 .chakra{font-size:250px;color:#C9A45C;text-shadow:0 0 70px rgba(201,164,92,.45)}
 .hero-line{position:absolute;width:700px;height:2px;background:linear-gradient(90deg,transparent,#C9A45C,transparent);bottom:25px}
 .hero-side{position:absolute;right:40px;bottom:30px;font:600 18px "IBM Plex Mono",monospace;line-height:2.1;letter-spacing:.2em;color:#8FA8B8}
-.map-wrap{width:860px;height:640px;position:relative}.map-wrap svg{width:100%;height:100%;overflow:visible}
+.location-stage{position:relative;width:850px;height:620px;border:1px solid rgba(143,168,184,.3);background:radial-gradient(circle at 52% 48%,rgba(201,164,92,.15),rgba(16,28,43,0) 60%);overflow:hidden}.location-grid{position:absolute;inset:0;background-image:linear-gradient(30deg,transparent 48%,rgba(143,168,184,.25) 49%,transparent 50%),linear-gradient(120deg,transparent 48%,rgba(143,168,184,.2) 49%,transparent 50%);background-size:110px 110px}.location-pin{position:absolute;left:52%;top:43%;width:42px;height:42px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#B84A3A;border:4px solid #F3EBDD;box-shadow:0 0 45px rgba(184,74,58,.55)}.location-pin i{display:block;width:12px;height:12px;border-radius:50%;background:#F3EBDD;margin:11px}.location-ring{position:absolute;left:calc(52% - 100px);top:calc(43% - 100px);width:200px;height:200px;border:3px solid #C9A45C;border-radius:50%;opacity:.65}.location-route{position:absolute;left:14%;top:65%;width:74%;height:3px;background:linear-gradient(90deg,transparent,#C9A45C,transparent);transform:rotate(-18deg)}.location-label{position:absolute;left:50%;top:63%;transform:translateX(-50%);font:800 30px "IBM Plex Mono",monospace;color:#F3C96A;letter-spacing:.12em}.location-meta{position:absolute;left:50%;top:73%;transform:translateX(-50%);font:18px "IBM Plex Mono",monospace;color:#8FA8B8;letter-spacing:.1em}.map-wrap{width:860px;height:640px;position:relative}.map-wrap svg{width:100%;height:100%;overflow:visible}
 .india-shape{fill:#203449;stroke:#C9A45C;stroke-width:4;filter:drop-shadow(0 20px 35px rgba(0,0,0,.4))}
 .map-route{fill:none;stroke:#F3C96A;stroke-width:7;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900}
 .map-pin{fill:#B84A3A;stroke:#F3EBDD;stroke-width:5}.map-pulse{fill:none;stroke:#C9A45C;stroke-width:4;opacity:.65}
