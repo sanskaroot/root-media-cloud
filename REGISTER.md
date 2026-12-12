@@ -2684,3 +2684,10 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - This is a synthetic technical render, not a finished film. Still missing 30fps target, real Hindi voice, captions, 60–180s approval-gated real lesson and human production A/V acceptance. Detailed register records next work **before implementation**. PR #87 remains open/unmerged; no publishing/deploy.
 
 - Batch 2 fresh preflight run `48962894244` SUCCESS: whisper.cpp `1.9.6-dev` CPU CLI built, Hindi/JSON/word-timing flags PASS, timestamp parser **10/10 PASS**; artifact `16612017920`, ZIP SHA-256 `13d154562ff745ed61a0f06e56636e8969228abb66d5cc7cebefbb910d35d875`. No model weights or real Hindi audio inference; Batch 2 remains PARTIAL.
+
+
+## Batch 3 next slice — no-download CPU runtime preflight (2026-12-12)
+- Register-first entry: `register/FILM_STUDIO_BATCH3_VOICE_AUDIO.md`, section “Next execution slice — no-download CPU runtime preflight”.
+- Public CI may probe preinstalled eSpeak NG/Piper/Python only; no package installation, model download, private audio or production script. Five synthetic Hindi lines only if a genuine eSpeak executable and Hindi voice are already present; otherwise report SKIPPED/BLOCKED, never substitute fixture audio.
+- Resolve the Mithi Tiny vs Mithi v1 Flash identity mismatch before any model execution. Piper license/dataset restrictions remain subject to legal review. No voice selection, merge, deployment or publishing.
+- Acceptance remains PARTIAL until 15 real WAVs across three engines, QC/hashes, model provenance/license review, human Hindi listening and verified real-audio word timing are complete.
