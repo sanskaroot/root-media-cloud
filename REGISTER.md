@@ -2920,3 +2920,11 @@ Connect the proven Batch 5 chapter planner/renderer/retry/concat pipeline to the
 
 ### Status at registration
 REGISTERED ONLY. No Batch 7 implementation or runtime acceptance is implied by this entry. Batch 5/6 technical slices above are verified; overall production readiness remains PARTIAL/BLOCKED pending human approvals and real rights-cleared assets plus human A/V review.
+
+
+### Batch 7 implementation slice 1 — hosted verification pending (2026-12-12)
+- Register-first scope: `register/FILM_STUDIO_BATCH7_CHAPTER_PIPELINE_INTEGRATION.md`; registration commit `af5cf3b49c1e8e77f5dc794e604647845ecdd234`.
+- Added `production-library/film-integration/validate.js` for ordered chapter receipts, SHA-256/duration/profile validation, downstream receipt freshness and fail-closed promotion gates.
+- Added 16 positive/negative tests and `.github/workflows/film-studio-batch7-integration.yml`; workflow also reruns reused Batch 5 executor and Batch 6 audio-caption contract suites.
+- Implementation commits: validator `8c5f9986c72ee6d16e1143c1dd25bb93a395f514`, tests `046cd1ec0b5634f35cfc3e1e7e5102741af9b5fd`, workflow `7e81d30c379bbfff176c03b72d6ccd2f03b94fca`, implementation register `48a8df56a5c7fc5d2578fdf4b828bfc2b1635098`.
+- Exact-head hosted verification is pending. This contract slice does not yet run the actual multi-chapter render + Batch 6 finishing as one integrated execution; Batch 7 remains PARTIAL.
