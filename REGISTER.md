@@ -2828,3 +2828,15 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Artifact `16619823622`, 7,016 bytes, 3 files; ZIP SHA-256 `95fc92d20ea8569f138e4ab634991ae46a03f45c5f12be178cfa9218a13d0f40`; downloaded and independently hashed; archive digest matched; validator/test/register files present.
 - The same exact head also started the related Batch 1–5/voice/story/asset workflows; their aggregate checks are not all closed at this record's time. Batch 6 dedicated contract workflow is PASS.
 - Technical GREEN remains limited to the validator contract slice; actual 180s render, mix, Chromium captions and media-level QC are pending.
+
+
+### Batch 6 — registered media E2E implementation slice (2026-12-12)
+- REGISTER FIRST: this scope is recorded before adding executable media-render code.
+- Implement a deterministic 180-second synthetic-only finishing fixture on the existing Batch 6 feature branch: generated narration/music/SFX proxy WAVs, Hindi Devanagari timed captions, Chromium/HyperFrames caption/scene render path where the repository's pinned renderer permits, and FFmpeg as the sole final encoder/muxer.
+- Reuse Batch 5 chapter render/concat and apt-source isolation, existing HyperFrames manifest adapter, existing audio/caption validators, pinned Noto Devanagari fonts and CPU-only hosted runner. No second final renderer and no paid dependency.
+- One serial worker; 1280x720, 30fps, H.264/yuv420p + AAC; bounded 180 seconds; synthetic test content only. If existing adapter cannot support caption overlay without a new renderer, stop and register the smallest ownership-safe change before implementation.
+- Media QC must execute against the actual MP4: ffprobe stream/profile/duration, loudness and true-peak measurements, clipping, A/V duration/sync, black/frozen-frame scans, caption timing/safe-area evidence, input/output SHA-256 and immutable release manifest. Every required command fails closed.
+- Negative fixture tests must demonstrate that malformed mix/caption/release inputs block artifact promotion. Upload only synthetic evidence with short retention; download and independently verify artifact and MP4 hashes.
+- No production voice, real/licensed music, private assets, new credentials, paid APIs, deployment, publishing, accepted-output overwrite/deletion, or changes outside this repository. Existing approvals remain Outline, Script, Stills; synthetic CI cannot fabricate human approval.
+- Acceptance target: hosted exact-head run emits a 180-second synthetic MP4 plus machine-readable mix/caption/QC/release receipts; artifact is downloaded and hashes/ffprobe independently inspected. If a full-duration hosted run exceeds the bounded runner/time budget, record the failure and register a phased execution change rather than silently shortening the acceptance.
+- Status at registration: REGISTERED ONLY; no E2E runtime PASS implied.
