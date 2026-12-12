@@ -2806,3 +2806,10 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - **REUSED:** Batch 1 approvals/revision, Batch 3 WAV/audio receipts, Batch 4 visual/text primitives, Batch 5 chapter execution and Batch 9 HyperFrames/FFmpeg architecture; no new renderer introduced.
 - **NOT IMPLEMENTED YET:** 180-second media rendering/mixing, Chromium caption burn-in, actual FFmpeg loudness/true-peak/black/frozen scans, downloadable final MP4 and release artifact inspection. This is a contract slice only; no Batch 6 E2E GREEN claim.
 - **SECURITY:** synthetic fixture values only; Node built-ins; pinned GitHub Actions; contents:read; CPU-only; no secrets, private voice/media, paid services, models, deployment or publishing.
+
+
+### Batch 6 first hosted CI finding — test fixture correction registered before patch (2026-12-12)
+- Exact PR head `aae0c9eac40b255fb4d2bf679a074865854f7040`; Actions run `48982551566`, job `150658559396`: FAILED at overlap test. First 7 assertions passed.
+- Root cause: overlap negative fixture accidentally supplied only two caption cues while the validator correctly requires at least three. This is a test-fixture defect, not evidence of validator failure.
+- Registered correction: retain all three cues and move cue 2 start to 2s so it overlaps cue 1 (0–3s). Rerun exact-head tests and full PR checks. Do not loosen the validator's minimum cue count.
+- Status: PARTIAL; correction pending and no green claim.
