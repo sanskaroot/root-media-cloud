@@ -116,3 +116,5 @@ Batch 3 is GREEN only when one TTS engine is legally acceptable for the intended
 - Changes committed on the feature branch: schema `32c63f705c061295bda93b005b815fc8ed289bfb`; test `399e5046238962f38d9df87e2705195d6d30ba69`. Exact-head hosted Actions must rerun before these corrections are considered verified.
 - Security boundary unchanged: synthetic WAV fixtures only; no model downloads, private audio, credentials, paid APIs, deployment, publishing or merge.
 - Batch 3 remains PARTIAL; actual Hindi TTS bakeoff, real audio/alignment, licensing decision and native-speaker listening acceptance are not yet demonstrated.
+
+- Follow-up exact-head run `48958618622` caught a syntax error in the new test regex (not a runtime defect); simplified the assertion to match stable error text without an escaped slash. Corrected test commit: `fe0a587c8504afd72277a4338923bc5e05220d51`. Rerun required.
