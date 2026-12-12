@@ -162,3 +162,67 @@ The user's complete blueprint in this conversation applies **only to this reposi
 - The previous cross-repository Windows Worker batch register was a scope error and is superseded by this clarification. Do not treat that separate RME documentation branch/PR as part of this Production House blueprint.
 
 **Canonical scope: ROOT MEDIA CLOUD ONLY.**
+
+
+## Blueprint reconciliation — evidence-backed status — 2026-12-12
+
+**Scope:** ROOT MEDIA CLOUD ONLY. No local/laptop repository, ROOT Media Engine/Windows Worker, BullRoot, provider, publishing or deployment work was performed.
+
+### B0 — baseline/register
+- Reviewed current main and active Production House PR heads, exact-head Actions evidence, artifacts and dependencies. The canonical program remains on this feature branch/PR #74; it has not been merged to main.
+- Active provider-free rule remains: GitHub Actions is the render host; no Goose/Gemini/NVIDIA/Groq execution; no paid API/runner, new credentials, secret cleanup or external storage.
+
+### B1 — FFmpeg Effects Library
+- PR #75 head `d25be1cfa3c1c5fd5bee2270c085942511a301f0`; push run **48901351527 SUCCESS**; artifact **16584516208**.
+- Artifact inspection: FFmpeg 6.1.1, H.264/yuv420p, 1280×720, 24fps, 10.625s, non-empty 9.98MB MP4; effects exercised: zoompan, xfade, drawtext and overlay; no black frames; **9/9 QC PASS**; Hindi diagnostic text is visible in retained frames; MP4 SHA-256 `2d76bf35bb7c00510a8b491bfd2c3f741457a054cee79ac618e3cc3a2b8940a6`.
+- No audio stream is part of this effects benchmark. Frame review completed; PR remains open/unmerged. **PARTIAL pending user adoption approval and integration into the approved production preset catalog.**
+
+### B2 — Hindi speech / word timing feasibility
+- PR #76 head `98a9d4bddf1f21608509be18649343d7e8a29d1e`; push run **48901490349 SUCCESS**. Pinned whisper.cpp CPU CLI build PASS; deterministic timestamp/Unicode/serializer tests **10/10 PASS**.
+- No authorized Hindi WAV fixture or model weights were used. Real speech accuracy, matra/pronunciation quality, word alignment, CPU/RAM/model-size and model-license provenance are **NOT VERIFIED**. **PARTIAL / BLOCKED on a rights-cleared test WAV and model-weight/license review.** No TTS added.
+
+### B3/B4 — Hindi typography and reusable GSAP/HyperFrames motion
+- PR #77 was merged previously with explicit user approval; merge commit `33af77e46a656d5116c128896c505c9187a87ddf`.
+- GSAP demo hosted run **48820848599 SUCCESS**, artifact **16542976117**; 10s, 1280×720, 24fps, H.264/yuv420p, visible motion, no black frames, **8/8 QC PASS**, MP4 SHA-256 `3d7c3cf78aa92996b5f9680ed91503bc920410f94d0b6e4e3b2156a2840aef1c`. Representative frames inspected; title, motion and scene cards remain visible. PR #82 head `7c3268f4c48e9558b35c22947ebcc6ba642d3535` is one register-only commit ahead of the rendered code SHA `5a2eef5e1a5c8def49ffa2e25d21af657ffbcbc4`; no code delta from the rendered commit.
+- Typography Engine PR #85 head `b33d4923f22921bc34aae4f48532d03cabf69db0`: **16/16 metadata/contract tests PASS**. Batch 9 artifact also demonstrates actual Noto Sans Devanagari font rendering in a synthetic Hindi scene, with font license file and WOFF2 SHA recorded. The Typography Engine manifest is not yet wired as the render adapter's font resolver; full A/V synchronization remains untested. **PARTIAL.**
+
+### B5 — Lottie and Asset Ledger
+- Lottie correction PR #88 branch `fix/lottie-runtime-geometry-evidence-batch4`; code head `98edd6a93ed91b3b928fa2842f37556043e9343d`; hosted run **48915196076 SUCCESS**; artifact **16589793468**. Standard Lottie shape-group wrapper added; validator rejects malformed groups; **12/12 contract tests PASS**; pinned lottie-web 5.13.0 + Playwright 1.52.0 + Chromium SVG render PASS. PNG reviewed; cream panel center [640,480], gold circle center [940,300], 1280×720 SVG, zero browser errors. Fixture SHA-256 `b3c85f4a90313c6b539310caf8029eb37c5a7b0b5f7e22b7fad3821e114fd37a`. **GREEN for isolated original shape-only runtime pilot only**; PR #88 remains draft/stacked/unmerged and production asset adoption is not approved.
+- Asset Registry PR #83 and Production Library integration PR #86 exact-head contract/integration workflows completed SUCCESS. Third-party asset admission still requires source/license/attribution/redistribution evidence per asset.
+
+### B6 — Production Library construction
+- PR #79 Production Library contracts: exact-head Actions PASS.
+- PR #80 Story Engine: exact-head Actions PASS.
+- PR #81 Storyboard Engine: exact-head Actions PASS.
+- PR #83 Asset Registry: exact-head Actions PASS.
+- PR #84 Character/Background systems: exact-head dependency checks PASS.
+- PR #85 Typography contracts: exact-head Actions PASS.
+- PR #86 Story/Storyboard/render-manifest integration: exact-head integration workflow PASS.
+- These are contract/integration results, not full real-lesson production acceptance.
+
+### B7 — Advanced educational lanes
+- No Manim finance/JAIIB benchmark with a concrete approved equation/chart storyboard has been completed. Blender remains optional shot-specific only. Motion Canvas has not demonstrated a measured HyperFrames limitation; Remotion remains excluded pending official license/business review and separate approval. **NOT STARTED / PARTIAL.**
+
+### B8 — Advanced editing and visual storytelling
+- Current Batch 9 scene adapter proves simple multi-scene cards, text, transitions and GSAP timing only. Multi-track editing, PIP, lower thirds, B-roll matching, script-to-visual traceability and advanced cut/transition catalog are not accepted. **NOT STARTED / PARTIAL.**
+
+### B9 — Smart audio and subtitle factory
+- Batch 9 uses a synthetic AAC sine track for technical A/V mux/QC only; it is not human narration. No noise/level/ducking/silence detection or word-synced captions are accepted. B2 has parser/serializer tests only; no actual speech audio. **BLOCKED on authorized narration/audio fixtures and model/license gate.**
+
+### B10 — Shorts / repurposing
+- No 9:16 or 1:1 derivatives, reframing or source-to-clip traceability acceptance exists. **NOT STARTED.**
+
+### B11 — QC and production automation
+- PR #87 head `74eb9ab9aa70001dbe38748cf36e06860e501e22`; hosted run **48899433703 SUCCESS**, artifact **16580414616**; 15s synthetic Hindi finance/storyboard scene rendered through HyperFrames + GSAP and FFmpeg; 1280×720/24fps/H.264/yuv420p/AAC; A/V alignment, visible motion and no black frames; **9/9 QC PASS**; MP4 SHA-256 `1cdae9e062487236f60aae598c8dabd99795293876be36abc4187c12e38e76a6`. Representative frames inspected and Hindi text is legible.
+- Manifest contains a synthetic placeholder asset digest and the current adapter does not yet prove actual asset-file byte/provenance resolution. This render is a technical E2E proof, not a production asset-ledger acceptance. Checkpoint/idempotency/approval fields exist in the manifest; resumable failure recovery and operator progress UI are not yet demonstrated. **PARTIAL.**
+
+### B12 — Production acceptance
+- Only one 15-second synthetic pilot has been rendered. Two distinct real intended-format pilots, complete audio/human review, reproducible asset rights, and user visual/audio acceptance are not complete. **BLOCKED / NOT GREEN.**
+
+### Governance / merge status
+- All new work remains on feature branches/PRs. No main push, force push, reset, branch deletion, unapproved merge, publishing or deployment occurred in this reconciliation.
+- PR #74 blueprint, PRs #75/#76/#78–#88 and their dependent branches remain unmerged except the previously user-approved PR #77. PR #88 is a draft correction stacked on the Batch 4 feature branch.
+- The GitHub connector can inspect and receive PR/push-triggered Actions evidence. Do not claim manual workflow dispatch capability; none is exposed by the connected action set.
+
+### Overall status
+**PARTIAL — core contracts and one synthetic end-to-end render are verified; complete production blueprint is not yet accepted.** Remaining production gates are real authorized Hindi audio/model validation, full narration/A/V/caption lane, advanced educational/visual lanes, shorts, asset-byte/provenance resolution, resumable operator workflow, and two distinct real pilots with human acceptance. No GREEN claim for the overall blueprint.
