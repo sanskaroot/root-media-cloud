@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "background_manifest",
+  "backgrounds": [
+    {
+      "background_id": "warm-hills",
+      "display_name": "गर्म रंगों वाली पहाड़ियाँ",
+      "environment_type": "forest",
+      "layers": [
+        { "asset_id": "background-sample", "layer_order": 0, "parallax_factor": 0.25 }
+      ]
+    }
+  ]
+}
