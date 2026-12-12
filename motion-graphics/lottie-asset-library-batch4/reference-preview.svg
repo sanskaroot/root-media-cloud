@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+<title id="title">Lottie shape pilot reference preview</title>
+<desc id="desc">Original golden circle and cream rounded panel. Static reference only; not rendered from Lottie JSON.</desc>
+<rect width="1280" height="720" fill="#302116"/>
+<circle cx="940" cy="300" r="90" fill="#ffc75a"/>
+<rect x="380" y="390" width="520" height="180" rx="28" fill="#fae9c5"/>
+<text x="640" y="635" text-anchor="middle" fill="#fae9c5" font-family="sans-serif" font-size="20">REFERENCE PREVIEW — NOT A LOTTIE RENDER</text>
+</svg>
