@@ -107,3 +107,12 @@ Batch 3 is GREEN only when one TTS engine is legally acceptable for the intended
 - Corrected `src/stages/voice/run-voice.js` to use the mainline inspector/QC gate and calculate an immutable WAV SHA-256; corrected `tests/voice-stage.test.js` to assert against the supported Audio QC contract (including accepted multichannel PCM inspection).
 - The original run reported 50/54 pass in the Voice contracts suite and 75/79 in the combined suite; GATE-2 regression passed. Fix commit(s): `b1734000835bb87001ee26bb5e0b1c32603f73b4`, `01e1dc589b9f975bd0626ff0bb573a36eb9d1706`.
 - Awaiting new exact-head Actions before claiming test pass. Real Hindi WAV, actual engine alignment, licensing and human listening evidence remain outstanding; Batch 3 remains PARTIAL.
+
+
+### Clean-mainline exact-head CI findings and corrections (2026-12-12)
+- Exact head `2243eeb3b1a3327c091fcc7a982b97ee0cb472ca` failed both Voice Stage and Batch 3 Voice Audio workflows. Logs showed 3 failing tests (76/79 combined; 51/54 voice-only).
+- Finding 1: the corrupt-WAV test expected a `RIFF` message, but the supported QC API intentionally rejects a buffer shorter than the 44-byte WAV header first (`WAV is missing or too short`). Test expectation corrected to accept the documented short-buffer or invalid RIFF/WAVE rejection; runtime QC was not weakened.
+- Finding 2: the voice stage emitted provenance/measurement fields that canonical `$defs.voiceLine` rejected as additional properties. Extended the single canonical `film.schema.json` voiceLine definition with bounded, typed engine/model/license/voice/audio-measurement/alignment/generation/approval provenance fields. No parallel schema was introduced.
+- Changes committed on the feature branch: schema `32c63f705c061295bda93b005b815fc8ed289bfb`; test `399e5046238962f38d9df87e2705195d6d30ba69`. Exact-head hosted Actions must rerun before these corrections are considered verified.
+- Security boundary unchanged: synthetic WAV fixtures only; no model downloads, private audio, credentials, paid APIs, deployment, publishing or merge.
+- Batch 3 remains PARTIAL; actual Hindi TTS bakeoff, real audio/alignment, licensing decision and native-speaker listening acceptance are not yet demonstrated.
