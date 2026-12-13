@@ -2968,3 +2968,11 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - The historical 24-block reference was superseded by the registered 27-block shot list; do not silently revert the current production plan to 24.
 - No Whisper/transcription/subtitles, paid tools/services, credentials, destructive cleanup, or YouTube publication. No final film is claimed until a validated MP4 exists.
 - Status: **PARTIAL / BLOCKED pending runtime WOFF2 lint + block-01 smoke**.
+
+
+## Shaurya Bhawan — visual render failure found; SVG repair registered — 2026-12-13
+- Downloaded and inspected artifact 16660238418 from run 49075550627. The 27-block contact sheet confirms near-empty blue gradient frames with only small labels; prior technical QC did not assess visible artwork. Do not mark the MP4 accepted.
+- Root cause: block renderer emitted SVG fragments directly inside a normal HTML div, without an SVG namespace/root. Browser therefore painted only the CSS background and HTML labels.
+- Detailed evidence and remediation gate recorded in `register/SHAURYA_BHAWAN_VOICE_FILM_PILOT.md` (commit `ee2ec4fa3bc8894d45946a8d965bef897b277c36`).
+- Remediation branch: `fix/shaurya-visible-svg-artwork-20261213`. Added an explicit SVG root around every vector scene, per-block SVG geometry assertions, and a smoke-frame pixel-content gate. Static local build produced 27/27 compositions containing SVG roots and geometry; hosted smoke render and human visual review are still required.
+- Status: **BLOCKED / VISUAL FAIL** until the smoke frame is visibly correct, all 27 blocks are rerendered, and the assembled film is inspected. No YouTube publication.
