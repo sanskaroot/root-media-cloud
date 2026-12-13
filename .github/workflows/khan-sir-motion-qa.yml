@@ -1,0 +1,42 @@
+name: Khan Sir Motion Project QA
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "videos/khan-sir-accident/**"
+      - ".github/workflows/khan-sir-motion-qa.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hyperframes-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install FFmpeg and browser dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg chromium-browser || sudo apt-get install -y -qq ffmpeg chromium
+          ffmpeg -version | head -n 1
+          node --version
+          npm --version
+      - name: HyperFrames environment doctor
+        working-directory: videos/khan-sir-accident
+        run: npx --yes hyperframes doctor
+      - name: HyperFrames lint
+        working-directory: videos/khan-sir-accident
+        run: npx --yes hyperframes lint
+      - name: HyperFrames validate
+        working-directory: videos/khan-sir-accident
+        run: npx --yes hyperframes validate --no-contrast
+      - name: HyperFrames visual inspect
+        working-directory: videos/khan-sir-accident
+        run: npx --yes hyperframes inspect --json
