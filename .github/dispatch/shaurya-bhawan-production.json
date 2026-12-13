@@ -1,11 +1,12 @@
 {
   "production": "shaurya-bhawan-modular-cinematic-film",
-  "launch": "remediation-authorized-one-time",
+  "launch": "font-remediation-verified-runtime-attempt-2",
   "registered_source_duration_seconds": 268.458667,
   "blocks": 27,
   "subtitles": false,
-  "remediation_merge_commit": "00daca7b1ce046fbc6e27706336f64509bf535fb",
-  "required_preflight": "hyperframes-project-discovery-and-block-01-smoke-render",
+  "remediation_merge_commit": "e28a2b4de06772a3557587c0ca71b66a0fb4a3b0",
+  "register_commit": "91beee14153971a4128092b1e6b72aa020b27e0c",
+  "required_preflight": "hyperframes-project-discovery-font-lint-and-block-01-smoke-render",
   "full_render_only_after_smoke_pass": true,
   "user_authorized": true
 }
