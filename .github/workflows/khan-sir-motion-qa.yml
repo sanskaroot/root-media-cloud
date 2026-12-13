@@ -4,7 +4,8 @@ on:
   push:
     branches: [main]
     paths:
-      - "videos/khan-sir-accident/**"
+      - "videos/khan-sir-accident/index.html"
+      - "videos/khan-sir-accident/DESIGN.md"
       - ".github/workflows/khan-sir-motion-qa.yml"
   workflow_dispatch:
 
