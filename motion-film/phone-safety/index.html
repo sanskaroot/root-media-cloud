@@ -103,5 +103,43 @@ scenes.forEach((s,i)=>{
 window.__timelines=window.__timelines||{};
 window.__timelines["phone-safety"]=tl;
 </script>
+
+<script type="module">
+import * as THREE from "./node_modules/three/build/three.module.js";
+const host=document.getElementById("three-stage");
+const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(1);renderer.setSize(580,560,false);renderer.setClearColor(0x000000,0);host.appendChild(renderer.domElement);
+const scene3=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(34,580/560,.1,100);camera.position.set(0,.1,8.6);
+scene3.add(new THREE.AmbientLight(0xffffff,1.45));
+const key=new THREE.DirectionalLight(0xffe2b5,2.3);key.position.set(-3,5,7);scene3.add(key);
+const rim=new THREE.PointLight(0x67d6d0,22,18);rim.position.set(3,1,4);scene3.add(rim);
+const phone=new THREE.Group();scene3.add(phone);
+const bodyMat=new THREE.MeshStandardMaterial({color:0x172d3a,metalness:.78,roughness:.24});
+const screenMat=new THREE.MeshStandardMaterial({color:0x4a9ba6,metalness:.3,roughness:.3,emissive:0x12333a,emissiveIntensity:.55});
+phone.add(new THREE.Mesh(new THREE.BoxGeometry(1.72,3.18,.16,4,4,1),bodyMat));
+const screen=new THREE.Mesh(new THREE.BoxGeometry(1.56,2.96,.025),screenMat);screen.position.z=.095;phone.add(screen);
+const island=new THREE.Mesh(new THREE.BoxGeometry(.42,.07,.03),new THREE.MeshStandardMaterial({color:0x071923}));island.position.set(0,1.42,.12);phone.add(island);
+const lens=new THREE.Mesh(new THREE.CircleGeometry(.12,32),new THREE.MeshStandardMaterial({color:0x9be7df,emissive:0x2e9992,emissiveIntensity:1.4}));lens.position.set(.52,1.32,.12);phone.add(lens);
+const pillow=new THREE.Mesh(new THREE.SphereGeometry(1,48,32),new THREE.MeshStandardMaterial({color:0x245a64,roughness:.92}));pillow.scale.set(2.7,.68,.62);pillow.position.set(0,-1.45,-.3);scene3.add(pillow);
+const rings=[];
+for(let i=0;i<3;i++){const ring=new THREE.Mesh(new THREE.TorusGeometry(1.45+i*.34,.018,8,96),new THREE.MeshBasicMaterial({color:0x77d9d0,transparent:true,opacity:.5-i*.1}));ring.rotation.x=Math.PI/2.4;ring.position.z=-.55-i*.12;scene3.add(ring);rings.push(ring);}
+const particles=new THREE.Group();
+for(let i=0;i<34;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.025+(i%3)*.012,8,8),new THREE.MeshBasicMaterial({color:i%2?0xffc875:0x8be5d8,transparent:true,opacity:.7}));m.position.set(Math.sin(i*2.4)*2.6,Math.cos(i*1.7)*2.4,-.2-(i%5)*.25);particles.add(m);}scene3.add(particles);
+const timeline=window.__timelines?.["phone-safety"];
+if(timeline){
+ scenes.forEach((s,i)=>{
+  timeline.call(()=>{bodyMat.color.set(s.accent);rim.color.set(s.accent);screenMat.emissive.set(s.accent);},null,s.start);
+  timeline.fromTo(phone.rotation,{x:-.12,y:i%2?-.18:.18,z:i%3?-.04:.04},{x:.08,y:i%2?.2:-.2,z:i%3?.035:-.035,duration:s.duration*.9,ease:"sine.inOut",yoyo:true,repeat:1},s.start);
+  timeline.fromTo(phone.position,{x:i%2?-.16:.16,y:-.08,z:0},{x:i%2?.16:-.16,y:.13,z:.15,duration:s.duration*.9,ease:"sine.inOut",yoyo:true,repeat:1},s.start);
+  timeline.fromTo(camera.position,{x:i%2?-.08:.08,y:.1,z:8.6},{x:i%2?.1:-.1,y:.18,z:8.15,duration:s.duration*.9,ease:"sine.inOut",yoyo:true,repeat:1},s.start);
+  timeline.to(rings.map(r=>r.scale),{x:1.14,y:1.14,z:1.14,duration:s.duration*.9,ease:"sine.inOut",yoyo:true,repeat:1},s.start);
+  timeline.to(particles.rotation,{z:i%2?.12:-.12,duration:s.duration,ease:"none"},s.start);
+ });
+}
+const draw=()=>renderer.render(scene3,camera);
+if(window.gsap?.ticker)window.gsap.ticker.add(draw);else setInterval(draw,33);
+draw();
+</script>
 </body>
 </html>
