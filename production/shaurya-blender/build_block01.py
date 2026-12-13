@@ -16,8 +16,8 @@ defenders='<rect width="1280" height="720" fill="#d9e8d6"/><path d="M0 500Q350 4
 scenes=''.join([scene("campus",campus),scene("army",army),scene("battle",battle),scene("map",india),scene("defence",defenders)])
 word_html=''.join(f'<span class="word" id="{w["id"]}">{html.escape(w["normalized_hindi_suggestion"])}</span>' for w in words)
 word_data=json.dumps([{"id":w["id"],"start":w["start_seconds"],"end":min(10,w["end_seconds"])} for w in words],ensure_ascii=False)
-doc='''<!doctype html><html lang="hi"><head><meta charset="utf-8"><script src="../../../node_modules/gsap/dist/gsap.min.js"></script><style>
-@font-face{font-family:Deva;src:url('../../../capture/assets/fonts/noto-sans-devanagari.woff2')}
+doc='''<!doctype html><html lang="hi"><head><meta charset="utf-8"><script src="../../node_modules/gsap/dist/gsap.min.js"></script><style>
+@font-face{font-family:Deva;src:url('../../capture/assets/fonts/noto-sans-devanagari.woff2')}
 *{box-sizing:border-box}html,body,#root{margin:0;width:1280px;height:720px;overflow:hidden;background:#e8e2ce}
 #root{position:relative;background:#dfe8d4}.scene{position:absolute;inset:0;opacity:0;transform:scale(1.05)}svg{width:100%;height:100%}
 .wordbar{position:absolute;left:58px;right:58px;bottom:40px;height:112px;padding:20px 28px;border-left:7px solid #d18b34;background:linear-gradient(90deg,#123c2cF2,#123c2cA8,transparent);color:#fff7e6}
@@ -26,7 +26,7 @@ doc='''<!doctype html><html lang="hi"><head><meta charset="utf-8"><script src=".
 </style></head><body><div id="root" data-composition-id="shaurya-block-01" data-width="1280" data-height="720" data-fps="30" data-start="0" data-duration="10">
 <div class="eyebrow">SHAURYA BHAWAN · BLOCK 01 · 10 SEC</div>__SCENES__<div class="wordbar">__WORDS__</div></div>
 <script>
-const tl=gsap.timeline({paused:true});
+const tl=gsap.timeline({paused:true});\nwindow.__timelines=window.__timelines||{};window.__timelines["shaurya-block-01"]=tl;
 const beats=[["campus",0.05,2.8],["army",2.8,4.8],["battle",4.8,6.4],["map",6.4,8.2],["defence",8.2,10]];
 beats.forEach(([id,a,b],i)=>{let e=document.getElementById(id);tl.set(e,{opacity:1},a);tl.to(e,{scale:1,duration:b-a,ease:"none"},a);if(i<4)tl.to(e,{opacity:0,duration:.12},b-.12);});
 const words=__WORD_DATA__;
