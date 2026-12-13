@@ -11,6 +11,6 @@
   "user_authorized": true,
   "execution_mode": "sequential-27-block-loop",
   "full_render_only_after_visual_review": true,
-  "mode": "smoke",
-  "reason": "Smoke-test the merged dark green, gold/yellow and saffron grade plus animated editorial typography on Block 01 before dispatching a fresh full sequential 27-block production."
+  "mode": "block-01",
+  "reason": "Run only Block 01 with the merged cinematic grade and kinetic typography; stop for technical QC and private visual review before any later block."
 }
