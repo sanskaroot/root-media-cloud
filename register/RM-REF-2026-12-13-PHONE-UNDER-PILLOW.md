@@ -218,3 +218,11 @@ Register this feedback first → implement visual correction and genuine Three.j
 - Source video itself is currently in a public GitHub Release. Do not increase exposure by copying it or extracted frames into public Git history or another public artifact. No public publishing of derivative output.
 - Cost/security boundaries unchanged: free-first, no paid APIs/services/runners, no new credentials, no public publish, no main merge, no destructive cleanup. One sequential hosted runner unless benchmark evidence and approval justify otherwise.
 - Status: SOURCE FOUND / RELEASE METADATA VERIFIED; actual binary download, FFprobe inspection, script-to-shot alignment, extraction, 3D implementation and render remain pending. Do not claim video inspected or processed until runner evidence exists.
+
+
+## Source ingest workflow added — 2026-12-13
+- Added `.github/workflows/sleep-with-phone-source-ingest.yml` in commit `ee3c107f85d47d69c0b36004d08c0aad78eb8883`.
+- Workflow downloads the exact release asset on ubuntu-latest, verifies the published SHA-256, runs FFprobe, extracts one midpoint keyframe per registered scene (24 total), and builds a 4x6 contact sheet plus timestamp manifest. Source MP4 and individual frame files remain in ephemeral runner workspace; only contact sheet, manifest, probe and integrity report are uploaded with 1-day retention.
+- Workflow is visible/active in GitHub Actions (workflow ID 452347400). No run was returned for the workflow commit; current Actions connection exposes read-only workflow/run access and no workflow-dispatch action. Do not claim the workflow ran, source was downloaded, or keyframes were extracted.
+- Next gate: run the workflow from its GitHub Actions page, inspect the resulting contact sheet and source probe, then register/build the one-scene Blender + Three.js + GSAP + HyperFrames 3D proof. Full 24-scene render remains pending.
+- Status: REGISTERED + INGEST WORKFLOW COMMITTED; execution/visual inspection/3D proof/render BLOCKED pending workflow run.
