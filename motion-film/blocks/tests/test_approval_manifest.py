@@ -59,6 +59,19 @@ class ApprovalManifestTests(unittest.TestCase):
         self.run_cli("record-render","--block","2","--run-id","124","--artifact-name","artifact",
             "--qc",str(self.qc),"--commit","deadbeef",ok=False)
 
+    def test_sequential_loop_advances_after_automated_qc_pass(self):
+        self.run_cli("record-render","--block","1","--run-id","123","--artifact-name","block-1",
+            "--qc",str(self.qc),"--commit","deadbeef")
+        self.run_cli("check-next","--block","2")
+        qc=json.loads(self.qc.read_text());qc["block"]=2
+        self.qc.write_text(json.dumps(qc),encoding="utf-8")
+        self.run_cli("record-render","--block","2","--run-id","123","--artifact-name","block-2",
+            "--qc",str(self.qc),"--commit","deadbeef")
+        rows=json.loads(self.manifest.read_text())["blocks"]
+        self.assertEqual(rows[0]["status"],"RENDERED")
+        self.assertEqual(rows[1]["status"],"RENDERED")
+        self.run_cli("check-next","--block","3")
+
     def test_rerender_invalidates_downstream_approvals(self):
         data=json.loads(self.manifest.read_text())
         for row in data["blocks"][:3]:
