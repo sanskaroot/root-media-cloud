@@ -3314,3 +3314,10 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - FFmpeg finishing: controlled voice loudness/true-peak, clean short fades, AAC 192k/48kHz, H.264 CRF18, 720x1280/30fps; subtle picture finishing only where it improves the footage. QC A/V sync, full narration, stream metadata, loudness and SHA.
 - Audio remains external to Git. Workflow commit will auto-trigger feature branch render; no manual dispatch, paid services, main merge or public publish.
 - Detailed task register: `register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md`. Status: PLAN REGISTERED; workflow implementation pending.
+
+
+## 2026-12-13 — Sleep with phone narration workflow implemented
+- Workflow now downloads Release `sleepwithphone.m4a`, verifies/logs SHA, probes audio, renders 24 moving clips with HyperFrames/GSAP and creates the final FFmpeg master with pitch-preserving audio match, controlled loudness/fades, subtle video finishing and H.264/AAC export. Timing correction is capped at 12%; full speech is preserved. Source/audio remain outside Git history.
+- Commits: implementation `73e23bbe83274aab89eb5b39a1777d1150060b00`; retiming/QC correction `06ba6c77a0179019d1c495e0306aa2651c151902`.
+- Runs: `49123193659` first attempt; corrected run `49123211802` queued. Await corrected run's actual output and evidence before claiming final delivery.
+- Detailed task register: `register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md`. Status: IMPLEMENTED; runtime and creative QC pending.
