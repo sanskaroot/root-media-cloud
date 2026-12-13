@@ -942,3 +942,28 @@ REGISTERED FIRST. The current shared Actions workflow is guarded to run only on 
 - HUMAN CREATIVE REVIEW: contact sheet inspected. The current result is a simple vector/placeholder-style animatic, not a polished cinematic film. Campus, soldier silhouettes, non-graphic battle landscape, India outline and defender formation are represented, but the required cinematic realism, detailed visual storytelling and premium finish are NOT achieved. Word timing is represented in the build; exact on-screen per-word readability across every frame still requires a full-video review.
 - NOT IMPLEMENTED/NOT VERIFIED: Blender-generated high-quality image assets and meaningful Three.js 3D animation are absent from this render. The output must not be described as a Blender/Three.js finished visual.
 - STATUS: TECHNICAL RENDER PASS / CREATIVE ACCEPTANCE FAIL (REVISION REQUIRED) / BLOCK 01 ONLY / BLOCKS 02–27 REMAIN LOCKED. Do not ask the user to approve this animatic as final creative output.
+
+
+## Block 01 — modern cinematic polish revision (registered first, 2026-12-13)
+
+### User-approved creative direction
+The user reviewed the first Block 01 prototype positively as a useful starting point and instructed that this same composition be upgraded, not discarded. Required changes:
+- Add rich, deliberate colour and visual life; use a modern premium palette built around emerald/green, gold/yellow, saffron and warm ivory. Keep exposure bright and midtones clear; avoid flat placeholder graphics and lifeless dark frames.
+- Upgrade Hindi typography: larger, bolder, stylish Devanagari display type; use two or three coordinated highlight colours while preserving legibility and correct shaping.
+- Kinetic timing: words enter with a slower, graceful ease/hold, then accelerate into a crisp, fast reveal/transition. Make the slow-to-fast change intentional and visible, not random flicker.
+- Use Three.js for a meaningful, lightweight 3D visual element if runner/browser compatibility is verified. Use GSAP timelines inside HyperFrames for word reveals, camera movement, depth/parallax and scene transitions. Keep the render free-first and sequential.
+- Preserve exact 10.000s / 1280x720 / 30fps / 300 frames / silent output; original voice remains excluded from Block 01. Keep word order and five required story beats; do not add Blocks 02–27.
+
+### Implementation plan and acceptance
+1. This direction is registered before code changes. Reuse the existing feature-branch-only Block 01 workflow and prior artifact evidence.
+2. Inspect the existing composition and package/toolchain; retain the working word map and technical QC contract.
+3. Implement modern colour, larger multi-colour kinetic Hindi type, slow-to-fast easing, layered camera/depth motion, and a tested Three.js element. Do not claim Three.js integration unless the library is loaded and visible in the rendered output.
+4. Validate Devanagari font rendering and word visibility/timing, then run the existing free GitHub Actions workflow.
+5. Inspect actual rendered frames/contact sheet and MP4; technical PASS alone does not equal creative acceptance.
+6. Record commit, Actions run, artifact ID, SHA-256, tool versions, QC and honest visual review before reporting.
+
+### Boundaries
+Block 01 only. No narration/audio mux, no Blocks 02–27, no main merge, public release, paid service/API/runner, new credentials or destructive cleanup. User's next creative approval remains required before later blocks.
+
+### Status
+REGISTERED FIRST — modern polish revision authorized; implementation and fresh render pending.
