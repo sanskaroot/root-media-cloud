@@ -2881,3 +2881,5 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - PR #130 was marked Ready for Review after explicit user approval. GitHub checks on head c0ddc2f52a1a2f7aa8cd76f2c8ef9415299aae93 found actionlint/shellcheck SC2251 in the new modular workflow's top-level `! grep` guard under `set -e`.
 - Registered remediation: replace with an explicit `if grep ...; then ...; exit 1; fi`, rerun checks, inspect final head and conclusions, and do not merge while checks are failing or running.
 - This is a workflow-lint failure, not a render failure. No modular render, Blender benchmark, HyperFrames/FFmpeg runtime, audio sync or human review has yet passed.
+
+- Implemented the registered SC2251 remediation in `.github/workflows/shaurya-bhawan-modular-film.yml`: replaced the top-level negated grep with an explicit `if` guard and nonzero exit on forbidden content. Fix commit: `3d7e331f7c6fd68b81da7ccb893984e811001415`. Awaiting fresh GitHub checks; merge and rendering remain blocked until checks complete successfully.
