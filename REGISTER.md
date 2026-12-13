@@ -2976,3 +2976,10 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Detailed evidence and remediation gate recorded in `register/SHAURYA_BHAWAN_VOICE_FILM_PILOT.md` (commit `ee2ec4fa3bc8894d45946a8d965bef897b277c36`).
 - Remediation branch: `fix/shaurya-visible-svg-artwork-20261213`. Added an explicit SVG root around every vector scene, per-block SVG geometry assertions, and a smoke-frame pixel-content gate. Static local build produced 27/27 compositions containing SVG roots and geometry; hosted smoke render and human visual review are still required.
 - Status: **BLOCKED / VISUAL FAIL** until the smoke frame is visibly correct, all 27 blocks are rerendered, and the assembled film is inspected. No YouTube publication.
+
+
+## Shaurya Bhawan film — visual remediation and creative gate (2026-12-13)
+- Prior artifact was visually rejected: SVG fragments were invisible without an SVG namespace root. See register/SHAURYA_BHAWAN_VOICE_FILM_PILOT.md for evidence.
+- Premium 2D direction registered: active parallax/camera motion, distinct scene identities, animated architecture/maps/light/particles, selective kinetic Hindi typography and polished transitions; no static slideshow or subtitles.
+- SVG-root fix statically validated 27/27 compositions. Next hosted run must be smoke-only and stop after block-01 frame/artifact upload. Full 27-block render is gated on visual inspection of the smoke MP4/frame.
+- Status: PARTIAL / BLOCKED — hosted smoke and visual acceptance pending.
