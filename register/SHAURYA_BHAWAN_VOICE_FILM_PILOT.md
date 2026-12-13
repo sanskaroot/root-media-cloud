@@ -1094,3 +1094,34 @@ REGISTERED FIRST — modern polish revision authorized; implementation and fresh
 ### Block 02 experimental run result — not accepted (2026-12-13)
 - Workflow run `49109616274` completed with GitHub Actions conclusion `success`. This only proves the provisional composition workflow ran; it does not validate its assistant-normalized script against the canonical narration.
 - Treat this render strictly as an experimental technical artifact. Do not mark Block 02 script, creative result, or production block accepted. Rebuild Block 02 after source phrase reconciliation and variable-duration segmentation.
+
+
+## Real-image and real-video asset workflow — expanded by user direction (2026-12-13)
+
+### Production policy
+- Real still photographs AND real video footage are approved asset options for this film. Evaluate both for every scene, but use them only where they materially improve authenticity, clarity, pace or cinematic impact. Do not force live-action media into every block.
+- Still-image use cases: actual Shaurya Bhawan/building exteriors, verified location/context, official inauguration/documentary evidence, historically relevant public images, and small framed evidence/PiP inserts.
+- Real-video use cases: genuine exterior/aerial establishing footage, city/Delhi Cantonment atmosphere, landscaping/architecture details, and other scene-specific documentary footage. Prefer short, stable clips that can be trimmed and integrated with motion graphics.
+- Use original Blender/Three.js/vector animation where the scene needs explanatory reconstruction, maps, conceptual building cutaways, network diagrams, counters, data visualisation or motion typography. Never present a conceptual reconstruction as real footage or an exact architectural model.
+- Mixed-media is preferred where it helps: licensed live-action plate + animated labels/routes/callouts + GSAP camera move/parallax; use FFmpeg for conforming, trimming, colour and final assembly.
+
+### Discovery and rights verification (mandatory before download/use)
+- Search candidates across official Indian Army/ADGPI/PIB releases, Wikimedia Commons, Pexels, Pixabay and other reputable repositories only as discovery sources. A search result or public webpage is NOT by itself proof of reuse rights.
+- Verify the exact asset's own licence/terms, creator/agency, source page, direct download URL, allowed commercial/editorial use, attribution requirements, modification permission, and any restrictions on identifiable people, logos, uniforms, buildings or third-party rights.
+- Official government/defence media is not automatically public domain or reusable. Use only where the specific page or agency terms explicitly permit the intended reuse, or written permission is documented.
+- For Creative Commons, record the exact licence version and comply with attribution/share-alike/non-commercial/no-derivatives conditions. Do not use NC or ND material for this edited commercial-capable YouTube film unless the intended use is clearly compatible and approved; default to CC0, public domain, CC BY or suitable stock licences.
+- Pexels/Pixabay assets: record the applicable licence page/version and exact asset page; verify restrictions and do not imply endorsement. Avoid editorial-only footage if the planned use is promotional/monetized.
+- Reject watermarked, scraped, paywalled, access-controlled, unclear-rights or licence-mismatched assets. No bypassing download restrictions. No paid assets or subscriptions without explicit approval.
+- Maintain `production/shaurya-blender/media-sources.json` with asset ID, type (image/video), scene/block, filename, source page URL, direct download URL, creator/agency, licence name/version, licence URL, attribution text, retrieval date, intended use, modifications, checksum, and rights-review status. Store attribution notes beside each asset.
+- Download only after rights review. Verify file type, duration/dimensions, integrity/checksum and malware-safe handling; keep original downloaded source immutable and create derived working copies.
+- If no clearly reusable, suitable real asset exists, record the search outcome and use original motion artwork instead.
+
+### Block 02 application
+- Search specifically for authentic, legally reusable Shaurya Bhawan / Indian Army headquarters exterior or inauguration imagery and suitable Delhi/Cantonment establishing footage.
+- Do not use unrelated army stock footage as if it depicts Shaurya Bhawan. If exact-building media is unavailable with clear rights, use a clearly labelled conceptual visual plus a separate, accurately captioned Delhi atmosphere insert only when useful.
+- Asset discovery, licence verification and ledger registration must precede downloading/embedding. Keep the block silent; original narration is muxed once in the final master.
+
+### Status / gates
+- This policy is registered before the next Block 02 implementation change.
+- Real image/video assets are optional scene tools, not mandatory decoration. Select by narrative need and rights certainty.
+- No Block 03 work until corrected Block 02 is rendered, inspected and reviewed by the user.
