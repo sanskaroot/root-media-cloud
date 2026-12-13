@@ -158,22 +158,6 @@ jobs:
           test -s output/blender-benchmark.mp4
           cat output/blender-benchmark.json
 
-      - name: Production loop summary
-        if: always()
-        shell: bash
-        run: |
-          python3 - <<'PY'
-          import json, os
-          p="production/shaura/manifest.json"
-          if not os.path.exists(p): raise SystemExit("Manifest missing")
-          m=json.load(open(p,encoding="utf-8"))
-          rendered=[x["block"] for x in m["blocks"] if x["status"] in ("RENDERED","APPROVED")]
-          approved=[x["block"] for x in m["blocks"] if x["status"]=="APPROVED"]
-          print(f"Automated QC complete: {len(rendered)}/27; creative approvals: {len(approved)}/27")
-          with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf-8") as f:
-            f.write(f"## Shaurya Bhawan production loop\\n\\n- Automated QC recorded: **{len(rendered)}/27**\\n- Explicit creative approvals: **{len(approved)}/27**\\n- Final assembly: **LOCKED until 27/27 approved**\\n")
-          PY
-
       - name: "Block 01 — build, render, QC and record"
         id: block_01
         if: ${{ steps.requested.outputs.mode == 'production' }}
@@ -875,3 +859,19 @@ jobs:
             motion-film/blocks/compositions/block-27.html
           if-no-files-found: warn
           retention-days: 90
+
+      - name: Production loop summary
+        if: always()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os
+          p="production/shaura/manifest.json"
+          if not os.path.exists(p): raise SystemExit("Manifest missing")
+          m=json.load(open(p,encoding="utf-8"))
+          rendered=[x["block"] for x in m["blocks"] if x["status"] in ("RENDERED","APPROVED")]
+          approved=[x["block"] for x in m["blocks"] if x["status"]=="APPROVED"]
+          print(f"Automated QC complete: {len(rendered)}/27; creative approvals: {len(approved)}/27")
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf-8") as f:
+            f.write(f"## Shaurya Bhawan production loop\\n\\n- Automated QC recorded: **{len(rendered)}/27**\\n- Explicit creative approvals: **{len(approved)}/27**\\n- Final assembly: **LOCKED until 27/27 approved**\\n")
+          PY
