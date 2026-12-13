@@ -3161,3 +3161,17 @@ Apply WVSM v1 first to the user's current Shaurya Bhawan narration. Use the exis
 - **SHA:** pending commit.
 - **BLOCKERS / NEXT ACTION:** director to guide/approve the visual interpretation; then prepare shot-by-shot plan before implementation.
 
+
+
+## GOLDEN PUNCHLINE — Cinematic Experience First (WVSM governing principle)
+> **“हर महत्वपूर्ण शब्द का दृश्य अर्थ दिखाओ, हर वाक्य के भाव और क्रिया को गति दो, और अलग-अलग शॉट्स को इस तरह जोड़ो कि दर्शक को टुकड़ों का जोड़ नहीं, बल्कि एक जीवंत सिनेमैटिक फिल्म का अनुभव हो।”**
+
+This is the highest-level creative objective governing every Sanskaroot production under WVSM. It supersedes mechanical word-by-word shot cutting:
+- Do not create a separate shot for every word.
+- Visualize every meaningful idea; combine related phrases into coherent visual sequences.
+- Make sentence-level action, emotion and intent visible through purposeful motion.
+- Connect shots through narrative continuity, motivated camera movement, consistent geography/characters, rhythm and transitions.
+- The finished work must feel like one continuous cinematic experience—not a slideshow, disconnected collection of clips, or literal word-by-word illustration.
+- Judge creative success by whether the viewer experiences the narration as a living film on screen.
+
+**Acceptance question:** Does the complete sequence feel like a coherent cinematic film while faithfully expressing the narration's meaningful words, actions and emotions? If not, revise the visual storytelling before calling it creatively accepted.
