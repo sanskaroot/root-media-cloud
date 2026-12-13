@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=720,height=1280,initial-scale=1">
+<title>Phone Under Pillow — Sanskaroot Motion Engine</title>
+<script src="./node_modules/gsap/dist/gsap.min.js"></script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:720px;height:1280px;overflow:hidden;background:#071923}
+#root{position:relative;width:720px;height:1280px;overflow:hidden;background:#071923;color:#f6f2e8}
+svg{display:block;width:720px;height:1280px}
+text{font-family:"Noto Sans Devanagari","Noto Sans",sans-serif}
+.scene{opacity:0}
+.kicker{font:600 15px monospace;letter-spacing:3px;fill:#a7bac0}
+.title{font-size:43px;font-weight:800;fill:#fff8e9}
+.caption{font-size:25px;font-weight:500;fill:#d5e1df}
+.art-stroke{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:9}
+.small-label{font:600 17px monospace;letter-spacing:2px;fill:#b6c8c8}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="phone-safety" data-width="720" data-height="1280" data-fps="30" data-start="0" data-duration="85.89">
+<svg id="canvas" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" role="img" aria-label="Original Hindi mobile phone safety explainer">
+<defs>
+ <linearGradient id="night" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#102d39"/><stop offset=".55" stop-color="#0a1e2b"/><stop offset="1" stop-color="#08151f"/></linearGradient>
+ <linearGradient id="warm" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd27a"/><stop offset="1" stop-color="#e87848"/></linearGradient>
+ <linearGradient id="cool" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#86e1d9"/><stop offset="1" stop-color="#3996ad"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="18"/></filter>
+ <filter id="shadow"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000" flood-opacity=".42"/></filter>
+</defs>
+<g id="scenes"></g>
+</svg>
+</div>
+<script>
+const scenes=[{"id":"scene-01","index":1,"start":0,"duration":2.6,"end":2.6,"kind":"phone_pillow","title":"रात को फोन तकिए के नीचे?","caption":"एक आम आदत—लेकिन यहाँ दो अलग सवाल हैं।","accent":"#e6a45e"},{"id":"scene-02","index":2,"start":2.6,"duration":3,"end":5.6,"kind":"split","title":"पहले फर्क समझिए","caption":"RF exposure और charging heat एक ही बात नहीं।","accent":"#66c8d0"},{"id":"scene-03","index":3,"start":5.6,"duration":3.4,"end":9,"kind":"waves","title":"फोन RF तरंगें भेजता है","caption":"इन्हीं तरंगों से मोबाइल नेटवर्क से जुड़ता है।","accent":"#62c4d1"},{"id":"scene-04","index":4,"start":9,"duration":3.5,"end":12.5,"kind":"spectrum","title":"यह X-ray जैसी नहीं","caption":"मोबाइल की RF ऊर्जा non-ionizing होती है।","accent":"#f1b35c"},{"id":"scene-05","index":5,"start":12.5,"duration":3.6,"end":16.1,"kind":"dna","title":"DNA damage?","caption":"RF photons की ऊर्जा DNA तोड़ने जितनी नहीं।","accent":"#83cda0"},{"id":"scene-06","index":6,"start":16.1,"duration":3.6,"end":19.7,"kind":"research","title":"Cancer का दावा?","caption":"मौजूदा evidence इसे साबित नहीं करता।","accent":"#e7a45b"},{"id":"scene-07","index":7,"start":19.7,"duration":3.8,"end":23.5,"kind":"balance","title":"FDA का सार","caption":"अब तक के evidence ने health problems से link नहीं दिखाया।","accent":"#7dc7d0"},{"id":"scene-08","index":8,"start":23.5,"duration":3.7,"end":27.2,"kind":"timeline","title":"Research जारी है","caption":"लंबी अवधि के सवालों पर निगरानी ज़रूरी है।","accent":"#d9b66a"},{"id":"scene-09","index":9,"start":27.2,"duration":3.5,"end":30.7,"kind":"sar","title":"भारत का SAR मानक","caption":"1.6 W/kg — 1 gram tissue के औसत पर।","accent":"#75c9bd"},{"id":"scene-10","index":10,"start":30.7,"duration":3.4,"end":34.1,"kind":"gauge","title":"SAR क्या बताता है?","caption":"शरीर कितनी RF energy absorb करता है।","accent":"#e8b45d"},{"id":"scene-11","index":11,"start":34.1,"duration":3.5,"end":37.6,"kind":"shield","title":"यह cancer score नहीं","caption":"यह exposure compliance का माप है।","accent":"#76c6d5"},{"id":"scene-12","index":12,"start":37.6,"duration":3.6,"end":41.2,"kind":"distance","title":"दूरी एक विकल्प है","caption":"Speaker या hands-free से फोन दूर रख सकते हैं।","accent":"#efaa62"},{"id":"scene-13","index":13,"start":41.2,"duration":3.6,"end":44.8,"kind":"charging","title":"अब अलग बात: charging","caption":"तकिए के नीचे charging से बचें।","accent":"#e78a53"},{"id":"scene-14","index":14,"start":44.8,"duration":3.8,"end":48.6,"kind":"airflow","title":"Charging को हवा चाहिए","caption":"फोन और charger खुली, हवादार जगह पर रखें।","accent":"#78c9cb"},{"id":"scene-15","index":15,"start":48.6,"duration":3.7,"end":52.3,"kind":"heat","title":"तकिया heat रोक सकता है","caption":"गर्मी फँसने से device ज़्यादा गर्म हो सकता है।","accent":"#ef9a57"},{"id":"scene-16","index":16,"start":52.3,"duration":3.5,"end":55.8,"kind":"battery","title":"Battery safety ज़रूरी","caption":"Damaged battery या cable इस्तेमाल न करें।","accent":"#e6b45c"},{"id":"scene-17","index":17,"start":55.8,"duration":3.6,"end":59.4,"kind":"moon","title":"रात की screen भी मायने रखती है","caption":"Bedtime screen use नींद से जुड़ा हो सकता है।","accent":"#79c4d2"},{"id":"scene-18","index":18,"start":59.4,"duration":3.5,"end":62.9,"kind":"sleep","title":"नींद को जगह दें","caption":"सोने से पहले स्क्रीन से छोटा break लें।","accent":"#d6b86c"},{"id":"scene-19","index":19,"start":62.9,"duration":3.6,"end":66.5,"kind":"bell","title":"Notifications कम करें","caption":"रात में alerts आपकी routine तोड़ सकते हैं।","accent":"#e9a05c"},{"id":"scene-20","index":20,"start":66.5,"duration":3.8,"end":70.3,"kind":"table","title":"Tip 1","caption":"फोन को तकिए के नीचे नहीं—side table पर रखें।","accent":"#6bc5d0"},{"id":"scene-21","index":21,"start":70.3,"duration":3.6,"end":73.9,"kind":"airflow","title":"Tip 2","caption":"Charging हमेशा खुली, हवादार जगह पर करें।","accent":"#79cda0"},{"id":"scene-22","index":22,"start":73.9,"duration":3.5,"end":77.4,"kind":"dnd","title":"Tip 3","caption":"सोने से पहले DND या screen break अपनाएँ।","accent":"#e8b35d"},{"id":"scene-23","index":23,"start":77.4,"duration":3.8,"end":81.2,"kind":"recap","title":"डर नहीं, समझदारी","caption":"RF claims और heat safety को अलग समझें।","accent":"#73c7d2"},{"id":"scene-24","index":24,"start":81.2,"duration":4.69,"end":85.89,"kind":"cta","title":"आप फोन कहाँ रखते हैं?","caption":"अपनी bedtime habit comment में बताइए। Sources: FDA • NCI • DoT India • Apple • JAMA","accent":"#e9a35d"}];
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function art(kind,c){
+ const common=(inner)=>'<g class="art" transform="translate(360 560)">'+inner+'</g>';
+ const phone='<g filter="url(#shadow)"><rect x="-76" y="-170" width="152" height="310" rx="28" fill="#101b25" stroke="'+c+'" stroke-width="8"/><rect x="-61" y="-148" width="122" height="262" rx="16" fill="#183d4a"/><rect x="-17" y="-132" width="34" height="6" rx="3" fill="#9cc5c8"/><circle cx="0" cy="126" r="7" fill="#d8e5db"/></g>';
+ const wave='<g class="wave art-stroke" stroke="'+c+'"><path d="M-150 -60 Q-220 0 -150 60"/><path d="M-205 -105 Q-310 0 -205 105" opacity=".65"/><path d="M150 -60 Q220 0 150 60"/><path d="M205 -105 Q310 0 205 105" opacity=".65"/></g>';
+ switch(kind){
+ case "phone_pillow": return common('<ellipse cx="0" cy="120" rx="270" ry="105" fill="#1b4651" stroke="#5d9ba0" stroke-width="8"/><path d="M-245 100 Q-120 20 0 90 T245 100" fill="none" stroke="#a5c8c2" stroke-width="5"/>'+phone+'<path d="M-110 -185 Q0 -255 110 -185" fill="none" stroke="'+c+'" stroke-width="8"/>');
+ case "split": return common('<circle cx="-135" cy="0" r="112" fill="#153d49" stroke="#6ac7cf" stroke-width="8"/><circle cx="135" cy="0" r="112" fill="#49302b" stroke="#e9a25c" stroke-width="8"/><path d="M-190 0 H-80 M80 0 H190" stroke="#f8e7c5" stroke-width="9"/><path d="M0 -190 V190" stroke="#d9e6dc" stroke-width="4" stroke-dasharray="10 14"/><text x="-135" y="18" text-anchor="middle" fill="#fff" font-size="28" font-weight="700">RF</text><text x="135" y="18" text-anchor="middle" fill="#fff" font-size="28" font-weight="700">HEAT</text>');
+ case "waves": return common(phone+wave);
+ case "spectrum": return common('<path d="M-250 160 H250" stroke="#b9d1d0" stroke-width="6"/><path d="M-215 110 L-160 55 L-110 110 L-55 10 L0 110 L55 50 L110 110 L165 -5 L220 110" fill="none" stroke="'+c+'" stroke-width="10"/><g fill="#e9a45d"><circle cx="-160" cy="55" r="13"/><circle cx="-55" cy="10" r="13"/><circle cx="165" cy="-5" r="13"/></g><text x="-210" y="-120" fill="#b7e6e0" font-size="25">NON-IONIZING</text>');
+ case "dna": return common('<path d="M-115 -190 C180 -90 -180 90 115 190 M115 -190 C-180 -90 180 90 -115 190" fill="none" stroke="'+c+'" stroke-width="10"/>'+Array.from({length:9},(_,i)=>'<path d="M'+(-95+i*24)+' '+(-150+i*37)+' L'+(95-i*24)+' '+(-150+i*37)+'" stroke="#f1b35c" stroke-width="7"/>').join('')+'<circle cx="0" cy="0" r="210" fill="none" stroke="#9ccbc5" stroke-width="3" stroke-dasharray="7 14" opacity=".6"/>');
+ case "research": return common('<rect x="-150" y="-180" width="300" height="360" rx="22" fill="#173845" stroke="'+c+'" stroke-width="8"/><path d="M-90 -95 H85 M-90 -35 H85 M-90 25 H40" stroke="#d9e8dc" stroke-width="10" stroke-linecap="round"/><circle cx="65" cy="100" r="55" fill="none" stroke="#e8ac5c" stroke-width="12"/><path d="M105 140 L160 195" stroke="#e8ac5c" stroke-width="16" stroke-linecap="round"/>');
+ case "balance": return common('<path d="M0 -170 V145 M-165 -100 H165 M0 -100 L-125 70 M0 -100 L125 70" stroke="#e8c16a" stroke-width="10" fill="none"/><path d="M-205 70 Q-125 145 -45 70 Z M45 70 Q125 145 205 70 Z" fill="#1d5360" stroke="'+c+'" stroke-width="7"/><circle cx="0" cy="-175" r="25" fill="'+c+'"/><path d="M-100 170 H100" stroke="#dbe9dc" stroke-width="12" stroke-linecap="round"/>');
+ case "timeline": return common('<path d="M-235 0 H235" stroke="#8bc8c4" stroke-width="8"/>'+[-180,-60,60,180].map((x,i)=>'<circle cx="'+x+'" cy="0" r="22" fill="'+(i%2? "#e7a15b":c)+'"/><path d="M'+x+' 0 V'+(i%2?-100:100)+'" stroke="#d9e5dc" stroke-width="5"/>').join('')+'<path d="M-180 -100 H-60 M60 100 H180" stroke="#e7a15b" stroke-width="7"/>');
+ case "sar": return common('<circle cx="0" cy="-90" r="58" fill="#d5b28a"/><path d="M-100 5 Q0 -35 100 5 L140 190 H-140 Z" fill="#245565" stroke="'+c+'" stroke-width="8"/><circle cx="160" cy="-120" r="65" fill="#102a36" stroke="#e8b55d" stroke-width="8"/><path d="M160 -165 V-120 L192 -90" stroke="#e8b55d" stroke-width="9" fill="none"/>');
+ case "gauge": return common('<path d="M-210 110 A210 210 0 0 1 210 110" fill="none" stroke="#254d59" stroke-width="34"/><path d="M-210 110 A210 210 0 0 1 80 -190" fill="none" stroke="'+c+'" stroke-width="34"/><path d="M0 110 L120 -85" stroke="#f1b15b" stroke-width="14" stroke-linecap="round"/><circle cx="0" cy="110" r="26" fill="#f4d58c"/><text x="0" y="20" fill="#fff" font-size="58" text-anchor="middle" font-weight="800">SAR</text>');
+ case "shield": return common('<path d="M0 -210 L170 -145 V5 Q150 145 0 220 Q-150 145 -170 5 V-145 Z" fill="#164452" stroke="'+c+'" stroke-width="10"/><path d="M-75 0 L-15 65 L95 -65" fill="none" stroke="#f2c46d" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>');
+ case "distance": return common('<circle cx="-135" cy="-40" r="78" fill="#d9b48b"/><path d="M-230 170 Q-220 35 -135 35 Q-50 35 -40 170" fill="#235362"/>'+phone+'<path d="M-40 -10 H70" stroke="'+c+'" stroke-width="10" stroke-dasharray="12 12"/><path d="M60 -40 L100 -10 L60 20" fill="none" stroke="#e7ad5c" stroke-width="9"/>');
+ case "charging": return common(phone+'<path d="M-8 -30 L-48 35 H-7 L-28 95 L48 5 H8 L28 -30 Z" fill="#f5bd5f"/><circle cx="0" cy="0" r="220" fill="none" stroke="'+c+'" stroke-width="6" stroke-dasharray="12 15"/>');
+ case "airflow": return common('<rect x="-150" y="10" width="300" height="110" rx="18" fill="#142c38" stroke="'+c+'" stroke-width="8"/><path d="M-110 10 V-35 H110 V10" fill="none" stroke="#9fcac8" stroke-width="8"/>'+[-130,-40,50,140].map(x=>'<path d="M'+x+' -120 Q'+(x+45)+' -175 '+(x+90)+' -120" fill="none" stroke="#8ed9d0" stroke-width="8" stroke-linecap="round"/>').join(''));
+ case "heat": return common('<rect x="-40" y="-180" width="80" height="280" rx="40" fill="#153b49" stroke="'+c+'" stroke-width="8"/><circle cx="0" cy="130" r="76" fill="#e98a4e" stroke="#ffd27a" stroke-width="8"/><rect x="-15" y="-95" width="30" height="225" rx="15" fill="#ef8b4e"/><path d="M90 -140 Q160 -70 90 0 M140 -170 Q235 -70 140 30" fill="none" stroke="#e9a45d" stroke-width="8"/>');
+ case "battery": return common('<rect x="-155" y="-105" width="310" height="210" rx="28" fill="#173b46" stroke="'+c+'" stroke-width="10"/><rect x="155" y="-45" width="28" height="90" rx="8" fill="'+c+'"/><path d="M-15 -70 L-70 15 H-15 L-45 80 L55 -25 H5 L35 -70 Z" fill="#f4b75e"/><path d="M-210 -160 L-160 -110 M160 110 L210 160" stroke="#e68b56" stroke-width="9"/>');
+ case "moon": return common('<path d="M60 -185 A190 190 0 1 0 170 115 A150 150 0 0 1 60 -185" fill="#e6c16e"/><circle cx="-135" cy="-130" r="12" fill="#8bd2d0"/><circle cx="170" cy="-95" r="9" fill="#8bd2d0"/><circle cx="-190" cy="60" r="7" fill="#8bd2d0"/>');
+ case "sleep": return common('<path d="M-230 90 H230 V170 H-230 Z" fill="#1d4a57" stroke="'+c+'" stroke-width="8"/><path d="M-200 90 V-15 H-110 V90" fill="#e0b86d"/><circle cx="-55" cy="10" r="48" fill="#d9b58e"/><path d="M-10 30 Q70 -45 170 70 L170 90 H-10 Z" fill="#4e8b91"/><path d="M-210 -170 Q-140 -220 -80 -170" fill="none" stroke="#e8bd69" stroke-width="8"/>');
+ case "bell": return common('<path d="M-125 90 Q-90 35 -90 -45 Q-90 -155 0 -155 Q90 -155 90 -45 Q90 35 125 90 Z" fill="#235363" stroke="'+c+'" stroke-width="9"/><path d="M-150 100 H150" stroke="#e8bc69" stroke-width="12" stroke-linecap="round"/><circle cx="0" cy="135" r="22" fill="#e8bc69"/><path d="M-205 -160 L-155 -115 M155 -115 L205 -160" stroke="#e9a35b" stroke-width="9"/>');
+ case "table": return common('<rect x="-200" y="40" width="400" height="34" rx="10" fill="#a56c43"/><path d="M-165 75 V210 M165 75 V210" stroke="#b87c4d" stroke-width="18"/><g transform="translate(80 -100) scale(.62)">'+phone+'</g><circle cx="-105" cy="-30" r="48" fill="#e7bd69" opacity=".8"/>');
+ case "dnd": return common('<circle cx="0" cy="0" r="175" fill="#183c4a" stroke="'+c+'" stroke-width="9"/><path d="M55 -150 A145 145 0 1 0 145 80 A115 115 0 0 1 55 -150" fill="#edbd68"/><path d="M-85 0 H85" stroke="#e98e57" stroke-width="18" stroke-linecap="round"/><path d="M-205 -170 L205 170" stroke="#e98e57" stroke-width="12" opacity=".75"/>');
+ case "recap": return common('<g filter="url(#shadow)"><rect x="-230" y="-120" width="135" height="240" rx="18" fill="#174552" stroke="'+c+'" stroke-width="7"/><rect x="-68" y="-160" width="135" height="280" rx="18" fill="#203b48" stroke="#e8b45e" stroke-width="7"/><rect x="94" y="-120" width="135" height="240" rx="18" fill="#174552" stroke="#83c9a4" stroke-width="7"/></g><path d="M-195 0 L-160 35 L-125 -10 M-30 0 H30 M130 0 L160 30 L195 -20" fill="none" stroke="#f6e6c8" stroke-width="10"/>');
+ case "cta": return common('<path d="M-220 -150 Q-220 -200 -160 -200 H160 Q220 -200 220 -150 V75 Q220 125 160 125 H-65 L-150 205 V125 H-160 Q-220 125 -220 75 Z" fill="#174653" stroke="'+c+'" stroke-width="9"/><circle cx="-95" cy="-35" r="18" fill="#f0bd66"/><circle cx="0" cy="-35" r="18" fill="#f0bd66"/><circle cx="95" cy="-35" r="18" fill="#f0bd66"/>');
+ default: return common('<circle cx="0" cy="0" r="190" fill="#153c49" stroke="'+c+'" stroke-width="10"/><path d="M-100 0 H100 M0 -100 V100" stroke="#f1bd66" stroke-width="12"/>');
+ }
+}
+function sceneMarkup(s){
+ const i=s.index, c=s.accent;
+ return '<g id="'+s.id+'" class="scene"><rect width="720" height="1280" fill="url(#night)"/>'+
+ '<circle cx="570" cy="260" r="210" fill="'+c+'" opacity=".13" filter="url(#glow)"/>'+
+ '<path d="M0 0 H720 V16 H0 Z" fill="'+c+'"/>'+
+ '<text x="54" y="78" class="kicker">SANSKAROOT / MOBILE HABITS</text>'+
+ '<text x="666" y="78" class="kicker" text-anchor="end">'+String(i).padStart(2,"0")+' / 24</text>'+
+ '<circle class="orbit" cx="360" cy="540" r="250" fill="none" stroke="'+c+'" stroke-width="2" stroke-dasharray="4 18" opacity=".45"/>'+
+ art(s.kind,c)+
+ '<rect x="42" y="875" width="636" height="300" rx="28" fill="#06151e" opacity=".78" stroke="'+c+'" stroke-opacity=".48" stroke-width="2"/>'+
+ '<rect x="42" y="875" width="7" height="300" rx="3" fill="'+c+'"/>'+
+ '<text x="78" y="935" class="small-label">QUICK EXPLAINER</text>'+
+ '<text x="78" y="1010" class="title">'+esc(s.title)+'</text>'+
+ '<foreignObject x="78" y="1035" width="565" height="115"><div xmlns="http://www.w3.org/1999/xhtml" style="font:500 25px/1.5 'Noto Sans Devanagari',sans-serif;color:#d5e1df">'+esc(s.caption)+'</div></foreignObject>'+
+ '<path d="M54 1215 H666" stroke="#52717a" stroke-width="2"/>'+
+ '<path d="M54 1215 H'+(54+612*i/23)+'" stroke="'+c+'" stroke-width="5"/>'+
+ '</g>';
+}
+document.getElementById("scenes").innerHTML=scenes.map(sceneMarkup).join("");
+const tl=gsap.timeline({paused:true});
+scenes.forEach((s,i)=>{
+ const g=document.getElementById(s.id);
+ const artEl=g.querySelector(".art");
+ const title=g.querySelector(".title");
+ const copy=g.querySelector("foreignObject");
+ const orbit=g.querySelector(".orbit");
+ tl.set(g,{autoAlpha:1},s.start);
+ tl.fromTo(artEl,{scale:.84,y:32,opacity:0},{scale:1,y:0,opacity:1,duration:.72,ease:"power3.out"},s.start+.06);
+ tl.fromTo(title,{y:28,opacity:0},{y:0,opacity:1,duration:.55,ease:"power2.out"},s.start+.42);
+ tl.fromTo(copy,{y:18,opacity:0},{y:0,opacity:1,duration:.5,ease:"power2.out"},s.start+.7);
+ tl.to(orbit,{rotation:45,duration:s.duration,ease:"none"},s.start);
+ if(i<scenes.length-1) tl.to(g,{autoAlpha:0,duration:.24,ease:"power1.inOut"},s.end-.24);
+});
+window.__timelines=window.__timelines||{};
+window.__timelines["phone-safety"]=tl;
+</script>
+</body>
+</html>
