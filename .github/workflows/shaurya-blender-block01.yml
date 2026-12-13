@@ -38,6 +38,8 @@ jobs:
           npm install --no-audit --no-fund
           mkdir -p blocks/compositions/assets
           cp node_modules/gsap/dist/gsap.min.js blocks/compositions/assets/gsap.min.js
+          test -s node_modules/three/build/three.min.js
+          cp node_modules/three/build/three.min.js blocks/compositions/assets/three.min.js
           cp capture/assets/fonts/noto-sans-devanagari.woff2 blocks/compositions/assets/noto-sans-devanagari.woff2
           npx hyperframes telemetry disable
           npx hyperframes --version
@@ -53,7 +55,9 @@ jobs:
           assert len(m["words"])==15 and all(w["id"] in h for w in m["words"])
           assert 'data-duration="10"' in h and 'data-width="1280"' in h and 'data-height="720"' in h and 'data-fps="30"' in h
           assert '<audio' not in h.lower()
-          print("PASS: 15 timed word tokens; five required visual beats; silent 10s composition")
+          assert 'assets/gsap.min.js' in h and 'assets/three.min.js' in h
+          assert 'new THREE.WebGLRenderer' in h and 'gsap.timeline' in h
+          print("PASS: 15 timed word tokens; six mapped visual beats; GSAP + Three.js loaded; silent 10s composition")
           PY
       - name: Render HyperFrames composition and encode exact 720p silent MP4
         working-directory: motion-film
@@ -98,6 +102,7 @@ jobs:
             output/block-01-black-freeze.log
             output/block-01-build.json
             output/block-01-hyperframes-lint.json
+            motion-film/blocks/compositions/assets/three.min.js
             production/shaurya-blender/block01-word-map.json
           if-no-files-found: warn
           retention-days: 7
