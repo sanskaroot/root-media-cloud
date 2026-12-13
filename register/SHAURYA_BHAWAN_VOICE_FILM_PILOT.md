@@ -675,3 +675,14 @@ Implemented on `feat/shaurya-manifest-assembly-gate-20261213`:
 - **NEXT:** create the dedicated `.github/dispatch/shaurya-block01-production.json` marker on this feature branch with commit message containing `[BLOCK01-PRODUCTION]`. Production workflow will repeat its own 20-frame benchmark and gate before rendering the 300-frame Block 01. If its gate fails, production must stop.
 - Visual inspection of the benchmark artifact and the final 300-frame MP4 remains required; human creative approval is still pending. No Blocks 02–27.
 - **STATUS: BENCHMARK TECHNICAL PASS / 300-FRAME PRODUCTION AUTHORIZED BY REGISTERED GATE / FINAL VIDEO AND CREATIVE REVIEW PENDING.**
+
+
+### Production-mode benchmark gate result + artifact QC — 2026-12-13
+- Production-trigger Run #11: `49098361358`; job `151030517964`; https://github.com/sanskaroot/root-media-cloud/actions/runs/49098361358
+- Setup, Blender/FFmpeg installation, 2-frame preflight, FFprobe preflight, and 20-frame benchmark all completed successfully.
+- Production-mode re-benchmark measured 188.75s for 20 frames (9.44s/frame); projected 300-frame render = 2,831.25s = 47.2 minutes. The 45-minute gate correctly BLOCKED production. 300-frame render and final QC were skipped. Do not treat the earlier benchmark-only run's 36.8-minute projection as the production dispatch gate; use the production-mode remeasurement.
+- Artifact ID `16670275045`; name `shaurya-blender-block01-benchmark`; download URL: https://github.com/sanskaroot/root-media-cloud/actions/runs/49098361358/artifacts/16670275045; archive SHA-256 `79e98bca9bba1de9887b00ddc5e21f6f27848f5edf85ef8f3a4fb2f75e9815d6`.
+- Downloaded and independently inspected artifact ZIP. MP4 FFprobe: H.264, 854x480, yuv420p, 24/1 fps (average 24/1), exactly 20 frames, 0.833333s, 48,978 bytes; no audio stream in this benchmark.
+- Contact sheet extracted at 4 fps. The sampled first 0.83s shows the conceptual architectural structure, but is very dark and does not cover the later Hindi title reveal or complete camera move. This short sample is not enough to approve creative quality; exposure/contrast and later title readability must be inspected in a full-duration render.
+- **STATUS: BENCHMARK TECHNICAL QC PASS / PRODUCTION GATE BLOCKED AT 47.2 MIN / NO 300-FRAME MP4 / NO BLOCK 01 APPROVAL.**
+- Next work must be registered before changes: optimize the Blender scene/encoding or reduce nonessential render cost without reducing 854x480/24fps or compromising visual quality; repeat benchmark and require <=45 minutes. Also improve lighting/readability if supported by full-shot visual review. Do not launch Blocks 02–27.
