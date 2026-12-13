@@ -152,3 +152,12 @@ REGISTERED FIRST — cinematic motion upgrade scope committed before implementat
 - Corrective plan registered before implementation: remove Google Fonts CSS scraping; use the Noto Devanagari font files installed by Ubuntu's `fonts-noto-core` package, resolve their exact paths with `fc-match`, copy them into the composition asset directory, and reference local TTF files with the correct CSS format. Fail closed if either resolved font is absent or not a real file.
 - Do not weaken HyperFrames font validation. Verify the local files exist before composition validation.
 - Status PARTIAL / BLOCKED; no MP4 produced.
+
+
+### Local Noto font remediation implemented — 2026-12-13
+- Removed Google Fonts CSS scraping and its fragile unicode-range parsing.
+- Workflow now resolves installed Noto Sans Devanagari and Noto Serif Devanagari TTF paths with `fc-match`, checks both files, copies them into the composition asset directory, and records installed font evidence.
+- Composition CSS now references the local TTF files with `format("truetype")`.
+- Commits: workflow `e593d99d15fb4bda526492ea9b5a5b088129f59d`; composition `839d05de231e04e5c475271957dbd600f3a10ece`.
+- Next acceptance gate: confirm both fonts resolve correctly on the runner, then audio/transcription, HyperFrames validation, full render, QC, artifact download/inspection.
+- Status PARTIAL; no MP4 claimed.
