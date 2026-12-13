@@ -6,12 +6,23 @@ on:
       - 'production/shaurya-blender/**'
       - '.github/workflows/shaurya-blender-block01.yml'
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'benchmark = 20 frames only; production = benchmark gate then 300 frames'
+        required: true
+        type: choice
+        default: benchmark
+        options:
+          - benchmark
+          - production
 permissions:
   contents: read
 jobs:
   render-block-01:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
+    env:
+      RENDER_MODE: ${{ inputs.mode || 'benchmark' }}
     steps:
       - uses: actions/checkout@v4
       - name: Install Blender and FFmpeg
@@ -22,6 +33,9 @@ jobs:
           ldconfig -p | grep -F 'libEGL.so.1'
           echo '=== Blender runtime version ==='
           blender --version | head -n 2
+          echo '=== CPU and memory available to runner ==='
+          nproc
+          grep -E 'MemTotal|MemAvailable' /proc/meminfo
       - name: Preflight Blender video output and render a 2-frame smoke MP4
         env:
           BLENDER_OUTPUT: ${{ github.workspace }}/preflight.mp4
@@ -31,38 +45,96 @@ jobs:
         run: |
           set -euo pipefail
           test -s preflight.mp4
-          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,codec_name,nb_frames -show_entries format=duration -of json preflight.mp4 > preflight-qc.json
+          ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=width,height,r_frame_rate,codec_name,nb_read_frames -show_entries format=duration -of json preflight.mp4 > preflight-qc.json
           python - <<'PY'
           import json
           q=json.load(open('preflight-qc.json')); v=q['streams'][0]; d=float(q['format']['duration'])
           assert (v['width'],v['height'])==(1280,720),v
           assert v['r_frame_rate']=='30/1',v
           assert v['codec_name']=='h264',v
-          assert int(v.get('nb_frames',0))==2,v
+          assert int(v.get('nb_read_frames',0))==2,v
           assert 0 < d < 0.2,d
           assert not any(s.get('codec_type')=='audio' for s in q.get('streams',[])),q
           print('PREFLIGHT MP4 PASS:',v,'duration',d,'silent')
           PY
-      - name: Render fresh Blender scene at 720p30
+      - name: Render exact 20-frame production-settings benchmark
+        env:
+          BLENDER_OUTPUT: ${{ github.workspace }}/benchmark-20f.mp4
+          BLENDER_BENCHMARK_ONLY: "1"
+        run: |
+          set -euo pipefail
+          /usr/bin/time -f '%e' -o benchmark-elapsed-seconds.txt blender --background --factory-startup --python production/shaurya-blender/block01.py
+      - name: Benchmark frame-count QC and production-time gate
+        id: benchmark
+        run: |
+          set -euo pipefail
+          test -s benchmark-20f.mp4
+          ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=width,height,r_frame_rate,codec_name,nb_read_frames -show_entries format=duration -of json benchmark-20f.mp4 > benchmark-qc.json
+          python - <<'PY'
+          import json, os
+          q=json.load(open('benchmark-qc.json')); v=q['streams'][0]; d=float(q['format']['duration'])
+          elapsed=float(open('benchmark-elapsed-seconds.txt').read().strip())
+          frames=int(v.get('nb_read_frames',0))
+          assert (v['width'],v['height'])==(1280,720),v
+          assert v['r_frame_rate']=='30/1',v
+          assert v['codec_name']=='h264',v
+          assert frames==20, f'Expected 20 benchmark frames, got {frames}'
+          assert abs(d-(20/30))<0.08,d
+          projected=elapsed*15
+          print(f'BENCHMARK_RESULT: {frames}/20 frames; elapsed={elapsed:.2f}s; avg={elapsed/frames:.2f}s/frame; projected_300={projected/60:.1f}min')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write(f'elapsed={elapsed:.3f}\\n')
+              f.write(f'projected={projected:.3f}\\n')
+          PY
+      - name: Enforce benchmark gate before 300-frame production
+        if: env.RENDER_MODE == 'production'
+        run: |
+          python - <<'PY'
+          import pathlib, sys
+          elapsed=float(pathlib.Path('benchmark-elapsed-seconds.txt').read_text().strip())
+          projected=elapsed*15
+          print(f'Benchmark elapsed: {elapsed:.2f}s; projected 300-frame render: {projected/60:.1f} minutes')
+          if projected > 2700:
+              raise SystemExit('BENCHMARK GATE BLOCKED: projected render exceeds 45 minutes; optimize before full production.')
+          print('BENCHMARK GATE PASS: proceeding to 300-frame production render.')
+          PY
+      - name: Render 300-frame Block 01
+        if: env.RENDER_MODE == 'production'
         env:
           BLENDER_OUTPUT: ${{ github.workspace }}/block01.mp4
-        run: blender --background --factory-startup --python production/shaurya-blender/block01.py
+        run: |
+          set -euo pipefail
+          /usr/bin/time -f '%e' -o production-elapsed-seconds.txt blender --background --factory-startup --python production/shaurya-blender/block01.py
       - name: Technical QC and SHA-256
+        if: env.RENDER_MODE == 'production'
         run: |
           set -euo pipefail
           test -s block01.mp4
-          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,codec_name,pix_fmt -show_entries format=duration -of json block01.mp4 > qc.json
+          ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=width,height,r_frame_rate,codec_name,pix_fmt,nb_read_frames -show_entries format=duration -of json block01.mp4 > qc.json
           python - <<'PY'
           import json
           q=json.load(open('qc.json')); v=q['streams'][0]; d=float(q['format']['duration'])
           assert (v['width'],v['height'])==(1280,720),v
           assert v['r_frame_rate']=='30/1',v
+          assert int(v.get('nb_read_frames',0))==300,v
           assert abs(d-10.0)<0.08,d
-          print('QC PASS: 1280x720, 30fps, duration',d,'codec',v['codec_name'])
+          print('QC PASS: 300 frames, 1280x720, 30fps, duration',d,'codec',v['codec_name'])
           PY
           ffmpeg -y -i block01.mp4 -vf "select='eq(n,0)+eq(n,75)+eq(n,150)+eq(n,225)+eq(n,299)',scale=640:-1,tile=5x1" -frames:v 1 review.jpg
           sha256sum block01.mp4 | tee SHA256SUMS
-      - name: Upload Block 01 review package
+      - name: Upload benchmark evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shaurya-blender-block01-benchmark
+          path: |
+            benchmark-20f.mp4
+            benchmark-qc.json
+            benchmark-elapsed-seconds.txt
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Upload Block 01 production review package
+        if: env.RENDER_MODE == 'production' && success()
         uses: actions/upload-artifact@v4
         with:
           name: shaurya-blender-block01-review
@@ -71,4 +143,5 @@ jobs:
             qc.json
             review.jpg
             SHA256SUMS
+            production-elapsed-seconds.txt
           retention-days: 90
