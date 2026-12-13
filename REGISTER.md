@@ -3291,3 +3291,12 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Visual spot-check of sampled frames confirms source-video imagery is present; sampled overlays need final review for collisions with original embedded English graphics/text. Do not mark final creative acceptance yet.
 - User asked for a link and intends to provide audio; request audio upload directly in chat, then align/mix and run final QC.
 - Status: TECHNICAL RENDER GREEN; AUDIO/FINAL CREATIVE ACCEPTANCE PARTIAL.
+
+
+## 2026-12-13 — Sleep with phone: user-approved audio handoff and next-production direction
+- User praised the moving-video draft and asked to add narration through a GitHub Release asset. Upload destination: https://github.com/sanskaroot/root-media-cloud/releases . Audio asset not uploaded/verified yet; do not guess its tag or URL.
+- Current silent review: run 49121397696, artifact 16679083733, 85.800s / 720x1280 / 30fps / H.264; MP4 SHA-256 5fba395d4390d4cc9915018fee504843ad48f744450b397f8e2bf0f046393cf9. Not final until audio is merged and QC passes.
+- Next production direction: use Three.js and GSAP more purposefully and visibly; distribute Hindi text intelligently across top/center/bottom and contextual in-scene positions rather than always using a bottom caption strip; keep safe margins/readability and avoid source-text collisions. Apply FFmpeg motion/effects only where they improve the scene.
+- When the user uploads audio to Releases, verify asset/tag/SHA and probe duration. Match the video to speech; only use a small pitch-preserving speed adjustment if required. Never truncate speech or force a large speed-up. Record FFmpeg filters, A/V sync, audio peak/loudness, final SHA and creative review in the task register.
+- Detailed record: register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md.
+- Status: silent draft technical render GREEN; audio asset awaiting upload; final audio mix/export pending.
