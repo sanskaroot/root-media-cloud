@@ -109,3 +109,5 @@ if os.environ.get("BLENDER_PREFLIGHT_ONLY") == "1":
 else:
  print("PRODUCTION_MODE: rendering 300-frame Block 01")
 bpy.ops.render.render(animation=True)
+
+# Run trigger: EGL runtime dependency is registered in the Block 01 workflow.
