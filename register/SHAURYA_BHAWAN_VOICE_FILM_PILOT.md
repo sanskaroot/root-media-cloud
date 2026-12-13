@@ -161,3 +161,11 @@ REGISTERED FIRST — cinematic motion upgrade scope committed before implementat
 - Commits: workflow `e593d99d15fb4bda526492ea9b5a5b088129f59d`; composition `839d05de231e04e5c475271957dbd600f3a10ece`.
 - Next acceptance gate: confirm both fonts resolve correctly on the runner, then audio/transcription, HyperFrames validation, full render, QC, artifact download/inspection.
 - Status PARTIAL; no MP4 claimed.
+
+
+### Whisper stall investigation — 2026-12-13
+- User reported the production appeared frozen at 7/13. Rechecked Actions run 49057936119 (HEAD `839d05de231e04e5c475271957dbd600f3a10ece`): job started 02:44:53 UTC; last run update 03:06:49 UTC; at the latest check it remained in step 8, “Transcribe Hindi narration locally with Whisper”, with composition, validation, render, QC and upload all pending. No artifact existed.
+- The step had shown no state transition for more than 20 minutes. GitHub's job-log download returned BlobNotFound, so no live Whisper progress output was available. This is evidence of a stalled/opaque transcription stage, not evidence that rendering is progressing.
+- Earlier run 49011576147 completed Hindi Whisper successfully (486 words / 268.4 seconds), so the narration/model path is known to work, but current run's elapsed time is abnormal and must not be reported as 54% real progress.
+- Registered remediation before code changes: switch transcription from `small` to the lighter `base` model for this CPU-only hosted runner; add a bounded step timeout and explicit timing/log markers; preserve Hindi language selection and fail closed on transcription failure. Do not skip transcription or validation, and do not claim an MP4 until artifact and QC are verified.
+- Current status: PARTIAL / BLOCKED at transcription; no MP4, no render, no QC, no final artifact.
