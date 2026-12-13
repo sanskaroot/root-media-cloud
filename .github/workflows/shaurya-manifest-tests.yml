@@ -10,6 +10,8 @@ on:
       - 'motion-film/blocks/tests/**'
       - '.github/workflows/approve-shaurya-block.yml'
       - '.github/workflows/assemble-shaurya-approved-master.yml'
+      - '.github/workflows/shaurya-bhawan-modular-film.yml'
+      - '.github/actions/shaurya-render-block/action.yml'
       - '.github/workflows/shaurya-manifest-tests.yml'
   push:
     branches: [main]
