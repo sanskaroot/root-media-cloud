@@ -1,0 +1,232 @@
+{
+  "title": "Shaurya Bhawan Block 01 word-to-visual map",
+  "duration_seconds": 10,
+  "audio_in_block": false,
+  "transcript_source": "Actions run 49061123223 artifact 16653539057 output/transcripts/assets/transcript.json",
+  "timing_note": "Raw Whisper tokens are preserved; Hindi normalization is an editorial suggestion and remains uncertain until audio review. Token 15 starts before 10s and is clipped at block boundary.",
+  "target": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "format": "silent H.264 MP4"
+  },
+  "visual_beats": [
+    {
+      "id": "B01-A",
+      "in": 0,
+      "out": 2.8,
+      "subject": "Conceptual Shaurya Bhawan multi-building headquarters",
+      "style": "bright daylight, emerald landscaping, warm ivory architecture, gold and saffron accents"
+    },
+    {
+      "id": "B01-B",
+      "in": 2.8,
+      "out": 4.8,
+      "subject": "Indian Army formation",
+      "style": "dignified generic personnel silhouettes, no identifiable individuals"
+    },
+    {
+      "id": "B01-C",
+      "in": 4.8,
+      "out": 6.4,
+      "subject": "Historical battlefield impression",
+      "style": "distant non-graphic silhouettes, terrain, atmospheric dust, no weapon detail"
+    },
+    {
+      "id": "B01-D",
+      "in": 6.4,
+      "out": 8.2,
+      "subject": "India map and illuminated national boundary",
+      "style": "clean cartographic visual, bright saffron/ivory/green accents, no disputed-boundary assertion"
+    },
+    {
+      "id": "B01-E",
+      "in": 8.2,
+      "out": 10,
+      "subject": "Soldiers ready to defend",
+      "style": "alert dignified formation, bright cinematic rim light, national context"
+    }
+  ],
+  "words": [
+    {
+      "id": "W01",
+      "raw_asr_token": "Saurivhan",
+      "normalized_hindi_suggestion": "शौर्य भवन",
+      "start_seconds": 0.05,
+      "end_seconds": 4.28,
+      "visible_until_seconds": 4.28,
+      "beat_id": "B01-A",
+      "visual_cue": "Hero view of a conceptual multi-building headquarters campus; visual label anchors the proper noun.",
+      "text": "Editable GSAP word emphasis; preserve spoken order; no baked text.",
+      "asset_route": "Blender-authored still/layer + HyperFrames/GSAP + FFmpeg"
+    },
+    {
+      "id": "W02",
+      "raw_asr_token": "Bhajdiya",
+      "normalized_hindi_suggestion": "भारतीय",
+      "start_seconds": 4.63,
+      "end_seconds": 5.02,
+      "visible_until_seconds": 5.02,
+      "beat_id": "B01-B",
+      "visual_cue": "Indian tricolour light motif transitions from campus to Army formation.",
+      "text": "Editable GSAP word emphasis; preserve spoken order; no baked text.",
+      "asset_route": "Blender-authored still/layer + HyperFrames/GSAP + FFmpeg"
+    },
+    {
+      "id": "W03",
+      "raw_asr_token": "Sena",
+      "normalized_hindi_suggestion": "सेना",
+      "start_seconds": 5.02,
+      "end_seconds": 5.22,
+      "visible_until_seconds": 5.22,
+      "beat_id": "B01-B",
+      "visual_cue": "Dignified Indian Army formation, generic non-identifiable soldiers.",
+      "text": "Editable GSAP word emphasis; preserve spoken order; no baked text.",
+      "asset_route": "Blender-authored still/layer + HyperFrames/GSAP + FFmpeg"
+    },
+    {
+      "id": "W04",
+      "raw_asr_token": "ki",
+      "normalized_hindi_suggestion": "की",
+      "start_seconds": 5.22,
+      "end_seconds": 5.32,
+      "visible_until_seconds": 5.32,
+      "beat_id": "B01-B",
+      "visual_cue": "A short connective cue: formation remains in view; a subtle word highlight marks the grammatical link.",
+      "text": "Editable GSAP word emphasis; preserve spoken order; no baked text.",
+      "asset_route": "Blender-authored still/layer + HyperFrames/GSAP + FFmpeg"
+    },
+    {
+      "id": "W05",
+      "raw_asr_token": "Neh",
+      "normalized_hindi_suggestion": "नए",
+      "start_seconds": 5.32,
+      "end_seconds": 5.43,
+      "visible_until_seconds": 5.43,
+      "beat_id": "B01-A",
+      "visual_cue": "Match-cut from formation toward the new conceptual headquarters; do not imply factual facility detail.",
+      "text": "Editable GSAP word emphasis; preserve spoken order; no baked text.",
+      "asset_route": "Blender-authored still/layer + HyperFrames/GSAP + FFmpeg"
+    },
+    {
+      "id": "W06",
+      "raw_asr_token": "Mukhyala",
+      "normalized_hindi_suggestion": "मुख्यालय",
+      "start_seconds": 5.49,
+      "end_seconds": 5.87,
+      "visible_until_seconds": 5.87,
+      "beat_id": "B01-A",
+      "visual_cue": "Wide conceptual headquarters campus and central building masses.",
+      "text": "Editable GSAP word emphasis; preserve spoken order; no baked text.",
+      "asset_route": "Blender-authored still/layer + HyperFrames/GSAP + FFmpeg"
+    },
+    {
+      "id": "W07",
+      "raw_asr_token": "ki",
+      "normalized_hindi_suggestion": "की",
+      "start_seconds": 5.87,
+      "end_seconds": 6,
+      "visible_until_seconds": 6,
+      "beat_id": "B01-A",
+      "visual_cue": "Word-level connective cue over a moving architectural detail.",
+      "text": "Editable GSAP word emphasis; preserve spoken order; no baked text.",
+      "asset_route": "Blender-authored still/layer + HyperFrames/GSAP + FFmpeg"
+    },
+    {
+      "id": "W08",
+      "raw_asr_token": "Puri",
+      "normalized_hindi_suggestion": "पूरी",
+      "start_seconds": 6,
+      "end_seconds": 6.72,
+      "visible_until_seconds": 6.72,
+      "beat_id": "B01-C",
+      "visual_cue": "Visual scope widens into a non-graphic battlefield tableau, signaling a complete story.",
+      "text": "Editable GSAP word emphasis; preserve spoken order; no baked text.",
+      "asset_route": "Blender-authored still/layer + HyperFrames/GSAP + FFmpeg"
+    },
+    {
+      "id": "W09",
+      "raw_asr_token": "Kahani",
+      "normalized_hindi_suggestion": "कहानी",
+      "start_seconds": 6.73,
+      "end_seconds": 7.84,
+      "visible_until_seconds": 7.84,
+      "beat_id": "B01-C",
+      "visual_cue": "Layered battlefield silhouettes and terrain compose a cinematic narrative frame.",
+      "text": "Editable GSAP word emphasis; preserve spoken order; no baked text.",
+      "asset_route": "Blender-authored still/layer + HyperFrames/GSAP + FFmpeg"
+    },
+    {
+      "id": "W10",
+      "raw_asr_token": "Kaltna",
+      "normalized_hindi_suggestion": "कल्पना",
+      "start_seconds": 7.89,
+      "end_seconds": 8.59,
+      "visible_until_seconds": 8.59,
+      "beat_id": "B01-D",
+      "visual_cue": "Transition from battlefield horizon into a stylized India map; interpret ASR cautiously.",
+      "text": "Editable GSAP word emphasis; preserve spoken order; no baked text.",
+      "asset_route": "Blender-authored still/layer + HyperFrames/GSAP + FFmpeg"
+    },
+    {
+      "id": "W11",
+      "raw_asr_token": "ki",
+      "normalized_hindi_suggestion": "की",
+      "start_seconds": 8.59,
+      "end_seconds": 8.84,
+      "visible_until_seconds": 8.84,
+      "beat_id": "B01-D",
+      "visual_cue": "Boundary line begins tracing; connective word receives a brief editable highlight.",
+      "text": "Editable GSAP word emphasis; preserve spoken order; no baked text.",
+      "asset_route": "Blender-authored still/layer + HyperFrames/GSAP + FFmpeg"
+    },
+    {
+      "id": "W12",
+      "raw_asr_token": "je",
+      "normalized_hindi_suggestion": "कीजिए / जो",
+      "start_seconds": 8.84,
+      "end_seconds": 9.09,
+      "visible_until_seconds": 9.09,
+      "beat_id": "B01-D",
+      "visual_cue": "Raw ASR is unclear; use a neutral map transition cue and mark normalization uncertain.",
+      "text": "Editable GSAP word emphasis; preserve spoken order; no baked text.",
+      "asset_route": "Blender-authored still/layer + HyperFrames/GSAP + FFmpeg"
+    },
+    {
+      "id": "W13",
+      "raw_asr_token": "des",
+      "normalized_hindi_suggestion": "देश",
+      "start_seconds": 9.09,
+      "end_seconds": 9.47,
+      "visible_until_seconds": 9.47,
+      "beat_id": "B01-D",
+      "visual_cue": "India map becomes the dominant subject with a clear national silhouette.",
+      "text": "Editable GSAP word emphasis; preserve spoken order; no baked text.",
+      "asset_route": "Blender-authored still/layer + HyperFrames/GSAP + FFmpeg"
+    },
+    {
+      "id": "W14",
+      "raw_asr_token": "ki",
+      "normalized_hindi_suggestion": "की",
+      "start_seconds": 9.47,
+      "end_seconds": 9.72,
+      "visible_until_seconds": 9.72,
+      "beat_id": "B01-D",
+      "visual_cue": "Illuminated boundary remains visible; brief word-led emphasis.",
+      "text": "Editable GSAP word emphasis; preserve spoken order; no baked text.",
+      "asset_route": "Blender-authored still/layer + HyperFrames/GSAP + FFmpeg"
+    },
+    {
+      "id": "W15",
+      "raw_asr_token": "Surakcha",
+      "normalized_hindi_suggestion": "सुरक्षा",
+      "start_seconds": 9.72,
+      "end_seconds": 10.73,
+      "visible_until_seconds": 10,
+      "beat_id": "B01-E",
+      "visual_cue": "Defensive soldier formation begins at 9.72s; render only 9.72–10.00s before the 10s block cut.",
+      "text": "Editable GSAP word emphasis; preserve spoken order; no baked text.",
+      "asset_route": "Blender-authored still/layer + HyperFrames/GSAP + FFmpeg"
+    }
+  ]
+}
