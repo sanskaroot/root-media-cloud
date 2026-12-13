@@ -636,3 +636,20 @@ Implemented on `feat/shaurya-manifest-assembly-gate-20261213`:
 - Existing Block 01 Blender script found on `feat/shaurya-blender-block01-20261213` (source SHA `db149dac9918df238feac268e2874abf7f2d6958`).
 - Existing script currently specifies 1280x720 / 30fps / 48 Eevee samples / 300 frames and has no visible Hindi title animation; it must be revised before production.
 - Registered before implementation. Render not started.
+
+
+### Block 01 480p/24fps implementation — initial code evidence — 2026-12-13
+- Register-first instruction committed: `6cbf1f1a89a8a88aec5d6c7749231b71a9aeb147`.
+- Updated Blender source: `production/shaurya-blender/block01.py`, commit `91b994a5b1a9b9e47f25090c6ceeb1717724fa5d`.
+  - Resolution 854x480, 24fps, 300 frames (12.5s).
+  - Eevee sample target changed from 48 to 16 for the first measured candidate.
+  - Added Noto Sans Devanagari camera-facing title/subtitle objects: “एक नया अध्याय” and “शौर्य भवन”, with timed fade + slide-up reveal and gold / soft green treatment.
+  - Disabled depth of field for this shot so title typography stays sharp; camera animation and architectural concept remain in the Blender scene.
+- Updated dedicated workflow: `.github/workflows/shaurya-blender-block01.yml`, commit `0f9aacb37a5b8a2dff80feebe502d7f3a3de5db3`.
+  - Installs Noto fonts and exports resolved font path to Blender.
+  - Preflight and benchmark QC target 854x480 / 24fps; benchmark remains 20 frames; production target QC is 300 frames / 12.5s.
+  - Push-triggered workflow runs are benchmark-only by default. Full 300-frame production requires the explicit production mode and the benchmark gate.
+- GitHub Actions runs started from the two sequential commits: Run #9 `49097912504` (script commit; workflow definition at that commit predates the workflow update and may fail the old 720p/30fps QC), Run #10 `49097915955` (updated workflow commit; intended 480p/24fps benchmark). At registration update, Run #10 was installing Blender/FFmpeg; render and benchmark results were pending.
+- **TEST EVIDENCE:** source and workflow commits present; Actions runtime / MP4 / FFprobe / visual review pending. Do not claim render success.
+- **SECURITY / EXECUTION BOUNDARY:** one block only; feature branch; no main merge; no Blocks 02–27; no full-film assembly; no parallel job fan-out; no paid runner/service/API; no public publishing.
+- **STATUS: IMPLEMENTED / RUNTIME BENCHMARK IN PROGRESS / 300-FRAME RENDER NOT YET STARTED / CREATIVE APPROVAL PENDING.**
