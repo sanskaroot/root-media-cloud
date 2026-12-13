@@ -418,3 +418,25 @@ REGISTERED FIRST — cinematic motion upgrade scope committed before implementat
 - Renderer uses the documented CLI `render -c blocks/compositions/block-01.html --output ... --fps 30 --quality high`; removed the previous unverified `--composition` and `--workers` flags.
 - Smoke acceptance: ffprobe must report 1920x1080, 30/1 fps, no audio stream, and duration matching block 01 manifest within 80ms.
 - Static implementation status: **APPLIED ON FEATURE BRANCH; runtime pending**. No full render is claimed.
+
+
+## REMEDIATION MERGED — PRODUCTION RUN AUTHORIZED — 2026-12-13
+
+### IMPLEMENTED / INTEGRATED
+- PR #131 merged by squash after explicit user authorization: https://github.com/sanskaroot/root-media-cloud/pull/131
+- Merge commit: `00daca7b1ce046fbc6e27706336f64509bf535fb`.
+- 10/10 PR workflow checks completed successfully: contract/offline checks, actionlint, and whisper.cpp CPU preflight. These are code/contract checks, not proof of HyperFrames runtime rendering.
+- HyperFrames project root entrypoint generated after composition build; project discovery, composition listing, HTML lint and block-01 smoke render are now before the full-production stages. Correct documented `render -c` invocation is used.
+
+### USER AUTHORIZATION / EXECUTION BOUNDARY
+- User explicitly authorizes all permissions needed to complete the Shaurya Bhawan film, including merge and production workflow execution.
+- One new modular production run is authorized via the registered path-scoped marker. Smoke must pass before Blender benchmark/full block renders. Do not launch duplicate runs.
+- Free-first only. No paid API/TTS/runner, no credentials, no destructive cleanup, no YouTube publish. No speech subtitles; one continuous narration master remains mandatory.
+
+### NEXT GATES
+1. Dispatch exactly one run by updating the registered marker after this register commit.
+2. Verify HyperFrames project discovery and block-01 smoke render (1920x1080, 30fps, silent, duration within 80ms of manifest).
+3. If smoke passes, run Blender benchmark; use Blender only if benchmark passes, otherwise documented HyperFrames fallback.
+4. Verify 27 individual silent block outputs and per-block QC; assemble with measured xfade offsets and mux continuous narration once.
+5. Final stream/duration/A-V sync/loudness/black/freeze/SHA checks and private human visual/audio review. No publication.
+- Current status: **REMEDIATION MERGED; PRODUCTION RUN NOT YET STARTED; FILM NOT YET RENDERED**.
