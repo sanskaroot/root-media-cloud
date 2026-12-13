@@ -34,6 +34,9 @@ jobs:
           test -s "$FONT"
           cp "$FONT" motion-film/capture/assets/fonts/noto-sans-devanagari.ttf
           woff2_compress motion-film/capture/assets/fonts/noto-sans-devanagari.ttf
+          mkdir -p motion-film/blocks/compositions/assets
+          cp motion-film/node_modules/gsap/dist/gsap.min.js motion-film/blocks/compositions/assets/gsap.min.js
+          cp motion-film/capture/assets/fonts/noto-sans-devanagari.woff2 motion-film/blocks/compositions/assets/noto-sans-devanagari.woff2
           cd motion-film
           npm install --no-audit --no-fund
           npx hyperframes telemetry disable
