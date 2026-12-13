@@ -3216,3 +3216,10 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Use the actual video, align cuts to the registered Hindi script/24-beat plan, extract and hash source intervals/keyframes, then produce strong scene-appropriate 3D enhancement with Blender + Three.js + GSAP + HyperFrames; FFmpeg/FFprobe for segmentation, encoding and QC.
 - One representative 3D shot must pass visual comparison before batch conversion. Preserve story/subject/composition; no nominal 3D integration or flat redesign. Keep source media out of public Git history and derivative output unpublished.
 - Status: source release metadata verified; binary download, probe, script alignment, scene extraction, 3D render and QC pending. Detailed task register: `register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md`.
+
+
+### Sleep with phone — source ingest workflow committed — 2026-12-13
+- Added `.github/workflows/sleep-with-phone-source-ingest.yml` (commit `ee3c107f85d47d69c0b36004d08c0aad78eb8883`): release SHA verification, FFprobe, 24 script-plan midpoint keyframes, contact sheet and 1-day review evidence.
+- Source video/individual frames stay in ephemeral runner workspace; no media is committed to public Git.
+- Workflow ID `452347400` is active, but no run has been observed. Current GitHub connection does not expose workflow dispatch; do not claim extraction or 3D render occurred. Next: run workflow, inspect contact sheet, then one-scene Blender + Three.js + GSAP + HyperFrames 3D proof.
+- Detailed task register: `register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md`. Status: WORKFLOW COMMITTED; EXECUTION / 3D / FINAL VIDEO PENDING.
