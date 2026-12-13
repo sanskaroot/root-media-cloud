@@ -375,3 +375,9 @@ REGISTERED FIRST — cinematic motion upgrade scope committed before implementat
 - The connected GitHub integration does not expose the Actions `workflow_dispatch` write endpoint. To honor the already-approved production start without asking the user to operate the UI, use a narrowly scoped one-time Git push trigger: the modular film workflow listens on `main` only for `.github/dispatch/shaurya-bhawan-production.json`, while retaining manual `workflow_dispatch`.
 - Register-first gate: this mechanism is documented before changing the workflow or creating the trigger marker. The marker will be committed once; do not edit/recommit it or create a second marker, to prevent duplicate renders.
 - This starts the same registered modular workflow and does not enable paid services, publishing, credentials, or destructive cleanup.
+
+
+## Production execution started — 2026-12-13
+- One-time path-scoped push trigger committed as `72217494ff34e564e046d1bdd848104ba5c4401e`; GitHub Actions run `49073524949` started successfully (`event=push`, workflow `Shaurya Bhawan — Modular Cinematic Production`).
+- Initial job evidence: checkout and Node 22 setup PASS; free render tools/fonts installation IN PROGRESS at last poll. Audio verification, 27 composition validation, Blender benchmark, block rendering, assembly and final QC are still pending.
+- This is one run only; do not dispatch or create another marker. Monitor run `49073524949`, inspect job logs and artifact, and report only verified evidence. No final film PASS until technical and human review complete.
