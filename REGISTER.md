@@ -2792,3 +2792,11 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - **COMMITS:** constitution master register 0b0211184c2e1673ab62498b5e4285d7e970d88d; detailed register 6580fc2236c3ea9c3c4c1f698c5e66d94e4650d4; shot plan bf400009524884f14fa5210f6bd15791b35e4873; block contract b287e8aa44f5132f92d6598642498d305be80ede.
 - **TEST EVIDENCE:** JSON parses and contains 27 blocks; total planned duration matches 268.458667 seconds. This is a pre-production planning check only, not render or visual acceptance.
 - **STATUS:** PARTIAL — constitution and shot plan committed; block renderer, Blender benchmark, FFmpeg assembly, full QC and human review remain pending. No new workflow run dispatched.
+
+
+### Workflow-trigger safety correction — 2026-12-13 (registered before workflow edit)
+- The existing workflow's push trigger on motion-film/** automatically started two legacy runs when the new block-plan files were committed: run #21 ID 49066445969 (in_progress, at legacy Whisper transcription) and run #22 ID 49066477754 (pending).
+- These runs still execute the old subtitle/transcription workflow and do not implement the new block pipeline. They were not intentionally dispatched as production renders.
+- The connected GitHub action set exposes run/job inspection but no cancel-workflow-run action; cancellation is therefore unavailable through the current connection. Do not start further runs or pushes that trigger the old workflow.
+- **REGISTERED REMEDIATION:** switch the legacy workflow trigger to manual-only now, then implement the block pipeline and dispatch exactly one full run only after code and checks are ready. Inspect existing runs/artifacts before dispatch. No claim that runs #21/#22 have been cancelled.
+- Status: PARTIAL; run #21 remains in progress at the Whisper step and #22 is pending at the latest check.
