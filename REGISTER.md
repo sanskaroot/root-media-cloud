@@ -3209,3 +3209,10 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Gate: verify 24 original files and SHA-256 → one-frame enhancement proof → visual comparison → batch 24 → silent review MP4 → technical and human visual QC.
 - No verified 24-frame archive exists in the repository; source files remain the blocker. Do not claim implementation or start batch processing before source assets are available.
 - Detailed task register: register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md.
+
+
+### Sleep with phone — source Release located and 3D production plan registered — 2026-12-13
+- Source located in Release tag `Sleep-with-phone`: MP4, 11,254,208 bytes, asset ID `874863325`, GitHub-reported SHA-256 `2b3d1d72dd40554ea3d54ecd58f26ad148829fd99a1c97c12bda2a1675aa9f87`.
+- Use the actual video, align cuts to the registered Hindi script/24-beat plan, extract and hash source intervals/keyframes, then produce strong scene-appropriate 3D enhancement with Blender + Three.js + GSAP + HyperFrames; FFmpeg/FFprobe for segmentation, encoding and QC.
+- One representative 3D shot must pass visual comparison before batch conversion. Preserve story/subject/composition; no nominal 3D integration or flat redesign. Keep source media out of public Git history and derivative output unpublished.
+- Status: source release metadata verified; binary download, probe, script alignment, scene extraction, 3D render and QC pending. Detailed task register: `register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md`.
