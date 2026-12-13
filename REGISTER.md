@@ -3195,3 +3195,9 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Critical blocker remains: prior register records 24 scene intervals/descriptions, not a verified set of 24 image files. Locate/extract and verify the actual 24 source frames (timestamp, dimensions, SHA-256) before enhancement. One-frame test and side-by-side review precede the 23-frame batch.
 - Keep source media out of public Git history. Use safe temporary workflow storage/artifacts only; free-first, no paid services/new credentials/public publishing/main merge. Detailed task register: register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md.
 - Status: RIGHTS AUTHORIZED; SOURCE INVENTORY / IMPLEMENTATION PENDING. No output or creative acceptance claimed.
+
+
+### Phone-under-pillow — source frame inventory checked
+- User rights confirmation is registered (task/master register commits `92522caa` / `2a922c9a`). Recursive Git tree inspection of `feat/motion-engine-phone-safety-20261213` found no 24 original frame images or archive; only the scene-plan/composition/validator source files exist.
+- No frame extraction, enhancement, or render has been falsely claimed. Required next input: user uploads the 24 source frames or one ZIP; then run one-frame comparison before batch enhancement.
+- Status: RIGHTS CONFIRMED; SOURCE ASSETS BLOCKING IMPLEMENTATION. Details in `register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md`.
