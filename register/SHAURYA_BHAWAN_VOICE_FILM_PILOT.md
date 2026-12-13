@@ -144,3 +144,11 @@ REGISTERED FIRST — cinematic motion upgrade scope committed before implementat
 - Exact cause: shell `test -s` / `ls` assertions were inserted before the heredoc terminator and therefore parsed as Python source.
 - Corrective plan registered before the next code change: move shell assertions below the closing `PY` delimiter, keep only Python statements inside the heredoc, and validate the workflow block structure before rerunning.
 - Status remains PARTIAL / BLOCKED; no MP4 exists.
+
+
+### Third font acquisition failure — 2026-12-13
+- Run 49013949506 failed after the heredoc syntax was corrected. Exact log: `No Devanagari WOFF2 found for noto-sans-devanagari`.
+- CSS parsing is now syntactically valid, but Google Fonts' returned CSS does not match the script's expected Devanagari unicode-range block. The external CSS selection remains brittle.
+- Corrective plan registered before implementation: remove Google Fonts CSS scraping; use the Noto Devanagari font files installed by Ubuntu's `fonts-noto-core` package, resolve their exact paths with `fc-match`, copy them into the composition asset directory, and reference local TTF files with the correct CSS format. Fail closed if either resolved font is absent or not a real file.
+- Do not weaken HyperFrames font validation. Verify the local files exist before composition validation.
+- Status PARTIAL / BLOCKED; no MP4 produced.
