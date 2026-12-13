@@ -9,6 +9,7 @@ on:
         type: choice
         options:
           - smoke
+          - block-01
           - production
         default: smoke
   push:
@@ -44,7 +45,7 @@ jobs:
           else
             MODE="$(python3 -c 'import json; print(json.load(open(".github/dispatch/shaurya-bhawan-production.json"))["mode"])' )"
           fi
-          [[ "$MODE" == "smoke" || "$MODE" == "production" ]]
+          [[ "$MODE" == "smoke" || "$MODE" == "block-01" || "$MODE" == "production" ]]
           echo "mode=$MODE" >> "$GITHUB_OUTPUT"
           echo "Resolved mode=$MODE"
 
@@ -160,7 +161,7 @@ jobs:
 
       - name: "Block 01 — build, render, QC and record"
         id: block_01
-        if: ${{ steps.requested.outputs.mode == 'production' }}
+        if: ${{ steps.requested.outputs.mode == 'production' || steps.requested.outputs.mode == 'block-01' }}
         uses: ./.github/actions/shaurya-render-block
         with:
           block_number: "1"
