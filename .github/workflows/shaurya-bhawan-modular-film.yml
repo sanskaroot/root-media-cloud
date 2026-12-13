@@ -32,7 +32,7 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update
-          sudo apt-get install --yes ffmpeg blender fonts-noto-core fonts-ibm-plex fonts-dejavu-core python3-pil
+          sudo apt-get install --yes ffmpeg blender woff2 fonts-noto-core fonts-ibm-plex fonts-dejavu-core python3-pil
           node --version
           npm --version
           python3 --version
@@ -47,6 +47,9 @@ jobs:
           test -s "$SERIF_FONT"
           cp "$SANS_FONT" motion-film/capture/assets/fonts/noto-sans-devanagari.ttf
           cp "$SERIF_FONT" motion-film/capture/assets/fonts/noto-serif-devanagari.ttf
+          woff2_compress motion-film/capture/assets/fonts/noto-sans-devanagari.ttf
+          test -s motion-film/capture/assets/fonts/noto-sans-devanagari.woff2
+          sha256sum motion-film/capture/assets/fonts/noto-sans-devanagari.ttf motion-film/capture/assets/fonts/noto-sans-devanagari.woff2 > output/captured-font-sha256.txt
           fc-list | grep -Ei 'Noto Sans Devanagari|Noto Serif Devanagari|IBM Plex Mono' > output/font-list.txt
 
       - name: Download and verify immutable narration source

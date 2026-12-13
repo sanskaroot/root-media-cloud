@@ -31,3 +31,11 @@ Shot plan authored and committed. The first modular production attempt (run 4907
 - Added project info/composition listing, HTML lint, and a one-block render smoke test; full production stages remain gated behind successful smoke QC.
 - Corrected per-block invocation to the documented `hyperframes render -c <composition> --output <file>` form; removed the unsupported/unverified `--composition`/worker flags.
 - Runtime acceptance remains pending until CI executes the smoke render and the resulting MP4 is probed.
+
+
+## Cloud font capture — smoke-gate remediation (2026-12-13)
+- Every independent block declares an explicit `@font-face` for `Noto Sans Devanagari` using the captured WOFF2 file at `../../capture/assets/fonts/noto-sans-devanagari.woff2`.
+- The root HyperFrames entrypoint rewrites that URL to `capture/assets/fonts/noto-sans-devanagari.woff2` relative to `motion-film/index.html`.
+- The workflow installs the free Ubuntu `woff2` utility, converts the discovered Noto TTF to WOFF2, verifies the file exists and records both font hashes before HyperFrames lint/smoke.
+- The prior run proved 27 composition generation and project discovery, but lint failed because an OS-installed font is not automatically available to cloud rendering. This fix packages the font rather than relying on runner-local font fallback.
+- Runtime acceptance remains pending until HyperFrames lint and block-01 smoke render actually pass.

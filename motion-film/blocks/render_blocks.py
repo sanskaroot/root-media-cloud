@@ -72,6 +72,7 @@ def composition(block, duration, outpath):
 <meta name="viewport" content="width=1920,height=1080,initial-scale=1">
 <script src="../../node_modules/gsap/dist/gsap.min.js"></script>
 <style>
+@font-face{{font-family:'Noto Sans Devanagari';src:url('../../capture/assets/fonts/noto-sans-devanagari.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:block}}
 *{{box-sizing:border-box}}html,body{{margin:0;width:1920px;height:1080px;overflow:hidden;background:#081321}}
 #root{{position:relative;width:1920px;height:1080px;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#1d3850 0%,#0b1a2b 54%,#050b14 100%);color:#f6eedf}}
 .field{{position:absolute;inset:-10%;background:repeating-linear-gradient(0deg,transparent 0 79px,rgba(145,180,197,.08) 80px),repeating-linear-gradient(90deg,transparent 0 79px,rgba(145,180,197,.08) 80px);mask-image:radial-gradient(ellipse,black,transparent 75%);opacity:.55}}
@@ -219,6 +220,8 @@ def main():
     root_html=(COMPS/"block-01.html").read_text(encoding="utf-8")
     root_html=root_html.replace("../../node_modules/gsap/dist/gsap.min.js",
                                 "./node_modules/gsap/dist/gsap.min.js",1)
+    root_html=root_html.replace("../../capture/assets/fonts/noto-sans-devanagari.woff2",
+                                "capture/assets/fonts/noto-sans-devanagari.woff2",1)
     (ROOT/"motion-film/index.html").write_text(root_html,encoding="utf-8")
     manifest={"source_duration_seconds":plan["source_duration_seconds"],"fps":FPS,"resolution":f"{W}x{H}",
       "transition_handle_seconds":HANDLE,"subtitles":False,"audio_embedded_in_blocks":False,
