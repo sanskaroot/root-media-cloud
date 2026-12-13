@@ -38,6 +38,25 @@ jobs:
       - name: Checkout registered production source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
 
+      - name: Resolve requested mode and block number
+        id: requested
+        env:
+          INPUT_MODE: ${{ inputs.mode }}
+          INPUT_BLOCK: ${{ inputs.block_number }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            MODE="$INPUT_MODE"
+            BLOCK="$INPUT_BLOCK"
+          else
+            MODE="$(python3 -c 'import json; print(json.load(open(".github/dispatch/shaurya-bhawan-production.json"))["mode"])')"
+            BLOCK="$(python3 -c 'import json; print(json.load(open(".github/dispatch/shaurya-bhawan-production.json"))["block_number"])')"
+          fi
+          [[ "$MODE" == "smoke" || "$MODE" == "block" ]]
+          [[ "$BLOCK" =~ ^([1-9]|1[0-9]|2[0-7])$ ]]
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+          echo "block_number=$BLOCK" >> "$GITHUB_OUTPUT"
+          echo "Resolved mode=$MODE block=$BLOCK"
       - name: Setup Node 22
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -106,7 +125,7 @@ jobs:
           npx hyperframes telemetry disable
 
       - name: Enforce serial predecessor approval before rendering
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'block' }}
+        if: ${{ steps.requested.outputs.mode == 'block' }}
         env:
           BLOCK_NUMBER: ${{ inputs.block_number }}
         run: |
@@ -115,7 +134,7 @@ jobs:
 
       - name: Build and validate only the selected block composition
         env:
-          BLOCK_NUMBER: ${{ inputs.mode == 'block' && inputs.block_number || 1 }}
+          BLOCK_NUMBER: ${{ steps.requested.outputs.block_number }}
         run: |
           set -euo pipefail
           python3 motion-film/blocks/render_blocks.py --mode build-one --block-index "$BLOCK_NUMBER" | tee output/block-build.log
@@ -129,7 +148,7 @@ jobs:
           fi
 
       - name: HyperFrames project discovery and block-01 smoke render (smoke mode only)
-        if: ${{ github.event_name != 'workflow_dispatch' || inputs.mode == 'smoke' }}
+        if: ${{ steps.requested.outputs.mode == 'smoke' }}
         working-directory: motion-film
         run: |
           set -euo pipefail
@@ -178,7 +197,7 @@ jobs:
           echo "Serial production: only block $BLOCK_NUMBER will render in this run."
 
       - name: Benchmark genuine 3D shot for selected Blender candidate
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'block' && contains(fromJSON('[3,4,17,26]'), inputs.block_number) }}
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'block' && contains(fromJSON('[3,4,17,26]'), fromJSON(steps.requested.outputs.block_number)) }}
         id: blender_benchmark
         continue-on-error: true
         run: |
@@ -210,7 +229,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: ${{ inputs.mode == 'block' && format('shaurya-bhawan-block-{0}-review', inputs.block_number) || 'shaurya-bhawan-smoke-review' }}
+          name: ${{ steps.requested.outputs.mode == 'block' && format('shaurya-bhawan-block-{0}-review', steps.requested.outputs.block_number) || 'shaurya-bhawan-smoke-review' }}
           path: |
             output/
             motion-film/index.html
