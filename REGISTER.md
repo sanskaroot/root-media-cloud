@@ -2716,3 +2716,11 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 
 
 - **FONT REMEDIATION IMPLEMENTED:** replaced Google Fonts CSS scraping with runner-installed Noto Sans/Serif Devanagari TTFs resolved by `fc-match`; added fail-closed file checks and local CSS references. Commits: `e593d99d15fb4bda526492ea9b5a5b088129f59d`, `839d05de231e04e5c475271957dbd600f3a10ece`. Awaiting hosted validation and actual MP4/QC.
+
+
+### Shaurya Bhawan — Whisper stall evidence and registered remediation (2026-12-13)
+- **OBSERVED:** Run 49057936119 (HEAD `839d05de231e04e5c475271957dbd600f3a10ece`) started 02:44:53 UTC and last updated 03:06:49 UTC; on recheck it remained at step 8/13, local Hindi Whisper transcription. Composition, HyperFrames validation, 1080p render, QC and artifact upload were still pending; no artifact existed.
+- **DIAGNOSIS:** No step transition for over 20 minutes; GitHub job-log download returned BlobNotFound, so live transcription progress cannot be verified. Earlier run 49011576147 did complete Whisper (486 words / 268.4s). The displayed 7/13 is only completed-step count, not a percentage or proof of ongoing compute.
+- **REGISTER FIRST:** Detailed register updated with evidence and remediation plan in commit `eb69932b24bcb23f43394ce94cfb5a5e32281ffd` before workflow code changes.
+- **REMEDIATION PLAN:** Use Whisper `base` rather than `small` on the CPU hosted runner; add a bounded timeout and explicit timing/log markers. Keep Hindi transcription, fail-closed behavior and all HyperFrames/render/QC gates. No skipping gates.
+- **STATUS: PARTIAL / BLOCKED at transcription.** No MP4/render/QC/artifact accepted. Do not report completion until actual MP4 and QC artifact are inspected.
