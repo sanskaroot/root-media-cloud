@@ -2875,3 +2875,9 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Runtime remains unverified until HyperFrames composition CLI, all 27 block renders/QCs, Blender benchmark, FFmpeg assembly, audio/video duration alignment and visual/audio review actually pass. No stage may be marked GREEN from static code alone.
 - If the GitHub integration cannot dispatch workflow_dispatch, do not fake a run or trigger a different workflow; report the precise limitation.
 - Detailed approval and gate record: register/SHAURYA_BHAWAN_VOICE_FILM_PILOT.md.
+
+
+## Shaurya Bhawan modular workflow pre-merge lint remediation — 2026-12-13
+- PR #130 was marked Ready for Review after explicit user approval. GitHub checks on head c0ddc2f52a1a2f7aa8cd76f2c8ef9415299aae93 found actionlint/shellcheck SC2251 in the new modular workflow's top-level `! grep` guard under `set -e`.
+- Registered remediation: replace with an explicit `if grep ...; then ...; exit 1; fi`, rerun checks, inspect final head and conclusions, and do not merge while checks are failing or running.
+- This is a workflow-lint failure, not a render failure. No modular render, Blender benchmark, HyperFrames/FFmpeg runtime, audio sync or human review has yet passed.
