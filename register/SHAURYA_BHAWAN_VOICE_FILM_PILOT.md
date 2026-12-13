@@ -1057,3 +1057,36 @@ REGISTERED FIRST — modern polish revision authorized; implementation and fresh
 - User review remains required before Block 03.
 - Feature branch only; no paid assets/services, credentials, public publishing, main merge, or destructive cleanup.
 - Status: REGISTERED / IMPLEMENTATION AUTHORIZED / SOURCE TIMING RECOVERED; editorial transcript wording remains provisional due ASR uncertainty.
+
+## MASTER NARRATION SCRIPT — source of truth and permanent reference (2026-12-13)
+
+### Canonical source (do not ask user to re-send)
+- The authoritative script for this film is the user's already-supplied original narration recording, not an assistant-rewritten script.
+- Immutable GitHub release: `https://github.com/sanskaroot/root-media-cloud/releases/tag/Shaurya`
+- Asset: `shaurya.audio.mp3`; asset ID `871082077`; size 6,494,385 bytes; duration 268.458667s; SHA-256 `384ffb1ff5a24b1ae629c9abd18da1c7e188ecb8028b51fdfd806ac4dd4d5469`.
+- Source transcript/timing evidence: Actions run `49061123223`, artifact `16653539057`, file `output/transcripts/assets/transcript.json`; 770 timestamped ASR tokens, Whisper Hindi base. The same artifact includes `output/storyboard.json`. Keep this artifact as the retrieval pointer; do not ask the user to upload the audio or repeat the script.
+- Transcript evidence archive was downloaded and inspected on 2026-12-13. It is a noisy Romanized Hindi ASR transcript, not a clean Hindi verbatim script. Preserve the exact audio as canonical; treat ASR words/timestamps as timing aids only. Never silently promote uncertain ASR spellings or editorial paraphrases into user-approved narration.
+- Confirmed first opening phrase from the user-approved first 10-second source window: “शौर्य भवन, भारतीय सेना के नए मुख्यालय की पूरी कहानी। कल्पना कीजिए, देश की सुरक्षा से जुड़े…”; source token timestamps are in the referenced transcript. The exact remaining narration must be recovered from the same audio/transcript, not requested again from the user.
+- Important distinction: previous conversation retrieval found no separate, fully polished Hindi text document or approved per-block 27-part segmentation. Therefore this register now permanently records the canonical audio, its hash, the exact transcript artifact pointer, and the verified opening; it does not falsely label noisy ASR as a polished final Hindi script.
+
+### Permanent segmentation policy — scene-led variable block durations
+- Do not hard-code every block to 10 seconds. Ten seconds is a starting unit only.
+- Each block may be 10s, 15s, 20s, 30s or longer when a complete narration phrase, visual beat, or scene needs it. Select duration from actual spoken timestamps, sentence boundaries, scene complexity and readable on-screen hold time.
+- Never split a sentence awkwardly just to hit a 10-second boundary; never stretch visuals with invented narration. Preserve continuous narration and source order. If a sentence spans blocks, make the transition visually continuous and maintain exact source-time mapping.
+- Maintain a master segmentation manifest with: block ID, source start/end timestamps, exact transcript phrase, normalized Hindi wording with uncertainty flagged, visual beats, chosen duration, and transition overlap. All block scripts must be sourced from this master manifest.
+- User must not be asked to re-provide the source script/audio. Retrieve it from the registered release/artifact and manifest.
+
+### Real-photo workflow
+- Real photographs are now an active production method to test for speed and visual life, not merely a theoretical option.
+- For each scene, search for relevant freely reusable images (official public-domain sources, Wikimedia Commons, or explicit CC/free licences). Verify image-specific licence, attribution, source page and download URL before use; keep a `media-sources.json` ledger.
+- Download only after rights are verified. Store source attribution and licence alongside the asset. Use as framed inserts, layered picture-in-picture, documentary evidence cards, or scene plates combined with camera movement, parallax, masks and GSAP/Three.js animation.
+- Do not use watermarked, scraped, restricted, or unclear-rights photos. Publicly viewable does not mean reusable. If no suitable reusable image is found, use original 3D/vector artwork for that shot.
+
+### Block 02 correction / hold
+- The previously created Block 02 phrase map and render attempt were based on an assistant-normalized, provisional reading of noisy ASR, not a verified verbatim Hindi transcript. They are NOT an approved script source and must not be accepted as final.
+- Hold Block 02 creative acceptance and any downstream block work until its exact narration phrase is reconciled against the canonical source recording and transcript timings. Do not ask user to repeat it; use the registered source.
+- Re-segment Block 02 according to the variable-duration policy above. A coherent 20-second or longer block is preferred over forcing an incomplete sentence into 10 seconds, when source narration supports it.
+- The current in-flight Actions run `49109616274` was started against the provisional Block 02 implementation. Its output, if produced, is an experimental draft only; do not accept it or proceed to Block 03 from it.
+
+### Workflow lock
+- Register first, then implement, verify actual render, commit, report. This entry is the permanent source-of-truth pointer for all future Shaurya Bhawan blocks.
