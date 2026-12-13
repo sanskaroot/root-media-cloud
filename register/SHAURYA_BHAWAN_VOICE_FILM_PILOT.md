@@ -933,3 +933,12 @@ All five beats must be visible and connected by brisk, readable match cuts. Use 
 
 ### Execution state at gate update
 REGISTERED FIRST. The current shared Actions workflow is guarded to run only on main and its production action can push evidence to main. Therefore it must not be dispatched from this feature branch or used as a shortcut around the user's branch/merge boundary. A feature-branch-only implementation and a safe execution path are required before claiming a render.
+
+
+### Block 01 first render evidence — 2026-12-13
+- IMPLEMENTED: feature-branch-only, Block-01-only HyperFrames/GSAP composition builder and GitHub Actions render path. Build manifest reports 15 timed word records, five visual beats, 10-second duration, silent output.
+- TEST EVIDENCE: Actions run [49106978598](https://github.com/sanskaroot/root-media-cloud/actions/runs/49106978598) completed successfully; artifact ID `16673341909` (`shaurya-bhawan-block-01-review`). FFprobe confirms H.264, 1280x720, 30/1 fps, 300 decoded frames, 10.000 seconds, no audio stream. Automated checks: duration/resolution/FPS/frame-count/silent all PASS.
+- OUTPUT SHA-256: `c8bba1ea042bf3b622b778f674e497413844ddc1ea09e73d6cd46afe473a0da9`; MP4 size 436,397 bytes.
+- HUMAN CREATIVE REVIEW: contact sheet inspected. The current result is a simple vector/placeholder-style animatic, not a polished cinematic film. Campus, soldier silhouettes, non-graphic battle landscape, India outline and defender formation are represented, but the required cinematic realism, detailed visual storytelling and premium finish are NOT achieved. Word timing is represented in the build; exact on-screen per-word readability across every frame still requires a full-video review.
+- NOT IMPLEMENTED/NOT VERIFIED: Blender-generated high-quality image assets and meaningful Three.js 3D animation are absent from this render. The output must not be described as a Blender/Three.js finished visual.
+- STATUS: TECHNICAL RENDER PASS / CREATIVE ACCEPTANCE FAIL (REVISION REQUIRED) / BLOCK 01 ONLY / BLOCKS 02–27 REMAIN LOCKED. Do not ask the user to approve this animatic as final creative output.
