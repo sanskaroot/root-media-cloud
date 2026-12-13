@@ -94,3 +94,10 @@
 - HyperFrames QA workflow added: .github/workflows/khan-sir-motion-qa.yml, commit 93c056d746be68857d993c347f93615cc0902d5e. It runs Node 22, FFmpeg, HyperFrames doctor, lint, validate and inspect in GitHub Actions.
 - Transition and motion-principle references read; plan uses a consistent fog/headlight/road-line transition vocabulary with selective impact disruption.
 - Current implementation caveat: presenter, map labels, toll architecture, wedding environment, passenger/hospital set dressing and final shot-specific visuals are still to be refined; no voiceover/audio alignment; no rendered MP4 or visual QC yet.
+
+
+## QA BOOTSTRAP FIX
+- First QA run 49151825546 failed at setup-node because npm cache was configured without a package-lock file. This was a workflow bootstrap issue, not a HyperFrames code result.
+- Removed the npm cache option. Corrected QA workflow commit: 455e0564b0a7a9720339f0ba98174c1a5d85a88f.
+- Retry run: https://github.com/sanskaroot/root-media-cloud/actions/runs/49151864275
+- Latest observed: setup-node passed; FFmpeg/browser dependency installation in progress; HyperFrames doctor/lint/validate/inspect not yet reported.
