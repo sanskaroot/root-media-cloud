@@ -448,3 +448,23 @@ REGISTERED FIRST — cinematic motion upgrade scope committed before implementat
 - One-time launch procedure: check for an active modular run, then update the exact registered marker `.github/dispatch/shaurya-bhawan-production.json` once. Workflow runs HyperFrames build/discovery/lint and block-01 smoke first; full rendering is downstream of a passing smoke gate.
 - Do not dispatch legacy Whisper/caption workflow or create duplicate markers. No subtitles, paid services, credentials, destructive cleanup or YouTube publishing.
 - Status before launch: **MERGED / LAUNCH REGISTERED / RUNTIME NOT YET VERIFIED**.
+
+
+## SMOKE GATE FAILURE — CLOUD FONT CAPTURE REMEDIATION REGISTERED — 2026-12-13
+
+### TEST EVIDENCE — RUN #2
+- Run: https://github.com/sanskaroot/root-media-cloud/actions/runs/49074153269; ID `49074153269`; head `7c20543678f84c94587e28acad2669d2688864e5`; conclusion **FAILURE**.
+- PASS: tools/fonts installed; source MP3 SHA/size/duration verified; continuous narration WAV processed; dependencies installed; all 27 HTML compositions built and validated; HyperFrames project discovery and composition listing succeeded.
+- FAIL: `hyperframes lint index.html --json` returned one error at line 18: `font_family_without_font_face` for `noto sans devanagari`. The CLI explicitly warns that an OS font installed on the runner is not automatically captured into the cloud-render document. The smoke render command did not run.
+- Skipped: Blender benchmark, 27 block renders, FFmpeg assembly, final QC. Artifact `16659855188` (53,104,937 bytes) is diagnostic only; no finished MP4.
+
+### REMEDIATION PLAN — REGISTERED BEFORE IMPLEMENTATION
+1. Inspect generated HTML/CSS and font capture assets; resolve the correct cloud-supported font asset format and relative URL.
+2. Add explicit `@font-face` for the actual Devanagari font used by authored compositions, with a repository-captured font file; ensure entrypoint and each independent block use a consistent resolvable family.
+3. Add static checks that the font file exists, CSS declaration and URL resolve, and no uncaptured local OS-only family remains.
+4. Run Python syntax/static checks, HyperFrames lint, then one block-01 smoke render and ffprobe acceptance (1920x1080, 30fps, silent, duration within 80ms).
+5. Update both registers and PR evidence. Do not launch another full production until the smoke gate passes; no duplicate runs.
+
+### BOUNDARIES
+- No Whisper/subtitles; narration remains one continuous master audio track. Free-first, no paid APIs/TTS/runner, no credentials, no destructive cleanup, no YouTube publishing.
+- Status: **PARTIAL / BLOCKED — font capture/lint**. 27 composition generation and project discovery pass; no actual smoke render or final film.
