@@ -270,3 +270,11 @@ REGISTERED FIRST — cinematic motion upgrade scope committed before implementat
 - The connected GitHub action set exposes run/job inspection but no cancel-workflow-run action; cancellation is therefore unavailable through the current connection. Do not start further runs or pushes that trigger the old workflow.
 - **REGISTERED REMEDIATION:** switch the legacy workflow trigger to manual-only now, then implement the block pipeline and dispatch exactly one full run only after code and checks are ready. Inspect existing runs/artifacts before dispatch. No claim that runs #21/#22 have been cancelled.
 - Status: PARTIAL; run #21 remains in progress at the Whisper step and #22 is pending at the latest check.
+
+
+### Manual-only trigger guard implemented — 2026-12-13
+- **IMPLEMENTED:** removed the legacy push/path trigger from .github/workflows/shaurya-bhawan-voice-pilot.yml; it is now workflow_dispatch-only. Commit 9557f6882cc8f5f09afcbec2ae48464d772077cb.
+- **WHY:** prevent every future block-plan/code commit from automatically launching the old Whisper/subtitle render pipeline. The new modular pipeline will be dispatched once after implementation and preflight.
+- **TEST EVIDENCE:** workflow file fetch confirms only workflow_dispatch remains under on:. No new run was triggered by this commit.
+- **BLOCKERS:** previously triggered legacy run #21 (49066445969) remains in progress at Whisper; run #22 (49066477754) remains pending with no job record. Current GitHub connector has no cancel-run action; neither is claimed cancelled.
+- **STATUS:** PARTIAL — automatic legacy trigger is disabled; existing run cleanup is unavailable; modular renderer implementation remains next.
