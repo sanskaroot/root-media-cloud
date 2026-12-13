@@ -3307,3 +3307,10 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Direct URL: https://github.com/sanskaroot/root-media-cloud/releases/download/Sleep-with-phone/sleepwithphone.m4a . Download/probe/SHA/mix not yet verified at registration time.
 - Preserve full speech; align video timing first and use only small pitch-preserving audio speed adjustment if needed. Apply purposeful FFmpeg audio fades/level control/limiting and video transitions/effects; final QC must verify A/V sync and output SHA.
 - Detailed task register: `register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md`. Status: RELEASE ASSET LOCATED; processing pending.
+
+
+## 2026-12-13 — Sleep with phone final narration workflow plan registered
+- Register-first plan: download fixed Release asset `sleepwithphone.m4a`, probe/verify it, align full narration with the 85.8s moving-clip render, and use only a small pitch-preserving `atempo` correction or gentle video `setpts` retiming. Fail closed if correction exceeds 12%; never cut speech.
+- FFmpeg finishing: controlled voice loudness/true-peak, clean short fades, AAC 192k/48kHz, H.264 CRF18, 720x1280/30fps; subtle picture finishing only where it improves the footage. QC A/V sync, full narration, stream metadata, loudness and SHA.
+- Audio remains external to Git. Workflow commit will auto-trigger feature branch render; no manual dispatch, paid services, main merge or public publish.
+- Detailed task register: `register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md`. Status: PLAN REGISTERED; workflow implementation pending.
