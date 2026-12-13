@@ -2837,3 +2837,31 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - No blanket failure on freeze detector alone: flagged intervals must be sampled/reviewed; genuine accidental freeze fails.
 - No paid API/TTS/runner, secrets, deployment, public publish, destructive cleanup, PR merge or main-branch change. PR #130 remains unmerged.
 - Status at registration: **PLAN REGISTERED; implementation not yet started; no modular workflow run dispatched.**
+
+
+## Modular cinematic pipeline implementation — 2026-12-13
+
+### IMPLEMENTED (feature branch only)
+- Added `motion-film/blocks/render_blocks.py`: validates the registered 27-block shot plan, generates 27 independent HyperFrames + GSAP compositions with original animated vector layers and designed Hindi editorial titles, and renders silent per-block files with per-block ffprobe/QC/SHA-256 records. The new path does not invoke Whisper, read transcripts, or create speech-synchronised captions.
+- Added a headless Blender Eevee benchmark mode at 1920x1080/30fps. Only after a successful benchmark does the workflow route blocks 3, 4, 17 and 26 through Blender; other blocks use HyperFrames + GSAP. If the benchmark fails, all blocks fall back to HyperFrames and the workflow records that Blender was not used.
+- Added `motion-film/blocks/assemble_blocks.py`: probes each silent block, verifies its technical format, normalizes video streams, computes xfade offsets from measured cumulative clip durations, assembles the video and muxes the processed narration once as a continuous master audio track. No per-block speech trim or acrossfade.
+- Added manual-only workflow `.github/workflows/shaurya-bhawan-modular-film.yml` with a single render job, bounded 180-minute hosted runner, short-retention evidence artifact and no secrets/external APIs/paid tools.
+- Updated `motion-film/blocks/README.md` with the execution contract and current status.
+
+### REGISTERED TIMING MATH / STATIC TEST EVIDENCE
+- 27 blocks; source duration 268.458667s.
+- First 26 blocks receive 0.6s outgoing handles; final block receives none. Planned sum of block durations = 284.058667s; subtract 26 x 0.6s xfade overlaps = 268.458667s. JS static calculation confirmed the result matches the source duration within floating-point precision.
+- Static code-contract checks: 27-block plan; 1920x1080/30fps constants; no Whisper/transcribe command in new workflow; no speech-caption/transcript builder in new renderer; continuous master-audio mux present; xfade offsets derived from measured clip durations; manual-only workflow with no push/schedule/PR trigger.
+- These are static checks only. They do not prove Python syntax/runtime, Blender benchmark, HyperFrames render, FFmpeg assembly, visual quality, or final media QC.
+
+### COMMIT EVIDENCE
+- Register-first implementation plan: master `5bb204ebb4b229df201f6b07dc1b5590a8d8a3e7`; detailed `6ccf82e059d9be1513df91b39e6cbd98ff121b84`.
+- Modular renderer and subsequent hardening: `9120289c598657c4a708c9c3744ee8062807bd57`, `50a36f671498d25205637858ba4799b2e109b6f8`, `32081ebfa5abed4b518ccf291951905cdd339f25`, `9d984e89b80fb4cfe228979ed3caceee97dfc63e`.
+- FFmpeg assembler and QC: `2d99b6177cc2d16aa7c26bb0959a2e8d691f6c0f`, `4088017df259e9ff695cdc5ff0ee526e253d1097`, `b4b1adaa7e54876a9add50b0481a8c2c3e669cbe`.
+- Manual-only modular workflow: `1c8deabd488734e3aff92d9deab02c8dc5ae2d8b`.
+- Block contract/status docs: `f334245e35602f4c97408d5001219e85d08d8b90`, `dcdd054f75b7d615e751a5989ec354c11b58ab7a`.
+
+### BLOCKERS / EXECUTION BOUNDARY
+- No modular workflow run has been dispatched. The new workflow exists only on the unmerged feature branch; GitHub does not expose it as a runnable workflow until it is present on the default branch. PR #130 remains unmerged and no merge is authorized. The connected GitHub actions do not expose a workflow-dispatch operation.
+- Do not merge PR #130 or modify `main` without separate explicit approval. Once the workflow is available for manual dispatch, execute exactly one run after checking active runs.
+- Runtime status: **PARTIAL / RUNTIME BLOCKED**. Code and workflow committed; no build/render/Blender/FFmpeg runtime pass claimed. Human visual/audio review remains pending.
