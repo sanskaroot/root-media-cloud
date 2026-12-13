@@ -174,3 +174,11 @@
 - Add only scene-specific kinetic typography: short headlines, key words, names, locations, dates and numbers, placed to support each shot. No full spoken-line captions and no word-by-word highlighting.
 - Keep the user's narration audio as the voice track; align scene timing to the narration duration, but do not run Whisper transcription.
 - The recently added Whisper/SRT pipeline is superseded by this direction and must be removed/disabled before further production implementation. Script remains the source of truth; retain factual/spelling verification flags and do not silently rewrite it.
+
+
+## NO-SUBTITLE PIPELINE CORRECTION — IMPLEMENTED
+- Removed the Whisper/SRT transcription steps from `.github/workflows/khan-sir-motion-qa.yml`; workflow permissions returned to `contents: read`. Narration download + FFprobe and HyperFrames QA remain.
+- Deleted `videos/khan-sir-accident/transcribe.py` because the user does not want subtitles/transcription.
+- Commits: workflow `9591693c2d6ebd852dc323b0ced40284298c594e`; script deletion `a91d3382364c0486323329f027b76ab9bafd6aed`.
+- Verification: workflow file inspected and contains no Whisper, transcript, or SRT steps; transcribe.py returns 404 (deleted). QA run `49154260855` is currently executing the remaining narration-probe + HyperFrames checks. No final MP4/render is claimed.
+- Next implementation must be script-led scene typography only, not captions: concise scene headlines/key phrases/location/date/number overlays, with the narration track retained.
