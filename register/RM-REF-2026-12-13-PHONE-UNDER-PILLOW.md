@@ -324,3 +324,12 @@ Register this feedback first → implement visual correction and genuine Three.j
 - Current silent draft remains: run 49121397696, artifact 16679083733, MP4 85.800s / 720x1280 / 30fps / H.264, SHA-256 5fba395d4390d4cc9915018fee504843ad48f744450b397f8e2bf0f046393cf9. It is a silent review draft, not the final audio-mixed video.
 - Release upload destination for the user: https://github.com/sanskaroot/root-media-cloud/releases . Do not invent an asset URL/tag until the user has uploaded it and the release metadata is verified.
 - Status: USER VISUAL DIRECTION REGISTERED; AUDIO ASSET AWAITING USER RELEASE UPLOAD; FINAL MIX/EXPORT PENDING.
+
+
+## Audio asset discovered in GitHub Release — 2026-12-13 (REGISTER FIRST)
+- User reported uploading the narration under the name “Sleep with phone.m4a”. The actual asset listed in the `Sleep-with-phone` Release is `sleepwithphone.m4a` (lowercase, no spaces), 2,861,745 bytes. Release page: https://github.com/sanskaroot/root-media-cloud/releases/tag/Sleep-with-phone . Direct asset URL: https://github.com/sanskaroot/root-media-cloud/releases/download/Sleep-with-phone/sleepwithphone.m4a .
+- The Release currently lists this M4A and the verified source MP4. Do not claim the asset has been downloaded, probed, listened to or checksum-verified until those operations complete.
+- Planned processing: download to ephemeral workspace; compute SHA-256; FFprobe audio codec/duration/sample rate/channels; compare speech duration to silent draft 85.800s. Preserve the full narration. If video needs extension/retiming, use scene-aware timing rather than truncating speech. If only a small audio speed adjustment is needed, use pitch-preserving atempo and document exact factor; avoid unintelligible speed-up.
+- Mix with FFmpeg using suitable audio fades/level control/limiting and scene-appropriate video transitions/effects only where helpful. Check integrated loudness/true peak where tools allow, A/V start/end alignment, opening/closing, visual transitions and Hindi text collisions. Final export only after checks.
+- User has explicitly authorized use of the Release audio and asks for final audio-video match. Audio is on a public Release; keep it out of Git source history.
+- Status at registration: RELEASE ASSET LOCATED; binary download/probe/mix/render/QC pending.
