@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   hyperframes-qa:
@@ -35,21 +35,6 @@ jobs:
           curl --fail --location --retry 3 --output assets/khansiracc.m4a "https://github.com/sanskaroot/root-media-cloud/releases/download/Khansir/khansiracc.m4a"
           sha256sum assets/khansiracc.m4a
           ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,sample_rate,channels -of json assets/khansiracc.m4a | tee narration-probe.json
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - name: Transcribe Hindi narration with local Whisper
-        working-directory: videos/khan-sir-accident
-        run: |
-          python -m pip install --disable-pip-version-check faster-whisper
-          python transcribe.py
-      - name: Commit narration transcript and technical report
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add videos/khan-sir-accident/transcript.json videos/khan-sir-accident/transcript.txt videos/khan-sir-accident/captions.srt videos/khan-sir-accident/narration-report.md
-          git commit -m "Add verified Khan Sir narration transcript and word timings" || echo "No transcript changes"
-          git push
       - name: HyperFrames environment doctor
         working-directory: videos/khan-sir-accident
         run: npx --yes hyperframes doctor
