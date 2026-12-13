@@ -468,3 +468,10 @@ REGISTERED FIRST — cinematic motion upgrade scope committed before implementat
 ### BOUNDARIES
 - No Whisper/subtitles; narration remains one continuous master audio track. Free-first, no paid APIs/TTS/runner, no credentials, no destructive cleanup, no YouTube publishing.
 - Status: **PARTIAL / BLOCKED — font capture/lint**. 27 composition generation and project discovery pass; no actual smoke render or final film.
+
+
+## CAPTURED FONT REMEDIATION IMPLEMENTED — 2026-12-13
+- Feature branch: `fix/shaurya-font-face-capture-20261213`.
+- Block composition generator now includes explicit `@font-face` referencing captured `noto-sans-devanagari.woff2`; root project entrypoint adjusts the URL to its own relative path.
+- Workflow installs the free `woff2` package, converts the Noto Sans Devanagari TTF to WOFF2, asserts output exists, and records source/output SHA-256 before HyperFrames lint.
+- This addresses the exact prior lint finding (OS font alone is not cloud-captured). Runtime lint and block-01 smoke have not yet been run; no success is claimed.
