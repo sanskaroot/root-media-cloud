@@ -103,19 +103,23 @@ jobs:
           npm ls --depth=0 > ../output/node-dependencies.txt
           npx hyperframes telemetry disable
 
-      - name: Build and validate 27 independent compositions
+      - name: Build and validate only the selected block composition
+        env:
+          BLOCK_NUMBER: ${{ inputs.mode == 'block' && inputs.block_number || 1 }}
         run: |
           set -euo pipefail
-          python3 motion-film/blocks/render_blocks.py --mode build | tee output/block-build.log
-          python3 motion-film/blocks/render_blocks.py --mode validate | tee output/block-plan-validation.json
+          python3 motion-film/blocks/render_blocks.py --mode build-one --block-index "$BLOCK_NUMBER" | tee output/block-build.log
+          python3 motion-film/blocks/render_blocks.py --mode validate --block-index "$BLOCK_NUMBER" | tee output/block-plan-validation.json
           test -s motion-film/index.html
-          test "$(find motion-film/blocks/compositions -maxdepth 1 -name 'block-*.html' | wc -l)" -eq 27
-          if grep -R -Ei 'spoken-caption|transcript|subtitle|whisper' motion-film/blocks/compositions; then
-            echo 'Forbidden speech-caption/transcription content found in generated block compositions.'
+          test "$(find motion-film/blocks/compositions -maxdepth 1 -name 'block-*.html' | wc -l)" -eq 1
+          test -s "motion-film/blocks/compositions/block-$(printf '%02d' "$BLOCK_NUMBER").html"
+          if grep -Ei 'spoken-caption|transcript|subtitle|whisper' "motion-film/blocks/compositions/block-$(printf '%02d' "$BLOCK_NUMBER").html"; then
+            echo 'Forbidden speech-caption/transcription content found in selected block composition.'
             exit 1
           fi
 
-      - name: HyperFrames project discovery and one-block render smoke test
+      - name: HyperFrames project discovery and block-01 smoke render (smoke mode only)
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.mode == 'smoke' }}
         working-directory: motion-film
         run: |
           set -euo pipefail
