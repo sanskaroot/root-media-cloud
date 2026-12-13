@@ -226,3 +226,14 @@ Register this feedback first → implement visual correction and genuine Three.j
 - Workflow is visible/active in GitHub Actions (workflow ID 452347400). No run was returned for the workflow commit; current Actions connection exposes read-only workflow/run access and no workflow-dispatch action. Do not claim the workflow ran, source was downloaded, or keyframes were extracted.
 - Next gate: run the workflow from its GitHub Actions page, inspect the resulting contact sheet and source probe, then register/build the one-scene Blender + Three.js + GSAP + HyperFrames 3D proof. Full 24-scene render remains pending.
 - Status: REGISTERED + INGEST WORKFLOW COMMITTED; execution/visual inspection/3D proof/render BLOCKED pending workflow run.
+
+
+## Source ingest executed successfully — 2026-12-13
+- The workflow was automatically triggered by the push commit (no manual dispatch needed): run ID `49119623747`, run number 1, conclusion SUCCESS; job `ingest-and-inspect` completed all 7 steps successfully.
+- Run URL: https://github.com/sanskaroot/root-media-cloud/actions/runs/49119623747
+- Verified source download: 11,254,208 bytes; actual SHA-256 exactly matches release digest `2b3d1d72dd40554ea3d54ecd58f26ad148829fd99a1c97c12bda2a1675aa9f87`.
+- FFprobe evidence: duration 85.786 seconds; video 720x1280; avg frame rate 30000/1001; SOURCE_PROBE=PASS.
+- Extracted exactly 24 midpoint keyframes from registered 24-scene plan; log: `EXTRACTED 24 midpoint frames`; scene count assertions PASS.
+- Artifact `sleep-with-phone-source-inspection`, ID `16678317323`, size 448,931 bytes, retention 1 day; includes scene contact sheet, keyframe timestamp manifest, ffprobe JSON and source integrity report. Artifact SHA-256 `96b7f78e543e42e1c2bb7800cebbdcbc24fe3224ef2efa3f6adc339b6beba84a`.
+- Important: this run only verifies source and extracts representative midpoint frames. It does NOT yet produce any Blender/Three.js 3D treatment or final video. Next gate is visual inspection of the contact sheet + script/scene alignment, then one-shot 3D proof.
+- Status: SOURCE INGEST + 24 KEYFRAME EXTRACTION = GREEN (technical evidence); VISUAL REVIEW + 3D PROOF + FULL VIDEO = PENDING.
