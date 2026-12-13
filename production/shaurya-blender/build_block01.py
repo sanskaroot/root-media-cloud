@@ -1,3 +1,4 @@
+# BLOCK01-PRODUCTION: 10.000s / 300 frames / 1280x720 / 30fps / silent; word order locked to manifest.
 #!/usr/bin/env python3
 from pathlib import Path
 import json, html
