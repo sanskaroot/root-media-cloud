@@ -3019,3 +3019,9 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Final FFmpeg stage: order blocks 01–27; calculate each xfade offset from probed durations; mux the original narration once; apply only controlled audio finishing; verify output duration, 1920x1080/30fps, audio presence, no subtitle stream, no black/frozen frames, and SHA-256.
 - No assembly workflow may be dispatched until manifest/approval and cross-run artifact retrieval tests pass. No paid service, no public publishing, no fabricated human review.
 - **Status:** design registered; implementation and runtime evidence pending.
+
+
+### Shaurya Bhawan approval gate implementation — feature branch
+- 27-row Git manifest, exact-run/SHA approval workflow, durable render recording, and separate gated FFmpeg master workflow implemented on `feat/shaurya-manifest-assembly-gate-20261213`.
+- Manifest tests and fail-closed behavior added to dedicated CI. Runtime evidence remains pending; no block rendered/approved and no final master claimed.
+- Status: PARTIAL pending CI and Actions runtime verification.
