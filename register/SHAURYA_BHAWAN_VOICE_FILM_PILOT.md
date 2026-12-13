@@ -484,3 +484,24 @@ REGISTERED FIRST — cinematic motion upgrade scope committed before implementat
 - The historical 24-block reference was superseded by the registered 27-block shot list; do not silently revert the current production plan to 24.
 - No Whisper/transcription/subtitles, paid tools/services, credentials, destructive cleanup, or YouTube publication. No final film is claimed until a validated MP4 exists.
 - Status: **PARTIAL / BLOCKED pending runtime WOFF2 lint + block-01 smoke**.
+
+
+## VISUAL ACCEPTANCE FAILURE — RUNTIME ARTIFACT INSPECTED — 2026-12-13
+
+### VERIFIED VISUAL EVIDENCE
+- Run 49075550627; artifact 16660238418 was downloaded and inspected.
+- Its 27-block contact sheet shows near-identical dark blue gradients with only small Hindi lower-third labels and a tiny top-right index. The user's report that the film appears blank/text-only is correct.
+- Technical QC checked streams, dimensions, FPS, durations, audio mux/sync, subtitle absence and file integrity; it did not validate visible artwork or animation. The earlier “render success” statement is not creative acceptance.
+- Root cause in `motion-film/blocks/render_blocks.py`: `svg_for()` returns SVG fragments (`<g>`, `<circle>`, `<path>`), but `composition()` inserts them directly inside `<div class="stage">` without an enclosing SVG root. The fragments are parsed in the HTML namespace and are not painted; only CSS background and HTML labels remain visible.
+- Source HTML and generated contact sheet corroborate the failure. This MP4 is not visually acceptable and must not be published or marked complete.
+
+### REMEDIATION — REGISTERED BEFORE IMPLEMENTATION
+1. Wrap each SVG fragment in a correctly namespaced `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">` with explicit dimensions and preserveAspectRatio; keep it inside the animated stage.
+2. Add fail-closed checks for SVG root and expected geometry; reject representative renders whose extracted frames are near-uniform/blank or lack visual-content coverage.
+3. Render block-01 smoke and inspect its extracted frame before permitting all 27 blocks.
+4. After smoke acceptance, render all 27, regenerate contact sheet, inspect multiple samples per block and the assembled MP4, then rerun FFprobe/audio/QC.
+5. Record visual review separately; technical QC alone is never creative acceptance.
+
+### STATUS / BOUNDARIES
+- **BLOCKED / VISUAL FAIL** — prior MP4 exists and technical checks pass, but the 27-block artwork is invisible. No accepted final film.
+- Preserve original narration; free-first; no paid APIs/TTS/runners, subtitles, YouTube publishing or destructive cleanup. Continue register-first with one controlled remediation/re-render cycle.
