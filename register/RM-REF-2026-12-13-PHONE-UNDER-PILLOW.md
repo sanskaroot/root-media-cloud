@@ -87,3 +87,10 @@ Use the already-registered Sanskaroot Motion Engine constitution in register/SHA
 - Do not treat an HTML/GSAP animation page as a valid HyperFrames composition until the pinned CLI confirms it. If HyperFrames does not support this page format, use the already-registered engine's supported renderer path (browser capture/FFmpeg assembly) rather than guessing CLI syntax or claiming HyperFrames integration.
 - Acceptance: a short render must produce a playable MP4 with visibly changing frames and readable Hindi before full render; full render must then pass duration/profile/black-frame/freeze review and SHA-256. Visual comparison must target reference-level scene density, clarity, timing, contrast and transitions; no claim of exact clone or rights-infringing source-frame reuse.
 - Status: BLOCKED at renderer/lint integration. No review MP4, no QC, no SHA-256. User requires benchmark-level visual quality; technical success alone is not creative acceptance.
+
+
+## Diagnostic captured — HyperFrames lint failure — 2026-12-13
+- Run #49115148984 / commit `5ba2d0f08b1597ca344dcecca8070129d24f8c38`: environment, plan validator (24 scenes / 85.89s / 720x1280 / 30fps), GSAP install and HyperFrames CLI install all PASS. Lint now emitted its full JSON diagnostic; render/QC/upload skipped.
+- Exact finding 1: `invalid_inline_script_syntax` at `index.html:82:127`, parser reports `Unexpected token (48:126)`. Inspection points to the generated SVG foreignObject HTML string embedding a single-quoted font-family inside a single-quoted JavaScript string; correct quoting and run a JS syntax check before lint.
+- Exact finding 2: `font_family_without_font_face` at `index.html:13:6`; HyperFrames cannot package the OS-installed Noto Sans Devanagari font for cloud rendering. Add a renderer-resolvable font source (Google Fonts family or captured local WOFF2 with @font-face) and verify Hindi glyph shaping in rendered frames.
+- No MP4 exists. Do not skip these checks or suppress lint. Next: correct only these two reported issues, run lint, then render a short smoke preview before full render.
