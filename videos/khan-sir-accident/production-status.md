@@ -37,3 +37,13 @@
 - Latest observed run state: `queued`; no extraction artifact exists yet.
 - Workflow will download the exact registered release asset, verify byte size, probe metadata, extract two-second frames and scene-cut candidates, and upload a 3-day inspection artifact.
 - No render has started. The workflow run must succeed and the extracted frames must be inspected before a shot-by-shot storyboard can be certified.
+
+
+## VERIFIED EXECUTION UPDATE
+- GitHub Actions successfully downloaded the exact release asset (13,545,953 bytes).
+- SHA-256 verified against the release metadata:
+  `50903493460b95ca30ee2ca58c8ceed23df1e20800da5c7d69fb2e218f131b98`.
+- First extraction run failed because the runner image did not include `ffprobe`; this failure was confirmed from job logs.
+- Added installation of FFmpeg + ImageMagick in the workflow. Corrected workflow commit: `af5726ee63414e1352997a41e8f6b2483572e3b1`.
+- Retry run: https://github.com/sanskaroot/root-media-cloud/actions/runs/49151109964
+- Latest observed state at this update: `in_progress`, media-tool installation step active; frames/artifact not yet verified.
