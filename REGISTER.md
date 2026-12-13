@@ -2865,3 +2865,13 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - No modular workflow run has been dispatched. The new workflow exists only on the unmerged feature branch; GitHub does not expose it as a runnable workflow until it is present on the default branch. PR #130 remains unmerged and no merge is authorized. The connected GitHub actions do not expose a workflow-dispatch operation.
 - Do not merge PR #130 or modify `main` without separate explicit approval. Once the workflow is available for manual dispatch, execute exactly one run after checking active runs.
 - Runtime status: **PARTIAL / RUNTIME BLOCKED**. Code and workflow committed; no build/render/Blender/FFmpeg runtime pass claimed. Human visual/audio review remains pending.
+
+
+## Shaurya Bhawan modular production — user approval and execution gate (2026-12-13)
+- User explicitly approved the previously requested PR #130 merge gate and instructed us to start the permanent-constitution modular production path.
+- Approval covers merging PR #130 to expose the manual-only modular workflow and starting the production run; it does not authorize YouTube publishing, paid services, credentials, or destructive cleanup.
+- Before merge, verify PR head SHA, mergeability and required checks; merge only the inspected head. After merge, verify workflow visibility and active runs, then dispatch exactly one modular render only if the connected GitHub integration exposes workflow dispatch.
+- Do not use the legacy manual-only Whisper workflow for this film. Use only .github/workflows/shaurya-bhawan-modular-film.yml.
+- Runtime remains unverified until HyperFrames composition CLI, all 27 block renders/QCs, Blender benchmark, FFmpeg assembly, audio/video duration alignment and visual/audio review actually pass. No stage may be marked GREEN from static code alone.
+- If the GitHub integration cannot dispatch workflow_dispatch, do not fake a run or trigger a different workflow; report the precise limitation.
+- Detailed approval and gate record: register/SHAURYA_BHAWAN_VOICE_FILM_PILOT.md.
