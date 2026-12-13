@@ -25,7 +25,7 @@
 #s05{justify-content:center;padding-bottom:260px}
 #s09{justify-content:flex-start;padding-top:230px}
 #s17{justify-content:center;padding-bottom:250px}
-#vignette{position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(0deg,rgba(0,0,0,.72),transparent 32%,transparent 65%,rgba(0,0,0,.22))}
+#vignette{position:absolute;inset:0;z-index:2.5;pointer-events:none;background:linear-gradient(0deg,rgba(0,0,0,.72),transparent 32%,transparent 65%,rgba(0,0,0,.22))}
 #brand{position:absolute;z-index:5;top:72px;left:72px;color:#b9c4d0;font:700 22px "Rajdhani",sans-serif;letter-spacing:4px}
 #progress{position:absolute;z-index:5;left:0;bottom:0;height:8px;width:100%;background:rgba(255,255,255,.12)}
 #progress i{display:block;height:100%;width:0;background:#ffb547;transform-origin:left}
@@ -102,6 +102,11 @@
  tl.to(suv.position,{z:-2,duration:4,ease:"power1.inOut"},19);
  tl.to(camera.position,{x:5,y:12,z:23,duration:3,ease:"power2.inOut"},25.4);
  tl.to(truck.position,{x:-4.5,duration:2,ease:"power2.inOut"},35);
+ tl.to(truck.scale,{x:1.08,y:1.04,z:1.08,duration:.5,yoyo:true,repeat:1,ease:"power2.inOut"},42.05);
+ tl.to(camera.position,{x:2.8,y:8.5,z:15,duration:1.1,ease:"power3.inOut"},35.2);
+ tl.to(camera.position,{x:-2.5,y:5.5,z:13,duration:.8,ease:"power2.inOut"},38.2);
+ tl.to(camera.position,{x:0,y:8,z:12,duration:.65,ease:"power4.in"},41.55);
+ tl.to(camera.position,{x:0,y:5,z:20,duration:1.2,ease:"elastic.out(1,.5)"},42.15);
  tl.to(fogPlanes.map(x=>x.material),{opacity:.12,duration:3,stagger:.2,ease:"sine.inOut"},35);
  tl.to(suv.position,{x:-3,z:-18,duration:4,ease:"power2.in"},38.2);
  tl.to(camera.position,{x:-1,y:6,z:17,duration:2,ease:"power3.inOut"},41.4);
