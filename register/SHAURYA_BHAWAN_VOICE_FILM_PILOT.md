@@ -653,3 +653,12 @@ Implemented on `feat/shaurya-manifest-assembly-gate-20261213`:
 - **TEST EVIDENCE:** source and workflow commits present; Actions runtime / MP4 / FFprobe / visual review pending. Do not claim render success.
 - **SECURITY / EXECUTION BOUNDARY:** one block only; feature branch; no main merge; no Blocks 02–27; no full-film assembly; no parallel job fan-out; no paid runner/service/API; no public publishing.
 - **STATUS: IMPLEMENTED / RUNTIME BENCHMARK IN PROGRESS / 300-FRAME RENDER NOT YET STARTED / CREATIVE APPROVAL PENDING.**
+
+
+### Controlled single-block production trigger — registered before workflow change — 2026-12-13
+- After the 480p/24fps 20-frame benchmark passes and its projected 300-frame render is within the existing 45-minute gate, automatically dispatch ONLY Block 01 production through a dedicated, explicit marker-file push on this feature branch.
+- The workflow push filter will watch only the Blender source directory and the dedicated production marker; workflow-file edits alone will not launch another benchmark.
+- The production marker commit message must include `[BLOCK01-PRODUCTION]`; push event with this exact marker selects production mode. Ordinary source pushes remain benchmark-only.
+- The production job still performs its own 20-frame benchmark and 45-minute gate before 300 frames. No bypass of the benchmark gate.
+- If the measured projection exceeds 45 minutes or benchmark/QC fails, do not create the production marker; optimize and re-benchmark first.
+- This trigger is scoped to one block on the existing feature branch. No 27-block production, no merge, no main-branch trigger, no parallel job fan-out.
