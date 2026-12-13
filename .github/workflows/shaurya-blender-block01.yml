@@ -34,11 +34,11 @@ jobs:
           test -s "$FONT"
           cp "$FONT" motion-film/capture/assets/fonts/noto-sans-devanagari.ttf
           woff2_compress motion-film/capture/assets/fonts/noto-sans-devanagari.ttf
-          mkdir -p motion-film/blocks/compositions/assets
-          cp node_modules/gsap/dist/gsap.min.js blocks/compositions/assets/gsap.min.js
-          cp capture/assets/fonts/noto-sans-devanagari.woff2 blocks/compositions/assets/noto-sans-devanagari.woff2
           cd motion-film
           npm install --no-audit --no-fund
+          mkdir -p blocks/compositions/assets
+          cp node_modules/gsap/dist/gsap.min.js blocks/compositions/assets/gsap.min.js
+          cp capture/assets/fonts/noto-sans-devanagari.woff2 blocks/compositions/assets/noto-sans-devanagari.woff2
           npx hyperframes telemetry disable
           npx hyperframes --version
       - name: Build word-by-word Block 01
