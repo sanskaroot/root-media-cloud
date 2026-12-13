@@ -94,3 +94,36 @@ Use the already-registered Sanskaroot Motion Engine constitution in register/SHA
 - Exact finding 1: `invalid_inline_script_syntax` at `index.html:82:127`, parser reports `Unexpected token (48:126)`. Inspection points to the generated SVG foreignObject HTML string embedding a single-quoted font-family inside a single-quoted JavaScript string; correct quoting and run a JS syntax check before lint.
 - Exact finding 2: `font_family_without_font_face` at `index.html:13:6`; HyperFrames cannot package the OS-installed Noto Sans Devanagari font for cloud rendering. Add a renderer-resolvable font source (Google Fonts family or captured local WOFF2 with @font-face) and verify Hindi glyph shaping in rendered frames.
 - No MP4 exists. Do not skip these checks or suppress lint. Next: correct only these two reported issues, run lint, then render a short smoke preview before full render.
+
+
+## User visual-review feedback and next creative revision — 2026-12-13 (REGISTER FIRST)
+### Feedback accepted
+- User praised the improvement in the Hindi text and overall direction; preserve that progress rather than redesigning the film.
+- Correct the composition/framing: the upper visual must not be cropped or pushed against the top edge. Reposition and scale the hero visual within deliberate safe margins; preserve the intended visual rather than clipping it.
+- The 24-scene film must have meaningful motion inside every scene, not merely 24 mostly static compositions. Add purposeful camera/object/diagram movement, layered parallax, reveals and transitions, with pacing appropriate to each beat.
+- Use **Three.js and GSAP heavily and visibly**:
+  - Three.js: real 3D scene geometry/objects, camera movement, depth, lighting and parallax where they genuinely serve the shot.
+  - GSAP: scene timelines, coordinated object motion, camera/transform animation, kinetic typography, staggered reveals and transitions. Avoid token/nominal integration; both must be used in the rendered output and evidenced.
+  - Keep the pipeline deterministic and pinned; do not add paid services or a parallel renderer without approval.
+- Hindi typography: preserve the improved wording, size and pacing; introduce intentional multicolour word/phrase emphasis with a controlled palette and strong contrast. Do not make every glyph randomly colourful.
+- Remove the opaque text backing panel. Place text directly over the scene; use careful placement, shadow/stroke/gradient or a subtle local scrim only if required for legibility. No full-width text box by default.
+- Use real photographs and real video footage where they materially improve the explainer (e.g. real phone/device, bedroom/charging context, credible real-world illustrative footage), blended with original 2D/3D graphics. Do not postpone real assets indefinitely, but do not fabricate assets as documentary evidence.
+- Rights/editorial gate: use self-created, public-domain, Creative Commons or otherwise properly licensed footage/images, recording source and licence/attribution in the asset manifest. Do not download/reuse arbitrary copyrighted frames from the reference Short. If suitable rights-cleared media is unavailable, state the gap and use clearly illustrative original 3D/graphics rather than falsely presenting synthetic imagery as real footage.
+### Visual acceptance checklist for next render
+1. Top visual correctly framed, no accidental crop or top-edge crowding.
+2. All 24 scenes show purposeful internal motion; inspect representative frames and motion across full timeline.
+3. Three.js is used for genuine 3D shots and GSAP is used for orchestrated scene/timeline animation; record versions, scene IDs and evidence.
+4. Colour-emphasised Hindi typography is readable and directly composited over the scene without opaque caption panel.
+5. Real licensed imagery/video is used where it improves authenticity; asset provenance/licence is recorded.
+6. Compare pacing, composition clarity, density, contrast and polish against the supplied reference's visual grammar without copying protected material.
+7. Run technical QC and human visual review separately; no creative PASS based only on ffprobe/lint.
+### Current render evidence / honest status
+- Run #49115374769 succeeded on commit `8ee9c8ca22849be3373fc6480472f581de63f50d`.
+- Artifact `phone-under-pillow-motion-engine-review`, ID `16676442669`, contains MP4 and QC evidence; MP4 85.90s, 720x1280, 30fps, H.264, silent, 7,833,011 bytes; MP4 SHA-256 `837b60be679b06cb0c37edd8aa227f7b9e9184de6e99d84666ad9d2294251661`.
+- Technical QC PASS: duration/profile/codec/pixel format/silent output/file size/scene-change sampling/no-black-frame checks passed.
+- Visual review PARTIAL/NOT ACCEPTED: contact sheet review found poor hero framing/scale, excessive empty space and repetitive compositions. The user praised text clarity/pacing but requested coloured text and removal of opaque backing panel.
+- Freeze detector emitted events on intentional holds/static portions; those are review-only and are not treated as an automatic failure. Human motion review remains required.
+- Current implementation did not use Three.js or Blender; GSAP is present. Do not claim Three.js integration until implemented and visible in rendered shots.
+- Current artifact is a review render, not final delivery. No narration/audio has been added.
+### Required sequence
+Register this feedback first → implement visual correction and genuine Three.js + GSAP motion → add rights-cleared real assets with provenance → render → inspect contact sheet and full video → technical + visual QC → commit/report.
