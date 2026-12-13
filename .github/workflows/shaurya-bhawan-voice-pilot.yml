@@ -1,0 +1,177 @@
+name: Shaurya Bhawan — Cinematic 2D Motion Film
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shaurya-bhawan-cinematic-motion-film
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout registered production branch
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Setup Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - name: Install free cloud-render dependencies
+        run: |
+          set -euo pipefail
+          mkdir -p output
+          sudo apt-get update
+          sudo apt-get install --yes ffmpeg fonts-noto-core fonts-ibm-plex fonts-dejavu-core
+          fc-cache -f
+          mkdir -p motion-film/capture/assets/fonts
+          set -euo pipefail
+          mkdir -p motion-film/capture/assets/fonts output
+          SANS_FONT="$(fc-match -f '%{file}' 'Noto Sans Devanagari:style=Regular')"
+          SERIF_FONT="$(fc-match -f '%{file}' 'Noto Serif Devanagari:style=Regular')"
+          test -s "$SANS_FONT"
+          test -s "$SERIF_FONT"
+          cp "$SANS_FONT" motion-film/capture/assets/fonts/noto-sans-devanagari.ttf
+          cp "$SERIF_FONT" motion-film/capture/assets/fonts/noto-serif-devanagari.ttf
+          test -s motion-film/capture/assets/fonts/noto-sans-devanagari.ttf
+          test -s motion-film/capture/assets/fonts/noto-serif-devanagari.ttf
+          fc-list | grep -Ei 'Noto Serif Devanagari|Noto Sans Devanagari' > output/font-list.txt
+          ls -lh motion-film/capture/assets/fonts/
+          node --version
+          npm --version
+          ffmpeg -version | head -n 2
+          ffprobe -version | head -n 1
+          fc-list | grep -Ei 'Noto Serif Devanagari|Noto Sans Devanagari|IBM Plex Mono' > output/font-list.txt || true
+      - name: Download and verify original narration
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p output motion-film/assets
+          curl --fail --location --retry 3 --retry-delay 2 \
+            'https://github.com/sanskaroot/root-media-cloud/releases/download/Shaurya/shaurya.audio.mp3' \
+            --output output/source-original.mp3
+          test "$(stat -c %s output/source-original.mp3)" -eq 6494385
+          echo '384ffb1ff5a24b1ae629c9abd18da1c7e188ecb8028b51fdfd806ac4dd4d5469  output/source-original.mp3' | sha256sum --check -
+          ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,sample_rate,channels -of json output/source-original.mp3 > output/source-probe.json
+          cat output/source-probe.json
+      - name: Process a separate voice copy
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Conservative speech chain; original release asset is never modified.
+          ffmpeg -hide_banner -y -i output/source-original.mp3 -vn \
+            -af "highpass=f=70,lowpass=f=15000,acompressor=threshold=-18dB:ratio=2:attack=15:release=120:makeup=1,loudnorm=I=-16:TP=-1.5:LRA=8" \
+            -ar 48000 -ac 2 -c:a pcm_s16le motion-film/assets/narration.wav
+          sha256sum output/source-original.mp3 motion-film/assets/narration.wav > output/audio-sha256.txt
+          ffmpeg -hide_banner -i motion-film/assets/narration.wav -af ebur128=framelog=verbose -f null - 2> output/audio-loudness.log
+          ffmpeg -hide_banner -i motion-film/assets/narration.wav -af volumedetect -f null - 2> output/audio-peak.log
+          ffprobe -v error -show_entries format=duration:stream=codec_name,sample_rate,channels -of json motion-film/assets/narration.wav > output/processed-audio-probe.json
+      - name: Install pinned GSAP and HyperFrames CLI
+        working-directory: motion-film
+        run: |
+          set -euo pipefail
+          npm install --no-audit --no-fund
+          npx hyperframes telemetry disable
+      - name: Transcribe Hindi narration locally with Whisper (bounded CPU profile)
+        working-directory: motion-film
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          echo "Whisper transcription started: $(date -u +%FT%TZ)"
+          /usr/bin/time -v npx hyperframes transcribe assets/narration.wav --model base --language hi 2>&1 | tee ../output/transcription.log
+          find . -maxdepth 3 -type f \( -iname '*transcript*.json' -o -iname '*narration*.json' -o -iname '*.srt' -o -iname '*.vtt' \) -not -path './node_modules/*' -print > ../output/transcript-files.txt
+          mkdir -p ../output/transcripts
+          while IFS= read -r f; do [ -n "$f" ] && cp --parents "$f" ../output/transcripts/; done < ../output/transcript-files.txt
+          echo "Whisper transcription finished: $(date -u +%FT%TZ)"
+      - name: Build narration-timed 2D motion composition
+        working-directory: motion-film
+        run: |
+          set -euo pipefail
+          python3 build.py | tee ../output/storyboard-build.log
+          cp storyboard.json ../output/storyboard.json
+          cp index.html ../output/index.html
+          npx hyperframes info | tee ../output/hyperframes-info.txt
+          npx hyperframes doctor 2>&1 | tee ../output/hyperframes-doctor.txt
+      - name: HyperFrames lint, validation and visual inspection
+        working-directory: motion-film
+        run: |
+          set -euo pipefail
+          npx hyperframes lint 2>&1 | tee ../output/hyperframes-lint.log
+          npx hyperframes validate 2>&1 | tee ../output/hyperframes-validate.log
+          npx hyperframes inspect --samples 15 --json 2>&1 | tee ../output/hyperframes-inspect.json
+      - name: Render 1080p cinematic motion film
+        working-directory: motion-film
+        run: |
+          set -euo pipefail
+          /usr/bin/time -v npx hyperframes render --output ../output/shaurya-bhawan-motion-film.mp4 --fps 30 --quality high --workers 1 2> ../output/render-resource.log
+      - name: Technical, motion and audio QC
+        shell: bash
+        run: |
+          set -euo pipefail
+          VIDEO=output/shaurya-bhawan-motion-film.mp4
+          ffprobe -v error -show_entries format=duration,size:stream=index,codec_type,codec_name,width,height,avg_frame_rate,sample_rate,channels,start_time,duration -of json "$VIDEO" > output/final-probe.json
+          ffmpeg -hide_banner -i "$VIDEO" -vf "blackdetect=d=0.1:pix_th=0.10" -an -f null - 2> output/blackdetect.log
+          ffmpeg -hide_banner -i "$VIDEO" -vf "freezedetect=n=-50dB:d=2" -an -f null - 2> output/freezedetect.log
+          sha256sum "$VIDEO" | awk '{print $1}' > output/video-sha256.txt
+          python3 - <<'PY'
+          import json,re
+          from pathlib import Path
+          p=json.loads(Path("output/final-probe.json").read_text())
+          streams=p.get("streams",[])
+          v=next((x for x in streams if x.get("codec_type")=="video"),None)
+          a=next((x for x in streams if x.get("codec_type")=="audio"),None)
+          fmt=p.get("format",{})
+          d=float(fmt.get("duration",0))
+          source=json.loads(Path("output/source-probe.json").read_text())
+          sd=float(source.get("format",{}).get("duration",0))
+          black=Path("output/blackdetect.log").read_text(errors="replace")
+          frozen=Path("output/freezedetect.log").read_text(errors="replace")
+          sha=Path("output/video-sha256.txt").read_text().strip()
+          storyboard=json.loads(Path("output/storyboard.json").read_text())
+          html=Path("output/index.html").read_text(errors="replace")
+          checks={
+            "video_stream":v is not None,
+            "audio_stream":a is not None,
+            "h264":bool(v and v.get("codec_name")=="h264"),
+            "aac":bool(a and a.get("codec_name")=="aac"),
+            "1920x1080":bool(v and v.get("width")==1920 and v.get("height")==1080),
+            "30fps":bool(v and v.get("avg_frame_rate")=="30/1"),
+            "audio_48khz_stereo":bool(a and a.get("sample_rate")=="48000" and a.get("channels")==2),
+            "narration_duration_within_1_5s":abs(d-sd)<=1.5,
+            "av_start_sync_within_100ms":bool(v and a and abs(float(v.get("start_time",0))-float(a.get("start_time",0)))<=0.1),
+            "no_blackdetect_events":not re.search(r"black_(?:start|end):",black),
+            "no_freeze_events":not re.search(r"freeze_(?:start|end):",frozen),
+            "sha256_valid":bool(re.fullmatch(r"[0-9a-f]{64}",sha)),
+            "at_least_6_narration_timed_scenes":len(storyboard.get("scene_beats",[]))>=6,
+            "word_timed_caption_groups":storyboard.get("caption_groups",0)>=10,
+            "gsap_motion_and_transitions_present":"window.__timelines" in html and "clipPath" in html and html.count("tl.")>=40
+          }
+          report={"result":"PASS" if all(checks.values()) else "FAIL","checks":checks,
+            "source_duration_seconds":sd,"output_duration_seconds":d,"video":v,"audio":a,
+            "scene_count":len(storyboard.get("scene_beats",[])),"caption_groups":storyboard.get("caption_groups",0),
+            "output_size_bytes":Path("output/shaurya-bhawan-motion-film.mp4").stat().st_size,
+            "video_sha256":sha,"human_visual_and_audio_review":"PENDING"}
+          Path("output/qc-report.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n")
+          print(json.dumps(report,indent=2,ensure_ascii=False))
+          if not all(checks.values()): raise SystemExit("Media QC failed")
+          PY
+      - name: Upload film and production evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: shaurya-bhawan-cinematic-motion-film
+          path: |
+            output/
+            motion-film/DESIGN.md
+            motion-film/build.py
+            motion-film/package.json
+            motion-film/index.html
+            motion-film/storyboard.json
+            motion-film/assets/narration.wav
+            motion-film/capture/assets/fonts/
+          if-no-files-found: warn
+          retention-days: 7

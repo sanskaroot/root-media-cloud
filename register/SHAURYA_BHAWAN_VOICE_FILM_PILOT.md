@@ -1,0 +1,363 @@
+# Shaurya Bhawan narrated video pilot
+
+## Register-first brief — 2026-12-12
+
+### User intent
+Produce a short narrated Hindi Shaurya Bhawan pilot using the user's recorded voice. Follow the proven Black Bear and Elephant Uncle Cloud Runner process: GitHub Actions downloads the original audio from its GitHub Release, verifies it, processes a separate copy, renders original scenes, performs QC, and publishes a temporary workflow artifact. Chat remains text-only.
+
+### Source audio
+- Release: `https://github.com/sanskaroot/root-media-cloud/releases/tag/Shaurya`
+- Asset: `shaurya.audio.mp3`
+- Download URL: `https://github.com/sanskaroot/root-media-cloud/releases/download/Shaurya/shaurya.audio.mp3`
+- Size: 6,494,385 bytes
+- SHA-256: `384ffb1ff5a24b1ae629c9abd18da1c7e188ecb8028b51fdfd806ac4dd4d5469`
+- Original is immutable for this workflow. Never replace/delete it.
+
+### Proven workflow precedent
+- PR #7 merged at `9c342057a762283eb0aa2c32e5edd45dec9b4e68`.
+- Source recording: `Voice.261204_210908.m4a`, 12m32s.
+- Renderer: `scripts/render_black_bear_story.py` (8 original vector scenes; 1280x720, 24fps; FFmpeg/FFprobe; output and QC artifact).
+- Reuse the cloud-download, checksum, probe, render, mux, QC and artifact pattern. Do not reuse bear/elephant narration, scene descriptions or fixed time anchors.
+
+### Scope and execution
+1. Cloud runner downloads the exact Release asset and checks byte size + SHA-256.
+2. Probe source codec, duration, channels, sample rate, peak/loudness and silence boundaries.
+3. Create a new processed audio copy only. Apply conservative silence trim, level normalization and gentle cleanup only when measurable and non-destructive; preserve all spoken content. No voice cloning/replacement or paid TTS.
+4. Use a Shaurya-specific scene plan with original vector artwork and timing derived from the actual narration. No invented factual details; unsupported claims omitted.
+5. Render 1280x720 H.264 with AAC narration, align video to narration, run FFprobe/black-frame/freeze/audio/sync checks.
+6. Upload MP4, processed audio, scene assets, timeline and QC report as a short-retention GitHub Actions artifact.
+
+### Acceptance / evidence
+- Exact input asset size and SHA verified.
+- Original release asset unchanged; processed copy has separate hash.
+- Audio duration and before/after loudness/silence metrics recorded.
+- MP4 codec, dimensions, frame rate, audio stream and duration verified.
+- A/V sync, black/freeze frames and audio QC recorded.
+- Artifact ID, size, digest and expiry recorded; download/inspection required before acceptance.
+
+### Security and boundaries
+- Feature branch only; no main writes or merge.
+- Public repository: no secrets or private credentials.
+- Free-first; no paid APIs/services, TTS, deployment, public publishing or release creation.
+- Least-privilege workflow permissions; short artifact retention.
+- Keep original voice asset intact.
+
+### Status
+REGISTERED. Implementation, Actions run and artifact inspection pending.
+
+
+## Implementation snapshot — 2026-12-12
+
+- Master register and this detailed register were committed before implementation.
+- Added `.github/workflows/shaurya-bhawan-voice-pilot.yml`: Cloud Runner downloads the exact `Shaurya/shaurya.audio.mp3` Release asset, checks size (6,494,385 bytes) and SHA-256, probes the source, processes a separate WAV copy using conservative high-pass/low-pass and EBU loudness normalization, renders original scenes, muxes narration, runs FFprobe/black/freeze QC, and uploads an artifact with seven-day retention.
+- Added `scripts/render_shaurya_bhawan_pilot.py`: eight original symbolic vector scenes, duration-derived timing, 1280x720/24fps H.264, AAC narration. No bear/elephant copy or fixed anchors; no unverified Shaurya Bhawan facts are asserted.
+- Commits: master register `e273d4dd1df264514ee2b911546b2d77e1b000c1`; detailed register `50b0e20e5bc6a2ac273c542487c0f180710982e6`; workflow `5827e382a7acf28c921760dfaec2a1f96bf9a82b`; renderer `a14850310750be98ba7a2d0c65a2ad17b762b262`.
+- Original Release asset is read-only to this workflow; processing writes a separate file. No silence is removed, no voice cloning/replacement, no TTS.
+- Hosted run and media inspection are pending. No result is claimed for download, audio quality, render, QC or artifact until Actions executes.
+- Security: least-privilege `contents: read`, no secrets, paid services, deployment, public publishing or main-branch mutation.
+- Status: PARTIAL — implementation present on feature branch; execution and human review pending.
+
+
+## Cinematic motion-film upgrade — register-first (2026-12-12)
+### Authorization and creative target
+User expressly authorized production and approved the previous PR's merge gate for this video. The creative brief is now a premium, original Hindi 2D motion-graphics documentary for YouTube, using the user's real narration. The reference is https://youtube.com/shorts/_Xya4TrLAwk (Professor Of How, “😍Finally! New Indian Army Headquarters (3D) by Professor of How”, 83 seconds). Use its pacing/storytelling principles only; do not reproduce its protected footage, graphics, script or audio.
+
+### Required visual language
+- No static-image slideshow. Motion must be visible throughout: animated camera travel, parallax depth, moving map routes and location markers, layered/isometric building construction/reveal, wing/central circular structure callouts, kinetic Hindi typography, counters, animated timeline, transitions and speech-synchronized emphasis.
+- Target meaningful visual beat/composition change every 2–4 seconds, while allowing longer holds for important narration.
+- Story structure: curiosity-led opening; India-to-Delhi-to-Delhi Cantonment geographic reveal; old South Block / dispersed offices context; Shaurya Bhawan reveal; 40-acre / eight-storey / approx. 5,500 personnel fact beats; East/West wings and central Ashoka-Chakra-inspired circular structure; smart/green features; unified directorates; strong patriotic close.
+- 16:9 landscape, target 1920x1080 at 30fps; 1280x720 fallback only when runner capacity requires it. Hindi-first, clean Devanagari type, restrained premium documentary palette, precise typography and cinematic sound accents.
+- Optional Blender 3D only for a small establishing shot if it materially adds value and can render on the free GitHub runner. Core film remains 2D.
+
+### Fact-check and editorial guardrails
+Verified by current ADGPI/Indian Army announcement and reporting: dedicated 1 Dec 2026 by COAS General Dhiraj Seth; Delhi Cantonment near Manekshaw Centre; 40 acres; eight storeys; approx. 5,500 personnel; interconnected East/West wings around a central circular structure inspired by Ashoka Chakra; GRIHA-compliant smart/green systems; multiple directorates under one roof; South Block legacy; foundation stone laid Feb 2020 as Thal Sena Bhawan. Use primary announcement wording for green features. Exclude unverified reference claims (₹800 crore, 100-year life, earthquake-resistance, precise museum/hutment/WWII claims) unless primary-source corroboration is added. No invented architectural reconstruction presented as an exact building depiction; label stylized/isometric illustration as conceptual.
+
+### Toolchain plan (actual usage must be logged)
+- Reuse cloud download + SHA-256 + FFprobe + artifact pattern proven by Black Bear/Elephant Uncle workflow.
+- Reuse FFmpeg/FFprobe, Python orchestration, SVG/vector scene layers, Noto Devanagari, and GitHub Actions.
+- Inspect and use existing HyperFrames/GSAP registered motion tooling if available and compatible; consider Blender headless only for a specific 3D shot. No paid APIs, paid TTS, paid cloud, laptop render, or external services.
+- Preserve source MP3 byte-for-byte; edit a separate copy only. No voice cloning or replacement. Music/SFX must be original, generated from free tools or appropriately licensed.
+- Chat is text-only; never place image/video previews in chat. Store outputs and test assets in GitHub Actions artifacts.
+
+### Required production gates
+1. Replace the eight-still slow-zoom placeholder with an actual motion scene system.
+2. Produce isolated motion tests: map journey, building reveal, kinetic typography/counters, parallax/transition sequence, audio sync.
+3. Build a narration-aligned storyboard/timeline from source transcript/audio; do not assume eight equal-duration scenes.
+4. Full cloud render, then FFprobe and black/freeze/audio/peak/loudness/A-V sync QC and SHA.
+5. Download and inspect the artifact's MP4 and evidence; record exact run/artifact/hash.
+6. Technical checks do not substitute for human visual/listening review. No public upload/publish without a separate explicit instruction.
+
+### Current implementation assessment
+The existing scripts/render_shaurya_bhawan_pilot.py creates eight largely static vector scenes with only a very slow zoom. This does not meet the newly clarified motion-film requirement. It remains a placeholder and must be upgraded before PR #130 is merged. The workflow's current 24fps/720p/45-minute configuration is also provisional; target 30fps and 1080p if free hosted-runner limits permit.
+
+### Status
+REGISTERED FIRST — cinematic motion upgrade scope committed before implementation. Production remains PARTIAL until actual motion render, QC, artifact inspection and human review are evidenced.
+
+
+## Implementation and first cloud test evidence — 2026-12-12
+### Implemented
+- Added motion-film/DESIGN.md (dark premium editorial identity: midnight ink, ivory, antique gold, vermilion accent; Devanagari serif + mono data labels).
+- Added motion-film/package.json (GSAP 3.14.2; HyperFrames CLI).
+- Added motion-film/build.py: reads local Whisper transcript timestamps, derives narrative beat anchors from spoken Hindi keywords, builds animated scenes and timed caption groups, writes storyboard.json and index.html.
+- Upgraded .github/workflows/shaurya-bhawan-voice-pilot.yml to use Node 22, FFmpeg/FFprobe, separate audio processing, HyperFrames/GSAP, local Whisper Hindi transcription, lint/validate/inspect, 1080p/30fps high-quality render, technical QC and 7-day artifact.
+- Visual system: original vector map journey, Delhi Cantonment locator, South Block timeline, conceptual isometric building with East/West wings and central circular/Ashoka-Chakra motif, 40-acre/8-storey/approx. 5,500-person counters, green-building callouts, directorate network, and patriotic close. Scene transitions and finite scene-specific ambient motion; no still-image slideshow.
+- Blender intentionally not used in this first design: the required story is better served by a 2D conceptual/isometric illustration and the runner stays free/fast.
+
+### Hosted evidence
+- Run 49007867649 — FAILED before transcription/render. Source Release asset downloaded successfully; expected size and SHA-256 matched. FFprobe source duration 268.458667 seconds, AAC, 48kHz, stereo. Separate processed WAV was created successfully.
+- Failure cause: HyperFrames info was invoked before the dynamic index.html existed; CLI correctly reported no composition. This was a workflow ordering issue, not an audio, checksum, or rendering failure.
+- Diagnostic artifact 16630724262: 52,825,213 bytes; archive SHA-256 6c94925bf9edbf8235a41f639de613ba12e920a9e065af4c4b5e58e0cb212280. Contains source and processed audio/evidence only; no video was rendered.
+- Remediation moved CLI metadata/doctor checks after composition build, disabled telemetry, preserved transcript outputs, and removed setup-node cache dependency on a missing lockfile.
+- Retry run 49008007404 queued/pending at the time of this update. No successful render/QC/artifact claim yet.
+
+### Security and status
+- Original Release MP3 remains unchanged; processing only writes a separate WAV.
+- No secrets, paid services, TTS, publishing, deployment, destructive action or main-branch write.
+- **STATUS: PARTIAL — implementation present; hosted retry, full render, QC and artifact inspection pending.**
+
+
+- **LATEST RUN UPDATE (2026-12-12):** Run 49008007404 has passed dependency installation, original Release download/hash verification, and separate audio processing; currently in local Hindi Whisper transcription. Run 49008129473 is queued with the subsequent output-directory setup correction. No MP4 render or final QC is claimed yet.
+
+
+## Failure diagnosis and remediation registration — 2026-12-13
+
+### Verified failure evidence
+- Run 49011576147 (SHA `db790da9665fc53c69320d9be799c1945dce3c74`): original asset download + SHA verification PASS; processed audio PASS; Whisper small Hindi transcription PASS (486 words / 268.4s); storyboard build PASS (8 scenes / 97 caption groups); HyperFrames lint/validate FAIL before render. Validation reports 404 for both local Devanagari font files. Lint also reports one final core-ring tween extending beyond composition duration and several overlapping caption tweens.
+- Run 49011633839 (SHA `536c1b1b87349f111ba6302dcc9898be65532dc5`): fails in dependency/font setup before audio steps. Exact error: `No Devanagari WOFF2 found for noto-sans-devanagari`.
+- Root cause confirmed from workflow source: Python regex patterns are double-escaped inside raw strings (`r"@font-face\\s*\\{..."` and `r"url\\(..."`), so they search for literal backslashes rather than CSS whitespace/braces/parentheses. No font files are written; next validation reports 404.
+- This is a deterministic workflow code defect, not a GitHub runner stall or Whisper timeout. Whisper completed successfully in the earlier run in about 12 minutes.
+
+### Registered corrective work (before implementation)
+1. Correct CSS parsing regex to `r"@font-face\s*\{(.*?)\}"` and URL extraction to `r"url\((https://[^)]+)\)"`; add fail-closed assertions that both WOFF2 files exist and exceed a sane minimum size.
+2. Keep font downloads before composition validation; verify both local assets are present in the artifact.
+3. Address HyperFrames validation's 404 font errors and the end-of-composition core-ring tween boundary. Resolve caption overlap warnings only where they are true collisions; don't weaken validation or suppress errors.
+4. Re-run the full free hosted pipeline and require actual MP4, FFprobe QC, SHA-256, and artifact inspection before claiming completion.
+
+### Security / execution boundary
+- Feature branch only; least-privilege `contents: read`; no secrets, paid APIs, paid runners, TTS, deployment, merge, or public publishing.
+- Original Release MP3 remains immutable; all processing stays on separate copies.
+- Status remains PARTIAL / BLOCKED at render gate until a verified MP4 exists.
+
+
+### Follow-up setup-script defect — 2026-12-13
+- Retest run 49013828568 confirmed the CSS regex correction was reached, but the job failed with Python `SyntaxError: invalid syntax`.
+- Exact cause: shell `test -s` / `ls` assertions were inserted before the heredoc terminator and therefore parsed as Python source.
+- Corrective plan registered before the next code change: move shell assertions below the closing `PY` delimiter, keep only Python statements inside the heredoc, and validate the workflow block structure before rerunning.
+- Status remains PARTIAL / BLOCKED; no MP4 exists.
+
+
+### Third font acquisition failure — 2026-12-13
+- Run 49013949506 failed after the heredoc syntax was corrected. Exact log: `No Devanagari WOFF2 found for noto-sans-devanagari`.
+- CSS parsing is now syntactically valid, but Google Fonts' returned CSS does not match the script's expected Devanagari unicode-range block. The external CSS selection remains brittle.
+- Corrective plan registered before implementation: remove Google Fonts CSS scraping; use the Noto Devanagari font files installed by Ubuntu's `fonts-noto-core` package, resolve their exact paths with `fc-match`, copy them into the composition asset directory, and reference local TTF files with the correct CSS format. Fail closed if either resolved font is absent or not a real file.
+- Do not weaken HyperFrames font validation. Verify the local files exist before composition validation.
+- Status PARTIAL / BLOCKED; no MP4 produced.
+
+
+### Local Noto font remediation implemented — 2026-12-13
+- Removed Google Fonts CSS scraping and its fragile unicode-range parsing.
+- Workflow now resolves installed Noto Sans Devanagari and Noto Serif Devanagari TTF paths with `fc-match`, checks both files, copies them into the composition asset directory, and records installed font evidence.
+- Composition CSS now references the local TTF files with `format("truetype")`.
+- Commits: workflow `e593d99d15fb4bda526492ea9b5a5b088129f59d`; composition `839d05de231e04e5c475271957dbd600f3a10ece`.
+- Next acceptance gate: confirm both fonts resolve correctly on the runner, then audio/transcription, HyperFrames validation, full render, QC, artifact download/inspection.
+- Status PARTIAL; no MP4 claimed.
+
+
+### Whisper stall investigation — 2026-12-13
+- User reported the production appeared frozen at 7/13. Rechecked Actions run 49057936119 (HEAD `839d05de231e04e5c475271957dbd600f3a10ece`): job started 02:44:53 UTC; last run update 03:06:49 UTC; at the latest check it remained in step 8, “Transcribe Hindi narration locally with Whisper”, with composition, validation, render, QC and upload all pending. No artifact existed.
+- The step had shown no state transition for more than 20 minutes. GitHub's job-log download returned BlobNotFound, so no live Whisper progress output was available. This is evidence of a stalled/opaque transcription stage, not evidence that rendering is progressing.
+- Earlier run 49011576147 completed Hindi Whisper successfully (486 words / 268.4 seconds), so the narration/model path is known to work, but current run's elapsed time is abnormal and must not be reported as 54% real progress.
+- Registered remediation before code changes: switch transcription from `small` to the lighter `base` model for this CPU-only hosted runner; add a bounded step timeout and explicit timing/log markers; preserve Hindi language selection and fail closed on transcription failure. Do not skip transcription or validation, and do not claim an MP4 until artifact and QC are verified.
+- Current status: PARTIAL / BLOCKED at transcription; no MP4, no render, no QC, no final artifact.
+
+
+### Scene-direction and visual-composition redesign — registered before implementation — 2026-12-13
+
+**Reason / verified evidence**
+- Latest run 49061123223 (HEAD `16f807ef797190da1d022420efe67a751e92aeba`) completed audio download/hash, separate audio processing, Whisper Hindi transcription, and narration-timed composition build. HyperFrames validation then failed; render and final QC were skipped. No final MP4 exists.
+- Inspection returned 35 errors, 27 warnings, 40 info items (102 total; report truncated). Errors include `text_occluded` and `content_overlap`; the current generated HTML has 1,111 lines and repeated scene content/layer lifetimes. A handful of quick CSS offsets is not an adequate creative fix.
+- User clarified the acceptance target: world-class, deliberately art-directed, second-by-second / scene-by-scene storytelling, with strong composition and readable Hindi typography. Treat visual direction as the primary production work, not as cleanup after validation.
+
+**Design gate — before code changes**
+1. Replace the current keyword/fallback-only 10-beat approach with a complete narration-timed director's treatment spanning the full 268.459s source. Preserve verified speech timing; create purposeful sequences, not evenly spaced title cards.
+2. Build a shot/scene plan with explicit in/out, story purpose, visual metaphor/subject, camera path, foreground/midground/background, transition, on-screen copy, caption-safe zone, and audio/narration cue. Target 12–16 coherent sequences with purposeful internal motion beats; do not invent narration or facts.
+3. Establish one consistent art direction: premium documentary/editorial, restrained midnight/ivory/antique-gold palette with a measured vermilion accent; cinematic depth, map/cartographic detail, architectural linework, parallax, light sweeps, dimensional counters, and a strong final resolve. Avoid generic card grids, repeated hero panels, emoji-like icons, and excessive decorative labels.
+4. Define typography system: Noto Sans/Serif Devanagari with explicit scale/weight/line-height; Hindi headline, supporting line, data label and captions have separate roles. Keep caption track in a dedicated bottom safe band with opaque/gradient backing; never allow captions to collide with scene titles, data or edge-safe margins. Enforce max line length and line count.
+5. Use scene-local DOM/layer roots with explicit scene start/end and z-index contracts. Scene content must not exist as visible elements for the entire composition. Only intended transitions may overlap; avoid false-positive occlusion by removing accidental hidden text, not by globally suppressing validation. Decorative layers may be marked as non-content only when genuinely decorative.
+6. Split coherent scene compositions into maintainable files/components; reduce monolithic 1,111-line HTML. Generate a machine-readable shot list/storyboard with timestamps and layout metadata, plus validation summary.
+7. Add preflight assertions for non-overlapping text safe-zones, scene boundaries, caption/title separation, minimum readable dwell, and all scene lifetimes within 268.459s. Run HyperFrames current `check` workflow where supported; retain fail-closed visual inspection.
+8. Render low-cost contact-sheet/frame-sample diagnostics first, inspect them, then full 1080p/30fps render. Only after that run FFprobe, black/freeze, audio/loudness, A/V sync, duration and SHA QC. Upload MP4 plus storyboard, logs, and QC evidence.
+
+**Scene arc to art-direct (final timings must come from narration)**
+- Opening thesis / visual hook; India-to-Delhi cartographic journey; South Block legacy; Delhi Cantonment location reveal; Shaurya Bhawan title/reveal; conceptual East/West wing and Ashoka-Chakra-inspired core; scale (40 acres / 8 storeys / approx. 5,500 personnel); integrated directorates; green/smart-building features; operational unity; closing tribute / Jai Hind.
+- Facts remain limited to verified official claims already listed in the fact-check section. Any stylized building is explicitly conceptual, not an exact architectural reconstruction.
+
+**Acceptance**
+- Scene-by-scene shot list covers the entire narration with no unexplained gaps/overlaps.
+- No unintended `text_occluded` / `content_overlap` errors; caption safe-zone is consistent and readable.
+- Each scene has meaningful motion and visual progression; not a static slideshow or merely slow zoom.
+- Contact-sheet/frame samples visually reviewed before full render.
+- Full MP4, technical QC, SHA-256 and artifact independently inspected before status can be GREEN.
+
+**Execution boundary**
+- Feature branch only; preserve original MP3; free GitHub-hosted runner; no paid APIs/TTS, secrets, deployment, YouTube publishing, or PR merge. Chat remains text-only. Existing user approval for this film covers production work but not PR #130 merge or public publishing.
+- Status: PARTIAL / BLOCKED at visual validation. No final MP4 or completed visual acceptance claimed.
+
+
+### Director-led composition implementation — 2026-12-13
+- Updated `motion-film/build.py` so every scene has narration-derived `data-start` / `data-duration` and an explicit scene exit at the next scene boundary. This addresses the prior failure mode where old scene layers remained alive and obscured later scene text.
+- Each spoken caption now carries its own start/duration metadata. Caption styling uses a dedicated bottom safe band with a constrained two-line height; the visual stage has been lifted to create separation from the subtitle/footer zones.
+- Generated `storyboard.json` now includes a director's shot plan per scene: in/out, purpose, camera direction, back-to-front layer order, headline/supporting copy, caption-safe-zone, transition out, and timed micro-beats.
+- Updated design guide with sequence-specific visual language and the rule to fix actual collisions rather than suppress HyperFrames diagnostics.
+- Implementation commits: scene/caption lifetimes `be61daf0298649d9799d27a4a7597019477c15ca`; director shot-plan/caption zone `437230cbdc1932029a9ae51834f09dc0afb4c761`; design guide `c1386881604e8f42dac2380114f8d7dd2ed110bd`; storyboard placement correction `17f7e6e052c95d823d84553e5440523773c5017c`.
+- Runtime verification run `49062704120` was triggered by the latest builder commit and was PENDING at the time of this register update. Do not claim Python build, HyperFrames validation, render or QC pass until job logs confirm them.
+- Status: implementation committed on feature branch; runtime validation pending. No PR merge or public publishing.
+
+
+## Permanent modular production constitution — Shaurya Bhawan and all future films (registered 2026-12-13)
+
+### User directive translated into production rules
+- User reviewed Run #20 and approved its overall direction but identified it as too slide/presentation-like: separate panels with limited movement are not sufficient. Future work must prioritize authored motion pictures and cinematic scene action rather than slideshow cards.
+- Remove auto-generated spoken subtitles/captions by default. They were not sufficiently synchronized to speech and added processing time. No Whisper/transcription step is required solely to create subtitles. Preserve the original narration as one continuous master audio track. Designed headlines, factual labels and short editorial text remain permitted when compositionally necessary.
+- Divide narration into independent nominal 10-second blocks. For current source duration 268.458667 seconds, planning baseline is 26 × 10-second blocks plus a final ~8.458667-second block; actual durations must be probed and calculated. Each block gets its own visual script/shot brief, assets, renderer choice, render file, QC and review.
+- Each block's shot brief defines spoken idea being illustrated, visual subject/action, camera/shot scale, composition, foreground/midground/background, material/light treatment, motion progression, transition out, engine choice and factual source. This is a visual script, not a subtitle transcript.
+
+### Per-shot engine choice
+- Blender is selected for actual 3D geometry, architectural/object assembly, orbit/fly-through camera, depth, physically motivated lighting or volumetric scenes where it visibly improves the shot. Use background/headless render and benchmark a representative 10-second shot at target settings before broad adoption.
+- HyperFrames + GSAP is selected for vector/2D/2.5D scenes, maps, routes, kinetic typography, diagrams, timelines, data callouts, layered parallax and deterministic motion. Each composition uses finite seek-safe timelines; verify snapshots at beginning, middle and end.
+- Hybrid is permitted: Blender 3D render/plate plus HyperFrames 2D overlays/compositing. The shot brief, not tool loyalty, decides the engine. Avoid expensive Blender use where a clean HyperFrames shot is equally strong. All claims of actual tool usage require workflow evidence.
+
+### Block rendering and final assembly
+1. Complete the full shot list before coding; cover narration with block index, source-time range, intent, action, engine, output and acceptance notes.
+2. Render each block independently as video-only wherever practical; target 1920×1080, 30fps CFR, consistent pixel format/SAR/timebase. Keep source narration out of individual blocks to avoid repeated cuts/re-encoding.
+3. Preflight and QC each block: duration/frame count, resolution/fps/timebase, missing/black frames, freeze candidates, visual continuity, asset integrity and SHA-256. Inspect representative frames and all block boundaries privately; upload evidence to Actions artifact, never inline in chat.
+4. Normalize block streams before FFmpeg transitions. xfade inputs must share compatible dimensions, CFR, pixel format and timebase. Calculate offsets from actual ffprobe durations and accumulated overlaps; do not hard-code offsets. Use varied story-motivated transitions, not one repeated transition at every boundary. Straight concat/stream copy is reserved for genuinely compatible hard-cut segments.
+5. Assemble video with FFmpeg; mux original processed narration once as one continuous master track. Do not apply acrossfade at each block boundary, trim speech or shift narration. Add music/SFX only when original/rights-safe and kept below speech.
+6. Final QC: FFprobe streams, duration tolerance against narration, A/V start sync, loudness/true peak, black/freeze scan, SHA-256 and human review. Freeze events must be reviewed against frames; intentional holds are documented, genuine frozen output fails.
+
+### Research findings
+- HyperFrames' official GSAP guide describes finite paused timelines registered per composition, seek-safe fromTo animation and snapshot verification at exact timestamps. This supports deterministic independent scene/block rendering: https://github.com/heygen-com/hyperframes/blob/main/docs/guides/gsap-animation.mdx
+- Blender's official manual confirms background/headless animation rendering and bounded frame ranges, making it suitable for selective cloud-rendered 3D shots; benchmark first: https://docs.blender.org/manual/en/latest/advanced/command_line/render.html
+- FFmpeg's official filter manual documents xfade/acrossfade; video xfade is distinct from audio crossfade. For this project narration is continuous, so video blocks transition visually while narration is muxed once: https://ffmpeg.org/ffmpeg-filters.html
+- Practical xfade guidance confirms inputs must be normalized to matching dimensions, frame rate and timebase and offsets account for previous overlaps: https://www.ffmpeg-cookbook.com/en/articles/xfade/
+
+### Run #20 baseline and reason for redesign
+- Run ID 49062704120, HEAD 17f7e6e052c95d823d84553e5440523773c5017c; produced MP4 42,929,405 bytes, 268.466667 sec, 1920×1080, 30fps, H.264/AAC. HyperFrames validation and render passed; blackdetect passed; audio QC and A/V start sync passed; video SHA-256 be84d27df04f43bfca3d8c1512730a8f6614b2b7d4006f1797a67a8762a2383d.
+- Automated QC failed no_freeze_events; 23 freeze intervals were logged. Several long intervals (0.6–5.4, 5.4–26.866667, 32.133333–59.066667) need visual inspection. Human visual/audio review remained pending. The user's slideshow critique is an additional creative acceptance failure despite technical render completion.
+- No new run is dispatched by this registration. No PR #130 merge or YouTube publishing is authorized.
+
+### Mandatory gates
+- Register both master and detailed register before changing code; implement only on the feature branch; inspect existing runs/artifacts before dispatch to avoid duplicates.
+- Free-first; no paid APIs/TTS/runner, secrets, deployment, public publishing, destructive actions or main merge. Preserve original Release audio unchanged. Chat text-only.
+- **Acceptance:** complete shot plan; no default speech subtitles; each independent 10-second block rendered and individually QC'd; correct renderer per shot; FFmpeg final master with story-led transitions; continuous narration preserved; technical QC and private human visual/audio review pass.
+- **Status at registration:** CONSTITUTION REGISTERED FIRST. Production code not yet modified; no new workflow run started.
+
+
+### First modular pre-production deliverable — 2026-12-13
+- **IMPLEMENTED:** authored machine-readable 27-block visual shot plan at motion-film/blocks/shot-list.json and its production contract at motion-film/blocks/README.md.
+- **PLAN BASIS:** verified source duration 268.458667 seconds → 26 nominal 10-second blocks plus final 8.458667-second block. The shot plan includes visual intent, camera/action, renderer choice and transition intent for every block.
+- **ENGINE STRATEGY:** HyperFrames + GSAP for vector/map/network/typography/parallax; Blender marked as a candidate only for selected true-3D architectural shots, pending a representative headless benchmark. No Blender usage is claimed yet.
+- **AUDIO/SUBTITLES:** no subtitle track in the new plan; original narration remains a single continuous master track to be muxed once.
+- **FFMPEG DESIGN:** blocks are independent silent video renders. Transition handles are planned at 0.6 seconds; actual offsets must be computed from ffprobe durations so the final master remains aligned to the full narration.
+- **COMMITS:** constitution master register 0b0211184c2e1673ab62498b5e4285d7e970d88d; detailed register 6580fc2236c3ea9c3c4c1f698c5e66d94e4650d4; shot plan bf400009524884f14fa5210f6bd15791b35e4873; block contract b287e8aa44f5132f92d6598642498d305be80ede.
+- **TEST EVIDENCE:** JSON parses and contains 27 blocks; total planned duration matches 268.458667 seconds. This is a pre-production planning check only, not render or visual acceptance.
+- **STATUS:** PARTIAL — constitution and shot plan committed; block renderer, Blender benchmark, FFmpeg assembly, full QC and human review remain pending. No new workflow run dispatched.
+
+
+### Workflow-trigger safety correction — 2026-12-13 (registered before workflow edit)
+- The existing workflow's push trigger on motion-film/** automatically started two legacy runs when the new block-plan files were committed: run #21 ID 49066445969 (in_progress, at legacy Whisper transcription) and run #22 ID 49066477754 (pending).
+- These runs still execute the old subtitle/transcription workflow and do not implement the new block pipeline. They were not intentionally dispatched as production renders.
+- The connected GitHub action set exposes run/job inspection but no cancel-workflow-run action; cancellation is therefore unavailable through the current connection. Do not start further runs or pushes that trigger the old workflow.
+- **REGISTERED REMEDIATION:** switch the legacy workflow trigger to manual-only now, then implement the block pipeline and dispatch exactly one full run only after code and checks are ready. Inspect existing runs/artifacts before dispatch. No claim that runs #21/#22 have been cancelled.
+- Status: PARTIAL; run #21 remains in progress at the Whisper step and #22 is pending at the latest check.
+
+
+### Manual-only trigger guard implemented — 2026-12-13
+- **IMPLEMENTED:** removed the legacy push/path trigger from .github/workflows/shaurya-bhawan-voice-pilot.yml; it is now workflow_dispatch-only. Commit 9557f6882cc8f5f09afcbec2ae48464d772077cb.
+- **WHY:** prevent every future block-plan/code commit from automatically launching the old Whisper/subtitle render pipeline. The new modular pipeline will be dispatched once after implementation and preflight.
+- **TEST EVIDENCE:** workflow file fetch confirms only workflow_dispatch remains under on:. No new run was triggered by this commit.
+- **BLOCKERS:** previously triggered legacy run #21 (49066445969) remains in progress at Whisper; run #22 (49066477754) remains pending with no job record. Current GitHub connector has no cancel-run action; neither is claimed cancelled.
+- **STATUS:** PARTIAL — automatic legacy trigger is disabled; existing run cleanup is unavailable; modular renderer implementation remains next.
+
+
+## Modular cinematic implementation plan — registered before code changes (2026-12-13)
+
+**Execution target:** Shaurya Bhawan narration, feature branch `feat/shaurya-bhawan-voice-film-pilot-20261212`. The existing 27-block shot list and permanent production constitution are controlling specifications. No renderer code has been changed as part of this registration.
+
+### Preflight findings
+- Legacy workflow is manual-only after commit `9557f6882cc8f5f09afcbec2ae48464d772077cb`; it still contains Whisper transcription, word-timed captions and the old single-composition render. It must not be reused for the new production path.
+- Legacy runs #21 (`49066445969`) and #22 (`49066477754`) are both completed with failure. They were legacy push-triggered renders, not modular block renders; do not rerun them.
+- Existing machine-readable shot plan has 27 blocks spanning 0–268.458667 seconds. The prior 392-line `motion-film/build.py` requires transcript files and generates speech captions; it is incompatible with the no-subtitle modular contract and will remain legacy-only, not called by the new workflow.
+- Source Release asset remains immutable: `shaurya.audio.mp3`, expected 6,494,385 bytes, SHA-256 `384ffb1ff5a24b1ae629c9abd18da1c7e188ecb8028b51fdfd806ac4dd4d5469`.
+
+### Implementation sequence
+1. Add a separate manual-only workflow `.github/workflows/shaurya-bhawan-modular-film.yml`; preserve the legacy workflow as a manual diagnostic fallback and never invoke its Whisper path from the new workflow.
+2. Build a modular block renderer that reads and validates all 27 shot briefs, renders each block independently without speech subtitles or embedded narration, and records per-block probe/QC/SHA evidence. Each block must be an authored motion sequence, not a static slide with a token zoom.
+3. Use HyperFrames + GSAP for vector, map, network, data and 2D/2.5D parallax shots with finite seek-safe timelines. Use Blender only for selected genuine 3D architectural shots after a single representative headless benchmark. If Blender benchmark is too slow or visually weak, report PARTIAL and do not falsely claim 3D use.
+4. Implement deterministic per-shot rendering at 1920x1080, 30fps CFR. Keep silent visual block files; do not add captions/subtitles. Use explicit shot actions, depth layers, camera moves, lighting and varied story-motivated transitions.
+5. Resolve transition timing with measured ffprobe durations. For 0.6s handles, every non-final clip carries the required extra outgoing handle and the final clip does not; xfade offsets are computed from cumulative probed durations and overlaps. Validate assembled duration against the 268.458667s master narration. Do not cut/crossfade the narration.
+6. Normalize video streams, assemble with FFmpeg, then mux the processed original narration once as a continuous master track. Verify A/V start sync, audio loudness/true peak, black/freeze candidates, frame count, dimensions, CFR/timebase, block hashes and final SHA-256.
+7. Upload MP4, individual block files, frame samples/contact sheet, per-block QC, final QC, logs and resource evidence as a short-retention Actions artifact. Keep chat text-only. Inspect representative block start/mid/end frames and every boundary privately before acceptance.
+8. Only after static checks and code review pass, inspect Actions for active runs, then dispatch exactly one modular workflow run. No duplicate dispatches.
+
+### Acceptance and boundaries
+- No Whisper or speech subtitle/caption generation in the new path; no narration embedded in individual blocks.
+- All 27 blocks individually rendered and QC'd; correct renderer evidence per block; at least one genuine Blender benchmark before any Blender assignment is claimed.
+- Continuous narration preserved once; final runtime within 1.5s of probed source, A/V start delta <=100ms.
+- No blanket failure on freeze detector alone: flagged intervals must be sampled/reviewed; genuine accidental freeze fails.
+- No paid API/TTS/runner, secrets, deployment, public publish, destructive cleanup, PR merge or main-branch change. PR #130 remains unmerged.
+- Status at registration: **PLAN REGISTERED; implementation not yet started; no modular workflow run dispatched.**
+
+
+## Modular cinematic pipeline implementation — 2026-12-13
+
+### IMPLEMENTED (feature branch only)
+- Added `motion-film/blocks/render_blocks.py`: validates the registered 27-block shot plan, generates 27 independent HyperFrames + GSAP compositions with original animated vector layers and designed Hindi editorial titles, and renders silent per-block files with per-block ffprobe/QC/SHA-256 records. The new path does not invoke Whisper, read transcripts, or create speech-synchronised captions.
+- Added a headless Blender Eevee benchmark mode at 1920x1080/30fps. Only after a successful benchmark does the workflow route blocks 3, 4, 17 and 26 through Blender; other blocks use HyperFrames + GSAP. If the benchmark fails, all blocks fall back to HyperFrames and the workflow records that Blender was not used.
+- Added `motion-film/blocks/assemble_blocks.py`: probes each silent block, verifies its technical format, normalizes video streams, computes xfade offsets from measured cumulative clip durations, assembles the video and muxes the processed narration once as a continuous master audio track. No per-block speech trim or acrossfade.
+- Added manual-only workflow `.github/workflows/shaurya-bhawan-modular-film.yml` with a single render job, bounded 180-minute hosted runner, short-retention evidence artifact and no secrets/external APIs/paid tools.
+- Updated `motion-film/blocks/README.md` with the execution contract and current status.
+
+### REGISTERED TIMING MATH / STATIC TEST EVIDENCE
+- 27 blocks; source duration 268.458667s.
+- First 26 blocks receive 0.6s outgoing handles; final block receives none. Planned sum of block durations = 284.058667s; subtract 26 x 0.6s xfade overlaps = 268.458667s. JS static calculation confirmed the result matches the source duration within floating-point precision.
+- Static code-contract checks: 27-block plan; 1920x1080/30fps constants; no Whisper/transcribe command in new workflow; no speech-caption/transcript builder in new renderer; continuous master-audio mux present; xfade offsets derived from measured clip durations; manual-only workflow with no push/schedule/PR trigger.
+- These are static checks only. They do not prove Python syntax/runtime, Blender benchmark, HyperFrames render, FFmpeg assembly, visual quality, or final media QC.
+
+### COMMIT EVIDENCE
+- Register-first implementation plan: master `5bb204ebb4b229df201f6b07dc1b5590a8d8a3e7`; detailed `6ccf82e059d9be1513df91b39e6cbd98ff121b84`.
+- Modular renderer and subsequent hardening: `9120289c598657c4a708c9c3744ee8062807bd57`, `50a36f671498d25205637858ba4799b2e109b6f8`, `32081ebfa5abed4b518ccf291951905cdd339f25`, `9d984e89b80fb4cfe228979ed3caceee97dfc63e`.
+- FFmpeg assembler and QC: `2d99b6177cc2d16aa7c26bb0959a2e8d691f6c0f`, `4088017df259e9ff695cdc5ff0ee526e253d1097`, `b4b1adaa7e54876a9add50b0481a8c2c3e669cbe`.
+- Manual-only modular workflow: `1c8deabd488734e3aff92d9deab02c8dc5ae2d8b`.
+- Block contract/status docs: `f334245e35602f4c97408d5001219e85d08d8b90`, `dcdd054f75b7d615e751a5989ec354c11b58ab7a`.
+
+### BLOCKERS / EXECUTION BOUNDARY
+- No modular workflow run has been dispatched. The new workflow exists only on the unmerged feature branch; GitHub does not expose it as a runnable workflow until it is present on the default branch. PR #130 remains unmerged and no merge is authorized. The connected GitHub actions do not expose a workflow-dispatch operation.
+- Do not merge PR #130 or modify `main` without separate explicit approval. Once the workflow is available for manual dispatch, execute exactly one run after checking active runs.
+- Runtime status: **PARTIAL / RUNTIME BLOCKED**. Code and workflow committed; no build/render/Blender/FFmpeg runtime pass claimed. Human visual/audio review remains pending.
+
+
+## USER APPROVAL / NEXT EXECUTION GATE — 2026-12-13
+- User explicitly approved proceeding with the previously requested PR #130 merge gate and instructed us to start the registered modular production workflow as specified by the permanent constitution.
+- Approval covers merging PR #130 to make the manual-only modular workflow available on the default branch and starting the production run; it does not authorize YouTube publishing, paid services, credential creation, or destructive cleanup.
+- Before merge, verify the current PR head SHA, mergeability, and all required check conclusions. Merge only the exact inspected head; do not merge a changed head without reinspection.
+- After merge, verify the new workflow is visible on the default branch, inspect active runs, and dispatch exactly one modular render if the connected GitHub integration exposes a workflow-dispatch action. If dispatch is not exposed, report that specific execution boundary and do not substitute an unrelated push-trigger or legacy Whisper workflow.
+- Runtime code review flagged that the new pipeline has not yet been executed. In particular, confirm HyperFrames CLI composition invocation, 27 block composition/render output, Blender benchmark, actual per-block durations, xfade assembly, source/final duration alignment, and visual review before calling any stage PASS.
+- Legacy .github/workflows/shaurya-bhawan-voice-pilot.yml remains a separate manual-only legacy workflow that uses Whisper; do not dispatch it for this production. The approved production path is only .github/workflows/shaurya-bhawan-modular-film.yml.
+- Status at registration: authorization received; no merge or render claimed yet; runtime validation remains pending.
+
+
+## PRE-MERGE CHECK FAILURE / REMEDIATION REGISTERED — 2026-12-13
+- PR #130 was marked Ready for Review after explicit user approval. GitHub checks on head c0ddc2f52a1a2f7aa8cd76f2c8ef9415299aae93 exposed an actionlint/shellcheck failure in the modular workflow: `.github/workflows/shaurya-bhawan-modular-film.yml` uses a top-level `! grep ...` guard that triggers SC2251 under `set -e`.
+- Remediation before merge: replace the negated top-level command with an explicit `if grep ...; then ...; exit 1; fi` guard, rerun PR checks, and inspect the final head SHA/check conclusions. Do not merge while required checks are failing or in progress.
+- The current failure is workflow lint, not a render failure. Modular workflow has not run; Blender, HyperFrames, FFmpeg, audio sync and visual review remain unverified.
+
+- Implemented the registered SC2251 remediation in `.github/workflows/shaurya-bhawan-modular-film.yml`: replaced the top-level negated grep with an explicit `if` guard and nonzero exit on forbidden content. Fix commit: `3d7e331f7c6fd68b81da7ccb893984e811001415`. Awaiting fresh GitHub checks; merge and rendering remain blocked until checks complete successfully.
+
+
+## Second modular-workflow lint remediation — 2026-12-13
+- Latest PR check at head `b4af857c814475df7adb018f9e652e770f04602b`: 11/12 checks succeeded; `preflight` failed again on ShellCheck `SC2251`.
+- The earlier fix covered the forbidden-content grep guard, but a second top-level negated pipeline remained in the final subtitle-stream check: `! ffprobe ... | grep -q subtitle`. Under `set -e`, actionlint flags this too. This is a separate missed guard, not evidence of a render failure.
+- Register-first remediation: replace the negated pipeline with an explicit `if ffprobe ... | grep -q subtitle; then echo ...; exit 1; fi`, then re-run and inspect all checks on the new exact head. No merge until checks pass; no render has run.
+
+- Implemented the second SC2251 fix after registering it: replaced the remaining top-level negated `ffprobe | grep` pipeline with a captured `ffprobe` result and explicit non-empty check. Commit: `60f7c11c4e10db48bbd8ec50db665be5dc205d7e`. Fresh PR checks are now required; merge remains gated on success.
