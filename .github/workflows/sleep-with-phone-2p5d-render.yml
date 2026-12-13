@@ -31,7 +31,7 @@ jobs:
       - name: Fetch authorized source and verify integrity
         run: |
           set -euo pipefail
-          mkdir -p work/source media evidence renders
+          mkdir -p work/source motion-film/phone-safety-2p5d/media evidence renders
           curl --fail --location --retry 3 'https://github.com/sanskaroot/root-media-cloud/releases/download/Sleep-with-phone/vidssave.com.Sleeping.With.Your.Phone.Under.Your.Pillow_.Here.s.What.Happens._.Science.Facts.720P.mp4' -o work/source.mp4
           echo '2b3d1d72dd40554ea3d54ecd58f26ad148829fd99a1c97c12bda2a1675aa9f87  work/source.mp4' | sha256sum -c -
           ffprobe -v error -show_format -show_streams -of json work/source.mp4 > evidence/source-ffprobe.json
@@ -48,13 +48,12 @@ jobs:
           rows=[]
           for s in scenes:
             ts=min(duration-.05,float(s['start'])+float(s['duration'])*.5)
-            out=Path('media')/(s['id']+'.jpg')
+            out=Path('motion-film/phone-safety-2p5d/media')/(s['id']+'.jpg')
             subprocess.run(['ffmpeg','-y','-hide_banner','-loglevel','error','-ss',f'{ts:.3f}','-i','work/source.mp4','-frames:v','1','-q:v','2',str(out)],check=True)
             rows.append({'id':s['id'],'start':float(s['start']),'duration':float(s['duration']),'end':float(s['end']),'title':s['title'],'caption':s['caption'],'timestamp':round(ts,3)})
           Path('motion-film/phone-safety-2p5d/scene-keyframes.json').write_text(json.dumps({'scenes':rows},ensure_ascii=False,indent=2))
           print('KEYFRAMES_EXTRACTED=24')
           PY
-          cp motion-film/phone-safety-2p5d/index.html motion-film/phone-safety-2p5d/
       - name: Install pinned HyperFrames and GSAP
         env:
           HYPERFRAMES_NO_UPDATE_CHECK: '1'
