@@ -153,16 +153,16 @@
     },
     {
       "block": 12,
-      "status": "PENDING",
-      "run_id": null,
-      "artifact_name": null,
-      "sha256": null,
-      "render_duration_seconds": null,
-      "rendered_commit": null,
+      "status": "RENDERED",
+      "run_id": 49084263566,
+      "artifact_name": "shaurya-bhawan-block-12-review",
+      "sha256": "4727d5f2a0e32b07ba9dbdb2940cab5a9779fffff70a0bd57dc7f4b5b29764d2",
+      "render_duration_seconds": 10.6,
+      "rendered_commit": "7f8a082e9a98492a68921e8edee7f09ce8997b41",
       "reviewed_by": null,
       "approved_at": null,
-      "notes": "Reset because this block or an earlier block was re-rendered.",
-      "rendered_at": null
+      "notes": "Automated QC passed; manifest push from the production runner was rejected by a concurrent main update. Evidence reconciled from the retained run artifact; creative approval still required.",
+      "rendered_at": "2026-12-13T08:02:53+00:00"
     },
     {
       "block": 13,
