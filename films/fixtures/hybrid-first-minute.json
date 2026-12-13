@@ -112,7 +112,7 @@
       "audio": [
         "narration: history cue"
       ],
-      "transition": "dissolve",
+      "transition": "crossfade",
       "assets": [
         {
           "asset_id": "fixture-photo-04",
