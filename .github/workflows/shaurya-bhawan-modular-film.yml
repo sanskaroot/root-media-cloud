@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
-      - name: Checkout registered feature branch
+      - name: Checkout registered production source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
 
       - name: Setup Node 22
@@ -85,18 +85,46 @@ jobs:
           npm install --no-audit --no-fund
           npm ls --depth=0 > ../output/node-dependencies.txt
           npx hyperframes telemetry disable
-          npx hyperframes info > ../output/hyperframes-info.txt
 
       - name: Build and validate 27 independent compositions
         run: |
           set -euo pipefail
           python3 motion-film/blocks/render_blocks.py --mode build | tee output/block-build.log
           python3 motion-film/blocks/render_blocks.py --mode validate | tee output/block-plan-validation.json
+          test -s motion-film/index.html
           test "$(find motion-film/blocks/compositions -maxdepth 1 -name 'block-*.html' | wc -l)" -eq 27
           if grep -R -Ei 'spoken-caption|transcript|subtitle|whisper' motion-film/blocks/compositions; then
             echo 'Forbidden speech-caption/transcription content found in generated block compositions.'
             exit 1
           fi
+
+      - name: HyperFrames project discovery and one-block render smoke test
+        working-directory: motion-film
+        run: |
+          set -euo pipefail
+          npx hyperframes info > ../output/hyperframes-info.txt
+          npx hyperframes compositions > ../output/hyperframes-compositions.txt
+          npx hyperframes lint index.html --json > ../output/hyperframes-lint.json
+          npx hyperframes render -c blocks/compositions/block-01.html --output ../output/hyperframes-smoke.mp4 --fps 30 --quality high
+          python3 - <<'PY'
+          import json, subprocess
+          manifest=json.load(open("../output/block-manifest.json",encoding="utf-8"))
+          expected=float(manifest["blocks"][0]["render_duration"])
+          p=json.loads(subprocess.check_output([
+              "ffprobe","-v","error","-show_entries",
+              "format=duration:stream=codec_type,width,height,avg_frame_rate",
+              "-of","json","../output/hyperframes-smoke.mp4"],text=True))
+          v=next(s for s in p["streams"] if s["codec_type"]=="video")
+          assert (v.get("width"),v.get("height"))==(1920,1080), v
+          assert v.get("avg_frame_rate")=="30/1", v
+          assert not any(s.get("codec_type")=="audio" for s in p["streams"]), p
+          actual=float(p["format"]["duration"])
+          assert abs(actual-expected)<=0.08, (actual,expected)
+          open("../output/hyperframes-smoke-probe.json","w").write(json.dumps({
+              "result":"PASS","expected_duration_seconds":expected,
+              "actual_duration_seconds":actual,"video":v,"silent":True},indent=2)+"\\n")
+          print(f"HyperFrames smoke render PASS: {actual:.3f}s, 1920x1080, 30fps, silent")
+          PY
 
       - name: Benchmark one genuine 3D shot with Blender
         id: blender_benchmark
@@ -145,6 +173,7 @@ jobs:
           name: shaurya-bhawan-modular-cinematic-film
           path: |
             output/
+            motion-film/index.html
             motion-film/blocks/shot-list.json
             motion-film/blocks/README.md
             motion-film/blocks/render_blocks.py
