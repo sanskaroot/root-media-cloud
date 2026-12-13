@@ -127,3 +127,20 @@ Use the already-registered Sanskaroot Motion Engine constitution in register/SHA
 - Current artifact is a review render, not final delivery. No narration/audio has been added.
 ### Required sequence
 Register this feedback first → implement visual correction and genuine Three.js + GSAP motion → add rights-cleared real assets with provenance → render → inspect contact sheet and full video → technical + visual QC → commit/report.
+
+
+## Implementation batch — Visual Upgrade v2 (2026-12-13)
+### REGISTERED BEFORE SOURCE CHANGES
+- Preserve 24-scene timing, Hindi copy and the stronger text pacing from review render.
+- Reframe artwork in a safe hero area (centered lower than the prior top-heavy/cropped composition); enlarge the visual stage and reduce dead space.
+- Remove the opaque caption card and its vertical backing stripe. Overlay title/caption directly on the scene with subtle shadow/outline only.
+- Use controlled multi-colour Hindi text emphasis (warm gold + mint/cyan + ivory); animate title/caption word groups with GSAP stagger while retaining readable holds.
+- Add scene-specific GSAP motion: camera-like pan/zoom, object drift/rotation, wave pulses, orbit movement, diagram builds, heat shimmer, airflow, bell pulse, moon drift and transitions. No scene may remain a static card for its full duration.
+- Integrate Three.js in the rendered composition, not merely as an installed dependency: create reusable 3D phone hero geometry, camera/light/depth, subtle moving particles and scene-linked transforms. Keep SVG illustrations as supporting overlays where appropriate.
+- Real footage/photo use: first inventory existing rights-cleared assets and available free public-domain/CC sources. Only include assets whose origin/licence can be recorded in an asset manifest. Do not hotlink unlicensed stock or reuse reference-video frames. If no verifiable suitable asset can be secured in this batch, explicitly record the gap; do not label synthetic visuals as real.
+- Maintain 720x1280/30fps/85.89s silent review encode and pinned tool versions; no paid API/service.
+### Implementation acceptance
+- Three.js import/runtime visible in render and smoke-tested; GSAP timelines animate all 24 scenes.
+- Hero framing safe and larger; no unintended crop.
+- No opaque caption panel; multi-colour text directly on scene remains readable.
+- Technical QC plus visual contact sheet and representative motion review required. Technical pass alone is not visual acceptance.
