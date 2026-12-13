@@ -11,7 +11,7 @@ Premium midnight investigative 2.5D explainer. Recreate the reference's alternat
 - #F5F7FA — white / primary typography
 
 ## Typography
-- Mukta — Hindi display and captions; verify local Devanagari shaping before render
+- Mukta — Hindi display and scene headlines; verify local Devanagari shaping before render
 - Rajdhani — Latin numerals, time, map metadata and compact labels
 
 ## Motion Signature
@@ -25,7 +25,7 @@ Premium midnight investigative 2.5D explainer. Recreate the reference's alternat
 - Portrait 1080x1920, 30 fps, approximately 63 seconds.
 - Every shot has atmosphere/background, moving hero subject and typography/subtitle layers.
 - Keep text in safe area; never split Devanagari glyphs or matras.
-- Use 3–7 large key words; full speech remains in subtitles.
+- Use 3–7 large key words; narration remains audio-only; no scene headlines or captions.
 - Every scene has a distinct camera or motion idea; avoid repetitive ambient zoom.
 - Prefer reusable geometry and transforms to expensive per-frame effects.
 
@@ -36,3 +36,9 @@ Premium midnight investigative 2.5D explainer. Recreate the reference's alternat
 - No gore or graphic injury depiction.
 - No unverified place-name labels burned into the final.
 - No nondeterministic animation, autonomous loops, Math.random, Date.now, or infinite GSAP repeats.
+
+
+## User-approved text rule
+- No subtitles, captions, transcript overlays, SRT, Whisper, or word-by-word speech highlighting.
+- Narration is audio-only. Use concise scene-specific headlines, keywords, names, locations, dates and numbers selected from the existing script.
+- Typography must be editorial labels integrated into each animated scene, never a full spoken-line transcription.
