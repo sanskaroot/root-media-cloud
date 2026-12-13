@@ -335,3 +335,13 @@ REGISTERED FIRST — cinematic motion upgrade scope committed before implementat
 - No modular workflow run has been dispatched. The new workflow exists only on the unmerged feature branch; GitHub does not expose it as a runnable workflow until it is present on the default branch. PR #130 remains unmerged and no merge is authorized. The connected GitHub actions do not expose a workflow-dispatch operation.
 - Do not merge PR #130 or modify `main` without separate explicit approval. Once the workflow is available for manual dispatch, execute exactly one run after checking active runs.
 - Runtime status: **PARTIAL / RUNTIME BLOCKED**. Code and workflow committed; no build/render/Blender/FFmpeg runtime pass claimed. Human visual/audio review remains pending.
+
+
+## USER APPROVAL / NEXT EXECUTION GATE — 2026-12-13
+- User explicitly approved proceeding with the previously requested PR #130 merge gate and instructed us to start the registered modular production workflow as specified by the permanent constitution.
+- Approval covers merging PR #130 to make the manual-only modular workflow available on the default branch and starting the production run; it does not authorize YouTube publishing, paid services, credential creation, or destructive cleanup.
+- Before merge, verify the current PR head SHA, mergeability, and all required check conclusions. Merge only the exact inspected head; do not merge a changed head without reinspection.
+- After merge, verify the new workflow is visible on the default branch, inspect active runs, and dispatch exactly one modular render if the connected GitHub integration exposes a workflow-dispatch action. If dispatch is not exposed, report that specific execution boundary and do not substitute an unrelated push-trigger or legacy Whisper workflow.
+- Runtime code review flagged that the new pipeline has not yet been executed. In particular, confirm HyperFrames CLI composition invocation, 27 block composition/render output, Blender benchmark, actual per-block durations, xfade assembly, source/final duration alignment, and visual review before calling any stage PASS.
+- Legacy .github/workflows/shaurya-bhawan-voice-pilot.yml remains a separate manual-only legacy workflow that uses Whisper; do not dispatch it for this production. The approved production path is only .github/workflows/shaurya-bhawan-modular-film.yml.
+- Status at registration: authorization received; no merge or render claimed yet; runtime validation remains pending.
