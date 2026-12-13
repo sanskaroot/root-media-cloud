@@ -213,3 +213,13 @@
 - This is duration conformance only, not word-level or sentence-level audio sync. Exact internal cut points remain provisional until narration is auditioned against the script.
 - Post-change CI run: 49154720798, currently IN_PROGRESS. Wait for Doctor/Lint/Validate/Visual Inspect before calling this pass verified.
 - No render has been run. Do not report final video complete.
+
+
+## DIRECTOR'S CREATIVE GATE — USER CONFIRMED (2026-12-14)
+- User explicitly rejects PowerPoint/slideshow output. Target is a cinematic motion picture: Three.js spatial scenes + GSAP choreography + SVG/HTML editorial graphics + HyperFrames deterministic master timeline + FFmpeg sound design/encode; Blender only for a shot where it materially improves realism and is technically justified.
+- Storyboard is the source of truth: every shot must specify narrative beat, visual composition, camera/lens/movement, 3D action, graphic layer, concise on-screen editorial text, sound/podcast treatment, transition, timing and tool assignment. Build the storyboard before scene implementation; video must follow it.
+- Audio is podcast-like story narration: preserve the supplied voice, design ambience/SFX/music ducking and intentional pauses around it; NO subtitles, captions, transcript overlays or word-by-word highlighting. Use only concise scene-specific labels from the existing script.
+- Reusable 3D scene rigs are preferred over still images: highway/vehicle, map/route, wedding departure, fog/truck/impact, rescue/hospital, final 112/social-notification visual. Distinct camera angles and subject motion per beat; layered foreground/midground/background; new visual information every 2–4 seconds.
+- User expects visible motion and premium graphic craft, not a slide deck. Human visual QC of draft and final is mandatory; do not claim completion from lint/inspect alone.
+- QA run 49154720798 has now completed SUCCESS on commit 8415ed78f5feedbf0fb54378da5a766dff6178e6: narration fetch/probe, Doctor, Lint, Validate and Visual Inspect all passed. This is structural CI evidence only, not a rendered film.
+- Existing storyboard and DESIGN.md contain stale contradictory lines (subtitles/63-second timing); next commit must replace these with one authoritative 91.946667-second, no-subtitle, cinematic storyboard and corrected design constraints before further HTML implementation.
