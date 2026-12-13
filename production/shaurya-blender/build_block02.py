@@ -40,7 +40,7 @@ doc='''<!doctype html><html lang="hi"><head><meta charset="utf-8"><script src="a
 .tag{font:700 12px monospace;letter-spacing:.2em;color:#e6c57d;margin-bottom:9px}
 .phrase{display:none;opacity:0}.sentence{font:800 43px/1.35 Deva,sans-serif;color:#fff5df;letter-spacing:.005em;text-shadow:0 2px 9px #102b2c88;max-width:1080px}
 .phrase:nth-child(2) .sentence{color:#f4eddd}
-</style></head><body><div id="root" data-composition-id="shaurya-block-02" data-width="1280" data-height="720" data-fps="30" data-start="0" data-duration="10">
+</style></head><body><div id="root" data-composition-id="shaurya-block-02" data-width="1280" data-height="720" data-fps="30" data-start="0" data-duration="11">
 __SCENES__<canvas id="three-layer"></canvas><div class="eyebrow">SHAURYA BHAWAN <span style="color:#e6c57d">/</span> BLOCK 02</div><div class="phrasebar">__CARDS__</div></div>
 <script>
 const tl=gsap.timeline({paused:true});window.__timelines=window.__timelines||{};window.__timelines["shaurya-block-02"]=tl;
@@ -58,11 +58,11 @@ const mat=new THREE.MeshBasicMaterial({color:0xe4bd70});const nodes=[];
 pts.forEach((p,i)=>{const n=new THREE.Mesh(new THREE.SphereGeometry(i===2?.13:.085,18,18),mat);n.position.set(...p);group.add(n);nodes.push(n);});
 const links=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,2],[2,6],[6,0],[1,5],[3,5]];
 links.forEach(([a,b])=>{const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...pts[a]),new THREE.Vector3(...pts[b])]);group.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:0xc8d6b9,transparent:true,opacity:.55})));});
-const state={rot:0,pulse:0};tl.to(state,{rot:.28,pulse:1,duration:9.8,ease:"none"},0);
+const state={rot:0,pulse:0};tl.to(state,{rot:.28,pulse:1,duration:10.8,ease:"none"},0);
 draw=()=>{group.rotation.z=state.rot;nodes.forEach((n,i)=>n.scale.setScalar(.85+.15*Math.sin(state.pulse*5+i)));renderer.render(scene,camera);};
 }
 tl.eventCallback("onUpdate",()=>{if(draw)draw();});tl.eventCallback("onStart",()=>{if(draw)draw();});if(draw)draw();tl.play(0);
 </script></div></body></html>''';
 doc=doc.replace("__SCENES__",svg_scene("network",network)+svg_scene("offices",office)+svg_scene("separated",separated)).replace("__CARDS__",cards).replace("__PHRASES__",data)
 out=ROOT/"motion-film/blocks/compositions/block-02.html";out.parent.mkdir(parents=True,exist_ok=True);out.write_text(doc,encoding="utf-8")
-print(json.dumps({"result":"BUILT","phrases":len(phrases),"visual_beats":3,"duration_seconds":10,"resolution":"1280x720","fps":30,"silent":True,"gsap":True,"three_js":"coordination graph"},ensure_ascii=False))
+print(json.dumps({"result":"BUILT","phrases":len(phrases),"visual_beats":3,"duration_seconds":11,"resolution":"1280x720","fps":30,"silent":True,"gsap":True,"three_js":"coordination graph"},ensure_ascii=False))
