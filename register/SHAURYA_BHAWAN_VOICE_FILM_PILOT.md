@@ -662,3 +662,16 @@ Implemented on `feat/shaurya-manifest-assembly-gate-20261213`:
 - The production job still performs its own 20-frame benchmark and 45-minute gate before 300 frames. No bypass of the benchmark gate.
 - If the measured projection exceeds 45 minutes or benchmark/QC fails, do not create the production marker; optimize and re-benchmark first.
 - This trigger is scoped to one block on the existing feature branch. No 27-block production, no merge, no main-branch trigger, no parallel job fan-out.
+
+
+### Block 01 480p/24fps benchmark result — 2026-12-13
+- GitHub Actions Run #10: `49097915955`; job `151029086085`; workflow link: https://github.com/sanskaroot/root-media-cloud/actions/runs/49097915955
+- 2-frame Blender preflight MP4: PASS — H.264, 854x480, 24/1 fps, 2 frames, 0.083333s; silent as intended.
+- 20-frame benchmark: PASS — 20/20 frames, H.264, 854x480, 24/1 fps, duration 20/24 seconds.
+- Measured benchmark render time: 147.28 seconds; average 7.36 seconds/frame; linear 300-frame projection 2,209.2 seconds = 36.8 minutes.
+- Projection is within the registered 45-minute gate. The run was benchmark mode, so production steps were correctly skipped; this is not a 300-frame render or final video.
+- Benchmark artifact: `shaurya-blender-block01-benchmark`, artifact ID `16669721284`; uploaded archive SHA-256 `5a0fd50adba3639618a8b9a88c63dc422d8464916b387b6aa869d39457ddecfb`; retention 7 days.
+- Blender 5.0.1 / Eevee / 16 samples; Noto Sans Devanagari resolved at `/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf`.
+- **NEXT:** create the dedicated `.github/dispatch/shaurya-block01-production.json` marker on this feature branch with commit message containing `[BLOCK01-PRODUCTION]`. Production workflow will repeat its own 20-frame benchmark and gate before rendering the 300-frame Block 01. If its gate fails, production must stop.
+- Visual inspection of the benchmark artifact and the final 300-frame MP4 remains required; human creative approval is still pending. No Blocks 02–27.
+- **STATUS: BENCHMARK TECHNICAL PASS / 300-FRAME PRODUCTION AUTHORIZED BY REGISTERED GATE / FINAL VIDEO AND CREATIVE REVIEW PENDING.**
