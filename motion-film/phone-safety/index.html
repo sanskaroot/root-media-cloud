@@ -12,7 +12,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;width:720px;height:1280px;overflow:hidden;background:#071923}
 #root{position:relative;width:720px;height:1280px;overflow:hidden;background:#071923;color:#f6f2e8}
-svg{display:block;width:720px;height:1280px}
+#three-stage{position:absolute;left:70px;top:250px;width:580px;height:560px;z-index:3;pointer-events:none}#three-stage canvas{width:100%;height:100%;display:block}svg{display:block;width:720px;height:1280px;position:relative;z-index:2}.caption{font-size:27px;font-weight:600;filter:drop-shadow(0 3px 8px #06151e)}.caption .word{display:inline-block;margin-right:.22em}.caption .word:nth-child(4n+1){color:#ffe08a}.caption .word:nth-child(4n+2){color:#8ee3d3}.caption .word:nth-child(4n+3){color:#ffad79}.caption .word:nth-child(4n){color:#f7f2e6}.title{filter:drop-shadow(0 4px 9px #06151e)}
 text{font-family:"Noto Sans Devanagari","Noto Sans",sans-serif}
 .scene{opacity:0}
 .kicker{font:600 15px monospace;letter-spacing:3px;fill:#a7bac0}
@@ -24,7 +24,7 @@ text{font-family:"Noto Sans Devanagari","Noto Sans",sans-serif}
 </head>
 <body>
 <div id="root" data-composition-id="phone-safety" data-width="720" data-height="1280" data-fps="30" data-start="0" data-duration="85.89">
-<svg id="canvas" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" role="img" aria-label="Original Hindi mobile phone safety explainer">
+<div id="three-stage" aria-hidden="true"></div><svg id="canvas" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" role="img" aria-label="Original Hindi mobile phone safety explainer">
 <defs>
  <linearGradient id="night" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#102d39"/><stop offset=".55" stop-color="#0a1e2b"/><stop offset="1" stop-color="#08151f"/></linearGradient>
  <linearGradient id="warm" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd27a"/><stop offset="1" stop-color="#e87848"/></linearGradient>
@@ -71,18 +71,16 @@ function art(kind,c){
 }
 function sceneMarkup(s){
  const i=s.index, c=s.accent;
- return '<g id="'+s.id+'" class="scene"><rect width="720" height="1280" fill="url(#night)"/>'+
+ return '<g id="'+s.id+'" class="scene" data-kind="'+s.kind+'"><rect width="720" height="1280" fill="url(#night)"/>'+
  '<circle cx="570" cy="260" r="210" fill="'+c+'" opacity=".13" filter="url(#glow)"/>'+
  '<path d="M0 0 H720 V16 H0 Z" fill="'+c+'"/>'+
  '<text x="54" y="78" class="kicker">SANSKAROOT / MOBILE HABITS</text>'+
  '<text x="666" y="78" class="kicker" text-anchor="end">'+String(i).padStart(2,"0")+' / 24</text>'+
  '<circle class="orbit" cx="360" cy="540" r="250" fill="none" stroke="'+c+'" stroke-width="2" stroke-dasharray="4 18" opacity=".45"/>'+
  art(s.kind,c)+
- '<rect x="42" y="875" width="636" height="300" rx="28" fill="#06151e" opacity=".78" stroke="'+c+'" stroke-opacity=".48" stroke-width="2"/>'+
- '<rect x="42" y="875" width="7" height="300" rx="3" fill="'+c+'"/>'+
- '<text x="78" y="935" class="small-label">QUICK EXPLAINER</text>'+
- '<text x="78" y="1010" class="title">'+esc(s.title)+'</text>'+
- '<foreignObject x="78" y="1035" width="565" height="115"><div xmlns="http://www.w3.org/1999/xhtml" class="caption" style="font:500 25px/1.5 Noto Sans Devanagari,sans-serif;color:#d5e1df">'+esc(s.caption)+'</div></foreignObject>'+
+ '<text x="54" y="935" class="small-label">QUICK EXPLAINER</text>'+
+ '<text x="54" y="1010" class="title">'+esc(s.title)+'</text>'+
+ '<foreignObject x="54" y="1038" width="612" height="145"><div xmlns="http://www.w3.org/1999/xhtml" class="caption">'+s.caption.split(" ").map((word)=>'<span class="word">'+esc(word)+'</span>').join(" ")+'</div></foreignObject>'+
  '<path d="M54 1215 H666" stroke="#52717a" stroke-width="2"/>'+
  '<path d="M54 1215 H'+(54+612*i/23)+'" stroke="'+c+'" stroke-width="5"/>'+
  '</g>';
@@ -98,8 +96,8 @@ scenes.forEach((s,i)=>{
  tl.set(g,{autoAlpha:1},s.start);
  tl.fromTo(artEl,{scale:.84,y:32,opacity:0},{scale:1,y:0,opacity:1,duration:.72,ease:"power3.out"},s.start+.06);
  tl.fromTo(title,{y:28,opacity:0},{y:0,opacity:1,duration:.55,ease:"power2.out"},s.start+.42);
- tl.fromTo(copy,{y:18,opacity:0},{y:0,opacity:1,duration:.5,ease:"power2.out"},s.start+.7);
- tl.to(orbit,{rotation:45,duration:s.duration,ease:"none"},s.start);
+ tl.fromTo(copy.querySelectorAll(".word"),{y:16,opacity:0,scale:.94},{y:0,opacity:1,scale:1,duration:.38,stagger:.045,ease:"back.out(1.4)"},s.start+.7);
+ tl.to(orbit,{rotation:110,duration:s.duration,ease:"none"},s.start);\n tl.to(artEl,{y:-16,rotation:i%2?2:-2,scale:1.055,duration:s.duration*.82,yoyo:true,repeat:1,ease:"sine.inOut"},s.start+.12);
  if(i<scenes.length-1) tl.to(g,{autoAlpha:0,duration:.24,ease:"power1.inOut"},s.end-.24);
 });
 window.__timelines=window.__timelines||{};
