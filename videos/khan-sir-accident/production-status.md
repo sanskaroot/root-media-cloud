@@ -139,3 +139,9 @@
 - Asset: `khansiracc.m4a`, 2,225,024 bytes; release ID 480714738; browser download URL `https://github.com/sanskaroot/root-media-cloud/releases/download/Khansir/khansiracc.m4a`.
 - Reference MP4 remains in the same release. Download and verify the M4A (codec/duration/SHA) before attaching it to the composition; transcribe once and sync captions to this exact recording.
 - Visual repair QA run 49153478612 is currently running; wait for Doctor/Lint/Validate/Inspect results.
+
+
+## AUDIO ATTACHMENT PLAN
+- HyperFrames contract confirms narration belongs in a separate `<audio>` clip with `data-start`, `data-track-index`, `src`, and `data-volume`; audio duration defaults to media duration.
+- Integration target: add narration as a dedicated root track starting at 0, source path `assets/khansiracc.m4a`; CI will download the public Release asset into that path before QA/render so no large binary needs to be committed into Git.
+- After CI ffprobe confirms duration, adjust root composition duration to the recording (or preserve full audio duration) and create timed Hindi captions from this recording only.
