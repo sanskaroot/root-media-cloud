@@ -127,7 +127,7 @@ jobs:
       - name: Enforce serial predecessor approval before rendering
         if: ${{ steps.requested.outputs.mode == 'block' }}
         env:
-          BLOCK_NUMBER: ${{ inputs.block_number }}
+          BLOCK_NUMBER: ${{ steps.requested.outputs.block_number }}
         run: |
           set -euo pipefail
           python3 motion-film/blocks/approval_manifest.py check-next --block "$BLOCK_NUMBER"
@@ -188,16 +188,16 @@ jobs:
           PY
 
       - name: Validate selected block number
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'block' }}
+        if: ${{ steps.requested.outputs.mode == 'block' }}
         env:
-          BLOCK_NUMBER: ${{ inputs.block_number }}
+          BLOCK_NUMBER: ${{ steps.requested.outputs.block_number }}
         run: |
           set -euo pipefail
           [[ "$BLOCK_NUMBER" =~ ^([1-9]|1[0-9]|2[0-7])$ ]] || { echo "block_number must be 1..27"; exit 1; }
           echo "Serial production: only block $BLOCK_NUMBER will render in this run."
 
       - name: Benchmark genuine 3D shot for selected Blender candidate
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'block' && contains(fromJSON('[3,4,17,26]'), fromJSON(steps.requested.outputs.block_number)) }}
+        if: ${{ steps.requested.outputs.mode == 'block' && contains(fromJSON('[3,4,17,26]'), fromJSON(steps.requested.outputs.block_number)) }}
         id: blender_benchmark
         continue-on-error: true
         run: |
@@ -207,21 +207,21 @@ jobs:
           cat output/blender-benchmark.json
 
       - name: Render exactly one selected block with Blender
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'block' && contains(fromJSON('[3,4,17,26]'), inputs.block_number) && steps.blender_benchmark.outcome == 'success' }}
+        if: ${{ steps.requested.outputs.mode == 'block' && contains(fromJSON('[3,4,17,26]'), fromJSON(steps.requested.outputs.block_number)) && steps.blender_benchmark.outcome == 'success' }}
         env:
-          BLOCK_NUMBER: ${{ inputs.block_number }}
+          BLOCK_NUMBER: ${{ steps.requested.outputs.block_number }}
         run: |
           set -euo pipefail
           /usr/bin/time -v python3 motion-film/blocks/render_blocks.py --mode render-one --block-index "$BLOCK_NUMBER" --use-blender 2>&1 | tee output/block-render.log
 
       - name: Render exactly one selected block with HyperFrames
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'block' && (!contains(fromJSON('[3,4,17,26]'), inputs.block_number) || steps.blender_benchmark.outcome != 'success') }}
+        if: ${{ steps.requested.outputs.mode == 'block' && (!contains(fromJSON('[3,4,17,26]'), fromJSON(steps.requested.outputs.block_number)) || steps.blender_benchmark.outcome != 'success') }}
         env:
-          BLOCK_NUMBER: ${{ inputs.block_number }}
+          BLOCK_NUMBER: ${{ steps.requested.outputs.block_number }}
         run: |
           set -euo pipefail
           /usr/bin/time -v python3 motion-film/blocks/render_blocks.py --mode render-one --block-index "$BLOCK_NUMBER" 2>&1 | tee output/block-render.log
-          if [[ "${{ contains(fromJSON('[3,4,17,26]'), inputs.block_number) }}" == "true" ]]; then
+          if [[ "${{ contains(fromJSON('[3,4,17,26]'), fromJSON(steps.requested.outputs.block_number)) }}" == "true" ]]; then
             echo "Blender benchmark failed; this selected block used HyperFrames fallback." > output/blender-fallback.txt
           fi
 
@@ -243,10 +243,10 @@ jobs:
           retention-days: 90
 
       - name: Record successful block render in durable manifest
-        if: ${{ success() && github.event_name == 'workflow_dispatch' && inputs.mode == 'block' }}
+        if: ${{ success() && steps.requested.outputs.mode == 'block' }}
         env:
-          BLOCK_NUMBER: ${{ inputs.block_number }}
-          ARTIFACT_NAME: ${{ format('shaurya-bhawan-block-{0}-review', inputs.block_number) }}
+          BLOCK_NUMBER: ${{ steps.requested.outputs.block_number }}
+          ARTIFACT_NAME: ${{ format('shaurya-bhawan-block-{0}-review', steps.requested.outputs.block_number) }}
         run: |
           set -euo pipefail
           python3 motion-film/blocks/approval_manifest.py record-render \
