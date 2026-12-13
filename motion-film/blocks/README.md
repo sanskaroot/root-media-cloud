@@ -62,3 +62,11 @@ For each block, the 26 earlier files include their 0.6-second outgoing handles; 
 - The next block may render after every earlier block is RENDERED with automated QC PASS or APPROVED; skipping ahead is rejected by both the workflow and manifest writer. Creative approvals remain mandatory before assembly. Re-rendering a block clears that block and every downstream approval/artifact record because continuity may change. A stale artifact/SHA cannot approve a replacement render.
 - **Shaurya Bhawan — Approved 27-block FFmpeg master** is a separate manual workflow. It refuses to start unless all 27 manifest rows are approved, downloads each exact cross-run artifact, verifies every SHA and QC duration, derives each xfade offset from measured clip durations, muxes the immutable narration once, and runs final master QC.
 - No assembly should be dispatched while any block is pending, rendered-but-unapproved, or missing an artifact. Automated screening is not human creative review.
+
+
+## Shaurya Bhawan creative treatment — kinetic typography and cinematic grade
+
+- Visual grade: slightly darker, controlled cinematic exposure with deep forest-green shadows, muted gold/yellow highlights and restrained saffron accents. Avoid clipped whites, neon saturation and flashing/high-frequency effects.
+- Typography: retain the narration/storyboard's key editorial phrases as bold, readable title cards (not word-for-word speech subtitles). Render word groups as separate animated spans with staggered, smooth fade/slide/reveal and a restrained accent-rule draw-on.
+- Composition: typography is layered over the moving scene with safe margins, contrast backing and a consistent hierarchy; it must not obscure the subject or important architectural details. Scene movement and text entrance should feel like one coordinated shot.
+- This is a visual system, not approval of every rendered block. A fresh one-block render and visual inspection are required before rolling the treatment into the full 27-block rerender. Previously rendered artifacts retain their original SHA and are not silently reclassified as revised.
