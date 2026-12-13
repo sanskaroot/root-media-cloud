@@ -16,8 +16,8 @@ defenders='<rect width="1280" height="720" fill="#d9e8d6"/><path d="M0 500Q350 4
 scenes=''.join([scene("campus",campus),scene("army",army),scene("battle",battle),scene("map",india),scene("defence",defenders)])
 word_html=''.join(f'<span class="word" id="{w["id"]}">{html.escape(w["normalized_hindi_suggestion"])}</span>' for w in words)
 word_data=json.dumps([{"id":w["id"],"start":w["start_seconds"],"end":min(10,w["end_seconds"])} for w in words],ensure_ascii=False)
-doc='''<!doctype html><html lang="hi"><head><meta charset="utf-8"><script src="../../node_modules/gsap/dist/gsap.min.js"></script><style>
-@font-face{font-family:Deva;src:url('../../capture/assets/fonts/noto-sans-devanagari.woff2')}
+doc='''<!doctype html><html lang="hi"><head><meta charset="utf-8"><script src="assets/gsap.min.js"></script><style>
+@font-face{font-family:Deva;src:url('assets/noto-sans-devanagari.woff2')}
 *{box-sizing:border-box}html,body,#root{margin:0;width:1280px;height:720px;overflow:hidden;background:#e8e2ce}
 #root{position:relative;background:#dfe8d4}.scene{position:absolute;inset:0;opacity:0;transform:scale(1.05)}svg{width:100%;height:100%}
 .wordbar{position:absolute;left:58px;right:58px;bottom:40px;height:112px;padding:20px 28px;border-left:7px solid #d18b34;background:linear-gradient(90deg,#123c2cF2,#123c2cA8,transparent);color:#fff7e6}
