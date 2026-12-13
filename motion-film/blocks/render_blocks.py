@@ -90,7 +90,7 @@ svg{{position:absolute;inset:0;width:100%;height:100%;overflow:visible}}
 .index{{position:absolute;right:130px;top:90px;font:600 20px monospace;letter-spacing:.28em;color:#d2ad6b}}
 .horizon{{position:absolute;left:8%;right:8%;bottom:80px;height:2px;background:linear-gradient(90deg,transparent,#d2ad6b,transparent);transform-origin:center}}
 </style></head><body><div id="root" data-composition-id="b{n:02d}" data-width="1920" data-height="1080" data-fps="30" data-start="0" data-duration="{dur:.6f}">
-<div class="field"></div><div class="haze"></div><div class="stage">{artwork}</div>
+<div class="field"></div><div class="haze"></div><div class="stage"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Shaurya Bhawan conceptual motion artwork">{artwork}</svg></div>
 <div class="editorial">{safe}</div><div class="index">SHAURYA BHAWAN / {n:02d}</div><div class="horizon"></div></div>
 <script>
 const tl=gsap.timeline({{paused:true}});
@@ -232,6 +232,10 @@ def main():
     if args.mode=="validate":
         assert abs(sum(durations)-plan["source_duration_seconds"]-26*HANDLE)<.01
         assert all((COMPS/f"block-{i:02d}.html").is_file() for i in range(1,28))
+        for i in range(1,28):
+            markup=(COMPS/f"block-{i:02d}.html").read_text(encoding="utf-8")
+            assert '<svg xmlns="http://www.w3.org/2000/svg"' in markup, f"Block {i} missing SVG namespace root"
+            assert any(tag in markup for tag in ("<circle", "<path", "<rect", "<polygon")), f"Block {i} has no SVG geometry"
         print(json.dumps({"result":"PASS","blocks":27,"subtitles":False,"sum_render_durations":sum(durations)},indent=2))
         return
     if args.mode=="build":

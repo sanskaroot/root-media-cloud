@@ -109,8 +109,10 @@ jobs:
           npx hyperframes compositions > ../output/hyperframes-compositions.txt
           npx hyperframes lint index.html --json > ../output/hyperframes-lint.json
           npx hyperframes render -c blocks/compositions/block-01.html --output ../output/hyperframes-smoke.mp4 --fps 30 --quality high
+          ffmpeg -hide_banner -y -ss 5 -i ../output/hyperframes-smoke.mp4 -frames:v 1 ../output/hyperframes-smoke-frame.png
           python3 - <<'PY'
           import json, subprocess
+          from PIL import Image
           manifest=json.load(open("../output/block-manifest.json",encoding="utf-8"))
           expected=float(manifest["blocks"][0]["render_duration"])
           p=json.loads(subprocess.check_output([
@@ -123,10 +125,19 @@ jobs:
           assert not any(s.get("codec_type")=="audio" for s in p["streams"]), p
           actual=float(p["format"]["duration"])
           assert abs(actual-expected)<=0.08, (actual,expected)
+          im=Image.open("../output/hyperframes-smoke-frame.png").convert("RGB")
+          w,h=im.size
+          crop=im.crop((int(w*.2),int(h*.18),int(w*.8),int(h*.82)))
+          px=list(crop.getdata())
+          warm=sum(1 for r,g,b in px if r>100 and g>65 and r>g*1.15 and r>b*1.15)
+          ratio=warm/len(px)
+          assert ratio>0.001, f"Visible vector-art gate failed: warm-pixel ratio={ratio:.6f}"
           open("../output/hyperframes-smoke-probe.json","w").write(json.dumps({
               "result":"PASS","expected_duration_seconds":expected,
-              "actual_duration_seconds":actual,"video":v,"silent":True},indent=2)+"\\n")
-          print(f"HyperFrames smoke render PASS: {actual:.3f}s, 1920x1080, 30fps, silent")
+              "actual_duration_seconds":actual,"video":v,"silent":True,
+              "visual_gate":"PASS","central_warm_pixel_ratio":ratio,
+              "sample_frame":"hyperframes-smoke-frame.png"},indent=2)+"\\n")
+          print(f"HyperFrames smoke PASS: {actual:.3f}s, 1920x1080/30fps, silent; visible-art pixel ratio={ratio:.4%}")
           PY
 
       - name: Benchmark one genuine 3D shot with Blender
