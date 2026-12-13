@@ -361,3 +361,11 @@ REGISTERED FIRST — cinematic motion upgrade scope committed before implementat
 - Register-first remediation: replace the negated pipeline with an explicit `if ffprobe ... | grep -q subtitle; then echo ...; exit 1; fi`, then re-run and inspect all checks on the new exact head. No merge until checks pass; no render has run.
 
 - Implemented the second SC2251 fix after registering it: replaced the remaining top-level negated `ffprobe | grep` pipeline with a captured `ffprobe` result and explicit non-empty check. Commit: `60f7c11c4e10db48bbd8ec50db665be5dc205d7e`. Fresh PR checks are now required; merge remains gated on success.
+
+
+## PR #130 merge verification and production dispatch gate — 2026-12-13
+- PR #130 merged successfully after all 10 substantive checks completed successfully; `render` and `live-smoke` were intentionally skipped. Final inspected head: `df2bf3fdf2e8c179df7a96203730c5e7c48622d9`.
+- Merge commit on `main`: `f952cb10706220e60ea140f79c53823f9852a068` (squash merge). PR URL: https://github.com/sanskaroot/root-media-cloud/pull/130.
+- CI evidence: all active required checks success, including `preflight` and `cpu-preflight`; skipped render check means no film render evidence. No Blender/HyperFrames/FFmpeg end-to-end render or final QC is claimed.
+- Next gate: verify the manual-only modular workflow exists on `main`, inspect active workflow runs, and start exactly one run only if a supported workflow-dispatch action is available. The connected GitHub tool catalog was inspected; it exposes no workflow-dispatch action. Do not trigger another workflow as a substitute. If dispatch remains unavailable, report that limitation and leave rendering pending.
+- User's approval was for PR #130 merge and starting the registered production path; no YouTube publishing, paid services, credential changes, or destructive cleanup are authorized.
