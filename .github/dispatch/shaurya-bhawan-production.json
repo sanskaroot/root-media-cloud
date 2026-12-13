@@ -9,6 +9,9 @@
   "required_preflight": "hyperframes-project-discovery-font-lint-and-block-01-smoke-render",
   "full_render_only_after_smoke_pass": true,
   "user_authorized": true,
-  "execution_mode": "smoke-only",
-  "full_render_only_after_visual_review": true
+  "execution_mode": "one-block-only",
+  "full_render_only_after_visual_review": true,
+  "mode": "block",
+  "block_number": 1,
+  "reason": "Serial production: Block 01 only; review and QC must pass before Block 02."
 }
