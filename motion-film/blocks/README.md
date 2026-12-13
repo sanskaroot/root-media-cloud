@@ -11,7 +11,7 @@ The production is planned as 27 independent visual units: 26 nominal 10-second b
 
 ## Current status
 
-Shot plan authored and committed. Renderer implementation, Blender benchmark, independent block renders, FFmpeg assembly and runtime QC are pending. No new workflow run has been launched by this shot-plan commit.
+Shot plan authored and committed. Modular renderer and manual-only workflow are now implemented on the feature branch; Blender benchmark, independent block renders, FFmpeg assembly and runtime QC remain pending. No modular workflow run has been dispatched.
 
 
 ## Modular implementation added — 2026-12-13
