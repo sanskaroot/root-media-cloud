@@ -983,3 +983,13 @@ REGISTERED FIRST — modern polish revision authorized; implementation and fresh
 - ROOT CAUSE: pinned Three.js 0.180.0 no longer ships the legacy classic-script `node_modules/three/build/three.min.js` file expected by this workflow. The workflow's `test -s` `three.min.js` guard failed after npm install. This is a dependency-path/version mismatch, not a render-quality result.
 - CORRECTION PLAN: use a pinned Three.js release that still provides the classic browser UMD/minified build required by the current `window.THREE` composition, verify the file exists during installation, then retry the same Block 01-only workflow. Keep the local bundle path and do not silently switch to a different runtime mode.
 - STATUS: BLOCKED AT DEPENDENCY INSTALL / NO VIDEO GENERATED / NO CREATIVE ACCEPTANCE CLAIMED.
+
+
+### Three.js / HyperFrames lint failure — Actions run 49108212874
+- RESULT: Three.js 0.160.1 compatibility correction succeeded. Dependency/font setup PASS; Block 01 builder PASS; manifest checks PASS (15 word tokens, six visual beats, 10s, 1280x720, 30fps, silent, GSAP + Three.js present).
+- FAILURE GATE: HyperFrames lint (npx hyperframes lint) returned ok:false, errorCount:1; render and technical QC were skipped. Diagnostic artifact 16673483917 contains the lint JSON; no MP4 was produced.
+- EXACT LINT ERROR: requestanimationframe_in_composition at block-01.html line 182. The Three.js animation loop uses requestAnimationFrame, which advances on wall-clock time and is not synchronized with HyperFrames frame capture / GSAP timeline. This risks flicker and missed frames.
+- ROOT CAUSE: Three.js visual loop is not deterministic under HyperFrames capture. This is now a composition animation-clock integration defect, not a missing Three.js dependency.
+- CORRECTIVE PLAN (register before implementation): remove the independent requestAnimationFrame loop. Drive Three.js scene updates/rendering from the GSAP master timeline onUpdate (or a capture-time hook supported by HyperFrames); ensure each captured frame derives its Three.js state from timeline time, with no wall-clock animation. Keep the visible 3D accent only if lint and hosted render prove it works; otherwise fail closed and document the blocker rather than bypassing lint.
+- NEXT GATE: rerun lint first; only if lint is clean, run HyperFrames render, FFmpeg encode, FFprobe/black-freeze checks, contact-sheet inspection and SHA-256. No creative acceptance is implied.
+- STATUS: DEPENDENCY + COMPOSITION BUILD PASS / LINT FAIL / NO MP4 / BLOCK 01 ONLY / BLOCKS 02–27 LOCKED.
