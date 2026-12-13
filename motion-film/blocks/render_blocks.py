@@ -184,8 +184,6 @@ def aim(frame,angle,radius=23,height=11):
  cam.rotation_euler=(Vector((0,0,1.0))-cam.location).to_track_quat("-Z","Y").to_euler()
  cam.keyframe_insert(data_path="location",frame=frame);cam.keyframe_insert(data_path="rotation_euler",frame=frame)
 aim(1,-.85);aim(frames*.52,.1);aim(frames,1.0)
-for fc in cam.animation_data.action.fcurves:
- for kp in fc.keyframe_points: kp.interpolation="BEZIER"
 scene.view_settings.view_transform="AgX"
 scene.render.filepath=out+"/frame_"
 scene.camera.data.dof.use_dof=True;scene.camera.data.dof.focus_distance=22;scene.camera.data.dof.aperture_fstop=8
