@@ -1,0 +1,49 @@
+name: Shaurya Blender Block 01
+on:
+  push:
+    branches: [feat/shaurya-blender-block01-20261213]
+    paths:
+      - 'production/shaurya-blender/**'
+      - '.github/workflows/shaurya-blender-block01.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render-block-01:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender and FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender ffmpeg
+      - name: Render fresh Blender scene at 720p30
+        env:
+          BLENDER_OUTPUT: ${{ github.workspace }}/block01.mp4
+        run: blender --background --factory-startup --python production/shaurya-blender/block01.py
+      - name: Technical QC and SHA-256
+        run: |
+          set -euo pipefail
+          test -s block01.mp4
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,codec_name,pix_fmt -show_entries format=duration -of json block01.mp4 > qc.json
+          python - <<'PY'
+          import json
+          q=json.load(open('qc.json')); v=q['streams'][0]; d=float(q['format']['duration'])
+          assert (v['width'],v['height'])==(1280,720),v
+          assert v['r_frame_rate']=='30/1',v
+          assert abs(d-10.0)<0.08,d
+          print('QC PASS: 1280x720, 30fps, duration',d,'codec',v['codec_name'])
+          PY
+          ffmpeg -y -i block01.mp4 -vf "select='eq(n,0)+eq(n,75)+eq(n,150)+eq(n,225)+eq(n,299)',scale=640:-1,tile=5x1" -frames:v 1 review.jpg
+          sha256sum block01.mp4 | tee SHA256SUMS
+      - name: Upload Block 01 review package
+        uses: actions/upload-artifact@v4
+        with:
+          name: shaurya-blender-block01-review
+          path: |
+            block01.mp4
+            qc.json
+            review.jpg
+            SHA256SUMS
+          retention-days: 90
