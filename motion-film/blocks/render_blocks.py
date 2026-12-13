@@ -201,7 +201,8 @@ def encode_png_sequence(folder, outfile, duration):
 
 def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument("--mode",choices=["build","render","validate","benchmark"],default="build")
+    ap.add_argument("--mode",choices=["build","build-one","render-one","validate","benchmark"],default="build")
+    ap.add_argument("--block-index",type=int,help="Render exactly this one block (1..27); required for render-one")
     ap.add_argument("--use-blender",action="store_true",help="Use Blender for the benchmark-approved 3D subset")
     args=ap.parse_args()
     plan=json.loads(PLAN.read_text(encoding="utf-8"))
@@ -212,17 +213,24 @@ def main():
     durations=[]
     for b in blocks:
         nominal=float(b[2])-float(b[1])
-        d=nominal+(HANDLE if b[0]<len(blocks) else 0)
-        durations.append(d)
-        composition(b,d,COMPS/f"block-{b[0]:02d}.html")
-    # HyperFrames projects require a root index.html. Use the authored first shot
-    # as the default project entrypoint; individual blocks remain independently addressable.
-    root_html=(COMPS/"block-01.html").read_text(encoding="utf-8")
-    root_html=root_html.replace("../../node_modules/gsap/dist/gsap.min.js",
-                                "./node_modules/gsap/dist/gsap.min.js",1)
-    root_html=root_html.replace("../../capture/assets/fonts/noto-sans-devanagari.woff2",
-                                "capture/assets/fonts/noto-sans-devanagari.woff2",1)
-    (ROOT/"motion-film/index.html").write_text(root_html,encoding="utf-8")
+        durations.append(nominal+(HANDLE if b[0]<len(blocks) else 0))
+    if args.mode=="build-one" and (args.block_index is None or not 1 <= args.block_index <= 27):
+        raise SystemExit("--block-index 1..27 is required for build-one")
+    selected_blocks = blocks if args.block_index is None else [b for b in blocks if b[0]==args.block_index]
+    if args.mode=="build-one":
+        for b in selected_blocks:
+            composition(b,durations[b[0]-1],COMPS/f"block-{b[0]:02d}.html")
+    elif args.mode=="build":
+        for b,d in zip(blocks,durations):
+            composition(b,d,COMPS/f"block-{b[0]:02d}.html")
+    if args.mode in ("build","build-one"):
+        entry_index = args.block_index or 1
+        root_html=(COMPS/f"block-{entry_index:02d}.html").read_text(encoding="utf-8")
+        root_html=root_html.replace("../../node_modules/gsap/dist/gsap.min.js",
+                                    "./node_modules/gsap/dist/gsap.min.js",1)
+        root_html=root_html.replace("../../capture/assets/fonts/noto-sans-devanagari.woff2",
+                                    "capture/assets/fonts/noto-sans-devanagari.woff2",1)
+        (ROOT/"motion-film/index.html").write_text(root_html,encoding="utf-8")
     manifest={"source_duration_seconds":plan["source_duration_seconds"],"fps":FPS,"resolution":f"{W}x{H}",
       "transition_handle_seconds":HANDLE,"subtitles":False,"audio_embedded_in_blocks":False,
       "blocks":[{"index":b[0],"source_start":b[1],"source_end":b[2],"nominal_duration":round(b[2]-b[1],6),
@@ -230,16 +238,21 @@ def main():
         "composition":str(COMPS/f"block-{b[0]:02d}.html")} for b,d in zip(blocks,durations)]}
     (OUT/"block-manifest.json").write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+"\n")
     if args.mode=="validate":
-        assert abs(sum(durations)-plan["source_duration_seconds"]-26*HANDLE)<.01
-        assert all((COMPS/f"block-{i:02d}.html").is_file() for i in range(1,28))
-        for i in range(1,28):
-            markup=(COMPS/f"block-{i:02d}.html").read_text(encoding="utf-8")
+        checked=[args.block_index] if args.block_index is not None else list(range(1,28))
+        if args.block_index is None:
+            assert abs(sum(durations)-plan["source_duration_seconds"]-26*HANDLE)<.01
+        for i in checked:
+            path=COMPS/f"block-{i:02d}.html"
+            assert path.is_file(), f"Block {i} composition missing"
+            markup=path.read_text(encoding="utf-8")
             assert '<svg xmlns="http://www.w3.org/2000/svg"' in markup, f"Block {i} missing SVG namespace root"
             assert any(tag in markup for tag in ("<circle", "<path", "<rect", "<polygon")), f"Block {i} has no SVG geometry"
-        print(json.dumps({"result":"PASS","blocks":27,"subtitles":False,"sum_render_durations":sum(durations)},indent=2))
+        print(json.dumps({"result":"PASS","blocks_checked":checked,"subtitles":False,
+            "sum_render_durations":sum(durations) if args.block_index is None else None},indent=2))
         return
-    if args.mode=="build":
-        print(json.dumps({"result":"BUILT","blocks":27,"compositions":str(COMPS),"blender_candidates":sorted(BLENDER_BLOCKS)},indent=2))
+    if args.mode in ("build","build-one"):
+        print(json.dumps({"result":"BUILT","blocks_built":[b[0] for b in selected_blocks],
+            "composition_directory":str(COMPS),"blender_candidates":sorted(BLENDER_BLOCKS)},indent=2))
         return
     if args.mode=="benchmark":
         b=blocks[2]; frame_dir=OUT/"blender-benchmark-frames"; frame_dir.mkdir(exist_ok=True)
@@ -256,31 +269,62 @@ def main():
         print(json.dumps(report,indent=2))
         if not all(checks.values()): raise SystemExit("Blender benchmark failed")
         return
-    # Runtime rendering is intentionally one workflow pass, never silently repeated.
-    for b,d in zip(blocks,durations):
-        n=b[0]; out=OUT/f"block-{n:02d}.mp4"
+    # Deliberately render exactly one selected block per invocation.
+    if args.mode=="render-one":
+        if args.block_index is None or not 1 <= args.block_index <= 27:
+            raise SystemExit("--block-index 1..27 is required for render-one")
+        n=args.block_index
+        b=next(x for x in blocks if x[0]==n)
+        d=durations[n-1]
+        out=OUT/f"block-{n:02d}.mp4"
         started=time.time()
         if args.use_blender and n in BLENDER_BLOCKS:
-            frame_dir=OUT/f"blender-{n:02d}"; frame_dir.mkdir(exist_ok=True)
+            frame_dir=OUT/f"blender-{n:02d}-frames"
+            if frame_dir.exists(): shutil.rmtree(frame_dir)
+            frame_dir.mkdir(parents=True)
             script=blender_script(b,d,OUT)
             frames=round(d*FPS)
             run(["blender","-b","--python",str(script),"--",str(frame_dir),str(frames),str(n)])
             encode_png_sequence(frame_dir,out,d)
-            shutil.rmtree(frame_dir)
-            renderer="Blender 3D"
         else:
             comp=COMPS/f"block-{n:02d}.html"
             run(["npx","hyperframes","render","-c",str(comp.relative_to(ROOT/"motion-film")),
                  "--output",str(out),"--fps",str(FPS),"--quality","high"],cwd=ROOT/"motion-film")
-            renderer="HyperFrames + GSAP"
-        p=probe(out); v=next((s for s in p["streams"] if s["codec_type"]=="video"),None)
+            frame_dir=OUT/f"block-{n:02d}-frames"
+            frame_dir.mkdir(exist_ok=True)
+        renderer="Blender 3D" if args.use_blender and n in BLENDER_BLOCKS else "HyperFrames + GSAP"
+        p=probe(out); v=next((x for x in p["streams"] if x["codec_type"]=="video"),None)
+        from PIL import Image, ImageChops, ImageStat
+        sample_paths=[]
+        for label,at in [("start",.12),("middle",d*.5),("end",max(.12,d-.12))]:
+            frame=frame_dir/f"{label}.png"
+            run(["ffmpeg","-hide_banner","-y","-ss",f"{at:.3f}","-i",str(out),"-frames:v","1","-q:v","2",str(frame)],
+                stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+            sample_paths.append(frame)
+        images=[Image.open(x).convert("RGB") for x in sample_paths]
+        variances=[sum(ImageStat.Stat(im).var)/3 for im in images]
+        diffs=[sum(ImageStat.Stat(ImageChops.difference(images[0],im)).mean)/3 for im in images[1:]]
+        nonblank=all(vv>8.0 for vv in variances)
+        visible_motion=all(x>0.35 for x in diffs)
         checks={"video_stream":bool(v),"dimensions":bool(v and v.get("width")==W and v.get("height")==H),
           "fps":bool(v and v.get("avg_frame_rate")=="30/1"),"duration":abs(float(p["format"]["duration"])-d)<=.08,
-          "silent_block":not any(s["codec_type"]=="audio" for s in p["streams"]),"sha256":bool(sha(out))}
+          "silent_block":not any(x["codec_type"]=="audio" for x in p["streams"]),
+          "three_review_frames":all(x.is_file() and x.stat().st_size>1000 for x in sample_paths),
+          "non_blank_frames":nonblank,"motion_between_samples":visible_motion,"sha256":bool(sha(out))}
         record={"block":n,"renderer":renderer,"probe":p,"sha256":sha(out),"render_seconds":round(time.time()-started,2),
-          "checks":checks,"result":"PASS" if all(checks.values()) else "FAIL"}
+          "checks":checks,"frame_variance":variances,"frame_difference_mean":diffs,
+          "review_frames":[str(x.relative_to(ROOT)) for x in sample_paths],
+          "visual_review":"AUTOMATED_SCREENING_ONLY_HUMAN_REVIEW_REQUIRED",
+          "result":"PASS" if all(checks.values()) else "FAIL"}
         (OUT/f"block-{n:02d}-qc.json").write_text(json.dumps(record,indent=2)+"\n")
+        sheet=Image.new("RGB",(960,180),(8,19,33))
+        for i,im in enumerate(images):
+            im.thumbnail((320,180)); sheet.paste(im,(i*320,0))
+        sheet.save(OUT/f"block-{n:02d}-review.jpg",quality=90)
         print(json.dumps(record,ensure_ascii=False))
         if not all(checks.values()): raise SystemExit(f"Block {n} QC failed")
-    print("All block renders and per-block QC passed.")
+        return
+    if args.mode=="render":
+        raise SystemExit("Batch rendering is disabled. Use --mode render-one --block-index N.")
+
 if __name__=="__main__": main()

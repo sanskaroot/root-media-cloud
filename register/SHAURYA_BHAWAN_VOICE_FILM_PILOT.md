@@ -547,3 +547,22 @@ REGISTERED FIRST — cinematic motion upgrade scope committed before implementat
 **Execution enforcement:** implement this as the workflow's actual dependency/state gates and manifest checks—not merely documentation. Do not run a 27-block batch render before this serial per-block QC/freeze loop exists. Do not dispatch full production until the workflow implementation and its tests demonstrate the gate order. Chat remains text-only; assets/evidence live in GitHub artifacts. Free-first; no paid services, credentials, destructive cleanup or YouTube publishing.
 
 **Status:** POLICY REGISTERED. Workflow enforcement/implementation and runtime evidence are still pending; no claim that the existing workflow already follows this policy.
+
+
+## SERIAL BLOCK IMPLEMENTATION — BRANCH EVIDENCE — 2026-12-13
+
+### IMPLEMENTED ON FEATURE BRANCH (NOT YET MERGED)
+- Branch: `feat/shaurya-serial-block-qc-20261213`.
+- Renderer commit: `6140236b00f3b1fe5a7b122254f38fb3f9fed956` — adds `build-one` and `render-one --block-index N`; batch render mode is rejected. Only the selected block composition is generated for a block run.
+- Workflow commits: `4d6780b2a1e3a30dc51968bee8f5359adbe56cd7`, `59dd50d659ec3fb63473455b4309dcb546b578c4`, `720377edccdb776008541f19ab3047f603585589` — workflow now offers smoke or one selected block, and no full/batch rendering or final assembly step is exposed.
+- Each selected block is rendered as a separate silent MP4, probed for resolution/FPS/duration/audio absence, sampled at start/middle/end, screened for nonblank frames and frame changes, and recorded with SHA-256/QC JSON/review strip. Per-block artifacts are named by block number and retained for 90 days.
+- For candidate blocks 03/04/17/26, a short free Blender benchmark is attempted first; Blender is used for the selected candidate only if the benchmark passes. Otherwise HyperFrames fallback is recorded.
+- Workflow build step creates only the requested block composition, not all 27 compositions. Smoke mode builds/renders only block 01.
+
+### REVIEW / ASSEMBLY BOUNDARIES
+- Automated visual screening is not human creative acceptance. Each uploaded block review package must be inspected before dispatching the next block.
+- **Known remaining gap:** separate workflow runs produce separate artifacts; a durable 27-row cross-run approval manifest and a final gated FFmpeg job that collects all 27 approved artifacts still need implementation. Do not start final assembly until that collection/approval mechanism exists and all 27 are approved.
+- No 27-block full render has been started by this branch. No final film is claimed. Existing smoke artifact remains a prior proof only, not approval of block 01's creative quality.
+
+### STATUS
+PARTIAL — serial per-block implementation is on a feature branch; static/hosted CI and first selected-block runtime evidence are pending. Human creative review and final FFmpeg assembly remain blocked.

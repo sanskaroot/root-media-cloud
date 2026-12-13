@@ -3002,3 +3002,11 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 **Execution enforcement:** implement this as the workflow's actual dependency/state gates and manifest checks—not merely documentation. Do not run a 27-block batch render before this serial per-block QC/freeze loop exists. Do not dispatch full production until the workflow implementation and its tests demonstrate the gate order. Chat remains text-only; assets/evidence live in GitHub artifacts. Free-first; no paid services, credentials, destructive cleanup or YouTube publishing.
 
 **Status:** POLICY REGISTERED. Workflow enforcement/implementation and runtime evidence are still pending; no claim that the existing workflow already follows this policy.
+
+
+### Shaurya Bhawan serial block enforcement — feature branch — 2026-12-13
+- Implemented on `feat/shaurya-serial-block-qc-20261213`: selected-block-only composition generation and render; no 27-block batch/full mode in the workflow. Renderer commit `6140236b00f3b1fe5a7b122254f38fb3f9fed956`; workflow commits `4d6780b2`, `59dd50d6`, `720377ed`; README commit `5ca8ea56`; detailed register commit `30eb2260`.
+- One workflow dispatch chooses one block number. It builds/renders only that block, runs stream/duration/audio/blank/motion automated screening, saves review frames/QC/SHA and uploads a named 90-day artifact. Blender benchmark is attempted only for selected 3D candidates.
+- Automated screening is not creative approval; inspect each block package before moving to the next.
+- Remaining BLOCKER: implement durable cross-run 27-row approval/collection manifest and a separate final FFmpeg assembly workflow that downloads all 27 approved block artifacts. No final assembly until this gate exists. No runtime test or merge claimed yet.
+- Status: PARTIAL / implementation on feature branch; static/CI/runtime evidence pending.
