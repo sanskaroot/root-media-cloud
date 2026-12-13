@@ -201,7 +201,7 @@ def encode_png_sequence(folder, outfile, duration):
 
 def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument("--mode",choices=["build","render-one","validate","benchmark"],default="build")
+    ap.add_argument("--mode",choices=["build","build-one","render-one","validate","benchmark"],default="build")
     ap.add_argument("--block-index",type=int,help="Render exactly this one block (1..27); required for render-one")
     ap.add_argument("--use-blender",action="store_true",help="Use Blender for the benchmark-approved 3D subset")
     args=ap.parse_args()
@@ -213,12 +213,18 @@ def main():
     durations=[]
     for b in blocks:
         nominal=float(b[2])-float(b[1])
-        d=nominal+(HANDLE if b[0]<len(blocks) else 0)
-        durations.append(d)
-        composition(b,d,COMPS/f"block-{b[0]:02d}.html")
-    # HyperFrames projects require a root index.html. Use the authored first shot
-    # as the default project entrypoint; individual blocks remain independently addressable.
-    root_html=(COMPS/"block-01.html").read_text(encoding="utf-8")
+        durations.append(nominal+(HANDLE if b[0]<len(blocks) else 0))
+    if args.mode=="build-one" and (args.block_index is None or not 1 <= args.block_index <= 27):
+        raise SystemExit("--block-index 1..27 is required for build-one")
+    selected_blocks = blocks if args.block_index is None else [b for b in blocks if b[0]==args.block_index]
+    if args.mode=="build-one":
+        for b in selected_blocks:
+            composition(b,durations[b[0]-1],COMPS/f"block-{b[0]:02d}.html")
+    elif args.mode=="build":
+        for b,d in zip(blocks,durations):
+            composition(b,d,COMPS/f"block-{b[0]:02d}.html")
+    entry_index = args.block_index or 1
+    root_html=(COMPS/f"block-{entry_index:02d}.html").read_text(encoding="utf-8")
     root_html=root_html.replace("../../node_modules/gsap/dist/gsap.min.js",
                                 "./node_modules/gsap/dist/gsap.min.js",1)
     root_html=root_html.replace("../../capture/assets/fonts/noto-sans-devanagari.woff2",
@@ -231,16 +237,21 @@ def main():
         "composition":str(COMPS/f"block-{b[0]:02d}.html")} for b,d in zip(blocks,durations)]}
     (OUT/"block-manifest.json").write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+"\n")
     if args.mode=="validate":
-        assert abs(sum(durations)-plan["source_duration_seconds"]-26*HANDLE)<.01
-        assert all((COMPS/f"block-{i:02d}.html").is_file() for i in range(1,28))
-        for i in range(1,28):
-            markup=(COMPS/f"block-{i:02d}.html").read_text(encoding="utf-8")
+        checked=[args.block_index] if args.block_index is not None else list(range(1,28))
+        if args.block_index is None:
+            assert abs(sum(durations)-plan["source_duration_seconds"]-26*HANDLE)<.01
+        for i in checked:
+            path=COMPS/f"block-{i:02d}.html"
+            assert path.is_file(), f"Block {i} composition missing"
+            markup=path.read_text(encoding="utf-8")
             assert '<svg xmlns="http://www.w3.org/2000/svg"' in markup, f"Block {i} missing SVG namespace root"
             assert any(tag in markup for tag in ("<circle", "<path", "<rect", "<polygon")), f"Block {i} has no SVG geometry"
-        print(json.dumps({"result":"PASS","blocks":27,"subtitles":False,"sum_render_durations":sum(durations)},indent=2))
+        print(json.dumps({"result":"PASS","blocks_checked":checked,"subtitles":False,
+            "sum_render_durations":sum(durations) if args.block_index is None else None},indent=2))
         return
-    if args.mode=="build":
-        print(json.dumps({"result":"BUILT","blocks":27,"compositions":str(COMPS),"blender_candidates":sorted(BLENDER_BLOCKS)},indent=2))
+    if args.mode in ("build","build-one"):
+        print(json.dumps({"result":"BUILT","blocks_built":[b[0] for b in selected_blocks],
+            "composition_directory":str(COMPS),"blender_candidates":sorted(BLENDER_BLOCKS)},indent=2))
         return
     if args.mode=="benchmark":
         b=blocks[2]; frame_dir=OUT/"blender-benchmark-frames"; frame_dir.mkdir(exist_ok=True)
