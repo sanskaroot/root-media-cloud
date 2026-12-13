@@ -201,7 +201,8 @@ def encode_png_sequence(folder, outfile, duration):
 
 def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument("--mode",choices=["build","render","validate","benchmark"],default="build")
+    ap.add_argument("--mode",choices=["build","render-one","validate","benchmark"],default="build")
+    ap.add_argument("--block-index",type=int,help="Render exactly this one block (1..27); required for render-one")
     ap.add_argument("--use-blender",action="store_true",help="Use Blender for the benchmark-approved 3D subset")
     args=ap.parse_args()
     plan=json.loads(PLAN.read_text(encoding="utf-8"))
@@ -256,31 +257,62 @@ def main():
         print(json.dumps(report,indent=2))
         if not all(checks.values()): raise SystemExit("Blender benchmark failed")
         return
-    # Runtime rendering is intentionally one workflow pass, never silently repeated.
-    for b,d in zip(blocks,durations):
-        n=b[0]; out=OUT/f"block-{n:02d}.mp4"
+    # Deliberately render exactly one selected block per invocation.
+    if args.mode=="render-one":
+        if args.block_index is None or not 1 <= args.block_index <= 27:
+            raise SystemExit("--block-index 1..27 is required for render-one")
+        n=args.block_index
+        b=next(x for x in blocks if x[0]==n)
+        d=durations[n-1]
+        out=OUT/f"block-{n:02d}.mp4"
         started=time.time()
         if args.use_blender and n in BLENDER_BLOCKS:
-            frame_dir=OUT/f"blender-{n:02d}"; frame_dir.mkdir(exist_ok=True)
+            frame_dir=OUT/f"blender-{n:02d}-frames"
+            if frame_dir.exists(): shutil.rmtree(frame_dir)
+            frame_dir.mkdir(parents=True)
             script=blender_script(b,d,OUT)
             frames=round(d*FPS)
             run(["blender","-b","--python",str(script),"--",str(frame_dir),str(frames),str(n)])
             encode_png_sequence(frame_dir,out,d)
-            shutil.rmtree(frame_dir)
-            renderer="Blender 3D"
         else:
             comp=COMPS/f"block-{n:02d}.html"
             run(["npx","hyperframes","render","-c",str(comp.relative_to(ROOT/"motion-film")),
                  "--output",str(out),"--fps",str(FPS),"--quality","high"],cwd=ROOT/"motion-film")
-            renderer="HyperFrames + GSAP"
-        p=probe(out); v=next((s for s in p["streams"] if s["codec_type"]=="video"),None)
+            frame_dir=OUT/f"block-{n:02d}-frames"
+            frame_dir.mkdir(exist_ok=True)
+        renderer="Blender 3D" if args.use_blender and n in BLENDER_BLOCKS else "HyperFrames + GSAP"
+        p=probe(out); v=next((x for x in p["streams"] if x["codec_type"]=="video"),None)
+        from PIL import Image, ImageChops, ImageStat
+        sample_paths=[]
+        for label,at in [("start",.12),("middle",d*.5),("end",max(.12,d-.12))]:
+            frame=frame_dir/f"{label}.png"
+            run(["ffmpeg","-hide_banner","-y","-ss",f"{at:.3f}","-i",str(out),"-frames:v","1","-q:v","2",str(frame)],
+                stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+            sample_paths.append(frame)
+        images=[Image.open(x).convert("RGB") for x in sample_paths]
+        variances=[sum(ImageStat.Stat(im).var)/3 for im in images]
+        diffs=[sum(ImageStat.Stat(ImageChops.difference(images[0],im)).mean)/3 for im in images[1:]]
+        nonblank=all(vv>8.0 for vv in variances)
+        visible_motion=all(x>0.35 for x in diffs)
         checks={"video_stream":bool(v),"dimensions":bool(v and v.get("width")==W and v.get("height")==H),
           "fps":bool(v and v.get("avg_frame_rate")=="30/1"),"duration":abs(float(p["format"]["duration"])-d)<=.08,
-          "silent_block":not any(s["codec_type"]=="audio" for s in p["streams"]),"sha256":bool(sha(out))}
+          "silent_block":not any(x["codec_type"]=="audio" for x in p["streams"]),
+          "three_review_frames":all(x.is_file() and x.stat().st_size>1000 for x in sample_paths),
+          "non_blank_frames":nonblank,"motion_between_samples":visible_motion,"sha256":bool(sha(out))}
         record={"block":n,"renderer":renderer,"probe":p,"sha256":sha(out),"render_seconds":round(time.time()-started,2),
-          "checks":checks,"result":"PASS" if all(checks.values()) else "FAIL"}
+          "checks":checks,"frame_variance":variances,"frame_difference_mean":diffs,
+          "review_frames":[str(x.relative_to(ROOT)) for x in sample_paths],
+          "visual_review":"AUTOMATED_SCREENING_ONLY_HUMAN_REVIEW_REQUIRED",
+          "result":"PASS" if all(checks.values()) else "FAIL"}
         (OUT/f"block-{n:02d}-qc.json").write_text(json.dumps(record,indent=2)+"\n")
+        sheet=Image.new("RGB",(960,180),(8,19,33))
+        for i,im in enumerate(images):
+            im.thumbnail((320,180)); sheet.paste(im,(i*320,0))
+        sheet.save(OUT/f"block-{n:02d}-review.jpg",quality=90)
         print(json.dumps(record,ensure_ascii=False))
         if not all(checks.values()): raise SystemExit(f"Block {n} QC failed")
-    print("All block renders and per-block QC passed.")
+        return
+    if args.mode=="render":
+        raise SystemExit("Batch rendering is disabled. Use --mode render-one --block-index N.")
+
 if __name__=="__main__": main()
