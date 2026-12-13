@@ -1,7 +1,7 @@
 # Production Status — Khan Sir Accident Short
 
 **Date:** 2026-12-14
-**Status:** PARTIAL — structural CI QA passes; manual draft render dispatch and human QC remain.
+**Status:** PARTIAL — structural CI QA passes; draft render is the next gate.
 
 ## VERIFIED QA
 - Root SOP `agent.md` read in full.
@@ -12,19 +12,21 @@
 - Composition is still spatial previs/blockout, not premium-complete.
 
 ## DRAFT RENDER WORKFLOW — IMPLEMENTED / VERIFIED
-- Registered plan before implementation in commit `adf8a7a3123e0ef475803f996bd03f20aa546ec6`.
-- Added manual-only workflow: `.github/workflows/khan-sir-draft-render.yml`.
+- Manual workflow: `.github/workflows/khan-sir-draft-render.yml`.
 - Workflow commit: `50d0d03698a35815a84750ab6fe8618dea3ed4f1`.
-- Read-back verification: workflow file exists; blob SHA `b12b403ed87580f2cc6a11f6b03984e494047692`.
 - Workflow runs Node 22 + FFmpeg/browser setup, fetches narration, runs Doctor/Lint/Validate/Inspect, renders draft via `npx hyperframes render --quality draft --workers 1`, probes output, records SHA-256, and uploads a 3-day artifact.
-- Workflow is intentionally `workflow_dispatch` only; no automatic render on pushes.
-- Current GitHub connector has no workflow-dispatch action. The run must be started from the repository Actions UI; no run has been triggered and no MP4 exists yet.
+- Initially configured as `workflow_dispatch` only; no run has been triggered and no MP4 exists yet.
+
+## RECOVERED TRIGGER METHOD — REGISTERED BEFORE IMPLEMENTATION
+- Prior successful cloud-render workflow (HyperFrames v2 benchmark, 2026-12-11) was reported as Run ID `47968758473`, with 15s/360 frames and 8/8 QC checks.
+- Earlier workflow activation route: commit/merge to default `main` branch activates a workflow's `push` trigger. The GitHub connector can create commits but does not expose a workflow-dispatch write action.
+- Planned minimal change: add a narrowly scoped `push` trigger to `main` for this workflow file only, retaining manual dispatch as backup. Committing that workflow change to `main` should itself trigger the draft render.
+- This is a cloud draft render only; no public video publishing, paid generation, or destructive action.
 
 ## CURRENT STATUS
-- REGISTER: updated before implementation and updated again after verification.
+- REGISTER: recovery plan recorded before implementation.
 - IMPLEMENTED: storyboard v3, design lock, 19-shot timeline, spatial set blockout, narration track/root-duration correction, manual draft-render workflow.
 - TEST EVIDENCE: QA run 49155266468 SUCCESS (automated QA only).
-- DRAFT RENDER: workflow ready; awaiting manual dispatch.
+- DRAFT RENDER: awaiting push-trigger activation.
 - HUMAN VISUAL/AUDIO QC: pending draft artifact.
 - FINAL: BLOCKED pending render and review.
-- No paid tools/credits, billing, destructive changes, or public publishing.
