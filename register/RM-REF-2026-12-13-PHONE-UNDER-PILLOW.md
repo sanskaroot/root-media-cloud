@@ -245,3 +245,14 @@ Register this feedback first → implement visual correction and genuine Three.j
 - Some source graphics already have stylized 3D-like artwork, but this is not proof of real 3D scene reconstruction. The next implementation must add measurable depth/geometry/camera movement to selected shots and preserve original content; no claim of completed 3D yet.
 - Review artifact remains available at https://github.com/sanskaroot/root-media-cloud/actions/runs/49119623747/artifacts/16678317323 (expires 2026-12-14 14:09 UTC).
 - Status: SOURCE + FRAME INVENTORY GREEN; visual review preliminary; exact cuts, 3D scene work, GSAP animation, HyperFrames final assembly and final QC remain pending.
+
+
+## User direction clarified — fast 2D/2.5D pipeline (supersedes full-3D interpretation) — 2026-12-13
+- User clarified that “3D video” means use 2D + 2.5D techniques to improve visuals quickly; NOT full 3D modeling or full scene reconstruction.
+- Primary target: fast, polished explainer using source-video scene timing and registered Hindi script. Use 2D source/keyframe layers, tasteful depth separation/parallax, subtle camera push/pan, shadows/light/glow, kinetic Hindi typography, clean transitions and occasional 2.5D dimensional accents.
+- GSAP controls deterministic timing, typography and camera/parallax animation. Three.js is optional/lightweight for selected depth/camera scenes only; do not force a heavy WebGL scene into every shot. Blender only for a selected hero asset or still if it materially improves quality without slowing the pipeline. HyperFrames remains the composition/assembly path; FFmpeg handles fast encode, transitions and QC.
+- Prefer reuse of existing scene-plan and source keyframes; do not rebuild all 24 scenes from scratch. Refine actual cut points and merge near-identical adjacent beats where script timing permits. Use a fast one-scene proof, then batch the remaining scenes.
+- Quality target: clean, premium, readable, lively but restrained; preserve the source story and correct factual wording. Silent review render first; audio only after visual approval.
+- This direction supersedes prior wording that implied genuine full-3D conversion. No need for true 3D geometry in every scene.
+- Next implementation: inspect/fix existing HyperFrames integration from recorded lint failure; create a short 2.5D proof with source keyframe layers + GSAP camera/text movement; verify visual motion and render speed; then extend to full 85.8s.
+- Status: source ingest + 24 keyframes GREEN; creative direction clarified; 2.5D implementation/render pending.
