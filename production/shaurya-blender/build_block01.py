@@ -113,6 +113,7 @@ const palette=["gold","ivory","saffron","green","gold","ivory","saffron","green"
 data.forEach((w,i)=>{const e=document.getElementById(w.id);e.classList.add(palette[i]);const span=Math.max(.12,w.end-w.start);const enter=Math.min(.48,Math.max(.12,span*.62));tl.set(e,{display:"block",opacity:0,y:34,scale:.92,filter:"blur(7px)"},w.start);tl.to(e,{opacity:1,y:0,scale:1,filter:"blur(0px)",duration:enter,ease:i===0?"power3.out":"power2.out"},w.start);tl.to(e,{opacity:0,y:-10,scale:1.025,duration:.09,ease:"power1.in"},Math.max(w.start,w.end-.09));tl.set(e,{display:"none"},w.end);});
 /* Three.js hero element: luminous orbital rings and particles, animated by GSAP. */
 const canvas=document.getElementById("three-layer");
+let drawThreeAtTimelineTime=null;
 if(window.THREE&&canvas){const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});renderer.setPixelRatio(1);renderer.setSize(1280,720,false);
 const scene3=new THREE.Scene();const camera=new THREE.PerspectiveCamera(38,1280/720,.1,100);camera.position.set(0,0,10);
 const group=new THREE.Group();group.position.set(3.15,1.05,0);scene3.add(group);
@@ -123,12 +124,12 @@ const hub=new THREE.Mesh(new THREE.SphereGeometry(.12,20,20),new THREE.MeshBasic
 const pts=[];for(let i=0;i<90;i++){const a=i*2.399,r=.55+(i%13)*.055;pts.push(Math.cos(a)*r,Math.sin(a)*r,(i%7-3)*.035);}
 const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.Float32BufferAttribute(pts,3));const stars=new THREE.Points(geo,new THREE.PointsMaterial({color:0xffe3a0,size:.025,transparent:true,opacity:.8}));group.add(stars);
 const state={turn:0,tilt:0,glow:0};tl.to(state,{turn:Math.PI*1.3,tilt:.42,glow:1,duration:9.8,ease:"none"},.05);
-function drawThreeAtTimelineTime(){group.rotation.z=state.turn;group.rotation.x=state.tilt;group.scale.setScalar(.82+state.glow*.18);renderer.render(scene3,camera);}
+drawThreeAtTimelineTime=()=>{group.rotation.z=state.turn;group.rotation.x=state.tilt;group.scale.setScalar(.82+state.glow*.18);renderer.render(scene3,camera);};
 
 }
 /* HyperFrames seeks the paused GSAP master timeline for each captured frame. Render Three.js only from deterministic timeline updates, never wall-clock RAF. */
-tl.eventCallback("onUpdate",()=>{if(typeof drawThreeAtTimelineTime==="function")drawThreeAtTimelineTime();});
-tl.eventCallback("onStart",()=>{if(typeof drawThreeAtTimelineTime==="function")drawThreeAtTimelineTime();});
+tl.eventCallback("onUpdate",()=>{if(drawThreeAtTimelineTime)drawThreeAtTimelineTime();});
+tl.eventCallback("onStart",()=>{if(drawThreeAtTimelineTime)drawThreeAtTimelineTime();});
 if(typeof drawThreeAtTimelineTime==="function")drawThreeAtTimelineTime();
 tl.play(0);
 </script></body></html>"""
