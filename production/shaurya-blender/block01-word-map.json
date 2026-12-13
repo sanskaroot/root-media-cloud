@@ -3,7 +3,7 @@
   "duration_seconds": 10,
   "audio_in_block": false,
   "transcript_source": "Actions run 49061123223 artifact 16653539057 output/transcripts/assets/transcript.json",
-  "timing_note": "Raw Whisper tokens are preserved; Hindi normalization is an editorial suggestion and remains uncertain until audio review. Token 15 starts before 10s and is clipped at block boundary.",
+  "timing_note": "Word cues are aligned to the actual first-10-second ASR timestamps. Scene changes follow the spoken semantics: campus → army → new headquarters → historical battlefield → India map/boundary → defenders. The final Surakcha token is clipped at 10.000s.",
   "target": {
     "width": 1280,
     "height": 720,
@@ -13,38 +13,45 @@
   "visual_beats": [
     {
       "id": "B01-A",
-      "in": 0,
-      "out": 2.8,
-      "subject": "Conceptual Shaurya Bhawan multi-building headquarters",
-      "style": "bright daylight, emerald landscaping, warm ivory architecture, gold and saffron accents"
+      "in": 0.05,
+      "out": 4.63,
+      "subject": "Bright conceptual Shaurya Bhawan multi-building campus",
+      "style": "premium daylight architectural establishing view, multiple buildings, landscaped approach, emerald green, ivory and gold"
     },
     {
       "id": "B01-B",
-      "in": 2.8,
-      "out": 4.8,
+      "in": 4.63,
+      "out": 5.49,
       "subject": "Indian Army formation",
-      "style": "dignified generic personnel silhouettes, no identifiable individuals"
+      "style": "dignified generic non-identifiable personnel, tricolour light accent, no weapons or tactical detail"
     },
     {
       "id": "B01-C",
-      "in": 4.8,
-      "out": 6.4,
-      "subject": "Historical battlefield impression",
-      "style": "distant non-graphic silhouettes, terrain, atmospheric dust, no weapon detail"
+      "in": 5.32,
+      "out": 6.73,
+      "subject": "New conceptual headquarters close-up",
+      "style": "wide institutional facade, central entrance, connected wings, bright cinematic architecture"
     },
     {
       "id": "B01-D",
-      "in": 6.4,
-      "out": 8.2,
-      "subject": "India map and illuminated national boundary",
-      "style": "clean cartographic visual, bright saffron/ivory/green accents, no disputed-boundary assertion"
+      "in": 6.73,
+      "out": 7.89,
+      "subject": "Historical battlefield impression",
+      "style": "broad non-graphic distant formations, terrain and atmospheric sky; no weapon detail"
     },
     {
       "id": "B01-E",
-      "in": 8.2,
+      "in": 7.89,
+      "out": 9.72,
+      "subject": "Stylized India map and illuminated national boundary outline",
+      "style": "recognizable India silhouette, clear cartographic edge, saffron/ivory/green accents, no disputed-border assertion"
+    },
+    {
+      "id": "B01-F",
+      "in": 9.72,
       "out": 10,
-      "subject": "Soldiers ready to defend",
-      "style": "alert dignified formation, bright cinematic rim light, national context"
+      "subject": "Soldiers standing ready to defend",
+      "style": "alert dignified defensive formation, country context, bright cinematic rim light"
     }
   ],
   "words": [
@@ -56,7 +63,7 @@
       "end_seconds": 4.28,
       "visible_until_seconds": 4.28,
       "beat_id": "B01-A",
-      "visual_cue": "Hero reveal of a bright multi-building conceptual headquarters campus; show several distinct building masses and landscaped forecourt.",
+      "visual_cue": "Hero reveal: multiple conceptual headquarters buildings and landscaped campus; hold the long proper-noun token over the moving architectural establishing view.",
       "text": "Show this token alone as the active editable kinetic word at its source timestamp; keep exact spoken order; no subtitles or baked-in text.",
       "asset_route": "HyperFrames/GSAP SVG scene layer; FFmpeg silent H.264 encode"
     },
@@ -68,7 +75,7 @@
       "end_seconds": 5.02,
       "visible_until_seconds": 5.02,
       "beat_id": "B01-B",
-      "visual_cue": "Tricolour light ribbon sweeps across the campus facade toward the Army formation.",
+      "visual_cue": "Indian identity cue: a restrained saffron-white-green light ribbon sweeps into the frame as the army formation arrives.",
       "text": "Show this token alone as the active editable kinetic word at its source timestamp; keep exact spoken order; no subtitles or baked-in text.",
       "asset_route": "HyperFrames/GSAP SVG scene layer; FFmpeg silent H.264 encode"
     },
@@ -80,7 +87,7 @@
       "end_seconds": 5.22,
       "visible_until_seconds": 5.22,
       "beat_id": "B01-B",
-      "visual_cue": "Cut to a dignified line of generic Indian Army personnel, standing at attention.",
+      "visual_cue": "Indian Army personnel appear in a dignified, generic formation; no identifiable faces or tactical equipment.",
       "text": "Show this token alone as the active editable kinetic word at its source timestamp; keep exact spoken order; no subtitles or baked-in text.",
       "asset_route": "HyperFrames/GSAP SVG scene layer; FFmpeg silent H.264 encode"
     },
@@ -92,7 +99,7 @@
       "end_seconds": 5.32,
       "visible_until_seconds": 5.32,
       "beat_id": "B01-B",
-      "visual_cue": "Hold the formation; a subtle connecting light line links the group.",
+      "visual_cue": "Hold on the formation and emphasize the connective word with a brief editable kinetic highlight.",
       "text": "Show this token alone as the active editable kinetic word at its source timestamp; keep exact spoken order; no subtitles or baked-in text.",
       "asset_route": "HyperFrames/GSAP SVG scene layer; FFmpeg silent H.264 encode"
     },
@@ -103,8 +110,8 @@
       "start_seconds": 5.32,
       "end_seconds": 5.43,
       "visible_until_seconds": 5.43,
-      "beat_id": "B01-A",
-      "visual_cue": "Match cut from the formation toward the new conceptual headquarters skyline.",
+      "beat_id": "B01-C",
+      "visual_cue": "Transition from the army formation toward the new headquarters skyline as the word is spoken.",
       "text": "Show this token alone as the active editable kinetic word at its source timestamp; keep exact spoken order; no subtitles or baked-in text.",
       "asset_route": "HyperFrames/GSAP SVG scene layer; FFmpeg silent H.264 encode"
     },
@@ -115,8 +122,8 @@
       "start_seconds": 5.49,
       "end_seconds": 5.87,
       "visible_until_seconds": 5.87,
-      "beat_id": "B01-A",
-      "visual_cue": "Wide campus view with the main building mass clearly dominant; no exact floorplan.",
+      "beat_id": "B01-C",
+      "visual_cue": "New conceptual headquarters close-up: show a broad institutional facade and central entrance, not a single generic house.",
       "text": "Show this token alone as the active editable kinetic word at its source timestamp; keep exact spoken order; no subtitles or baked-in text.",
       "asset_route": "HyperFrames/GSAP SVG scene layer; FFmpeg silent H.264 encode"
     },
@@ -127,8 +134,8 @@
       "start_seconds": 5.87,
       "end_seconds": 6,
       "visible_until_seconds": 6,
-      "beat_id": "B01-A",
-      "visual_cue": "Architectural connector line travels between the conceptual wings.",
+      "beat_id": "B01-C",
+      "visual_cue": "Show the architectural link between the two conceptual wings as the connective word appears.",
       "text": "Show this token alone as the active editable kinetic word at its source timestamp; keep exact spoken order; no subtitles or baked-in text.",
       "asset_route": "HyperFrames/GSAP SVG scene layer; FFmpeg silent H.264 encode"
     },
@@ -140,7 +147,7 @@
       "end_seconds": 6.72,
       "visible_until_seconds": 6.72,
       "beat_id": "B01-C",
-      "visual_cue": "Camera pulls back to show the whole campus before the historical cut.",
+      "visual_cue": "Pull back to reveal the complete headquarters campus before the historical-story cut.",
       "text": "Show this token alone as the active editable kinetic word at its source timestamp; keep exact spoken order; no subtitles or baked-in text.",
       "asset_route": "HyperFrames/GSAP SVG scene layer; FFmpeg silent H.264 encode"
     },
@@ -151,8 +158,8 @@
       "start_seconds": 6.73,
       "end_seconds": 7.84,
       "visible_until_seconds": 7.84,
-      "beat_id": "B01-C",
-      "visual_cue": "Begin a broad, non-graphic historical battlefield tableau with distant formations and open terrain.",
+      "beat_id": "B01-D",
+      "visual_cue": "Cut to a broad, non-graphic historical battlefield impression with distant silhouettes and open terrain.",
       "text": "Show this token alone as the active editable kinetic word at its source timestamp; keep exact spoken order; no subtitles or baked-in text.",
       "asset_route": "HyperFrames/GSAP SVG scene layer; FFmpeg silent H.264 encode"
     },
@@ -163,8 +170,8 @@
       "start_seconds": 7.89,
       "end_seconds": 8.59,
       "visible_until_seconds": 8.59,
-      "beat_id": "B01-D",
-      "visual_cue": "Battlefield horizon dissolves into a clean, stylized map of India.",
+      "beat_id": "B01-E",
+      "visual_cue": "Battlefield horizon dissolves into a recognizable stylized India map.",
       "text": "Show this token alone as the active editable kinetic word at its source timestamp; keep exact spoken order; no subtitles or baked-in text.",
       "asset_route": "HyperFrames/GSAP SVG scene layer; FFmpeg silent H.264 encode"
     },
@@ -175,8 +182,8 @@
       "start_seconds": 8.59,
       "end_seconds": 8.84,
       "visible_until_seconds": 8.84,
-      "beat_id": "B01-D",
-      "visual_cue": "An illuminated boundary trace begins drawing across the map.",
+      "beat_id": "B01-E",
+      "visual_cue": "Begin tracing the map outline with a luminous boundary line.",
       "text": "Show this token alone as the active editable kinetic word at its source timestamp; keep exact spoken order; no subtitles or baked-in text.",
       "asset_route": "HyperFrames/GSAP SVG scene layer; FFmpeg silent H.264 encode"
     },
@@ -187,8 +194,8 @@
       "start_seconds": 8.84,
       "end_seconds": 9.09,
       "visible_until_seconds": 9.09,
-      "beat_id": "B01-D",
-      "visual_cue": "Neutral cartographic transition; preserve the map while the uncertain ASR token is emphasized.",
+      "beat_id": "B01-E",
+      "visual_cue": "Keep the map in view; use a neutral cartographic cue for this uncertain ASR token.",
       "text": "Show this token alone as the active editable kinetic word at its source timestamp; keep exact spoken order; no subtitles or baked-in text.",
       "asset_route": "HyperFrames/GSAP SVG scene layer; FFmpeg silent H.264 encode"
     },
@@ -199,8 +206,8 @@
       "start_seconds": 9.09,
       "end_seconds": 9.47,
       "visible_until_seconds": 9.47,
-      "beat_id": "B01-D",
-      "visual_cue": "India silhouette fills the composition; keep the outline legible.",
+      "beat_id": "B01-E",
+      "visual_cue": "India silhouette fills the frame; maintain a clear national context.",
       "text": "Show this token alone as the active editable kinetic word at its source timestamp; keep exact spoken order; no subtitles or baked-in text.",
       "asset_route": "HyperFrames/GSAP SVG scene layer; FFmpeg silent H.264 encode"
     },
@@ -211,8 +218,8 @@
       "start_seconds": 9.47,
       "end_seconds": 9.72,
       "visible_until_seconds": 9.72,
-      "beat_id": "B01-D",
-      "visual_cue": "Boundary glow resolves and match-cuts toward the defenders.",
+      "beat_id": "B01-E",
+      "visual_cue": "Boundary trace resolves and prepares a match cut toward the defenders.",
       "text": "Show this token alone as the active editable kinetic word at its source timestamp; keep exact spoken order; no subtitles or baked-in text.",
       "asset_route": "HyperFrames/GSAP SVG scene layer; FFmpeg silent H.264 encode"
     },
@@ -223,8 +230,8 @@
       "start_seconds": 9.72,
       "end_seconds": 10.73,
       "visible_until_seconds": 10,
-      "beat_id": "B01-E",
-      "visual_cue": "Alert soldiers stand ready in a defensive line; retain a clear India/headquarters context.",
+      "beat_id": "B01-F",
+      "visual_cue": "Cut to alert soldiers standing ready in a defensive line; keep national context visible at the 10-second boundary.",
       "text": "Show this token alone as the active editable kinetic word at its source timestamp; keep exact spoken order; no subtitles or baked-in text.",
       "asset_route": "HyperFrames/GSAP SVG scene layer; FFmpeg silent H.264 encode"
     }
