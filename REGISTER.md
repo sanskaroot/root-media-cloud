@@ -3116,3 +3116,13 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Preserves the camera animation, 1280x720 / 30fps / 300-frame / 10-second silent render contract and existing QC/artifact workflow.
 - Next gate: one fresh hosted Block 01 run; inspect render output, technical QC, and review frames. Blocks 02–27 remain prohibited until director approval.
 - Status: IMPLEMENTED; runtime verification pending.
+
+
+### Blender Block 01 — performance diagnosis and 20-frame benchmark gate — 2026-12-13
+**REGISTERED BEFORE IMPLEMENTATION.** Run #6 was cancelled by the user after observing only 28/300 frames over roughly 24 minutes. GitHub confirms run `49092180479` conclusion `cancelled`; this is not a Blender crash result. The previous 20-frame preflight was only a file-format smoke test and did not measure production render speed.
+
+- Root cause is not yet proven. The current production scene uses Eevee, 48 render samples when exposed, camera Depth of Field enabled, and three area lights. The hosted runner's actual software/hardware rendering path and per-frame cost need measurement before blaming any single setting.
+- Add a genuine 20-frame benchmark using the same scene, resolution (1280×720), frame rate (30), render engine and intended quality settings as production. Record per-frame progress and elapsed time in logs; report exact completed frames and average seconds/frame.
+- Do not launch the 300-frame production render in the same blind step. First inspect benchmark runtime and frame output. Only proceed to 300 frames if the measured projection is acceptable and the benchmark video passes ffprobe/frame integrity checks.
+- Keep the Block 01 creative gate: no Blocks 02–27 until the user reviews and approves Block 01. No paid runner/services or external credentials.
+- Implementation, benchmark runtime, QC, and any production render remain PENDING until evidenced by GitHub Actions.
