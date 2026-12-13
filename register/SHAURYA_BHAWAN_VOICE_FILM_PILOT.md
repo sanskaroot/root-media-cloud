@@ -603,5 +603,5 @@ Implemented on `feat/shaurya-manifest-assembly-gate-20261213`:
 - Supersedes the earlier one-block-per-dispatch operational instruction: production now uses one ordered GitHub Actions run with 27 statically sequenced render/QC/artifact steps. No user prompt is required between blocks.
 - Each block is uploaded as its own named artifact with MP4, QC JSON, review strip, logs and composition; successful evidence is committed to the manifest before the next block starts.
 - Manifest predecessor gate now accepts prior rows in RENDERED (automated QC passed) or APPROVED state. Final master assembly still requires 27/27 APPROVED.
-- Failure in any block stops later blocks. Completed artifacts and manifest commits remain durable; a rerun resumes at the first incomplete block.
+- Failure in any block stops later blocks. Completed artifacts and manifest commits remain durable; a fresh production rerun restarts at Block 01; previous run artifacts remain retained while new renders replace manifest evidence in sequence.
 - CI must validate this new loop and its composite action before production dispatch. No actual block render is claimed yet.
