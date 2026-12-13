@@ -4,13 +4,18 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "Smoke-only preview first; choose full only after visual acceptance"
+        description: "Run smoke gates or render exactly one selected block"
         required: true
         type: choice
         options:
           - smoke
-          - full
+          - block
         default: smoke
+      block_number:
+        description: "Block number to render (1–27); only used when mode=block"
+        required: false
+        type: number
+        default: 1
   push:
     branches: [main]
     paths:
@@ -149,8 +154,17 @@ jobs:
           print(f"HyperFrames smoke PASS: {actual:.3f}s, 1920x1080/30fps, silent; visible-art pixel ratio={ratio:.4%}")
           PY
 
-      - name: Benchmark one genuine 3D shot with Blender
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'full' }}
+      - name: Validate selected block number
+        if: \${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'block' }}
+        env:
+          BLOCK_NUMBER: \${{ inputs.block_number }}
+        run: |
+          set -euo pipefail
+          [[ "$BLOCK_NUMBER" =~ ^([1-9]|1[0-9]|2[0-7])$ ]] || { echo "block_number must be 1..27"; exit 1; }
+          echo "Serial production: only block $BLOCK_NUMBER will render in this run."
+
+      - name: Benchmark genuine 3D shot for selected Blender candidate
+        if: \${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'block' && contains(fromJSON('[3,4,17,26]'), inputs.block_number) }}
         id: blender_benchmark
         continue-on-error: true
         run: |
@@ -159,39 +173,41 @@ jobs:
           test -s output/blender-benchmark.mp4
           cat output/blender-benchmark.json
 
-      - name: Render all 27 blocks with benchmark-approved Blender subset
-        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'full' && steps.blender_benchmark.outcome == 'success'
+      - name: Render exactly one selected block with Blender
+        if: \${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'block' && contains(fromJSON('[3,4,17,26]'), inputs.block_number) && steps.blender_benchmark.outcome == 'success' }}
+        env:
+          BLOCK_NUMBER: \${{ inputs.block_number }}
         run: |
           set -euo pipefail
-          /usr/bin/time -v python3 motion-film/blocks/render_blocks.py --mode render --use-blender 2>&1 | tee output/block-render.log
+          /usr/bin/time -v python3 motion-film/blocks/render_blocks.py --mode render-one --block-index "$BLOCK_NUMBER" --use-blender 2>&1 | tee output/block-render.log
 
-      - name: Render all 27 blocks with HyperFrames fallback if Blender benchmark fails
-        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'full' && steps.blender_benchmark.outcome != 'success'
+      - name: Render exactly one selected block with HyperFrames
+        if: \${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'block' && (!contains(fromJSON('[3,4,17,26]'), inputs.block_number) || steps.blender_benchmark.outcome != 'success') }}
+        env:
+          BLOCK_NUMBER: \${{ inputs.block_number }}
         run: |
           set -euo pipefail
-          echo "Blender benchmark did not pass; no Blender use will be claimed. All shots use HyperFrames + GSAP." | tee output/blender-fallback.txt
-          /usr/bin/time -v python3 motion-film/blocks/render_blocks.py --mode render 2>&1 | tee output/block-render.log
-
-      - name: Assemble visual blocks and mux narration once
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'full' }}
-        run: |
-          set -euo pipefail
-          python3 motion-film/blocks/assemble_blocks.py | tee output/assembly-qc.log
-
-      - name: Final integrity and no-subtitle guard
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'full' }}
-        run: |
-          set -euo pipefail
-          test -s output/shaurya-bhawan-modular-film.mp4
-          test "$(find output -maxdepth 1 -name 'block-??.mp4' | wc -l)" -eq 27
-          subtitle_streams="$(ffprobe -v error -select_streams s -show_entries stream=codec_type -of csv=p=0 output/shaurya-bhawan-modular-film.mp4)"
-          if [[ -n "${subtitle_streams}" ]]; then
-            echo "Unexpected subtitle stream found: ${subtitle_streams}"
-            exit 1
+          /usr/bin/time -v python3 motion-film/blocks/render_blocks.py --mode render-one --block-index "$BLOCK_NUMBER" 2>&1 | tee output/block-render.log
+          if [[ "\${{ contains(fromJSON('[3,4,17,26]'), inputs.block_number) }}" == "true" ]]; then
+            echo "Blender benchmark failed; this selected block used HyperFrames fallback." > output/blender-fallback.txt
           fi
-          sha256sum output/shaurya-bhawan-modular-film.mp4 > output/final-sha256.txt
-          ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,width,height,avg_frame_rate,pix_fmt,sample_rate,channels -of json output/shaurya-bhawan-modular-film.mp4 > output/final-probe.json
 
+      - name: Upload per-block review package or smoke evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: \${{ inputs.mode == 'block' && format('shaurya-bhawan-block-{0}-review', inputs.block_number) || 'shaurya-bhawan-smoke-review' }}
+          path: |
+            output/
+            motion-film/index.html
+            motion-film/blocks/shot-list.json
+            motion-film/blocks/README.md
+            motion-film/blocks/render_blocks.py
+            motion-film/blocks/compositions/
+            motion-film/assets/narration.wav
+            motion-film/capture/assets/fonts/
+          if-no-files-found: warn
+          retention-days: 90
       - name: Upload smoke preview or complete film evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
