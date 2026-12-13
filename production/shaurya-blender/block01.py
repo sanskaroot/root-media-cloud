@@ -76,10 +76,13 @@ if eevee_settings is not None and hasattr(eevee_settings,'taa_render_samples'):
  print('EEVEE_RENDER_SAMPLES: 16')
 else:
  print('EEVEE_RENDER_SAMPLES: renderer default (sample property unavailable in this Blender build)')
-scene.render.resolution_x=854; scene.render.resolution_y=480; scene.render.resolution_percentage=100; scene.render.fps=24; scene.frame_start=1; scene.frame_end=300
+scene.render.resolution_x=640; scene.render.resolution_y=360; scene.render.resolution_percentage=100; scene.render.fps=24; scene.frame_start=1; scene.frame_end=240
 # Benchmark uses the identical scene and render settings, but renders only 20 frames.
 # Production remains a separate, explicitly selected workflow mode.
 benchmark_only=os.environ.get("BLENDER_BENCHMARK_ONLY") == "1"
+variant=os.environ.get("BLENDER_VARIANT","A").upper()
+if variant not in ("A","B"):
+ raise RuntimeError("BLENDER_VARIANT must be A or B")
 if benchmark_only:
  scene.frame_end=20
 print("RENDER_FRAME_TARGET:", scene.frame_end)
@@ -154,12 +157,20 @@ def camera_text(name, body, size, color, local_y, start_frame, end_frame):
  return obj
 camera_text('Hindi main title','एक नया अध्याय',0.68,(1.0,0.72,0.30),-2.35,18,250)
 camera_text('Hindi supporting title','शौर्य भवन',0.42,(0.78,0.88,0.66),-2.92,34,235)
-scene.frame_set(1)
-if os.environ.get("BLENDER_PREFLIGHT_ONLY") == "1":
- scene.frame_end=2
- print("PREFLIGHT_MODE: rendering 2-frame H.264 silent MP4 smoke test")
+if variant == "A":
+ scene.frame_set(1)
+ if os.environ.get("BLENDER_PREFLIGHT_ONLY") == "1":
+  scene.frame_end=2
+  print("PREFLIGHT_MODE: rendering 2-frame H.264 silent MP4 smoke test")
+ else:
+  print("VARIANT A: full Blender animation, 240 frames at 640x360/24fps")
+ bpy.ops.render.render(animation=True)
 else:
- print("PRODUCTION_MODE: rendering 300-frame Block 01")
-bpy.ops.render.render(animation=True)
+ # B uses one authored Blender still; all camera travel is created later by FFmpeg.
+ scene.frame_set(120)
+ scene.render.image_settings.file_format="PNG"
+ scene.render.filepath=os.path.abspath(OUT if OUT.lower().endswith(".png") else "block01-still.png")
+ print("VARIANT B: rendering one Blender still at frame 120; FFmpeg will create 10s zoom/pan")
+ bpy.ops.render.render(write_still=True)
 
 # Run trigger: EGL runtime dependency is registered in the Block 01 workflow.
