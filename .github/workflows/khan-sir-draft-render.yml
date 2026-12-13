@@ -1,0 +1,61 @@
+name: Khan Sir Draft Render
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  draft-render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install FFmpeg and browser dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg chromium-browser || sudo apt-get install -y -qq ffmpeg chromium
+          ffmpeg -version | head -n 1
+          node --version
+      - name: Fetch and verify narration
+        working-directory: videos/khan-sir-accident
+        run: |
+          mkdir -p assets renders
+          curl --fail --location --retry 3 --output assets/khansiracc.m4a "https://github.com/sanskaroot/root-media-cloud/releases/download/Khansir/khansiracc.m4a"
+          echo "Narration SHA-256:"
+          sha256sum assets/khansiracc.m4a
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,sample_rate,channels -of json assets/khansiracc.m4a | tee narration-probe.json
+      - name: HyperFrames Doctor
+        working-directory: videos/khan-sir-accident
+        run: npx --yes hyperframes doctor
+      - name: HyperFrames lint
+        working-directory: videos/khan-sir-accident
+        run: npx --yes hyperframes lint
+      - name: HyperFrames validate
+        working-directory: videos/khan-sir-accident
+        run: npx --yes hyperframes validate --no-contrast
+      - name: HyperFrames inspect
+        working-directory: videos/khan-sir-accident
+        run: npx --yes hyperframes inspect --json
+      - name: Render draft MP4
+        working-directory: videos/khan-sir-accident
+        run: npx --yes hyperframes render --quality draft --workers 1 --output renders/khan-sir-accident-draft.mp4
+      - name: Verify draft MP4
+        working-directory: videos/khan-sir-accident
+        run: |
+          test -s renders/khan-sir-accident-draft.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate -of json renders/khan-sir-accident-draft.mp4 | tee renders/draft-probe.json
+          sha256sum renders/khan-sir-accident-draft.mp4 | tee renders/draft-sha256.txt
+      - name: Upload draft artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: khan-sir-accident-draft-mp4
+          path: |
+            videos/khan-sir-accident/renders/khan-sir-accident-draft.mp4
+            videos/khan-sir-accident/renders/draft-probe.json
+            videos/khan-sir-accident/renders/draft-sha256.txt
+          retention-days: 3
