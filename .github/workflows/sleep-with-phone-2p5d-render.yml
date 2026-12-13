@@ -62,7 +62,7 @@ jobs:
         run: |
           npm install --prefix motion-film/phone-safety-2p5d --no-save --no-package-lock gsap@3.14.2
           npx --yes hyperframes@0.10.18 --version
-          npx --yes hyperframes@0.10.18 info --json | tee evidence/hyperframes-info.json
+          (cd motion-film/phone-safety-2p5d && npx --yes hyperframes@0.10.18 info --json) | tee evidence/hyperframes-info.json
       - name: Lint 2.5D composition
         env:
           HYPERFRAMES_NO_UPDATE_CHECK: '1'
