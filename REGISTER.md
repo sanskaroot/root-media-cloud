@@ -3030,7 +3030,7 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 ### Shaurya final preflight correction — narration timing and dispatch — 2026-12-13
 - Found and corrected a real timing defect before first render: the 27 nominal 10-second slots totaled 270.000s, but the immutable narration is 268.458667s. The last block is now 8.458667s; the first 26 blocks retain 0.6s outgoing transition handles. The post-xfade timeline now reconciles to exactly 268.458667s.
 - Added CI contract coverage that builds and validates block 27 and checks the duration arithmetic.
-- Render workflow now has contents: write for its evidence-manifest commit and accepts a registered push-trigger payload as well as manual dispatch. The registered dispatch file is set to Block 01 only.
+- Render workflow now has contents: write for its evidence-manifest commit and accepts a registered push-trigger payload as well as manual dispatch. The registered dispatch file now selects the complete automatic sequential 27-block production loop.
 - PR CI is rerunning after these corrections. No render is considered started until the PR is merged and the push-triggered run is observed.
 
 
