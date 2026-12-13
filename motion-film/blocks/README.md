@@ -55,3 +55,12 @@ The production workflow now follows a single-block cycle, not a 27-block batch:
 For each run, the selected block's 3D candidates (03, 04, 17, 26) receive a free headless Blender benchmark first; only a passing benchmark permits Blender for that selected shot. Other shots use HyperFrames + GSAP. Blender failure falls back to HyperFrames and is explicitly recorded.
 
 Current limitation: the GitHub artifact is the saved per-run block package; the current connector does not automatically merge prior-run artifacts into a persistent 27-row approval manifest. That cross-run collection/assembly gate must be implemented before final FFmpeg assembly. Human review status must never be inferred from an automated QC JSON.
+
+
+## Durable approval and master assembly
+
+- `production/shaura/manifest.json` is the 27-row source of truth. A successful render workflow records its run ID, artifact name, SHA-256 and measured duration as `RENDERED`; this does **not** approve the creative.
+- After inspecting that exact artifact, dispatch **Shaurya Bhawan — Explicit block approval** with the block number, render run ID, exact MP4 SHA-256, and confirmation `APPROVE`. The workflow downloads the artifact from that run, recomputes the MP4 hash, and only then records `APPROVED` with the GitHub actor.
+- The next block cannot render until every earlier block is APPROVED; skipping ahead is rejected by both the workflow and manifest writer. Re-rendering a block clears that block and every downstream approval/artifact record because continuity may change. A stale artifact/SHA cannot approve a replacement render.
+- **Shaurya Bhawan — Approved 27-block FFmpeg master** is a separate manual workflow. It refuses to start unless all 27 manifest rows are approved, downloads each exact cross-run artifact, verifies every SHA and QC duration, derives each xfade offset from measured clip durations, muxes the immutable narration once, and runs final master QC.
+- No assembly should be dispatched while any block is pending, rendered-but-unapproved, or missing an artifact. Automated screening is not human creative review.
