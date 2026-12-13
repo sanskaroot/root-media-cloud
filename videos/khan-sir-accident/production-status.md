@@ -75,3 +75,14 @@
 - FRAME REVIEW: contact sheets inspected; detailed shot-by-shot storyboard revision in progress.
 - HYPERFRAMES PROJECT / THREE.JS / GSAP IMPLEMENTATION / RENDER / QC: not yet completed.
 - User narration audio: pending; exact word-level sync and final mix remain blocked on audio.
+
+
+## STORYBOARD V2 — IMPLEMENTED / REGISTERED
+- Reference contact sheets inspected: timeline samples + scene-cut candidate sheet.
+- Detailed reference-matched 19-shot 2.5D storyboard replaces generic 17-scene PREVIS.
+- Storyboard commit: bd7ec61fe2217e0bed3bdbd4d4a30e4cdbb1b6f6
+- File: videos/khan-sir-accident/storyboard.md
+- Explicitly maps observed shot language, approximate windows, camera framing, parallax layers, motion/transition, typography, tool assignment, performance plan and QC gates.
+- Identified visual grammar: alternating presenter cutout / CGI SUV / India map / wedding bridge / toll aerial / fog highway / sand truck / impact / injury marker / hospital / presenter close. Not a slideshow.
+- HyperFrames, GSAP, and HyperFrames CLI skills read for the planning pass. CLI doctor has not yet been executed in a provisioned Node/FFmpeg environment.
+- Next implementation: create the real HTML/Three.js/GSAP HyperFrames composition and validate via GitHub Actions; no PowerPoint intermediate.
