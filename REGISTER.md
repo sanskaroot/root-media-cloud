@@ -2713,3 +2713,6 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 
 
 - **FOLLOW-UP TEST:** run 49013828568 reached corrected CSS parsing but failed with Python `SyntaxError`: shell font-file assertions had accidentally been placed inside the Python heredoc. This is now separately registered in the detailed Shaurya register before correction. Next change moves shell assertions after the heredoc terminator; no MP4 is claimed.
+
+
+- **FONT REMEDIATION IMPLEMENTED:** replaced Google Fonts CSS scraping with runner-installed Noto Sans/Serif Devanagari TTFs resolved by `fc-match`; added fail-closed file checks and local CSS references. Commits: `e593d99d15fb4bda526492ea9b5a5b088129f59d`, `839d05de231e04e5c475271957dbd600f3a10ece`. Awaiting hosted validation and actual MP4/QC.
