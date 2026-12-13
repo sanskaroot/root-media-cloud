@@ -976,3 +976,10 @@ REGISTERED FIRST — modern polish revision authorized; implementation and fresh
 - TEST EVIDENCE: Actions run `49107862366` (run 29) started on the feature branch. At this register update, checkout/setup-node passed; dependency + font installation was in progress; composition build, render, QC and artifact upload were pending.
 - NOT YET VERIFIED: successful Three.js WebGL execution in the hosted browser, Devanagari appearance, final motion quality, MP4 output, contact sheet, FFprobe checks and output SHA. No creative PASS is claimed until the artifact is downloaded and inspected.
 - STATUS: IMPLEMENTATION COMMITTED / HOSTED RENDER IN PROGRESS / HUMAN CREATIVE REVIEW PENDING / BLOCK 01 ONLY.
+
+
+### Render failure diagnosis — Actions run 49107862366
+- RESULT: FAIL before composition build; install step exit code 1. Checkout and Node setup passed; build/render/QC were skipped. Artifact upload step completed but only a small diagnostic artifact was created; no MP4 is present.
+- ROOT CAUSE: pinned Three.js 0.180.0 no longer ships the legacy classic-script `node_modules/three/build/three.min.js` file expected by this workflow. The workflow's `test -s` `three.min.js` guard failed after npm install. This is a dependency-path/version mismatch, not a render-quality result.
+- CORRECTION PLAN: use a pinned Three.js release that still provides the classic browser UMD/minified build required by the current `window.THREE` composition, verify the file exists during installation, then retry the same Block 01-only workflow. Keep the local bundle path and do not silently switch to a different runtime mode.
+- STATUS: BLOCKED AT DEPENDENCY INSTALL / NO VIDEO GENERATED / NO CREATIVE ACCEPTANCE CLAIMED.
