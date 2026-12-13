@@ -505,3 +505,16 @@ REGISTERED FIRST — cinematic motion upgrade scope committed before implementat
 ### STATUS / BOUNDARIES
 - **BLOCKED / VISUAL FAIL** — prior MP4 exists and technical checks pass, but the 27-block artwork is invisible. No accepted final film.
 - Preserve original narration; free-first; no paid APIs/TTS/runners, subtitles, YouTube publishing or destructive cleanup. Continue register-first with one controlled remediation/re-render cycle.
+
+
+## CREATIVE DIRECTION + CONTROLLED SMOKE GATE — 2026-12-13
+
+- Target: premium, highly engaging 2D motion film, curiosity-led and paced to sustain attention across the 4:28 narration.
+- Core renderer: HyperFrames + GSAP + SVG + FFmpeg. Blender remains optional only for a separately benchmarked accent shot.
+- Visual language: layered parallax, camera push/pull/orbit, animated architectural linework, radial light reveals, route/map animation, selective kinetic Hindi typography, moving particles, light sweeps, depth cues, match cuts and varied transitions. No static slideshow, repetitive gradients/cards or decorative clutter.
+- Aim for meaningful visual beats every 2–4 seconds; each of the 27 blocks must have distinct composition/motion and identity, with a unified premium navy/charcoal, warm gold, ivory and selective saffron/green palette. No subtitle track. Clearly label conceptual architecture where exact plans are not sourced.
+- Next execution defaults to SMOKE ONLY: build and lint, render block-01, extract frames, run technical and visible-art gates, upload a short-retention smoke artifact, then STOP. It must not benchmark Blender, render all 27, assemble or mux automatically.
+- Full production may start only after block-01 MP4/frame are visually inspected and show authored artwork/motion. Then inspect contact sheet, representative frames and final MP4/audio before acceptance.
+- Previous run 49075550627/artifact 16660238418 remains VISUAL FAIL. SVG fix branch has static 27/27 composition validation; hosted smoke remains pending.
+- PR #133 is open and diverged from main by one commit; refresh/rebase and re-review before merge.
+- Status: PARTIAL / BLOCKED — hosted smoke and visual acceptance pending.
