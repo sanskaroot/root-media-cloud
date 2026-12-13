@@ -3201,3 +3201,11 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - User rights confirmation is registered (task/master register commits `92522caa` / `2a922c9a`). Recursive Git tree inspection of `feat/motion-engine-phone-safety-20261213` found no 24 original frame images or archive; only the scene-plan/composition/validator source files exist.
 - No frame extraction, enhancement, or render has been falsely claimed. Required next input: user uploads the 24 source frames or one ZIP; then run one-frame comparison before batch enhancement.
 - Status: RIGHTS CONFIRMED; SOURCE ASSETS BLOCKING IMPLEMENTATION. Details in `register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md`.
+
+
+### 2026-12-13 — Phone-under-pillow source-frame enhancement engine update
+- User confirms source-frame reuse rights and requires Blender + Three.js + GSAP + HyperFrames in the restrained enhancement workflow.
+- Preserve all 24 source compositions; no invented replacement scenes. Blender for restrained source-asset polish; Three.js for subtle composition-preserving depth/parallax only where justified; GSAP for deterministic motion/timing/overlays; HyperFrames for composition and assembly; FFmpeg/FFprobe for encoding and QC.
+- Gate: verify 24 original files and SHA-256 → one-frame enhancement proof → visual comparison → batch 24 → silent review MP4 → technical and human visual QC.
+- No verified 24-frame archive exists in the repository; source files remain the blocker. Do not claim implementation or start batch processing before source assets are available.
+- Detailed task register: register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md.
