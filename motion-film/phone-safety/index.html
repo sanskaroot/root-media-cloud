@@ -13,7 +13,7 @@ svg{display:block;width:720px;height:1280px}
 text{font-family:"Noto Sans Devanagari","Noto Sans",sans-serif}
 .scene{opacity:0}
 .kicker{font:600 15px monospace;letter-spacing:3px;fill:#a7bac0}
-.title{font-size:43px;font-weight:800;fill:#fff8e9}
+.title{font-size:39px;font-weight:800;fill:#fff8e9}
 .caption{font-size:25px;font-weight:500;fill:#d5e1df}
 .art-stroke{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:9}
 .small-label{font:600 17px monospace;letter-spacing:2px;fill:#b6c8c8}
@@ -90,7 +90,7 @@ scenes.forEach((s,i)=>{
  const g=document.getElementById(s.id);
  const artEl=g.querySelector(".art");
  const title=g.querySelector(".title");
- const copy=g.querySelector("foreignObject");
+ const copy=g.querySelector(".caption");
  const orbit=g.querySelector(".orbit");
  tl.set(g,{autoAlpha:1},s.start);
  tl.fromTo(artEl,{scale:.84,y:32,opacity:0},{scale:1,y:0,opacity:1,duration:.72,ease:"power3.out"},s.start+.06);
