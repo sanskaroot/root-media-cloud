@@ -3148,3 +3148,11 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - DETAILED REGISTER: register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md.
 - FEATURE BRANCH: feat/motion-engine-phone-safety-20261213 (based on the current Sanskaroot Motion Engine blueprint branch).
 - STATUS: REGISTERED FIRST. Implementation/render/QC pending; no video completion claim.
+
+
+### Phone-under-pillow — original Motion Engine composition implemented — 2026-12-13
+- Added 24-scene 85.89s portrait plan and deterministic HyperFrames/GSAP SVG composition; 720x1280/30fps, silent review render.
+- Reused HyperFrames 0.10.18, GSAP 3.14.2 and FFmpeg/FFprobe under the Sanskaroot Motion Engine constitution; no new renderer/framework.
+- Original vector graphics only; no reference frames, presenter, voice, music or source graphics copied. No TTS. Scientific copy checked against FDA, NCI, India DoT/TEC, Apple and JAMA sources.
+- Code commits: scene plan 57495dda1c5e960b71dcf2e8d4d4a9d5e9bbec99; validator 52a9b5cd152dd985dab91327ad4bc754a2c5b09b; composition 5f1498c86f6ce8b3ae684847b4604f9fbd6fcea8.
+- Runtime workflow, MP4 render, FFprobe/motion/black-frame QC, artifact and SHA-256 remain pending. Status: IMPLEMENTED / RUNTIME VERIFICATION PENDING.
