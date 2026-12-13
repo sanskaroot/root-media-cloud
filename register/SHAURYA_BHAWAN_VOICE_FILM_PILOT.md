@@ -528,3 +528,22 @@ REGISTERED FIRST — cinematic motion upgrade scope committed before implementat
 - User explicitly authorizes Blender where it improves quality. Next iteration: use Blender for a genuine 3D architectural establishing shot / camera move as a benchmark; composite it into block-01 with HyperFrames/GSAP, SVG accents and FFmpeg finishing. Keep Blender selective, not mandatory for all blocks. Compare Blender shot against the 2D-only version on visual quality and runtime.
 - Acceptance gate: inspect Blender benchmark frame sequence and a short rendered clip, then decide whether to adopt the 3D shot and proceed to full 27 blocks. No final film claimed.
 - Status: PARTIAL — SVG fix and smoke technical gates PASS; creative quality BLOCKED pending architectural/Blender benchmark.
+
+
+## USER-DIRECTED PRODUCTION RULE — SERIAL BLOCK BUILD, QC, FREEZE, THEN FFmpeg MASTER — 2026-12-13
+
+**Mandatory execution policy for the 27-block Shaurya Bhawan film. This supersedes any workflow that renders all 27 blocks as one unchecked batch.**
+
+1. Build **one block at a time** in shot-list order (01→27). Each block is an independently addressable composition and its own silent video asset; do not batch-generate all 27 and treat successful generation as acceptance.
+2. Immediately render the current block and run its individual technical and visual QC before starting the next: expected duration/resolution/FPS, no unintended audio/subtitles, valid/non-empty frames, authored artwork coverage, motion across sampled frames, typography/layout/legibility, and correspondence to that block's narration/story purpose. Save QC JSON, frame samples/contact sheet, render log and SHA-256 alongside the block.
+3. **Fail closed:** a failed block is revised and re-tested in place; do not proceed or mark it approved. Only a passing block is marked APPROVED and frozen/versioned in the production artifact store. Never overwrite an approved block silently; revisions require a new version and a fresh QC record.
+4. Maintain a 27-row block manifest with status (PENDING / RENDERED / QC_FAIL / APPROVED), asset path, duration, hash, QC evidence and revision. Persist each approved block as it is completed so progress survives later failures.
+5. After all 27 blocks are individually APPROVED, run a **whole-film pre-assembly QC**: block order, coverage, continuity, transitions/handles, cumulative duration against the original 268.458667-second narration, visual consistency, no gaps/black/frozen frames, and all 27 hashes/statuses. Resolve timing mismatches before assembly; do not stretch or silently trim spoken content.
+6. Only after the 27/27 gate passes, use **FFmpeg as the final assembly/finishing renderer** to join the approved block assets in order, apply measured xfade/appropriate transitions and audio fades, mix/finish approved sound design if present, mux the original continuous narration master exactly once, and encode the final master. Use FFmpeg filter graphs/encoding efficiently; transition offsets must be calculated from actual block durations and transition lengths, not guessed. Preserve a transition-free or diagnostic intermediate only as needed for QC.
+7. Run final MP4 QC after FFmpeg: FFprobe streams/duration/resolution/FPS, A/V start and duration sync, audio loudness/peak/clipping, black/freeze scans, no subtitle stream, visual frame/contact-sheet review across all sequences, final SHA-256 and artifact verification. A successful FFmpeg exit or stream probe alone is not creative acceptance.
+
+**Tool roles:** Blender selectively for approved high-value 3D shots; HyperFrames + GSAP for authored motion/compositions; SVG for vector artwork; FFmpeg for final transitions, assembly, audio mux/finish and encode. The 27 block assets remain independently saved and reviewable before final assembly.
+
+**Execution enforcement:** implement this as the workflow's actual dependency/state gates and manifest checks—not merely documentation. Do not run a 27-block batch render before this serial per-block QC/freeze loop exists. Do not dispatch full production until the workflow implementation and its tests demonstrate the gate order. Chat remains text-only; assets/evidence live in GitHub artifacts. Free-first; no paid services, credentials, destructive cleanup or YouTube publishing.
+
+**Status:** POLICY REGISTERED. Workflow enforcement/implementation and runtime evidence are still pending; no claim that the existing workflow already follows this policy.
