@@ -361,3 +361,16 @@ Register this feedback first → implement visual correction and genuine Three.j
 - Run 49123211802 is an obsolete duplicate full visual render started before this correction; it is not the intended final workflow. Current corrected implementation must replace its scope with artifact reuse.
 - Acceptance: final MP4 contains the existing visual and complete narration; FFprobe verifies video/audio streams, duration and codecs; SHA-256 recorded; no new scene render. Visual creative acceptance remains separate from technical QC.
 - STATUS: PARTIAL — source video artifact and narration verified/downloaded by workflow; final audio-only assembly pending. BLOCKER: audio is ~38% longer than visual; choose/document a non-destructive timing treatment, never truncate speech.
+
+## Final narration attachment completed — 2026-12-13
+- Corrected workflow commit: 37e9d8f1b402773862a7fe296f5183841c1d92e2.
+- Successful run: 49123883311 — https://github.com/sanskaroot/root-media-cloud/actions/runs/49123883311.
+- Reused the exact existing silent video from run 49121397696 / artifact 16679083733; no HyperFrames, GSAP, Three.js, scene cutting or visual regeneration was run in this finalization.
+- Downloaded Release narration asset sleepwithphone.m4a; audio SHA-256 dfeb0b50747077e3853f29f5643cf723e54dbd1c39dbb4fad370e7381af2faf4.
+- FFprobe measured original video 85.800s and narration 118.272s. Entire narration preserved at normal speed (atempo 1.0); video was retimed by setpts factor 1.37846154 (video playback rate about 72.5% of original) so the full narration fits without cutting or speeding the voice. This is a substantial 27.5% slower visual playback; disclose it, do not call the mismatch minor.
+- FFmpeg output: 118.272s, 720x1280 portrait, 30fps, H.264/yuv420p, AAC 192kbps/48kHz; volume detect mean -19.0dB, max -1.6dB.
+- Final MP4 SHA-256: 45c35bb854667564e81ae0c2a5b7e3790e823c6ba41d6693a3cd0e478a0d5eeb.
+- All final technical checks PASS: full narration duration, portrait profile, H.264, 30fps, AAC, 48kHz, audio starts at zero, visual reuse asserted. Artifact ID 16679934323, 42,932,095-byte ZIP, expires 2026-12-15 14:51 UTC.
+- Final MP4 local delivery path: /mnt/data/phone_final_delivery/renders/sleep-with-phone-final.mp4.
+- Visual sample frames were inspected; this task intentionally preserved the existing approved visual sequence. Creative acceptance of any source-text/overlay collisions is not newly claimed.
+- STATUS: TECHNICAL FINALIZATION GREEN; CREATIVE REVIEW remains as previously recorded / user-directed existing cut. BLOCKERS: none for requested audio attachment.
