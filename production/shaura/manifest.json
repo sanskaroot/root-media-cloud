@@ -10,15 +10,16 @@
   "blocks": [
     {
       "block": 1,
-      "status": "PENDING",
-      "run_id": null,
-      "artifact_name": null,
-      "sha256": null,
-      "render_duration_seconds": null,
-      "rendered_commit": null,
+      "status": "RENDERED",
+      "run_id": 49084263566,
+      "artifact_name": "shaurya-bhawan-block-1-review",
+      "sha256": "17886937af32ebdd3b3a9b8e84054b4e8e71a942f975c85c96ae9ca2f103aeeb",
+      "render_duration_seconds": 10.6,
+      "rendered_commit": "7f8a082e9a98492a68921e8edee7f09ce8997b41",
       "reviewed_by": null,
       "approved_at": null,
-      "notes": ""
+      "notes": "Automated QC passed; creative approval still required.",
+      "rendered_at": "2026-12-13T07:56:25+00:00"
     },
     {
       "block": 2,
@@ -30,7 +31,8 @@
       "rendered_commit": null,
       "reviewed_by": null,
       "approved_at": null,
-      "notes": ""
+      "notes": "Reset because this block or an earlier block was re-rendered.",
+      "rendered_at": null
     },
     {
       "block": 3,
@@ -42,7 +44,8 @@
       "rendered_commit": null,
       "reviewed_by": null,
       "approved_at": null,
-      "notes": ""
+      "notes": "Reset because this block or an earlier block was re-rendered.",
+      "rendered_at": null
     },
     {
       "block": 4,
@@ -54,7 +57,8 @@
       "rendered_commit": null,
       "reviewed_by": null,
       "approved_at": null,
-      "notes": ""
+      "notes": "Reset because this block or an earlier block was re-rendered.",
+      "rendered_at": null
     },
     {
       "block": 5,
@@ -66,7 +70,8 @@
       "rendered_commit": null,
       "reviewed_by": null,
       "approved_at": null,
-      "notes": ""
+      "notes": "Reset because this block or an earlier block was re-rendered.",
+      "rendered_at": null
     },
     {
       "block": 6,
@@ -78,7 +83,8 @@
       "rendered_commit": null,
       "reviewed_by": null,
       "approved_at": null,
-      "notes": ""
+      "notes": "Reset because this block or an earlier block was re-rendered.",
+      "rendered_at": null
     },
     {
       "block": 7,
@@ -90,7 +96,8 @@
       "rendered_commit": null,
       "reviewed_by": null,
       "approved_at": null,
-      "notes": ""
+      "notes": "Reset because this block or an earlier block was re-rendered.",
+      "rendered_at": null
     },
     {
       "block": 8,
@@ -102,7 +109,8 @@
       "rendered_commit": null,
       "reviewed_by": null,
       "approved_at": null,
-      "notes": ""
+      "notes": "Reset because this block or an earlier block was re-rendered.",
+      "rendered_at": null
     },
     {
       "block": 9,
@@ -114,7 +122,8 @@
       "rendered_commit": null,
       "reviewed_by": null,
       "approved_at": null,
-      "notes": ""
+      "notes": "Reset because this block or an earlier block was re-rendered.",
+      "rendered_at": null
     },
     {
       "block": 10,
@@ -126,7 +135,8 @@
       "rendered_commit": null,
       "reviewed_by": null,
       "approved_at": null,
-      "notes": ""
+      "notes": "Reset because this block or an earlier block was re-rendered.",
+      "rendered_at": null
     },
     {
       "block": 11,
@@ -138,7 +148,8 @@
       "rendered_commit": null,
       "reviewed_by": null,
       "approved_at": null,
-      "notes": ""
+      "notes": "Reset because this block or an earlier block was re-rendered.",
+      "rendered_at": null
     },
     {
       "block": 12,
@@ -150,7 +161,8 @@
       "rendered_commit": null,
       "reviewed_by": null,
       "approved_at": null,
-      "notes": ""
+      "notes": "Reset because this block or an earlier block was re-rendered.",
+      "rendered_at": null
     },
     {
       "block": 13,
@@ -162,7 +174,8 @@
       "rendered_commit": null,
       "reviewed_by": null,
       "approved_at": null,
-      "notes": ""
+      "notes": "Reset because this block or an earlier block was re-rendered.",
+      "rendered_at": null
     },
     {
       "block": 14,
@@ -174,7 +187,8 @@
       "rendered_commit": null,
       "reviewed_by": null,
       "approved_at": null,
-      "notes": ""
+      "notes": "Reset because this block or an earlier block was re-rendered.",
+      "rendered_at": null
     },
     {
       "block": 15,
@@ -186,7 +200,8 @@
       "rendered_commit": null,
       "reviewed_by": null,
       "approved_at": null,
-      "notes": ""
+      "notes": "Reset because this block or an earlier block was re-rendered.",
+      "rendered_at": null
     },
     {
       "block": 16,
@@ -198,7 +213,8 @@
       "rendered_commit": null,
       "reviewed_by": null,
       "approved_at": null,
-      "notes": ""
+      "notes": "Reset because this block or an earlier block was re-rendered.",
+      "rendered_at": null
     },
     {
       "block": 17,
@@ -210,7 +226,8 @@
       "rendered_commit": null,
       "reviewed_by": null,
       "approved_at": null,
-      "notes": ""
+      "notes": "Reset because this block or an earlier block was re-rendered.",
+      "rendered_at": null
     },
     {
       "block": 18,
@@ -222,7 +239,8 @@
       "rendered_commit": null,
       "reviewed_by": null,
       "approved_at": null,
-      "notes": ""
+      "notes": "Reset because this block or an earlier block was re-rendered.",
+      "rendered_at": null
     },
     {
       "block": 19,
@@ -234,7 +252,8 @@
       "rendered_commit": null,
       "reviewed_by": null,
       "approved_at": null,
-      "notes": ""
+      "notes": "Reset because this block or an earlier block was re-rendered.",
+      "rendered_at": null
     },
     {
       "block": 20,
@@ -246,7 +265,8 @@
       "rendered_commit": null,
       "reviewed_by": null,
       "approved_at": null,
-      "notes": ""
+      "notes": "Reset because this block or an earlier block was re-rendered.",
+      "rendered_at": null
     },
     {
       "block": 21,
@@ -258,7 +278,8 @@
       "rendered_commit": null,
       "reviewed_by": null,
       "approved_at": null,
-      "notes": ""
+      "notes": "Reset because this block or an earlier block was re-rendered.",
+      "rendered_at": null
     },
     {
       "block": 22,
@@ -270,7 +291,8 @@
       "rendered_commit": null,
       "reviewed_by": null,
       "approved_at": null,
-      "notes": ""
+      "notes": "Reset because this block or an earlier block was re-rendered.",
+      "rendered_at": null
     },
     {
       "block": 23,
@@ -282,7 +304,8 @@
       "rendered_commit": null,
       "reviewed_by": null,
       "approved_at": null,
-      "notes": ""
+      "notes": "Reset because this block or an earlier block was re-rendered.",
+      "rendered_at": null
     },
     {
       "block": 24,
@@ -294,7 +317,8 @@
       "rendered_commit": null,
       "reviewed_by": null,
       "approved_at": null,
-      "notes": ""
+      "notes": "Reset because this block or an earlier block was re-rendered.",
+      "rendered_at": null
     },
     {
       "block": 25,
@@ -306,7 +330,8 @@
       "rendered_commit": null,
       "reviewed_by": null,
       "approved_at": null,
-      "notes": ""
+      "notes": "Reset because this block or an earlier block was re-rendered.",
+      "rendered_at": null
     },
     {
       "block": 26,
@@ -318,7 +343,8 @@
       "rendered_commit": null,
       "reviewed_by": null,
       "approved_at": null,
-      "notes": ""
+      "notes": "Reset because this block or an earlier block was re-rendered.",
+      "rendered_at": null
     },
     {
       "block": 27,
@@ -330,7 +356,8 @@
       "rendered_commit": null,
       "reviewed_by": null,
       "approved_at": null,
-      "notes": ""
+      "notes": "Reset because this block or an earlier block was re-rendered.",
+      "rendered_at": null
     }
   ]
 }
