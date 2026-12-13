@@ -343,3 +343,11 @@ Register this feedback first → implement visual correction and genuine Three.j
 - QC: verify full audio stream present, final duration, 720x1280, 30fps, H.264/AAC, audio 48kHz, A/V start/end alignment, loudness/true peak where measurable, non-empty output, SHA-256; extract opening/mid/end frames and listen/inspect if possible. Artifact includes final MP4 and reports, short retention.
 - Workflow commit will auto-trigger the feature-branch render; user is not asked to dispatch manually. No public commit of audio or source media, no paid services, no main merge/publish.
 - Status: PLAN REGISTERED; workflow implementation pending.
+
+
+## Final narration workflow implementation committed — 2026-12-13
+- Updated `.github/workflows/sleep-with-phone-2p5d-render.yml` to download the verified Release path `sleepwithphone.m4a`, compute audio SHA-256, FFprobe the narration, render the 24 moving-video clips through HyperFrames/GSAP, then master with FFmpeg using pitch-preserving `atempo` only when narration is longer, or video `setpts` when narration is shorter. The correction is limited to 12%; larger mismatch fails closed.
+- FFmpeg master includes controlled picture finishing (contrast/saturation, restrained unsharp, short video fades), voice loudness normalization (`-16 LUFS` target / `-1.5 dBTP` ceiling), short audio fades, H.264 CRF18 and AAC 192k/48kHz. QC checks portrait resolution, 30fps, codecs, audio presence/sample rate, duration alignment and SHA; review frames and reports are artifacts. No source/audio committed to Git.
+- Implementation commit `73e23bbe83274aab89eb5b39a1777d1150060b00`; timing correction + safe dynamic frame extraction commit `06ba6c77a0179019d1c495e0306aa2651c151902`.
+- Automatic workflow run `49123193659` (commit `73e23bb`) started; corrected run `49123211802` (commit `06ba6c7`) queued behind it due single-run concurrency. Await corrected run as final evidence; first run is not final acceptance.
+- Status: WORKFLOW IMPLEMENTED; runtime render/audio probe/final QC/visual inspection pending.
