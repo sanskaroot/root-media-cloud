@@ -79,7 +79,7 @@ jobs:
           from PIL import Image
           p=json.load(open("output/block-02-probe.json")); v=next(x for x in p["streams"] if x["codec_type"]=="video")
           d=float(p["format"]["duration"])
-          checks={"duration_11s":abs(d-11)<=.04,"resolution_1280x720":(v.get("width"),v.get("height"))==(1280,720),"fps_30":v.get("avg_frame_rate")=="30/1","frames_300":int(v.get("nb_read_frames","0"))==330,"silent":not any(x["codec_type"]=="audio" for x in p["streams"])}
+          checks={"duration_11s":abs(d-11)<=.04,"resolution_1280x720":(v.get("width"),v.get("height"))==(1280,720),"fps_30":v.get("avg_frame_rate")=="30/1","frames_330":int(v.get("nb_read_frames","0"))==330,"silent":not any(x["codec_type"]=="audio" for x in p["streams"])}
           imgs=[Image.open(x).convert("RGB") for x in sorted(Path("output").glob("frame-*.png"))]
           sheet=Image.new("RGB",(1280,1440),"white")
           for i,im in enumerate(imgs):
@@ -107,3 +107,5 @@ jobs:
             production/shaurya-blender/block02-word-map.json
           if-no-files-found: warn
           retention-days: 7
+
+# [BLOCK02-PRODUCTION] Run only the corrected 11-second, narration-aligned Block 02 workflow.
