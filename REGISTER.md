@@ -3236,3 +3236,9 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Contact sheet from artifact `16678317323` inspected: 24 portrait source keyframes in chronological order, covering sleep/phone, doctor, RF/SAR, charging/heat, bedtime tips and closing beats.
 - Some midpoint frames repeat/near-repeat (notably 01/02 and 09/10); midpoint extraction is not precise scene-cut detection. Existing stylized artwork is not proof of actual 3D reconstruction. Next: refine boundaries, add measurable 3D geometry/depth/camera motion to selected shots, then GSAP + HyperFrames composition and QC. No final render claimed.
 - Review artifact: https://github.com/sanskaroot/root-media-cloud/actions/runs/49119623747/artifacts/16678317323 ; detailed register: `register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md`.
+
+
+### Sleep with phone — fast 2D/2.5D direction clarified — 2026-12-13
+- User clarified: no full-3D modeling. Prioritize fast polished 2D + 2.5D depth/parallax, subtle camera motion, GSAP typography/transitions, HyperFrames composition and FFmpeg rendering. Three.js/Blender only where lightweight and valuable; do not force either into every scene.
+- Reuse 24 extracted source keyframes and existing scene plan; refine cut points and near-duplicate beats. One quick proof before full 85.8s render. Silent review first.
+- Detailed plan: `register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md`. Status: source ingest GREEN; 2.5D render pending.
