@@ -33,7 +33,26 @@ def aim(o,t): o.rotation_euler=(Vector(t)-o.location).to_track_quat('-Z','Y').to
 bpy.ops.object.camera_add(location=(0,-42,4.5)); cam=bpy.context.object; cam.name="Cinematic crane reveal"; bpy.context.scene.camera=cam; cam.data.lens=38
 for f,loc,target,lens in [(1,(0,-42,4.5),(0,4,11),38),(95,(0,-32,10),(0,5,12),40),(190,(3,-20,22),(0,7,12),42),(300,(7,-8,30),(0,8,11),45)]:
  cam.location=loc; aim(cam,target); cam.data.lens=lens; cam.keyframe_insert(data_path="location",frame=f); cam.keyframe_insert(data_path="rotation_euler",frame=f); cam.data.keyframe_insert(data_path="lens",frame=f)
-for fc in cam.animation_data.action.fcurves:
+# Blender 4.3 and earlier exposed Action.fcurves directly. Blender 4.4+/5.x
+# stores curves in layered Actions; traverse the active Action Slot's channel bags.
+action=cam.animation_data.action
+curves=[]
+if hasattr(action, "fcurves"):
+ curves=list(action.fcurves)
+else:
+ slot=getattr(cam.animation_data, "action_slot", None)
+ for layer in action.layers:
+  for strip in layer.strips:
+   bag=None
+   try:
+    bag=strip.channelbag(slot) if slot is not None else None
+   except (TypeError, RuntimeError):
+    bag=None
+   if bag is not None:
+    curves.extend(list(bag.fcurves))
+if not curves:
+ raise RuntimeError("Camera animation curves were not found in the active Blender Action")
+for fc in curves:
  for kp in fc.keyframe_points: kp.interpolation='BEZIER'
 def area(name,loc,power,color,size,target):
  bpy.ops.object.light_add(type='AREA',location=loc); l=bpy.context.object; l.name=name; l.data.energy=power; l.data.color=color; l.data.shape='DISK'; l.data.size=size; aim(l,target)
