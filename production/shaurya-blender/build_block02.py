@@ -4,7 +4,7 @@ from pathlib import Path
 import json, html
 ROOT=Path(__file__).resolve().parents[2]
 m=json.loads((ROOT/"production/shaurya-blender/block02-word-map.json").read_text(encoding="utf-8"))
-assert m["duration_seconds"]==10 and len(m["phrases"])==2
+assert m["duration_seconds"]==11 and len(m["phrases"])==2
 phrases=m["phrases"]
 def svg_scene(i, body):
  return f'<section class="scene" id="{i}"><svg viewBox="0 0 1280 720" aria-label="{i}">{body}</svg></section>'
