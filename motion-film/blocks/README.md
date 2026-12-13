@@ -41,17 +41,24 @@ Shot plan authored and committed. The first modular production attempt (run 4907
 - Runtime acceptance remains pending until HyperFrames lint and block-01 smoke render actually pass.
 
 
-## Serial per-block production gate — 2026-12-13
+## Sequential 27-block production loop — 2026-12-13
 
-The production workflow now follows a single-block cycle, not a 27-block batch:
+The production workflow runs one ordered loop from Block 01 through Block 27 in a single GitHub Actions run. No repeated manual dispatch or user "Next" prompt is required between blocks.
 
-1. Dispatch with mode `block` and exactly one `block_number` (1–27).
-2. Generate only that block's HTML composition, validate its SVG/font/geometry contract, and render only that block as a silent MP4. Other block compositions and MP4s are not generated in that run.
-3. Run per-block FFprobe checks (1920x1080, 30fps, planned duration, no embedded audio), extract start/middle/end review frames, screen for non-blank content and visible change, create a review strip, and record QC JSON plus SHA-256.
-4. Upload a uniquely named per-block artifact with 90-day retention. A failed technical/automated screen fails that block's run; fix and rerun that block before moving on.
-5. The automated visual screen is only a filter, **not creative approval**. Review the uploaded block frames/clip before dispatching the next block. Keep the 27 approved artifacts individually available for the later master assembly.
-6. The former batch-render/full mode is removed from the workflow. Do not assemble the master until all 27 block artifacts have passed individual review. Final assembly will be a separate gated FFmpeg stage with duration-derived xfade offsets and one continuous narration mux.
+1. Dispatch with mode `production` (or merge the registered production dispatch file on `main`).
+2. Run the Blender benchmark once. Only candidate shots 03, 04, 17 and 26 use Blender if the benchmark passes; otherwise they fall back to HyperFrames + GSAP.
+3. For each block in strict order: build only that composition, validate the plan/SVG, render one silent MP4, probe 1920x1080/30fps/duration/no-audio, extract start/middle/end frames, screen for non-blank content and visible motion, create a review strip, and write QC JSON plus SHA-256.
+4. Upload each block as its own named 90-day artifact (`shaurya-bhawan-block-N-review`). MP4, QC, review strip, build/render logs and composition remain separate files in that artifact.
+5. Record each successful render in the Git-tracked manifest and push that evidence before beginning the next block. The next block is allowed only when every prior block is `RENDERED` with automated QC PASS or `APPROVED`.
+6. Any build/render/QC/manifest/artifact failure stops the workflow immediately. Already uploaded artifacts and committed manifest evidence remain saved. A fresh production rerun starts again at Block 01, re-renders in order, and replaces downstream manifest evidence as each new QC result is recorded.
+7. Automated QC is a technical gate, not creative approval. After the full loop, review the 27 individual artifacts and record explicit approvals. The final master remains locked until 27/27 are `APPROVED`.
 
-For each run, the selected block's 3D candidates (03, 04, 17, 26) receive a free headless Blender benchmark first; only a passing benchmark permits Blender for that selected shot. Other shots use HyperFrames + GSAP. Blender failure falls back to HyperFrames and is explicitly recorded.
+For each block, the 26 earlier files include their 0.6-second outgoing handles; the final block is 8.458667 seconds. The xfade overlaps cancel the handles so the assembled video duration equals the immutable 268.458667-second narration. The narration is muxed once and is never cut or crossfaded at block boundaries.
 
-Current limitation: the GitHub artifact is the saved per-run block package; the current connector does not automatically merge prior-run artifacts into a persistent 27-row approval manifest. That cross-run collection/assembly gate must be implemented before final FFmpeg assembly. Human review status must never be inferred from an automated QC JSON.
+## Durable approval and master assembly
+
+- `production/shaura/manifest.json` is the 27-row source of truth. A successful render workflow records its run ID, artifact name, SHA-256 and measured duration as `RENDERED`; this does **not** approve the creative.
+- After inspecting that exact artifact, dispatch **Shaurya Bhawan — Explicit block approval** with the block number, render run ID, exact MP4 SHA-256, and confirmation `APPROVE`. The workflow downloads the artifact from that run, recomputes the MP4 hash, and only then records `APPROVED` with the GitHub actor.
+- The next block may render after every earlier block is RENDERED with automated QC PASS or APPROVED; skipping ahead is rejected by both the workflow and manifest writer. Creative approvals remain mandatory before assembly. Re-rendering a block clears that block and every downstream approval/artifact record because continuity may change. A stale artifact/SHA cannot approve a replacement render.
+- **Shaurya Bhawan — Approved 27-block FFmpeg master** is a separate manual workflow. It refuses to start unless all 27 manifest rows are approved, downloads each exact cross-run artifact, verifies every SHA and QC duration, derives each xfade offset from measured clip durations, muxes the immutable narration once, and runs final master QC.
+- No assembly should be dispatched while any block is pending, rendered-but-unapproved, or missing an artifact. Automated screening is not human creative review.

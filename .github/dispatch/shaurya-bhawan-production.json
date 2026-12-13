@@ -9,6 +9,8 @@
   "required_preflight": "hyperframes-project-discovery-font-lint-and-block-01-smoke-render",
   "full_render_only_after_smoke_pass": true,
   "user_authorized": true,
-  "execution_mode": "smoke-only",
-  "full_render_only_after_visual_review": true
+  "execution_mode": "sequential-27-block-loop",
+  "full_render_only_after_visual_review": true,
+  "mode": "production",
+  "reason": "Run the complete 27-block sequential loop automatically. Each block is saved as its own 90-day artifact and must pass automated QC before the next begins."
 }

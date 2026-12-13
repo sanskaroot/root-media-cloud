@@ -566,3 +566,42 @@ REGISTERED FIRST — cinematic motion upgrade scope committed before implementat
 
 ### STATUS
 PARTIAL — serial per-block implementation is on a feature branch; static/hosted CI and first selected-block runtime evidence are pending. Human creative review and final FFmpeg assembly remain blocked.
+
+
+## Persistent block approval and final assembly gate — 2026-12-13
+
+**REGISTERED BEFORE IMPLEMENTATION.** The next phase is to implement a durable 27-row Git-tracked manifest, per-block run/artifact/SHA tracking, a separate explicit approval action, and a fail-closed final FFmpeg assembly workflow. A render is only RENDERED; only a separate manual review/approval action can mark a block APPROVED. Re-rendering invalidates prior approval. Final assembly must verify all 27 approved artifacts and hashes, derive xfade offsets from probed clip durations, mux the original continuous narration once, and run full technical QC. No final assembly or publishing until all gates pass.
+
+
+## Implementation update — persistent approval and assembly gate — 2026-12-13
+
+Implemented on `feat/shaurya-manifest-assembly-gate-20261213`:
+- Added a 27-row `production/shaura/manifest.json`, initially all `PENDING`.
+- Added `approval_manifest.py` for fail-closed `RENDERED → APPROVED` state transitions. Rendering records run ID, artifact name, SHA-256 and measured duration; approval requires explicit confirmation and exact run/SHA match. A rerender clears prior approval.
+- Updated the one-block render workflow to persist a successful block's evidence to the manifest after artifact upload.
+- Added a separate manual approval workflow that downloads the exact prior-run artifact, checks its run conclusion and recomputes the MP4 SHA before recording human approval.
+- Added `assemble_approved.py` and a separate manual FFmpeg assembly workflow. It requires 27/27 approvals, downloads exact artifacts across runs, checks hashes and durations, calculates xfade offsets from measured durations, muxes the immutable narration once, and checks the final stream/duration/subtitle/black-frame gates.
+- Added unit tests and a dedicated CI workflow for manifest state transitions and fail-closed behavior.
+- **Not yet verified:** GitHub Actions runtime, cross-run artifact retrieval, Git manifest write permissions, actionlint/YAML execution, FFmpeg filter execution on real block assets, and creative quality. No block has been rendered or approved by this phase; final master is not produced.
+- Status: PARTIAL pending CI and workflow runtime tests.
+
+
+## Final preflight correction — 2026-12-13
+- **Timing defect found before production:** nominal shot intervals totaled 270s against the 268.458667s source narration. Fixed the final shot to 8.458667s; 26 outgoing handles remain 0.6s each, making the post-xfade timeline exactly equal the narration duration.
+- Added a CI timing-contract test that builds/validates block 27 and checks the full xfade arithmetic.
+- Render workflow permissions changed to contents:write for durable manifest evidence. Added a push-trigger mode resolver and set the dispatch payload to render Block 01 only.
+- CI is rerunning on the latest PR head. No render/approval/final master claimed yet.
+
+
+## Sequential 27-block production loop — 2026-12-13
+- User directed that all 27 blocks run automatically in order without repeated prompts. Each block must be rendered and saved separately, then automated QC must pass before the next block starts.
+- A failure stops the loop immediately; previously completed MP4s and QC evidence remain preserved. Each successful block is recorded in the durable manifest before continuing.
+- Automated technical QC does not replace creative review. Final master assembly remains fail-closed until all 27 blocks have explicit creative approvals.
+
+
+## Sequential loop implementation correction — 2026-12-13
+- Supersedes the earlier one-block-per-dispatch operational instruction: production now uses one ordered GitHub Actions run with 27 statically sequenced render/QC/artifact steps. No user prompt is required between blocks.
+- Each block is uploaded as its own named artifact with MP4, QC JSON, review strip, logs and composition; successful evidence is committed to the manifest before the next block starts.
+- Manifest predecessor gate now accepts prior rows in RENDERED (automated QC passed) or APPROVED state. Final master assembly still requires 27/27 APPROVED.
+- Failure in any block stops later blocks. Completed artifacts and manifest commits remain durable; a fresh production rerun restarts at Block 01; previous run artifacts remain retained while new renders replace manifest evidence in sequence.
+- CI must validate this new loop and its composite action before production dispatch. No actual block render is claimed yet.

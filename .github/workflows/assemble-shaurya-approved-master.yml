@@ -1,0 +1,89 @@
+name: Shaurya Bhawan — Approved 27-block FFmpeg master
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: shaurya-bhawan-final-assembly
+  cancel-in-progress: false
+
+jobs:
+  assemble-approved-master:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout approved manifest and assembler
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+
+      - name: Install FFmpeg and Python imaging tools
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install --yes ffmpeg python3
+          ffmpeg -version | head -n 2
+          ffprobe -version | head -n 1
+          mkdir -p output/blocks
+
+      - name: Fail closed unless all 27 blocks are approved
+        run: |
+          set -euo pipefail
+          python3 motion-film/blocks/approval_manifest.py validate-all
+          python3 - <<'PY' > output/approved-artifacts.tsv
+          import json
+          m=json.load(open("production/shaura/manifest.json",encoding="utf-8"))
+          for b in m["blocks"]:
+              print(f'{b["block"]:02d}\t{b["run_id"]}\t{b["artifact_name"]}')
+          PY
+
+      - name: Download and verify all approved cross-run artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          while IFS=$'\t' read -r block_number run_id artifact_name; do
+            destination="output/blocks/block-$block_number"
+            mkdir -p "$destination"
+            gh run download "$run_id" --repo "$GITHUB_REPOSITORY" \
+              --name "$artifact_name" --dir "$destination"
+            test -n "$(find "$destination" -name "block-$block_number.mp4" -print -quit)"
+          done < output/approved-artifacts.tsv
+
+      - name: Download and verify immutable original narration
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --retry-delay 2 \
+            'https://github.com/sanskaroot/root-media-cloud/releases/download/Shaurya/shaurya.audio.mp3' \
+            --output output/source-original.mp3
+          test "$(stat -c %s output/source-original.mp3)" -eq 6494385
+          echo '384ffb1ff5a24b1ae629c9abd18da1c7e188ecb8028b51fdfd806ac4dd4d5469  output/source-original.mp3' | sha256sum --check -
+          ffprobe -v error -show_entries format=duration -of json output/source-original.mp3 > output/narration-probe.json
+
+      - name: Assemble in shot order with duration-derived xfade offsets
+        run: |
+          set -euo pipefail
+          python3 motion-film/blocks/assemble_approved.py \
+            --manifest production/shaura/manifest.json \
+            --blocks-dir output/blocks \
+            --audio output/source-original.mp3 \
+            --output output/shaurya-bhawan-master.mp4 \
+            --qc-output output/final-master-qc.json
+
+      - name: Upload final master and complete evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: shaurya-bhawan-approved-final-master
+          path: |
+            output/shaurya-bhawan-master.mp4
+            output/final-master-qc.json
+            output/approved-artifacts.tsv
+            output/narration-probe.json
+          if-no-files-found: warn
+          retention-days: 90

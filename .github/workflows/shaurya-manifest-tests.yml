@@ -1,0 +1,90 @@
+name: Shaurya manifest and assembly contract tests
+
+on:
+  pull_request:
+    paths:
+      - 'production/shaura/**'
+      - 'motion-film/blocks/approval_manifest.py'
+      - 'motion-film/blocks/assemble_approved.py'
+      - 'motion-film/blocks/render_blocks.py'
+      - 'motion-film/blocks/tests/**'
+      - '.github/workflows/approve-shaurya-block.yml'
+      - '.github/workflows/assemble-shaurya-approved-master.yml'
+      - '.github/workflows/shaurya-bhawan-modular-film.yml'
+      - '.github/actions/shaurya-render-block/action.yml'
+      - '.github/workflows/shaurya-manifest-tests.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'production/shaura/**'
+      - 'motion-film/blocks/approval_manifest.py'
+      - 'motion-film/blocks/assemble_approved.py'
+      - 'motion-film/blocks/tests/**'
+
+permissions:
+  contents: read
+
+jobs:
+  manifest-contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install FFmpeg for synthetic assembly integration test
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes ffmpeg
+          ffmpeg -version | head -n 1
+      - name: Validate Python syntax and state transitions
+        run: |
+          set -euo pipefail
+          python3 -m py_compile motion-film/blocks/approval_manifest.py motion-film/blocks/assemble_approved.py motion-film/blocks/render_blocks.py
+          python3 -m unittest discover -s motion-film/blocks/tests -v
+          if python3 motion-film/blocks/approval_manifest.py validate-all; then
+            echo "ERROR: incomplete manifest unexpectedly opened the assembly gate"
+            exit 1
+          else
+            echo "Fail-closed assembly gate PASS (27 approvals are intentionally pending)"
+          fi
+      - name: Validate initial manifest shape
+        run: |
+          python3 - <<'PY'
+          import json
+          m=json.load(open("production/shaura/manifest.json",encoding="utf-8"))
+          assert len(m["blocks"]) == 27
+          assert [b["block"] for b in m["blocks"]] == list(range(1,28))
+          assert all(b["status"] == "PENDING" for b in m["blocks"])
+          print("27-row manifest contract PASS")
+          PY
+
+      - name: Verify 27th block duration reconciles exactly to narration
+        run: |
+          set -euo pipefail
+          python3 motion-film/blocks/render_blocks.py --mode build-one --block-index 27
+          python3 motion-film/blocks/render_blocks.py --mode validate --block-index 27
+          python3 - <<'PY'
+          import json
+          m=json.load(open("output/block-manifest.json",encoding="utf-8"))
+          durations=[b["render_duration"] for b in m["blocks"]]
+          assembled=sum(durations)-26*m["transition_handle_seconds"]
+          expected=m["source_duration_seconds"]
+          assert abs(assembled-expected)<0.01,(assembled,expected)
+          assert abs(durations[-1]-8.458667)<0.01,durations[-1]
+          print(f"Timing contract PASS: 27 blocks with measured plan total {assembled:.6f}s = narration {expected:.6f}s")
+          PY
+
+      - name: Validate sequential production workflow and composite action YAML
+        run: |
+          set -euo pipefail
+          ruby -e 'require "yaml"; YAML.load_file(".github/workflows/shaurya-bhawan-modular-film.yml"); YAML.load_file(".github/actions/shaurya-render-block/action.yml"); puts "YAML syntax PASS"'
+          python3 - <<'PY'
+          from pathlib import Path
+          w=Path(".github/workflows/shaurya-bhawan-modular-film.yml").read_text()
+          assert w.count("uses: ./.github/actions/shaurya-render-block") == 27
+          assert w.count("name: shaurya-bhawan-block-") == 27
+          assert "timeout-minutes: 360" in w
+          assert "steps.requested.outputs.mode == 'production'" in w
+          assert "check-next --block" not in w, "predecessor check must live inside each block action"
+          a=Path(".github/actions/shaurya-render-block/action.yml").read_text()
+          assert "record-render" in a and "render-one" in a and "check-next" in a
+          print("Sequential loop contract PASS: 27 ordered actions and 27 separate artifact uploads")
+          PY

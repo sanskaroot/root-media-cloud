@@ -3010,3 +3010,31 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Automated screening is not creative approval; inspect each block package before moving to the next.
 - Remaining BLOCKER: implement durable cross-run 27-row approval/collection manifest and a separate final FFmpeg assembly workflow that downloads all 27 approved block artifacts. No final assembly until this gate exists. No runtime test or merge claimed yet.
 - Status: PARTIAL / implementation on feature branch; static/CI/runtime evidence pending.
+
+
+### Shaurya Bhawan — persistent approval manifest and gated master assembly — 2026-12-13
+- **REGISTERED BEFORE IMPLEMENTATION.** Next phase adds a durable 27-row manifest in Git, one immutable artifact/run/SHA record per block, and a separate explicit human-approval action. Rendering a block must never imply creative approval.
+- Re-rendering a block invalidates its previous approval and replaces its artifact/run/SHA record. Approval must verify the selected run's exact artifact and QC SHA before changing status to APPROVED.
+- Final assembly is a separate manual workflow and must fail closed unless all 27 rows are APPROVED, each artifact is retrievable, each block SHA matches, and actual clip durations reconcile to the 268.458667-second narration using measured xfade offsets.
+- Final FFmpeg stage: order blocks 01–27; calculate each xfade offset from probed durations; mux the original narration once; apply only controlled audio finishing; verify output duration, 1920x1080/30fps, audio presence, no subtitle stream, no black/frozen frames, and SHA-256.
+- No assembly workflow may be dispatched until manifest/approval and cross-run artifact retrieval tests pass. No paid service, no public publishing, no fabricated human review.
+- **Status:** design registered; implementation and runtime evidence pending.
+
+
+### Shaurya Bhawan approval gate implementation — feature branch
+- 27-row Git manifest, exact-run/SHA approval workflow, durable render recording, and separate gated FFmpeg master workflow implemented on `feat/shaurya-manifest-assembly-gate-20261213`.
+- Manifest tests and fail-closed behavior added to dedicated CI. Runtime evidence remains pending; no block rendered/approved and no final master claimed.
+- Status: PARTIAL pending CI and Actions runtime verification.
+
+
+### Shaurya final preflight correction — narration timing and dispatch — 2026-12-13
+- Found and corrected a real timing defect before first render: the 27 nominal 10-second slots totaled 270.000s, but the immutable narration is 268.458667s. The last block is now 8.458667s; the first 26 blocks retain 0.6s outgoing transition handles. The post-xfade timeline now reconciles to exactly 268.458667s.
+- Added CI contract coverage that builds and validates block 27 and checks the duration arithmetic.
+- Render workflow now has contents: write for its evidence-manifest commit and accepts a registered push-trigger payload as well as manual dispatch. The registered dispatch file now selects the complete automatic sequential 27-block production loop.
+- PR CI is rerunning after these corrections. No render is considered started until the PR is merged and the push-triggered run is observed.
+
+
+### Production execution mode — sequential 27-block loop — 2026-12-13
+- User directive: render blocks automatically in strict order 01→27 in one production run; after each block, save its MP4/review/QC/SHA evidence, run automated QC, and continue only on PASS. On any failure, stop immediately and preserve all prior completed blocks. No repeated user 'Next' prompts between blocks.
+- Automated QC PASS is a technical gate, not a claim of human creative approval. Final assembly remains locked until all 27 blocks have passed and their explicit creative-review approvals are recorded.
+- Keep each block as its own MP4 and review/QC evidence file; persist each successful block's manifest state before starting the next.

@@ -213,7 +213,16 @@ def main():
     durations=[]
     for b in blocks:
         nominal=float(b[2])-float(b[1])
+        # The last shot ends exactly at the immutable narration duration.
+        # Earlier shots retain a 0.6s outgoing handle for xfade.
+        if b[0] == len(blocks):
+            nominal=float(plan["source_duration_seconds"])-float(b[1])
+        if nominal <= 0:
+            raise SystemExit(f"Block {b[0]} has a non-positive duration after narration reconciliation")
         durations.append(nominal+(HANDLE if b[0]<len(blocks) else 0))
+    reconciled=sum(durations)-(len(blocks)-1)*HANDLE
+    if abs(reconciled-float(plan["source_duration_seconds"]))>.01:
+        raise SystemExit(f"Block timing does not reconcile to narration: {reconciled:.6f}s")
     if args.mode=="build-one" and (args.block_index is None or not 1 <= args.block_index <= 27):
         raise SystemExit("--block-index 1..27 is required for build-one")
     selected_blocks = blocks if args.block_index is None else [b for b in blocks if b[0]==args.block_index]
