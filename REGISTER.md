@@ -3242,3 +3242,9 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - User clarified: no full-3D modeling. Prioritize fast polished 2D + 2.5D depth/parallax, subtle camera motion, GSAP typography/transitions, HyperFrames composition and FFmpeg rendering. Three.js/Blender only where lightweight and valuable; do not force either into every scene.
 - Reuse 24 extracted source keyframes and existing scene plan; refine cut points and near-duplicate beats. One quick proof before full 85.8s render. Silent review first.
 - Detailed plan: `register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md`. Status: source ingest GREEN; 2.5D render pending.
+
+
+### Sleep with phone — fast 2.5D implementation started — 2026-12-13
+- Added source-frame-led 2.5D composition `motion-film/phone-safety-2p5d/index.html` and hosted render workflow `.github/workflows/sleep-with-phone-2p5d-render.yml`.
+- Uses 24 source midpoint frames, GSAP 3.14.2, HyperFrames 0.10.18, restrained 2.5D push/pan/depth, timed Hindi overlays, FFmpeg/FFprobe QC. No full 3D modeling; Blender/Three.js optional only where worthwhile.
+- Latest corrected workflow run `49120210403` was pending when registered. Do not claim MP4 completion until its result and artifact are verified. Details: `register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md`.
