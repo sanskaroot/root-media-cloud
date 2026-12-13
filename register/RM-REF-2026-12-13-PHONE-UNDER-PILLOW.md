@@ -58,3 +58,13 @@ Use the already-registered Sanskaroot Motion Engine constitution in register/SHA
 - SECURITY & EXECUTION-BOUNDARY EVIDENCE: pending.
 - STATUS: PARTIAL — registered only; no video rendered yet.
 - BLOCKERS: source-frame reuse not authorized; create original visual assets. Scientific claims require verification.
+
+
+## Fact-check and editorial lock — 2026-12-13 (before implementation)
+- FDA says the weight of scientific evidence has not linked cell-phone RF radiation with health problems: https://www.fda.gov/radiation-emitting-products/cell-phones/radio-frequency-radiation-and-cell-phones
+- NCI explains phone RF is non-ionizing and too low-energy to damage DNA; its evidence summary says current evidence suggests cell-phone use does not cause brain or other cancers in humans: https://www.cancer.gov/about-cancer/causes-prevention/risk/radiation/cell-phones-fact-sheet
+- India DoT/TEC states the handset SAR limit is 1.6 W/kg averaged over 1 gram of tissue: https://dgtelecom.gov.in/emf-radiation/ and https://www.tec.gov.in/public/sar-lab
+- Apple safety guidance says keep a phone/charger well ventilated while charging and do not place a charging device under a pillow, blanket or body: https://support.apple.com/en-in/guide/iphone/iph301fc905/27/ios/27
+- JAMA Network Open reports an association between bedtime screen use and shorter sleep/worse self-reported sleep quality in an adult cross-sectional analysis; do not present this as proof of causation: https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2831993
+- Editorial wording locked: distinguish RF exposure from ionizing X-rays; do not claim phones cause brain damage/cancer; present SAR as an exposure-compliance measure, not a personal cancer-risk score; separate charging/heat safety from RF-health claims; describe bedtime screen evidence as an association, not certainty.
+- This fact-check is complete enough for a balanced explainer. Do not add unsupported WHO sample counts, Harvard claims, Apple cancer warnings, or unverified product-specific warnings.
