@@ -1194,3 +1194,22 @@ REGISTERED FIRST — modern polish revision authorized; implementation and fresh
 - Build Block 03 as a 21.68-second silent 1280x720/30fps review render unless the free runner can safely sustain higher resolution; maintain original narration timing for final assembly.
 - Verify each still/video insert actually appears, has motion/hold/exit, and is not misleading; inspect contact sheet and sampled MP4 frames. Run FFprobe, frame-count, black/freeze and SHA checks. Report technical and creative review separately.
 - Status at registration: **BLOCK 03 DESIGN REGISTERED; no assets downloaded, no implementation/render/QC claimed.**
+
+
+## MASTER SCRIPT SOURCE-OF-TRUTH CORRECTION — 2026-12-13
+
+### User correction / mandatory workflow
+- User states the complete Hindi narration text was previously supplied in chat more than once and expects it to be retrieved, shown in chat for review, then permanently saved to this Git register before any further block production.
+- Do not repeatedly transcribe the source MP3. Audio transcription is not an acceptable substitute for recovering the user's previously supplied script.
+- Do not fabricate, normalize noisy ASR, reconstruct missing sentences, or label an ASR transcript as the user's approved script.
+- Required order: (1) retrieve the exact previously supplied text from prior conversation/source; (2) present it verbatim in chat for user review; (3) after user confirms/corrects it, save one canonical MASTER_SCRIPT_HI.md and immutable script revision/hash in this register; (4) derive all 27 block word maps and timings from that master script; (5) only then continue Block 03 and later blocks.
+- Every future user creative/script instruction (real still/video inserts, moving-frame entrance/hold/exit, scene-specific colour combinations, stronger 3D depth, adaptive block durations) must be recorded in this register before implementation. Do not lose or silently override instructions.
+- Until the exact master script is recovered and reviewed, pause Block 03 render implementation and do not re-run transcription. Existing 21.05–42.73s Block 03 timing is provisional ASR timing only, not final script approval.
+
+### Retrieval audit / current evidence
+- Checked current conversation context, personal prior-conversation retrieval, the pilot register, and the GitHub repository code search for the original full Hindi text.
+- Retrieved records confirm the user pointed to the GitHub Release Shaurya bhawan / tag Shaurya and the asset shaurya.audio.mp3; they do not expose the full Hindi script verbatim.
+- Available downloaded workflow artifact 16653539057 contains output/transcripts/assets/transcript.json, a 770-word timestamped Romanized ASR transcript with recognition errors, plus storyboard/build files. It does not contain a verified user-authored Hindi master script.
+- The only previously surfaced opening excerpt is: “शौर्य भवन, भारतीय सेना के नए मुख्यालय की पूरी कहानी। कल्पना कीजिए, देश की सुरक्षा से जुड़े…” This is only a partial opening excerpt and must not be expanded or represented as the full script.
+- Current evidence status: MASTER SCRIPT NOT RECOVERED / BLOCK 03 SCRIPT GATE BLOCKED. No claim that the full script has been saved.
+- Do not ask the user to re-upload the audio. If the exact original pasted text cannot be retrieved from available prior-chat records, state that honestly and ask only for the missing text itself, not for the audio again.
