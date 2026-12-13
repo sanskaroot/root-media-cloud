@@ -1001,3 +1001,33 @@ REGISTERED FIRST — modern polish revision authorized; implementation and fresh
 - QC CAVEAT: FFmpeg freezedetect reports a 0.933s freeze from 3.2667s to 4.2s. Existing QC JSON says PASS for duration/resolution/FPS/frames/silent, but freeze event remains a real technical defect and must not be reported as clean motion QC. No black-frame event shown in the log.
 - CREATIVE REVIEW: HUMAN REVIEW REQUIRED. Contact sheet shows a bright green/gold style and larger Hindi typography, but artwork remains mostly flat vector illustration; some sampled moments show missing/very faint word overlays, and the requested cinematic realism / convincing army and defence visuals are not yet demonstrated. Three.js presence is technically integrated but its visible contribution requires full playback review. This is not creative acceptance.
 - STATUS: LINT + RENDER + BASIC FORMAT QC PASS / MOTION QC PARTIAL (FREEZE DETECTED) / CREATIVE ACCEPTANCE PENDING / NO AUDIO / BLOCK 01 ONLY / BLOCKS 02–27 LOCKED.
+
+## Block 01 creative benchmark — user accepted and locked (2026-12-13)
+
+### Human review and acceptance
+- User reviewed the Block 01 modern revision MP4 and explicitly praised it as a good beginning / learning benchmark, with expectation of continued professional improvement.
+- This is a **creative baseline acceptance for learning and iteration**, not a claim that Block 01 is finished at professional/final-film quality.
+- Preserve the current Block 01 output as the first approved visual benchmark; do not overwrite its historical artifact or SHA.
+
+### Locked creative standards for every subsequent block
+1. **Scene-specific colour grading:** choose palette from the actual subject and environment, not one repeated global palette. Examples: architecture = warm stone/ivory + landscaped greens + restrained brass; army/personnel = disciplined olive/khaki + natural daylight + restrained tricolour accents; battlefield/history = earth, dust, muted ochre and atmospheric sky; India/map/boundary = accurate restrained saffron/ivory/green with clear cartographic contrast. Keep saturation and contrast controlled; maintain legible text.
+2. **Real-image feasibility investigation:** assess lawful, free-to-use, relevant real photographs as small framed inserts / picture-in-picture / editorial evidence cards inside the scene. Prefer official/public-domain or clearly licensed sources; record source URL, creator/agency, licence/terms and attribution. Do not download or embed any image until its reuse rights and source are checked. Never scrape, bypass access controls, use watermarked imagery, or assume that publicly viewable means reusable. If rights cannot be established, use original vector/3D artwork or a clearly labelled conceptual visual instead. This is an option to evaluate, not a requirement to force real photos into every scene.
+3. **Sentence-led lower-third design:** replace the current single-word-only lower strip where narration permits with a designed presentation-style sentence card: one complete short sentence/phrase per card, visually balanced in one frame, clear hierarchy, generous safe margins, refined panel/shape treatment, and scene-matched accent colour. Do not invent narration or alter its meaning.
+4. **Kinetic text rhythm:** each sentence/word should enter gracefully and slowly, settle/hold long enough to read, then exit cleanly; use a deliberate pause before the next card. Speed up only for a purposeful transition/emphasis. Keep the narration's word order and timing; when a phrase cannot fit legibly in its source window, use a coherent phrase-level card rather than cramming individual tokens.
+5. **Motion stack:** use GSAP timelines and Three.js meaningfully in HyperFrames. GSAP owns deterministic frame-synchronised animation; Three.js must be visibly purposeful and deterministic (no independent wall-clock RAF). Keep HyperFrames lint clean.
+6. **Composition quality:** cinematic subject-specific framing, layered depth, controlled camera motion, real visual hierarchy, typography inspired by polished presentation design without looking like a default PowerPoint template. Avoid generic flat placeholder geometry; improve asset detail and scene storytelling on every block.
+7. **No automatic media assumption:** real photos, 3D, vectors, maps and typography are all considered per scene. Select the strongest legally safe approach; do not force one technique globally.
+
+### Block 01 technical evidence retained
+- Run 49108531930; artifact 16674475113; MP4 SHA-256 `8801a6f87c07d793568543d1899a0c487ec2f9e41a7c0c070ecb65aca49ede19`.
+- 1280x720, 30fps, 300 frames, 10.000s, silent H.264; HyperFrames lint 0 errors / 0 warnings.
+- Freeze detector recorded approximately 0.93s freeze from 3.2667s to 4.2s. Therefore motion QC remains PARTIAL; this does not erase the user's positive creative-baseline acceptance.
+- Block 01 baseline is **ACCEPTED AS BENCHMARK / NOT FINAL MASTER**. Blocks 02–27 remain individually gated by user review.
+
+### Next-block authorization and boundaries
+- User has now explicitly authorized moving to the next block under the above benchmark.
+- Register-first rule still applies: this benchmark entry is committed before Block 02 implementation.
+- Continue silent video-only block renders; original narration is added once at final master assembly, never per block.
+- Feature branch only; no main merge, public publishing, paid service/API, new credentials, or destructive cleanup.
+- Before Block 02 implementation, recover the exact next narration segment and its verified timing from the existing source transcript/artifact. Do not invent its script or timing.
+- Current status: Block 01 benchmark locked; Block 02 authorized, script/timing recovery required before build.
