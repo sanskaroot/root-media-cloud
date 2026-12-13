@@ -125,3 +125,10 @@
 - QA run 49152403774 on commit 233fcf1: Doctor PASS, Lint PASS, Validate PASS; Visual Inspect FAIL due to the full-frame #vignette layer being above and fully occluding scene text in shots 17 and 19 (same overlay may affect other shots). Root cause is layer order, not missing text.
 - Registered fix: place vignette behind shot content (above Three.js/atmosphere but below .shot) and rerun Visual Inspect.
 - After audio upload: locate exact audio asset in the named release, verify format/duration/SHA, transcribe once, create word-level timings, add narration track, subtitle animation and ducked music/SFX, then render and QC. No final render until audio is verified.
+
+
+## VISUAL INSPECT REPAIR — 2026-12-14
+- Fixed root cause from run 49152403774: full-frame vignette had z-index 4 above scene text; moved to z-index 2.5 so it shades the Three.js layer while remaining behind shot typography (z-index 3).
+- Added extra camera choreography around fog/truck reveal and impact beat (35.2–43.35s) with timeline-based transforms; commit `5f7e25a4ea511bafbdffda202be40438ed070923`.
+- Prior verified gates: HyperFrames Doctor PASS, Lint PASS, Validate PASS. Visual Inspect previously failed on occlusion; rerun triggered by this index.html push and pending.
+- Audio release check: `Khansir` currently contains reference MP4 only; user says narration upload is in progress under `Khan Sir ACC`. Recheck release assets before audio integration.
