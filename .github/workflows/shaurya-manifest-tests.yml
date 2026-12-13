@@ -31,7 +31,7 @@ jobs:
           set -euo pipefail
           python3 -m py_compile motion-film/blocks/approval_manifest.py motion-film/blocks/assemble_approved.py
           python3 -m unittest discover -s motion-film/blocks/tests -v
-          python3 motion-film/blocks/approval_manifest.py validate-all && exit 1 || test "$?" -ne 0
+          if python3 motion-film/blocks/approval_manifest.py validate-all; then\n            echo "ERROR: incomplete manifest unexpectedly opened the assembly gate"\n            exit 1\n          else\n            echo "Fail-closed assembly gate PASS (27 approvals are intentionally pending)"\n          fi
       - name: Validate initial manifest shape
         run: |
           python3 - <<'PY'
