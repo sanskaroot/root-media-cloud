@@ -1090,3 +1090,7 @@ REGISTERED FIRST — modern polish revision authorized; implementation and fresh
 
 ### Workflow lock
 - Register first, then implement, verify actual render, commit, report. This entry is the permanent source-of-truth pointer for all future Shaurya Bhawan blocks.
+
+### Block 02 experimental run result — not accepted (2026-12-13)
+- Workflow run `49109616274` completed with GitHub Actions conclusion `success`. This only proves the provisional composition workflow ran; it does not validate its assistant-normalized script against the canonical narration.
+- Treat this render strictly as an experimental technical artifact. Do not mark Block 02 script, creative result, or production block accepted. Rebuild Block 02 after source phrase reconciliation and variable-duration segmentation.
