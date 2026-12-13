@@ -212,3 +212,42 @@ REGISTERED FIRST — cinematic motion upgrade scope committed before implementat
 - Implementation commits: scene/caption lifetimes `be61daf0298649d9799d27a4a7597019477c15ca`; director shot-plan/caption zone `437230cbdc1932029a9ae51834f09dc0afb4c761`; design guide `c1386881604e8f42dac2380114f8d7dd2ed110bd`; storyboard placement correction `17f7e6e052c95d823d84553e5440523773c5017c`.
 - Runtime verification run `49062704120` was triggered by the latest builder commit and was PENDING at the time of this register update. Do not claim Python build, HyperFrames validation, render or QC pass until job logs confirm them.
 - Status: implementation committed on feature branch; runtime validation pending. No PR merge or public publishing.
+
+
+## Permanent modular production constitution — Shaurya Bhawan and all future films (registered 2026-12-13)
+
+### User directive translated into production rules
+- User reviewed Run #20 and approved its overall direction but identified it as too slide/presentation-like: separate panels with limited movement are not sufficient. Future work must prioritize authored motion pictures and cinematic scene action rather than slideshow cards.
+- Remove auto-generated spoken subtitles/captions by default. They were not sufficiently synchronized to speech and added processing time. No Whisper/transcription step is required solely to create subtitles. Preserve the original narration as one continuous master audio track. Designed headlines, factual labels and short editorial text remain permitted when compositionally necessary.
+- Divide narration into independent nominal 10-second blocks. For current source duration 268.458667 seconds, planning baseline is 26 × 10-second blocks plus a final ~8.458667-second block; actual durations must be probed and calculated. Each block gets its own visual script/shot brief, assets, renderer choice, render file, QC and review.
+- Each block's shot brief defines spoken idea being illustrated, visual subject/action, camera/shot scale, composition, foreground/midground/background, material/light treatment, motion progression, transition out, engine choice and factual source. This is a visual script, not a subtitle transcript.
+
+### Per-shot engine choice
+- Blender is selected for actual 3D geometry, architectural/object assembly, orbit/fly-through camera, depth, physically motivated lighting or volumetric scenes where it visibly improves the shot. Use background/headless render and benchmark a representative 10-second shot at target settings before broad adoption.
+- HyperFrames + GSAP is selected for vector/2D/2.5D scenes, maps, routes, kinetic typography, diagrams, timelines, data callouts, layered parallax and deterministic motion. Each composition uses finite seek-safe timelines; verify snapshots at beginning, middle and end.
+- Hybrid is permitted: Blender 3D render/plate plus HyperFrames 2D overlays/compositing. The shot brief, not tool loyalty, decides the engine. Avoid expensive Blender use where a clean HyperFrames shot is equally strong. All claims of actual tool usage require workflow evidence.
+
+### Block rendering and final assembly
+1. Complete the full shot list before coding; cover narration with block index, source-time range, intent, action, engine, output and acceptance notes.
+2. Render each block independently as video-only wherever practical; target 1920×1080, 30fps CFR, consistent pixel format/SAR/timebase. Keep source narration out of individual blocks to avoid repeated cuts/re-encoding.
+3. Preflight and QC each block: duration/frame count, resolution/fps/timebase, missing/black frames, freeze candidates, visual continuity, asset integrity and SHA-256. Inspect representative frames and all block boundaries privately; upload evidence to Actions artifact, never inline in chat.
+4. Normalize block streams before FFmpeg transitions. xfade inputs must share compatible dimensions, CFR, pixel format and timebase. Calculate offsets from actual ffprobe durations and accumulated overlaps; do not hard-code offsets. Use varied story-motivated transitions, not one repeated transition at every boundary. Straight concat/stream copy is reserved for genuinely compatible hard-cut segments.
+5. Assemble video with FFmpeg; mux original processed narration once as one continuous master track. Do not apply acrossfade at each block boundary, trim speech or shift narration. Add music/SFX only when original/rights-safe and kept below speech.
+6. Final QC: FFprobe streams, duration tolerance against narration, A/V start sync, loudness/true peak, black/freeze scan, SHA-256 and human review. Freeze events must be reviewed against frames; intentional holds are documented, genuine frozen output fails.
+
+### Research findings
+- HyperFrames' official GSAP guide describes finite paused timelines registered per composition, seek-safe fromTo animation and snapshot verification at exact timestamps. This supports deterministic independent scene/block rendering: https://github.com/heygen-com/hyperframes/blob/main/docs/guides/gsap-animation.mdx
+- Blender's official manual confirms background/headless animation rendering and bounded frame ranges, making it suitable for selective cloud-rendered 3D shots; benchmark first: https://docs.blender.org/manual/en/latest/advanced/command_line/render.html
+- FFmpeg's official filter manual documents xfade/acrossfade; video xfade is distinct from audio crossfade. For this project narration is continuous, so video blocks transition visually while narration is muxed once: https://ffmpeg.org/ffmpeg-filters.html
+- Practical xfade guidance confirms inputs must be normalized to matching dimensions, frame rate and timebase and offsets account for previous overlaps: https://www.ffmpeg-cookbook.com/en/articles/xfade/
+
+### Run #20 baseline and reason for redesign
+- Run ID 49062704120, HEAD 17f7e6e052c95d823d84553e5440523773c5017c; produced MP4 42,929,405 bytes, 268.466667 sec, 1920×1080, 30fps, H.264/AAC. HyperFrames validation and render passed; blackdetect passed; audio QC and A/V start sync passed; video SHA-256 be84d27df04f43bfca3d8c1512730a8f6614b2b7d4006f1797a67a8762a2383d.
+- Automated QC failed no_freeze_events; 23 freeze intervals were logged. Several long intervals (0.6–5.4, 5.4–26.866667, 32.133333–59.066667) need visual inspection. Human visual/audio review remained pending. The user's slideshow critique is an additional creative acceptance failure despite technical render completion.
+- No new run is dispatched by this registration. No PR #130 merge or YouTube publishing is authorized.
+
+### Mandatory gates
+- Register both master and detailed register before changing code; implement only on the feature branch; inspect existing runs/artifacts before dispatch to avoid duplicates.
+- Free-first; no paid APIs/TTS/runner, secrets, deployment, public publishing, destructive actions or main merge. Preserve original Release audio unchanged. Chat text-only.
+- **Acceptance:** complete shot plan; no default speech subtitles; each independent 10-second block rendered and individually QC'd; correct renderer per shot; FFmpeg final master with story-led transitions; continuous narration preserved; technical QC and private human visual/audio review pass.
+- **Status at registration:** CONSTITUTION REGISTERED FIRST. Production code not yet modified; no new workflow run started.
