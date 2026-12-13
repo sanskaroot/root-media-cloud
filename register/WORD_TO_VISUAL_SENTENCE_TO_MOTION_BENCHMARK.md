@@ -136,3 +136,21 @@ Assistant must not silently replace the director's intent with generic creative 
 - **SECURITY / EXECUTION:** no new credentials, paid services, external publishing, private repository access or destructive actions.
 - **STATUS:** PARTIAL — registered; director-led pilot pending.
 - **SHA:** see register commit / PR.
+
+
+## GOLDEN PUNCHLINE — Cinematic Experience First
+
+> **“हर महत्वपूर्ण शब्द का दृश्य अर्थ दिखाओ, हर वाक्य के भाव और क्रिया को गति दो, और अलग-अलग शॉट्स को इस तरह जोड़ो कि दर्शक को टुकड़ों का जोड़ नहीं, बल्कि एक जीवंत सिनेमैटिक फिल्म का अनुभव हो।”**
+
+This is the governing creative principle for every production using WVSM. It is more important than mechanical word-by-word cutting.
+
+### Practical meaning
+- Never force one shot per word. Identify meaningful phrases and combine related ideas into a coherent sequence.
+- Give every meaningful idea a visible counterpart and every sentence's operative action/emotion purposeful motion.
+- Connect shots through narrative continuity, motivated camera language, rhythm, geography, character identity, lighting and transitions.
+- Avoid slideshow-like visuals, disconnected clips and literal illustration without cinematic flow.
+- The finished video must feel like one living film, not a set of separately generated shots.
+
+### Golden creative acceptance test
+**Does the complete sequence feel like a coherent cinematic film while faithfully expressing the narration's meaningful words, actions and emotions?**
+If not, revise the visual storytelling before creative acceptance.
