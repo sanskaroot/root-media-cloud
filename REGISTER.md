@@ -3126,3 +3126,12 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Do not launch the 300-frame production render in the same blind step. First inspect benchmark runtime and frame output. Only proceed to 300 frames if the measured projection is acceptable and the benchmark video passes ffprobe/frame integrity checks.
 - Keep the Block 01 creative gate: no Blocks 02–27 until the user reviews and approves Block 01. No paid runner/services or external credentials.
 - Implementation, benchmark runtime, QC, and any production render remain PENDING until evidenced by GitHub Actions.
+
+
+### Blender Block 01 — benchmark/progress implementation committed — 2026-12-13
+- Register-first gate commit: `f3616678d138cda41878e4a6302a84b10ec0c068`.
+- Frame progress + 20-frame mode implementation: `production/shaurya-blender/block01.py`, commit `c6df9b7922408a1f55fe04f10a2e93e4999edce3`; emits `FRAME_PROGRESS: current/total (percent)` after each rendered frame.
+- Workflow benchmark gate implementation: `.github/workflows/shaurya-blender-block01.yml`, commit `22ab6b2b973ebc4e8d5e0360865016e6b1512d77`. Push triggers run benchmark-only; explicit `workflow_dispatch` mode `production` first benchmarks 20 frames and proceeds to 300 only if the measured projection is <=45 minutes. Benchmark and production artifacts are separate.
+- GitHub run `49094633298` is the intended 20-frame benchmark run; it is running at the time of this entry. Benchmark output/QC and measured runtime are not yet verified.
+- Because the script and workflow were committed in two sequential pushes, GitHub also started run `49094630163` using the previous workflow definition. It is not the benchmark gate run and must be cancelled to avoid an unintended full render. No Actions cancellation write action is exposed through the current connected GitHub integration; user cancellation in the Actions UI is required.
+- **Status: IMPLEMENTED / RUNTIME VERIFICATION PENDING.** Do not start or claim the 300-frame render until the benchmark is inspected and its runtime is acceptable.
