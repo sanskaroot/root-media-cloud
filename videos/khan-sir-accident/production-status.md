@@ -101,3 +101,10 @@
 - Removed the npm cache option. Corrected QA workflow commit: 455e0564b0a7a9720339f0ba98174c1a5d85a88f.
 - Retry run: https://github.com/sanskaroot/root-media-cloud/actions/runs/49151864275
 - Latest observed: setup-node passed; FFmpeg/browser dependency installation in progress; HyperFrames doctor/lint/validate/inspect not yet reported.
+
+
+## QA RESULT — FONT CAPTURE GATE FOUND
+- Retry run 49151864275 completed: FFmpeg/browser setup passed; HyperFrames doctor passed all required checks (two optional local TTS/BGM packages absent, not needed for this composition).
+- HyperFrames lint failed on one actionable error: CSS uses Mukta and Rajdhani without captured @font-face declarations; cloud rendering would fall back to a generic font.
+- Validate and visual inspect were skipped because lint failed. No render or visual QC has been run.
+- Next action registered: add deterministic captured font declarations / renderer-resolvable font assets, rerun lint → validate → inspect, then proceed to shot-specific motion refinement. Keep the premium Hindi typography intact; do not silently replace it with generic fallback fonts.
