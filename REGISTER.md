@@ -3321,3 +3321,10 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Commits: implementation `73e23bbe83274aab89eb5b39a1777d1150060b00`; retiming/QC correction `06ba6c77a0179019d1c495e0306aa2651c151902`.
 - Runs: `49123193659` first attempt; corrected run `49123211802` queued. Await corrected run's actual output and evidence before claiming final delivery.
 - Detailed task register: `register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md`. Status: IMPLEMENTED; runtime and creative QC pending.
+
+## Sleep With Phone — corrected finalization scope (2026-12-13)
+- User clarified: reuse the already-rendered silent MP4; do not rebuild 24 scenes or rerun HyperFrames/GSAP/Three.js. Only attach the Release narration with FFmpeg.
+- Reuse run 49121397696 artifact 16679083733 (85.800s, 720x1280, 30fps H.264; MP4 SHA-256 5fba395d4390d4cc9915018fee504843ad48f744450b397f8e2bf0f046393cf9).
+- Release narration asset sleepwithphone.m4a is 2,861,745 bytes; run 49123193659 measured audio/video ratio 1.3785x (~118.25s audio vs ~85.8s video). A 37.85% voice speed-up is rejected; preserve complete narration and document any video retime.
+- First full-rebuild attempt failed at audio timing; duplicate run 49123211802 is obsolete for the corrected scope. Finalization must use existing artifact only and FFmpeg.
+- Detailed evidence and acceptance: register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md. Status PARTIAL until final MP4 + FFprobe + SHA are verified.
