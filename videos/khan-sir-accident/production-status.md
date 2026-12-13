@@ -182,3 +182,10 @@
 - Commits: workflow `9591693c2d6ebd852dc323b0ced40284298c594e`; script deletion `a91d3382364c0486323329f027b76ab9bafd6aed`.
 - Verification: workflow file inspected and contains no Whisper, transcript, or SRT steps; transcribe.py returns 404 (deleted). QA run `49154260855` is currently executing the remaining narration-probe + HyperFrames checks. No final MP4/render is claimed.
 - Next implementation must be script-led scene typography only, not captions: concise scene headlines/key phrases/location/date/number overlays, with the narration track retained.
+
+
+## FOLLOW-UP QA SNAPSHOT — 2026-12-14
+- Rechecked run 49154260855 (commit 9591693c2d6ebd852dc323b0ced40284298c594e): setup, FFmpeg/browser dependencies, narration Release download + FFprobe, HyperFrames Doctor and HyperFrames Lint all completed SUCCESS.
+- HyperFrames Validate was still IN_PROGRESS at the time of this snapshot; Visual Inspect was pending. Do not mark the run GREEN until both finish successfully.
+- Confirmed source script and 19-shot storyboard remain in the repository. The storyboard still contains obsolete subtitle/caption instructions; next implementation pass must revise those sections to scene-specific key text only, with no subtitles, transcript overlays, or word-by-word highlighting.
+- Narration remains an audio track; exact scene timing must be conformed to its verified duration. No render has been produced or QC-reviewed yet.
