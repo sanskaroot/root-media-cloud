@@ -771,3 +771,109 @@ Build a reusable, modular **Sanskaroot Motion Engine** inside Root Media Cloud. 
 - Keep current free-first policy. No paid services/APIs/runners, new credentials, public publishing, main merge or destructive cleanup without separate explicit approval.
 - Keep Blender + HyperFrames/GSAP + FFmpeg as the core approved toolchain. Three.js is approved as a planned optional module for a measured prototype, not yet integrated.
 - **STATUS: BLUEPRINT REGISTERED / IMPLEMENTATION NOT STARTED / MODULE BENCHMARKS AND HUMAN CREATIVE APPROVAL PENDING.**
+
+
+## Sanskaroot Motion Engine — still-first production constitution and scene-routing blueprint — REGISTERED FIRST — 2026-12-13
+
+### 1. User-approved production decision
+- Default: Blender-authored visual assets + FFmpeg motion/assembly, not full-frame Blender animation.
+- Work from narration/script in roughly 10-second story blocks. Split each block into semantic visual beats. A planning guide is 2–3 distinct Blender images per short block when the narration needs them; this is not a rigid quota or one image per literal word. Use more when subject/action changes, fewer when one strong composition carries the idea.
+- Blender is the high-quality image/asset studio: compose, light and render polished stills, transparent layers, selected 3D objects and hero assets. Do not render every final video frame in Blender by default.
+- FFmpeg supplies continuous motion from stills/layers: controlled zoom, pan, crop, drift, layer movement, fades, wipes, transitions, timing, audio mux and encoding.
+- HyperFrames + GSAP own composition sequencing and deterministic animated elements: scene timelines, kinetic Hindi words/headlines, captions, labels, counters, SVG/HTML graphics, transitions and narration synchronization.
+- Three.js is optional real-time 3D only when actual depth, camera orbit, model rotation, spatial movement or a live 3D diagram materially improves the shot.
+- Blender full animation remains an exception for genuine character acting, rigged movement, complex 3D interaction, physics or continuous 3D camera movement that stills/layers cannot convincingly deliver.
+- User reports A and B looked visually indistinguishable. Record this as a human-review observation, not a universal claim. The B test used one still and did not test multi-layer parallax or animated characters.
+
+### 2. Measured A/B benchmark — evidence and interpretation
+- GitHub Actions run 49099988125: https://github.com/sanskaroot/root-media-cloud/actions/runs/49099988125
+- Test profile: 640x360, 24fps, 240 frames, 10 seconds; one sequential free hosted-runner job.
+- A, full Blender animation: 1,630.01 seconds (27m 10.01s).
+- B: Blender still 3.86 seconds + FFmpeg zoom/pan encode 0.84 seconds = 4.70 seconds total.
+- Measured B speed advantage: approximately 346.8x (about 347x) for this exact test.
+- Both outputs passed workflow FFprobe checks: 640x360, 24fps, H.264, yuv420p, 240 frames and approximately 10 seconds. Workflow calculated output SHA-256 values.
+- This supports still-first as the default at the tested profile; it is not a final-resolution benchmark and does not prove identical performance for every scene or 720p/1080p workload.
+- QC limitation: silent test outputs, so no audio/A-V sync test; no Hindi text readability, black/frozen-frame detection, clipping or complete creative QC. User's visual comparison is recorded separately. Technical and creative review remain required for each production scene.
+- Do not turn this encode result into a full-film completion-time promise. Asset creation, art direction, image count, layers, HyperFrames, optional Three.js, audio, QC and revisions are outside the simple encode timing.
+
+### 3. Script-to-scene planning and image-count rules
+1. Preserve original narration and transcript timestamps. Divide into editable working blocks of roughly 10 seconds, then split at changes in subject, action, emotion, location, fact or visual metaphor.
+2. Do not illustrate every spoken word literally. Identify visual subject + action + emotional intent + key fact for each beat. One image may support a phrase or sentence; create a new image when visual meaning changes.
+3. Initial heuristic: 2–3 strong images for a 10-second block with multiple visual beats. One image is acceptable for a sustained idea; 4+ for rapid factual/action changes. Storyboard evidence decides the actual count.
+4. Each beat records narration cue/timecode, exact Hindi copy, subject/action, composition, foreground/midground/background, camera direction, lighting/palette, image/layer requirements, motion treatment, transition and safe area.
+5. Render stills at approved aspect ratio and sufficient resolution for planned crop/zoom. Keep reusable assets local and hashable.
+6. Review contact sheets before motion assembly. Reject generic, muddy, underexposed, childish or visually empty images. Require intentional composition, readable subject separation, coherent perspective, clean detail and purposeful lighting.
+7. Build timelines from actual narration timing; do not assume equal-duration scenes. Use word/phrase timestamps for emphasis and captions where reliable.
+
+### 4. Visual art-direction constitution
+- Default look: bright, premium, cinematic and richly legible — not crushed blacks or near-black scenes.
+- Palette: forest/emerald green, warm yellow/antique gold and saffron, supported by ivory/cream, warm daylight, controlled teal/blue ambience and natural material colors.
+- Lighting: readable key light, soft fill, rim/separation light, visible midtone detail, intentional highlights and shadow detail. Night scenes may be dark, but subject and story information must remain visible.
+- Composition: strong focal point, foreground/midground/background separation, deliberate camera angle, depth, scale cues and clean negative space for Hindi typography.
+- Typography: verified local Noto Devanagari fonts; bold hierarchy, accurate spelling, adequate size/contrast, safe margins and purposeful reveal/slide/fade/kinetic emphasis. Text must not obscure the subject.
+- Reject random clutter, distorted anatomy/architecture, inconsistent geometry, unreadable text baked into images, excessive glow, muddy colors or low-resolution assets enlarged beyond quality.
+- Blender briefs specify subject, environment, camera/framing, materials, lighting, palette, depth layers, mood, output format and exclusions. Essential text should generally remain editable HyperFrames/GSAP typography, not baked into images.
+
+### 5. Motion Engine tool responsibility matrix
+| Tool / skill | Primary responsibility | Use when | Boundary |
+|---|---|---|---|
+| Blender | Still/3D asset authoring; lighting, materials, geometry, camera composition, transparent/depth passes; selected hero animation | Bespoke 3D artwork, model, environment, character pose or layered render | Not every final frame; full animation only when justified and benchmarked |
+| FFmpeg / FFprobe | Still-image motion, crop/scale, zoompan, pan, fades, xfade, overlays, masks, image sequences, audio mux, encoding and technical QC | Default continuous motion and final assembly | One still is insufficient when story needs multiple changes, genuine parallax or object interaction; FFprobe is not creative review |
+| HyperFrames | Composition structure, scene/frame orchestration, HTML render composition and timeline integration | Multi-scene films, repeatable compositions and frame-accurate rendering | Not a 3D renderer; benchmark rather than assume speed |
+| GSAP | Deterministic timeline/tweens for text, SVG, DOM/canvas, transitions and synchronized motion | Kinetic Hindi typography, labels, counters, map routes, diagrams and timed reveals | Exact composition time; no wall-clock timers, uncontrolled autoplay or nondeterminism |
+| Three.js | Optional real-time 3D; GLB/glTF, camera/light/material/object transforms, spatial diagrams and 3D overlays | Moving 3D camera, rotating model, depth interaction or spatial visualization | Not for simple still scenes; benchmark WebGL CPU/memory |
+| HTML / CSS / SVG / Canvas | Editable typography, vector diagrams, maps, icons, labels, charts and overlays | Crisp text/graphics needing motion or data-driven updates | Prefer editable overlays over text baked into images |
+| Python orchestration | Transcript/storyboard parsing, manifest validation, scene inputs, tool coordination and QC reports | Repeatable batch production | No unbounded retries or untracked external downloads |
+| Noto Devanagari | Hindi shaping and legible typography | All Hindi titles, labels and captions | Pin/localize exact font files and verify runner rendering |
+| GitHub Actions free runner | Reproducible orchestration, artifact packaging and evidence capture | Controlled benchmarks and production jobs | One sequential job by default; no 10-way fan-out before resource evidence and approval |
+
+### 6. Scene-type routing rules
+| Script / scene cue | Default route | Upgrade only if needed |
+|---|---|---|
+| Introduction to person/place/building/object/environment | Blender hero still(s) + FFmpeg camera push/pan + GSAP title/caption | Blender depth layers + parallax; Three.js for genuine orbit/model reveal |
+| Several sequential actions or locations | Multiple Blender stills keyed to semantic beats + FFmpeg cuts/transitions | HyperFrames timeline + GSAP transitions; Three.js only for spatial continuity |
+| Emotional/patriotic/dramatic phrase | Strong Blender composition + GSAP kinetic Hindi phrase + FFmpeg impact/fade | Layered render, particles/light accents or brief Blender hero animation |
+| Map, route or location reveal | SVG/map layers + GSAP route/pin animation + FFmpeg/HyperFrames | Three.js for 3D globe/terrain or spatial camera move |
+| Numbers, dates, statistics or comparisons | Editable HTML/SVG typography + GSAP counters/timeline + FFmpeg | HyperFrames reusable data graphics; Blender only if 3D metaphor adds value |
+| Architecture, machine, product or object explanation | Blender stills/depth layers + labels and callouts | Three.js GLB for rotation/exploded view; Blender animation for complex mechanical interaction |
+| Character speaks, walks, gestures or acts continuously | Blender rigged animation for the required shot; stills for establishing/reaction beats | Pose sequence only if motion remains visually honest |
+| Mist, dust, rain, sparks, snow or rays | FFmpeg overlays or GSAP/SVG/canvas particles over still | Three.js/WebGL particles after isolated performance benchmark |
+| Hindi word emphasis/subtitles | GSAP text spans timed to transcript; HyperFrames composition; Noto font | Canvas/SVG if more reliable; do not bake essential captions into stills |
+| Scene transition | FFmpeg xfade/wipe/mask or GSAP/HyperFrames | Shader/WebGL only if valuable and CPU/determinism tests pass |
+| Complex continuous 3D camera/character shot | Blender animation | Three.js only for lightweight real-time model motion, selected by benchmark |
+| End card/logo/CTA | Editable SVG/HTML + GSAP reveal + FFmpeg audio tail | Blender only for justified 3D logo hero shot |
+
+### 7. Standard production pipeline
+1. Register: update this register and relevant master/index register before code, workflow or asset implementation. Record scope, tool route, benchmark, gates and boundaries.
+2. Script analysis: align narration; create 10-second working blocks and semantic visual beats with timecodes.
+3. Director's storyboard: decide image count and tool route per beat; define composition, lighting, palette, text, motion and transition.
+4. Asset creation: create Blender stills/layers/models; review contact sheets; store local assets with dimensions, provenance/license and SHA-256 manifest.
+5. Motion assembly: FFmpeg is the default still-motion/final assembly engine; HyperFrames/GSAP for deterministic multi-layer timelines, kinetic typography and complex overlays; Three.js only for selected 3D modules.
+6. Audio integration: preserve original narration; align scene/caption/impact cues; FFmpeg muxes final audio/video.
+7. Technical QC: FFprobe dimensions/FPS/frame count/duration/codec/pixel format/audio streams; black/freeze checks; A/V sync; loudness/peaks; transition boundaries; asset hashes; deterministic frame spot checks.
+8. Creative QC: inspect contact sheets and full video; check exposure, image quality, visual continuity, Hindi spelling/shaping/readability, subject visibility, camera smoothness and story alignment. Technical pass alone is not acceptance.
+9. Register evidence: run ID, commit SHA, artifact ID, output SHA-256, elapsed times, QC, visual-review findings, blockers and status.
+10. Approve next scope: no automatic progression to later blocks or full film without relevant creative gate/explicit approval.
+
+### 8. Benchmark policy and performance gates
+- The measured 640x360/24fps/10s result establishes still-first as default, not universal 720p/1080p timing.
+- For each new module, isolate one representative 10-second scene and compare quality/time against the simplest viable route.
+- Record Blender still time per image, asset count, FFmpeg encode time, HyperFrames render time, Three.js capture time (if used), total pipeline time, peak memory where available, output size and hashes.
+- Benchmark the intended output resolution/FPS before setting an ETA. Separate asset-authoring/review/assembly time from render/encode time.
+- Start with one sequential runner job. Parallelize only after evidence of resource headroom and user-approved concurrency.
+- 720p/30fps remains the preferred practical production target unless the active block brief specifies otherwise; 360p is a method experiment only. Validate the final target with a real runner benchmark.
+
+### 9. Reusable Motion Engine preset/skill registry
+- Image composition: blender-environment-still, blender-architecture-still, blender-character-pose, blender-product-hero, blender-transparent-layer, blender-depth-pass.
+- Camera/motion: ffmpeg-ken-burns, ffmpeg-pan-scan, ffmpeg-layer-parallax, ffmpeg-xfade, ffmpeg-mask-wipe, ffmpeg-overlay-composite, ffmpeg-audio-mux.
+- Typography/graphics: gsap-hindi-word-reveal, gsap-title-reveal, gsap-subtitle-sync, gsap-counter, gsap-map-route, gsap-timeline, svg-infographic, svg-callout.
+- 3D: threejs-gltf-import, threejs-camera-orbit, threejs-model-turntable, threejs-exploded-view, threejs-particle-layer — optional and individually benchmarked.
+- Atmosphere/finish: light-ray-overlay, mist-drift, dust-particles, spark-burst, dramatic-impact, soft-transition, cinematic-end-card.
+- Presets must be parameterized, versioned and deterministic. Each declares required assets, duration, easing, colors, positions, scale, intensity, layer order, supported renderer and fallback. A preset is not integrated until a test artifact and evidence exist.
+
+### 10. Approval boundaries and status
+- This records the user's production-method decision and engine routing constitution; it does not mean every listed module/preset is implemented.
+- Existing Block 01 creative gate remains: only Block 01 is current pilot scope; Blocks 02–27 and full-film production remain gated by explicit user approval of Block 01 creative result.
+- No 10-way parallel workflows, paid services/APIs/runners, new credentials, destructive cleanup, main merge, public publishing or RME changes without separate approval.
+- Preserve source narration byte-for-byte; all processing remains on copies.
+- STATUS: STILL-FIRST PRODUCTION METHOD APPROVED / A-B BENCHMARK TECHNICAL PASS / USER REPORTS A-B VISUALLY INDISTINGUISHABLE / ROUTING BLUEPRINT REGISTERED / ENGINE MODULE IMPLEMENTATION AND FINAL CREATIVE ACCEPTANCE PENDING.
