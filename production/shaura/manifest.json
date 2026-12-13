@@ -140,16 +140,16 @@
     },
     {
       "block": 11,
-      "status": "PENDING",
-      "run_id": null,
-      "artifact_name": null,
-      "sha256": null,
-      "render_duration_seconds": null,
-      "rendered_commit": null,
+      "status": "RENDERED",
+      "run_id": 49084263566,
+      "artifact_name": "shaurya-bhawan-block-11-review",
+      "sha256": "fa4f78487e253d0b592303659e29c701cd9029db39890f15a30d89b6e69d6e3a",
+      "render_duration_seconds": 10.6,
+      "rendered_commit": "7f8a082e9a98492a68921e8edee7f09ce8997b41",
       "reviewed_by": null,
       "approved_at": null,
-      "notes": "Reset because this block or an earlier block was re-rendered.",
-      "rendered_at": null
+      "notes": "Automated QC passed; creative approval still required.",
+      "rendered_at": "2026-12-13T08:02:20+00:00"
     },
     {
       "block": 12,
