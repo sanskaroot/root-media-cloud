@@ -409,3 +409,12 @@ REGISTERED FIRST — cinematic motion upgrade scope committed before implementat
 - Keep existing approved scope: free GitHub-hosted runner, no paid APIs/TTS, no Whisper/subtitles, no narration cuts, one continuous audio mux, 27 shot plan, no YouTube publish or destructive cleanup.
 - No Blender benchmark, 3D render, HyperFrames block render, FFmpeg assembly, final MP4, A/V QC or human review is claimed.
 - Status: **PARTIAL / BLOCKED — HyperFrames project entrypoint/bootstrap**. Audio preparation verified; film not rendered.
+
+
+## HYPERFRAMES BOOTSTRAP REMEDIATION IMPLEMENTED — 2026-12-13
+- Branch: `fix/shaurya-hyperframes-entrypoint-smoke-20261213`.
+- `render_blocks.py --mode build` now writes a root `motion-film/index.html` project entrypoint using the authored first shot, after generating the 27 independent block compositions.
+- Workflow order is now build/validate first, then `hyperframes info`, `hyperframes compositions`, `hyperframes lint index.html --json`, and a one-block smoke render. The full Blender/block-render/assembly stages cannot start unless this smoke step passes.
+- Renderer uses the documented CLI `render -c blocks/compositions/block-01.html --output ... --fps 30 --quality high`; removed the previous unverified `--composition` and `--workers` flags.
+- Smoke acceptance: ffprobe must report 1920x1080, 30/1 fps, no audio stream, and duration matching block 01 manifest within 80ms.
+- Static implementation status: **APPLIED ON FEATURE BRANCH; runtime pending**. No full render is claimed.
