@@ -3076,3 +3076,102 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - **TECHNICAL QC:** PASS — 1920×1080, 30fps, H.264/yuv420p, 10.6s, silent block, non-blank sampled frames, motion between samples, SHA-256 verified (`d9726dd9872c0d4dc623ab11efb990f0def51990a32c148228d2a30dd6ffda9a`).
 - **CREATIVE QC:** NOT APPROVED — private review-strip inspection shows an abstract radial/geometric motif and editorial text, not the cinematic architectural Shaurya Bhawan imagery required by the brief. Automated QC explicitly reports human review required. HyperFrames lint also reports 1 error in the render log and needs investigation.
 - **GATE:** Do not mark Block 01 APPROVED; do not start Blocks 02–27. Revise Block 01 to use a clear, cinematic architectural hero scene with restrained green/gold/saffron grade and kinetic Hindi editorial typography, then rerender and repeat technical + private visual QC.
+
+
+## 2026-12-13 — Director-led Word-to-Visual / Sentence-to-Motion benchmark (WVSM v1)
+**Status:** REGISTERED — methodology and acceptance benchmark only; no renderer implementation or video production started.
+**Owner / creative authority:** User is Director; assistant is visual performer / scene-translation lead.
+**Repository:** `sanskaroot/root-media-cloud`
+**Feature branch:** `feat/word-to-visual-sentence-to-motion-benchmark`
+
+### User's creative direction — canonical rule
+Translate the meaning of every meaningful word or phrase in the narration into a visible cinematic element, then translate the action, tense, and emotional intent of every sentence into motion. A narration line must not be treated as a generic prompt for a decorative image. The viewer should be able to understand the spoken meaning from what is visibly happening.
+
+The user's example is the acceptance reference:
+- “भारतीय सेना” → a clearly recognizable Indian Army presence, represented with a cinematic 3D shot where appropriate.
+- “हर मुश्किल वक्त” → a visual hardship/threat beat, such as an intense battlefield atmosphere, incoming danger, explosions, dust, smoke, or another contextually accurate challenge; do not add combat imagery when the narration does not support it.
+- “देश की सीमाएँ” → recognizable border geography, fencing/barbed wire, border post, terrain and depth.
+- “रक्षा की” → an Indian soldier on alert, holding a service weapon in a defensive/security posture, visibly protecting the border.
+- Combine these meaning units into a coherent moving sequence rather than displaying unrelated still images.
+
+### WVSM v1 — production model
+1. **Narration semantic parse:** Split each line into meaningful words/phrases, entities, actions, objects, locations, time references, emotion and causal relationships. Ignore purely grammatical filler unless it carries emphasis.
+2. **Word-to-Visual mapping:** For each meaningful unit, define the most direct recognizable visual subject, environment, prop, symbol or action. Prefer concrete depiction over generic stock imagery. Use 3D when it adds depth, scale, realism or cinematic staging; use 2D/motion graphics when information, maps, labels or graphic explanation are clearer.
+3. **Sentence-to-Motion mapping:** Identify the sentence's operative verb and emotional beat. Convert it into visible action (e.g. defend → soldier takes/holds protective position; advance → subject/camera moves forward; reveal → camera uncovers the subject; protect → shield/guard/secure). Every shot must have intentional motion: subject, environment, camera, light, particles, typography or a deliberate combination. No accidental/static output.
+4. **Shot construction:** Define subject + action + setting + composition + camera move + environmental motion + lighting + transition. Establish foreground/midground/background and visual hierarchy. Maintain spatial continuity and screen direction between connected shots.
+5. **Timing and edit rhythm:** Fit visual beats to the actual spoken words and pauses, not merely equal-duration blocks. A ~10-second narration block may contain multiple shots/beats if the words require it. Preserve the master narration timing; do not stretch, truncate, re-record or invent narration unless separately approved.
+6. **Visual continuity:** Maintain consistent character identity, uniform, equipment, architecture, palette, scale, geography, lighting logic and time-of-day across connected shots. Reuse approved assets/models where possible.
+7. **Cinematic treatment:** Use purposeful camera language (establishing, wide, medium, close-up, tracking, dolly, orbit, crane, aerial, rack focus) and motivated transitions. Motion must clarify meaning, not distract.
+8. **Text discipline:** On-screen text is used only when it adds information or emphasis; it does not substitute for depicting the spoken meaning. Any typography animation must be legible and synchronized.
+9. **Sound design (optional layer):** Propose ambience, foley and impact cues only when they reinforce the narration; never obscure the user's recorded voice. No unapproved music/voice replacement.
+10. **Director approval loop:** Assistant prepares the complete visual interpretation and shot plan; user directs, corrects and approves. Do not begin final scene production/rendering until the user has guided/approved the relevant visual plan. The assistant must not invent the director's intended scene where user guidance is pending.
+
+### Required per-shot descriptor
+- Narration block / exact phrase and time range
+- Semantic unit(s) being visualized
+- Main subject(s) and action
+- Environment / props / historically or geographically grounded details
+- 2D / 3D / hybrid treatment and reason
+- Subject motion
+- Camera motion / framing
+- Environmental motion / effects
+- Lighting, color and atmosphere
+- Transition in/out and continuity notes
+- Optional sound-design cue
+- Asset/model reuse or creation note
+- Fact/depiction confidence; flag anything requiring research or director decision
+
+### Quality benchmark — WVSM acceptance checklist
+A shot/sequence is acceptable only when:
+- Every meaningful narration phrase has an identifiable visual counterpart; no important phrase is left as generic filler footage.
+- The visual action expresses the sentence's verb and intent, not merely its nouns.
+- Motion is visible and purposeful in every shot (subject, camera, environment, typography or a deliberate combination).
+- The sequence reads clearly without relying on captions to explain what should be shown.
+- Subjects, uniforms, equipment, locations, symbols and architecture are contextually accurate; uncertain details are flagged rather than fabricated.
+- Camera, lighting, composition, transitions and pacing support comprehension and emotion.
+- Character/environment continuity is maintained across shots.
+- The visual plan fits the actual narration waveform/timing and leaves voice intelligible.
+- No unnecessary violence, weapon detail or explosions are inserted for spectacle; depiction is proportionate to the narration and factual context.
+- The director's explicit corrections and approvals are reflected before render.
+- Final render receives technical QC and separate human visual review; a successful render alone is not creative acceptance.
+
+### Roles and workflow
+- **Director (user):** supplies creative intent, examples, corrections, scene direction and final creative approval.
+- **Visual performer / scene planner (assistant):** analyzes narration, researches factual visual references when needed, proposes word-to-visual mappings, motion grammar, shot descriptions, continuity and QC criteria.
+- **Production system:** implements approved shots using the existing Root Media Cloud production backbone: HyperFrames + FFmpeg as standard; Blender is optional and shot-specific for 3D. Do not introduce a new renderer/tool without separate register and adoption gate.
+- **Sequence:** register → narration semantic map → director guidance → shot plan → director approval → per-shot implementation → technical QC → visual review → commit/report. Preserve the user's established register-first discipline.
+
+### Validation pilot
+Apply WVSM v1 first to the user's current Shaurya Bhawan narration. Use the existing recorded master audio as timing authority. Prepare a complete semantic/shot breakdown for director review; do not render or produce final visuals until the user guides and approves the scene plan. The existing 27 narration blocks are timing containers, not a requirement to create exactly one shot per block.
+
+### Scope, boundaries and non-goals
+- This entry records a creative methodology and benchmark; it does not authorize rendering, public publishing, paid tools/services, new credentials, destructive cleanup, or changes to private ROOT Media Engine/BullRoot.
+- No new tools installed and no existing renderer/workflow changed.
+- Keep chat text-only; media assets and production artifacts belong in the repository/artifact workflow.
+- Preserve existing accepted benchmarks and source assets.
+
+### Evidence and result
+- **REGISTER:** this entry plus `register/WORD_TO_VISUAL_SENTENCE_TO_MOTION_BENCHMARK.md`.
+- **IMPLEMENTED:** not applicable — methodology registration only.
+- **INTEGRATED:** pending; no renderer integration claimed.
+- **REUSED:** existing HyperFrames + FFmpeg backbone; Blender only when an approved shot requires 3D.
+- **TEST EVIDENCE:** pending Shaurya Bhawan pilot; no render claimed.
+- **SECURITY & EXECUTION-BOUNDARY EVIDENCE:** no new credentials, paid services, external publishing, private repository access or destructive actions.
+- **STATUS:** PARTIAL — benchmark documented; pilot and director acceptance pending.
+- **SHA:** pending commit.
+- **BLOCKERS / NEXT ACTION:** director to guide/approve the visual interpretation; then prepare shot-by-shot plan before implementation.
+
+
+
+## GOLDEN PUNCHLINE — Cinematic Experience First (WVSM governing principle)
+> **“हर महत्वपूर्ण शब्द का दृश्य अर्थ दिखाओ, हर वाक्य के भाव और क्रिया को गति दो, और अलग-अलग शॉट्स को इस तरह जोड़ो कि दर्शक को टुकड़ों का जोड़ नहीं, बल्कि एक जीवंत सिनेमैटिक फिल्म का अनुभव हो।”**
+
+This is the highest-level creative objective governing every Sanskaroot production under WVSM. It supersedes mechanical word-by-word shot cutting:
+- Do not create a separate shot for every word.
+- Visualize every meaningful idea; combine related phrases into coherent visual sequences.
+- Make sentence-level action, emotion and intent visible through purposeful motion.
+- Connect shots through narrative continuity, motivated camera movement, consistent geography/characters, rhythm and transitions.
+- The finished work must feel like one continuous cinematic experience—not a slideshow, disconnected collection of clips, or literal word-by-word illustration.
+- Judge creative success by whether the viewer experiences the narration as a living film on screen.
+
+**Acceptance question:** Does the complete sequence feel like a coherent cinematic film while faithfully expressing the narration's meaningful words, actions and emotions? If not, revise the visual storytelling before calling it creatively accepted.
