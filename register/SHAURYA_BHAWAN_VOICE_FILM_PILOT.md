@@ -278,3 +278,32 @@ REGISTERED FIRST — cinematic motion upgrade scope committed before implementat
 - **TEST EVIDENCE:** workflow file fetch confirms only workflow_dispatch remains under on:. No new run was triggered by this commit.
 - **BLOCKERS:** previously triggered legacy run #21 (49066445969) remains in progress at Whisper; run #22 (49066477754) remains pending with no job record. Current GitHub connector has no cancel-run action; neither is claimed cancelled.
 - **STATUS:** PARTIAL — automatic legacy trigger is disabled; existing run cleanup is unavailable; modular renderer implementation remains next.
+
+
+## Modular cinematic implementation plan — registered before code changes (2026-12-13)
+
+**Execution target:** Shaurya Bhawan narration, feature branch `feat/shaurya-bhawan-voice-film-pilot-20261212`. The existing 27-block shot list and permanent production constitution are controlling specifications. No renderer code has been changed as part of this registration.
+
+### Preflight findings
+- Legacy workflow is manual-only after commit `9557f6882cc8f5f09afcbec2ae48464d772077cb`; it still contains Whisper transcription, word-timed captions and the old single-composition render. It must not be reused for the new production path.
+- Legacy runs #21 (`49066445969`) and #22 (`49066477754`) are both completed with failure. They were legacy push-triggered renders, not modular block renders; do not rerun them.
+- Existing machine-readable shot plan has 27 blocks spanning 0–268.458667 seconds. The prior 392-line `motion-film/build.py` requires transcript files and generates speech captions; it is incompatible with the no-subtitle modular contract and will remain legacy-only, not called by the new workflow.
+- Source Release asset remains immutable: `shaurya.audio.mp3`, expected 6,494,385 bytes, SHA-256 `384ffb1ff5a24b1ae629c9abd18da1c7e188ecb8028b51fdfd806ac4dd4d5469`.
+
+### Implementation sequence
+1. Add a separate manual-only workflow `.github/workflows/shaurya-bhawan-modular-film.yml`; preserve the legacy workflow as a manual diagnostic fallback and never invoke its Whisper path from the new workflow.
+2. Build a modular block renderer that reads and validates all 27 shot briefs, renders each block independently without speech subtitles or embedded narration, and records per-block probe/QC/SHA evidence. Each block must be an authored motion sequence, not a static slide with a token zoom.
+3. Use HyperFrames + GSAP for vector, map, network, data and 2D/2.5D parallax shots with finite seek-safe timelines. Use Blender only for selected genuine 3D architectural shots after a single representative headless benchmark. If Blender benchmark is too slow or visually weak, report PARTIAL and do not falsely claim 3D use.
+4. Implement deterministic per-shot rendering at 1920x1080, 30fps CFR. Keep silent visual block files; do not add captions/subtitles. Use explicit shot actions, depth layers, camera moves, lighting and varied story-motivated transitions.
+5. Resolve transition timing with measured ffprobe durations. For 0.6s handles, every non-final clip carries the required extra outgoing handle and the final clip does not; xfade offsets are computed from cumulative probed durations and overlaps. Validate assembled duration against the 268.458667s master narration. Do not cut/crossfade the narration.
+6. Normalize video streams, assemble with FFmpeg, then mux the processed original narration once as a continuous master track. Verify A/V start sync, audio loudness/true peak, black/freeze candidates, frame count, dimensions, CFR/timebase, block hashes and final SHA-256.
+7. Upload MP4, individual block files, frame samples/contact sheet, per-block QC, final QC, logs and resource evidence as a short-retention Actions artifact. Keep chat text-only. Inspect representative block start/mid/end frames and every boundary privately before acceptance.
+8. Only after static checks and code review pass, inspect Actions for active runs, then dispatch exactly one modular workflow run. No duplicate dispatches.
+
+### Acceptance and boundaries
+- No Whisper or speech subtitle/caption generation in the new path; no narration embedded in individual blocks.
+- All 27 blocks individually rendered and QC'd; correct renderer evidence per block; at least one genuine Blender benchmark before any Blender assignment is claimed.
+- Continuous narration preserved once; final runtime within 1.5s of probed source, A/V start delta <=100ms.
+- No blanket failure on freeze detector alone: flagged intervals must be sampled/reviewed; genuine accidental freeze fails.
+- No paid API/TTS/runner, secrets, deployment, public publish, destructive cleanup, PR merge or main-branch change. PR #130 remains unmerged.
+- Status at registration: **PLAN REGISTERED; implementation not yet started; no modular workflow run dispatched.**
