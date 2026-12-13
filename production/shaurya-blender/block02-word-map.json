@@ -1,0 +1,72 @@
+{
+  "title": "Shaurya Bhawan Block 02 phrase-to-visual map",
+  "block": 2,
+  "source_start_seconds": 10,
+  "duration_seconds": 10,
+  "audio_in_block": false,
+  "target": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "format": "silent H.264 MP4"
+  },
+  "transcript_source": "Whisper Hindi-base transcript artifact 16653539057 from Actions run 49061123223",
+  "editorial_note": "Romanized ASR is noisy. Hindi phrase normalization is provisional and must be checked against immutable narration before final master. Original narration remains untouched.",
+  "phrases": [
+    {
+      "id": "P02-A",
+      "start_seconds": 10,
+      "end_seconds": 15.4,
+      "source_start_seconds": 10,
+      "source_end_seconds": 15.4,
+      "text": "सुरक्षा से जुड़े हज़ारों महत्वपूर्ण फ़ैसले लेने वाले अधिकारियों का मुख्यालय",
+      "visual": "A luminous national-security decision network resolves into a dignified administrative command-office scene.",
+      "palette": "deep teal, emerald, restrained antique gold, warm ivory"
+    },
+    {
+      "id": "P02-B",
+      "start_seconds": 15.45,
+      "end_seconds": 20,
+      "source_start_seconds": 15.45,
+      "source_end_seconds": 20,
+      "text": "अगर अलग-अलग जगहों पर बँटा हो, तो उनके बीच तालमेल बनाने में कितनी मुश्किल होती होगी?",
+      "visual": "Several separate office buildings drift apart; fine amber links attempt to connect them, becoming visibly complex.",
+      "palette": "cool slate and blue-grey architecture, soft daylight, amber route highlights"
+    }
+  ],
+  "visual_beats": [
+    {
+      "id": "B02-A",
+      "in": 0,
+      "out": 3.2,
+      "subject": "national-security decision network",
+      "style": "deep teal/emerald field with restrained gold signals, elegant data nodes, non-sensitive abstract visualization"
+    },
+    {
+      "id": "B02-B",
+      "in": 3.2,
+      "out": 6.4,
+      "subject": "administrative officers and separate office locations",
+      "style": "warm daylight ivory/wood/olive office illustration; non-identifiable generic personnel; no classified screens"
+    },
+    {
+      "id": "B02-C",
+      "in": 6.4,
+      "out": 10,
+      "subject": "coordination challenge across dispersed offices",
+      "style": "cool slate separate buildings with amber routes that grow intricate"
+    }
+  ],
+  "execution_contract": {
+    "duration_seconds": 10,
+    "frames": 300,
+    "fps": 30,
+    "width": 1280,
+    "height": 720,
+    "audio": false,
+    "phrase_cards": true,
+    "source_timing_preserved": true,
+    "gsap_deterministic": true,
+    "three_js_deterministic": true
+  }
+}
