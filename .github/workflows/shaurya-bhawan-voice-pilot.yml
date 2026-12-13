@@ -1,12 +1,6 @@
 name: Shaurya Bhawan — Cinematic 2D Motion Film
 
 on:
-  push:
-    branches:
-      - feat/shaurya-bhawan-voice-film-pilot-20261212
-    paths:
-      - '.github/workflows/shaurya-bhawan-voice-pilot.yml'
-      - 'motion-film/**'
   workflow_dispatch:
 
 permissions:
