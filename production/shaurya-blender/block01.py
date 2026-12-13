@@ -1,0 +1,44 @@
+import bpy, math, os
+from mathutils import Vector
+OUT=os.environ.get("BLENDER_OUTPUT","block01.mp4")
+bpy.ops.object.select_all(action='SELECT'); bpy.ops.object.delete(use_global=False)
+def mat(name,color,metallic=0.0,rough=0.45):
+ m=bpy.data.materials.new(name); m.diffuse_color=(*color,1); m.use_nodes=True
+ p=m.node_tree.nodes.get("Principled BSDF"); p.inputs["Base Color"].default_value=(*color,1); p.inputs["Metallic"].default_value=metallic; p.inputs["Roughness"].default_value=rough
+ return m
+stone=mat("Warm architectural stone",(0.32,0.37,0.31),0.12,0.32); dark=mat("Forest green glazing",(0.018,0.065,0.048),0.32,0.22); gold=mat("Muted brushed brass",(0.62,0.39,0.12),0.72,0.25); ground=mat("Dark landscaped ground",(0.025,0.043,0.034),0,0.85); glass=mat("Deep atrium glass",(0.012,0.035,0.04),0.45,0.12)
+def cube(name,loc,scale,material,bevel=0):
+ bpy.ops.mesh.primitive_cube_add(size=1,location=loc); o=bpy.context.object; o.name=name; o.dimensions=scale; bpy.ops.object.transform_apply(location=False,rotation=False,scale=True); o.data.materials.append(material)
+ if bevel:
+  m=o.modifiers.new("Soft machined edges","BEVEL"); m.width=bevel; m.segments=3; o.modifiers.new("Weighted normals","WEIGHTED_NORMAL")
+ return o
+cube("Ground",(0,0,-0.55),(180,180,1),ground); cube("Arrival axis",(0,-20,-0.015),(10,55,0.12),stone,0.08)
+for x in (-5.4,5.4): cube("Brass inlay",(x,-20,0.06),(0.09,55,0.035),gold,0.01)
+cube("West wing",(-18,7,7),(22,30,14),stone,0.5); cube("East wing",(18,7,7),(22,30,14),stone,0.5); cube("Central headquarters",(0,8,13),(18,34,26),stone,0.55)
+cube("Recessed glass atrium",(0,-9,13),(11,0.22,18),glass,0.04); cube("Entrance canopy",(0,-11.2,4.3),(15,5,0.65),dark,0.16); cube("Gold fascia",(0,-13.75,4.35),(15,0.12,0.14),gold,0.025)
+for x in range(-8,9,2): cube("Atrium mullion",(x,-9.17,13),(0.10,0.12,17),gold,0.025)
+for z in (5,9,13,17,21): cube("Atrium band",(0,-9.2,z),(11,0.12,0.10),gold,0.02)
+for wx in (-18,18):
+ for z in (3,6,9,12): cube("Wing glazing",(wx,-8,z),(15,0.18,1.25),dark,0.04)
+ for y in (-5,2,9,16,23): cube("Wing pier",(wx,y,7),(0.5,0.5,14),gold,0.035)
+bpy.ops.mesh.primitive_torus_add(major_radius=3,minor_radius=0.13,major_segments=96,minor_segments=12,location=(0,-9.55,24)); bpy.context.object.name="Abstract radial architectural halo"; bpy.context.object.data.materials.append(gold)
+for i in range(24):
+ a=2*math.pi*i/24; p1=Vector((3.05*math.cos(a),-9.58,24+3.05*math.sin(a))); p2=Vector((4*math.cos(a),-9.58,24+4*math.sin(a))); d=p2-p1
+ bpy.ops.mesh.primitive_cylinder_add(vertices=12,radius=0.045,depth=d.length,location=(p1+p2)/2); o=bpy.context.object; o.rotation_mode='QUATERNION'; o.rotation_quaternion=d.to_track_quat('Z','Y'); o.data.materials.append(gold)
+for x in (-29,-24,24,29):
+ for y in (-7,2,11,20):
+  bpy.ops.mesh.primitive_cylinder_add(vertices=12,radius=0.45,depth=4,location=(x,y,2)); bpy.context.object.data.materials.append(stone)
+  bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=2.6,location=(x,y,5)); o=bpy.context.object; o.scale=(1,0.8,1.3); o.data.materials.append(dark)
+def aim(o,t): o.rotation_euler=(Vector(t)-o.location).to_track_quat('-Z','Y').to_euler()
+bpy.ops.object.camera_add(location=(0,-42,4.5)); cam=bpy.context.object; cam.name="Cinematic crane reveal"; bpy.context.scene.camera=cam; cam.data.lens=38
+for f,loc,target,lens in [(1,(0,-42,4.5),(0,4,11),38),(95,(0,-32,10),(0,5,12),40),(190,(3,-20,22),(0,7,12),42),(300,(7,-8,30),(0,8,11),45)]:
+ cam.location=loc; aim(cam,target); cam.data.lens=lens; cam.keyframe_insert(data_path="location",frame=f); cam.keyframe_insert(data_path="rotation_euler",frame=f); cam.data.keyframe_insert(data_path="lens",frame=f)
+for fc in cam.animation_data.action.fcurves:
+ for kp in fc.keyframe_points: kp.interpolation='BEZIER'
+def area(name,loc,power,color,size,target):
+ bpy.ops.object.light_add(type='AREA',location=loc); l=bpy.context.object; l.name=name; l.data.energy=power; l.data.color=color; l.data.shape='DISK'; l.data.size=size; aim(l,target)
+area("Warm dawn key",(-28,-25,38),5200,(1,0.73,0.43),24,(0,5,8)); area("Cool sky fill",(22,-4,28),3000,(0.47,0.65,0.72),22,(0,6,12)); area("Gold rim",(0,30,32),4200,(1,0.56,0.22),18,(0,8,12))
+world=bpy.context.scene.world or bpy.data.worlds.new("Dawn atmosphere"); bpy.context.scene.world=world; world.use_nodes=True; world.node_tree.nodes["Background"].inputs[0].default_value=(0.012,0.025,0.022,1); world.node_tree.nodes["Background"].inputs[1].default_value=0.35
+scene=bpy.context.scene; scene.render.engine='BLENDER_EEVEE_NEXT'; scene.eevee.taa_render_samples=48; scene.render.resolution_x=1280; scene.render.resolution_y=720; scene.render.resolution_percentage=100; scene.render.fps=30; scene.frame_start=1; scene.frame_end=300
+scene.render.image_settings.file_format='FFMPEG'; scene.render.ffmpeg.format='MPEG4'; scene.render.ffmpeg.codec='H264'; scene.render.ffmpeg.constant_rate_factor='HIGH'; scene.render.ffmpeg.ffmpeg_preset='GOOD'; scene.render.filepath=os.path.abspath(OUT); scene.view_settings.view_transform='AgX'; scene.view_settings.look='AgX - Medium High Contrast'; scene.camera.data.dof.use_dof=True; scene.camera.data.dof.aperture_fstop=8
+bpy.ops.object.empty_add(type='PLAIN_AXES',location=(0,6,12)); focus=bpy.context.object; scene.camera.data.dof.focus_object=focus; scene.frame_set(1); bpy.ops.render.render(animation=True)
