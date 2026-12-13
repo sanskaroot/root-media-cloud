@@ -86,3 +86,11 @@
 - Identified visual grammar: alternating presenter cutout / CGI SUV / India map / wedding bridge / toll aerial / fog highway / sand truck / impact / injury marker / hospital / presenter close. Not a slideshow.
 - HyperFrames, GSAP, and HyperFrames CLI skills read for the planning pass. CLI doctor has not yet been executed in a provisioned Node/FFmpeg environment.
 - Next implementation: create the real HTML/Three.js/GSAP HyperFrames composition and validate via GitHub Actions; no PowerPoint intermediate.
+
+
+## IMPLEMENTATION STARTED — NO SLIDE DECK
+- Visual identity gate added as uppercase DESIGN.md (HyperFrames requires DESIGN.md before composition HTML): commit d7b75b3cb7374087a7423463733411445d62cf33.
+- First actual HTML motion composition scaffold committed: videos/khan-sir-accident/index.html, commit 309cced0e69f772ec5dcb4a35e2a425d1a9b7079. It includes a Three.js road/SUV/truck/fog/map scene, 19 timed editorial beats, GSAP choreography, paused timeline registration at window.__timelines.main, and a HyperFrames root composition. This is an initial implementation scaffold, not a final render.
+- HyperFrames QA workflow added: .github/workflows/khan-sir-motion-qa.yml, commit 93c056d746be68857d993c347f93615cc0902d5e. It runs Node 22, FFmpeg, HyperFrames doctor, lint, validate and inspect in GitHub Actions.
+- Transition and motion-principle references read; plan uses a consistent fog/headlight/road-line transition vocabulary with selective impact disruption.
+- Current implementation caveat: presenter, map labels, toll architecture, wedding environment, passenger/hospital set dressing and final shot-specific visuals are still to be refined; no voiceover/audio alignment; no rendered MP4 or visual QC yet.
