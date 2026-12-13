@@ -351,3 +351,13 @@ Register this feedback first → implement visual correction and genuine Three.j
 - Implementation commit `73e23bbe83274aab89eb5b39a1777d1150060b00`; timing correction + safe dynamic frame extraction commit `06ba6c77a0179019d1c495e0306aa2651c151902`.
 - Automatic workflow run `49123193659` (commit `73e23bb`) started; corrected run `49123211802` (commit `06ba6c7`) queued behind it due single-run concurrency. Await corrected run as final evidence; first run is not final acceptance.
 - Status: WORKFLOW IMPLEMENTED; runtime render/audio probe/final QC/visual inspection pending.
+
+## User correction — reuse completed video; audio-only finalization (2026-12-13)
+- User clarified that the silent moving-video MP4 is already the finished visual. Do NOT cut/rebuild 24 scenes, rerun HyperFrames, GSAP, Three.js, or recreate any visuals for this task.
+- Reuse existing verified artifact from run 49121397696, artifact 16679083733: renders/sleep-with-phone-moving-clips-review.mp4 (85.800s, 720x1280, 30fps, H.264; MP4 SHA-256 5fba395d4390d4cc9915018fee504843ad48f744450b397f8e2bf0f046393cf9).
+- Exact Release audio asset: sleepwithphone.m4a, tag Sleep-with-phone, 2,861,745 bytes. Run 49123193659 downloaded it successfully and recorded SHA-256 dfeb0b50747077e3853f29f5643cf723e54dbd1c39dbb4fad370e7381af2faf4.
+- Measured audio/video ratio from FFprobe in run 49123193659: audio is 1.3785x the 85.786s visual duration (about 118.25s); this is not a small mismatch. The first audio-mix attempt correctly failed closed because speeding narration by 37.85% would violate the user's natural-voice preference. Do not cut narration or speed it up by that amount.
+- New exact scope: download/reuse the prior artifact and Release audio, then use FFmpeg only to mux/encode the existing picture with the complete narration. No visual regeneration. Preserve full speech; align full runtime with a measured pitch-neutral video retime only if required, and document the resulting playback-speed change honestly. Do not introduce freeze-frame padding without recording it as a compromise.
+- Run 49123211802 is an obsolete duplicate full visual render started before this correction; it is not the intended final workflow. Current corrected implementation must replace its scope with artifact reuse.
+- Acceptance: final MP4 contains the existing visual and complete narration; FFprobe verifies video/audio streams, duration and codecs; SHA-256 recorded; no new scene render. Visual creative acceptance remains separate from technical QC.
+- STATUS: PARTIAL — source video artifact and narration verified/downloaded by workflow; final audio-only assembly pending. BLOCKER: audio is ~38% longer than visual; choose/document a non-destructive timing treatment, never truncate speech.
