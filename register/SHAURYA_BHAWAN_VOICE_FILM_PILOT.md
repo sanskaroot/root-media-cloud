@@ -584,3 +584,10 @@ Implemented on `feat/shaurya-manifest-assembly-gate-20261213`:
 - Added unit tests and a dedicated CI workflow for manifest state transitions and fail-closed behavior.
 - **Not yet verified:** GitHub Actions runtime, cross-run artifact retrieval, Git manifest write permissions, actionlint/YAML execution, FFmpeg filter execution on real block assets, and creative quality. No block has been rendered or approved by this phase; final master is not produced.
 - Status: PARTIAL pending CI and workflow runtime tests.
+
+
+## Final preflight correction — 2026-12-13
+- **Timing defect found before production:** nominal shot intervals totaled 270s against the 268.458667s source narration. Fixed the final shot to 8.458667s; 26 outgoing handles remain 0.6s each, making the post-xfade timeline exactly equal the narration duration.
+- Added a CI timing-contract test that builds/validates block 27 and checks the full xfade arithmetic.
+- Render workflow permissions changed to contents:write for durable manifest evidence. Added a push-trigger mode resolver and set the dispatch payload to render Block 01 only.
+- CI is rerunning on the latest PR head. No render/approval/final master claimed yet.
