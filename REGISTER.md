@@ -2737,3 +2737,47 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Implemented narration-scoped scene/caption lifetimes, explicit scene exits, dedicated Hindi caption safe band, and generated director shot plan with camera/layer/micro-beat metadata.
 - Design guide updated; detailed commits and pending run evidence are in `register/SHAURYA_BHAWAN_VOICE_FILM_PILOT.md`.
 - Runtime run `49062704120` pending at time of update; no render/QC PASS claimed.
+
+
+## ROOT Media Cloud — permanent modular video-production constitution (registered 2026-12-13)
+**Authority:** Applies by default to every future ROOT Media Cloud video unless the user explicitly overrides a specific rule. This is a production standard, not permission to publish or merge.
+
+### Creative and editorial rules
+- No automatic speech subtitles/captions by default. Do not generate, time, render or validate subtitle tracks unless the user explicitly requests subtitles. Preserve supplied narration as the continuous master audio. Necessary designed titles, labels and factual callouts are visual design, not speech subtitles.
+- Replace slideshow-first production with scene-led visual storytelling. Each scene needs a visual subject, action, camera/composition plan, foreground/midground/background depth, lighting/material direction where applicable, and a meaningful beginning/change/resolution. Small pans/zooms on static cards do not count as cinematic motion.
+- Divide narration into nominal 10-second visual blocks. For 268.459 seconds, plan 26 complete 10-second blocks plus one final ~8.459-second block; derive exact count/duration from source each time. Blocks are independently authored, rendered and inspectable. Each block gets a shot brief/script, asset list, engine decision, transition intent and QC record.
+- Build a director's master shot list before rendering: block index, source-time in/out, narration meaning (not verbatim subtitle text), visual action, shot scale, camera movement, composition/depth, lighting, sound cue if any, renderer, output path and acceptance notes.
+
+### Renderer decision policy
+- Blender for shots where true geometry/depth materially matters: architectural fly-throughs, physically plausible object assembly, orbiting camera around 3D forms, volumetric/light interaction or dimensional hero objects. Use reproducible scene/script and headless render. Benchmark a representative shot at target settings before committing many blocks to Blender.
+- HyperFrames + GSAP for 2D/2.5D motion design: kinetic typography, maps/routes, diagrams, charts, timelines, vector illustration, parallax layers and compositing. Use finite deterministic timelines and seek-safe animation; validate snapshots at start/mid/end.
+- Hybrid blocks are allowed: Blender 3D plate/alpha sequence plus HyperFrames 2D overlays/compositing. Choose the simplest engine that meets the shot brief. No Blender requirement for every scene; no HyperFrames-only constraint for shots that genuinely need 3D. Log actual usage; never claim a tool was used unless workflow evidence exists.
+
+### Ten-second block production contract
+1. Write the complete block/shot plan first; source timing and facts must be grounded in narration and verified references.
+2. Create original scene assets; do not copy reference footage, scripts, graphics or music.
+3. Render each block separately, video-only where practical, with consistent master properties (target 1920x1080, 30 fps CFR, progressive, square pixels, consistent color/pixel format). Lower resolution only by explicit capacity decision.
+4. Record per-block duration, codec, frame count, dimensions, fps/timebase, SHA-256, render time and renderer. Check missing/black frames, unintended frozen frames, visual discontinuities and broken assets.
+5. Inspect representative frames privately before assembly; inspect every block at minimum start/mid/end and every transition boundary. Keep evidence in GitHub artifacts, not chat.
+
+### FFmpeg master-assembly contract
+- FFmpeg/FFprobe own final normalization, transition assembly, audio mux and delivery QC. Normalize every block to the same width/height, constant frame rate, pixel format, sample aspect ratio and timebase before xfade; incompatible inputs must fail preflight.
+- Use deliberate, varied transitions (dissolve/fade, directional wipes/slides, push/zoom-style transitions, masks) only where motivated by the story. Avoid applying the same effect to every cut. Compute xfade offsets cumulatively from actual probed clip durations minus prior overlap; never hard-code guessed offsets.
+- FFmpeg xfade requires compatible constant-frame-rate inputs and matching geometry/pixel format/timebase. A transition re-encodes video; use a final consistent encode and faststart. For hard cuts without transitions, concat/stream copy is allowed only when streams are truly compatible.
+- Keep the original processed narration as one continuous audio master, mux once after visual assembly, and preserve its full duration/timing. Do not crossfade or trim narration at each 10-second video boundary. Add a single measured global fade only if editorially intended; music/SFX must be original/rights-safe, ducked under speech and documented.
+- Final master duration must match narration within tolerance; verify audio stream, A/V start sync, loudness/true peak, black/freeze scan, frame rate, resolution, integrity and SHA-256.
+
+### Quality, performance and security gates
+- Register first → implement → verify → commit → report. Update both master and detailed registers before production-code changes.
+- Prefer reusable block templates, caching unchanged assets, bounded parallelism and low-cost previews. Do not launch duplicate Actions runs; inspect existing runs/artifacts first. Benchmark Blender and HyperFrames on representative blocks before choosing a costly renderer.
+- Do not suppress genuine QC failures. Freeze detection is a signal requiring frame review, not automatic proof of failure; document intentional holds and inspect flagged frames. Black-frame, A/V sync, duration and integrity checks remain fail-closed.
+- Free-first GitHub-hosted compute; no paid API/TTS/runner/deploy, new credentials, destructive cleanup, public release/publish or PR merge without separate explicit approval. Preserve original audio unchanged. Chat remains text-only; assets/evidence stay in GitHub artifacts.
+- Human visual review is separate from technical QC. Do not call a film final/GREEN until rendered blocks, transitions, full master and audio are inspected.
+
+### Evidence and technical basis
+- HyperFrames/GSAP timelines are finite and seekable; use explicit composition IDs, paused GSAP timelines and deterministic snapshots: https://github.com/heygen-com/hyperframes/blob/main/docs/guides/gsap-animation.mdx
+- Blender supports headless background rendering and bounded frame ranges; benchmark before selecting it for many blocks: https://docs.blender.org/manual/en/latest/advanced/command_line/render.html
+- FFmpeg xfade/acrossfade are separate video/audio operations. ROOT Media Cloud keeps narration continuous and muxes it once: https://ffmpeg.org/ffmpeg-filters.html
+- Practical xfade guidance confirms matching dimensions/fps/timebase and cumulative offsets: https://www.ffmpeg-cookbook.com/en/articles/xfade/
+- Run #20 produced a 268.467-second 1080p/30 H.264/AAC render and passed HyperFrames validation, but automated QC failed only no_freeze_events; human visual review was pending. This supports redesign, not acceptance as final.
+- **Status:** CONSTITUTION REGISTERED FIRST. No production code or workflow run has been started by this registration.
