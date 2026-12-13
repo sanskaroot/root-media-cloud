@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0.0",
+  "film_id": "hybrid-first-minute-fixture",
+  "fps": 24,
+  "proxy": {
+    "width": 854,
+    "height": 480
+  },
+  "scenes": [
+    {
+      "scene_id": "scene-01",
+      "order": 1,
+      "duration_seconds": 10,
+      "setting": "Establishing view of a fictional heritage building",
+      "subject_motion": false,
+      "layered_elements": false,
+      "camera_move": "push_in",
+      "text": {
+        "copy": [
+          "एक नई शुरुआत"
+        ],
+        "language": "hi-IN",
+        "animated": true
+      },
+      "audio": [
+        "narration: opening line",
+        "music: soft underscore"
+      ],
+      "transition": "fade",
+      "assets": [
+        {
+          "asset_id": "fixture-architecture-01",
+          "kind": "still",
+          "width": 1920,
+          "height": 1080,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "review_state": "draft"
+    },
+    {
+      "scene_id": "scene-02",
+      "order": 2,
+      "duration_seconds": 10,
+      "setting": "Wide exterior with gardens",
+      "subject_motion": false,
+      "layered_elements": false,
+      "camera_move": "pan",
+      "text": {
+        "copy": [],
+        "language": "none",
+        "animated": false
+      },
+      "audio": [
+        "sfx: light ambience"
+      ],
+      "transition": "crossfade",
+      "assets": [
+        {
+          "asset_id": "fixture-garden-02",
+          "kind": "still",
+          "width": 1920,
+          "height": 1080,
+          "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ],
+      "review_state": "draft"
+    },
+    {
+      "scene_id": "scene-03",
+      "order": 3,
+      "duration_seconds": 10,
+      "setting": "A guide points toward the entrance",
+      "subject_motion": true,
+      "layered_elements": false,
+      "camera_move": "static",
+      "text": {
+        "copy": [],
+        "language": "none",
+        "animated": false
+      },
+      "audio": [
+        "dialogue: short guide line"
+      ],
+      "transition": "cut",
+      "assets": [
+        {
+          "asset_id": "fixture-guide-03",
+          "kind": "video",
+          "width": 1280,
+          "height": 720,
+          "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      ],
+      "review_state": "draft"
+    },
+    {
+      "scene_id": "scene-04",
+      "order": 4,
+      "duration_seconds": 10,
+      "setting": "Layered archival photograph with separate title layer",
+      "subject_motion": false,
+      "layered_elements": true,
+      "camera_move": "zoom",
+      "text": {
+        "copy": [
+          "इतिहास की झलक"
+        ],
+        "language": "hi-IN",
+        "animated": true
+      },
+      "audio": [
+        "narration: history cue"
+      ],
+      "transition": "dissolve",
+      "assets": [
+        {
+          "asset_id": "fixture-photo-04",
+          "kind": "still",
+          "width": 1920,
+          "height": 1080,
+          "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        },
+        {
+          "asset_id": "fixture-title-layer-04",
+          "kind": "layer",
+          "width": 1920,
+          "height": 1080,
+          "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        }
+      ],
+      "review_state": "draft"
+    },
+    {
+      "scene_id": "scene-05",
+      "order": 5,
+      "duration_seconds": 10,
+      "setting": "Close-up of a carved detail",
+      "subject_motion": false,
+      "layered_elements": false,
+      "camera_move": "static",
+      "text": {
+        "copy": [],
+        "language": "none",
+        "animated": false
+      },
+      "audio": [
+        "sfx: subtle texture"
+      ],
+      "transition": "cut",
+      "assets": [
+        {
+          "asset_id": "fixture-detail-05",
+          "kind": "still",
+          "width": 1920,
+          "height": 1080,
+          "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      ],
+      "review_state": "draft"
+    },
+    {
+      "scene_id": "scene-06",
+      "order": 6,
+      "duration_seconds": 10,
+      "setting": "Closing hero view",
+      "subject_motion": false,
+      "layered_elements": false,
+      "camera_move": "pull_out",
+      "text": {
+        "copy": [
+          "आगे की कहानी"
+        ],
+        "language": "hi-IN",
+        "animated": true
+      },
+      "audio": [
+        "narration: closing cue",
+        "music: resolve"
+      ],
+      "transition": "fade",
+      "assets": [
+        {
+          "asset_id": "fixture-hero-06",
+          "kind": "still",
+          "width": 1920,
+          "height": 1080,
+          "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+        }
+      ],
+      "review_state": "draft"
+    }
+  ]
+}
