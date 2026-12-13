@@ -3223,3 +3223,10 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Source video/individual frames stay in ephemeral runner workspace; no media is committed to public Git.
 - Workflow ID `452347400` is active, but no run has been observed. Current GitHub connection does not expose workflow dispatch; do not claim extraction or 3D render occurred. Next: run workflow, inspect contact sheet, then one-scene Blender + Three.js + GSAP + HyperFrames 3D proof.
 - Detailed task register: `register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md`. Status: WORKFLOW COMMITTED; EXECUTION / 3D / FINAL VIDEO PENDING.
+
+
+### Sleep with phone — source ingest and 24 keyframes verified — 2026-12-13
+- Workflow run `49119623747` SUCCESS: https://github.com/sanskaroot/root-media-cloud/actions/runs/49119623747
+- Downloaded source SHA-256 matched release digest; FFprobe: 85.786s, 720x1280, 30000/1001 fps. Exactly 24 registered-scene midpoint keyframes extracted; source probe and count checks PASS.
+- Review artifact ID `16678317323` (`sleep-with-phone-source-inspection`, 448,931 bytes, 1-day retention) contains contact sheet, timestamp manifest, ffprobe and integrity report.
+- This is source ingest only, not a 3D render. Visual review and one-shot Blender + Three.js + GSAP + HyperFrames proof remain pending. Details: `register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md`.
