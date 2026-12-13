@@ -82,14 +82,17 @@ jobs:
           set -euo pipefail
           npm install --no-audit --no-fund
           npx hyperframes telemetry disable
-      - name: Transcribe Hindi narration locally with Whisper
+      - name: Transcribe Hindi narration locally with Whisper (bounded CPU profile)
         working-directory: motion-film
+        timeout-minutes: 20
         run: |
           set -euo pipefail
-          npx hyperframes transcribe assets/narration.wav --model small --language hi 2>&1 | tee ../output/transcription.log
+          echo "Whisper transcription started: $(date -u +%FT%TZ)"
+          /usr/bin/time -v npx hyperframes transcribe assets/narration.wav --model base --language hi 2>&1 | tee ../output/transcription.log
           find . -maxdepth 3 -type f \( -iname '*transcript*.json' -o -iname '*narration*.json' -o -iname '*.srt' -o -iname '*.vtt' \) -not -path './node_modules/*' -print > ../output/transcript-files.txt
           mkdir -p ../output/transcripts
           while IFS= read -r f; do [ -n "$f" ] && cp --parents "$f" ../output/transcripts/; done < ../output/transcript-files.txt
+          echo "Whisper transcription finished: $(date -u +%FT%TZ)"
       - name: Build narration-timed 2D motion composition
         working-directory: motion-film
         run: |
