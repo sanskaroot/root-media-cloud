@@ -1,0 +1,89 @@
+name: Shaurya 360p Blender vs Still + FFmpeg
+on:
+  push:
+    branches: [feat/shaurya-blender-block01-20261213]
+    paths:
+      - '.github/dispatch/shaurya-360p-benchmark.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install free render tools and Hindi font
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender ffmpeg libegl1 fonts-noto-core fontconfig
+          DEVANAGARI_FONT="$(fc-match -f '%{file}' 'Noto Sans Devanagari:style=Regular')"
+          test -s "$DEVANAGARI_FONT"
+          echo "DEVANAGARI_FONT=$DEVANAGARI_FONT" >> "$GITHUB_ENV"
+          blender --version | head -n 2
+          ffmpeg -version | head -n 1
+      - name: A — Full Blender animation (240 frames)
+        run: |
+          set -euo pipefail
+          /usr/bin/time -f '%e' -o A-blender-seconds.txt env BLENDER_VARIANT=A BLENDER_OUTPUT="$GITHUB_WORKSPACE/A-full-blender.mp4" blender --background --factory-startup --python production/shaurya-blender/block01.py
+          test -s A-full-blender.mp4
+      - name: B1 — Render one Blender still
+        run: |
+          set -euo pipefail
+          /usr/bin/time -f '%e' -o B-still-seconds.txt env BLENDER_VARIANT=B BLENDER_OUTPUT="$GITHUB_WORKSPACE/B-source-still.png" blender --background --factory-startup --python production/shaurya-blender/block01.py
+          test -s B-source-still.png
+      - name: B2 — FFmpeg 10-second zoom and pan from still
+        run: |
+          set -euo pipefail
+          /usr/bin/time -f '%e' -o B-ffmpeg-seconds.txt ffmpeg -y -loop 1 -i B-source-still.png -vf "zoompan=z='min(1.0+0.0007*on,1.168)':x='iw/2-(iw/zoom/2)+10*sin(on/240*PI)':y='ih/2-(ih/zoom/2)+5*sin(on/240*PI)':d=240:s=640x360:fps=24,format=yuv420p" -frames:v 240 -an -c:v libx264 -preset medium -crf 18 -movflags +faststart B-still-ffmpeg.mp4
+          test -s B-still-ffmpeg.mp4
+      - name: Technical QC, elapsed-time summary, and review contact sheets
+        run: |
+          set -euo pipefail
+          for f in A-full-blender.mp4 B-still-ffmpeg.mp4; do
+            ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=width,height,r_frame_rate,codec_name,pix_fmt,nb_read_frames -show_entries format=duration -of json "$f" > "$f.qc.json"
+          done
+          python - <<'PY'
+          import json, pathlib, hashlib
+          expected=(640,360)
+          for name in ("A-full-blender.mp4","B-still-ffmpeg.mp4"):
+              q=json.loads(pathlib.Path(name+".qc.json").read_text())
+              v=q["streams"][0]; duration=float(q["format"]["duration"])
+              assert (v["width"],v["height"])==expected,(name,v)
+              assert v["r_frame_rate"]=="24/1",(name,v)
+              assert v["codec_name"]=="h264",(name,v)
+              assert v["pix_fmt"]=="yuv420p",(name,v)
+              assert int(v["nb_read_frames"])==240,(name,v)
+              assert abs(duration-10.0)<0.08,(name,duration)
+              print("QC PASS",name,v,"duration",duration)
+          a=float(pathlib.Path("A-blender-seconds.txt").read_text())
+          b1=float(pathlib.Path("B-still-seconds.txt").read_text())
+          b2=float(pathlib.Path("B-ffmpeg-seconds.txt").read_text())
+          summary={"A_blender_full_animation_seconds":a,"B_blender_still_seconds":b1,"B_ffmpeg_zoompan_seconds":b2,"B_total_seconds":b1+b2,"A_total_seconds":a,"B_speedup_factor":a/(b1+b2)}
+          pathlib.Path("comparison-summary.json").write_text(json.dumps(summary,indent=2))
+          print("COMPARISON",json.dumps(summary))
+          for name in ("A-full-blender.mp4","B-still-ffmpeg.mp4"):
+              digest=hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()
+              print("SHA256",name,digest)
+          PY
+          ffmpeg -y -i A-full-blender.mp4 -vf "fps=2,scale=320:-1,tile=5x1" -frames:v 1 A-contact-sheet.jpg
+          ffmpeg -y -i B-still-ffmpeg.mp4 -vf "fps=2,scale=320:-1,tile=5x1" -frames:v 1 B-contact-sheet.jpg
+      - name: Upload both videos and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shaurya-360p-method-comparison
+          path: |
+            A-full-blender.mp4
+            A-full-blender.mp4.qc.json
+            A-contact-sheet.jpg
+            B-source-still.png
+            B-still-ffmpeg.mp4
+            B-still-ffmpeg.mp4.qc.json
+            B-contact-sheet.jpg
+            A-blender-seconds.txt
+            B-still-seconds.txt
+            B-ffmpeg-seconds.txt
+            comparison-summary.json
+          if-no-files-found: ignore
+          retention-days: 7
