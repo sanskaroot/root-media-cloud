@@ -168,6 +168,8 @@ if variant == "A":
 else:
  # B uses one authored Blender still; all camera travel is created later by FFmpeg.
  scene.frame_set(120)
+ if hasattr(scene.render.image_settings,"media_type"):
+  scene.render.image_settings.media_type="IMAGE"
  scene.render.image_settings.file_format="PNG"
  scene.render.filepath=os.path.abspath(OUT if OUT.lower().endswith(".png") else "block01-still.png")
  print("VARIANT B: rendering one Blender still at frame 120; FFmpeg will create 10s zoom/pan")
