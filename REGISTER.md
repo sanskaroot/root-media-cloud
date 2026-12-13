@@ -3091,3 +3091,11 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Individual block remains silent; original narration is preserved unchanged and muxed once only at final assembly. No subtitles/captions unless separately directed.
 - Free-first; no paid render service, new credentials, public publishing, or destructive cleanup.
 - **Status:** DIRECTIVE REGISTERED; Blender scene implementation, render, technical QC, and director review pending.
+
+
+### Blender Block 01 — Blender 5 API failure registered before remediation — 2026-12-13
+- First Actions attempt: run #49088970011. Job failed during scene setup; no MP4 render, no QC, and no review artifact were produced.
+- Failure evidence: Blender 5.0.1 rejects the legacy animation access at `cam.animation_data.action.fcurves` (script line 36); the failure is a Blender Python API compatibility issue, not a render-quality/QC result.
+- Remediation plan: replace direct F-Curve access with Blender 5-compatible Action/Slot channel-bag traversal where available, and safely handle the case where the action exposes no fcurves. Keep the four camera keyframes and smooth Bezier interpolation intact. Add a static compatibility check before rerunning the hosted render.
+- Preserve the 10-second / 1280×720 / 30 FPS brief, silent block, and director approval gate. Do not start Blocks 02–27.
+- **Status:** BLOCKED at scene setup; remediation registered, implementation and rerun pending.
