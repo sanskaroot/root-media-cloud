@@ -3010,3 +3010,12 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Automated screening is not creative approval; inspect each block package before moving to the next.
 - Remaining BLOCKER: implement durable cross-run 27-row approval/collection manifest and a separate final FFmpeg assembly workflow that downloads all 27 approved block artifacts. No final assembly until this gate exists. No runtime test or merge claimed yet.
 - Status: PARTIAL / implementation on feature branch; static/CI/runtime evidence pending.
+
+
+### Shaurya Bhawan — persistent approval manifest and gated master assembly — 2026-12-13
+- **REGISTERED BEFORE IMPLEMENTATION.** Next phase adds a durable 27-row manifest in Git, one immutable artifact/run/SHA record per block, and a separate explicit human-approval action. Rendering a block must never imply creative approval.
+- Re-rendering a block invalidates its previous approval and replaces its artifact/run/SHA record. Approval must verify the selected run's exact artifact and QC SHA before changing status to APPROVED.
+- Final assembly is a separate manual workflow and must fail closed unless all 27 rows are APPROVED, each artifact is retrievable, each block SHA matches, and actual clip durations reconcile to the 268.458667-second narration using measured xfade offsets.
+- Final FFmpeg stage: order blocks 01–27; calculate each xfade offset from probed durations; mux the original narration once; apply only controlled audio finishing; verify output duration, 1920x1080/30fps, audio presence, no subtitle stream, no black/frozen frames, and SHA-256.
+- No assembly workflow may be dispatched until manifest/approval and cross-run artifact retrieval tests pass. No paid service, no public publishing, no fabricated human review.
+- **Status:** design registered; implementation and runtime evidence pending.
