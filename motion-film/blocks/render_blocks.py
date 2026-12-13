@@ -214,6 +214,12 @@ def main():
         d=nominal+(HANDLE if b[0]<len(blocks) else 0)
         durations.append(d)
         composition(b,d,COMPS/f"block-{b[0]:02d}.html")
+    # HyperFrames projects require a root index.html. Use the authored first shot
+    # as the default project entrypoint; individual blocks remain independently addressable.
+    root_html=(COMPS/"block-01.html").read_text(encoding="utf-8")
+    root_html=root_html.replace("../../node_modules/gsap/dist/gsap.min.js",
+                                "./node_modules/gsap/dist/gsap.min.js",1)
+    (ROOT/"motion-film/index.html").write_text(root_html,encoding="utf-8")
     manifest={"source_duration_seconds":plan["source_duration_seconds"],"fps":FPS,"resolution":f"{W}x{H}",
       "transition_handle_seconds":HANDLE,"subtitles":False,"audio_embedded_in_blocks":False,
       "blocks":[{"index":b[0],"source_start":b[1],"source_end":b[2],"nominal_duration":round(b[2]-b[1],6),
@@ -257,8 +263,8 @@ def main():
             renderer="Blender 3D"
         else:
             comp=COMPS/f"block-{n:02d}.html"
-            run(["npx","hyperframes","render","--composition",str(comp.relative_to(ROOT/"motion-film")),
-                 "--output",str(out),"--fps",str(FPS),"--quality","high","--workers","1"],cwd=ROOT/"motion-film")
+            run(["npx","hyperframes","render","-c",str(comp.relative_to(ROOT/"motion-film")),
+                 "--output",str(out),"--fps",str(FPS),"--quality","high"],cwd=ROOT/"motion-film")
             renderer="HyperFrames + GSAP"
         p=probe(out); v=next((s for s in p["streams"] if s["codec_type"]=="video"),None)
         checks={"video_stream":bool(v),"dimensions":bool(v and v.get("width")==W and v.get("height")==H),
