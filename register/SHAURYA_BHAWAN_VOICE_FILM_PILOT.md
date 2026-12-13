@@ -440,3 +440,11 @@ REGISTERED FIRST — cinematic motion upgrade scope committed before implementat
 4. Verify 27 individual silent block outputs and per-block QC; assemble with measured xfade offsets and mux continuous narration once.
 5. Final stream/duration/A-V sync/loudness/black/freeze/SHA checks and private human visual/audio review. No publication.
 - Current status: **REMEDIATION MERGED; PRODUCTION RUN NOT YET STARTED; FILM NOT YET RENDERED**.
+
+
+## PR #131 MERGED — ONE-TIME PRODUCTION LAUNCH REGISTERED — 2026-12-13
+- PR #131 squash merge: `00daca7b1ce046fbc6e27706336f64509bf535fb`; inspected head `2c6a41261af3f8a225094379084979436fec8268`.
+- All 10/10 checks completed successfully, including CPU preflight; no checks remain pending. These are repository/contract checks, not media-render proof.
+- One-time launch procedure: check for an active modular run, then update the exact registered marker `.github/dispatch/shaurya-bhawan-production.json` once. Workflow runs HyperFrames build/discovery/lint and block-01 smoke first; full rendering is downstream of a passing smoke gate.
+- Do not dispatch legacy Whisper/caption workflow or create duplicate markers. No subtitles, paid services, credentials, destructive cleanup or YouTube publishing.
+- Status before launch: **MERGED / LAUNCH REGISTERED / RUNTIME NOT YET VERIFIED**.
