@@ -353,3 +353,9 @@ REGISTERED FIRST — cinematic motion upgrade scope committed before implementat
 - The current failure is workflow lint, not a render failure. Modular workflow has not run; Blender, HyperFrames, FFmpeg, audio sync and visual review remain unverified.
 
 - Implemented the registered SC2251 remediation in `.github/workflows/shaurya-bhawan-modular-film.yml`: replaced the top-level negated grep with an explicit `if` guard and nonzero exit on forbidden content. Fix commit: `3d7e331f7c6fd68b81da7ccb893984e811001415`. Awaiting fresh GitHub checks; merge and rendering remain blocked until checks complete successfully.
+
+
+## Second modular-workflow lint remediation — 2026-12-13
+- Latest PR check at head `b4af857c814475df7adb018f9e652e770f04602b`: 11/12 checks succeeded; `preflight` failed again on ShellCheck `SC2251`.
+- The earlier fix covered the forbidden-content grep guard, but a second top-level negated pipeline remained in the final subtitle-stream check: `! ffprobe ... | grep -q subtitle`. Under `set -e`, actionlint flags this too. This is a separate missed guard, not evidence of a render failure.
+- Register-first remediation: replace the negated pipeline with an explicit `if ffprobe ... | grep -q subtitle; then echo ...; exit 1; fi`, then re-run and inspect all checks on the new exact head. No merge until checks pass; no render has run.
