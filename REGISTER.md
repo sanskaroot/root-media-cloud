@@ -3300,3 +3300,10 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - When the user uploads audio to Releases, verify asset/tag/SHA and probe duration. Match the video to speech; only use a small pitch-preserving speed adjustment if required. Never truncate speech or force a large speed-up. Record FFmpeg filters, A/V sync, audio peak/loudness, final SHA and creative review in the task register.
 - Detailed record: register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md.
 - Status: silent draft technical render GREEN; audio asset awaiting upload; final audio mix/export pending.
+
+
+## 2026-12-13 — Sleep with phone narration asset located
+- User confirmed narration uploaded to GitHub Release. Exact discovered asset: `sleepwithphone.m4a` (2,861,745 bytes), tag `Sleep-with-phone`; release https://github.com/sanskaroot/root-media-cloud/releases/tag/Sleep-with-phone . The user-described name differs slightly; actual asset name has no spaces and is lowercase.
+- Direct URL: https://github.com/sanskaroot/root-media-cloud/releases/download/Sleep-with-phone/sleepwithphone.m4a . Download/probe/SHA/mix not yet verified at registration time.
+- Preserve full speech; align video timing first and use only small pitch-preserving audio speed adjustment if needed. Apply purposeful FFmpeg audio fades/level control/limiting and video transitions/effects; final QC must verify A/V sync and output SHA.
+- Detailed task register: `register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md`. Status: RELEASE ASSET LOCATED; processing pending.
