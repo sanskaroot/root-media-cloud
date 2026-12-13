@@ -202,3 +202,13 @@ REGISTERED FIRST — cinematic motion upgrade scope committed before implementat
 **Execution boundary**
 - Feature branch only; preserve original MP3; free GitHub-hosted runner; no paid APIs/TTS, secrets, deployment, YouTube publishing, or PR merge. Chat remains text-only. Existing user approval for this film covers production work but not PR #130 merge or public publishing.
 - Status: PARTIAL / BLOCKED at visual validation. No final MP4 or completed visual acceptance claimed.
+
+
+### Director-led composition implementation — 2026-12-13
+- Updated `motion-film/build.py` so every scene has narration-derived `data-start` / `data-duration` and an explicit scene exit at the next scene boundary. This addresses the prior failure mode where old scene layers remained alive and obscured later scene text.
+- Each spoken caption now carries its own start/duration metadata. Caption styling uses a dedicated bottom safe band with a constrained two-line height; the visual stage has been lifted to create separation from the subtitle/footer zones.
+- Generated `storyboard.json` now includes a director's shot plan per scene: in/out, purpose, camera direction, back-to-front layer order, headline/supporting copy, caption-safe-zone, transition out, and timed micro-beats.
+- Updated design guide with sequence-specific visual language and the rule to fix actual collisions rather than suppress HyperFrames diagnostics.
+- Implementation commits: scene/caption lifetimes `be61daf0298649d9799d27a4a7597019477c15ca`; director shot-plan/caption zone `437230cbdc1932029a9ae51834f09dc0afb4c761`; design guide `c1386881604e8f42dac2380114f8d7dd2ed110bd`; storyboard placement correction `17f7e6e052c95d823d84553e5440523773c5017c`.
+- Runtime verification run `49062704120` was triggered by the latest builder commit and was PENDING at the time of this register update. Do not claim Python build, HyperFrames validation, render or QC pass until job logs confirm them.
+- Status: implementation committed on feature branch; runtime validation pending. No PR merge or public publishing.
