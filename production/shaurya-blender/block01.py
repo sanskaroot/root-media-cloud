@@ -77,6 +77,26 @@ if eevee_settings is not None and hasattr(eevee_settings,'taa_render_samples'):
 else:
  print('EEVEE_RENDER_SAMPLES: renderer default (sample property unavailable in this Blender build)')
 scene.render.resolution_x=1280; scene.render.resolution_y=720; scene.render.resolution_percentage=100; scene.render.fps=30; scene.frame_start=1; scene.frame_end=300
+# Benchmark uses the identical scene and render settings, but renders only 20 frames.
+# Production remains a separate, explicitly selected workflow mode.
+benchmark_only=os.environ.get("BLENDER_BENCHMARK_ONLY") == "1"
+if benchmark_only:
+ scene.frame_end=20
+print("RENDER_FRAME_TARGET:", scene.frame_end)
+print("RENDER_RESOLUTION:", scene.render.resolution_x, "x", scene.render.resolution_y)
+print("RENDER_FPS:", scene.render.fps)
+print("RENDER_THREADS_MODE:", getattr(scene.render, "threads_mode", "build-default"))
+# Emit a durable, exact frame counter to the Actions log after every completed frame.
+_progress={"last":0}
+def _frame_progress(scene, _depsgraph=None):
+ current=int(scene.frame_current)
+ if current != _progress["last"]:
+  _progress["last"]=current
+  total=int(scene.frame_end-scene.frame_start+1)
+  pct=100.0*current/total
+  print(f"FRAME_PROGRESS: {current}/{total} ({pct:.1f}%)", flush=True)
+if _frame_progress not in bpy.app.handlers.render_post:
+ bpy.app.handlers.render_post.append(_frame_progress)
 # Blender 5.0 gates video formats behind ImageFormatSettings.media_type.
 # Switch media_type BEFORE assigning file_format, then verify every enum.
 image_settings=scene.render.image_settings
