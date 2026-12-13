@@ -63,7 +63,9 @@ jobs:
           HYPERFRAMES_NO_UPDATE_CHECK: '1'
           HYPERFRAMES_SKIP_SKILLS: '1'
           DO_NOT_TRACK: '1'
-        run: npx --yes hyperframes@0.10.18 lint phone-safety/index.html --json > ../output/hyperframes-lint.json
+        run: |
+          set -o pipefail
+          npx --yes hyperframes@0.10.18 lint phone-safety --json 2>&1 | tee ../output/hyperframes-lint.log
 
       - name: Render 85.89-second silent portrait MP4
         working-directory: motion-film
