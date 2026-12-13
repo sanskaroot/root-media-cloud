@@ -3108,3 +3108,11 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Remediation plan: inspect installed Blender 5.0.1 engine/API behavior and select a supported Eevee engine identifier only after verifying availability; add a preflight assertion that the selected engine exists before scene construction/render. Preserve intended Eevee look where supported, 48 samples if exposed, and exact 10s / 1280x720 / 30fps silent-block contract.
 - Re-run only Block 01. Inspect actual MP4 and review frames; no Blocks 02-27 until director review and approval.
 - Status: BLOCKED at render-engine setup. No video, technical QC pass, or review artifact exists from run #2.
+
+
+### Blender Block 01 — supported Eevee engine preflight implemented — 2026-12-13
+- Implementation commit: `7915f114fe5aec9fbf16f01e44b5a1a78d788683` (`production/shaurya-blender/block01.py`).
+- The scene now introspects Blender's actual render-engine enum, prefers BLENDER_EEVEE_NEXT when present, otherwise selects BLENDER_EEVEE only when exposed by the installed build, and fails closed if neither Eevee engine is available. It logs Blender version, available engines, selected engine, and whether the 48-sample setting is supported; it does not silently fall back to Cycles.
+- Preserves the camera animation, 1280x720 / 30fps / 300-frame / 10-second silent render contract and existing QC/artifact workflow.
+- Next gate: one fresh hosted Block 01 run; inspect render output, technical QC, and review frames. Blocks 02–27 remain prohibited until director approval.
+- Status: IMPLEMENTED; runtime verification pending.
