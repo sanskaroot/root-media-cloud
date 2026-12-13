@@ -605,3 +605,34 @@ Implemented on `feat/shaurya-manifest-assembly-gate-20261213`:
 - Manifest predecessor gate now accepts prior rows in RENDERED (automated QC passed) or APPROVED state. Final master assembly still requires 27/27 APPROVED.
 - Failure in any block stops later blocks. Completed artifacts and manifest commits remain durable; a fresh production rerun restarts at Block 01; previous run artifacts remain retained while new renders replace manifest evidence in sequence.
 - CI must validate this new loop and its composite action before production dispatch. No actual block render is claimed yet.
+
+
+## Block 01 creative re-render — 480p / 24fps — register-first — 2026-12-13
+
+### User instruction and approval boundary
+- Produce ONLY Shaurya Bhawan Block 01 as a standalone Blender-rendered video for creative review.
+- Explicit output target: 854x480 (480p), 24fps, 16:9. 300 frames therefore produce 12.5 seconds.
+- Do not render Block 02 or any other block. Do not apply the full hybrid framework to all blocks until Block 01 has passed technical QC, visual inspection, and the user explicitly approves its creative result.
+- Preserve the established visual direction: dark cinematic forest-green environment, restrained yellow/antique-gold and saffron accents, readable bold Hindi typography with smooth reveal/slide/fade animation, and purposeful camera motion.
+- Use the existing Blender Block 01 source script on branch `feat/shaurya-blender-block01-20261213` as the source of truth, but reconcile the opening beat with the registered Block 01 shot-list intent (“एक नया अध्याय” / conceptual radial architectural reveal). Do not present conceptual geometry as an exact as-built architectural survey.
+- Keep original narration/source asset unchanged; no voice substitution or cloning. Include audio only if the existing Block 01 audio/timeline mapping is unambiguous and available in the current workflow; otherwise produce a silent visual review render and record that limitation.
+
+### Registered implementation sequence
+1. Register this exact resolution/FPS/one-block-only instruction before code changes.
+2. Update only `production/shaurya-blender/block01.py` and its dedicated workflow to 854x480 / 24fps; retain 300 frames (12.5 seconds) unless the Block 01 shot list specifies a different exact duration.
+3. Add Blender-native, camera-facing Hindi title/subtitle typography with timed fade/slide/reveal, matching the approved dark green / gold / saffron visual direction. Keep typography inside safe margins and verify Noto Devanagari availability on runner.
+4. Use Eevee; compare/record a low-cost sample setting (16 samples) against the earlier 48-sample baseline only where comparable evidence exists. Do not assume speed improvement without a measured run.
+5. Run a short preflight/20-frame benchmark at the final 854x480 / 24fps settings, then render ONLY the 300-frame Block 01 production after the benchmark gate is satisfied.
+6. Run FFprobe checks for H.264, 854x480, 24/1 fps, exactly 300 frames, 12.5s duration, expected audio-stream policy; run black/freeze checks, extract contact sheet, calculate SHA-256, and upload an isolated review artifact.
+7. Record workflow run, artifact ID, output hash, QC evidence, and visual-review findings. Human creative approval remains separate from technical QC.
+
+### Execution and safety boundaries
+- Feature branch only; no main-branch mutation or merge.
+- No Blocks 02–27, no full-film assembly, no 20-job fan-out, no paid runner/service/API, no new credentials, no public publishing, and no destructive cleanup.
+- Do not claim the 480p/24fps video exists until the actual MP4 artifact is rendered, QC-checked, downloaded/inspected.
+- The prior 20-frame benchmark at 1280x720/30fps (603.2s; projected 150.8 minutes for 300 frames) is historical baseline only; it is not evidence for the new 480p/24fps configuration.
+
+### Status at registration
+- Existing Block 01 Blender script found on `feat/shaurya-blender-block01-20261213` (source SHA `db149dac9918df238feac268e2874abf7f2d6958`).
+- Existing script currently specifies 1280x720 / 30fps / 48 Eevee samples / 300 frames and has no visible Hindi title animation; it must be revised before production.
+- Registered before implementation. Render not started.
