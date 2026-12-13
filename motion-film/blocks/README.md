@@ -61,6 +61,6 @@ Current limitation: the GitHub artifact is the saved per-run block package; the 
 
 - `production/shaura/manifest.json` is the 27-row source of truth. A successful render workflow records its run ID, artifact name, SHA-256 and measured duration as `RENDERED`; this does **not** approve the creative.
 - After inspecting that exact artifact, dispatch **Shaurya Bhawan — Explicit block approval** with the block number, render run ID, exact MP4 SHA-256, and confirmation `APPROVE`. The workflow downloads the artifact from that run, recomputes the MP4 hash, and only then records `APPROVED` with the GitHub actor.
-- Re-rendering a block resets its state to `RENDERED` and clears its earlier approval. A stale artifact/SHA cannot approve a replacement render.
+- The next block cannot render until every earlier block is APPROVED; skipping ahead is rejected by both the workflow and manifest writer. Re-rendering a block clears that block and every downstream approval/artifact record because continuity may change. A stale artifact/SHA cannot approve a replacement render.
 - **Shaurya Bhawan — Approved 27-block FFmpeg master** is a separate manual workflow. It refuses to start unless all 27 manifest rows are approved, downloads each exact cross-run artifact, verifies every SHA and QC duration, derives each xfade offset from measured clip durations, muxes the immutable narration once, and runs final master QC.
 - No assembly should be dispatched while any block is pending, rendered-but-unapproved, or missing an artifact. Automated screening is not human creative review.
