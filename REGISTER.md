@@ -3179,3 +3179,11 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Technical QC PASS; human visual QC NOT ACCEPTED: hero artwork remains top-cropped in multiple scenes, central stage is underused/empty, and compositions repeat. Direct multicolour captions/no opaque panel are present, but creative acceptance is not met.
 - Three.js visible/runtime contribution and meaningful 3D scene motion are not independently evidenced; real photo/video footage is not integrated and no asset licence manifest is present. Do not claim these requirements complete.
 - Status: TECHNICAL GREEN; CREATIVE PARTIAL/BLOCKED; final delivery/publishing not approved. Detailed findings and next registered correction gate: `register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md`.
+
+
+### Phone-under-pillow — source-frame-first workflow requested — 2026-12-13
+- User requests to stop inventing new scene compositions and instead use the 24 visual beats from the supplied Short as the primary source for a restrained enhancement workflow in HyperFrames or Blender, followed by assembly from enhanced raw assets.
+- Important record correction: prior analysis documents 24 scene intervals/descriptions, not a verified set of 24 extracted frame files; no frame archive path/artifact ID/checksums were recorded. Do not claim source images are already available.
+- Exact reuse/light modification of third-party source frames requires confirmation that user owns the video or has explicit rights for frame reuse and derivative works. Until confirmed, exact-frame extraction/reuse is blocked; use scene descriptions only for independently authored visuals.
+- Detailed gate and implementation sequence: `register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md`. No frame extraction or enhancement has started.
+- Task register update commit: `47cdfa06c2673fdb240f8f9f583b005d639c8295`.
