@@ -47,3 +47,31 @@
 - Added installation of FFmpeg + ImageMagick in the workflow. Corrected workflow commit: `af5726ee63414e1352997a41e8f6b2483572e3b1`.
 - Retry run: https://github.com/sanskaroot/root-media-cloud/actions/runs/49151109964
 - Latest observed state at this update: `in_progress`, media-tool installation step active; frames/artifact not yet verified.
+
+
+## USER-DIRECTED CREATIVE RULES — REGISTERED 2026-12-14
+- User explicitly requires a premium, carefully researched storyboard because the written storyboard directly determines the final visuals.
+- Do NOT create PowerPoint, slide decks, or static slide-show output. Deliver a continuous motion-graphics video.
+- Reconstruct the reference's visual grammar and scene sequence as a new original 2D/2.5D motion piece; do not reuse copyrighted source frames, models, music, or footage without permission.
+- Required production stack: HyperFrames as the master deterministic timeline; GSAP for choreographed motion; Three.js for 2.5D depth, camera and 3D vehicle/map elements where useful; FFmpeg for frame extraction, audio processing, encoding and QC. Blender only where HTML/SVG/Three.js cannot achieve the shot.
+- Design for dense, intentional motion and high visual continuity, while keeping rendering efficient: reusable scene assets, deterministic animation, limited geometry/material complexity, transform-based animation, render workers=1 unless benchmarks justify otherwise.
+- Match reference shot composition, framing, camera language, pacing, visual hierarchy, typography placement, transition logic and graphic motifs as closely as possible, but create original assets. Analyze actual frames before authoring; label approximate timestamps honestly.
+- Every shot should be authored as a motion scene with layered depth (foreground / subject / background), parallax or camera motion where appropriate, and purposeful typography/subtitle animation. No PowerPoint-like static cards.
+- Follow agent.md exactly: visual identity gate; layout before animation; paused GSAP timelines registered in window.__timelines; HyperFrames timing attributes; no Math.random, Date.now, infinite loops or repeat:-1; scene transitions and entrance animations; Hindi glyph-safe typography; run lint, validate, inspect, animation map, snapshots and draft/final review.
+- Do not claim exact word-level sync until the user's narration audio is available and aligned. Do not silently rewrite the registered script; flag factual/ASR uncertainty.
+
+## REFERENCE BINARY + FRAME ANALYSIS — VERIFIED
+- GitHub Actions run succeeded: https://github.com/sanskaroot/root-media-cloud/actions/runs/49151109964
+- Artifact: khan-sir-reference-inspection (ID 16691717589), 14,936,163 bytes, expires 2026-12-16.
+- Original MP4 downloaded and checksum verified; ffprobe: 720x1280, H.264, 60 fps, 63.033333 seconds, AAC stereo 44.1 kHz.
+- Extracted 32 timeline samples at 2-second intervals and 8 scene-cut candidates. Contact sheets visually inspected.
+- Observed reference visual grammar: vertical 3D CGI white SUV and dark SUV on highway; cutout male presenter against black background with lower subtitles; India/Bihar map with state/route highlights; Ara wedding title card and vehicle interior; aerial/high-angle toll plaza and foggy multilane highway; top-down/three-quarter road vehicle shots; stationary orange sand truck on roadside; rear-impact reconstruction; interior occupant close-ups with red injury callout; stylized hospital-bed/monitor sequence; presenter-led closing with emergency-number vs social-media point.
+- The reference alternates presenter explanation and 3D illustrative scenes; it is not a continuous all-3D animation. Recreate this rhythm using original 2.5D scenes and a designed presenter/typography layer, not a slideshow.
+- Current sample inspection is every 2 seconds plus scene-cut candidates; not every source frame. Shot timings are observed/approximate, not frame-exact. Detailed storyboard must distinguish observation from creative reconstruction.
+
+## CURRENT GATE
+- REGISTER: updated.
+- REFERENCE DOWNLOAD / CHECKSUM / PROBE / FRAME EXTRACTION: GREEN with evidence.
+- FRAME REVIEW: contact sheets inspected; detailed shot-by-shot storyboard revision in progress.
+- HYPERFRAMES PROJECT / THREE.JS / GSAP IMPLEMENTATION / RENDER / QC: not yet completed.
+- User narration audio: pending; exact word-level sync and final mix remain blocked on audio.
