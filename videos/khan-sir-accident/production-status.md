@@ -108,3 +108,12 @@
 - HyperFrames lint failed on one actionable error: CSS uses Mukta and Rajdhani without captured @font-face declarations; cloud rendering would fall back to a generic font.
 - Validate and visual inspect were skipped because lint failed. No render or visual QC has been run.
 - Next action registered: add deterministic captured font declarations / renderer-resolvable font assets, rerun lint → validate → inspect, then proceed to shot-specific motion refinement. Keep the premium Hindi typography intact; do not silently replace it with generic fallback fonts.
+
+
+## MOTION BUILD PASS — 2026-12-14
+- Font capture fix committed in `index.html`: Google Fonts import for Mukta (Hindi) + Rajdhani (display); commit `4f6251859db57ebef784a85399f521c5899f8e3a`.
+- HyperFrames clip metadata added to all 19 editorial beats: unique `data-start`, `data-duration`, and `data-track-index`; commit `398f3817675fc8fdb99824082a0aa0146eca0bee`.
+- Map visibility changed from stateful GSAP callbacks to timeline-driven scale animation so seeking remains deterministic.
+- HyperFrames skill references re-read. Confirmed composition clips require unique IDs plus start/duration/track metadata; master timeline remains paused and registered.
+- Previous QA run 49151864275: Doctor GREEN; Lint BLOCKED by missing font declarations. Font fix and clip metadata are committed, but no successful post-fix run has yet been returned by the commit-run lookup. Validate/inspect remain pending; no MP4 render exists.
+- Next: confirm a new QA run against commit 398f381; fix any remaining lint/validation/inspection findings before expanding the 19 scenes with shot-specific SVG/Three.js graphics and varied motion choreography.
