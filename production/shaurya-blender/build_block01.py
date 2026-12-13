@@ -92,7 +92,7 @@ doc = """<!doctype html><html lang="hi"><head><meta charset="utf-8">
 #root{position:relative;isolation:isolate;background:#dce9d8}
 .scene{position:absolute;inset:0;opacity:0;transform:scale(1.075);filter:saturate(1.08)}svg{width:100%;height:100%}
 .scene:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.12),transparent 42%,rgba(17,62,43,.12));pointer-events:none}
-#three-layer{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:.92}
+#three-layer{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;opacity:.92}
 .eyebrow{position:absolute;z-index:8;left:58px;top:28px;padding:9px 16px;border:1px solid #fff7d9aa;border-radius:30px;background:#174b39d9;color:#fff3cf;font:700 14px/1.2 monospace;letter-spacing:.18em;box-shadow:0 8px 24px #214a3630}
 .wordbar{position:absolute;z-index:10;left:54px;right:54px;bottom:34px;min-height:130px;padding:20px 30px 17px;border:1px solid #fff5d5a8;border-left:9px solid #e4a43d;border-radius:18px;background:linear-gradient(100deg,rgba(12,55,39,.96),rgba(20,75,53,.89) 62%,rgba(20,75,53,.12));box-shadow:0 18px 48px #173d2d45;backdrop-filter:blur(9px)}
 .kicker{font:700 12px/1.2 monospace;letter-spacing:.22em;color:#f5d88c;margin-bottom:4px}
