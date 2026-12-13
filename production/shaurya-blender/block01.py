@@ -1,4 +1,4 @@
-import bpy, math, os
+import bpy, math, os, subprocess
 from mathutils import Vector
 OUT=os.environ.get("BLENDER_OUTPUT","block01.mp4")
 bpy.ops.object.select_all(action='SELECT'); bpy.ops.object.delete(use_global=False)
@@ -72,11 +72,11 @@ else:
 print('SELECTED_RENDER_ENGINE:', scene.render.engine)
 eevee_settings=getattr(scene,'eevee',None)
 if eevee_settings is not None and hasattr(eevee_settings,'taa_render_samples'):
- eevee_settings.taa_render_samples=48
- print('EEVEE_RENDER_SAMPLES: 48')
+ eevee_settings.taa_render_samples=16
+ print('EEVEE_RENDER_SAMPLES: 16')
 else:
  print('EEVEE_RENDER_SAMPLES: renderer default (sample property unavailable in this Blender build)')
-scene.render.resolution_x=1280; scene.render.resolution_y=720; scene.render.resolution_percentage=100; scene.render.fps=30; scene.frame_start=1; scene.frame_end=300
+scene.render.resolution_x=854; scene.render.resolution_y=480; scene.render.resolution_percentage=100; scene.render.fps=24; scene.frame_start=1; scene.frame_end=300
 # Benchmark uses the identical scene and render settings, but renders only 20 frames.
 # Production remains a separate, explicitly selected workflow mode.
 benchmark_only=os.environ.get("BLENDER_BENCHMARK_ONLY") == "1"
@@ -121,7 +121,39 @@ for prop, wanted in (("format","MPEG4"),("codec","H264"),("constant_rate_factor"
 image_settings.color_mode="RGB"
 scene.render.filepath=os.path.abspath(OUT)
 scene.view_settings.view_transform='AgX'; scene.view_settings.look='AgX - Medium High Contrast'; scene.camera.data.dof.use_dof=True; scene.camera.data.dof.aperture_fstop=8
+
 bpy.ops.object.empty_add(type='PLAIN_AXES',location=(0,6,12)); focus=bpy.context.object; scene.camera.data.dof.focus_object=focus
+# Camera-facing Hindi kinetic typography, pinned to camera for legibility through the crane reveal.
+scene.camera.data.dof.use_dof=False
+font_path=os.environ.get('DEVANAGARI_FONT','')
+if not font_path:
+ try:
+  font_path=subprocess.check_output(['fc-match','-f','%{file}','Noto Sans Devanagari'],text=True).strip()
+ except Exception:
+  font_path=''
+if not font_path or not os.path.isfile(font_path):
+ raise RuntimeError('Noto Sans Devanagari font not found; refusing to render broken Hindi glyphs')
+dev_font=bpy.data.fonts.load(font_path)
+def camera_text(name, body, size, color, local_y, start_frame, end_frame):
+ curve=bpy.data.curves.new(name,'FONT'); curve.body=body; curve.font=dev_font; curve.size=size
+ curve.extrude=0.001; curve.align_x='LEFT'
+ obj=bpy.data.objects.new(name,curve); scene.collection.objects.link(obj)
+ obj.parent=scene.camera; obj.location=(-3.25,local_y,-8.0); obj.rotation_euler=(0,0,0)
+ material=bpy.data.materials.new(name+' emissive'); material.diffuse_color=(*color,1); material.use_nodes=True
+ nodes=material.node_tree.nodes; nodes.clear()
+ out=nodes.new('ShaderNodeOutputMaterial'); emission=nodes.new('ShaderNodeEmission')
+ emission.inputs['Color'].default_value=(*color,1); emission.inputs['Strength'].default_value=0.0
+ material.node_tree.links.new(emission.outputs[0],out.inputs['Surface']); obj.data.materials.append(material)
+ obj.location.y=local_y-0.28; obj.keyframe_insert(data_path='location',frame=start_frame)
+ obj.location.y=local_y; obj.keyframe_insert(data_path='location',frame=start_frame+18)
+ obj.scale=(0.94,0.94,0.94); obj.keyframe_insert(data_path='scale',frame=start_frame)
+ obj.scale=(1,1,1); obj.keyframe_insert(data_path='scale',frame=start_frame+18)
+ strength=emission.inputs['Strength']
+ for frame,value in ((start_frame,0.0),(start_frame+18,2.4),(end_frame-18,2.4),(end_frame,0.0)):
+  strength.default_value=value; strength.keyframe_insert(data_path='default_value',frame=frame)
+ return obj
+camera_text('Hindi main title','एक नया अध्याय',0.68,(1.0,0.72,0.30),-2.35,18,250)
+camera_text('Hindi supporting title','शौर्य भवन',0.42,(0.78,0.88,0.66),-2.92,34,235)
 scene.frame_set(1)
 if os.environ.get("BLENDER_PREFLIGHT_ONLY") == "1":
  scene.frame_end=2
