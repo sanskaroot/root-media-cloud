@@ -223,13 +223,14 @@ def main():
     elif args.mode=="build":
         for b,d in zip(blocks,durations):
             composition(b,d,COMPS/f"block-{b[0]:02d}.html")
-    entry_index = args.block_index or 1
-    root_html=(COMPS/f"block-{entry_index:02d}.html").read_text(encoding="utf-8")
-    root_html=root_html.replace("../../node_modules/gsap/dist/gsap.min.js",
-                                "./node_modules/gsap/dist/gsap.min.js",1)
-    root_html=root_html.replace("../../capture/assets/fonts/noto-sans-devanagari.woff2",
-                                "capture/assets/fonts/noto-sans-devanagari.woff2",1)
-    (ROOT/"motion-film/index.html").write_text(root_html,encoding="utf-8")
+    if args.mode in ("build","build-one"):
+        entry_index = args.block_index or 1
+        root_html=(COMPS/f"block-{entry_index:02d}.html").read_text(encoding="utf-8")
+        root_html=root_html.replace("../../node_modules/gsap/dist/gsap.min.js",
+                                    "./node_modules/gsap/dist/gsap.min.js",1)
+        root_html=root_html.replace("../../capture/assets/fonts/noto-sans-devanagari.woff2",
+                                    "capture/assets/fonts/noto-sans-devanagari.woff2",1)
+        (ROOT/"motion-film/index.html").write_text(root_html,encoding="utf-8")
     manifest={"source_duration_seconds":plan["source_duration_seconds"],"fps":FPS,"resolution":f"{W}x{H}",
       "transition_handle_seconds":HANDLE,"subtitles":False,"audio_embedded_in_blocks":False,
       "blocks":[{"index":b[0],"source_start":b[1],"source_end":b[2],"nominal_duration":round(b[2]-b[1],6),
