@@ -3248,3 +3248,8 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Added source-frame-led 2.5D composition `motion-film/phone-safety-2p5d/index.html` and hosted render workflow `.github/workflows/sleep-with-phone-2p5d-render.yml`.
 - Uses 24 source midpoint frames, GSAP 3.14.2, HyperFrames 0.10.18, restrained 2.5D push/pan/depth, timed Hindi overlays, FFmpeg/FFprobe QC. No full 3D modeling; Blender/Three.js optional only where worthwhile.
 - Latest corrected workflow run `49120210403` was pending when registered. Do not claim MP4 completion until its result and artifact are verified. Details: `register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md`.
+
+
+### Sleep with phone — 2.5D lint correction
+- Run `49120210403` stopped at lint: timeline ID mismatch and missing explicit Hindi font import. No video rendered. Fixed in composition commit `42114706d52a07aac369d57312c43cc819d09382` and workflow commit `4a848018498f2164c45f66f85f43afa92debf06f`.
+- New auto-triggered run `49120484878` pending at update. Status remains PARTIAL until verified render artifact. Details: `register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md`.
