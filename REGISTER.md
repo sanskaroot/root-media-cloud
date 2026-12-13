@@ -3187,3 +3187,11 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Exact reuse/light modification of third-party source frames requires confirmation that user owns the video or has explicit rights for frame reuse and derivative works. Until confirmed, exact-frame extraction/reuse is blocked; use scene descriptions only for independently authored visuals.
 - Detailed gate and implementation sequence: `register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md`. No frame extraction or enhancement has started.
 - Task register update commit: `47cdfa06c2673fdb240f8f9f583b005d639c8295`.
+
+
+## 2026-12-13 — Phone-under-pillow source-frame enhancement: rights confirmed
+- User confirms they have rights to reuse and modify the supplied Short's frames for a derivative video; do not repeat the same rights question.
+- Approved direction is source-frame-first: preserve the 24 original compositions, make restrained enhancements with Blender where useful, use HyperFrames/GSAP for controlled timing/composition, and assemble from the enhanced raw assets. No invented replacement scenes or redesign.
+- Critical blocker remains: prior register records 24 scene intervals/descriptions, not a verified set of 24 image files. Locate/extract and verify the actual 24 source frames (timestamp, dimensions, SHA-256) before enhancement. One-frame test and side-by-side review precede the 23-frame batch.
+- Keep source media out of public Git history. Use safe temporary workflow storage/artifacts only; free-first, no paid services/new credentials/public publishing/main merge. Detailed task register: register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md.
+- Status: RIGHTS AUTHORIZED; SOURCE INVENTORY / IMPLEMENTATION PENDING. No output or creative acceptance claimed.
