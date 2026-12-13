@@ -185,3 +185,10 @@ Register this feedback first → implement visual correction and genuine Three.j
 - Run a single representative-frame test first. Compare source vs enhanced side by side; preserve composition and subject placement. Only after this test passes, process the remaining 23 frames, create a contact sheet, and assemble. Keep original frames unchanged and retain both source/enhanced checksums in the manifest.
 - Free-first; no paid API/service, new credentials, public publishing or main merge. Do not commit copyrighted/source media into the public repository; use ephemeral workflow workspace/artifacts with short retention only if repository visibility and access controls are suitable. If safe handling cannot be established, stop and report the blocker rather than uploading source frames publicly.
 - REGISTER status: RIGHTS CONFIRMED BY USER; SOURCE ASSET INVENTORY STILL UNVERIFIED; implementation may begin only after safe source retrieval and 24-file verification. No claim that enhancement or final video is complete.
+
+
+## Source asset inventory verification — 2026-12-13
+- Inspected the complete recursive Git tree for branch `feat/motion-engine-phone-safety-20261213`; no 24-frame image set, source-frame archive, or image assets were found under the phone-safety project. Verified present files are only `motion-film/phone-safety/index.html`, `scene-plan.json`, `validate_plan.py`, and the workflow; these are code/plan files, not the original 24 frames.
+- The 24 scene intervals in prior analysis are not a substitute for original image files. No source image was extracted in this step, and no enhancement/render was started.
+- Next required input: provide the 24 original frames as a ZIP or upload the frame files in chat. Then inventory count/dimensions/checksums, run one-frame Blender/HyperFrames enhancement test, visually compare, and only then batch the remaining 23.
+- Status: RIGHTS CONFIRMED; SOURCE ASSETS NOT PRESENT/NOT RECOVERED; IMPLEMENTATION BLOCKED ON SOURCE FILES. This is a verified blocker, not a creative or renderer failure.
