@@ -273,3 +273,14 @@ Register this feedback first → implement visual correction and genuine Three.j
 - Corrected HyperFrames info invocation to run from composition directory in workflow commit `4a848018498f2164c45f66f85f43afa92debf06f`.
 - New automatic run observed: `49120484878` (pending at register update). Prior run `49120397615` was still in progress during polling; inspect latest runs to avoid stale-run confusion.
 - Current state remains PARTIAL/BLOCKED pending lint + render. Do not claim completion until MP4 artifact and QC are verified.
+
+
+## User correction — use moving source-video segments, not still frames (2026-12-13; REGISTER FIRST)
+- User reviewed the first successful 2.5D render and corrected the core input: extracting 24 midpoint JPGs and animating them is NOT the requested video treatment. Do not use still-image slideshow/keyframe frames as the visual base.
+- Required input is the actual moving source footage, cut into scene-aligned video segments. Segment duration must follow the action/beat (typically about 2–6 seconds; variable durations are correct). Preserve motion within each segment.
+- Apply the existing enhancements to those moving clips: controlled crop/scale/pan, restrained 2.5D depth/parallax only where feasible, colour/light treatment, clean transitions, and timed Hindi typography. Keep the original moving footage visible behind the treatment; no midpoint JPG substitution.
+- Implementation plan: FFmpeg/FFprobe trims exact video intervals from the verified source MP4 into temporary per-scene clips; verify each clip's duration/frame count and continuity; compose/sequence the clips with HyperFrames + GSAP and encode/QC with FFmpeg. Keep source MP4 and derived clips out of public Git history. No still-frame-only fallback.
+- Existing scene-plan's 24 entries are timing/visual beats, not a requirement to create 24 image frames. Review actual motion at each boundary and adjust/merge/split cuts as needed; use variable 2–6 second segments based on content rather than fixed equal lengths.
+- Run 49120484878 completed SUCCESS and produced artifact 16678817026 (23,649,208 bytes; archive digest sha256:91e6823fb68e608f4305d0d89e46de29f1be40f9ad42ecadef449379432467e3; expires 2026-12-15 14:21 UTC). This proves the still-frame-based 85s render and technical workflow only. It does NOT satisfy the moving-video-segment requirement and is NOT creative acceptance.
+- Corrected status: prior still-frame render = technical pipeline evidence only; requested moving-clip edit = NOT IMPLEMENTED. Next: register/implement a clip-based workflow, render silent review, inspect actual moving video, and record technical + creative QC separately.
+- User does not need to dispatch workflows manually; commits to the feature branch auto-trigger the render workflow.
