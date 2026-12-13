@@ -597,3 +597,11 @@ Implemented on `feat/shaurya-manifest-assembly-gate-20261213`:
 - User directed that all 27 blocks run automatically in order without repeated prompts. Each block must be rendered and saved separately, then automated QC must pass before the next block starts.
 - A failure stops the loop immediately; previously completed MP4s and QC evidence remain preserved. Each successful block is recorded in the durable manifest before continuing.
 - Automated technical QC does not replace creative review. Final master assembly remains fail-closed until all 27 blocks have explicit creative approvals.
+
+
+## Sequential loop implementation correction — 2026-12-13
+- Supersedes the earlier one-block-per-dispatch operational instruction: production now uses one ordered GitHub Actions run with 27 statically sequenced render/QC/artifact steps. No user prompt is required between blocks.
+- Each block is uploaded as its own named artifact with MP4, QC JSON, review strip, logs and composition; successful evidence is committed to the manifest before the next block starts.
+- Manifest predecessor gate now accepts prior rows in RENDERED (automated QC passed) or APPROVED state. Final master assembly still requires 27/27 APPROVED.
+- Failure in any block stops later blocks. Completed artifacts and manifest commits remain durable; a rerun resumes at the first incomplete block.
+- CI must validate this new loop and its composite action before production dispatch. No actual block render is claimed yet.
