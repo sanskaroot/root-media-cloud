@@ -2781,3 +2781,14 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Practical xfade guidance confirms matching dimensions/fps/timebase and cumulative offsets: https://www.ffmpeg-cookbook.com/en/articles/xfade/
 - Run #20 produced a 268.467-second 1080p/30 H.264/AAC render and passed HyperFrames validation, but automated QC failed only no_freeze_events; human visual review was pending. This supports redesign, not acceptance as final.
 - **Status:** CONSTITUTION REGISTERED FIRST. No production code or workflow run has been started by this registration.
+
+
+### First modular pre-production deliverable — 2026-12-13
+- **IMPLEMENTED:** authored machine-readable 27-block visual shot plan at motion-film/blocks/shot-list.json and its production contract at motion-film/blocks/README.md.
+- **PLAN BASIS:** verified source duration 268.458667 seconds → 26 nominal 10-second blocks plus final 8.458667-second block. The shot plan includes visual intent, camera/action, renderer choice and transition intent for every block.
+- **ENGINE STRATEGY:** HyperFrames + GSAP for vector/map/network/typography/parallax; Blender marked as a candidate only for selected true-3D architectural shots, pending a representative headless benchmark. No Blender usage is claimed yet.
+- **AUDIO/SUBTITLES:** no subtitle track in the new plan; original narration remains a single continuous master track to be muxed once.
+- **FFMPEG DESIGN:** blocks are independent silent video renders. Transition handles are planned at 0.6 seconds; actual offsets must be computed from ffprobe durations so the final master remains aligned to the full narration.
+- **COMMITS:** constitution master register 0b0211184c2e1673ab62498b5e4285d7e970d88d; detailed register 6580fc2236c3ea9c3c4c1f698c5e66d94e4650d4; shot plan bf400009524884f14fa5210f6bd15791b35e4873; block contract b287e8aa44f5132f92d6598642498d305be80ede.
+- **TEST EVIDENCE:** JSON parses and contains 27 blocks; total planned duration matches 268.458667 seconds. This is a pre-production planning check only, not render or visual acceptance.
+- **STATUS:** PARTIAL — constitution and shot plan committed; block renderer, Blender benchmark, FFmpeg assembly, full QC and human review remain pending. No new workflow run dispatched.
