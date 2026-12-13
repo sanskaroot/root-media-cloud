@@ -152,3 +152,10 @@
 - Environment Doctor: PASS; HyperFrames Lint: PASS; Validate: PASS; Visual Inspect: PASS.
 - The vignette z-index repair resolved all reported text-occlusion errors. This is a QA gate result only; no MP4 render or frame-by-frame visual review is implied.
 - Narration track was subsequently added in commit `4264078248c25823360f3d95767806e7e62ea163`; cloud download/probe job is still running against the release asset. Confirm narration probe before transcribing or rendering.
+
+
+## NARRATION PROBE VERIFIED — NEXT BATCH REGISTERED
+- Cloud run `49153590033` completed SUCCESS. The release download step and FFprobe step both passed for `Khansir/khansiracc.m4a`; Doctor, Lint, Validate and Visual Inspect also passed in the same run.
+- Audio source is now confirmed accessible to GitHub Actions. Binary download and ffprobe metadata were generated in the ephemeral runner, but the current workflow does not preserve the probe JSON or print it into a durable register. Exact duration/codec/SHA are therefore not yet recorded here.
+- Next registered implementation: add a free, self-hosted GitHub Actions transcription pass using multilingual Whisper (Hindi hint, word timestamps), save transcript + word timings + SRT as versioned text assets, and record FFprobe JSON/SHA in the project register. No paid transcription service or external API credits.
+- Once timings are available, add timed subtitle animation to the HyperFrames timeline and align composition duration to verified narration length. Render only after this sync and final QA.
