@@ -28,3 +28,12 @@
 - REFERENCE FRAME ANALYSIS: pending binary retrieval.
 - RENDER / QC: not started.
 - PUBLICATION: not authorized.
+
+
+## UPDATE — GitHub Actions extraction path
+- Workflow implemented: `.github/workflows/inspect-khansir-reference.yml`
+- Workflow commit: `0d08c61772cf01735e6e7de2118a2d02e0751003`
+- Run: https://github.com/sanskaroot/root-media-cloud/actions/runs/49151071214
+- Latest observed run state: `queued`; no extraction artifact exists yet.
+- Workflow will download the exact registered release asset, verify byte size, probe metadata, extract two-second frames and scene-cut candidates, and upload a 3-day inspection artifact.
+- No render has started. The workflow run must succeed and the extracted frames must be inspected before a shot-by-shot storyboard can be certified.
