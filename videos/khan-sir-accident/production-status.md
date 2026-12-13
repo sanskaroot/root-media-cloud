@@ -231,3 +231,11 @@
 - The storyboard now defines every shot's time window, narrative beat, environment, camera/3D action, exact short editorial text, sound treatment and transition. It explicitly forbids slideshow/static-card output and all subtitle/transcript workflows.
 - QA run 49154720798 completed SUCCESS: narration fetch/probe, Doctor, Lint, Validate and Visual Inspect all passed. This is CI structure evidence, not visual film QC.
 - Read-back audit found a critical composition metadata mismatch: root `data-duration` currently reads 134.124s while narration is 91.946667s. Correct root duration before rendering. Existing HTML still uses a shared road/car/truck/map scene and is not yet the storyboard-complete cinematic film. The next implementation must add distinct spatial sets and shot-specific camera/action choreography; do not call it finished or render final yet.
+
+
+## STORYBOARD-LED SPATIAL SCENE PASS — IMPLEMENTED (DRAFT, NOT FINAL)
+- Composition root duration corrected to 91.946667s (it had incorrectly drifted to 134.124s despite the shot windows being 91.946667s). Commit: `b8773327ac1c66dfe7b98b9c8d1b1abae563766a`.
+- Added distinct Three.js spatial set groups for podcast studio/microphone, wedding lights/arch, generic toll plaza, hospital bed/monitor, distant homes and 112/social notification ending. Each group has timed GSAP scale choreography; reused road/SUV/truck rigs remain.
+- Scene text has been adjusted toward storyboard editorial labels. No subtitle or `.sub` elements were reintroduced.
+- IMPORTANT LIMITATION: this is an expanded spatial previs pass, not yet the finished high-fidelity film. Existing vehicle geometry is still primitive/blockout quality; the 19 shots do not yet each have fully unique set dressing, physically convincing vehicles, or finished audio mix. Do not call this final or premium-complete.
+- Storyboard/design are now authoritative and committed (`2a1ceda...`, `8d531c6...`). Next verify current HTML through GitHub Actions, then iterate on distinct shot staging/camera choreography and render a draft for actual frame review.
