@@ -1,0 +1,286 @@
+{
+  "id": "phone-under-pillow-remake",
+  "reference_video_id": "a9igyt1bLyM",
+  "reference_duration_seconds": 85.89,
+  "output": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "duration_seconds": 85.89,
+    "audio": "silent review render"
+  },
+  "scene_count": 24,
+  "engine": {
+    "blender": "selected stills only; not required for this vector-first graphic explainer",
+    "hyperframes": "0.10.18",
+    "gsap": "3.14.2",
+    "ffmpeg": "final encode and QC",
+    "threejs": "not used; no genuine 3D shot required"
+  },
+  "scenes": [
+    {
+      "id": "scene-01",
+      "index": 1,
+      "start": 0,
+      "duration": 2.6,
+      "end": 2.6,
+      "kind": "phone_pillow",
+      "title": "रात को फोन तकिए के नीचे?",
+      "caption": "एक आम आदत—लेकिन यहाँ दो अलग सवाल हैं।",
+      "accent": "#e6a45e"
+    },
+    {
+      "id": "scene-02",
+      "index": 2,
+      "start": 2.6,
+      "duration": 3,
+      "end": 5.6,
+      "kind": "split",
+      "title": "पहले फर्क समझिए",
+      "caption": "RF exposure और charging heat एक ही बात नहीं।",
+      "accent": "#66c8d0"
+    },
+    {
+      "id": "scene-03",
+      "index": 3,
+      "start": 5.6,
+      "duration": 3.4,
+      "end": 9,
+      "kind": "waves",
+      "title": "फोन RF तरंगें भेजता है",
+      "caption": "इन्हीं तरंगों से मोबाइल नेटवर्क से जुड़ता है।",
+      "accent": "#62c4d1"
+    },
+    {
+      "id": "scene-04",
+      "index": 4,
+      "start": 9,
+      "duration": 3.5,
+      "end": 12.5,
+      "kind": "spectrum",
+      "title": "यह X-ray जैसी नहीं",
+      "caption": "मोबाइल की RF ऊर्जा non-ionizing होती है।",
+      "accent": "#f1b35c"
+    },
+    {
+      "id": "scene-05",
+      "index": 5,
+      "start": 12.5,
+      "duration": 3.6,
+      "end": 16.1,
+      "kind": "dna",
+      "title": "DNA damage?",
+      "caption": "RF photons की ऊर्जा DNA तोड़ने जितनी नहीं।",
+      "accent": "#83cda0"
+    },
+    {
+      "id": "scene-06",
+      "index": 6,
+      "start": 16.1,
+      "duration": 3.6,
+      "end": 19.7,
+      "kind": "research",
+      "title": "Cancer का दावा?",
+      "caption": "मौजूदा evidence इसे साबित नहीं करता।",
+      "accent": "#e7a45b"
+    },
+    {
+      "id": "scene-07",
+      "index": 7,
+      "start": 19.7,
+      "duration": 3.8,
+      "end": 23.5,
+      "kind": "balance",
+      "title": "FDA का सार",
+      "caption": "अब तक के evidence ने health problems से link नहीं दिखाया।",
+      "accent": "#7dc7d0"
+    },
+    {
+      "id": "scene-08",
+      "index": 8,
+      "start": 23.5,
+      "duration": 3.7,
+      "end": 27.2,
+      "kind": "timeline",
+      "title": "Research जारी है",
+      "caption": "लंबी अवधि के सवालों पर निगरानी ज़रूरी है।",
+      "accent": "#d9b66a"
+    },
+    {
+      "id": "scene-09",
+      "index": 9,
+      "start": 27.2,
+      "duration": 3.5,
+      "end": 30.7,
+      "kind": "sar",
+      "title": "भारत का SAR मानक",
+      "caption": "1.6 W/kg — 1 gram tissue के औसत पर।",
+      "accent": "#75c9bd"
+    },
+    {
+      "id": "scene-10",
+      "index": 10,
+      "start": 30.7,
+      "duration": 3.4,
+      "end": 34.1,
+      "kind": "gauge",
+      "title": "SAR क्या बताता है?",
+      "caption": "शरीर कितनी RF energy absorb करता है।",
+      "accent": "#e8b45d"
+    },
+    {
+      "id": "scene-11",
+      "index": 11,
+      "start": 34.1,
+      "duration": 3.5,
+      "end": 37.6,
+      "kind": "shield",
+      "title": "यह cancer score नहीं",
+      "caption": "यह exposure compliance का माप है।",
+      "accent": "#76c6d5"
+    },
+    {
+      "id": "scene-12",
+      "index": 12,
+      "start": 37.6,
+      "duration": 3.6,
+      "end": 41.2,
+      "kind": "distance",
+      "title": "दूरी एक विकल्प है",
+      "caption": "Speaker या hands-free से फोन दूर रख सकते हैं।",
+      "accent": "#efaa62"
+    },
+    {
+      "id": "scene-13",
+      "index": 13,
+      "start": 41.2,
+      "duration": 3.6,
+      "end": 44.8,
+      "kind": "charging",
+      "title": "अब अलग बात: charging",
+      "caption": "तकिए के नीचे charging से बचें।",
+      "accent": "#e78a53"
+    },
+    {
+      "id": "scene-14",
+      "index": 14,
+      "start": 44.8,
+      "duration": 3.8,
+      "end": 48.6,
+      "kind": "airflow",
+      "title": "Charging को हवा चाहिए",
+      "caption": "फोन और charger खुली, हवादार जगह पर रखें।",
+      "accent": "#78c9cb"
+    },
+    {
+      "id": "scene-15",
+      "index": 15,
+      "start": 48.6,
+      "duration": 3.7,
+      "end": 52.3,
+      "kind": "heat",
+      "title": "तकिया heat रोक सकता है",
+      "caption": "गर्मी फँसने से device ज़्यादा गर्म हो सकता है।",
+      "accent": "#ef9a57"
+    },
+    {
+      "id": "scene-16",
+      "index": 16,
+      "start": 52.3,
+      "duration": 3.5,
+      "end": 55.8,
+      "kind": "battery",
+      "title": "Battery safety ज़रूरी",
+      "caption": "Damaged battery या cable इस्तेमाल न करें।",
+      "accent": "#e6b45c"
+    },
+    {
+      "id": "scene-17",
+      "index": 17,
+      "start": 55.8,
+      "duration": 3.6,
+      "end": 59.4,
+      "kind": "moon",
+      "title": "रात की screen भी मायने रखती है",
+      "caption": "Bedtime screen use नींद से जुड़ा हो सकता है।",
+      "accent": "#79c4d2"
+    },
+    {
+      "id": "scene-18",
+      "index": 18,
+      "start": 59.4,
+      "duration": 3.5,
+      "end": 62.9,
+      "kind": "sleep",
+      "title": "नींद को जगह दें",
+      "caption": "सोने से पहले स्क्रीन से छोटा break लें।",
+      "accent": "#d6b86c"
+    },
+    {
+      "id": "scene-19",
+      "index": 19,
+      "start": 62.9,
+      "duration": 3.6,
+      "end": 66.5,
+      "kind": "bell",
+      "title": "Notifications कम करें",
+      "caption": "रात में alerts आपकी routine तोड़ सकते हैं।",
+      "accent": "#e9a05c"
+    },
+    {
+      "id": "scene-20",
+      "index": 20,
+      "start": 66.5,
+      "duration": 3.8,
+      "end": 70.3,
+      "kind": "table",
+      "title": "Tip 1",
+      "caption": "फोन को तकिए के नीचे नहीं—side table पर रखें।",
+      "accent": "#6bc5d0"
+    },
+    {
+      "id": "scene-21",
+      "index": 21,
+      "start": 70.3,
+      "duration": 3.6,
+      "end": 73.9,
+      "kind": "airflow",
+      "title": "Tip 2",
+      "caption": "Charging हमेशा खुली, हवादार जगह पर करें।",
+      "accent": "#79cda0"
+    },
+    {
+      "id": "scene-22",
+      "index": 22,
+      "start": 73.9,
+      "duration": 3.5,
+      "end": 77.4,
+      "kind": "dnd",
+      "title": "Tip 3",
+      "caption": "सोने से पहले DND या screen break अपनाएँ।",
+      "accent": "#e8b35d"
+    },
+    {
+      "id": "scene-23",
+      "index": 23,
+      "start": 77.4,
+      "duration": 3.8,
+      "end": 81.2,
+      "kind": "recap",
+      "title": "डर नहीं, समझदारी",
+      "caption": "RF claims और heat safety को अलग समझें।",
+      "accent": "#73c7d2"
+    },
+    {
+      "id": "scene-24",
+      "index": 24,
+      "start": 81.2,
+      "duration": 4.69,
+      "end": 85.89,
+      "kind": "cta",
+      "title": "आप फोन कहाँ रखते हैं?",
+      "caption": "अपनी bedtime habit comment में बताइए। Sources: FDA • NCI • DoT India • Apple • JAMA",
+      "accent": "#e9a35d"
+    }
+  ]
+}
