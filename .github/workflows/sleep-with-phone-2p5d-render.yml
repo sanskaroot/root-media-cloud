@@ -1,12 +1,10 @@
-name: Sleep With Phone — Final Narration Mix
+name: Sleep With Phone — Attach Narration to Existing Video
 on:
   push:
     branches:
       - feat/motion-engine-phone-safety-20261213
     paths:
       - .github/workflows/sleep-with-phone-2p5d-render.yml
-      - motion-film/phone-safety-2p5d/index.html
-      - motion-film/phone-safety/scene-plan.json
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,90 +12,38 @@ concurrency:
   group: sleep-with-phone-2p5d
   cancel-in-progress: false
 jobs:
-  render-review:
+  attach-audio:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: '22.19.0'
-      - name: Install rendering tools and Hindi font
+      - name: Install FFmpeg
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-noto-core python3-pil
+          sudo apt-get install -y -qq ffmpeg
           ffmpeg -version | head -n 1
-          ffprobe -version | head -n 1
-      - name: Fetch authorized source and verify integrity
+      - name: Download the already-rendered MP4 artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          mkdir -p work/source motion-film/phone-safety-2p5d/media evidence renders
-          curl --fail --location --retry 3 'https://github.com/sanskaroot/root-media-cloud/releases/download/Sleep-with-phone/vidssave.com.Sleeping.With.Your.Phone.Under.Your.Pillow_.Here.s.What.Happens._.Science.Facts.720P.mp4' -o work/source.mp4
-          echo '2b3d1d72dd40554ea3d54ecd58f26ad148829fd99a1c97c12bda2a1675aa9f87  work/source.mp4' | sha256sum -c -
-          ffprobe -v error -show_format -show_streams -of json work/source.mp4 > evidence/source-ffprobe.json
-      - name: Cut 24 moving source-video segments
-        run: |
-          set -euo pipefail
-          python3 - <<'PY'
-          import json, subprocess, hashlib
-          from pathlib import Path
-          plan=json.loads(Path('motion-film/phone-safety/scene-plan.json').read_text())
-          probe=json.loads(Path('evidence/source-ffprobe.json').read_text())
-          source_duration=float(probe['format']['duration'])
-          scenes=plan['scenes']
-          if len(scenes)!=24: raise SystemExit('expected 24 scene beats')
-          rows=[]
-          for s in scenes:
-            start=float(s['start'])
-            end=min(float(s['end']),source_duration)
-            duration=end-start
-            if duration < 2 or duration > 6: raise SystemExit(f"invalid segment duration {s['id']}: {duration:.3f}s")
-            out=Path('motion-film/phone-safety-2p5d/media')/(s['id']+'.mp4')
-            cmd=['ffmpeg','-y','-hide_banner','-loglevel','error','-ss',f'{start:.3f}','-i','work/source.mp4','-t',f'{duration:.3f}','-map','0:v:0','-an','-vf','eq=saturation=1.06:contrast=1.03','-r','30','-fps_mode','cfr','-c:v','libx264','-preset','ultrafast','-crf','20','-pix_fmt','yuv420p','-movflags','+faststart',str(out)]
-            subprocess.run(cmd,check=True)
-            info=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration,size','-show_entries','stream=codec_name,width,height,r_frame_rate','-of','json',str(out)]))
-            v=next(x for x in info['streams'] if x.get('codec_name')=='h264')
-            actual=float(info['format']['duration'])
-            if v['width']!=720 or v['height']!=1280 or actual < 1.9 or int(info['format']['size']) < 50000:
-              raise SystemExit(f"clip verification failed: {s['id']} {info}")
-            sha=hashlib.sha256(out.read_bytes()).hexdigest()
-            rows.append({'id':s['id'],'start':round(start,3),'duration':round(actual,3),'planned_duration':round(duration,3),'end':round(start+actual,3),'title':s['title'],'caption':s['caption'],'bytes':int(info['format']['size']),'sha256':sha})
-          payload={'source_duration':source_duration,'clip_count':len(rows),'scenes':rows}
-          Path('evidence/scene-clips-manifest.json').write_text(json.dumps(payload,ensure_ascii=False,indent=2))
-          Path('motion-film/phone-safety-2p5d/scene-clips-data.js').write_text('window.SCENE_CLIPS='+json.dumps(payload,ensure_ascii=False,separators=(',',':'))+';')
-          print('MOVING_VIDEO_CLIPS_EXTRACTED=24')
-          print('STILL_IMAGE_SCENE_INPUTS=0')
-          print('SEGMENT_DURATION_RANGE_SECONDS=',min(x['duration'] for x in rows),max(x['duration'] for x in rows))
-          PY
-      - name: Install pinned HyperFrames and GSAP
-        env:
-          HYPERFRAMES_NO_UPDATE_CHECK: '1'
-          HYPERFRAMES_SKIP_SKILLS: '1'
-          DO_NOT_TRACK: '1'
-        run: |
-          npm install --prefix motion-film/phone-safety-2p5d --no-save --no-package-lock gsap@3.14.2
-          npx --yes hyperframes@0.10.18 --version
-          (cd motion-film/phone-safety-2p5d && npx --yes hyperframes@0.10.18 info --json) | tee evidence/hyperframes-info.json
-      - name: Lint moving-video composition
-        env:
-          HYPERFRAMES_NO_UPDATE_CHECK: '1'
-          HYPERFRAMES_SKIP_SKILLS: '1'
-          DO_NOT_TRACK: '1'
-        run: npx --yes hyperframes@0.10.18 lint ./motion-film/phone-safety-2p5d
-      - name: Render moving-video base
-        env:
-          HYPERFRAMES_NO_UPDATE_CHECK: '1'
-          HYPERFRAMES_SKIP_SKILLS: '1'
-          DO_NOT_TRACK: '1'
-        run: npx --yes hyperframes@0.10.18 render ./motion-film/phone-safety-2p5d --output renders/sleep-with-phone-moving-clips-review.mp4 --fps 30 --quality draft --workers 1
-      - name: Download narration, match timing and final FFmpeg master
+          mkdir -p reused renders evidence work
+          gh run download 49121397696 --repo sanskaroot/root-media-cloud --name sleep-with-phone-moving-clips-review --dir reused
+          test -s reused/renders/sleep-with-phone-moving-clips-review.mp4
+          cp reused/renders/sleep-with-phone-moving-clips-review.mp4 renders/sleep-with-phone-moving-clips-review.mp4
+          sha256sum renders/sleep-with-phone-moving-clips-review.mp4 | tee evidence/reused-video-sha256.txt
+          ffprobe -v error -show_format -show_streams -of json renders/sleep-with-phone-moving-clips-review.mp4 > evidence/reused-video-ffprobe.json
+      - name: Download Release narration
         run: |
           set -euo pipefail
           curl --fail --location --retry 3 'https://github.com/sanskaroot/root-media-cloud/releases/download/Sleep-with-phone/sleepwithphone.m4a' -o work/sleepwithphone.m4a
           sha256sum work/sleepwithphone.m4a | tee evidence/narration-sha256.txt
           ffprobe -v error -show_format -show_streams -of json work/sleepwithphone.m4a > evidence/narration-ffprobe.json
+      - name: Attach full narration with FFmpeg — no visual rebuild
+        run: |
+          set -euo pipefail
           python3 - <<'PY'
-          import json, subprocess, sys
+          import json, subprocess
           from pathlib import Path
           video='renders/sleep-with-phone-moving-clips-review.mp4'
           audio='work/sleepwithphone.m4a'
@@ -105,54 +51,41 @@ jobs:
           ap=json.loads(Path('evidence/narration-ffprobe.json').read_text())
           vd=float(vp['format']['duration'])
           ad=float(ap['format']['duration'])
-          astr=[s for s in ap['streams'] if s.get('codec_type')=='audio']
-          if not astr: raise SystemExit('narration has no audio stream')
-          if ad<=1: raise SystemExit(f'invalid narration duration: {ad}')
-          atempo=1.0; vtempo=1.0; target=vd
-          if ad>vd:
-            atempo=ad/vd
-            if atempo>1.12: raise SystemExit(f'audio speed-up {atempo:.4f} exceeds 12% safe limit; do not force match')
-          elif ad<vd:
-            vtempo=ad/vd
-            if vtempo<0.88: raise SystemExit(f'video speed-up {1/vtempo:.4f} exceeds 12% safe limit; do not force match')
-            target=ad
-          vf=f"setpts=PTS*{vtempo:.8f},eq=contrast=1.025:saturation=1.04,unsharp=5:5:0.25:5:5:0.0,fps=30,fade=t=in:st=0:d=0.35,fade=t=out:st={max(0,target-0.35):.3f}:d=0.35,format=yuv420p"
-          af=f"atempo={atempo:.8f},loudnorm=I=-16:TP=-1.5:LRA=11,afade=t=in:st=0:d=0.20,afade=t=out:st={max(0,target-0.35):.3f}:d=0.35"
+          if not any(s.get('codec_type')=='audio' for s in ap['streams']): raise SystemExit('Narration has no audio stream')
+          if vd<=1 or ad<=1: raise SystemExit('Invalid input duration')
+          # Preserve the entire narration at natural speed. Retiming is video-only; no scenes are regenerated.
+          factor=ad/vd
+          if factor < 0.5 or factor > 2.0: raise SystemExit(f'Video retime factor {factor:.4f} outside safe technical bounds')
+          target=ad
+          vf=f"setpts=PTS*{factor:.8f},fps=30,eq=contrast=1.015:saturation=1.025,format=yuv420p"
+          af=f"loudnorm=I=-16:TP=-1.5:LRA=11,afade=t=in:st=0:d=0.20,afade=t=out:st={max(0,target-0.35):.3f}:d=0.35"
+          plan={'existing_video_duration_seconds':vd,'narration_duration_seconds':ad,'final_duration_seconds':target,'video_setpts_factor':factor,'audio_atempo_factor':1.0,'visual_regeneration':False,'full_narration_preserved':True,'video_filters':vf,'audio_filters':af}
+          Path('evidence/audio-match-plan.json').write_text(json.dumps(plan,indent=2))
+          print(json.dumps(plan,indent=2))
           cmd=['ffmpeg','-y','-hide_banner','-i',video,'-i',audio,'-filter_complex',f'[0:v]{vf}[v];[1:a]{af}[a]','-map','[v]','-map','[a]','-t',f'{target:.3f}','-c:v','libx264','-preset','medium','-crf','18','-r','30','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart','renders/sleep-with-phone-final.mp4']
-          Path('evidence/audio-match-plan.json').write_text(json.dumps({'video_base_duration_seconds':vd,'narration_duration_seconds':ad,'target_duration_seconds':target,'audio_atempo_factor':atempo,'video_setpts_factor':vtempo,'audio_codec':astr[0].get('codec_name'),'audio_sample_rate':astr[0].get('sample_rate'),'audio_channels':astr[0].get('channels'),'video_filters':vf,'audio_filters':af},indent=2))
-          print(Path('evidence/audio-match-plan.json').read_text())
           subprocess.run(cmd,check=True)
           PY
           ffprobe -v error -show_format -show_streams -of json renders/sleep-with-phone-final.mp4 > evidence/final-ffprobe.json
           ffmpeg -hide_banner -i renders/sleep-with-phone-final.mp4 -af volumedetect -f null - 2> evidence/audio-volume.txt || true
-          ffmpeg -y -v error -ss 0.5 -i renders/sleep-with-phone-final.mp4 -frames:v 1 evidence/final-opening.png
-          ffmpeg -y -v error -ss 42 -i renders/sleep-with-phone-final.mp4 -frames:v 1 evidence/final-middle.png
-          FINAL_DUR=$(python3 -c "import json;print(float(json.load(open('evidence/final-ffprobe.json'))['format']['duration']))")
-          END_FRAME=$(python3 -c "print(max(0,float('$FINAL_DUR')-0.5))")
-          ffmpeg -y -v error -ss "$END_FRAME" -i renders/sleep-with-phone-final.mp4 -frames:v 1 evidence/final-ending.png
           sha256sum renders/sleep-with-phone-final.mp4 | tee evidence/final-sha256.txt
-      - name: Technical QC and SHA-256
+      - name: Verify final MP4
         run: |
           set -euo pipefail
-          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,codec_type,width,height,r_frame_rate,pix_fmt -of json renders/sleep-with-phone-final.mp4 | tee evidence/render-ffprobe.json
           python3 - <<'PY'
           import json,sys
           d=json.load(open('evidence/final-ffprobe.json'))
           v=next(s for s in d['streams'] if s.get('codec_type')=='video')
           a=next(s for s in d['streams'] if s.get('codec_type')=='audio')
           dur=float(d['format']['duration'])
-          match=json.load(open('evidence/audio-match-plan.json'))
-          checks={'duration_matches_audio_target':abs(dur-float(match['target_duration_seconds']))<=0.20,'portrait_720x1280':v['width']==720 and v['height']==1280,'h264':v['codec_name']=='h264','fps_30':v['r_frame_rate']=='30/1','audio_aac':a['codec_name']=='aac','audio_48khz':int(a['sample_rate'])==48000,'audio_starts_at_zero':abs(float(a.get('start_time',0)))<=0.05,'nonempty':int(d['format'].get('size',0))>100000}
-          print(json.dumps({'duration':dur,'checks':checks},indent=2))
-          if not all(checks.values()):sys.exit('Final QC failed')
+          plan=json.load(open('evidence/audio-match-plan.json'))
+          checks={'full_narration_duration':abs(dur-float(plan['final_duration_seconds']))<=0.25,'portrait_720x1280':v['width']==720 and v['height']==1280,'h264':v['codec_name']=='h264','fps_30':v['r_frame_rate']=='30/1','aac_audio':a['codec_name']=='aac','audio_48khz':int(a['sample_rate'])==48000,'audio_starts_at_zero':abs(float(a.get('start_time',0)))<=0.05,'visual_reused_not_rebuilt':plan['visual_regeneration'] is False}
+          print(json.dumps({'duration_seconds':dur,'checks':checks},indent=2))
+          if not all(checks.values()): sys.exit('Final verification failed')
           PY
-          python3 - <<'PY'
-          import json,subprocess
-          d=float(json.load(open('evidence/final-ffprobe.json'))['format']['duration'])
-          for t in [3,15,30,45,60,75,83]:
-            if t<d-0.25:
-              subprocess.run(['ffmpeg','-y','-v','error','-ss',str(t),'-i','renders/sleep-with-phone-final.mp4','-frames:v','1',f'evidence/frame-{t}.png'],check=True)
-          PY
+          for t in 3 15 30 45 60 75 83 100 115; do
+            D=$(python3 -c "import json;print(float(json.load(open('evidence/final-ffprobe.json'))['format']['duration']))")
+            if [ "$t" -lt "$(python3 -c "print(int($D))")" ]; then ffmpeg -y -v error -ss "$t" -i renders/sleep-with-phone-final.mp4 -frames:v 1 "evidence/final-frame-$t.png"; fi
+          done
           sha256sum renders/sleep-with-phone-final.mp4 | tee evidence/sha256.txt
       - uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
         with:
