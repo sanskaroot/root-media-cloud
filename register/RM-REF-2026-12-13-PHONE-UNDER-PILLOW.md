@@ -237,3 +237,11 @@ Register this feedback first → implement visual correction and genuine Three.j
 - Artifact `sleep-with-phone-source-inspection`, ID `16678317323`, size 448,931 bytes, retention 1 day; includes scene contact sheet, keyframe timestamp manifest, ffprobe JSON and source integrity report. Artifact SHA-256 `96b7f78e543e42e1c2bb7800cebbdcbc24fe3224ef2efa3f6adc339b6beba84a`.
 - Important: this run only verifies source and extracts representative midpoint frames. It does NOT yet produce any Blender/Three.js 3D treatment or final video. Next gate is visual inspection of the contact sheet + script/scene alignment, then one-shot 3D proof.
 - Status: SOURCE INGEST + 24 KEYFRAME EXTRACTION = GREEN (technical evidence); VISUAL REVIEW + 3D PROOF + FULL VIDEO = PENDING.
+
+
+## Contact sheet visually inspected — 2026-12-13
+- Downloaded artifact `16678317323` and opened `scene-contact-sheet.jpg`; confirmed 24 portrait 720x1280 keyframes are present in the intended chronological sequence.
+- Visual scan confirms the source has scene variety (sleeping person/phone, doctor, RF/radiation explainer, SAR graphics, charging/heat warnings, bedtime tips and closing frame). It also reveals repeated/near-identical keyframes in at least scene-01/02 and scene-09/10; midpoint-only extraction is a review aid, not yet precise scene-boundary detection. Do not blindly render every midpoint as a unique shot.
+- Some source graphics already have stylized 3D-like artwork, but this is not proof of real 3D scene reconstruction. The next implementation must add measurable depth/geometry/camera movement to selected shots and preserve original content; no claim of completed 3D yet.
+- Review artifact remains available at https://github.com/sanskaroot/root-media-cloud/actions/runs/49119623747/artifacts/16678317323 (expires 2026-12-14 14:09 UTC).
+- Status: SOURCE + FRAME INVENTORY GREEN; visual review preliminary; exact cuts, 3D scene work, GSAP animation, HyperFrames final assembly and final QC remain pending.
