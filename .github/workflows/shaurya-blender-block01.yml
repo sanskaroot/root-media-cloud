@@ -28,9 +28,12 @@ jobs:
       - name: Install Blender and FFmpeg
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender ffmpeg libegl1
+          sudo apt-get install -y blender ffmpeg libegl1 fonts-noto-core fontconfig
           echo '=== EGL runtime linker check ==='
           ldconfig -p | grep -F 'libEGL.so.1'
+          DEVANAGARI_FONT="$(fc-match -f '%{file}' 'Noto Sans Devanagari:style=Regular')"
+          test -s "$DEVANAGARI_FONT"
+          echo "DEVANAGARI_FONT=$DEVANAGARI_FONT" >> "$GITHUB_ENV"
           echo '=== Blender runtime version ==='
           blender --version | head -n 2
           echo '=== CPU and memory available to runner ==='
@@ -49,8 +52,8 @@ jobs:
           python - <<'PY'
           import json
           q=json.load(open('preflight-qc.json')); v=q['streams'][0]; d=float(q['format']['duration'])
-          assert (v['width'],v['height'])==(1280,720),v
-          assert v['r_frame_rate']=='30/1',v
+          assert (v['width'],v['height'])==(854,480),v
+          assert v['r_frame_rate']=='24/1',v
           assert v['codec_name']=='h264',v
           assert int(v.get('nb_read_frames',0))==2,v
           assert 0 < d < 0.2,d
@@ -75,11 +78,11 @@ jobs:
           q=json.load(open('benchmark-qc.json')); v=q['streams'][0]; d=float(q['format']['duration'])
           elapsed=float(open('benchmark-elapsed-seconds.txt').read().strip())
           frames=int(v.get('nb_read_frames',0))
-          assert (v['width'],v['height'])==(1280,720),v
-          assert v['r_frame_rate']=='30/1',v
+          assert (v['width'],v['height'])==(854,480),v
+          assert v['r_frame_rate']=='24/1',v
           assert v['codec_name']=='h264',v
           assert frames==20, f'Expected 20 benchmark frames, got {frames}'
-          assert abs(d-(20/30))<0.08,d
+          assert abs(d-(20/24))<0.08,d
           projected=elapsed*15
           print(f'BENCHMARK_RESULT: {frames}/20 frames; elapsed={elapsed:.2f}s; avg={elapsed/frames:.2f}s/frame; projected_300={projected/60:.1f}min')
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:
@@ -114,11 +117,11 @@ jobs:
           python - <<'PY'
           import json
           q=json.load(open('qc.json')); v=q['streams'][0]; d=float(q['format']['duration'])
-          assert (v['width'],v['height'])==(1280,720),v
-          assert v['r_frame_rate']=='30/1',v
+          assert (v['width'],v['height'])==(854,480),v
+          assert v['r_frame_rate']=='24/1',v
           assert int(v.get('nb_read_frames',0))==300,v
-          assert abs(d-10.0)<0.08,d
-          print('QC PASS: 300 frames, 1280x720, 30fps, duration',d,'codec',v['codec_name'])
+          assert abs(d-12.5)<0.08,d
+          print('QC PASS: 300 frames, 854x480, 24fps, duration',d,'codec',v['codec_name'])
           PY
           ffmpeg -y -i block01.mp4 -vf "select='eq(n,0)+eq(n,75)+eq(n,150)+eq(n,225)+eq(n,299)',scale=640:-1,tile=5x1" -frames:v 1 review.jpg
           sha256sum block01.mp4 | tee SHA256SUMS
