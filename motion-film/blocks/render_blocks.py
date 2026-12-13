@@ -115,8 +115,9 @@ args=sys.argv[sys.argv.index("--")+1:]
 out=args[0]; frames=int(args[1]); block=int(args[2])
 bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
 scene=bpy.context.scene
-scene.render.engine="BLENDER_EEVEE_NEXT"
-scene.eevee.taa_render_samples=16
+scene.render.engine="BLENDER_EEVEE_NEXT" if bpy.app.version >= (4,2,0) else "BLENDER_EEVEE"
+if hasattr(scene,"eevee") and hasattr(scene.eevee,"taa_render_samples"):
+ scene.eevee.taa_render_samples=16
 scene.render.resolution_x=1920; scene.render.resolution_y=1080; scene.render.resolution_percentage=100
 scene.render.fps=30; scene.frame_start=1; scene.frame_end=frames
 scene.render.image_settings.file_format="PNG"; scene.render.image_settings.color_mode="RGB"
