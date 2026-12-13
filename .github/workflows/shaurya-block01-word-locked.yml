@@ -1,11 +1,5 @@
 name: Shaurya Bhawan — Block 01 word-locked render
 on:
-  push:
-    branches: [feat/shaurya-blender-block01-20261213]
-    paths:
-      - '.github/workflows/shaurya-block01-word-locked.yml'
-      - 'production/shaurya-blender/build_block01.py'
-      - 'production/shaurya-blender/block01-word-map.json'
   workflow_dispatch:
     inputs:
       confirm_block01_only:
