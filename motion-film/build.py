@@ -132,7 +132,7 @@ for g in captions:
 def esc(s):
     return html.escape(s, quote=True)
 
-def scene_markup(kind, idx, title, subtitle):
+def scene_markup(kind, idx, title, subtitle, start, end):
     common = f'<div class="scene-kicker">SHAURYA BHAWAN  /  {idx:02d}</div><div class="scene-copy"><div class="scene-title">{esc(title)}</div><div class="scene-sub">{esc(subtitle)}</div></div>'
     if kind == "opening":
         visual = '<div class="hero-emblem"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="chakra">✺</div><div class="hero-line"></div></div><div class="hero-side">INDIAN ARMY<br/>A NEW CHAPTER</div>'
@@ -150,15 +150,16 @@ def scene_markup(kind, idx, title, subtitle):
         visual = '<div class="green-grid"><div class="green-item"><div class="green-icon sun-icon">☼</div><b>ENERGY</b><span>EFFICIENCY</span></div><div class="green-item"><div class="green-icon water-icon">≈</div><b>RAINWATER</b><span>HARVESTING</span></div><div class="green-item"><div class="green-icon leaf-icon">✦</div><b>RENEWABLE</b><span>ENERGY SYSTEMS</span></div></div><div class="green-flow"></div>'
     else:
         visual = '<div class="network-hub"><div class="hub-center">ONE<br/>ROOF</div><div class="hub-node n1">PLANNING</div><div class="hub-node n2">DIRECTORATES</div><div class="hub-node n3">COORDINATION</div><div class="hub-node n4">EFFICIENCY</div><svg viewBox="0 0 900 500"><path class="network-line" d="M450 250 L150 100 M450 250 L750 100 M450 250 L150 400 M450 250 L750 400"/></svg></div>'
-    return f'<section id="scene-{idx}" class="scene scene-{kind}"><div class="scene-grid"></div><div class="scene-glow"></div>{common}<div class="scene-visual">{visual}</div><div class="scene-footer"><span>INDIAN ARMY</span><span>JAISE VIJAY</span></div></section>'
+    return f'<section id="scene-{idx}" class="scene scene-{kind}" data-start="{start:.3f}" data-duration="{max(0.2,end-start):.3f}" data-track-index="0"><div class="scene-grid"></div><div class="scene-glow"></div>{common}<div class="scene-visual">{visual}</div><div class="scene-footer"><span>INDIAN ARMY</span><span>JAISE VIJAY</span></div></section>'
 
 scenes = []
 for i, b in enumerate(clean, 1):
     kind, start, title, subtitle = b
-    scenes.append(scene_markup(kind, i, title, subtitle))
+    scene_end = clean[i][1] if i < len(clean) else DURATION
+    scenes.append(scene_markup(kind, i, title, subtitle, b[1], scene_end))
 
 captions_html = "\n".join(
-    f'<div class="spoken-caption" id="cap-{i}">{esc(c["text"])}</div>'
+    f'<div class="spoken-caption" id="cap-{i}" data-start="{c["start"]:.3f}" data-duration="{max(0.2,c["end"]-c["start"]):.3f}" data-track-index="1">{esc(c["text"])}</div>'
     for i, c in enumerate(caption_items)
 )
 
@@ -181,7 +182,7 @@ for i, b in enumerate(clean, 1):
     start = b[1]
     scene_js.append(f'''
       // Scene {i}: {b[0]} — staggered entrances and a purposeful camera move.
-      tl.set("#scene-{i}", {{ opacity: 1, zIndex: {i+1} }}, {start:.3f});
+      tl.set("#scene-{i}", {{ autoAlpha: 1, zIndex: 10 }}, {start:.3f});
       if ({i} > 1) tl.fromTo("#scene-{i}", {{ clipPath: "inset(0 100% 0 0)" }}, {{ clipPath: "inset(0 0% 0 0)", duration: 0.58, ease: "power3.inOut" }}, {start:.3f});
       tl.from("#scene-{i} .scene-kicker", {{ x: -55, opacity: 0, duration: 0.45, ease: "expo.out" }}, {start+0.18:.3f});
       tl.from("#scene-{i} .scene-title", {{ y: 74, opacity: 0, scale: 0.94, duration: 0.72, ease: "back.out(1.35)" }}, {start+0.28:.3f});
@@ -234,6 +235,11 @@ for i, b in enumerate(clean, 1):
       tl.fromTo("#scene-{i} .network-line", {{ strokeDashoffset: 650 }}, {{ strokeDashoffset: 0, duration: 1.1, ease: "power2.inOut" }}, {start+0.95:.3f});
         ''')
 
+# End each scene at its narration-derived boundary so stale scenes cannot cover later typography.
+for i in range(len(clean) - 1):
+    boundary = clean[i + 1][1]
+    scene_js.append(f'tl.set("#scene-{i+1}", {{ autoAlpha: 0 }}, {boundary:.3f});')
+
 # Keep a distinct, finite ambient motion alive through each scene's breathing phase.
 for i, b in enumerate(clean, 1):
     start = b[1]
@@ -279,7 +285,7 @@ html_doc = """<!doctype html>
 @font-face{font-family:"Noto Sans Devanagari";src:url("capture/assets/fonts/noto-sans-devanagari.ttf") format("truetype");font-weight:400 800;font-display:swap}
 body{font-family:"Noto Serif Devanagari","Noto Sans Devanagari",serif}
 #root{position:relative;width:1920px;height:1080px;overflow:hidden;background:#101C2B}
-.scene{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;background:#101C2B;color:#F3EBDD}.scene:not(:first-of-type){opacity:0}
+.scene{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;background:#101C2B;color:#F3EBDD;opacity:0;visibility:hidden;isolation:isolate}
 .scene-grid{position:absolute;inset:0;opacity:.16;background-image:linear-gradient(rgba(143,168,184,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(143,168,184,.18) 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(90deg,black,transparent 95%)}
 .scene-glow{position:absolute;width:980px;height:980px;right:-240px;top:-340px;border-radius:50%;background:radial-gradient(circle,rgba(201,164,92,.16),rgba(201,164,92,0) 68%)}
 .scene-kicker{position:absolute;left:118px;top:94px;font:700 22px "IBM Plex Mono",monospace;letter-spacing:.22em;color:#C9A45C}
@@ -288,7 +294,7 @@ body{font-family:"Noto Serif Devanagari","Noto Sans Devanagari",serif}
 .scene-sub{margin-top:26px;font-size:36px;line-height:1.5;color:#B8C7CE;max-width:760px}
 .scene-visual{position:absolute;right:90px;top:155px;width:900px;height:700px;display:flex;align-items:center;justify-content:center}
 .scene-footer{position:absolute;left:118px;right:118px;bottom:62px;display:flex;justify-content:space-between;border-top:1px solid rgba(201,164,92,.5);padding-top:18px;font:600 18px "IBM Plex Mono",monospace;letter-spacing:.2em;color:#8FA8B8}
-.spoken-caption{position:absolute;z-index:1000;left:180px;right:180px;bottom:132px;text-align:center;font-size:44px;font-weight:800;color:#FFF8E9;text-shadow:0 4px 22px #000,0 0 2px #000;background:rgba(16,28,43,.82);border:1px solid rgba(201,164,92,.72);border-radius:18px;padding:18px 28px;opacity:0}
+.spoken-caption{position:absolute;z-index:1000;left:180px;right:180px;bottom:112px;max-height:142px;overflow:hidden;text-align:center;font-size:40px;font-weight:800;line-height:1.38;color:#FFF8E9;text-shadow:0 3px 18px #000;background:linear-gradient(180deg,rgba(16,28,43,.76),rgba(16,28,43,.96));border:1px solid rgba(201,164,92,.62);border-radius:14px;padding:16px 30px;opacity:0;visibility:hidden}
 .scene-opening .scene-copy{top:300px;width:820px}.scene-opening .scene-title{font-size:112px}.scene-opening .scene-visual{right:70px;top:180px}
 .hero-emblem{position:relative;width:560px;height:560px;display:grid;place-items:center}
 .orbit{position:absolute;border:2px solid rgba(201,164,92,.55);border-radius:50%;inset:20px}
