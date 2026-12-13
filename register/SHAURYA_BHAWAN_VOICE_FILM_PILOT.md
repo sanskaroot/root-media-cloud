@@ -711,3 +711,13 @@ Implemented on `feat/shaurya-manifest-assembly-gate-20261213`:
 - Feature branch only; no main merge, no public publishing, no paid services, no credentials, no destructive actions, and no Blocks 02–27.
 - Preserve existing 854x480/24fps Block 01 baseline and artifacts; this 360p experiment is a separate benchmark candidate, not a silent change to production settings.
 - **STATUS: REGISTERED / IMPLEMENTATION PENDING / NO 360p OUTPUT YET.**
+
+
+### 360p A/B benchmark implementation — 2026-12-13
+- **IMPLEMENTED:** `production/shaurya-blender/block01.py` now supports a 640x360, 24fps, 240-frame / 10-second test and two explicit modes: A renders the full Blender camera animation; B renders one Blender still at frame 120 for later FFmpeg motion. Still mode switches Blender's media type to IMAGE before PNG output.
+- **IMPLEMENTED:** `.github/workflows/shaurya-360p-method-comparison.yml` installs only free Blender/FFmpeg/Noto font dependencies, measures A full-render time, measures B still-render and FFmpeg zoom/pan time separately, checks both MP4s for 640x360, 24fps, 240 frames, 10 seconds, H.264/yuv420p, and uploads videos, contact sheets, elapsed times and SHA evidence for seven days.
+- **INTEGRATED:** B camera movement uses FFmpeg `zoompan`; no Godot/Unreal/Houdini added. Existing 854x480/24fps Block 01 production configuration has been replaced in the script by this isolated 360p comparison candidate; the experiment must not be treated as final production quality.
+- **Git commits:** register-first `c3e8ad7dc88d29d44d9ec402366a9086bc3f0102`; A/B script `ab26ee2f70d426d2bd11f72513409dd1814624ab`; still output mode `732e863cd7677835a1de7e70ca39db2de923ff90`; comparison workflow `f743ef87e18900fbfeaf65d98e58ec92b52d0c22`; one-time benchmark marker `1beef58e06567830d3c713153d4ca60c0a31398a`.
+- **TEST EVIDENCE:** GitHub Actions run `49099988125` queued after the marker push: https://github.com/sanskaroot/root-media-cloud/actions/runs/49099988125. No measured render time, QC pass, or visual acceptance is claimed while queued.
+- **SECURITY / EXECUTION BOUNDARY:** feature branch only; no paid services, new credentials, main merge, publishing, destructive cleanup, or Blocks 02–27. The workflow is one sequential A/B job, not parallel fan-out.
+- **STATUS: IMPLEMENTED / RUNTIME QUEUED / VIDEO AND QC PENDING / CREATIVE ACCEPTANCE PENDING.**
