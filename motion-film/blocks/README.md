@@ -21,8 +21,8 @@ Shot plan authored and committed. The first modular production attempt (run 4907
 - `assemble_blocks.py` probes every silent block, verifies dimensions/fps/no embedded audio, normalizes streams, computes each xfade offset from measured cumulative durations, and muxes the processed narration once at the end.
 - Timing contract: each of the first 26 block files includes a 0.6s outgoing handle; the final block has no extra handle. The 26 xfade overlaps therefore cancel the 26 added handles, preserving the full narration runtime without cutting or crossfading speech.
 - Every block produces a probe/QC record and SHA-256. Final evidence includes contact sheet, start/mid/end review frames per block, black/freeze logs, loudness/true-peak measurement, final probe and final SHA-256. Freeze detections are review candidates, not automatic failure.
-- New workflow: `.github/workflows/shaurya-bhawan-modular-film.yml`, manual-only; it is separate from the legacy Whisper/caption workflow.
-- **Implementation status:** code and workflow committed; runtime build/render/QC not yet executed. No modular run has been dispatched. Human visual/audio acceptance remains pending.
+- New workflow: `.github/workflows/shaurya-bhawan-modular-film.yml`; it is separate from the legacy Whisper/caption workflow and has a one-time path-scoped launch bridge plus manual dispatch.
+- **Implementation status:** initial modular run `49073524949` failed at HyperFrames project discovery; the missing project entrypoint and CLI invocation are corrected on the remediation branch. Smoke render and subsequent production runtime checks remain pending. Human visual/audio acceptance remains pending.
 
 
 ## HyperFrames project bootstrap remediation — 2026-12-13
