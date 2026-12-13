@@ -967,3 +967,12 @@ Block 01 only. No narration/audio mux, no Blocks 02–27, no main merge, public 
 
 ### Status
 REGISTERED FIRST — modern polish revision authorized; implementation and fresh render pending.
+
+
+### Modern polish implementation snapshot — 2026-12-13
+- IMPLEMENTED on the existing feature branch: upgraded the Block 01 composition builder with brighter emerald/ivory/gold/saffron art direction, richer conceptual architecture/army/battle/map/defence scenes, larger Devanagari word treatment, multi-colour word highlights, and GSAP eased slow-entry / crisp-fast exit motion.
+- INTEGRATED: pinned Three.js `0.180.0` in `motion-film/package.json`; the composition loads the local Three.js bundle and creates a visible orbital 3D ring/particle accent animated on the GSAP timeline. Workflow copies and verifies the local bundle before render.
+- IMPLEMENTATION COMMITS: package `4cbd0805ed17bb871aee2bae681d3777caa89222`; composition builder `e0762feb0b15ab1d1afa905863d096036dd1be87`; workflow integration `89cce0dfcb770a83a798084a6875e98e1b1c0229`; Three.js canvas sizing / production trigger `7d60b316fb4241065da80b682aef3effeec677e1`.
+- TEST EVIDENCE: Actions run `49107862366` (run 29) started on the feature branch. At this register update, checkout/setup-node passed; dependency + font installation was in progress; composition build, render, QC and artifact upload were pending.
+- NOT YET VERIFIED: successful Three.js WebGL execution in the hosted browser, Devanagari appearance, final motion quality, MP4 output, contact sheet, FFprobe checks and output SHA. No creative PASS is claimed until the artifact is downloaded and inspected.
+- STATUS: IMPLEMENTATION COMMITTED / HOSTED RENDER IN PROGRESS / HUMAN CREATIVE REVIEW PENDING / BLOCK 01 ONLY.
