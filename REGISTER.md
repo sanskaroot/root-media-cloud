@@ -2921,3 +2921,11 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - REMEDIATION PLAN (registered before implementation): inspect the installed HyperFrames CLI contract; add a deterministic project entrypoint/bootstrap under `motion-film/index.html` (or invoke the documented CLI from the correct composition project root) without replacing the 27 authored block documents; ensure render command resolves each composition and GSAP dependency/font paths from the project root; add a preflight that asserts the entrypoint and all 27 composition paths exist; run static Python/YAML checks and a minimal single-composition render smoke test before another full production run. Keep 27-block plan, no subtitles, continuous narration and free-first policy unchanged.
 - Do not dispatch another full render until this remediation is committed, smoke-tested and registered. The failed run did not prove Blender, HyperFrames rendering, FFmpeg assembly, or final QC.
 - Status: **PARTIAL / BLOCKED at HyperFrames project discovery**. Audio source and processed narration preparation verified; film not rendered.
+
+
+## HyperFrames bootstrap remediation implemented — 2026-12-13
+- Feature branch: `fix/shaurya-hyperframes-entrypoint-smoke-20261213`.
+- Renderer now generates `motion-film/index.html` from authored block 01 after building all 27 block compositions. Individual block HTML remains separate.
+- Workflow order corrected: build/validate 27 compositions first, then HyperFrames project discovery, composition listing, HTML lint and one-block render smoke test. Full Blender/render/assembly steps are downstream of the smoke gate.
+- Per-block CLI changed to documented `npx hyperframes render -c <composition> --output <file> --fps 30 --quality high`; unsupported/unverified `--composition` and `--workers` arguments removed.
+- Evidence so far is code-level only. Runtime smoke render, full 27-block render, Blender benchmark, assembly and final QC remain pending CI execution.
