@@ -1,5 +1,11 @@
 name: Shaurya Bhawan — Block 01 word-locked render
 on:
+  push:
+    branches: [feat/shaurya-blender-block01-20261213]
+    paths:
+      - '.github/workflows/shaurya-block01-word-locked.yml'
+      - 'production/shaurya-blender/build_block01.py'
+      - 'production/shaurya-blender/block01-word-map.json'
   workflow_dispatch:
     inputs:
       confirm_block01_only:
@@ -14,7 +20,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   render-block01:
-    if: ${{ inputs.confirm_block01_only == 'BLOCK-01-ONLY' }}
+    if: ${{ github.event_name == 'push' || inputs.confirm_block01_only == 'BLOCK-01-ONLY' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -28,12 +34,14 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra python3-pil
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra python3-pil woff2
           fc-cache -f
           mkdir -p output motion-film/capture/assets/fonts
           FONT="$(fc-match -f '%{file}' 'Noto Sans Devanagari:style=Regular')"
           test -s "$FONT"
           cp "$FONT" motion-film/capture/assets/fonts/noto-sans-devanagari.ttf
+          woff2_compress motion-film/capture/assets/fonts/noto-sans-devanagari.ttf
+          test -s motion-film/capture/assets/fonts/noto-sans-devanagari.woff2
           cd motion-film
           npm install --no-audit --no-fund
           npx hyperframes telemetry disable
@@ -50,7 +58,7 @@ jobs:
           assert len(m["words"])==15
           assert all(w["id"] in h for w in m["words"])
           assert 'data-duration="10"' in h and 'data-width="1280"' in h and 'data-height="720"' in h and 'data-fps="30"' in h
-          assert "audio" not in h.lower() or "audio" in h.lower()
+          assert "<audio" not in h.lower()
           print("PASS: 15 word tokens, five scenes, 10s/1280x720/30fps metadata")
           PY
       - name: Render silent HyperFrames composition and encode final 720p master
