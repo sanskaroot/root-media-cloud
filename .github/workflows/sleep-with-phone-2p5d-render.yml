@@ -113,8 +113,8 @@ jobs:
             atempo=ad/vd
             if atempo>1.12: raise SystemExit(f'audio speed-up {atempo:.4f} exceeds 12% safe limit; do not force match')
           elif ad<vd:
-            vtempo=vd/ad
-            if vtempo>1.12: raise SystemExit(f'video retime {vtempo:.4f} exceeds 12% safe limit; do not force match')
+            vtempo=ad/vd
+            if vtempo<0.88: raise SystemExit(f'video speed-up {1/vtempo:.4f} exceeds 12% safe limit; do not force match')
             target=ad
           vf=f"setpts=PTS*{vtempo:.8f},eq=contrast=1.025:saturation=1.04,unsharp=5:5:0.25:5:5:0.0,fps=30,fade=t=in:st=0:d=0.35,fade=t=out:st={max(0,target-0.35):.3f}:d=0.35,format=yuv420p"
           af=f"atempo={atempo:.8f},loudnorm=I=-16:TP=-1.5:LRA=11,afade=t=in:st=0:d=0.20,afade=t=out:st={max(0,target-0.35):.3f}:d=0.35"
@@ -146,7 +146,13 @@ jobs:
           print(json.dumps({'duration':dur,'checks':checks},indent=2))
           if not all(checks.values()):sys.exit('Final QC failed')
           PY
-          for t in 3 15 30 45 60 75 83; do ffmpeg -y -v error -ss "$t" -i renders/sleep-with-phone-final.mp4 -frames:v 1 "evidence/frame-$t.png"; done
+          python3 - <<'PY'
+          import json,subprocess
+          d=float(json.load(open('evidence/final-ffprobe.json'))['format']['duration'])
+          for t in [3,15,30,45,60,75,83]:
+            if t<d-0.25:
+              subprocess.run(['ffmpeg','-y','-v','error','-ss',str(t),'-i','renders/sleep-with-phone-final.mp4','-frames:v','1',f'evidence/frame-{t}.png'],check=True)
+          PY
           sha256sum renders/sleep-with-phone-final.mp4 | tee evidence/sha256.txt
       - uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
         with:
