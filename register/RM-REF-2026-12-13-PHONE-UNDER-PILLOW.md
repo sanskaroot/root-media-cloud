@@ -265,3 +265,11 @@ Register this feedback first → implement visual correction and genuine Three.j
 - Runs triggered automatically: `49120195150` (pre-path-fix version) and `49120210403` (path-corrected version, pending at registration time). Inspect the latest run before claiming render success.
 - Implementation intentionally does not force Blender/Three.js into every shot; GSAP + HyperFrames + 2.5D image treatment is the speed-first core. Three.js/Blender remain optional for only those hero shots where value is clear.
 - Status: 2.5D composition + workflow IMPLEMENTED; render result pending. Final visual QC is separate from technical QC.
+
+
+## First 2.5D lint failure and correction — 2026-12-13
+- Run `49120210403` failed at HyperFrames lint before rendering. Root causes from job logs: timeline registered as `root` while composition id was `sleep-phone-2p5d`; Noto Sans Devanagari lacked an explicit Google Fonts import. No render artifact was produced.
+- Corrected composition in commit `42114706d52a07aac369d57312c43cc819d09382`: timeline registration now matches composition ID and explicit Google Fonts import added.
+- Corrected HyperFrames info invocation to run from composition directory in workflow commit `4a848018498f2164c45f66f85f43afa92debf06f`.
+- New automatic run observed: `49120484878` (pending at register update). Prior run `49120397615` was still in progress during polling; inspect latest runs to avoid stale-run confusion.
+- Current state remains PARTIAL/BLOCKED pending lint + render. Do not claim completion until MP4 artifact and QC are verified.
