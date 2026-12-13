@@ -78,3 +78,12 @@ Use the already-registered Sanskaroot Motion Engine constitution in register/SHA
 - No source frames, presenter, original voice, music, or protected graphics were copied. No TTS or narration; first render is silent as requested.
 - Code commits: scene plan 57495dda1c5e960b71dcf2e8d4d4a9d5e9bbec99; validator 52a9b5cd152dd985dab91327ad4bc754a2c5b09b; composition 5f1498c86f6ce8b3ae684847b4604f9fbd6fcea8.
 - Runtime workflow and render/QC are the next gate; no MP4 or GREEN status is claimed yet.
+
+
+## Render gate failure + corrective plan — 2026-12-13 (registered before next implementation)
+- Run #49114513291 / head `aea824bd9d9684453cdae02bb35b6fc09506e388`: scene-plan validator PASS (24 scenes, 85.89s, 720x1280, 30fps, silent); FFmpeg and Noto Sans Devanagari install PASS; GSAP 3.14.2 and HyperFrames 0.10.18 install PASS.
+- Failure: `hyperframes lint phone-safety/index.html --json` exited 1. The workflow redirected stdout to `output/hyperframes-lint.json`, so the job log does not expose the CLI diagnostic; render/QC/artifact steps were skipped. No MP4 exists from this run.
+- Corrective implementation must first capture both stdout and stderr without discarding diagnostics, record CLI help/version, verify supported lint/render command syntax against the pinned 0.10.18 CLI, and test a one-frame/short-duration composition before attempting the full 85.89s output.
+- Do not treat an HTML/GSAP animation page as a valid HyperFrames composition until the pinned CLI confirms it. If HyperFrames does not support this page format, use the already-registered engine's supported renderer path (browser capture/FFmpeg assembly) rather than guessing CLI syntax or claiming HyperFrames integration.
+- Acceptance: a short render must produce a playable MP4 with visibly changing frames and readable Hindi before full render; full render must then pass duration/profile/black-frame/freeze review and SHA-256. Visual comparison must target reference-level scene density, clarity, timing, contrast and transitions; no claim of exact clone or rights-infringing source-frame reuse.
+- Status: BLOCKED at renderer/lint integration. No review MP4, no QC, no SHA-256. User requires benchmark-level visual quality; technical success alone is not creative acceptance.
