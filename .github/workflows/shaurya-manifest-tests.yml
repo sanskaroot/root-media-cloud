@@ -1,0 +1,44 @@
+name: Shaurya manifest and assembly contract tests
+
+on:
+  pull_request:
+    paths:
+      - 'production/shaura/**'
+      - 'motion-film/blocks/approval_manifest.py'
+      - 'motion-film/blocks/assemble_approved.py'
+      - 'motion-film/blocks/tests/**'
+      - '.github/workflows/approve-shaurya-block.yml'
+      - '.github/workflows/assemble-shaurya-approved-master.yml'
+      - '.github/workflows/shaurya-manifest-tests.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'production/shaura/**'
+      - 'motion-film/blocks/approval_manifest.py'
+      - 'motion-film/blocks/assemble_approved.py'
+      - 'motion-film/blocks/tests/**'
+
+permissions:
+  contents: read
+
+jobs:
+  manifest-contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Validate Python syntax and state transitions
+        run: |
+          set -euo pipefail
+          python3 -m py_compile motion-film/blocks/approval_manifest.py motion-film/blocks/assemble_approved.py
+          python3 -m unittest discover -s motion-film/blocks/tests -v
+          python3 motion-film/blocks/approval_manifest.py validate-all && exit 1 || test "$?" -ne 0
+      - name: Validate initial manifest shape
+        run: |
+          python3 - <<'PY'
+          import json
+          m=json.load(open("production/shaura/manifest.json",encoding="utf-8"))
+          assert len(m["blocks"]) == 27
+          assert [b["block"] for b in m["blocks"]] == list(range(1,28))
+          assert all(b["status"] == "PENDING" for b in m["blocks"])
+          print("27-row manifest contract PASS")
+          PY
