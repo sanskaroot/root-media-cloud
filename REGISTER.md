@@ -3230,3 +3230,9 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Downloaded source SHA-256 matched release digest; FFprobe: 85.786s, 720x1280, 30000/1001 fps. Exactly 24 registered-scene midpoint keyframes extracted; source probe and count checks PASS.
 - Review artifact ID `16678317323` (`sleep-with-phone-source-inspection`, 448,931 bytes, 1-day retention) contains contact sheet, timestamp manifest, ffprobe and integrity report.
 - This is source ingest only, not a 3D render. Visual review and one-shot Blender + Three.js + GSAP + HyperFrames proof remain pending. Details: `register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md`.
+
+
+### Sleep with phone — 24-keyframe contact sheet visually inspected — 2026-12-13
+- Contact sheet from artifact `16678317323` inspected: 24 portrait source keyframes in chronological order, covering sleep/phone, doctor, RF/SAR, charging/heat, bedtime tips and closing beats.
+- Some midpoint frames repeat/near-repeat (notably 01/02 and 09/10); midpoint extraction is not precise scene-cut detection. Existing stylized artwork is not proof of actual 3D reconstruction. Next: refine boundaries, add measurable 3D geometry/depth/camera motion to selected shots, then GSAP + HyperFrames composition and QC. No final render claimed.
+- Review artifact: https://github.com/sanskaroot/root-media-cloud/actions/runs/49119623747/artifacts/16678317323 ; detailed register: `register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md`.
