@@ -2,7 +2,7 @@
   "title": "Shaurya Bhawan Block 02 phrase-to-visual map",
   "block": 2,
   "source_start_seconds": 10,
-  "duration_seconds": 10,
+  "duration_seconds": 11,
   "audio_in_block": false,
   "target": {
     "width": 1280,
@@ -11,7 +11,7 @@
     "format": "silent H.264 MP4"
   },
   "transcript_source": "Whisper Hindi-base transcript artifact 16653539057 from Actions run 49061123223",
-  "editorial_note": "Romanized ASR is noisy. Hindi phrase normalization is provisional and must be checked against immutable narration before final master. Original narration remains untouched.",
+  "editorial_note": "Romanized ASR is noisy. Hindi phrase normalization is provisional and must be checked against immutable narration before final master. Original narration remains untouched. This block ends at 21.000s to preserve the complete spoken question.",
   "phrases": [
     {
       "id": "P02-A",
@@ -26,9 +26,9 @@
     {
       "id": "P02-B",
       "start_seconds": 15.45,
-      "end_seconds": 20,
+      "end_seconds": 21,
       "source_start_seconds": 15.45,
-      "source_end_seconds": 20,
+      "source_end_seconds": 21,
       "text": "अगर अलग-अलग जगहों पर बँटा हो, तो उनके बीच तालमेल बनाने में कितनी मुश्किल होती होगी?",
       "visual": "Several separate office buildings drift apart; fine amber links attempt to connect them, becoming visibly complex.",
       "palette": "cool slate and blue-grey architecture, soft daylight, amber route highlights"
@@ -38,28 +38,28 @@
     {
       "id": "B02-A",
       "in": 0,
-      "out": 3.2,
+      "out": 3.5,
       "subject": "national-security decision network",
       "style": "deep teal/emerald field with restrained gold signals, elegant data nodes, non-sensitive abstract visualization"
     },
     {
       "id": "B02-B",
-      "in": 3.2,
-      "out": 6.4,
-      "subject": "administrative officers and separate office locations",
-      "style": "warm daylight ivory/wood/olive office illustration; non-identifiable generic personnel; no classified screens"
+      "in": 3.5,
+      "out": 7,
+      "subject": "administrative coordination as a conceptual scene",
+      "style": "warm daylight ivory/wood/stone with subtle olive; no identifiable real personnel or classified-looking screens"
     },
     {
       "id": "B02-C",
-      "in": 6.4,
-      "out": 10,
+      "in": 7,
+      "out": 11,
       "subject": "coordination challenge across dispersed offices",
       "style": "cool slate separate buildings with amber routes that grow intricate"
     }
   ],
   "execution_contract": {
-    "duration_seconds": 10,
-    "frames": 300,
+    "duration_seconds": 11,
+    "frames": 330,
     "fps": 30,
     "width": 1280,
     "height": 720,
