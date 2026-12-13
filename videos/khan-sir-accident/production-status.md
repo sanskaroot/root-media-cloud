@@ -205,3 +205,11 @@
 - Narration evidence from successful QA run 49154260855: SHA-256 15e992496b00ae15d76e9d24d0dbf70f67aabe4095e57678f6857def4584deda; AAC, 48,000 Hz, stereo; duration 91.946667 seconds; size 2,225,024 bytes.
 - IMPORTANT TIMING BLOCKER FOUND: current composition duration is 63.033 seconds, while narration is 91.946667 seconds. Do not render this mismatch. Next register the timing-conform plan, then update all 19 shot windows, timeline cues and composition duration to the verified narration length. Scene boundaries will remain approximate until audio is auditioned; do not claim word-level sync.
 - Latest HTML change is committed, but its own post-change QA run has not yet been confirmed. No MP4 render or final visual QC exists.
+
+
+## NARRATION TIMELINE CONFORM — IMPLEMENTED
+- Composition duration changed from 63.033s to the verified narration duration 91.946667s.
+- All 19 shot data-start/data-duration windows and corresponding GSAP absolute timeline cues were scaled consistently (factor 1.45870682); final shot ends at 91.947s. Commit: 8415ed78f5feedbf0fb54378da5a766dff6178e6.
+- This is duration conformance only, not word-level or sentence-level audio sync. Exact internal cut points remain provisional until narration is auditioned against the script.
+- Post-change CI run: 49154720798, currently IN_PROGRESS. Wait for Doctor/Lint/Validate/Visual Inspect before calling this pass verified.
+- No render has been run. Do not report final video complete.
