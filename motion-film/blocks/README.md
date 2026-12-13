@@ -39,3 +39,19 @@ Shot plan authored and committed. The first modular production attempt (run 4907
 - The workflow installs the free Ubuntu `woff2` utility, converts the discovered Noto TTF to WOFF2, verifies the file exists and records both font hashes before HyperFrames lint/smoke.
 - The prior run proved 27 composition generation and project discovery, but lint failed because an OS-installed font is not automatically available to cloud rendering. This fix packages the font rather than relying on runner-local font fallback.
 - Runtime acceptance remains pending until HyperFrames lint and block-01 smoke render actually pass.
+
+
+## Serial per-block production gate — 2026-12-13
+
+The production workflow now follows a single-block cycle, not a 27-block batch:
+
+1. Dispatch with mode `block` and exactly one `block_number` (1–27).
+2. Generate only that block's HTML composition, validate its SVG/font/geometry contract, and render only that block as a silent MP4. Other block compositions and MP4s are not generated in that run.
+3. Run per-block FFprobe checks (1920x1080, 30fps, planned duration, no embedded audio), extract start/middle/end review frames, screen for non-blank content and visible change, create a review strip, and record QC JSON plus SHA-256.
+4. Upload a uniquely named per-block artifact with 90-day retention. A failed technical/automated screen fails that block's run; fix and rerun that block before moving on.
+5. The automated visual screen is only a filter, **not creative approval**. Review the uploaded block frames/clip before dispatching the next block. Keep the 27 approved artifacts individually available for the later master assembly.
+6. The former batch-render/full mode is removed from the workflow. Do not assemble the master until all 27 block artifacts have passed individual review. Final assembly will be a separate gated FFmpeg stage with duration-derived xfade offsets and one continuous narration mux.
+
+For each run, the selected block's 3D candidates (03, 04, 17, 26) receive a free headless Blender benchmark first; only a passing benchmark permits Blender for that selected shot. Other shots use HyperFrames + GSAP. Blender failure falls back to HyperFrames and is explicitly recorded.
+
+Current limitation: the GitHub artifact is the saved per-run block package; the current connector does not automatically merge prior-run artifacts into a persistent 27-row approval manifest. That cross-run collection/assembly gate must be implemented before final FFmpeg assembly. Human review status must never be inferred from an automated QC JSON.
