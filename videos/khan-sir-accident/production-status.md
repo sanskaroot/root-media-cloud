@@ -145,3 +145,10 @@
 - HyperFrames contract confirms narration belongs in a separate `<audio>` clip with `data-start`, `data-track-index`, `src`, and `data-volume`; audio duration defaults to media duration.
 - Integration target: add narration as a dedicated root track starting at 0, source path `assets/khansiracc.m4a`; CI will download the public Release asset into that path before QA/render so no large binary needs to be committed into Git.
 - After CI ffprobe confirms duration, adjust root composition duration to the recording (or preserve full audio duration) and create timed Hindi captions from this recording only.
+
+
+## MOTION QA GREEN — 2026-12-14
+- Run `49153478612` completed SUCCESS on composition commit `5f7e25a4ea511bafbdffda202be40438ed070923`.
+- Environment Doctor: PASS; HyperFrames Lint: PASS; Validate: PASS; Visual Inspect: PASS.
+- The vignette z-index repair resolved all reported text-occlusion errors. This is a QA gate result only; no MP4 render or frame-by-frame visual review is implied.
+- Narration track was subsequently added in commit `4264078248c25823360f3d95767806e7e62ea163`; cloud download/probe job is still running against the release asset. Confirm narration probe before transcribing or rendering.
