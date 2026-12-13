@@ -1,6 +1,11 @@
 name: Khan Sir Draft Render
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/khan-sir-draft-render.yml"
   workflow_dispatch:
 
 permissions:
