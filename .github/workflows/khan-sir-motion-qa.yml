@@ -27,6 +27,13 @@ jobs:
           ffmpeg -version | head -n 1
           node --version
           npm --version
+      - name: Fetch and verify narration from GitHub Release
+        working-directory: videos/khan-sir-accident
+        run: |
+          mkdir -p assets
+          curl --fail --location --retry 3 --output assets/khansiracc.m4a "https://github.com/sanskaroot/root-media-cloud/releases/download/Khansir/khansiracc.m4a"
+          sha256sum assets/khansiracc.m4a
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,sample_rate,channels -of json assets/khansiracc.m4a | tee narration-probe.json
       - name: HyperFrames environment doctor
         working-directory: videos/khan-sir-accident
         run: npx --yes hyperframes doctor
