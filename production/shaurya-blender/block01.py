@@ -58,6 +58,24 @@ def area(name,loc,power,color,size,target):
  bpy.ops.object.light_add(type='AREA',location=loc); l=bpy.context.object; l.name=name; l.data.energy=power; l.data.color=color; l.data.shape='DISK'; l.data.size=size; aim(l,target)
 area("Warm dawn key",(-28,-25,38),5200,(1,0.73,0.43),24,(0,5,8)); area("Cool sky fill",(22,-4,28),3000,(0.47,0.65,0.72),22,(0,6,12)); area("Gold rim",(0,30,32),4200,(1,0.56,0.22),18,(0,8,12))
 world=bpy.context.scene.world or bpy.data.worlds.new("Dawn atmosphere"); bpy.context.scene.world=world; world.use_nodes=True; world.node_tree.nodes["Background"].inputs[0].default_value=(0.012,0.025,0.022,1); world.node_tree.nodes["Background"].inputs[1].default_value=0.35
-scene=bpy.context.scene; scene.render.engine='BLENDER_EEVEE_NEXT'; scene.eevee.taa_render_samples=48; scene.render.resolution_x=1280; scene.render.resolution_y=720; scene.render.resolution_percentage=100; scene.render.fps=30; scene.frame_start=1; scene.frame_end=300
+scene=bpy.context.scene
+engine_items=scene.render.bl_rna.properties['engine'].enum_items
+available_engines={item.identifier for item in engine_items}
+print('BLENDER_VERSION:', bpy.app.version_string)
+print('AVAILABLE_RENDER_ENGINES:', sorted(available_engines))
+if 'BLENDER_EEVEE_NEXT' in available_engines:
+ scene.render.engine='BLENDER_EEVEE_NEXT'
+elif 'BLENDER_EEVEE' in available_engines:
+ scene.render.engine='BLENDER_EEVEE'
+else:
+ raise RuntimeError('No supported Eevee render engine is available; refusing an unapproved renderer fallback')
+print('SELECTED_RENDER_ENGINE:', scene.render.engine)
+eevee_settings=getattr(scene,'eevee',None)
+if eevee_settings is not None and hasattr(eevee_settings,'taa_render_samples'):
+ eevee_settings.taa_render_samples=48
+ print('EEVEE_RENDER_SAMPLES: 48')
+else:
+ print('EEVEE_RENDER_SAMPLES: renderer default (sample property unavailable in this Blender build)')
+scene.render.resolution_x=1280; scene.render.resolution_y=720; scene.render.resolution_percentage=100; scene.render.fps=30; scene.frame_start=1; scene.frame_end=300
 scene.render.image_settings.file_format='FFMPEG'; scene.render.ffmpeg.format='MPEG4'; scene.render.ffmpeg.codec='H264'; scene.render.ffmpeg.constant_rate_factor='HIGH'; scene.render.ffmpeg.ffmpeg_preset='GOOD'; scene.render.filepath=os.path.abspath(OUT); scene.view_settings.view_transform='AgX'; scene.view_settings.look='AgX - Medium High Contrast'; scene.camera.data.dof.use_dof=True; scene.camera.data.dof.aperture_fstop=8
 bpy.ops.object.empty_add(type='PLAIN_AXES',location=(0,6,12)); focus=bpy.context.object; scene.camera.data.dof.focus_object=focus; scene.frame_set(1); bpy.ops.render.render(animation=True)
