@@ -721,3 +721,53 @@ Implemented on `feat/shaurya-manifest-assembly-gate-20261213`:
 - **TEST EVIDENCE:** GitHub Actions run `49099988125` queued after the marker push: https://github.com/sanskaroot/root-media-cloud/actions/runs/49099988125. No measured render time, QC pass, or visual acceptance is claimed while queued.
 - **SECURITY / EXECUTION BOUNDARY:** feature branch only; no paid services, new credentials, main merge, publishing, destructive cleanup, or Blocks 02–27. The workflow is one sequential A/B job, not parallel fan-out.
 - **STATUS: IMPLEMENTED / RUNTIME QUEUED / VIDEO AND QC PENDING / CREATIVE ACCEPTANCE PENDING.**
+
+
+
+## Sanskaroot Motion Engine — HyperFrames + GSAP + Three.js blueprint — REGISTERED FIRST — 2026-12-13
+
+### Product direction
+Build a reusable, modular **Sanskaroot Motion Engine** inside Root Media Cloud. HyperFrames is the composition/timeline and frame-render orchestration layer; GSAP is the deterministic motion/tween timeline; Three.js is an optional real-time 3D scene layer; HTML/CSS/SVG/canvas/Lottie provide typography and 2D graphics; Blender remains the authoring/render tool for high-quality 3D assets, character animation and selected hero shots; FFmpeg remains the final assembly, camera-motion/encoding, audio and QC layer. This is an engine blueprint, not a claim that all modules are already implemented.
+
+### Planned capability modules
+1. **Kinetic Hindi typography:** Devanagari title reveals, word/character animation, subtitles, counters, callouts, animated labels and logo stings. Use locally bundled, verified Noto fonts and safe-area rules.
+2. **2.5D scene compositor:** layered foreground/midground/background artwork, depth-based parallax, independent layer drift, camera push/pull, pan, tilt, atmospheric fog overlays and depth-aware transitions. Use stills or Blender-rendered layers where appropriate.
+3. **Three.js 3D module:** optional browser-rendered 3D scenes and imported glTF/GLB models; camera paths, lights, materials, simple object transforms, product/architecture turntables and 3D-to-2D compositing. Prefer optimized low-poly/LOD assets and compressed textures; use Blender to author or optimize models when needed. Three.js is an enhancement module, not a replacement for Blender.
+4. **Particles and atmosphere:** controlled dust, sparks, floating motes, rain/snow, smoke/fog overlays and light rays. Keep particle count, overdraw and transparency bounded for CPU-only hosted runners.
+5. **Transitions and compositing:** GSAP-driven wipes, masks, zooms, blur/fade, match cuts, light flashes, SVG/canvas effects and optional WebGL shaders. Every effect must be seekable by exact frame time.
+6. **Data/story graphics:** maps, route lines, location pins, timelines, diagrams, charts, counters, infographic callouts and speech-synchronized emphasis.
+7. **Audio-aware timing:** align scene beats, subtitle groups and impact accents to narration timestamps; FFmpeg owns final continuous audio mux and loudness/sync QC.
+8. **Reusable preset library:** parameterized presets for cinematic-title, golden-reveal, forest-parallax, mist-drift, particle-burst, camera-push, dramatic-impact, soft-transition, subtitle-reveal, logo-animation, map-journey, 3d-model-reveal, infographic-counter, lens/light accents and end-card. Presets must expose editable parameters (duration, easing, colors, position, scale, asset refs and intensity), not duplicate hard-coded scene code.
+
+### Runtime architecture and deterministic-render rules
+- A scene is a declarative composition with explicit duration, frame rate, layers/assets, z-order, safe areas, camera path, motion preset IDs, narration/caption cues and in/out transitions.
+- GSAP timelines must be driven by composition time and support deterministic seeking; do not rely on wall-clock timers, random unseeded motion, autoplay drift or network-loaded assets during render.
+- Any randomness must use a fixed seed. Fonts, images, models, textures, audio and JS dependencies must be locally available and hashable before render.
+- Three.js scenes must expose deterministic time updates and fixed camera/renderer settings. Capture representative frame snapshots and verify that frame N is reproducible.
+- Prefer static Blender hero renders or layered passes when browser 3D is too costly; use Three.js only where interactive camera/object motion adds clear value.
+- HyperFrames is not a full 3D DCC or character-animation suite. Complex character acting, rigging, cloth/hair/physics and photoreal hero shots remain Blender territory.
+- Do not assume HyperFrames/Three.js will automatically render faster: browser frame capture, WebGL, large textures, complex shaders and particles can become CPU/memory bottlenecks. Benchmark each module on the actual free GitHub runner before adopting it broadly.
+- Avoid adding every library at once. Keep Three.js, Lottie, shader effects and other adapters optional and add only after an isolated passing test.
+
+### Motion quality and performance gates
+- Build and validate one module/preset at a time; capture contact sheets and short MP4s for human review.
+- Benchmark at the intended output profile and record wall-clock render time, FPS/frame count, peak memory where available, output size, frame determinism, and FFprobe codec/pixel-format/dimensions/FPS/duration.
+- Check Hindi glyph shaping, font embedding/loading, text clipping/overlap, subtitle safe zones, contrast, visual hierarchy, black/frozen frames, A/V sync and transition boundaries.
+- Set explicit performance budgets for texture dimensions, particle counts, layer count and per-scene render duration after measuring the hosted runner; do not invent a speed target before evidence.
+- Final production resolution/FPS remain governed by the currently approved project/block brief. The 640x360 A/B experiment is only a method/speed test and does not authorize a production-resolution change.
+- Technical QC is necessary but never replaces human visual review and explicit creative approval.
+
+### Phased implementation plan (not yet authorized by this registration alone)
+- Phase 0 — inspect current HyperFrames/GSAP package and composition API; document the exact supported integrations and pinned versions.
+- Phase 1 — deterministic GSAP timeline + Hindi typography presets; produce isolated test artifact.
+- Phase 2 — 2.5D parallax compositor with layered stills, camera paths and atmospheric overlays.
+- Phase 3 — optional Three.js GLB/glTF import, camera/light/object motion and optimized render benchmark.
+- Phase 4 — particles, masks, shaders and advanced transitions, each behind performance and determinism tests.
+- Phase 5 — reusable preset registry, scene JSON schema, asset manifest/hash checks and a simple scene-builder interface for Claude Code/automation.
+- Phase 6 — integrate only approved modules into the Shaurya Bhawan pipeline after the current Block 01/360p method comparison and applicable creative gates are resolved.
+
+### Boundaries and current status
+- Register-only authorization: this entry records the requested engine direction; it does not authorize implementation, dependency expansion, a new workflow, 10-way parallel rendering, changes to Block 01 settings, or work on Blocks 02–27.
+- Keep current free-first policy. No paid services/APIs/runners, new credentials, public publishing, main merge or destructive cleanup without separate explicit approval.
+- Keep Blender + HyperFrames/GSAP + FFmpeg as the core approved toolchain. Three.js is approved as a planned optional module for a measured prototype, not yet integrated.
+- **STATUS: BLUEPRINT REGISTERED / IMPLEMENTATION NOT STARTED / MODULE BENCHMARKS AND HUMAN CREATIVE APPROVAL PENDING.**
