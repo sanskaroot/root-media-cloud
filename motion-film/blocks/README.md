@@ -11,7 +11,7 @@ The production is planned as 27 independent visual units: 26 nominal 10-second b
 
 ## Current status
 
-Shot plan authored and committed. Modular renderer and manual-only workflow are now implemented on the feature branch; Blender benchmark, independent block renders, FFmpeg assembly and runtime QC remain pending. No modular workflow run has been dispatched.
+Shot plan authored and committed. The first modular production attempt (run 49073524949) verified audio preparation but stopped at HyperFrames project discovery because the project root lacked index.html. The entrypoint/bootstrap and documented CLI invocation have now been corrected on a remediation branch; a one-block smoke render is required before any full 27-block run.
 
 
 ## Modular implementation added — 2026-12-13
@@ -23,3 +23,11 @@ Shot plan authored and committed. Modular renderer and manual-only workflow are 
 - Every block produces a probe/QC record and SHA-256. Final evidence includes contact sheet, start/mid/end review frames per block, black/freeze logs, loudness/true-peak measurement, final probe and final SHA-256. Freeze detections are review candidates, not automatic failure.
 - New workflow: `.github/workflows/shaurya-bhawan-modular-film.yml`, manual-only; it is separate from the legacy Whisper/caption workflow.
 - **Implementation status:** code and workflow committed; runtime build/render/QC not yet executed. No modular run has been dispatched. Human visual/audio acceptance remains pending.
+
+
+## HyperFrames project bootstrap remediation — 2026-12-13
+- Renderer build now creates `motion-film/index.html` from the authored first block as the project entrypoint, while preserving all 27 standalone block compositions.
+- Workflow now generates and validates the 27 compositions before running HyperFrames project discovery.
+- Added project info/composition listing, HTML lint, and a one-block render smoke test; full production stages remain gated behind successful smoke QC.
+- Corrected per-block invocation to the documented `hyperframes render -c <composition> --output <file>` form; removed the unsupported/unverified `--composition`/worker flags.
+- Runtime acceptance remains pending until CI executes the smoke render and the resulting MP4 is probed.
