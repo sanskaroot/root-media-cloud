@@ -877,3 +877,34 @@ Build a reusable, modular **Sanskaroot Motion Engine** inside Root Media Cloud. 
 - No 10-way parallel workflows, paid services/APIs/runners, new credentials, destructive cleanup, main merge, public publishing or RME changes without separate approval.
 - Preserve source narration byte-for-byte; all processing remains on copies.
 - STATUS: STILL-FIRST PRODUCTION METHOD APPROVED / A-B BENCHMARK TECHNICAL PASS / USER REPORTS A-B VISUALLY INDISTINGUISHABLE / ROUTING BLUEPRINT REGISTERED / ENGINE MODULE IMPLEMENTATION AND FINAL CREATIVE ACCEPTANCE PENDING.
+
+
+## Block 01 — word-by-word visual prototype — REGISTERED FIRST — 2026-12-13
+
+### User authorization and exact acceptance loop
+- User has explicitly authorized implementation of Block 01 only using the still-first Sanskaroot Motion Engine, followed by delivery of a review MP4 for the user's quality check.
+- For this prototype, follow the latest explicit creative instruction: create one visual image for every spoken/script word, in word order. Do not silently substitute the earlier 2–3-images-per-10-second heuristic. First produce a word-to-image/asset manifest so the exact word count and image count are auditable.
+- For each word, Blender creates a corresponding high-quality visual image or visual asset. Where adjacent words form a single indivisible proper noun/phrase or a function word cannot sensibly be pictured alone, keep the word-level record but use a coherent visual metaphor/related image while preserving one record per word. Do not fabricate nonsensical literal imagery.
+- HyperFrames + GSAP add modern, premium, editable Hindi/English typography related to the current word: animated word reveal, hierarchy, kinetic emphasis, timing, motion and transitions. Text must be correctly spelled, readable and never collide with the main subject.
+- FFmpeg assembles the still sequence into a smooth MP4 with intentional zoom/pan/crop, transitions, pacing and final encoding. Use 720p/30fps as the target prototype profile if the free runner can meet the gate; otherwise stop and report the measured constraint rather than silently lowering quality.
+- Include a small, purposeful Three.js 3D animation element in Block 01 (for example a model/camera orbit or depth object move) only after checking that the installed runtime supports it. It must add visible value, remain deterministic and pass the same render/QC checks. If it cannot be integrated reliably on the free runner, report the blocker and do not fake a Three.js contribution.
+- Art direction: premium modern cinematic look, bright readable exposure, intentional key/fill/rim lighting, rich forest/emerald green, antique gold/yellow, saffron and warm ivory accents, strong composition, visual depth and polished typography. Avoid crushed blacks, empty generic imagery, childish/cartoonish execution and baked-in text.
+- User receives the rendered Block 01 MP4 and contact sheet/storyboard evidence for direct visual quality review. Do not proceed to Block 02 or any later block until the user explicitly approves Block 01.
+
+### Build and quality gates
+1. Register this scope before implementation (this entry).
+2. Read the exact Block 01 script/narration timing from the existing source of truth; do not invent or paraphrase words.
+3. Produce a word-level manifest with stable word IDs, original token, start/end cue where available, image brief, text treatment, selected tool route and asset path.
+4. Create Blender images and review the contact sheet for brightness, clarity, consistency, subject quality and word-to-image relevance.
+5. Build the HyperFrames/GSAP word typography/timeline; test Devanagari shaping and safe areas.
+6. Integrate one meaningful Three.js 3D motion element if technically supported; record exact module/version and measured render cost.
+7. Assemble with FFmpeg; preserve narration source unchanged and mux only a working copy if audio is part of this Block 01 source.
+8. Run FFprobe, frame-count/duration, black/freeze, A/V sync (if audio exists), audio peak/loudness (if audio exists), output SHA-256 and artifact-size checks. Inspect actual frames/video, not only workflow exit status.
+9. Record exact commit, Actions run, artifact ID, output SHA, timings, tool versions, QC and known limitations. Deliver the artifact link and ask the user to review.
+10. Human creative approval is the gate for subsequent blocks.
+
+### Boundaries
+- Scope is Block 01 prototype only; no Blocks 02–27, full-film assembly, 10-way parallel jobs, main merge, public publishing, paid services/APIs/runners, new credentials or destructive cleanup.
+- One sequential free GitHub-hosted runner by default. Do not promise a completion time until the word count, asset count and runner benchmark are known.
+- Do not report any image, Three.js animation, MP4, QC pass or artifact as complete until it exists and is verified.
+- STATUS: BLOCK 01 WORD-LEVEL PROTOTYPE AUTHORIZED / REGISTERED FIRST / IMPLEMENTATION AND QUALITY REVIEW PENDING.
