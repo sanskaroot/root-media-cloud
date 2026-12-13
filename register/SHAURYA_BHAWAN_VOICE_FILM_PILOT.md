@@ -591,3 +591,9 @@ Implemented on `feat/shaurya-manifest-assembly-gate-20261213`:
 - Added a CI timing-contract test that builds/validates block 27 and checks the full xfade arithmetic.
 - Render workflow permissions changed to contents:write for durable manifest evidence. Added a push-trigger mode resolver and set the dispatch payload to render Block 01 only.
 - CI is rerunning on the latest PR head. No render/approval/final master claimed yet.
+
+
+## Sequential 27-block production loop — 2026-12-13
+- User directed that all 27 blocks run automatically in order without repeated prompts. Each block must be rendered and saved separately, then automated QC must pass before the next block starts.
+- A failure stops the loop immediately; previously completed MP4s and QC evidence remain preserved. Each successful block is recorded in the durable manifest before continuing.
+- Automated technical QC does not replace creative review. Final master assembly remains fail-closed until all 27 blocks have explicit creative approvals.
