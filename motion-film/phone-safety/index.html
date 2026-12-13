@@ -97,7 +97,8 @@ scenes.forEach((s,i)=>{
  tl.fromTo(artEl,{scale:.84,y:32,opacity:0},{scale:1,y:0,opacity:1,duration:.72,ease:"power3.out"},s.start+.06);
  tl.fromTo(title,{y:28,opacity:0},{y:0,opacity:1,duration:.55,ease:"power2.out"},s.start+.42);
  tl.fromTo(copy.querySelectorAll(".word"),{y:16,opacity:0,scale:.94},{y:0,opacity:1,scale:1,duration:.38,stagger:.045,ease:"back.out(1.4)"},s.start+.7);
- tl.to(orbit,{rotation:110,duration:s.duration,ease:"none"},s.start);\n tl.to(artEl,{y:-16,rotation:i%2?2:-2,scale:1.055,duration:s.duration*.82,yoyo:true,repeat:1,ease:"sine.inOut"},s.start+.12);
+ tl.to(orbit,{rotation:110,duration:s.duration,ease:"none"},s.start);
+ tl.to(artEl,{y:-16,rotation:i%2?2:-2,scale:1.055,duration:s.duration*.82,yoyo:true,repeat:1,ease:"sine.inOut"},s.start+.12);
  if(i<scenes.length-1) tl.to(g,{autoAlpha:0,duration:.24,ease:"power1.inOut"},s.end-.24);
 });
 window.__timelines=window.__timelines||{};
