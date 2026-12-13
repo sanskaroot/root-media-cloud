@@ -3264,3 +3264,13 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Run 49120484878 completed SUCCESS and produced artifact 16678817026 (23,649,208 bytes; archive digest sha256:91e6823fb68e608f4305d0d89e46de29f1be40f9ad42ecadef449379432467e3; expires 2026-12-15 14:21 UTC). This proves the still-frame-based 85s render and technical workflow only. It does NOT satisfy the moving-video-segment requirement and is NOT creative acceptance.
 - Corrected status: prior still-frame render = technical pipeline evidence only; requested moving-clip edit = NOT IMPLEMENTED. Next: register/implement a clip-based workflow, render silent review, inspect actual moving video, and record technical + creative QC separately.
 - User does not need to dispatch workflows manually; commits to the feature branch auto-trigger the render workflow.
+
+
+## Moving source-video clip implementation committed — 2026-12-13
+- Replaced the still-image-only composition with a video-led HyperFrames composition: each scene now contains a real `<video>` clip; HyperFrames owns clip timing/playback; GSAP animates the wrapper/camera treatment and Hindi overlays. No still-image fallback is intended.
+- Replaced the old extraction step with FFmpeg segment cutting from the SHA-verified source MP4. The workflow cuts 24 variable-length clips using scene-plan intervals, clamps the final segment to the real 85.786s source duration, applies a restrained colour pass, normalizes to 720x1280/30fps H.264, and records per-clip duration, byte size and SHA-256 in an ephemeral manifest. The source MP4 and clips are not committed to Git.
+- Composition commit: `33547f10e2003f7c7c4f6c207a7ec5ad8c624bed`.
+- Moving-clip workflow commit: `d27a01ae1e438fea795d5f815861fd6f208be160`.
+- Automatic push runs: `49121393735` was triggered by the composition commit before the workflow update landed, so it is an outdated mixed-revision run and is not valid acceptance evidence. Correct workflow run `49121397696` uses the complete workflow commit and is queued behind the earlier run due the concurrency group.
+- At registration update time, no moving-clip render artifact/QC exists yet. Await run `49121397696`; do not claim the requested video edit is complete until its MP4 and clip manifest are verified and the output is visually inspected.
+- Status: REGISTERED + IMPLEMENTATION COMMITTED; moving-video runtime verification pending; creative acceptance pending.
