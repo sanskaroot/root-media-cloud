@@ -333,3 +333,13 @@ Register this feedback first → implement visual correction and genuine Three.j
 - Mix with FFmpeg using suitable audio fades/level control/limiting and scene-appropriate video transitions/effects only where helpful. Check integrated loudness/true peak where tools allow, A/V start/end alignment, opening/closing, visual transitions and Hindi text collisions. Final export only after checks.
 - User has explicitly authorized use of the Release audio and asks for final audio-video match. Audio is on a public Release; keep it out of Git source history.
 - Status at registration: RELEASE ASSET LOCATED; binary download/probe/mix/render/QC pending.
+
+
+## Audio-mix workflow plan — registered before implementation — 2026-12-13
+- Implement the final narration render in the existing GitHub Actions moving-clip workflow; keep the Release M4A external to Git and download only from the fixed approved URL. Verify source-video SHA and calculate/log narration SHA at runtime.
+- Probe actual M4A duration/codec/sample rate/channels before choosing timing. Render the 24 moving clips with existing HyperFrames/GSAP composition, then final-encode with FFmpeg: voice normalization/level control, short clean fades, AAC 192 kb/s/48 kHz, H.264 CRF18, yuv420p, 720x1280/30fps, faststart.
+- Match complete narration to the video timeline. If narration is modestly longer, use pitch-preserving `atempo` to fit; if modestly shorter, gently retime video with `setpts`. Hard stop if required timing correction exceeds 12%; never truncate spoken content or apply an aggressive speed change. Record exact ratio and durations.
+- Apply only restrained FFmpeg picture finishing (subtle contrast/saturation/sharpening and short opening/closing fades) on top of existing GSAP motion; do not stack gratuitous effects or introduce distracting motion.
+- QC: verify full audio stream present, final duration, 720x1280, 30fps, H.264/AAC, audio 48kHz, A/V start/end alignment, loudness/true peak where measurable, non-empty output, SHA-256; extract opening/mid/end frames and listen/inspect if possible. Artifact includes final MP4 and reports, short retention.
+- Workflow commit will auto-trigger the feature-branch render; user is not asked to dispatch manually. No public commit of audio or source media, no paid services, no main merge/publish.
+- Status: PLAN REGISTERED; workflow implementation pending.
