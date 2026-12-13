@@ -132,3 +132,10 @@
 - Added extra camera choreography around fog/truck reveal and impact beat (35.2–43.35s) with timeline-based transforms; commit `5f7e25a4ea511bafbdffda202be40438ed070923`.
 - Prior verified gates: HyperFrames Doctor PASS, Lint PASS, Validate PASS. Visual Inspect previously failed on occlusion; rerun triggered by this index.html push and pending.
 - Audio release check: `Khansir` currently contains reference MP4 only; user says narration upload is in progress under `Khan Sir ACC`. Recheck release assets before audio integration.
+
+
+## NARRATION ASSET DISCOVERED — 2026-12-14
+- New audio asset is now present in GitHub Release display name `Khansir` (tag `Khansir`), not a release literally named `Khan Sir ACC`.
+- Asset: `khansiracc.m4a`, 2,225,024 bytes; release ID 480714738; browser download URL `https://github.com/sanskaroot/root-media-cloud/releases/download/Khansir/khansiracc.m4a`.
+- Reference MP4 remains in the same release. Download and verify the M4A (codec/duration/SHA) before attaching it to the composition; transcribe once and sync captions to this exact recording.
+- Visual repair QA run 49153478612 is currently running; wait for Doctor/Lint/Validate/Inspect results.
