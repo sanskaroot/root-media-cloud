@@ -3334,3 +3334,15 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Complete Release narration preserved at natural speed. Original picture 85.800s; narration 118.272s. FFmpeg retimed the picture with setpts factor 1.37846154 (about 27.5% slower playback) to fit the complete narration; this substantial timing change is disclosed.
 - Final MP4: 118.272s, 720x1280, 30fps H.264/yuv420p + AAC 192kbps/48kHz. Technical checks all PASS. SHA-256: 45c35bb854667564e81ae0c2a5b7e3790e823c6ba41d6693a3cd0e478a0d5eeb.
 - Artifact 16679934323; full evidence and visual-review caveat in register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md. Status: TECHNICAL FINALIZATION GREEN; no claim of new creative acceptance.
+
+
+## 2026-12-13 — Sleep With Phone end-to-end production retrospective CLOSED
+- User supplied the source video and narration/audio in GitHub Release Sleep-with-phone; exact asset names, sizes/hashes, and source details are recorded in the task register.
+- Produced the silent visual edit from 24 real moving video clips (variable ~2–6s; not 24 stills), retaining the original source story. User creative direction and review feedback on motion, Three.js/GSAP, contextual typography, colours, 2D/2.5D treatment and FFmpeg finishing are recorded for future production.
+- Silent visual review master: 85.800s, 720x1280, 30fps H.264; SHA-256 5fba395d4390d4cc9915018fee504843ad48f744450b397f8e2bf0f046393cf9; render run 49121397696, artifact 16679083733.
+- User clarified to reuse that already-completed visual and only attach the uploaded Release narration. Audio duration was 118.272s, materially longer than the 85.800s picture. Full narration was preserved at natural speed; FFmpeg retimed the existing picture by setpts=1.3784615385 (picture playback ~72.5% speed). No scenes were rebuilt in the finalization pass.
+- Final MP4: 118.272s, 720x1280 portrait, 30fps, H.264/yuv420p + AAC 192kbps/48kHz; loudness mean -19.0dB, peak -1.6dB. All FFprobe technical checks PASS. SHA-256 45c35bb854667564e81ae0c2a5b7e3790e823c6ba41d6693a3cd0e478a0d5eeb.
+- Finalization run 49123883311, workflow commit 37e9d8f1b402773862a7fe296f5183841c1d92e2, artifact 16679934323. Local deliverable: /mnt/data/phone_final_delivery/renders/sleep-with-phone-final.mp4.
+- User explicitly praised the final video. Final video delivered; user review positive; technical QC PASS. Full sequence, constraints, failed-first-approach learning, asset provenance, hashes and future reusable rules are documented in register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md.
+- Register-first workflow followed for this retrospective: task register and master register updated on branch feat/motion-engine-phone-safety-20261213. No paid service, no Git-history audio upload, no main merge or public publish.
+- PROJECT STATUS: COMPLETE / READY FOR NEXT PROJECT.
