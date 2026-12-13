@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=720,height=1280,initial-scale=1">
 <title>Phone Under Pillow — Sanskaroot Motion Engine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="./node_modules/gsap/dist/gsap.min.js"></script>
 <style>
 *{box-sizing:border-box}
@@ -79,7 +82,7 @@ function sceneMarkup(s){
  '<rect x="42" y="875" width="7" height="300" rx="3" fill="'+c+'"/>'+
  '<text x="78" y="935" class="small-label">QUICK EXPLAINER</text>'+
  '<text x="78" y="1010" class="title">'+esc(s.title)+'</text>'+
- '<foreignObject x="78" y="1035" width="565" height="115"><div xmlns="http://www.w3.org/1999/xhtml" style="font:500 25px/1.5 'Noto Sans Devanagari',sans-serif;color:#d5e1df">'+esc(s.caption)+'</div></foreignObject>'+
+ '<foreignObject x="78" y="1035" width="565" height="115"><div xmlns="http://www.w3.org/1999/xhtml" class="caption" style="font:500 25px/1.5 Noto Sans Devanagari,sans-serif;color:#d5e1df">'+esc(s.caption)+'</div></foreignObject>'+
  '<path d="M54 1215 H666" stroke="#52717a" stroke-width="2"/>'+
  '<path d="M54 1215 H'+(54+612*i/23)+'" stroke="'+c+'" stroke-width="5"/>'+
  '</g>';
