@@ -1,0 +1,118 @@
+name: Sleep With Phone — Source Ingest & 24-Scene Contact Sheet
+
+on:
+  push:
+    branches:
+      - feat/motion-engine-phone-safety-20261213
+    paths:
+      - .github/workflows/sleep-with-phone-source-ingest.yml
+      - motion-film/phone-safety/scene-plan.json
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ingest-and-inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout registered scene plan
+        uses: actions/checkout@v4
+
+      - name: Install media inspection tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg python3-pil
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
+
+      - name: Download release source and verify SHA-256
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p work out
+          curl --fail --location --retry 3 \
+            'https://github.com/sanskaroot/root-media-cloud/releases/download/Sleep-with-phone/vidssave.com.Sleeping.With.Your.Phone.Under.Your.Pillow_.Here.s.What.Happens._.Science.Facts.720P.mp4' \
+            --output work/source.mp4
+          ACTUAL="$(sha256sum work/source.mp4 | awk '{print $1}')"
+          EXPECTED='2b3d1d72dd40554ea3d54ecd58f26ad148829fd99a1c97c12bda2a1675aa9f87'
+          echo "expected_sha256=$EXPECTED" | tee out/source-integrity.txt
+          echo "actual_sha256=$ACTUAL" | tee -a out/source-integrity.txt
+          test "$ACTUAL" = "$EXPECTED"
+          stat --printf='source_bytes=%s\n' work/source.mp4 | tee -a out/source-integrity.txt
+          ffprobe -v error -show_format -show_streams -of json work/source.mp4 > out/ffprobe.json
+
+      - name: Extract script-aligned representative frames and build contact sheet
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          from PIL import Image, ImageDraw, ImageFont
+          plan=json.loads(Path('motion-film/phone-safety/scene-plan.json').read_text())
+          probe=json.loads(Path('out/ffprobe.json').read_text())
+          duration=float(probe['format']['duration'])
+          scenes=plan['scenes']
+          if len(scenes)!=24:
+              raise SystemExit(f'Expected 24 registered scenes, got {len(scenes)}')
+          frames=[]
+          Path('work/keyframes').mkdir(parents=True, exist_ok=True)
+          rows=[]
+          for s in scenes:
+              ts=min(duration-0.05, float(s['start'])+float(s['duration'])*0.5)
+              p=Path('work/keyframes')/(s['id']+'.jpg')
+              subprocess.run(['ffmpeg','-y','-hide_banner','-loglevel','error','-ss',f'{ts:.3f}','-i','work/source.mp4','-frames:v','1','-q:v','2',str(p)],check=True)
+              im=Image.open(p).convert('RGB')
+              rows.append({'scene_id':s['id'],'timestamp_seconds':round(ts,3),'title':s['title'],'source_frame_width':im.width,'source_frame_height':im.height})
+              frames.append((s,im.copy()))
+          cell_w,cell_h=240,430
+          sheet=Image.new('RGB',(cell_w*4,cell_h*6),(10,20,28))
+          draw=ImageDraw.Draw(sheet)
+          try: font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',14)
+          except: font=ImageFont.load_default()
+          for i,(s,im) in enumerate(frames):
+              im.thumbnail((cell_w-12,cell_h-54))
+              x=(i%4)*cell_w+(cell_w-im.width)//2
+              y=(i//4)*cell_h+4
+              sheet.paste(im,(x,y))
+              tx=(i%4)*cell_w+8
+              ty=(i//4)*cell_h+cell_h-44
+              draw.text((tx,ty),f"{i+1:02d} {s['id']}",fill='white',font=font)
+              draw.text((tx,ty+18),s['title'][:27],fill=(220,205,160),font=font)
+          sheet.save('out/scene-contact-sheet.jpg',quality=88)
+          Path('out/scene-keyframe-manifest.json').write_text(json.dumps({'source_duration_seconds':duration,'scene_count':len(rows),'scenes':rows},ensure_ascii=False,indent=2))
+          print(f"EXTRACTED {len(rows)} midpoint frames; source duration={duration:.3f}s")
+          PY
+
+      - name: Validate source and scene inventory
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path('out/ffprobe.json').read_text())
+          v=next(s for s in p['streams'] if s['codec_type']=='video')
+          d=json.loads(Path('out/scene-keyframe-manifest.json').read_text())
+          assert d['scene_count']==24
+          assert len(d['scenes'])==24
+          assert int(v['width'])>0 and int(v['height'])>0
+          assert d['source_duration_seconds']>80
+          print('SOURCE_PROBE=PASS')
+          print('SCENE_KEYFRAME_COUNT=24')
+          print(f"VIDEO={v['width']}x{v['height']} fps={v.get('avg_frame_rate')}")
+          print(f"DURATION={d['source_duration_seconds']:.3f}s")
+          PY
+          cat out/source-integrity.txt
+
+      - name: Upload short-retention visual review evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: sleep-with-phone-source-inspection
+          path: |
+            out/scene-contact-sheet.jpg
+            out/scene-keyframe-manifest.json
+            out/ffprobe.json
+            out/source-integrity.txt
+          retention-days: 1
