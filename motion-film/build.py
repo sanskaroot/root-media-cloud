@@ -275,8 +275,8 @@ html_doc = """<!doctype html>
 <script src="./node_modules/gsap/dist/gsap.min.js"></script>
 <style>
 *{box-sizing:border-box} html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#101C2B;color:#F3EBDD}
-@font-face{font-family:"Noto Serif Devanagari";src:url("capture/assets/fonts/noto-serif-devanagari.woff2") format("woff2");font-weight:400 700;font-display:swap}
-@font-face{font-family:"Noto Sans Devanagari";src:url("capture/assets/fonts/noto-sans-devanagari.woff2") format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"Noto Serif Devanagari";src:url("capture/assets/fonts/noto-serif-devanagari.ttf") format("truetype");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Noto Sans Devanagari";src:url("capture/assets/fonts/noto-sans-devanagari.ttf") format("truetype");font-weight:400 800;font-display:swap}
 body{font-family:"Noto Serif Devanagari","Noto Sans Devanagari",serif}
 #root{position:relative;width:1920px;height:1080px;overflow:hidden;background:#101C2B}
 .scene{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;background:#101C2B;color:#F3EBDD}.scene:not(:first-of-type){opacity:0}
