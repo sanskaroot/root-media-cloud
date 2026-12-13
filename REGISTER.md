@@ -2938,3 +2938,10 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Remediation on main: build 27 compositions before HyperFrames discovery; generate root `motion-film/index.html`; use documented `hyperframes render -c` invocation; lint and smoke-render block 01; probe 1920x1080/30fps/silent/duration before any full block render.
 - Authorized next action: trigger exactly one new modular production run through the registered path-scoped marker; monitor this run only. If the smoke gate fails, do not run full render. If it passes, proceed through Blender benchmark, 27 block render, FFmpeg assembly and final QC. No YouTube publication.
 - Runtime film completion remains **PENDING** until the workflow produces and validates the final MP4.
+
+
+## Shaurya Bhawan — PR #131 merge and one-time launch gate — 2026-12-13
+- PR #131 merged by squash after all checks completed: 10/10 PASS, including the final whisper.cpp CPU preflight; no pending checks. PR head: `2c6a41261af3f8a225094379084979436fec8268`; merge commit: `00daca7b1ce046fbc6e27706336f64509bf535fb`.
+- This CI result verifies contracts/lint/preflight only; it does not prove HyperFrames runtime or a finished film.
+- Before launch, verify there is no active modular production run. Then update the already-registered marker `.github/dispatch/shaurya-bhawan-production.json` once; workflow path filter matches this exact file. The workflow itself enforces composition build, HyperFrames discovery/lint and block-01 smoke before Blender benchmark/full render.
+- Exactly one launch is intended. No legacy Whisper workflow, no subtitles, no paid services, no credentials, no destructive cleanup, no YouTube publishing. Runtime remains pending until actual run evidence is inspected.
