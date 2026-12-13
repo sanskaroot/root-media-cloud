@@ -82,8 +82,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          curl --fail --location --retry 3 --retry-delay 2 \\
-            'https://github.com/sanskaroot/root-media-cloud/releases/download/Shaurya/shaurya.audio.mp3' \\
+          curl --fail --location --retry 3 --retry-delay 2 \
+            'https://github.com/sanskaroot/root-media-cloud/releases/download/Shaurya/shaurya.audio.mp3' \
             --output output/source-original.mp3
           test "$(stat -c %s output/source-original.mp3)" -eq 6494385
           echo '384ffb1ff5a24b1ae629c9abd18da1c7e188ecb8028b51fdfd806ac4dd4d5469  output/source-original.mp3' | sha256sum --check -
@@ -100,8 +100,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ffmpeg -hide_banner -y -i output/source-original.mp3 -vn \\
-            -af "highpass=f=70,lowpass=f=15000,acompressor=threshold=-18dB:ratio=2:attack=15:release=120:makeup=1,loudnorm=I=-16:TP=-1.5:LRA=8" \\
+          ffmpeg -hide_banner -y -i output/source-original.mp3 -vn \
+            -af "highpass=f=70,lowpass=f=15000,acompressor=threshold=-18dB:ratio=2:attack=15:release=120:makeup=1,loudnorm=I=-16:TP=-1.5:LRA=8" \
             -ar 48000 -ac 2 -c:a pcm_s16le motion-film/assets/narration.wav
           sha256sum output/source-original.mp3 motion-film/assets/narration.wav > output/audio-sha256.txt
           ffprobe -v error -show_entries format=duration:stream=codec_name,sample_rate,channels -of json motion-film/assets/narration.wav > output/processed-audio-probe.json
@@ -144,7 +144,7 @@ jobs:
           warm=sum(1 for r,g,b in px if r>100 and g>65 and r>g*1.15 and r>b*1.15)
           ratio=warm/len(px)
           assert ratio>0.001, f"Visible vector-art gate failed: warm-pixel ratio={ratio:.6f}"
-          open("../output/hyperframes-smoke-probe.json","w").write(json.dumps({"result":"PASS","expected_duration_seconds":expected,"actual_duration_seconds":actual,"video":v,"silent":True,"visual_gate":"PASS","central_warm_pixel_ratio":ratio,"sample_frame":"hyperframes-smoke-frame.png"},indent=2)+"\\n")
+          open("../output/hyperframes-smoke-probe.json","w").write(json.dumps({"result":"PASS","expected_duration_seconds":expected,"actual_duration_seconds":actual,"video":v,"silent":True,"visual_gate":"PASS","central_warm_pixel_ratio":ratio,"sample_frame":"hyperframes-smoke-frame.png"},indent=2)+"\n")
           print(f"HyperFrames smoke PASS: {actual:.3f}s, 1920x1080/30fps, silent; visible-art pixel ratio={ratio:.4%}")
           PY
 
@@ -873,5 +873,5 @@ jobs:
           approved=[x["block"] for x in m["blocks"] if x["status"]=="APPROVED"]
           print(f"Automated QC complete: {len(rendered)}/27; creative approvals: {len(approved)}/27")
           with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf-8") as f:
-            f.write(f"## Shaurya Bhawan production loop\\n\\n- Automated QC recorded: **{len(rendered)}/27**\\n- Explicit creative approvals: **{len(approved)}/27**\\n- Final assembly: **LOCKED until 27/27 approved**\\n")
+            f.write(f"## Shaurya Bhawan production loop\n\n- Automated QC recorded: **{len(rendered)}/27**\n- Explicit creative approvals: **{len(approved)}/27**\n- Final assembly: **LOCKED until 27/27 approved**\n")
           PY
