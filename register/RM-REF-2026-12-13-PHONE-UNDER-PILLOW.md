@@ -68,3 +68,13 @@ Use the already-registered Sanskaroot Motion Engine constitution in register/SHA
 - JAMA Network Open reports an association between bedtime screen use and shorter sleep/worse self-reported sleep quality in an adult cross-sectional analysis; do not present this as proof of causation: https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2831993
 - Editorial wording locked: distinguish RF exposure from ionizing X-rays; do not claim phones cause brain damage/cancer; present SAR as an exposure-compliance measure, not a personal cancer-risk score; separate charging/heat safety from RF-health claims; describe bedtime screen evidence as an association, not certainty.
 - This fact-check is complete enough for a balanced explainer. Do not add unsupported WHO sample counts, Harvard claims, Apple cancer warnings, or unverified product-specific warnings.
+
+
+## Implementation committed — 2026-12-13
+- Added motion-film/phone-safety/scene-plan.json: 24 original graphic beats, total 85.89s, variable 2.6–4.69s scene durations, 720x1280/30fps, silent review output.
+- Added motion-film/phone-safety/index.html: original SVG compositions with deterministic GSAP timeline; Hindi text remains editable. Visual language follows the reference's graphic-explainer pacing, teal/blue foundation and warm orange/yellow accents.
+- Added motion-film/phone-safety/validate_plan.py: checks scene count/order/duration, output profile and prohibited medical overclaims.
+- Reused the registered HyperFrames 0.10.18 + GSAP 3.14.2 + FFmpeg path. Blender/Three.js are intentionally not forced into this 2D graphic-explainer because the reference grammar does not require a true 3D shot; use them only if a later shot proves it needs them.
+- No source frames, presenter, original voice, music, or protected graphics were copied. No TTS or narration; first render is silent as requested.
+- Code commits: scene plan 57495dda1c5e960b71dcf2e8d4d4a9d5e9bbec99; validator 52a9b5cd152dd985dab91327ad4bc754a2c5b09b; composition 5f1498c86f6ce8b3ae684847b4604f9fbd6fcea8.
+- Runtime workflow and render/QC are the next gate; no MP4 or GREEN status is claimed yet.
