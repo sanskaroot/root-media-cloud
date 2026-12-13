@@ -36,6 +36,9 @@ def record_render(args):
     if not re.fullmatch(r"[0-9a-f]{64}", digest):
         raise SystemExit("QC SHA-256 is missing or malformed")
     data = load(Path(args.manifest))
+    pending = [x["block"] for x in data["blocks"][:args.block-1] if x["status"] != "APPROVED"]
+    if pending:
+        raise SystemExit(f"Serial gate blocked: approve earlier blocks first: {pending}")
     # A changed block can affect every later cut/transition. Invalidate this
     # block and all downstream approvals before recording the replacement.
     for downstream in data["blocks"][args.block - 1:]:
