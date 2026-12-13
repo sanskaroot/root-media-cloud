@@ -52,8 +52,10 @@ jobs:
           m=json.load(open("production/shaura/manifest.json",encoding="utf-8"))
           assert len(m["blocks"]) == 27
           assert [b["block"] for b in m["blocks"]] == list(range(1,28))
-          assert all(b["status"] == "PENDING" for b in m["blocks"])
-          print("27-row manifest contract PASS")
+          allowed={"PENDING","RENDERED","APPROVED"}
+          assert all(b["status"] in allowed for b in m["blocks"])
+          assert all((b["status"] == "PENDING") == (b["run_id"] is None) for b in m["blocks"])
+          print("27-row manifest shape/status contract PASS (runtime evidence may already exist)")
           PY
 
       - name: Verify 27th block duration reconciles exactly to narration
