@@ -3328,3 +3328,9 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Release narration asset sleepwithphone.m4a is 2,861,745 bytes; run 49123193659 measured audio/video ratio 1.3785x (~118.25s audio vs ~85.8s video). A 37.85% voice speed-up is rejected; preserve complete narration and document any video retime.
 - First full-rebuild attempt failed at audio timing; duplicate run 49123211802 is obsolete for the corrected scope. Finalization must use existing artifact only and FFmpeg.
 - Detailed evidence and acceptance: register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md. Status PARTIAL until final MP4 + FFprobe + SHA are verified.
+
+## Sleep With Phone — final narration attachment complete (2026-12-13)
+- Successful FFmpeg-only finalization run 49123883311 on commit 37e9d8f1b402773862a7fe296f5183841c1d92e2; reused existing silent video artifact 16679083733 without rebuilding scenes.
+- Complete Release narration preserved at natural speed. Original picture 85.800s; narration 118.272s. FFmpeg retimed the picture with setpts factor 1.37846154 (about 27.5% slower playback) to fit the complete narration; this substantial timing change is disclosed.
+- Final MP4: 118.272s, 720x1280, 30fps H.264/yuv420p + AAC 192kbps/48kHz. Technical checks all PASS. SHA-256: 45c35bb854667564e81ae0c2a5b7e3790e823c6ba41d6693a3cd0e478a0d5eeb.
+- Artifact 16679934323; full evidence and visual-review caveat in register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md. Status: TECHNICAL FINALIZATION GREEN; no claim of new creative acceptance.
