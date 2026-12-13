@@ -3124,3 +3124,17 @@ Begin the first bounded implementation slice under Hybrid Film Production Consti
 - Unit/static validation: PENDING.
 - PR: PENDING.
 - Runtime render: NOT AUTHORIZED / NOT STARTED.
+
+
+## Root Motion Engine — reference-level phone-under-pillow video (2026-12-13)
+- **USER BENCHMARK LOCK:** The supplied 85.89-second Short is the quality target. Match its existing production level and rhythm; do not redesign, over-polish, add unnecessary 3D or experiment in the name of improvement.
+- Completed reference analysis: 24 scene intervals; visual scene descriptions, OCR and Hindi speech transcription available. Reference visual grammar: portrait explainer, mostly static/composed scenes, bold timed text overlays, simple icons, occasional presenter/doctor shots, teal/blue with orange/yellow accents, concise cuts and limited blur transitions.
+- Target original Hindi explainer: approximately 80–90 seconds; same subject and comparable scene density, but original wording and assets. Scientific claims must be checked before use.
+- Production design: existing HyperFrames + GSAP + FFmpeg backbone; Three.js only for necessary simple 3D inserts; Blender selected stills only, never frame-by-frame render. No new tool/framework.
+- Output target: portrait 9:16; aim 1080×1920/30fps only if supported by the authorized pipeline; otherwise use the existing verified profile and report actual specs. Single review MP4, QC and SHA.
+- **Repository boundary:** this public repo entry is registration/evidence only. No private script, narration, voice, production assets or final video may be committed or uploaded to public Actions artifacts. Actual private Root Motion Engine workspace access/modification is not authorized by this public register entry.
+- Free-first. No paid video generation/API/service, billing, new credentials, publishing, destructive cleanup, merge or workflow dispatch without separate explicit approval.
+- Detailed task: `register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md`.
+- Feature branch: `feat/reference-benchmark-phone-under-pillow`.
+- Register document commit: `7d7cc5a004a8e7b4e7abee8040f10c481e84d749`.
+- Status: **PARTIAL / REGISTERED ONLY**. Production implementation, runtime render, visual/audio QC and user acceptance remain pending. No completion claim.
