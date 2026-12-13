@@ -566,3 +566,8 @@ REGISTERED FIRST — cinematic motion upgrade scope committed before implementat
 
 ### STATUS
 PARTIAL — serial per-block implementation is on a feature branch; static/hosted CI and first selected-block runtime evidence are pending. Human creative review and final FFmpeg assembly remain blocked.
+
+
+## Persistent block approval and final assembly gate — 2026-12-13
+
+**REGISTERED BEFORE IMPLEMENTATION.** The next phase is to implement a durable 27-row Git-tracked manifest, per-block run/artifact/SHA tracking, a separate explicit approval action, and a fail-closed final FFmpeg assembly workflow. A render is only RENDERED; only a separate manual review/approval action can mark a block APPROVED. Re-rendering invalidates prior approval. Final assembly must verify all 27 approved artifacts and hashes, derive xfade offsets from probed clip durations, mux the original continuous narration once, and run full technical QC. No final assembly or publishing until all gates pass.
