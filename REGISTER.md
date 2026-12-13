@@ -3038,3 +3038,13 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - User directive: render blocks automatically in strict order 01→27 in one production run; after each block, save its MP4/review/QC/SHA evidence, run automated QC, and continue only on PASS. On any failure, stop immediately and preserve all prior completed blocks. No repeated user 'Next' prompts between blocks.
 - Automated QC PASS is a technical gate, not a claim of human creative approval. Final assembly remains locked until all 27 blocks have passed and their explicit creative-review approvals are recorded.
 - Keep each block as its own MP4 and review/QC evidence file; persist each successful block's manifest state before starting the next.
+
+
+### Shaurya Bhawan — creative direction from Block 01 review — 2026-12-13
+- User reviewed Block 01 and confirmed the overall direction is better and technically acceptable as a starting point; this is not blanket creative approval of all blocks.
+- Apply a restrained, slightly darker cinematic lighting/color grade using the Shaurya Bhawan palette: deep/natural greens, warm gold/yellow highlights, and saffron accents. Avoid harsh oversaturation, blown highlights, or flashy “bhak-bhak” effects.
+- Add readable, bold on-screen Hindi/English key text (as appropriate to the narration/storyboard) so viewers can understand through both reading and motion. Text must be editorially meaningful, correctly spelled, well-timed, and not clutter the frame.
+- Animate typography with premium restrained motion: smooth fade/slide/reveal, gentle tracking/scale where appropriate, staggered word/phrase entrance, and clean exits. Text and scene motion should work together as one composition; use transitions rather than abrupt popping.
+- Keep text legible with strong contrast, safe margins, consistent type hierarchy, and controlled duration. Preserve cinematic scene movement and avoid covering important subjects.
+- Workflow rule: record this creative direction before implementation; test one revised block and inspect its review artifact before propagating the treatment across the remaining blocks. Existing automated QC PASS is technical only; user creative approval remains separate. Do not silently treat previously rendered blocks as revised or approved.
+- Status: CREATIVE DIRECTION REGISTERED; renderer changes and visual evidence pending.
