@@ -31,6 +31,7 @@ concurrency:
 
 jobs:
   render-modular-film:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
