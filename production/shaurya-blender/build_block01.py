@@ -123,8 +123,13 @@ const hub=new THREE.Mesh(new THREE.SphereGeometry(.12,20,20),new THREE.MeshBasic
 const pts=[];for(let i=0;i<90;i++){const a=i*2.399,r=.55+(i%13)*.055;pts.push(Math.cos(a)*r,Math.sin(a)*r,(i%7-3)*.035);}
 const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.Float32BufferAttribute(pts,3));const stars=new THREE.Points(geo,new THREE.PointsMaterial({color:0xffe3a0,size:.025,transparent:true,opacity:.8}));group.add(stars);
 const state={turn:0,tilt:0,glow:0};tl.to(state,{turn:Math.PI*1.3,tilt:.42,glow:1,duration:9.8,ease:"none"},.05);
-function draw(){group.rotation.z=state.turn;group.rotation.x=state.tilt;group.scale.setScalar(.82+state.glow*.18);renderer.render(scene3,camera);requestAnimationFrame(draw);}draw();
+function drawThreeAtTimelineTime(){group.rotation.z=state.turn;group.rotation.x=state.tilt;group.scale.setScalar(.82+state.glow*.18);renderer.render(scene3,camera);}
+
 }
+/* HyperFrames seeks the paused GSAP master timeline for each captured frame. Render Three.js only from deterministic timeline updates, never wall-clock RAF. */
+tl.eventCallback("onUpdate",()=>{if(typeof drawThreeAtTimelineTime==="function")drawThreeAtTimelineTime();});
+tl.eventCallback("onStart",()=>{if(typeof drawThreeAtTimelineTime==="function")drawThreeAtTimelineTime();});
+if(typeof drawThreeAtTimelineTime==="function")drawThreeAtTimelineTime();
 tl.play(0);
 </script></body></html>"""
 doc=doc.replace("__SCENES__",scenes).replace("__WORDS__",word_html).replace("__WORD_DATA__",word_data)
