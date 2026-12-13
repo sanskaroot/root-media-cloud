@@ -1,0 +1,149 @@
+name: Phone Under Pillow — Sanskaroot Motion Engine
+
+on:
+  push:
+    branches:
+      - feat/motion-engine-phone-safety-20261213
+    paths:
+      - 'motion-film/phone-safety/**'
+      - '.github/workflows/phone-safety-motion-engine.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phone-under-pillow-motion-engine
+  cancel-in-progress: false
+
+jobs:
+  render-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Checkout registered source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.19.0'
+
+      - name: Install free render tools and Hindi fonts
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install --yes ffmpeg fontconfig fonts-noto-core fonts-noto-ui-core python3
+          fc-cache -f
+          fc-match 'Noto Sans Devanagari' | tee /tmp/phone-font-match.txt
+          grep -qi 'Noto Sans Devanagari' /tmp/phone-font-match.txt
+          node --version
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
+          mkdir -p output
+
+      - name: Validate scene plan and duration
+        run: python3 motion-film/phone-safety/validate_plan.py
+
+      - name: Install pinned GSAP and HyperFrames CLI
+        working-directory: motion-film
+        env:
+          HYPERFRAMES_NO_UPDATE_CHECK: '1'
+          HYPERFRAMES_SKIP_SKILLS: '1'
+          DO_NOT_TRACK: '1'
+        run: |
+          set -euo pipefail
+          npm install --prefix phone-safety --no-save --no-package-lock --no-audit --no-fund gsap@3.14.2
+          npx --yes hyperframes@0.10.18 --version
+          npm ls --prefix phone-safety --depth=0
+
+      - name: Lint original Hindi composition
+        working-directory: motion-film
+        env:
+          HYPERFRAMES_NO_UPDATE_CHECK: '1'
+          HYPERFRAMES_SKIP_SKILLS: '1'
+          DO_NOT_TRACK: '1'
+        run: npx --yes hyperframes@0.10.18 lint phone-safety/index.html --json > ../output/hyperframes-lint.json
+
+      - name: Render 85.89-second silent portrait MP4
+        working-directory: motion-film
+        env:
+          HYPERFRAMES_NO_UPDATE_CHECK: '1'
+          HYPERFRAMES_SKIP_SKILLS: '1'
+          DO_NOT_TRACK: '1'
+        run: |
+          set -euo pipefail
+          npx --yes hyperframes@0.10.18 render -c phone-safety/index.html --output ../output/phone-under-pillow-review.mp4 --fps 30 --quality high
+          test -s ../output/phone-under-pillow-review.mp4
+
+      - name: Probe, inspect motion, black frames, contact sheet and SHA-256
+        shell: bash
+        run: |
+          set -euo pipefail
+          ffprobe -v error -show_entries format=duration,size:stream=codec_name,codec_type,width,height,avg_frame_rate,pix_fmt -of json output/phone-under-pillow-review.mp4 | tee output/ffprobe.json
+          python3 - <<'PY'
+          import json, subprocess, sys
+          from pathlib import Path
+          p='output/phone-under-pillow-review.mp4'
+          d=json.load(open('output/ffprobe.json'))
+          v=next((s for s in d['streams'] if s.get('codec_type')=='video'),None)
+          duration=float(d['format']['duration'])
+          audio=[s for s in d['streams'] if s.get('codec_type')=='audio']
+          checks={
+            'duration_85_89_seconds': 85.7 <= duration <= 86.1,
+            'portrait_720x1280': bool(v and v.get('width')==720 and v.get('height')==1280),
+            'frame_rate_30': bool(v and v.get('avg_frame_rate')=='30/1'),
+            'h264': bool(v and v.get('codec_name')=='h264'),
+            'yuv420p': bool(v and v.get('pix_fmt')=='yuv420p'),
+            'silent_first_render': len(audio)==0,
+            'file_nonempty': int(d['format'].get('size',0)) > 100000
+          }
+          samples=[]
+          for i in range(24):
+            t=(i+0.5)*85.89/24
+            raw=subprocess.check_output(['ffmpeg','-v','error','-ss',f'{t:.3f}','-i',p,'-frames:v','1','-vf','scale=32:56,format=gray','-f','rawvideo','-'])
+            samples.append(raw)
+          diffs=[sum(abs(a-b) for a,b in zip(samples[i],samples[i+1]))/len(samples[i]) for i in range(len(samples)-1)]
+          checks['distinct_scene_changes']=sum(x>0.5 for x in diffs)>=18
+          black_scan=subprocess.run(['ffmpeg','-hide_banner','-i',p,'-vf','blackdetect=d=0.20:pix_th=0.08','-an','-f','null','-'],capture_output=True,text=True)
+          if black_scan.returncode:
+            raise SystemExit('black-frame scan failed: '+black_scan.stderr[-1000:])
+          black=[x.strip() for x in black_scan.stderr.splitlines() if 'black_start:' in x]
+          checks['no_black_frames']=not black
+          freeze_scan=subprocess.run(['ffmpeg','-hide_banner','-i',p,'-vf','freezedetect=n=-60dB:d=1.5','-an','-f','null','-'],capture_output=True,text=True)
+          freeze=[x.strip() for x in freeze_scan.stderr.splitlines() if 'freeze_start:' in x]
+          report={
+            'result':'PASS' if all(checks.values()) else 'FAIL',
+            'duration_seconds':duration,
+            'size_bytes':int(d['format'].get('size',0)),
+            'video_stream':v,
+            'audio_stream_count':len(audio),
+            'checks':checks,
+            'scene_sample_mean_absolute_differences':diffs,
+            'black_frame_events':black,
+            'freeze_events_review_only':freeze
+          }
+          Path('output/qc-report.json').write_text(json.dumps(report,indent=2)+'\n')
+          print(json.dumps(report,indent=2))
+          if not all(checks.values()):
+            sys.exit('Phone-under-pillow technical QC failed')
+          PY
+          ffmpeg -hide_banner -y -i output/phone-under-pillow-review.mp4 -vf "fps=24/85.89,scale=180:320,tile=4x6" -frames:v 1 output/contact-sheet.jpg
+          sha256sum output/phone-under-pillow-review.mp4 | tee output/sha256.txt
+
+      - name: Upload review MP4 and QC evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: phone-under-pillow-motion-engine-review
+          path: |
+            output/phone-under-pillow-review.mp4
+            output/ffprobe.json
+            output/qc-report.json
+            output/contact-sheet.jpg
+            output/sha256.txt
+            output/hyperframes-lint.json
+            motion-film/phone-safety/scene-plan.json
+            motion-film/phone-safety/index.html
+            motion-film/phone-safety/validate_plan.py
+          retention-days: 3
+          if-no-files-found: error
