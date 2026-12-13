@@ -223,3 +223,11 @@
 - User expects visible motion and premium graphic craft, not a slide deck. Human visual QC of draft and final is mandatory; do not claim completion from lint/inspect alone.
 - QA run 49154720798 has now completed SUCCESS on commit 8415ed78f5feedbf0fb54378da5a766dff6178e6: narration fetch/probe, Doctor, Lint, Validate and Visual Inspect all passed. This is structural CI evidence only, not a rendered film.
 - Existing storyboard and DESIGN.md contain stale contradictory lines (subtitles/63-second timing); next commit must replace these with one authoritative 91.946667-second, no-subtitle, cinematic storyboard and corrected design constraints before further HTML implementation.
+
+
+## STORYBOARD V3 LOCKED — IMPLEMENTATION GATE
+- Authoritative 19-shot cinematic storyboard committed: `2a1ceda9891d81bda55417bd42738383da51dd18`.
+- DESIGN.md updated and locked to premium 2.5D/3D + story-podcast direction: `8d531c6a27703c43bbfe25c672e0cf489cbbd445`.
+- The storyboard now defines every shot's time window, narrative beat, environment, camera/3D action, exact short editorial text, sound treatment and transition. It explicitly forbids slideshow/static-card output and all subtitle/transcript workflows.
+- QA run 49154720798 completed SUCCESS: narration fetch/probe, Doctor, Lint, Validate and Visual Inspect all passed. This is CI structure evidence, not visual film QC.
+- Read-back audit found a critical composition metadata mismatch: root `data-duration` currently reads 134.124s while narration is 91.946667s. Correct root duration before rendering. Existing HTML still uses a shared road/car/truck/map scene and is not yet the storyboard-complete cinematic film. The next implementation must add distinct spatial sets and shot-specific camera/action choreography; do not call it finished or render final yet.
