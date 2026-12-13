@@ -908,3 +908,28 @@ Build a reusable, modular **Sanskaroot Motion Engine** inside Root Media Cloud. 
 - One sequential free GitHub-hosted runner by default. Do not promise a completion time until the word count, asset count and runner benchmark are known.
 - Do not report any image, Three.js animation, MP4, QC pass or artifact as complete until it exists and is verified.
 - STATUS: BLOCK 01 WORD-LEVEL PROTOTYPE AUTHORIZED / REGISTERED FIRST / IMPLEMENTATION AND QUALITY REVIEW PENDING.
+
+
+## Block 01 — word-locked visual execution gate (2026-12-13)
+
+### User's controlling instruction
+Follow the user's approved first 10 seconds word by word. Do not replace the spoken sequence with a generic title shot. Each ASR token gets its own visual cue in exact spoken order; keep raw ASR and cautious Hindi normalization separate. Do not add narration or subtitles to this block. Original MP3 remains immutable and is muxed once only into the final approved 27-block master.
+
+### Required visual content in the same 10-second block
+1. Bright, polished conceptual Shaurya Bhawan campus/building reveal.
+2. Indian Army formation.
+3. Broad, non-graphic historical battlefield impression.
+4. Stylized India map with legible national boundary outline; no disputed-border assertion.
+5. Soldiers standing ready to defend, with country/headquarters context.
+
+All five beats must be visible and connected by brisk, readable match cuts. Use emerald/green, warm yellow/gold, saffron and ivory with bright exposure and clear midtones. No single building-only shot, empty dark frames, graphic violence, tactical details, exact facility layout or invented facts.
+
+### Render contract and gate
+- Exactly 10.000 seconds, silent MP4, 1280x720 at 30fps (300 frames); do not silently substitute a longer 10.6-second overlap render.
+- One visual cue per spoken token, including function words; preserve source timing and mark ASR uncertainty. The 9.72-second token is clipped at the 10.000-second block boundary.
+- Blender may author conceptual stills/layers; HyperFrames + GSAP control editable word-led timing and transitions; FFmpeg encodes the silent MP4. Three.js is optional only after runtime support and visible contribution are verified.
+- Required evidence: word map, rendered MP4, contact sheet, FFprobe report, black/freeze and motion checks, SHA-256, actual frame inspection. Automated QC is not human creative acceptance.
+- Scope is Block 01 only. No Blocks 02–27, public release, main-branch write, merge, paid service, new credential or destructive cleanup without explicit approval.
+
+### Execution state at gate update
+REGISTERED FIRST. The current shared Actions workflow is guarded to run only on main and its production action can push evidence to main. Therefore it must not be dispatched from this feature branch or used as a shortcut around the user's branch/merge boundary. A feature-branch-only implementation and a safe execution path are required before claiming a render.
