@@ -3059,3 +3059,12 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Current production run #49084263566: Blocks 01–11 RENDERED and artifacts saved; Block 12 MP4 artifact retained and QC PASS (1920x1080, 30fps, 10.6s, silent, SHA verified). Its manifest push was rejected by concurrent main update; Block 12 evidence was reconciled to the manifest in commit `7996db6b033db86df130722ba32c35c351e1b0a9`. Blocks 13–27 did not run.
 - Next gate: run a smoke render using the merged visual treatment, inspect its MP4/review evidence, then launch a fresh sequential 27-block production so every block uses the same approved treatment. No creative approval or final master assembly is claimed.
 - Status: IMPLEMENTED / CI PASS; runtime visual validation pending.
+
+
+## Shaurya Bhawan — isolated Block 01 quality gate (2026-12-13)
+- REGISTERED BEFORE IMPLEMENTATION: add a dedicated `block-01` workflow mode. It must build, render, validate, QC, record manifest evidence, and upload only Block 01; Blocks 02–27 must remain skipped.
+- The single-block run uses the merged dark forest-green / muted gold-yellow / saffron palette and GSAP kinetic editorial typography from PR #138.
+- The Block 01 artifact must include MP4, QC JSON, review JPG, build/plan/render logs, and composition HTML, with 90-day retention.
+- The manifest's existing serial evidence logic invalidates Block 01 and downstream block states when Block 01 is re-rendered. No creative approval is implied by technical QC.
+- Gate: do not start Block 02 or a full 27-block production run until Block 01's technical checks and private visual inspection are complete and the user has reviewed the result.
+- No narration is embedded in the individual block; immutable narration remains a single final-assembly mux.
