@@ -77,5 +77,35 @@ if eevee_settings is not None and hasattr(eevee_settings,'taa_render_samples'):
 else:
  print('EEVEE_RENDER_SAMPLES: renderer default (sample property unavailable in this Blender build)')
 scene.render.resolution_x=1280; scene.render.resolution_y=720; scene.render.resolution_percentage=100; scene.render.fps=30; scene.frame_start=1; scene.frame_end=300
-scene.render.image_settings.file_format='FFMPEG'; scene.render.ffmpeg.format='MPEG4'; scene.render.ffmpeg.codec='H264'; scene.render.ffmpeg.constant_rate_factor='HIGH'; scene.render.ffmpeg.ffmpeg_preset='GOOD'; scene.render.filepath=os.path.abspath(OUT); scene.view_settings.view_transform='AgX'; scene.view_settings.look='AgX - Medium High Contrast'; scene.camera.data.dof.use_dof=True; scene.camera.data.dof.aperture_fstop=8
-bpy.ops.object.empty_add(type='PLAIN_AXES',location=(0,6,12)); focus=bpy.context.object; scene.camera.data.dof.focus_object=focus; scene.frame_set(1); bpy.ops.render.render(animation=True)
+# Blender 5.0 gates video formats behind ImageFormatSettings.media_type.
+# Switch media_type BEFORE assigning file_format, then verify every enum.
+image_settings=scene.render.image_settings
+if hasattr(image_settings, "media_type"):
+ media_type_ids={item.identifier for item in image_settings.bl_rna.properties["media_type"].enum_items}
+ print("IMAGE_MEDIA_TYPES:", sorted(media_type_ids))
+ if "VIDEO" not in media_type_ids:
+  raise RuntimeError("Blender build does not expose VIDEO media_type")
+ image_settings.media_type="VIDEO"
+file_format_ids={item.identifier for item in image_settings.bl_rna.properties["file_format"].enum_items}
+print("VIDEO_FILE_FORMATS:", sorted(file_format_ids))
+if "FFMPEG" not in file_format_ids:
+ raise RuntimeError("Blender build does not expose FFMPEG after selecting VIDEO media_type")
+image_settings.file_format="FFMPEG"
+ffmpeg=scene.render.ffmpeg
+for prop, wanted in (("format","MPEG4"),("codec","H264"),("constant_rate_factor","HIGH"),("ffmpeg_preset","GOOD"),("audio_codec","NONE")):
+ ids={item.identifier for item in ffmpeg.bl_rna.properties[prop].enum_items}
+ print("FFMPEG_ENUM_"+prop.upper()+":", sorted(ids))
+ if wanted not in ids:
+  raise RuntimeError("Unsupported FFmpeg setting "+prop+"="+wanted+"; available="+repr(sorted(ids)))
+ setattr(ffmpeg,prop,wanted)
+image_settings.color_mode="RGB"
+scene.render.filepath=os.path.abspath(OUT)
+scene.view_settings.view_transform='AgX'; scene.view_settings.look='AgX - Medium High Contrast'; scene.camera.data.dof.use_dof=True; scene.camera.data.dof.aperture_fstop=8
+bpy.ops.object.empty_add(type='PLAIN_AXES',location=(0,6,12)); focus=bpy.context.object; scene.camera.data.dof.focus_object=focus
+scene.frame_set(1)
+if os.environ.get("BLENDER_PREFLIGHT_ONLY") == "1":
+ scene.frame_end=2
+ print("PREFLIGHT_MODE: rendering 2-frame H.264 silent MP4 smoke test")
+else:
+ print("PRODUCTION_MODE: rendering 300-frame Block 01")
+bpy.ops.render.render(animation=True)

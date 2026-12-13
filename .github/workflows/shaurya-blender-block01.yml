@@ -18,6 +18,27 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y blender ffmpeg
+      - name: Preflight Blender video output and render a 2-frame smoke MP4
+        env:
+          BLENDER_OUTPUT: ${{ github.workspace }}/preflight.mp4
+          BLENDER_PREFLIGHT_ONLY: "1"
+        run: blender --background --factory-startup --python production/shaurya-blender/block01.py
+      - name: Verify preflight MP4 with FFprobe
+        run: |
+          set -euo pipefail
+          test -s preflight.mp4
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,codec_name,nb_frames -show_entries format=duration -of json preflight.mp4 > preflight-qc.json
+          python - <<'PY'
+          import json
+          q=json.load(open('preflight-qc.json')); v=q['streams'][0]; d=float(q['format']['duration'])
+          assert (v['width'],v['height'])==(1280,720),v
+          assert v['r_frame_rate']=='30/1',v
+          assert v['codec_name']=='h264',v
+          assert int(v.get('nb_frames',0))==2,v
+          assert 0 < d < 0.2,d
+          assert not any(s.get('codec_type')=='audio' for s in q.get('streams',[])),q
+          print('PREFLIGHT MP4 PASS:',v,'duration',d,'silent')
+          PY
       - name: Render fresh Blender scene at 720p30
         env:
           BLENDER_OUTPUT: ${{ github.workspace }}/block01.mp4
