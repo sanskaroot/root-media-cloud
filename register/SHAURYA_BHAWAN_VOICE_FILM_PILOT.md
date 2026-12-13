@@ -475,3 +475,12 @@ REGISTERED FIRST — cinematic motion upgrade scope committed before implementat
 - Block composition generator now includes explicit `@font-face` referencing captured `noto-sans-devanagari.woff2`; root project entrypoint adjusts the URL to its own relative path.
 - Workflow installs the free `woff2` package, converts the Noto Sans Devanagari TTF to WOFF2, asserts output exists, and records source/output SHA-256 before HyperFrames lint.
 - This addresses the exact prior lint finding (OS font alone is not cloud-captured). Runtime lint and block-01 smoke have not yet been run; no success is claimed.
+
+
+## Shaurya Bhawan — PR #132 captured-font fix merged; next render gate — 2026-12-13
+- PR #132 merged to main (squash) at `e28a2b4de06772a3557587c0ca71b66a0fb4a3b0`; all 12 reported check-runs completed (8 success, 4 skipped; no failed or pending checks).
+- The PR packages Noto Sans Devanagari as captured WOFF2, adds explicit `@font-face` to each block composition, rewrites the root entrypoint font URL, and records font hashes. This is code/config evidence, not a runtime render pass.
+- Next authorized action: launch exactly one new modular workflow attempt after this register update. Gate order remains: build/validate 27 compositions → HyperFrames lint → silent block-01 smoke render and ffprobe → Blender benchmark → all 27 silent renders → FFmpeg assembly with the narration muxed once → final media QC/SHA.
+- The historical 24-block reference was superseded by the registered 27-block shot list; do not silently revert the current production plan to 24.
+- No Whisper/transcription/subtitles, paid tools/services, credentials, destructive cleanup, or YouTube publication. No final film is claimed until a validated MP4 exists.
+- Status: **PARTIAL / BLOCKED pending runtime WOFF2 lint + block-01 smoke**.
