@@ -2724,3 +2724,10 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - **REGISTER FIRST:** Detailed register updated with evidence and remediation plan in commit `eb69932b24bcb23f43394ce94cfb5a5e32281ffd` before workflow code changes.
 - **REMEDIATION PLAN:** Use Whisper `base` rather than `small` on the CPU hosted runner; add a bounded timeout and explicit timing/log markers. Keep Hindi transcription, fail-closed behavior and all HyperFrames/render/QC gates. No skipping gates.
 - **STATUS: PARTIAL / BLOCKED at transcription.** No MP4/render/QC/artifact accepted. Do not report completion until actual MP4 and QC artifact are inspected.
+
+
+## Shaurya Bhawan visual-direction redesign — 2026-12-13
+- Registered the scene-by-scene director's treatment, narration-timed shot planning, layered composition, Hindi typography/caption-safe-zone system, scene-local DOM lifetimes, and pre-render frame-sample review before implementation.
+- Latest verified run 49061123223 passed audio/hash, transcription and composition build but failed HyperFrames validation (35 errors, 27 warnings, 40 info); render and final QC were skipped. No final MP4 exists.
+- Detailed scope, scene arc, acceptance gates and safety boundaries: `register/SHAURYA_BHAWAN_VOICE_FILM_PILOT.md`.
+- Status remains PARTIAL / BLOCKED at visual validation; no merge or public publishing.
