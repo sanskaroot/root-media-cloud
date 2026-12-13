@@ -64,6 +64,10 @@ def main():
         raise SystemExit(f"Duration reconciliation failed: assembled={final_duration:.6f}, narration={expected:.6f}")
     audio=Path(a.audio)
     if not audio.is_file(): raise SystemExit("Original continuous narration source is missing")
+    audio_probe=probe(audio)
+    audio_duration=float(audio_probe["format"]["duration"])
+    if abs(audio_duration-expected)>0.05:
+        raise SystemExit(f"Original narration duration mismatch: {audio_duration:.6f}s vs {expected:.6f}s")
     graph=[]
     previous="[0:v]"
     for i,offset in enumerate(offsets,1):
@@ -80,11 +84,12 @@ def main():
     run(cmd)
     final=probe(a.output)
     video=next((s for s in final["streams"] if s.get("codec_type")=="video"),None)
-    audio_stream=next((s for s in final["streams"] if s.get("codec_type")=="audio"),None)
+    audio_streams=[s for s in final["streams"] if s.get("codec_type")=="audio"]
+    audio_stream=audio_streams[0] if audio_streams else None
     subtitles=[s for s in final["streams"] if s.get("codec_type")=="subtitle"]
     actual=float(final["format"]["duration"])
     checks={"video_stream":bool(video),"dimensions":bool(video and (video.get("width"),video.get("height"))==(1920,1080)),
-            "fps":bool(video and video.get("avg_frame_rate")=="30/1"),"audio_stream":bool(audio_stream),
+            "fps":bool(video and video.get("avg_frame_rate")=="30/1"),"exactly_one_audio_stream":len(audio_streams)==1,
             "no_subtitles":not subtitles,"duration_reconciled":abs(actual-expected)<=0.15,
             "all_27_hashes_verified":len(records)==27}
     # Detect long black/frozen intervals; a short intentional closing fade is allowed.
@@ -97,10 +102,23 @@ def main():
             if match: black_intervals.append([float(match.group(1)),float(match.group(2))])
     internal_black=[x for x in black_intervals if x[0]<expected-0.5 and x[1]<expected-0.25]
     checks["no_long_internal_black_frames"]=not internal_black
+    freeze=run(["ffmpeg","-hide_banner","-i",a.output,"-vf","freezedetect=n=-50dB:d=2.0",
+                "-an","-f","null","-"],True).stderr
+    freeze_intervals=[]
+    starts=[]
+    for line in freeze.splitlines():
+        start=re.search(r"freeze_start:([0-9.]+)",line)
+        end=re.search(r"freeze_end:([0-9.]+)",line)
+        if start: starts.append(float(start.group(1)))
+        if end and starts:
+            finish=float(end.group(1)); begin=starts.pop(0)
+            freeze_intervals.append([begin,finish,finish-begin])
+    internal_freezes=[x for x in freeze_intervals if x[2]>2.0 and x[0]<expected-0.5]
+    checks["no_long_internal_frozen_frames"]=not internal_freezes
     qc={"result":"PASS" if all(checks.values()) else "FAIL","checks":checks,
         "duration_seconds":actual,"expected_duration_seconds":expected,
         "transition_seconds":transition,"transition_offsets_seconds":offsets,
-        "blocks":records,"black_intervals":black_intervals,"probe":final,
+        "blocks":records,"black_intervals":black_intervals,"frozen_intervals":freeze_intervals,"probe":final,
         "sha256":sha(Path(a.output))}
     Path(a.qc_output).write_text(json.dumps(qc,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(qc,indent=2))
