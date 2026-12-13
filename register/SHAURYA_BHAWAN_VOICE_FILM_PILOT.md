@@ -1031,3 +1031,29 @@ REGISTERED FIRST — modern polish revision authorized; implementation and fresh
 - Feature branch only; no main merge, public publishing, paid service/API, new credentials, or destructive cleanup.
 - Before Block 02 implementation, recover the exact next narration segment and its verified timing from the existing source transcript/artifact. Do not invent its script or timing.
 - Current status: Block 01 benchmark locked; Block 02 authorized, script/timing recovery required before build.
+
+## Block 02 — registered production brief (2026-12-13)
+
+### Exact source window and provisional Hindi reading
+- Source transcript: existing Whisper Hindi-base artifact from run 49061123223, artifact 16653539057; do not re-transcribe or invent new narration.
+- Block window: **10.000s–20.000s** of the immutable narration; local silent render duration 10.000s; 1280x720, 30fps, 300 frames.
+- ASR token sequence in this window (source timestamps retained relative to original audio): `Surakcha` 9.72–10.73 (overlap at Block 01 tail), `se` 10.73–10.98, `chude` 10.98–11.68, `hajaarof` 11.68–12.04, `Mahatapoon` 12.04–12.60, `Faisalye` 12.60–13.16, `lye` 13.16–13.27, `ne` 13.33–13.38, `wale` 13.38–13.58, `hdi` 13.58–14.18, `ka` 14.18–14.58, `riyo` 14.60–14.81, `ka` 14.81–14.92, `mukhyala` 14.92–15.40, `Agar` 15.45–15.69, `ala` 15.69–15.92, `ghalag` 15.92–16.36, `jagohe` 16.36–16.80, `par` 16.80–17.02, `bata` 17.02–17.31, `ho` 17.31–17.46, `to` 17.46–17.61, `onke` 17.61–17.91, `beach` 17.91–18.28, `talmeel` 18.28–18.80, `banane` 18.84–19.24, `mi` 19.24–19.38, `kitne` 19.39–19.69, `muski` 19.98–20.13, `lathir` 20.13–20.57, `ho` 20.57–20.72, `ki` 20.72–21.00.
+- Provisional editorial reading (ASR-derived; verify against source audio before final master): “सुरक्षा से जुड़े हज़ारों महत्वपूर्ण फ़ैसले लेने वाले अधिकारियों का मुख्यालय। अगर अलग-अलग जगहों पर बँटा हो, तो उनके बीच तालमेल बनाने में कितनी मुश्किल होती होगी?” The Block 02 visual window ends mid-sentence around “होगी/कि”; do not fabricate a sentence ending or add words not spoken.
+- Keep source timestamps absolute in the master map; derive block-local time by subtracting 10.000s. Do not overlap/miss spoken words at the cut: include the 9.72–10.73 “सुरक्षा” token in Block 02 as a deliberate continuation/hold from Block 01 if needed, while preserving the single continuous narration in final master.
+
+### Visual treatment
+- Story: transition from the protection/boundary motif into the scale of national-security decisions, then show the challenge of coordination when directorates/offices are spread across locations.
+- Use a subject-matched visual sequence: (1) refined defence/security decision network with multiple connected nodes; (2) dignified command/administrative officers reviewing maps/documents in a non-identifiable, non-sensitive office; (3) multiple separated office buildings/locations; (4) animated connecting routes that visibly become complex, setting up the need for a unified headquarters in the next story beat.
+- No real operational maps, classified-looking screens, tactical details, identifiable real personnel, or fabricated official scenes.
+- Evaluate free real-photo inserts only where the image is directly relevant and reuse rights are clear. Prefer official media with explicit reuse terms, Wikimedia Commons public-domain/CC-licensed files, or other verified free licences; record image URL, author/agency, licence and attribution. If terms are unclear, do not download/use it. Small framed photo inserts may be used as editorial evidence cards, not as a substitute for coherent scene composition.
+- Palette is scene-specific: security network = deep teal/emerald with restrained gold signal lines; office/administrative scene = warm natural daylight, ivory/wood/stone and muted olive; separated locations = cool slate/blue-grey with amber route highlights. Maintain balanced saturation and high Hindi-text contrast.
+- Text: use one complete short narration-faithful sentence/phrase per designed lower-third/presentation card, not a stack of tiny words. Each card enters slowly, settles and holds for readability, then exits gracefully before the next card. Respect the source's tight 10-second window; if full sentence cannot be held legibly, split only at natural spoken phrase boundaries, not by inventing copy.
+- GSAP timeline must drive all motion deterministically; Three.js contributes meaningful depth/network nodes/links or camera-space elements, not decorative noise. HyperFrames lint must pass. No independent requestAnimationFrame loop.
+
+### Acceptance / execution gates
+- Register-first update committed before Block 02 code changes.
+- Block 02 is silent video only; original voice is added once during final 27-block assembly.
+- Run lint, render, format/frame QC, black/freeze detection, inspect the actual MP4/contact sheet, and record SHA/artifact.
+- User review remains required before Block 03.
+- Feature branch only; no paid assets/services, credentials, public publishing, main merge, or destructive cleanup.
+- Status: REGISTERED / IMPLEMENTATION AUTHORIZED / SOURCE TIMING RECOVERED; editorial transcript wording remains provisional due ASR uncertainty.
