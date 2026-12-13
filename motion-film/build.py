@@ -171,6 +171,40 @@ storyboard = {
     "resolution": "1920x1080",
     "transcript_source": transcript_source,
     "scene_beats": [{"kind": b[0], "start": round(b[1],3), "title": b[2], "subtitle": b[3]} for b in clean],
+# Director's shot treatment: explicit visual hierarchy, camera language and timed micro-beats.
+DIRECTION = {
+    "opening": ("Establish the film's thesis with a restrained monumental emblem.", "Slow axial push-in; orbit lines resolve into a central insignia.", "Deep field / orbit geometry / hero title / quiet metadata.", "Gold-line iris into the India map."),
+    "map": ("Move from national scale to the Delhi destination.", "High-altitude cartographic push; route draws to a precise pin.", "India silhouette / route / destination pin / coordinate labels.", "Route line becomes the legacy timeline."),
+    "legacy": ("Connect the historic South Block era to the new chapter.", "Lateral tracking move across a single illuminated timeline.", "Historic block / timeline rail / new headquarters marker.", "Timeline rail extends into the Delhi locator grid."),
+    "location": ("Ground the story geographically without implying sensitive detail.", "Measured top-down push with a single locator pulse.", "Abstract cantonment grid / one locator / place label.", "Locator ring expands into the building's central circle."),
+    "reveal": ("Introduce the conceptual headquarters as the film's hero object.", "Three-plane parallax; wings separate, then the core locks into place.", "Back plane / east-west wings / central circular motif / title.", "Architectural line sweep into the scale sequence."),
+    "scale": ("Make the three verified scale facts memorable and legible.", "One deliberate counter reveal per metric; no simultaneous clutter.", "40 acres / 8 storeys / approx. 5,500 personnel; one metric hierarchy.", "Numerals resolve into architectural grid lines."),
+    "design": ("Explain the East-West wing and Ashoka-Chakra-inspired central form.", "Orbit around the central form; fine linework traces the geometry.", "Conceptual wings / circular core / restrained labels.", "Circular geometry becomes the green-systems cycle."),
+    "green": ("Translate official green-building features into simple visual metaphors.", "Three sequential reveals with a connecting energy/water flow.", "Energy efficiency / rainwater harvesting / renewable systems.", "Flow line branches into the directorate network."),
+    "integration": ("Show multiple directorates working under one roof.", "Hub-first reveal; connections draw outward in a controlled sequence.", "Central hub / four functional nodes / connecting lines.", "Network contracts to a single central point."),
+    "outro": ("Close with dignity, gratitude and a memorable final title.", "Slow push to a stable final composition; hold for the final spoken line.", "Conceptual building silhouette / title / Jai Hind / negative space.", "No further transition; clean end hold.")
+}
+shot_plan = []
+for i, beat in enumerate(clean):
+    kind, start, title, subtitle = beat
+    end = clean[i + 1][1] if i + 1 < len(clean) else DURATION
+    purpose, camera, layers, handoff = DIRECTION.get(kind, ("Advance the narration.", "Controlled push.", "Single hero visual and title.", "Gold-line wipe."))
+    shot_plan.append({
+        "shot": i + 1, "kind": kind, "in_seconds": round(start, 3), "out_seconds": round(end, 3),
+        "duration_seconds": round(end - start, 3), "purpose": purpose, "camera_direction": camera,
+        "layer_order_back_to_front": layers, "headline": title, "supporting_copy": subtitle,
+        "caption_safe_zone": {"left": 180, "right": 180, "bottom": 112, "max_height": 142},
+        "transition_out": handoff,
+        "micro_beats": [
+            {"at": round(start, 3), "action": "Establish composition and scene title."},
+            {"at": round(min(start + 0.8, end), 3), "action": "Reveal primary visual subject."},
+            {"at": round(min(start + 2.0, end), 3), "action": "Resolve secondary detail / motion accent."},
+            {"at": round(max(start, end - 0.5), 3), "action": "Settle composition for next narration beat."}
+        ]
+    })
+storyboard["director_shot_plan"] = shot_plan
+storyboard["visual_acceptance"] = {"scene_local_lifetimes": True, "captions_in_dedicated_safe_band": True, "unintended_text_collisions_allowed": False, "conceptual_architecture_only": True}
+
     "caption_groups": len(caption_items),
     "source_audio": "assets/narration.wav",
     "visual_note": "Original conceptual 2D vector/isometric artwork; not an exact architectural plan or security depiction."
@@ -292,9 +326,9 @@ body{font-family:"Noto Serif Devanagari","Noto Sans Devanagari",serif}
 .scene-copy{position:absolute;left:118px;top:205px;width:790px;z-index:5}
 .scene-title{font-size:94px;font-weight:900;line-height:1.18;letter-spacing:-.035em;color:#F3EBDD;text-shadow:0 14px 42px rgba(0,0,0,.24)}
 .scene-sub{margin-top:26px;font-size:36px;line-height:1.5;color:#B8C7CE;max-width:760px}
-.scene-visual{position:absolute;right:90px;top:155px;width:900px;height:700px;display:flex;align-items:center;justify-content:center}
+.scene-visual{position:absolute;right:90px;top:145px;width:900px;height:620px;display:flex;align-items:center;justify-content:center}
 .scene-footer{position:absolute;left:118px;right:118px;bottom:62px;display:flex;justify-content:space-between;border-top:1px solid rgba(201,164,92,.5);padding-top:18px;font:600 18px "IBM Plex Mono",monospace;letter-spacing:.2em;color:#8FA8B8}
-.spoken-caption{position:absolute;z-index:1000;left:180px;right:180px;bottom:112px;max-height:142px;overflow:hidden;text-align:center;font-size:40px;font-weight:800;line-height:1.38;color:#FFF8E9;text-shadow:0 3px 18px #000;background:linear-gradient(180deg,rgba(16,28,43,.76),rgba(16,28,43,.96));border:1px solid rgba(201,164,92,.62);border-radius:14px;padding:16px 30px;opacity:0;visibility:hidden}
+.spoken-caption{position:absolute;z-index:1000;left:180px;right:180px;bottom:112px;max-height:142px;overflow:hidden;white-space:normal;overflow-wrap:anywhere;text-align:center;font-size:40px;font-weight:800;line-height:1.32;color:#FFF8E9;text-shadow:0 3px 18px #000;background:linear-gradient(180deg,rgba(16,28,43,.76),rgba(16,28,43,.98));border:1px solid rgba(201,164,92,.62);border-radius:14px;padding:14px 30px;opacity:0;visibility:hidden}
 .scene-opening .scene-copy{top:300px;width:820px}.scene-opening .scene-title{font-size:112px}.scene-opening .scene-visual{right:70px;top:180px}
 .hero-emblem{position:relative;width:560px;height:560px;display:grid;place-items:center}
 .orbit{position:absolute;border:2px solid rgba(201,164,92,.55);border-radius:50%;inset:20px}
