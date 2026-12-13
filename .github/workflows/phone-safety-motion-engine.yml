@@ -53,7 +53,7 @@ jobs:
           DO_NOT_TRACK: '1'
         run: |
           set -euo pipefail
-          npm install --prefix phone-safety --no-save --no-package-lock --no-audit --no-fund gsap@3.14.2
+          npm install --prefix phone-safety --no-save --no-package-lock --no-audit --no-fund gsap@3.14.2 three@0.160.1
           npx --yes hyperframes@0.10.18 --version
           npm ls --prefix phone-safety --depth=0
 
