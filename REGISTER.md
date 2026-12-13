@@ -3135,3 +3135,16 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - GitHub run `49094633298` is the intended 20-frame benchmark run; it is running at the time of this entry. Benchmark output/QC and measured runtime are not yet verified.
 - Because the script and workflow were committed in two sequential pushes, GitHub also started run `49094630163` using the previous workflow definition. It is not the benchmark gate run and must be cancelled to avoid an unintended full render. No Actions cancellation write action is exposed through the current connected GitHub integration; user cancellation in the Actions UI is required.
 - **Status: IMPLEMENTED / RUNTIME VERIFICATION PENDING.** Do not start or claim the 300-frame render until the benchmark is inspected and its runtime is acceptable.
+
+
+## Phone-under-pillow reference remake — Sanskaroot Motion Engine — 2026-12-13
+- SCOPE: Produce an original 80–90s vertical Hindi explainer based on the user's supplied 85.89s reference Short (a9igyt1bLyM). Match its existing production level, pacing, scene density, text hierarchy and simple graphic-explainer visual grammar; no redesign or gratuitous polish.
+- ENGINE: Use the registered Sanskaroot Motion Engine constitution in register/SHAURYA_BHAWAN_VOICE_FILM_PILOT.md: Blender-authored stills/layers where useful, FFmpeg for image motion/assembly/encode/QC, HyperFrames + GSAP for deterministic scene/timeline/kinetic Hindi text, optional Three.js only if a shot truly needs 3D. Reuse existing pinned components; no parallel renderer.
+- A/B BENCHMARK: The 640x360/24fps/10s test measured Blender full animation 1,630.01s versus still + FFmpeg 4.70s (~347x for that exact test). This is a method benchmark, not a promise for this 86s portrait film or final resolution.
+- VISUAL INPUT: Reference scene/OCR analysis is for shot planning only. Do not use copied reference frames as final footage or make a near-identical frame-by-frame derivative. Recreate the same visual beats with original assets; only use source footage if the user supplies/establishes reuse rights.
+- FACTS: Verify health/science claims against authoritative sources before scripting; omit unverified cancer/statistics/brand warnings. Original wording and visuals only.
+- OUTPUT: One silent-first vertical 9:16 review MP4, target 1080x1920/30fps only if runner/pipeline supports it; otherwise record actual supported output. Add audio only from an authorized original source; no TTS. No public publishing.
+- BOUNDARIES: Free-first; one sequential GitHub-hosted runner; no paid APIs/services/runners, new credentials, public publish, main merge, destructive cleanup or unrelated repository changes.
+- DETAILED REGISTER: register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md.
+- FEATURE BRANCH: feat/motion-engine-phone-safety-20261213 (based on the current Sanskaroot Motion Engine blueprint branch).
+- STATUS: REGISTERED FIRST. Implementation/render/QC pending; no video completion claim.
