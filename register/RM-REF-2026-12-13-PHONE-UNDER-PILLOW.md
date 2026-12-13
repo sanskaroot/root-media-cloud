@@ -192,3 +192,15 @@ Register this feedback first → implement visual correction and genuine Three.j
 - The 24 scene intervals in prior analysis are not a substitute for original image files. No source image was extracted in this step, and no enhancement/render was started.
 - Next required input: provide the 24 original frames as a ZIP or upload the frame files in chat. Then inventory count/dimensions/checksums, run one-frame Blender/HyperFrames enhancement test, visually compare, and only then batch the remaining 23.
 - Status: RIGHTS CONFIRMED; SOURCE ASSETS NOT PRESENT/NOT RECOVERED; IMPLEMENTATION BLOCKED ON SOURCE FILES. This is a verified blocker, not a creative or renderer failure.
+
+
+## 2026-12-13 — User confirms Three.js + GSAP in source-frame enhancement
+- User explicitly adds Three.js and GSAP to the source-frame-first enhancement brief.
+- Preserve all 24 source-frame compositions and subject/camera placement. No newly invented scene compositions.
+- Blender: restrained per-frame asset enhancement only where measurable (lighting, material/depth polish, cleanup, subtle 2.5D layer separation); do not distort or replace source content.
+- Three.js: add controlled depth/parallax or camera treatment only where the source frame supports it; preserve composition and avoid introducing new objects/visual story elements.
+- GSAP: deterministic timelines for subtle motion, transitions, and typography/overlay timing in HyperFrames; avoid excessive motion.
+- HyperFrames: final scene timing/composition and assembly from the verified enhanced source assets. Keep FFmpeg/FFprobe for encode and technical QC.
+- Gate order: verify 24 source files and record dimensions/SHA-256 → enhance one frame → compare original/enhanced with user-facing evidence → only then batch remaining frames → assemble silent review MP4 → technical + human visual QC.
+- Existing source-asset blocker remains: no 24-frame archive or verified extracted files found in the repository. Do not start batch processing until source ZIP/files are provided or recovered.
+- Status: THREE.JS + GSAP REQUIREMENT REGISTERED; IMPLEMENTATION PENDING; SOURCE FILES BLOCKING.
