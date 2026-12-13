@@ -144,3 +144,13 @@ Register this feedback first → implement visual correction and genuine Three.j
 - Hero framing safe and larger; no unintended crop.
 - No opaque caption panel; multi-colour text directly on scene remains readable.
 - Technical QC plus visual contact sheet and representative motion review required. Technical pass alone is not visual acceptance.
+
+
+## Visual Upgrade v2 implementation activity
+- Register-first plan commit: `e241d0b4acee203cba6f732fd74f8d4940129f5e`.
+- Caption panel removal, direct colour-emphasised text, per-word GSAP reveal and per-scene SVG motion: `ef2d45bd0264477595aef6ce109da79348f754e9`.
+- Genuine Three.js module: 3D phone body/screen/camera island, pillow, lights, RF rings, particles; scene-linked GSAP transforms and camera animation: `345c800c1a526108f6c92eff23eba0ad23f4b57d`.
+- Pinned Three.js 0.160.1 in package manifest: `c44faf23195d00d63f6a8673ba805f4e0fcba0b5`; render workflow installs pinned Three.js: `d2d48b495a7ceaa5584a28e73ab56ad10eeaba01`.
+- First lint attempt exposed a literal escaped newline in the inline GSAP script. Exact syntax corrected in `2c42dae4892be94c1b0517d243af7b69981e6d27`. Earlier lint failure run #49116541646 was on pre-fix commit `ef2d45bd...`; render was skipped, no new MP4 created by that run.
+- Latest verification run after correction: #49116661835, queued at time of registration; previous full Three.js workflow run #49116594564 was in progress on prior commit. Do not count either as passed until final run and logs confirm.
+- Real-footage sourcing: a potentially suitable Wikimedia Commons CC BY-SA 4.0 photograph was identified: “The phone lying on the desk.jpg” by Ibrohim Toxirov, source page https://commons.wikimedia.org/wiki/File:The_phone_lying_on_the_desk.jpg. Its visible scene is a phone and charging cable on a desk, not a bedside scene; not yet downloaded or integrated. Licence attribution/share-alike obligations must be included if used. No real footage has yet been integrated into the current MP4.
