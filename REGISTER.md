@@ -3087,3 +3087,40 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Runtime estimates (including 15–40 minutes for a 4.5-minute film) remain hypotheses until the first-minute test measures actual wall-clock time.
 - **Current gate preserved:** latest Shaurya Bhawan Block 01 creative QC remains NOT APPROVED; Blocks 02–27 and final assembly stay locked until Block 01 is corrected and user-approved.
 - Commit for constitution: `bbc2415ddabc678f859bb21377000f48117ba41d`.
+
+
+## Hybrid pipeline implementation — Scene Classification Engine (registered before implementation) — 2026-12-13
+
+### Objective
+Begin the first bounded implementation slice under Hybrid Film Production Constitution v1. Build a deterministic scene-classification validator/planner that consumes a film manifest and assigns or validates the least-expensive suitable production mode.
+
+### Registered scope
+- Feature branch: `feature/hybrid-scene-classifier-v1`, based on current `main`.
+- Add a standalone Python scene-manifest validator/planner and a representative synthetic 60-second manifest (no private/user creative assets).
+- Supported modes: `still`, `image_motion`, `blender_animation`, `hybrid`.
+- Validate stable scene IDs/order, duration/frame arithmetic at 24fps, mode-specific required fields, asset dimensions/hash metadata, motion/transition declarations, text/audio cues, and review state.
+- Classification rules: use still + HyperFrames/GSAP/FFmpeg when the subject need not change pose; use Blender animation only for real character/object motion; hybrid when layered stills and separately animated elements are required. Missing/ambiguous fields fail closed rather than silently guessing.
+- The first-minute manifest must total exactly 60 seconds / 1,440 frames at 24fps and include a mixture of still/image-motion plus at least one transition, Hindi typography cue and audio cue. Blender animation is included only if the chosen sample explicitly needs true body/object motion.
+- Add deterministic unit tests for valid modes, invalid fields, frame totals, duplicate IDs/order, cache-key changes, and mode-specific constraints.
+- Prepare the next stage (not in this slice): Blender still renderer, 16-vs-48 sample visual benchmark, HyperFrames/FFmpeg renderer, cache execution, and 5–8 job concurrency benchmark.
+
+### Acceptance gates
+1. Update this Gate Register before implementation.
+2. Implement on the feature branch only; do not change `main`.
+3. Run Python unit tests, syntax checks, manifest validation and deterministic SHA/cache-key tests.
+4. Read back all changed files from GitHub and inspect the branch diff.
+5. Open a draft PR only after checks; no merge or Actions dispatch is included in this authorization.
+6. Do not launch the Shaurya Bhawan Block 01 production render or Blocks 02–27. Its creative approval gate remains NOT APPROVED.
+
+### Security / execution boundaries
+- Synthetic manifest and generated test data only; no private production assets, personal voice, credentials, external storage, paid APIs/runners, deployment or publishing.
+- No 20-job fan-out. No workflow dispatch. The 5–8 concurrency test is a later separately measured stage.
+- No destructive cleanup or edits to unrelated existing workflows.
+- Keep technical validation separate from human creative approval.
+
+### Initial status
+- Registration: COMMITTED before implementation.
+- Scene classifier implementation: PENDING.
+- Unit/static validation: PENDING.
+- PR: PENDING.
+- Runtime render: NOT AUTHORIZED / NOT STARTED.
