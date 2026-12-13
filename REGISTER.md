@@ -3068,3 +3068,11 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - The manifest's existing serial evidence logic invalidates Block 01 and downstream block states when Block 01 is re-rendered. No creative approval is implied by technical QC.
 - Gate: do not start Block 02 or a full 27-block production run until Block 01's technical checks and private visual inspection are complete and the user has reviewed the result.
 - No narration is embedded in the individual block; immutable narration remains a single final-assembly mux.
+
+
+## Shaurya Bhawan — Block 01 QC result (2026-12-13)
+- **RUN:** GitHub Actions run `49085901737` completed successfully; only Block 01 rendered. Blocks 02–27 were skipped.
+- **ARTIFACT:** `shaurya-bhawan-block-1-review`, artifact ID `16664092178`, retained through 2027-03-13.
+- **TECHNICAL QC:** PASS — 1920×1080, 30fps, H.264/yuv420p, 10.6s, silent block, non-blank sampled frames, motion between samples, SHA-256 verified (`d9726dd9872c0d4dc623ab11efb990f0def51990a32c148228d2a30dd6ffda9a`).
+- **CREATIVE QC:** NOT APPROVED — private review-strip inspection shows an abstract radial/geometric motif and editorial text, not the cinematic architectural Shaurya Bhawan imagery required by the brief. Automated QC explicitly reports human review required. HyperFrames lint also reports 1 error in the render log and needs investigation.
+- **GATE:** Do not mark Block 01 APPROVED; do not start Blocks 02–27. Revise Block 01 to use a clear, cinematic architectural hero scene with restrained green/gold/saffron grade and kinetic Hindi editorial typography, then rerender and repeat technical + private visual QC.
