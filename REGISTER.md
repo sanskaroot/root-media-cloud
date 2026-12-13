@@ -3124,3 +3124,18 @@ Begin the first bounded implementation slice under Hybrid Film Production Consti
 - Unit/static validation: PENDING.
 - PR: PENDING.
 - Runtime render: NOT AUTHORIZED / NOT STARTED.
+
+
+### Hybrid scene classifier v1 — implementation result — 2026-12-13
+- Feature branch: `feature/hybrid-scene-classifier-v1`; draft PR: https://github.com/sanskaroot/root-media-cloud/pull/142.
+- Register-first planning commit on main: `0ba08cbef3ff8cda068b4e2e1fddc3019f2b3acb`.
+- Added `scripts/hybrid_scene_classifier.py`: deterministic classification into `still`, `image_motion`, `blender_animation`, and `hybrid`; strict schema/field checks; 24fps whole-frame arithmetic; exact 1,440-frame first-minute gate; Hindi text/audio/transition requirements; asset dimension/SHA validation; per-scene SHA-256 cache keys including render settings.
+- Added synthetic fixture `films/fixtures/hybrid-first-minute.json`: six 10-second scenes totaling exactly 60 seconds / 1,440 frames at 854x480/24fps. Expected classification: 1 still, 3 image_motion, 1 blender_animation, 1 hybrid.
+- Added `tests/test_hybrid_scene_classifier.py` with ten contract tests covering valid manifest, all four modes, duplicate IDs, incorrect duration, non-frame-aligned duration, unsupported camera move, invalid asset hash, deterministic cache keys, cache invalidation on render-setting changes, and required Hindi text.
+- Added PR-only CI workflow `.github/workflows/hybrid-scene-classifier-ci.yml`; it runs Python compilation, unit tests, manifest validation and classification assertions. Workflow was introduced in this PR and is not yet present on base `main`, so no Actions run has been observed yet.
+- GitHub read-back verified all four implementation files plus the updated register. Structural read-back checks: all four modes present; fixture duration 60s/1,440 frames; non-cut transition present; CI includes unit-test and frame-total assertions.
+- **TEST EVIDENCE:** GitHub read-back/manifest arithmetic PASS. Python runtime unit tests and Actions CI: PENDING (not claimed as passed).
+- **SECURITY / EXECUTION BOUNDARY:** synthetic-only fixture; no private assets, voice, credentials, paid services, publishing, external storage, render dispatch, or 20-job fan-out. No Shaurya Block 01 render or Blocks 02–27 started.
+- **SHA:** registration `0ba08cbef3ff8cda068b4e2e1fddc3019f2b3acb`; implementation commits `448e20dcf5af794b30bb6181ff79832e6f49e2e6`, `47245a7ac4099e45c21e52d996a2c3c9e207a801`, `5df8976817c11582416b904cb4a9780c966c7771`, `25248d840523336da96993102fa586f371de4012`, fixture correction `d6773acb60a2833850002f60c0bb7f940818ebcb`.
+- **STATUS: IMPLEMENTED / READ-BACK PASS / RUNTIME TESTS PENDING / DRAFT PR OPEN / NOT MERGED.**
+- Next gate: obtain Python/CI test evidence, fix any failures, then request review/merge separately. The first-minute render pipeline (Blender stills, HyperFrames/FFmpeg assembly, 16-vs-48 sample benchmark, 5–8 concurrency benchmark) is the next implementation slice and has not started.

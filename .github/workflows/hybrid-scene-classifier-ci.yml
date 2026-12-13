@@ -1,0 +1,43 @@
+name: Hybrid scene classifier contract tests
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/hybrid_scene_classifier.py'
+      - 'films/fixtures/hybrid-first-minute.json'
+      - 'tests/test_hybrid_scene_classifier.py'
+      - '.github/workflows/hybrid-scene-classifier-ci.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  classifier-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Compile and run unit tests
+        run: |
+          set -euo pipefail
+          python -m py_compile scripts/hybrid_scene_classifier.py tests/test_hybrid_scene_classifier.py
+          python -m unittest discover -s tests -p 'test_hybrid_scene_classifier.py' -v
+      - name: Validate the 60-second proxy manifest
+        run: |
+          set -euo pipefail
+          python scripts/hybrid_scene_classifier.py films/fixtures/hybrid-first-minute.json > classifier-report.json
+          python - <<'PY'
+          import json
+          r=json.load(open("classifier-report.json",encoding="utf-8"))
+          assert r["valid"] is True
+          assert r["duration_frames"] == 1440
+          assert r["duration_seconds"] == 60
+          assert r["scene_count"] == 6
+          assert r["mode_counts"] == {"blender_animation": 1, "hybrid": 1, "image_motion": 3, "still": 1}
+          assert all(len(s["cache_key"]) == 64 for s in r["scenes"])
+          print("60-second manifest and deterministic scene plan contract PASS")
+          PY
