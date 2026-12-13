@@ -1,0 +1,9 @@
+{
+  "purpose": "Registered 10-second comparison: full Blender animation vs Blender still plus FFmpeg zoom/pan",
+  "resolution": "640x360",
+  "fps": 24,
+  "frames": 240,
+  "duration_seconds": 10,
+  "variants": ["A-full-blender", "B-still-plus-ffmpeg"],
+  "production_authority": false
+}
