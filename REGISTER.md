@@ -2929,3 +2929,12 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Workflow order corrected: build/validate 27 compositions first, then HyperFrames project discovery, composition listing, HTML lint and one-block render smoke test. Full Blender/render/assembly steps are downstream of the smoke gate.
 - Per-block CLI changed to documented `npx hyperframes render -c <composition> --output <file> --fps 30 --quality high`; unsupported/unverified `--composition` and `--workers` arguments removed.
 - Evidence so far is code-level only. Runtime smoke render, full 27-block render, Blender benchmark, assembly and final QC remain pending CI execution.
+
+
+## Shaurya Bhawan remediation merged and production authorization — 2026-12-13
+- User explicitly authorized all permissions required to complete this film, including merging the HyperFrames remediation and running the production workflow. This does not authorize paid services, YouTube publication, credential changes or destructive cleanup.
+- PR #131 merged successfully (squash); merge commit `00daca7b1ce046fbc6e27706336f64509bf535fb`. PR: https://github.com/sanskaroot/root-media-cloud/pull/131.
+- All 10 PR workflow checks completed successfully, including offline contracts, actionlint and the whisper.cpp CPU preflight. These checks verify repository contracts, not an actual HyperFrames render.
+- Remediation on main: build 27 compositions before HyperFrames discovery; generate root `motion-film/index.html`; use documented `hyperframes render -c` invocation; lint and smoke-render block 01; probe 1920x1080/30fps/silent/duration before any full block render.
+- Authorized next action: trigger exactly one new modular production run through the registered path-scoped marker; monitor this run only. If the smoke gate fails, do not run full render. If it passes, proceed through Blender benchmark, 27 block render, FFmpeg assembly and final QC. No YouTube publication.
+- Runtime film completion remains **PENDING** until the workflow produces and validates the final MP4.
