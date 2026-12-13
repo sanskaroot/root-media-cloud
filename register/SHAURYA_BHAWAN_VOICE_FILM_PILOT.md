@@ -566,3 +566,21 @@ REGISTERED FIRST — cinematic motion upgrade scope committed before implementat
 
 ### STATUS
 PARTIAL — serial per-block implementation is on a feature branch; static/hosted CI and first selected-block runtime evidence are pending. Human creative review and final FFmpeg assembly remain blocked.
+
+
+## Persistent block approval and final assembly gate — 2026-12-13
+
+**REGISTERED BEFORE IMPLEMENTATION.** The next phase is to implement a durable 27-row Git-tracked manifest, per-block run/artifact/SHA tracking, a separate explicit approval action, and a fail-closed final FFmpeg assembly workflow. A render is only RENDERED; only a separate manual review/approval action can mark a block APPROVED. Re-rendering invalidates prior approval. Final assembly must verify all 27 approved artifacts and hashes, derive xfade offsets from probed clip durations, mux the original continuous narration once, and run full technical QC. No final assembly or publishing until all gates pass.
+
+
+## Implementation update — persistent approval and assembly gate — 2026-12-13
+
+Implemented on `feat/shaurya-manifest-assembly-gate-20261213`:
+- Added a 27-row `production/shaura/manifest.json`, initially all `PENDING`.
+- Added `approval_manifest.py` for fail-closed `RENDERED → APPROVED` state transitions. Rendering records run ID, artifact name, SHA-256 and measured duration; approval requires explicit confirmation and exact run/SHA match. A rerender clears prior approval.
+- Updated the one-block render workflow to persist a successful block's evidence to the manifest after artifact upload.
+- Added a separate manual approval workflow that downloads the exact prior-run artifact, checks its run conclusion and recomputes the MP4 SHA before recording human approval.
+- Added `assemble_approved.py` and a separate manual FFmpeg assembly workflow. It requires 27/27 approvals, downloads exact artifacts across runs, checks hashes and durations, calculates xfade offsets from measured durations, muxes the immutable narration once, and checks the final stream/duration/subtitle/black-frame gates.
+- Added unit tests and a dedicated CI workflow for manifest state transitions and fail-closed behavior.
+- **Not yet verified:** GitHub Actions runtime, cross-run artifact retrieval, Git manifest write permissions, actionlint/YAML execution, FFmpeg filter execution on real block assets, and creative quality. No block has been rendered or approved by this phase; final master is not produced.
+- Status: PARTIAL pending CI and workflow runtime tests.
