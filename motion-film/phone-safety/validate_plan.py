@@ -22,5 +22,5 @@ assert abs(cursor-85.89) < 0.002, cursor
 all_copy=" ".join(x["title"]+" "+x["caption"] for x in d["scenes"]).lower()
 for unsafe in ("causes brain cancer","causes cancer","brain damage","dna टूटता है"):
     assert unsafe not in all_copy, unsafe
-assert "1.6 W/kg" in all_copy
+assert "1.6 w/kg" in all_copy
 print(json.dumps({"result":"PASS","scenes":len(d["scenes"]),"duration_seconds":cursor,"resolution":"720x1280","fps":30,"audio":"silent"},ensure_ascii=False,indent=2))
