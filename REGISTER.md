@@ -3171,3 +3171,11 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Registered-first implementation commits: GSAP/caption/motion `ef2d45bd`; Three.js 3D scene module `345c800c`; pinned Three.js package `c44faf23`; workflow install `d2d48b49`; inline syntax correction `2c42dae4`.
 - Current state: implementation committed; verification pending. Run #49116661835 is queued after exact lint syntax correction. Prior run #49116541646 failed lint before the syntax correction; no render from that run. No Three.js render pass or new MP4 is claimed yet.
 - Real footage/image not yet integrated. A Wikimedia Commons photo candidate was identified and licence details registered in the task record; actual asset integration remains pending.
+
+
+### Phone-under-pillow — Visual Upgrade v2 render QC — 2026-12-13
+- Run #49116661835 completed SUCCESS on `2c42dae4892be94c1b0517d243af7b69981e6d27`; all workflow stages passed, including 24-scene validation, lint, 85.9s render, FFprobe/motion/black-frame checks and artifact upload.
+- Review artifact ID `16676584762`; MP4 85.90s, 720x1280, 30fps, H.264/yuv420p, silent; SHA-256 `03745f68023ff3379a0f57f77de2efa559b24916560277e86af50a7d23a6fcfa`.
+- Technical QC PASS; human visual QC NOT ACCEPTED: hero artwork remains top-cropped in multiple scenes, central stage is underused/empty, and compositions repeat. Direct multicolour captions/no opaque panel are present, but creative acceptance is not met.
+- Three.js visible/runtime contribution and meaningful 3D scene motion are not independently evidenced; real photo/video footage is not integrated and no asset licence manifest is present. Do not claim these requirements complete.
+- Status: TECHNICAL GREEN; CREATIVE PARTIAL/BLOCKED; final delivery/publishing not approved. Detailed findings and next registered correction gate: `register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md`.
