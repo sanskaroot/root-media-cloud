@@ -166,3 +166,11 @@
 - Updated QA workflow to Python 3.11, download release narration, run CPU int8 Whisper, commit transcript artifacts, then execute Doctor/Lint/Validate/Inspect. Workflow permissions set to contents: write for the bot-generated transcript commit; workflow trigger paths exclude transcript outputs to prevent recursion.
 - Workflow YAML formatting was corrected after invalid escaped newline attempts. Current run `49153917219` is queued/running; do not claim transcript output until its transcription and commit steps complete.
 - Two earlier workflow runs failed before job creation due malformed YAML; current workflow file has normalized real newlines and is the active validation attempt.
+
+
+## USER CREATIVE DIRECTION — NO SUBTITLES (2026-12-14)
+- User explicitly confirmed: do NOT create or burn subtitles/captions/transcript overlays.
+- Use the existing approved working script at `videos/khan-sir-accident/script.md` as the narrative source.
+- Add only scene-specific kinetic typography: short headlines, key words, names, locations, dates and numbers, placed to support each shot. No full spoken-line captions and no word-by-word highlighting.
+- Keep the user's narration audio as the voice track; align scene timing to the narration duration, but do not run Whisper transcription.
+- The recently added Whisper/SRT pipeline is superseded by this direction and must be removed/disabled before further production implementation. Script remains the source of truth; retain factual/spelling verification flags and do not silently rewrite it.
