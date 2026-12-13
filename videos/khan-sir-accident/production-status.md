@@ -189,3 +189,10 @@
 - HyperFrames Validate was still IN_PROGRESS at the time of this snapshot; Visual Inspect was pending. Do not mark the run GREEN until both finish successfully.
 - Confirmed source script and 19-shot storyboard remain in the repository. The storyboard still contains obsolete subtitle/caption instructions; next implementation pass must revise those sections to scene-specific key text only, with no subtitles, transcript overlays, or word-by-word highlighting.
 - Narration remains an audio track; exact scene timing must be conformed to its verified duration. No render has been produced or QC-reviewed yet.
+
+
+## NO-SUBTITLE QA VERIFIED — 2026-12-14
+- Run 49154260855 completed SUCCESS. Steps passed: narration Release download + FFprobe, HyperFrames Doctor, Lint, Validate and Visual Inspect.
+- This validates the current composition structure and CI inspection only; it is not an MP4 render and does not establish final visual quality or audio synchronization.
+- Narration fetch/probe works in CI. The workflow output has not yet been persisted as a report, so exact duration/codec/SHA still need to be captured for the production record.
+- Next implementation is to remove all caption/subtitle semantics from storyboard/design and replace scene text with concise editorial headlines only; then revise the HTML shot copy accordingly. No Whisper, SRT, transcript overlay or full spoken-line captions.
