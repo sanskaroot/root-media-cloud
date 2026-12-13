@@ -3099,3 +3099,12 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Remediation plan: replace direct F-Curve access with Blender 5-compatible Action/Slot channel-bag traversal where available, and safely handle the case where the action exposes no fcurves. Keep the four camera keyframes and smooth Bezier interpolation intact. Add a static compatibility check before rerunning the hosted render.
 - Preserve the 10-second / 1280×720 / 30 FPS brief, silent block, and director approval gate. Do not start Blocks 02–27.
 - **Status:** BLOCKED at scene setup; remediation registered, implementation and rerun pending.
+
+
+### Blender Block 01 — Blender 5 render-engine compatibility failure registered before remediation — 2026-12-13
+- Second hosted attempt: run #49089588553; job 151002834092.
+- Verified steps: checkout PASS; Blender/FFmpeg installation PASS; Blender scene script launched. The earlier Action/F-curve compatibility failure was passed.
+- New failure evidence: Blender 5.0.1 reports available render engines as BLENDER_EEVEE, BLENDER_WORKBENCH, and CYCLES; the script's BLENDER_EEVEE_NEXT assignment is invalid in this build. Failure at scene setup line 61; render output was not created, QC failed because no MP4 existed, and artifact upload was skipped.
+- Remediation plan: inspect installed Blender 5.0.1 engine/API behavior and select a supported Eevee engine identifier only after verifying availability; add a preflight assertion that the selected engine exists before scene construction/render. Preserve intended Eevee look where supported, 48 samples if exposed, and exact 10s / 1280x720 / 30fps silent-block contract.
+- Re-run only Block 01. Inspect actual MP4 and review frames; no Blocks 02-27 until director review and approval.
+- Status: BLOCKED at render-engine setup. No video, technical QC pass, or review artifact exists from run #2.
