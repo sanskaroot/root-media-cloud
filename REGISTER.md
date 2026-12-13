@@ -3164,3 +3164,10 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - User praised the Hindi copy/readability improvement and requested targeted refinement, not a redesign: fix top visual framing/cropping; add meaningful motion inside all 24 scenes; use Three.js for genuine 3D depth/camera/object movement and GSAP extensively for orchestrated motion/timelines/transitions; use controlled multicolour Hindi typography; remove opaque caption backing panel; include real photographs/video where valuable and rights-cleared, with provenance/licence in the asset manifest.
 - Visual status remains **PARTIAL / NOT ACCEPTED** despite technical QC PASS. Contact-sheet review found framing/scale and excessive empty-space/repetition issues. Three.js was not used in the current render; do not claim it was integrated. Real assets are a required next-stage consideration, subject to licensing.
 - Sequence: register first (done in task register) → implement → render → inspect → technical and visual verification → commit/report. No paid services, new credentials, public publishing or main merge.
+
+
+## 2026-12-13 — Phone explainer Visual Upgrade v2 implementation
+- Detailed implementation activity and evidence: `register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md`.
+- Registered-first implementation commits: GSAP/caption/motion `ef2d45bd`; Three.js 3D scene module `345c800c`; pinned Three.js package `c44faf23`; workflow install `d2d48b49`; inline syntax correction `2c42dae4`.
+- Current state: implementation committed; verification pending. Run #49116661835 is queued after exact lint syntax correction. Prior run #49116541646 failed lint before the syntax correction; no render from that run. No Three.js render pass or new MP4 is claimed yet.
+- Real footage/image not yet integrated. A Wikimedia Commons photo candidate was identified and licence details registered in the task record; actual asset integration remains pending.
