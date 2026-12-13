@@ -3076,3 +3076,18 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - **TECHNICAL QC:** PASS — 1920×1080, 30fps, H.264/yuv420p, 10.6s, silent block, non-blank sampled frames, motion between samples, SHA-256 verified (`d9726dd9872c0d4dc623ab11efb990f0def51990a32c148228d2a30dd6ffda9a`).
 - **CREATIVE QC:** NOT APPROVED — private review-strip inspection shows an abstract radial/geometric motif and editorial text, not the cinematic architectural Shaurya Bhawan imagery required by the brief. Automated QC explicitly reports human review required. HyperFrames lint also reports 1 error in the render log and needs investigation.
 - **GATE:** Do not mark Block 01 APPROVED; do not start Blocks 02–27. Revise Block 01 to use a clear, cinematic architectural hero scene with restrained green/gold/saffron grade and kinetic Hindi editorial typography, then rerender and repeat technical + private visual QC.
+
+
+## Shaurya Bhawan — Blender-first Block 01 rebuild — 2026-12-13
+
+**DIRECTOR'S OVERRIDE — supersedes prior Block 01 renderer direction.**
+- Treat all previous renders and workflows as learning/evidence only; do not extend or reuse their visual compositions as the new film.
+- Rebuild Block 01 as a genuine Blender 3D cinematic shot, exactly 10 seconds, 1280×720 (720p), 30 FPS. User selected 720p specifically to reduce render time while retaining a strong viewing-quality target.
+- Blender is the primary scene renderer for this pilot. Design camera movement deliberately: cinematic establishing/reveal movement, meaningful parallax, foreground/midground/background depth, controlled motion blur only where useful, stable framing and a coherent action beat.
+- Creative lead is delegated to the assistant within the registered story meaning and user-approved direction. Prioritize a visually powerful, polished documentary-film scene over a technical demo or abstract placeholder.
+- Preserve the approved restrained darker cinematic palette: deep/natural greens, warm muted gold/yellow highlights, saffron accents. Avoid oversaturation and flashy effects. Typography, if needed by the narration, must be editorially meaningful and integrated with scene motion, not a substitute for the scene.
+- Block 01 must be rendered and saved independently. Run technical QC (resolution, 30 FPS, exact duration, codec, frame integrity, motion, no unintended blank/frozen frames, SHA-256) and inspect the actual rendered video/review frames.
+- Show Block 01 to the director for human creative review. Do not start Blocks 02–27 until the user reviews and approves Block 01. Technical QC PASS is not creative approval.
+- Individual block remains silent; original narration is preserved unchanged and muxed once only at final assembly. No subtitles/captions unless separately directed.
+- Free-first; no paid render service, new credentials, public publishing, or destructive cleanup.
+- **Status:** DIRECTIVE REGISTERED; Blender scene implementation, render, technical QC, and director review pending.
