@@ -17,7 +17,11 @@ jobs:
       - name: Install Blender and FFmpeg
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender ffmpeg
+          sudo apt-get install -y blender ffmpeg libegl1
+          echo '=== EGL runtime linker check ==='
+          ldconfig -p | grep -F 'libEGL.so.1'
+          echo '=== Blender runtime version ==='
+          blender --version | head -n 2
       - name: Preflight Blender video output and render a 2-frame smoke MP4
         env:
           BLENDER_OUTPUT: ${{ github.workspace }}/preflight.mp4
