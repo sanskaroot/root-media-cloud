@@ -3032,3 +3032,9 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Added CI contract coverage that builds and validates block 27 and checks the duration arithmetic.
 - Render workflow now has contents: write for its evidence-manifest commit and accepts a registered push-trigger payload as well as manual dispatch. The registered dispatch file is set to Block 01 only.
 - PR CI is rerunning after these corrections. No render is considered started until the PR is merged and the push-triggered run is observed.
+
+
+### Production execution mode — sequential 27-block loop — 2026-12-13
+- User directive: render blocks automatically in strict order 01→27 in one production run; after each block, save its MP4/review/QC/SHA evidence, run automated QC, and continue only on PASS. On any failure, stop immediately and preserve all prior completed blocks. No repeated user 'Next' prompts between blocks.
+- Automated QC PASS is a technical gate, not a claim of human creative approval. Final assembly remains locked until all 27 blocks have passed and their explicit creative-review approvals are recorded.
+- Keep each block as its own MP4 and review/QC evidence file; persist each successful block's manifest state before starting the next.
