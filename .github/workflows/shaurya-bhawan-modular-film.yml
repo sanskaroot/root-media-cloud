@@ -22,7 +22,8 @@ on:
       - '.github/dispatch/shaurya-bhawan-production.json'
 
 permissions:
-  contents: read
+  contents: write
+  actions: read
 
 concurrency:
   group: shaurya-bhawan-modular-film
@@ -30,6 +31,7 @@ concurrency:
 
 jobs:
   render-modular-film:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
@@ -102,6 +104,14 @@ jobs:
           npm install --no-audit --no-fund
           npm ls --depth=0 > ../output/node-dependencies.txt
           npx hyperframes telemetry disable
+
+      - name: Enforce serial predecessor approval before rendering
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'block' }}
+        env:
+          BLOCK_NUMBER: ${{ inputs.block_number }}
+        run: |
+          set -euo pipefail
+          python3 motion-film/blocks/approval_manifest.py check-next --block "$BLOCK_NUMBER"
 
       - name: Build and validate only the selected block composition
         env:
@@ -212,3 +222,21 @@ jobs:
             motion-film/capture/assets/fonts/
           if-no-files-found: warn
           retention-days: 90
+
+      - name: Record successful block render in durable manifest
+        if: ${{ success() && github.event_name == 'workflow_dispatch' && inputs.mode == 'block' }}
+        env:
+          BLOCK_NUMBER: ${{ inputs.block_number }}
+          ARTIFACT_NAME: ${{ format('shaurya-bhawan-block-{0}-review', inputs.block_number) }}
+        run: |
+          set -euo pipefail
+          python3 motion-film/blocks/approval_manifest.py record-render \
+            --block "$BLOCK_NUMBER" --run-id "$GITHUB_RUN_ID" \
+            --artifact-name "$ARTIFACT_NAME" \
+            --qc "output/block-$(printf '%02d' "$BLOCK_NUMBER")-qc.json" \
+            --commit "$GITHUB_SHA"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add production/shaura/manifest.json
+          git commit -m "Record Shaurya block $BLOCK_NUMBER render evidence"
+          git push origin HEAD:main
