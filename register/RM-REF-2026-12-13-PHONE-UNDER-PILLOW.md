@@ -311,3 +311,16 @@ Register this feedback first → implement visual correction and genuine Three.j
 - Visual spot-check of sampled frames confirms source-video imagery is present; sampled overlays need final review for collisions with original embedded English graphics/text. Do not mark final creative acceptance yet.
 - User asked for a link and intends to provide audio; request audio upload directly in chat, then align/mix and run final QC.
 - Status: TECHNICAL RENDER GREEN; AUDIO/FINAL CREATIVE ACCEPTANCE PARTIAL.
+
+
+## User production-direction update — audio handoff + smarter typography/motion (2026-12-13; REGISTER FIRST)
+- User approved the current moving-video review direction and praised the improvement. This is positive user feedback, not yet final audio-mixed acceptance.
+- For upcoming productions, make stronger, purposeful use of **Three.js + GSAP**: Three.js for genuine 3D depth, camera/object movement and layered spatial treatment where it improves the shot; GSAP for coordinated scene timelines, kinetic typography, reveals, transitions and motion. Avoid token usage; use the tools visibly and intelligently, while keeping render deterministic and efficient.
+- Typography must be context-aware and composition-led, not locked to the bottom caption strip. Place text at the top, bottom, center or other safe in-frame positions according to the visual beat; use occasional in-scene callouts only when they clarify the message. Maintain safe margins, readable contrast, hierarchy and avoid collisions with source footage/text. Do not put text everywhere merely for decoration.
+- Use FFmpeg's suitable filters/effects/motion treatments when they add value (e.g. controlled zoom/pan, fades, xfade, subtle colour/light treatment, audio fades/limiting); choose per scene and preserve clarity. Do not add effects gratuitously.
+- User will upload the narration/audio as an asset on the repository's GitHub Releases page. Use the release asset as the audio source after upload; verify the downloaded file and probe it before editing. Keep private audio out of Git history.
+- Audio duration may be slightly longer than the current 85.8s silent cut. Measure actual duration and speech boundaries; fit the video timing to the narration where sensible, or apply only a small, natural audio speed adjustment if needed. Preserve pitch and intelligibility; do not force a large speed-up or cut spoken words. If the mismatch is too large, report the measured difference and ask before a major editorial change.
+- After audio ingest: register source asset name/release tag/size/SHA, probe metadata, chosen timing strategy, FFmpeg filter chain, final render SHA, A/V sync and loudness/peak QC. Inspect opening/ending and scene transitions; export final MP4 only after technical and visual review.
+- Current silent draft remains: run 49121397696, artifact 16679083733, MP4 85.800s / 720x1280 / 30fps / H.264, SHA-256 5fba395d4390d4cc9915018fee504843ad48f744450b397f8e2bf0f046393cf9. It is a silent review draft, not the final audio-mixed video.
+- Release upload destination for the user: https://github.com/sanskaroot/root-media-cloud/releases . Do not invent an asset URL/tag until the user has uploaded it and the release metadata is verified.
+- Status: USER VISUAL DIRECTION REGISTERED; AUDIO ASSET AWAITING USER RELEASE UPLOAD; FINAL MIX/EXPORT PENDING.
