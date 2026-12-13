@@ -3076,3 +3076,14 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - **TECHNICAL QC:** PASS — 1920×1080, 30fps, H.264/yuv420p, 10.6s, silent block, non-blank sampled frames, motion between samples, SHA-256 verified (`d9726dd9872c0d4dc623ab11efb990f0def51990a32c148228d2a30dd6ffda9a`).
 - **CREATIVE QC:** NOT APPROVED — private review-strip inspection shows an abstract radial/geometric motif and editorial text, not the cinematic architectural Shaurya Bhawan imagery required by the brief. Automated QC explicitly reports human review required. HyperFrames lint also reports 1 error in the render log and needs investigation.
 - **GATE:** Do not mark Block 01 APPROVED; do not start Blocks 02–27. Revise Block 01 to use a clear, cinematic architectural hero scene with restrained green/gold/saffron grade and kinetic Hindi editorial typography, then rerender and repeat technical + private visual QC.
+
+
+## Hybrid Film Production Constitution v1 — 2026-12-13
+- **REGISTERED / ADOPTED:** `register/HYBRID_FILM_PRODUCTION_CONSTITUTION_V1.md` is the governing default for future film production.
+- Core rule: classify every scene and use Blender stills for static storytelling, HyperFrames/GSAP + FFmpeg for image motion/typography/transitions/audio/final assembly, and Blender animation only for shots that genuinely require character or object motion.
+- Default test: 854x480 at 24fps for a representative 60-second mixed-mode proxy; final master 1280x720 at 24fps. Render still assets at final or higher resolution to protect image quality.
+- Benchmark 16 vs 48 Eevee samples; test 5–8 concurrent jobs first. 20-way fan-out is an upper-bound experiment, not a guaranteed or default operating mode. Respect GitHub Actions terms, quotas and fair-use limits; no paid runner/service without approval.
+- Require scene-manifest-driven cache keys, changed-scenes-only rebuilds, SHA-256 evidence, FFprobe/QC, and separate technical and human creative approval.
+- Runtime estimates (including 15–40 minutes for a 4.5-minute film) remain hypotheses until the first-minute test measures actual wall-clock time.
+- **Current gate preserved:** latest Shaurya Bhawan Block 01 creative QC remains NOT APPROVED; Blocks 02–27 and final assembly stay locked until Block 01 is corrected and user-approved.
+- Commit for constitution: `bbc2415ddabc678f859bb21377000f48117ba41d`.
