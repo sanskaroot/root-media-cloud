@@ -1,0 +1,145 @@
+name: Shaurya Bhawan — Modular Cinematic Production
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shaurya-bhawan-modular-film
+  cancel-in-progress: false
+
+jobs:
+  render-modular-film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout registered feature branch
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Setup Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+
+      - name: Install free render tools and fonts
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install --yes ffmpeg blender fonts-noto-core fonts-ibm-plex fonts-dejavu-core python3-pil
+          node --version
+          npm --version
+          python3 --version
+          blender --version | head -n 2
+          ffmpeg -version | head -n 2
+          ffprobe -version | head -n 1
+          fc-cache -f
+          mkdir -p output motion-film/assets motion-film/capture/assets/fonts
+          SANS_FONT="$(fc-match -f '%{file}' 'Noto Sans Devanagari:style=Regular')"
+          SERIF_FONT="$(fc-match -f '%{file}' 'Noto Serif Devanagari:style=Regular')"
+          test -s "$SANS_FONT"
+          test -s "$SERIF_FONT"
+          cp "$SANS_FONT" motion-film/capture/assets/fonts/noto-sans-devanagari.ttf
+          cp "$SERIF_FONT" motion-film/capture/assets/fonts/noto-serif-devanagari.ttf
+          fc-list | grep -Ei 'Noto Sans Devanagari|Noto Serif Devanagari|IBM Plex Mono' > output/font-list.txt
+
+      - name: Download and verify immutable narration source
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --retry-delay 2 \
+            'https://github.com/sanskaroot/root-media-cloud/releases/download/Shaurya/shaurya.audio.mp3' \
+            --output output/source-original.mp3
+          test "$(stat -c %s output/source-original.mp3)" -eq 6494385
+          echo '384ffb1ff5a24b1ae629c9abd18da1c7e188ecb8028b51fdfd806ac4dd4d5469  output/source-original.mp3' | sha256sum --check -
+          ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,sample_rate,channels -of json output/source-original.mp3 > output/source-probe.json
+          python3 - <<'PY'
+          import json
+          p=json.load(open("output/source-probe.json"))
+          d=float(p["format"]["duration"])
+          assert abs(d-268.458667)<0.05, f"Unexpected narration duration: {d}"
+          print(f"Verified source duration: {d:.6f}s")
+          PY
+
+      - name: Process a separate continuous narration master
+        shell: bash
+        run: |
+          set -euo pipefail
+          ffmpeg -hide_banner -y -i output/source-original.mp3 -vn \
+            -af "highpass=f=70,lowpass=f=15000,acompressor=threshold=-18dB:ratio=2:attack=15:release=120:makeup=1,loudnorm=I=-16:TP=-1.5:LRA=8" \
+            -ar 48000 -ac 2 -c:a pcm_s16le motion-film/assets/narration.wav
+          sha256sum output/source-original.mp3 motion-film/assets/narration.wav > output/audio-sha256.txt
+          ffprobe -v error -show_entries format=duration:stream=codec_name,sample_rate,channels -of json motion-film/assets/narration.wav > output/processed-audio-probe.json
+          ffmpeg -hide_banner -i motion-film/assets/narration.wav -af ebur128=framelog=verbose -f null - 2> output/source-loudness.log
+
+      - name: Install HyperFrames and GSAP
+        working-directory: motion-film
+        run: |
+          set -euo pipefail
+          npm install --no-audit --no-fund
+          npm ls --depth=0 > ../output/node-dependencies.txt
+          npx hyperframes telemetry disable
+          npx hyperframes info > ../output/hyperframes-info.txt
+
+      - name: Build and validate 27 independent compositions
+        run: |
+          set -euo pipefail
+          python3 motion-film/blocks/render_blocks.py --mode build | tee output/block-build.log
+          python3 motion-film/blocks/render_blocks.py --mode validate | tee output/block-plan-validation.json
+          test "$(find motion-film/blocks/compositions -maxdepth 1 -name 'block-*.html' | wc -l)" -eq 27
+          ! grep -R -Ei 'spoken-caption|transcript|subtitle|whisper' motion-film/blocks/compositions
+
+      - name: Benchmark one genuine 3D shot with Blender
+        id: blender_benchmark
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          /usr/bin/time -v python3 motion-film/blocks/render_blocks.py --mode benchmark 2>&1 | tee output/blender-benchmark-resource.log
+          test -s output/blender-benchmark.mp4
+          cat output/blender-benchmark.json
+
+      - name: Render all 27 blocks with benchmark-approved Blender subset
+        if: steps.blender_benchmark.outcome == 'success'
+        run: |
+          set -euo pipefail
+          /usr/bin/time -v python3 motion-film/blocks/render_blocks.py --mode render --use-blender 2>&1 | tee output/block-render.log
+
+      - name: Render all 27 blocks with HyperFrames fallback if Blender benchmark fails
+        if: steps.blender_benchmark.outcome != 'success'
+        run: |
+          set -euo pipefail
+          echo "Blender benchmark did not pass; no Blender use will be claimed. All shots use HyperFrames + GSAP." | tee output/blender-fallback.txt
+          /usr/bin/time -v python3 motion-film/blocks/render_blocks.py --mode render 2>&1 | tee output/block-render.log
+
+      - name: Assemble visual blocks and mux narration once
+        run: |
+          set -euo pipefail
+          python3 motion-film/blocks/assemble_blocks.py | tee output/assembly-qc.log
+
+      - name: Final integrity and no-subtitle guard
+        run: |
+          set -euo pipefail
+          test -s output/shaurya-bhawan-modular-film.mp4
+          test "$(find output -maxdepth 1 -name 'block-??.mp4' | wc -l)" -eq 27
+          ! ffprobe -v error -select_streams s -show_entries stream=codec_type -of csv=p=0 output/shaurya-bhawan-modular-film.mp4 | grep -q subtitle
+          sha256sum output/shaurya-bhawan-modular-film.mp4 > output/final-sha256.txt
+          ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,width,height,avg_frame_rate,pix_fmt,sample_rate,channels -of json output/shaurya-bhawan-modular-film.mp4 > output/final-probe.json
+
+      - name: Upload complete film and private review evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: shaurya-bhawan-modular-cinematic-film
+          path: |
+            output/
+            motion-film/blocks/shot-list.json
+            motion-film/blocks/README.md
+            motion-film/blocks/render_blocks.py
+            motion-film/blocks/assemble_blocks.py
+            motion-film/blocks/compositions/
+            motion-film/assets/narration.wav
+            motion-film/capture/assets/fonts/
+          if-no-files-found: warn
+          retention-days: 7
