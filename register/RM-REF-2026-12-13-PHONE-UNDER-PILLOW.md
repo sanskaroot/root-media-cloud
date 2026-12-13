@@ -256,3 +256,12 @@ Register this feedback first → implement visual correction and genuine Three.j
 - This direction supersedes prior wording that implied genuine full-3D conversion. No need for true 3D geometry in every scene.
 - Next implementation: inspect/fix existing HyperFrames integration from recorded lint failure; create a short 2.5D proof with source keyframe layers + GSAP camera/text movement; verify visual motion and render speed; then extend to full 85.8s.
 - Status: source ingest + 24 keyframes GREEN; creative direction clarified; 2.5D implementation/render pending.
+
+
+## Fast 2.5D composition + render workflow implemented — 2026-12-13
+- Added `motion-film/phone-safety-2p5d/index.html`: source-frame-led portrait composition with 24 script captions, GSAP timeline, per-shot slow push/pan/scale, subtle layered depth treatment, animated text and progress accents. This is a fast 2D/2.5D approach, not full 3D.
+- Added `.github/workflows/sleep-with-phone-2p5d-render.yml`: downloads and SHA-verifies source MP4; extracts 24 midpoint stills to composition media folder; generates local scene JSON; installs pinned GSAP 3.14.2 + HyperFrames 0.10.18; lints and renders 720x1280/30fps silent review; FFprobe QC and SHA-256; uploads MP4/evidence with 2-day retention. Source video and extracted frames are runner-local and not committed.
+- Workflow commits: composition `55d8c2d199c98803f59119349562e74836ede9ac`; workflow `74252976be5084d2575dbd7613e9f1b1ecff9ed8`; path correction `1b20f1ac15a2822fae2dfcb0c8464941049f67e1`.
+- Runs triggered automatically: `49120195150` (pre-path-fix version) and `49120210403` (path-corrected version, pending at registration time). Inspect the latest run before claiming render success.
+- Implementation intentionally does not force Blender/Three.js into every shot; GSAP + HyperFrames + 2.5D image treatment is the speed-first core. Three.js/Blender remain optional for only those hero shots where value is clear.
+- Status: 2.5D composition + workflow IMPLEMENTED; render result pending. Final visual QC is separate from technical QC.
