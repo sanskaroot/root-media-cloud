@@ -381,3 +381,31 @@ REGISTERED FIRST — cinematic motion upgrade scope committed before implementat
 - One-time path-scoped push trigger committed as `72217494ff34e564e046d1bdd848104ba5c4401e`; GitHub Actions run `49073524949` started successfully (`event=push`, workflow `Shaurya Bhawan — Modular Cinematic Production`).
 - Initial job evidence: checkout and Node 22 setup PASS; free render tools/fonts installation IN PROGRESS at last poll. Audio verification, 27 composition validation, Blender benchmark, block rendering, assembly and final QC are still pending.
 - This is one run only; do not dispatch or create another marker. Monitor run `49073524949`, inspect job logs and artifact, and report only verified evidence. No final film PASS until technical and human review complete.
+
+
+## MODULAR PRODUCTION FAILURE DIAGNOSIS & REGISTERED FIX — 2026-12-13
+
+### TEST EVIDENCE — RUN 49073524949
+- Workflow: https://github.com/sanskaroot/root-media-cloud/actions/runs/49073524949
+- Run SHA: `72217494ff34e564e046d1bdd848104ba5c4401e`; job `150952270816`; conclusion **FAILURE**.
+- PASS: checkout, Node 22 setup, Ubuntu FFmpeg/Blender/Noto font installation, original narration download and exact size/SHA-256 check, source duration probe (`268.458667s`), processed continuous WAV master generation, npm install (80 packages), HyperFrames telemetry disable.
+- FAIL: `npx hyperframes info` from working directory `motion-film/` returned `No composition found` / `No index.html file found` and exit code 1.
+- SKIPPED as a consequence: 27-composition build/validation, Blender benchmark, 27 block rendering, FFmpeg xfade assembly, final integrity/no-subtitle check. No finished MP4 was produced.
+- Diagnostic artifact ID `16659291740`, size `53,037,090` bytes, retention 7 days. It is not a video deliverable; it contains diagnostics and the processed narration WAV.
+
+### ROOT CAUSE
+- `render_blocks.py` generates composition HTML files at `motion-film/blocks/compositions/block-01.html` through `block-27.html`.
+- Workflow invokes `npx hyperframes info` with `working-directory: motion-film`, but that directory has no `index.html` entrypoint/project composition. The current workflow checks HyperFrames project discovery before its Python build step creates the 27 block documents.
+- This is a project bootstrap/entrypoint ordering defect, not a missing npm dependency: HyperFrames and GSAP installed successfully.
+
+### REMEDIATION REGISTERED — BEFORE CODE CHANGES
+1. Verify the installed HyperFrames CLI's supported project/entrypoint and render invocation contract; do not guess CLI flags.
+2. Add the minimal deterministic HyperFrames project entrypoint/bootstrap in `motion-film/` and ensure all 27 authored HTML compositions remain independently addressable. If the documented CLI expects a different root, invoke it from that correct root.
+3. Reorder workflow so the Python composition build runs before HyperFrames project discovery, then assert `index.html` and exactly 27 composition files exist.
+4. Validate the exact render invocation against one representative block (smoke render + ffprobe 1920x1080/30fps/silent/duration/SHA) before authorizing another full 27-block production run.
+5. Run Python syntax, workflow YAML/actionlint and relevant static checks. Update README and both registers with evidence. Only then run one full production job; no duplicate dispatch.
+
+### EXECUTION BOUNDARY / STATUS
+- Keep existing approved scope: free GitHub-hosted runner, no paid APIs/TTS, no Whisper/subtitles, no narration cuts, one continuous audio mux, 27 shot plan, no YouTube publish or destructive cleanup.
+- No Blender benchmark, 3D render, HyperFrames block render, FFmpeg assembly, final MP4, A/V QC or human review is claimed.
+- Status: **PARTIAL / BLOCKED — HyperFrames project entrypoint/bootstrap**. Audio preparation verified; film not rendered.
