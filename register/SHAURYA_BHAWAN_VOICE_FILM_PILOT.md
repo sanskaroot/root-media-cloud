@@ -345,3 +345,9 @@ REGISTERED FIRST — cinematic motion upgrade scope committed before implementat
 - Runtime code review flagged that the new pipeline has not yet been executed. In particular, confirm HyperFrames CLI composition invocation, 27 block composition/render output, Blender benchmark, actual per-block durations, xfade assembly, source/final duration alignment, and visual review before calling any stage PASS.
 - Legacy .github/workflows/shaurya-bhawan-voice-pilot.yml remains a separate manual-only legacy workflow that uses Whisper; do not dispatch it for this production. The approved production path is only .github/workflows/shaurya-bhawan-modular-film.yml.
 - Status at registration: authorization received; no merge or render claimed yet; runtime validation remains pending.
+
+
+## PRE-MERGE CHECK FAILURE / REMEDIATION REGISTERED — 2026-12-13
+- PR #130 was marked Ready for Review after explicit user approval. GitHub checks on head c0ddc2f52a1a2f7aa8cd76f2c8ef9415299aae93 exposed an actionlint/shellcheck failure in the modular workflow: `.github/workflows/shaurya-bhawan-modular-film.yml` uses a top-level `! grep ...` guard that triggers SC2251 under `set -e`.
+- Remediation before merge: replace the negated top-level command with an explicit `if grep ...; then ...; exit 1; fi` guard, rerun PR checks, and inspect the final head SHA/check conclusions. Do not merge while required checks are failing or in progress.
+- The current failure is workflow lint, not a render failure. Modular workflow has not run; Blender, HyperFrames, FFmpeg, audio sync and visual review remain unverified.
