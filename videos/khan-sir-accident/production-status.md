@@ -159,3 +159,10 @@
 - Audio source is now confirmed accessible to GitHub Actions. Binary download and ffprobe metadata were generated in the ephemeral runner, but the current workflow does not preserve the probe JSON or print it into a durable register. Exact duration/codec/SHA are therefore not yet recorded here.
 - Next registered implementation: add a free, self-hosted GitHub Actions transcription pass using multilingual Whisper (Hindi hint, word timestamps), save transcript + word timings + SRT as versioned text assets, and record FFprobe JSON/SHA in the project register. No paid transcription service or external API credits.
 - Once timings are available, add timed subtitle animation to the HyperFrames timeline and align composition duration to verified narration length. Render only after this sync and final QA.
+
+
+## WHISPER TRANSCRIPTION PIPELINE — IMPLEMENTED, RUNNING
+- Added `transcribe.py` (commit `7caf26c3891a0269e507bb7ebd55c3c14c9a2d49`): FFprobe metadata + SHA256, faster-whisper multilingual base model with Hindi hint, word timestamps, transcript JSON/TXT, grouped SRT and technical report.
+- Updated QA workflow to Python 3.11, download release narration, run CPU int8 Whisper, commit transcript artifacts, then execute Doctor/Lint/Validate/Inspect. Workflow permissions set to contents: write for the bot-generated transcript commit; workflow trigger paths exclude transcript outputs to prevent recursion.
+- Workflow YAML formatting was corrected after invalid escaped newline attempts. Current run `49153917219` is queued/running; do not claim transcript output until its transcription and commit steps complete.
+- Two earlier workflow runs failed before job creation due malformed YAML; current workflow file has normalized real newlines and is the active validation attempt.
