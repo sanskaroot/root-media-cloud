@@ -101,3 +101,31 @@ No PowerPoint, slide deck, or static slide renderer is part of this pipeline.
 - [ ] Render low-quality draft, inspect opening/middle/ending and scene snapshots.
 - [ ] Re-time against user's narration audio when supplied; FFmpeg loudness and mix QC.
 - [ ] Render final and inspect final MP4 with ffprobe and visual snapshots.
+
+
+## 8. USER-APPROVED TEXT POLICY — OVERRIDES OLDER SUBTITLE NOTES
+- NO subtitles, captions, transcript overlays, SRT, Whisper, or word-by-word speech highlighting.
+- The narration remains audio only. Script is the source for scene-specific editorial text.
+- Each shot displays only a concise headline / key phrase / name / place / date / number. These are visual labels, not a transcription of the spoken line.
+- Proposed shot text (final spelling and factual attribution must follow the script verification flags):
+  1. **खान सर का एक्सीडेंट** / **आधी रात**
+  2. **टक्कर की आवाज़** / **लोग जाग उठे**
+  3. **हाईवे पर क्या हुआ?**
+  4. **FORTUNER** / **भारी नुकसान**
+  5. **बिहार → पटना → आरा**
+  6. **9 दिसंबर** / **आरा**
+  7. **सफेद FORTUNER** / **पटना रवाना**
+  8. **रात 2:00 बजे**
+  9. **टोल प्लाज़ा के पास** (do not print “कुलड़िया” until spelling is verified)
+  10. **दृश्यता?**
+  11. **घना कोहरा** / **कम दृश्यता**
+  12. **हाईवे का बायाँ किनारा** / **रेत से भरा ट्रक** (attribute as reports/local accounts)
+  13. **कोहरे में आती SUV**
+  14. **टक्कर** / **फ्रंट डैमेज** / small “दृश्यात्मक पुनर्निर्माण”
+  15. **दाईं आँख के पास चोट** (non-graphic, attributed to the script/source)
+  16. **ब्लैक SCORPIO** / **मदद**
+  17. **अस्पताल**
+  18. **खतरे से बाहर**
+  19. **112?** / **सोशल मीडिया?** / small attribution “रिपोर्टेड दावा”
+- Keep each label on screen long enough to read; never reveal words in spoken-word order.
+- The above is concise editorial copy only. It does not certify exact audio timing; shot boundaries remain provisional until the narration duration is recorded.
