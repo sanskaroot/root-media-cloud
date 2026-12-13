@@ -117,3 +117,11 @@
 - HyperFrames skill references re-read. Confirmed composition clips require unique IDs plus start/duration/track metadata; master timeline remains paused and registered.
 - Previous QA run 49151864275: Doctor GREEN; Lint BLOCKED by missing font declarations. Font fix and clip metadata are committed, but no successful post-fix run has yet been returned by the commit-run lookup. Validate/inspect remain pending; no MP4 render exists.
 - Next: confirm a new QA run against commit 398f381; fix any remaining lint/validation/inspection findings before expanding the 19 scenes with shot-specific SVG/Three.js graphics and varied motion choreography.
+
+
+## AUDIO INTEGRATION + QA GATE — 2026-12-14
+- User will upload narration to a GitHub Release named `Khan Sir ACC`; audio not yet visible at inspection time.
+- Current `Khansir` release (release ID 480714738) contains only the 13,545,953-byte reference MP4; no narration audio asset yet. Do not substitute the reference soundtrack.
+- QA run 49152403774 on commit 233fcf1: Doctor PASS, Lint PASS, Validate PASS; Visual Inspect FAIL due to the full-frame #vignette layer being above and fully occluding scene text in shots 17 and 19 (same overlay may affect other shots). Root cause is layer order, not missing text.
+- Registered fix: place vignette behind shot content (above Three.js/atmosphere but below .shot) and rerun Visual Inspect.
+- After audio upload: locate exact audio asset in the named release, verify format/duration/SHA, transcribe once, create word-level timings, add narration track, subtitle animation and ducked music/SFX, then render and QC. No final render until audio is verified.
