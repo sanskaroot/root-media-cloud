@@ -41,6 +41,11 @@ def sha(path):
 def esc(s):
     return s.replace("&","&amp;").replace("<","&lt;").replace(">","&gt;").replace('"',"&quot;")
 
+def editorial_markup(text):
+    # Kinetic typography is authored as readable word groups, not subtitles.
+    words = esc(text).split()
+    return " ".join(f'<span class="word word-{i % 3}">{word}</span>' for i, word in enumerate(words))
+
 def svg_for(n, title, visual):
     # Original vector plates. The GSAP camera/layer choreography makes every plate an evolving shot.
     base = {
@@ -63,7 +68,7 @@ def composition(block, duration, outpath):
     n,start,end,title,visual,camera,engine,transition=block
     dur=duration
     artwork=svg_for(n,title,visual)
-    safe=esc(HINDI.get(n,title))
+    safe=editorial_markup(HINDI.get(n,title))
     # Unique choreography per block: distinct camera vector, timing, layer choreography and accents.
     dx=((n*37)%120)-60; dy=((n*23)%90)-45
     spin= (1 if n%2 else -1) * (8 + (n%5)*5)
@@ -74,24 +79,29 @@ def composition(block, duration, outpath):
 <style>
 @font-face{{font-family:'Noto Sans Devanagari';src:url('../../capture/assets/fonts/noto-sans-devanagari.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:block}}
 *{{box-sizing:border-box}}html,body{{margin:0;width:1920px;height:1080px;overflow:hidden;background:#081321}}
-#root{{position:relative;width:1920px;height:1080px;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#1d3850 0%,#0b1a2b 54%,#050b14 100%);color:#f6eedf}}
-.field{{position:absolute;inset:-10%;background:repeating-linear-gradient(0deg,transparent 0 79px,rgba(145,180,197,.08) 80px),repeating-linear-gradient(90deg,transparent 0 79px,rgba(145,180,197,.08) 80px);mask-image:radial-gradient(ellipse,black,transparent 75%);opacity:.55}}
-.haze{{position:absolute;width:1000px;height:1000px;left:460px;top:20px;border-radius:50%;background:radial-gradient(circle,rgba(209,170,99,.16),transparent 68%);filter:blur(20px)}}
+#root{{position:relative;width:1920px;height:1080px;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,#172b22 0%,#0a1713 48%,#030807 100%);color:#f6eedf}}
+.field{{position:absolute;inset:-10%;background:repeating-linear-gradient(0deg,transparent 0 79px,rgba(145,180,197,.08) 80px),repeating-linear-gradient(90deg,transparent 0 79px,rgba(145,180,197,.08) 80px);mask-image:radial-gradient(ellipse,black,transparent 75%);opacity:.32}}
+.haze{{position:absolute;width:1000px;height:1000px;left:460px;top:20px;border-radius:50%;background:radial-gradient(circle,rgba(196,151,66,.13),transparent 68%);filter:blur(24px)}}
+.saffron-haze{{left:980px;top:260px;width:760px;height:760px;background:radial-gradient(circle,rgba(194,91,38,.11),transparent 68%)}}
 .stage{{position:absolute;inset:0;transform-origin:50% 50%}}
 svg{{position:absolute;inset:0;width:100%;height:100%;overflow:visible}}
-.ring,.orbit{{fill:none;stroke:#d2ad6b;stroke-width:3;stroke-opacity:.72}}.r2{{stroke-dasharray:10 14}}.r3{{stroke:#f4e5c4;stroke-width:2}}
-.spokes path{{stroke:#9bb5c6;stroke-width:2;stroke-opacity:.4}}.core,.hub{{fill:#d2ad6b;stroke:#fff0d0;stroke-width:3}}
-.node{{fill:#203e55;stroke:#e3c17d;stroke-width:4}}.link,.route,.flow{{fill:none;stroke:#e4c17b;stroke-width:6;stroke-dasharray:1400;stroke-dashoffset:1400;stroke-linecap:round}}
-.land{{fill:#25435a;stroke:#d2ad6b;stroke-width:5;filter:drop-shadow(0 30px 24px #0008)}}.pin{{fill:#c94f3d;stroke:#fff0d0;stroke-width:5}}
-.wing{{fill:#35536a;stroke:#d2ad6b;stroke-width:5}}.wing2{{fill:#263f56}}.base{{fill:#1b3044;stroke:#8caabd;stroke-width:4}}
-.floor{{fill:#29465d;stroke:#e3c17d;stroke-width:4;opacity:.9}}
-.particle{{fill:#e9c77e;opacity:.65}}.leaf{{fill:#6d907d;stroke:#d2ad6b;stroke-width:6}}
-.editorial{{position:absolute;left:128px;bottom:104px;z-index:5;font:700 48px 'Noto Sans Devanagari',sans-serif;letter-spacing:.01em;color:#f7efdf;text-shadow:0 4px 24px #000;max-width:1300px}}
-.index{{position:absolute;right:130px;top:90px;font:600 20px monospace;letter-spacing:.28em;color:#d2ad6b}}
-.horizon{{position:absolute;left:8%;right:8%;bottom:80px;height:2px;background:linear-gradient(90deg,transparent,#d2ad6b,transparent);transform-origin:center}}
+.ring,.orbit{{fill:none;stroke:#b5a05d;stroke-width:3;stroke-opacity:.76}}.r2{{stroke-dasharray:10 14;stroke:#6f956c}}.r3{{stroke:#e6c56e;stroke-width:2}}
+.spokes path{{stroke:#6e9275;stroke-width:2;stroke-opacity:.38}}.core,.hub{{fill:#b99443;stroke:#e9d28d;stroke-width:3}}
+.node{{fill:#14291f;stroke:#c7a64e;stroke-width:4}}.link,.route,.flow{{fill:none;stroke:#c9a84e;stroke-width:6;stroke-dasharray:1400;stroke-dashoffset:1400;stroke-linecap:round}}
+.land{{fill:#1c3529;stroke:#c4a24a;stroke-width:5;filter:drop-shadow(0 30px 24px #0008)}}.pin{{fill:#c46b37;stroke:#f2d98e;stroke-width:5}}
+.wing{{fill:#294333;stroke:#c4a24a;stroke-width:5}}.wing2{{fill:#1b3024}}.base{{fill:#14251c;stroke:#78916c;stroke-width:4}}
+.floor{{fill:#20392b;stroke:#d4b253;stroke-width:4;opacity:.94}}
+.particle{{fill:#d7b65e;opacity:.58}}.leaf{{fill:#31583b;stroke:#c8a64b;stroke-width:6}}
+.editorial{{position:absolute;left:128px;bottom:104px;z-index:5;max-width:1420px;padding:24px 30px 26px 34px;border-left:5px solid #c99d43;background:linear-gradient(90deg,rgba(4,12,8,.76),rgba(4,12,8,.34),transparent);text-shadow:0 4px 24px #000}}
+.eyebrow{{display:block;margin-bottom:12px;font:600 17px monospace;letter-spacing:.32em;color:#d8b95e}}
+.title-line{{font:800 52px/1.35 'Noto Sans Devanagari',sans-serif;letter-spacing:.01em;color:#f5f0df}}
+.word{{display:inline-block;margin-right:.2em;white-space:nowrap}}.word-0{{color:#e7a15b}}.word-1{{color:#e7cb70}}.word-2{{color:#b2c69a}}
+.accent-rule{{display:block;width:220px;height:3px;margin-top:17px;background:linear-gradient(90deg,#d58b43,#e4c65d,#6c9567);transform-origin:left center}}
+.index{{position:absolute;right:130px;top:90px;font:600 20px monospace;letter-spacing:.28em;color:#d9b85d}}
+.horizon{{position:absolute;left:8%;right:8%;bottom:80px;height:2px;background:linear-gradient(90deg,transparent,#6f986d,#d8b650,#d58b43,transparent);transform-origin:center}}
 </style></head><body><div id="root" data-composition-id="b{n:02d}" data-width="1920" data-height="1080" data-fps="30" data-start="0" data-duration="{dur:.6f}">
-<div class="field"></div><div class="haze"></div><div class="stage"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Shaurya Bhawan conceptual motion artwork">{artwork}</svg></div>
-<div class="editorial">{safe}</div><div class="index">SHAURYA BHAWAN / {n:02d}</div><div class="horizon"></div></div>
+<div class="field"></div><div class="haze"></div><div class="haze saffron-haze"></div><div class="stage"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Shaurya Bhawan conceptual motion artwork">{artwork}</svg></div>
+<div class="editorial"><span class="eyebrow">SHAURYA BHAWAN / {n:02d}</span><div class="title-line">{safe}</div><span class="accent-rule"></span></div><div class="index">SHAURYA BHAWAN / {n:02d}</div><div class="horizon"></div></div>
 <script>
 const tl=gsap.timeline({{paused:true}});
 tl.fromTo('.stage',{{scale:1.24,x:{-dx*2},y:{-dy*2},rotation:{-spin}}},{{scale:{scale:.4f},x:{dx},y:{dy},rotation:{spin},duration:{dur:.4f},ease:'power1.inOut'}},0);
@@ -99,7 +109,9 @@ tl.fromTo('.ring',{{rotation:-35,transformOrigin:'50% 50%',scale:.65,opacity:0}}
 tl.fromTo('.node',{{scale:0,opacity:0,transformOrigin:'50% 50%'}},{{scale:1,opacity:1,stagger:0.045,duration:.55,ease:'back.out(1.7)'}},.25);
 tl.fromTo('.link,.route,.flow',{{strokeDashoffset:1400}},{{strokeDashoffset:0,stagger:.04,duration:1.8,ease:'power2.inOut'}},.45);
 tl.fromTo('.particle',{{y:90,opacity:0,scale:.2}},{{y:-90,opacity:.75,scale:1,stagger:.006,duration:1.5,yoyo:true,repeat:1,ease:'sine.inOut'}},.5);
-tl.fromTo('.editorial',{{y:70,opacity:0,filter:'blur(10px)'}},{{y:0,opacity:1,filter:'blur(0px)',duration:.8,ease:'power3.out'}},.45);
+tl.fromTo('.eyebrow',{{y:18,opacity:0,letterSpacing:'.55em'}},{{y:0,opacity:1,letterSpacing:'.32em',duration:.65,ease:'power2.out'}},.35);
+tl.fromTo('.word',{{y:42,opacity:0,filter:'blur(8px)',scale:.97}},{{y:0,opacity:1,filter:'blur(0px)',scale:1,stagger:.12,duration:.72,ease:'power3.out'}},.52);
+tl.fromTo('.accent-rule',{{scaleX:0,opacity:0}},{{scaleX:1,opacity:1,duration:.85,ease:'power2.inOut'}},1.05);
 tl.fromTo('.horizon',{{scaleX:0,opacity:0}},{{scaleX:1,opacity:1,duration:1.2,ease:'power2.inOut'}},.7);
 tl.to('.haze',{{x:120,y:-65,scale:1.35,opacity:.7,duration:{dur*.8:.4f},ease:'sine.inOut'}},.1);
 window.__timelines=window.__timelines||{{}};window.__timelines['b{n:02d}']=tl;
@@ -131,10 +143,10 @@ def mat(name,color,metal=0.0,rough=.35,emission=0.0):
  if emission:
   bs.inputs["Emission Color"].default_value=(*color,1); bs.inputs["Emission Strength"].default_value=emission
  return m
-navy=mat("Midnight architectural alloy",(.035,.09,.15),.72,.26)
-gold=mat("Brushed antique gold",(.72,.48,.19),.78,.22,.18)
-glass=mat("Blue glass",(.10,.24,.34),.35,.18)
-stone=mat("Warm limestone",(.34,.39,.39),.18,.45)
+navy=mat("Midnight forest alloy",(.012,.035,.022),.72,.3)
+gold=mat("Muted saffron antique gold",(.62,.40,.12),.72,.28,.10)
+glass=mat("Deep green architectural glass",(.035,.12,.075),.42,.24)
+stone=mat("Dark warm limestone",(.20,.24,.17),.18,.5)
 def cube(name,loc,scale,material,bevel=.06):
  bpy.ops.mesh.primitive_cube_add(size=1,location=loc); o=bpy.context.object; o.name=name; o.dimensions=scale
  bpy.ops.object.transform_apply(location=False,rotation=False,scale=True); o.data.materials.append(material)
