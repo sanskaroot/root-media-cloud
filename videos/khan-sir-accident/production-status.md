@@ -196,3 +196,12 @@
 - This validates the current composition structure and CI inspection only; it is not an MP4 render and does not establish final visual quality or audio synchronization.
 - Narration fetch/probe works in CI. The workflow output has not yet been persisted as a report, so exact duration/codec/SHA still need to be captured for the production record.
 - Next implementation is to remove all caption/subtitle semantics from storyboard/design and replace scene text with concise editorial headlines only; then revise the HTML shot copy accordingly. No Whisper, SRT, transcript overlay or full spoken-line captions.
+
+
+## SCENE TYPOGRAPHY PASS — IMPLEMENTED / AUDIO PROBE EVIDENCE
+- Storyboard updated: concise scene-specific labels for all 19 shots; explicit no-subtitle/no-caption/no-transcription policy. Commit: 8511465a0dc6162622fe68649ea51aee96381fbb.
+- Design policy updated to scene-headline-only typography. Commit: 3f9a863d407788eeac05a1701c69f854badb34fd.
+- HTML copy updated: removed every .sub and caption element; 19 headline elements remain. Commit: c09e2b63e93c885cab0816d9021785de8bbf1e76. Read-back verification: 0 .sub elements, 0 caption references, 19 headlines.
+- Narration evidence from successful QA run 49154260855: SHA-256 15e992496b00ae15d76e9d24d0dbf70f67aabe4095e57678f6857def4584deda; AAC, 48,000 Hz, stereo; duration 91.946667 seconds; size 2,225,024 bytes.
+- IMPORTANT TIMING BLOCKER FOUND: current composition duration is 63.033 seconds, while narration is 91.946667 seconds. Do not render this mismatch. Next register the timing-conform plan, then update all 19 shot windows, timeline cues and composition duration to the verified narration length. Scene boundaries will remain approximate until audio is auditioned; do not claim word-level sync.
+- Latest HTML change is committed, but its own post-change QA run has not yet been confirmed. No MP4 render or final visual QC exists.
