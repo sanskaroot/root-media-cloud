@@ -53,12 +53,12 @@ jobs:
           m=json.load(open("production/shaurya-blender/block02-word-map.json",encoding="utf-8"))
           h=open("motion-film/blocks/compositions/block-02.html",encoding="utf-8").read()
           assert len(m["phrases"])==2 and all(p["id"] in h for p in m["phrases"])
-          assert 'data-duration="10"' in h and 'data-width="1280"' in h and 'data-height="720"' in h and 'data-fps="30"' in h
+          assert 'data-duration="11"' in h and 'data-width="1280"' in h and 'data-height="720"' in h and 'data-fps="30"' in h
           assert '<audio' not in h.lower()
           assert 'assets/gsap.min.js' in h and 'assets/three.min.js' in h
           assert 'new THREE.WebGLRenderer' in h and 'gsap.timeline' in h
           assert 'requestAnimationFrame' not in h
-          print("PASS: two phrase cards; three visual beats; GSAP + deterministic Three.js; silent 10s composition")
+          print("PASS: two phrase cards; three visual beats; GSAP + deterministic Three.js; silent 11s composition")
           PY
       - name: HyperFrames lint, render and encode
         working-directory: motion-film
@@ -66,20 +66,20 @@ jobs:
           set -euo pipefail
           npx hyperframes lint blocks/compositions/block-02.html --json > ../output/block-02-hyperframes-lint.json
           npx hyperframes render -c blocks/compositions/block-02.html --output ../output/block-02-source.mp4 --fps 30 --quality high
-          ffmpeg -hide_banner -y -i ../output/block-02-source.mp4 -t 10 -an -vf "scale=1280:720:flags=lanczos,fps=30,setsar=1,format=yuv420p" -c:v libx264 -preset veryfast -crf 18 -r 30 -fps_mode cfr ../output/block-02.mp4
+          ffmpeg -hide_banner -y -i ../output/block-02-source.mp4 -t 11 -an -vf "scale=1280:720:flags=lanczos,fps=30,setsar=1,format=yuv420p" -c:v libx264 -preset veryfast -crf 18 -r 30 -fps_mode cfr ../output/block-02.mp4
       - name: Technical QC and contact sheet
         run: |
           set -euo pipefail
           ffprobe -v error -count_frames -show_entries format=duration,size:stream=codec_type,codec_name,width,height,avg_frame_rate,nb_read_frames,pix_fmt -of json output/block-02.mp4 > output/block-02-probe.json
           ffmpeg -hide_banner -i output/block-02.mp4 -vf "blackdetect=d=0.15:pix_th=0.08,freezedetect=n=-50dB:d=0.8" -an -f null - 2> output/block-02-black-freeze.log
-          for t in 0.7 2.7 4.8 7.2 9.2; do ffmpeg -hide_banner -y -ss "$t" -i output/block-02.mp4 -frames:v 1 "output/frame-$t.png"; done
+          for t in 0.7 3.1 5.5 8.0 10.2; do ffmpeg -hide_banner -y -ss "$t" -i output/block-02.mp4 -frames:v 1 "output/frame-$t.png"; done
           python3 - <<'PY'
           import json,hashlib
           from pathlib import Path
           from PIL import Image
           p=json.load(open("output/block-02-probe.json")); v=next(x for x in p["streams"] if x["codec_type"]=="video")
           d=float(p["format"]["duration"])
-          checks={"duration_10s":abs(d-10)<=.04,"resolution_1280x720":(v.get("width"),v.get("height"))==(1280,720),"fps_30":v.get("avg_frame_rate")=="30/1","frames_300":int(v.get("nb_read_frames","0"))==300,"silent":not any(x["codec_type"]=="audio" for x in p["streams"])}
+          checks={"duration_11s":abs(d-11)<=.04,"resolution_1280x720":(v.get("width"),v.get("height"))==(1280,720),"fps_30":v.get("avg_frame_rate")=="30/1","frames_300":int(v.get("nb_read_frames","0"))==330,"silent":not any(x["codec_type"]=="audio" for x in p["streams"])}
           imgs=[Image.open(x).convert("RGB") for x in sorted(Path("output").glob("frame-*.png"))]
           sheet=Image.new("RGB",(1280,1440),"white")
           for i,im in enumerate(imgs):
