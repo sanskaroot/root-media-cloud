@@ -1162,3 +1162,35 @@ REGISTERED FIRST — modern polish revision authorized; implementation and fresh
 - ASR text in this window is noisy Romanized Hindi/English and is not a clean approved script. Verify against original audio before finalizing the on-screen Hindi wording; use the source audio as canonical.
 - Planning concept: reveal the Army's long-standing headquarters story, then transition toward the new modern, large headquarters identity. Use stronger 3D architectural massing and a distinctive scene palette; investigate rights-cleared real documentary imagery only where the exact subject is established. Real images/videos should enter as animated framed inserts, pause for reading/inspection, then exit cleanly.
 - This is a timing/design preflight only; no Block 03 render or implementation has started.
+
+
+### BLOCK 03 — REAL-MEDIA + 3D MIXED-CUT DIRECTIVE (registered before implementation, 2026-12-13)
+
+**User approval / creative requirements**
+- Proceed with Block 03. Trial both real still images and short real video clips where the narration/visual situation benefits; do not force media into every beat.
+- Real stills must enter as small designed moving frames (slide/scale/tilt/parallax), hold long enough to inspect, then exit cleanly before the next shot. Real clips should be short purposeful inserts/cuts, not long stock montages.
+- Improve colour direction with scene-specific combinations and stronger 3D depth. Keep 20-second-class duration flexible; preserve complete source phrase and do not cut to a fixed 20.00s.
+- Never present generic stock footage as Shaurya Bhawan, Indian Army, military personnel or an actual Indian Army facility. Label illustrative stock footage clearly when needed.
+- Asset gate remains strict: exact source page, creator, licence terms, attribution, download URL and SHA-256 recorded before use. Search visibility is not a licence. No paid/unclear rights assets.
+
+**Canonical source timing / script caution**
+- Block 03 source window: 21.05–42.73s (21.68s), from timestamped transcript artifact 16653539057 / source recording. It is a phrase-complete timing window, not a clean approved Hindi script.
+- ASR token sequence is noisy Romanized Hindi/English. Treat it only as timing aid; do not invent a polished transcript or quote uncertain wording as exact. Original narration remains the canonical truth and will be muxed once only in final assembly. Individual block renders remain silent.
+
+**Visual treatment**
+- Open with a real, licensed South Block photograph in a small editorial frame, animated into view, hold, then retract; build a dimensional 3D transition out of the frame.
+- Use a very short Delhi aerial video insert only as a truthful Delhi city establishing shot (not a location-specific Shaurya Bhawan view); then transition to a clearly marked conceptual 3D headquarters massing/reveal. Do not imply a generic modern-building clip is Shaurya Bhawan.
+- Proposed palette evolution: archival sandstone/bronze/ink for the historical South Block beat; Delhi aerial warm dusk/neutral city tones; modern headquarters reveal in deep peacock teal, emerald, warm ivory and restrained champagne-gold with stronger light/material contrast.
+- Use small picture-frame cutaways, no full-screen stock slideshow. Three.js/GSAP for frame travel and 3D camera/transition where it adds visible value; Blender only if the shot's geometry merits it and benchmark/runtime allows.
+
+**Initial candidate rights review (not yet downloaded/used)**
+- South Block photograph: https://commons.wikimedia.org/wiki/File:South_Block_at_New_Delhi.jpg — author Ginevrajocosa88; CC BY-SA 4.0; attribution and ShareAlike obligations apply. Confirm original-file URL and checksum before inclusion.
+- Delhi aerial clip: https://www.pexels.com/video/drone-footage-of-delhi-4039439/ — creator Mike Sangma; Pexels License; page identifies Delhi urban landscape, 3840x2160, 16:9, 31s, 29.97fps. Use only as a generic Delhi establishing insert, not as Shaurya Bhawan/Delhi Cantonment-specific footage. Confirm download URL and checksum before inclusion.
+- Actual Shaurya Bhawan ReutersConnect photo is explicitly licensable/paid; rejected for this free-first render. Do not download/use without a separate licence.
+- Pexels licence terms reviewed: free personal/commercial use; attribution not required, but credit will be retained voluntarily. Third-party logos/brands/people may have separate rights considerations.
+
+**Execution / acceptance**
+- First update media-sources.json with final downloaded asset provenance and SHA-256 before renderer integration.
+- Build Block 03 as a 21.68-second silent 1280x720/30fps review render unless the free runner can safely sustain higher resolution; maintain original narration timing for final assembly.
+- Verify each still/video insert actually appears, has motion/hold/exit, and is not misleading; inspect contact sheet and sampled MP4 frames. Run FFprobe, frame-count, black/freeze and SHA checks. Report technical and creative review separately.
+- Status at registration: **BLOCK 03 DESIGN REGISTERED; no assets downloaded, no implementation/render/QC claimed.**
