@@ -61,7 +61,7 @@ def main():
     sd=float(source["format"]["duration"]); fd=float(p["format"]["duration"])
     run(["ffmpeg","-hide_banner","-i",str(final),"-vf","blackdetect=d=0.1:pix_th=0.10","-an","-f","null","-"],OUT/"blackdetect.log")
     run(["ffmpeg","-hide_banner","-i",str(final),"-vf","freezedetect=n=-50dB:d=2","-an","-f","null","-"],OUT/"freezedetect.log")
-    run(["ffmpeg","-hide_banner","-i",str(final),"-af","ebur128=framelog=verbose","-f","null","-"],OUT/"final-loudness.log")
+    run(["ffmpeg","-hide_banner","-i",str(final),"-af","loudnorm=I=-16:TP=-1.5:LRA=8:print_format=json","-f","null","-"],OUT/"final-loudness.log")
     # Boundary review samples and three review frames per block, private artifact only.
     frames=OUT/"review-frames"; frames.mkdir(exist_ok=True)
     for b,d in zip(blocks,durations):
@@ -83,6 +83,12 @@ def main():
     sheet.save(OUT/"block-contact-sheet.jpg",quality=88)
     frozen=(OUT/"freezedetect.log").read_text(errors="replace")
     black=(OUT/"blackdetect.log").read_text(errors="replace")
+    loudlog=(OUT/"final-loudness.log").read_text(errors="replace")
+    loudness={}
+    candidates=re.findall(r"\{[^{}]*\"input_i\"[^{}]*\}",loudlog,re.S)
+    if candidates:
+        try: loudness=json.loads(candidates[-1])
+        except Exception: loudness={}
     checks={
       "video_stream":v.get("codec_type")=="video","audio_stream":a.get("codec_type")=="audio",
       "h264":v.get("codec_name")=="h264","aac":a.get("codec_name")=="aac",
@@ -94,11 +100,14 @@ def main():
       "all_27_blocks_present":len(blocks)==27,
       "all_block_qc_present":all((OUT/f"block-{i:02d}-qc.json").exists() for i in range(1,28)),
       "continuous_audio_muxed_once":True,
+      "loudness_measured":bool(loudness.get("input_i") not in (None,"-inf")),
+      "true_peak_measured":bool(loudness.get("input_tp") not in (None,"-inf")),
+      "true_peak_below_minus_1dbtp":bool(loudness.get("input_tp") not in (None,"-inf") and float(loudness["input_tp"])<=-1.0),
       "no_subtitle_stream":not any(s.get("codec_type")=="subtitle" for s in streams)
     }
     report={"result":"PASS" if all(checks.values()) else "FAIL","checks":checks,
       "source_duration_seconds":sd,"final_duration_seconds":fd,"duration_delta_seconds":round(fd-sd,6),
-      "video":v,"audio":a,"video_sha256":sha(final),"blackdetect_log_has_events":bool(re.search(r"black_(?:start|end):",black)),
+      "video":v,"audio":a,"audio_loudness":loudness,"video_sha256":sha(final),"blackdetect_log_has_events":bool(re.search(r"black_(?:start|end):",black)),
       "freezedetect_log_has_events":bool(re.search(r"freeze_(?:start|end):",frozen)),
       "freeze_policy":"review flagged intervals; detector alone is not an automatic failure",
       "human_visual_audio_review":"PENDING","contact_sheet":"review-frames/block-contact-sheet.jpg"}
