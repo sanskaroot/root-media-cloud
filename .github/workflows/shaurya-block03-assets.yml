@@ -1,0 +1,71 @@
+name: Shaurya Bhawan Block 03 — licensed media preflight
+on:
+  push:
+    branches: [feat/shaurya-blender-block01-20261213]
+    paths:
+      - '.github/workflows/shaurya-block03-assets.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: shaurya-block03-assets-preflight
+  cancel-in-progress: false
+jobs:
+  fetch-and-verify-assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install media inspection tools
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg imagemagick
+          mkdir -p output/block03-media-preflight
+      - name: Download source assets from their licensed pages
+        working-directory: output/block03-media-preflight
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 --retry-delay 2 \
+            -A 'Mozilla/5.0 (compatible; SanskarootMediaPreflight/1.0)' \
+            'https://upload.wikimedia.org/wikipedia/commons/9/98/South_Block_at_New_Delhi.jpg' \
+            -o south-block-at-new-delhi.jpg
+          file south-block-at-new-delhi.jpg
+          identify south-block-at-new-delhi.jpg
+          test "$(identify -format '%m' south-block-at-new-delhi.jpg)" = "JPEG"
+          test "$(identify -format '%w' south-block-at-new-delhi.jpg)" -ge 1280
+          curl -fL --retry 3 --retry-delay 2 \
+            -A 'Mozilla/5.0 (compatible; SanskarootMediaPreflight/1.0)' \
+            'https://www.pexels.com/download/video/28911890/' \
+            -o delhi-aerial-pexels.mp4
+          file delhi-aerial-pexels.mp4
+          ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,width,height,avg_frame_rate -of json delhi-aerial-pexels.mp4 > delhi-aerial-probe.json
+          python3 - <<'PY'
+          import json
+          p=json.load(open("delhi-aerial-probe.json"))
+          v=next((x for x in p.get("streams",[]) if x.get("codec_type")=="video"),None)
+          assert v is not None, "Downloaded Pexels file is not a video"
+          assert int(v.get("width",0)) >= 1280 and int(v.get("height",0)) >= 720, "Unexpected low resolution"
+          assert float(p["format"]["duration"]) >= 5, "Video is too short"
+          print("VIDEO PREFLIGHT PASS", json.dumps({"duration":p["format"]["duration"],"width":v["width"],"height":v["height"],"fps":v.get("avg_frame_rate")}))
+          PY
+          ffmpeg -hide_banner -y -ss 3 -i delhi-aerial-pexels.mp4 -frames:v 1 delhi-aerial-preview.jpg
+          sha256sum south-block-at-new-delhi.jpg delhi-aerial-pexels.mp4 > SHA256SUMS.txt
+          {
+            echo "South Block photo: Ginevrajocosa88, CC BY-SA 4.0"
+            echo "https://commons.wikimedia.org/wiki/File:South_Block_at_New_Delhi.jpg"
+            echo "Delhi aerial video: Mike Sangma, Pexels License"
+            echo "https://www.pexels.com/video/drone-footage-of-delhi-4039439/"
+            echo "Pexels download endpoint: https://www.pexels.com/download/video/28911890/"
+            echo "Pexels clip is generic Delhi urban landscape, not Shaurya Bhawan footage."
+            echo "No asset is integrated into a render by this preflight."
+          } > ATTRIBUTION.txt
+      - name: Upload verified media preflight artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: shaurya-block-03-media-preflight
+          path: output/block03-media-preflight/
+          if-no-files-found: warn
+          retention-days: 7
