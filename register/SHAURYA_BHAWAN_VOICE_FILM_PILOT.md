@@ -686,3 +686,28 @@ Implemented on `feat/shaurya-manifest-assembly-gate-20261213`:
 - Contact sheet extracted at 4 fps. The sampled first 0.83s shows the conceptual architectural structure, but is very dark and does not cover the later Hindi title reveal or complete camera move. This short sample is not enough to approve creative quality; exposure/contrast and later title readability must be inspected in a full-duration render.
 - **STATUS: BENCHMARK TECHNICAL QC PASS / PRODUCTION GATE BLOCKED AT 47.2 MIN / NO 300-FRAME MP4 / NO BLOCK 01 APPROVAL.**
 - Next work must be registered before changes: optimize the Blender scene/encoding or reduce nonessential render cost without reducing 854x480/24fps or compromising visual quality; repeat benchmark and require <=45 minutes. Also improve lighting/readability if supported by full-shot visual review. Do not launch Blocks 02–27.
+
+
+## 360p two-method benchmark — REGISTERED BEFORE IMPLEMENTATION — 2026-12-13
+
+### User decision and scope
+- Keep the production toolchain limited to Blender, HyperFrames + GSAP, and FFmpeg. Godot is not approved for production; Unreal Engine and Houdini are out of scope.
+- Run one controlled 10-second Block 01 scene comparison at **640x360 (360p), 24fps, 240 frames**:
+  - **A — Full Blender animation:** render the complete 240-frame animated scene in Blender.
+  - **B — Still + FFmpeg camera motion:** render one high-quality Blender still, then create the 10-second zoom/pan camera move with FFmpeg. Use HyperFrames/GSAP only if needed for authored Hindi typography; do not add extra tools to the benchmark unnecessarily.
+- Both outputs must use comparable framing, palette, scene content, and visible motion. Record wall-clock time for Blender scene setup/render, FFmpeg processing, and total end-to-end time separately.
+- Inspect actual MP4s and representative frames; compare visual quality, motion smoothness, Hindi text legibility (if included), file size, and technical integrity.
+- Do not infer final 480p quality from 360p. This is a speed/approach experiment only.
+
+### Technical acceptance
+- Exact output: 640x360, 24/1 fps, 10 seconds, 240 frames; H.264 MP4, yuv420p. Confirm with FFprobe.
+- A and B each receive SHA-256, render/encode elapsed time, and QC record.
+- B must use a genuine still-image source and FFmpeg zoom/pan (e.g. zoompan); do not render 240 Blender frames for B.
+- Compare A and B visually; technical QC alone does not constitute creative acceptance.
+- If B's quality is not acceptable, stop and request/perform only a separately scoped Godot half-day feasibility test. Do not introduce Godot automatically.
+
+### Execution boundary / status
+- Register-first plan only. No implementation or benchmark run claimed yet.
+- Feature branch only; no main merge, no public publishing, no paid services, no credentials, no destructive actions, and no Blocks 02–27.
+- Preserve existing 854x480/24fps Block 01 baseline and artifacts; this 360p experiment is a separate benchmark candidate, not a silent change to production settings.
+- **STATUS: REGISTERED / IMPLEMENTATION PENDING / NO 360p OUTPUT YET.**
