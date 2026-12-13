@@ -9,11 +9,11 @@
       1,
       0,
       10,
-      "A new chapter",
-      "A dark field resolves into a monumental Ashoka-Chakra-inspired radial light sculpture; concentric rings rotate at different speeds, then a razor-thin gold line draws a horizon. No static title card.",
-      "Macro-to-wide camera pullback; radial geometry rotates and locks; gold particles travel outward.",
-      "HyperFrames + GSAP",
-      "radial iris reveal"
+      "शौर्य भवन — भारतीय सेना के नए मुख्यालय की कहानी",
+      "Silent 10-second multi-beat opener. 0.0–2.8s: bright conceptual Shaurya Bhawan multi-building headquarters reveal with campus scale and warm daylight. 2.8–4.8s: Indian Army personnel formation, dignified and non-identifiable. 4.8–6.4s: broad, non-graphic historical battlefield impression with distant silhouettes and atmospheric dust; no graphic violence or weapon detail. 6.4–8.2s: stylized India map with illuminated national boundary outline. 8.2–10.0s: soldiers standing ready in a defensive line, headquarters/country context visible. Every spoken token receives a distinct word-level visual cue in spoken order; use fast match cuts and cohesive visual continuity. Conceptual architecture/map only, not a security-sensitive or exact facility depiction.",
+      "Brisk cinematic sequence: architectural push-in → formation lateral glide → battlefield match cut → India map pullback/boundary trace → defensive formation with subtle camera push. Bright emerald, warm gold/yellow, saffron and ivory; readable daylight, clear midtones and strong subject separation. Editable word emphasis in GSAP.",
+      "Blender stills/layers + HyperFrames/GSAP + FFmpeg; optional Three.js micro-animation only if runtime support and visible contribution are verified",
+      "word-led match cuts with directional map-line wipe"
     ],
     [
       2,
