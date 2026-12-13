@@ -2,7 +2,7 @@
 """Probe, normalize, xfade, mux continuous narration once, and QC the modular film."""
 import json, hashlib, subprocess, sys, re
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[2]
 OUT=ROOT/"output"; FPS=30; W=1920; H=1080; T=.6
 
 def run(cmd, log=None):
@@ -70,11 +70,17 @@ def main():
             run(["ffmpeg","-hide_banner","-y","-ss",f"{at:.3f}","-i",str(pth),"-frames:v","1","-q:v","2",
                  str(frames/f"block-{b['index']:02d}-{label}.jpg")],OUT/f"sample-{b['index']:02d}-{label}.log")
     # Contact sheet is evidence only; no automatic human-visual PASS.
-    tiles=[]
+    from PIL import Image, ImageOps, ImageDraw
+    thumbs=[]
     for b in blocks:
-        tiles.append(str(frames/f"block-{b['index']:02d}-middle.jpg"))
-    run(["ffmpeg","-hide_banner","-y",*[x for pth in tiles for x in ("-i",pth)],"-filter_complex",
-         f"tile=5x6:padding=12:margin=12:color=0x081321","-frames:v","1",str(OUT/"block-contact-sheet.jpg")],OUT/"contact-sheet.log")
+        im=Image.open(frames/f"block-{b['index']:02d}-middle.jpg").convert("RGB")
+        im.thumbnail((360,203))
+        tile=Image.new("RGB",(372,235),(8,19,33)); tile.paste(im,((372-im.width)//2,8))
+        ImageDraw.Draw(tile).text((12,214),f"BLOCK {b['index']:02d}",fill=(230,198,130))
+        thumbs.append(tile)
+    sheet=Image.new("RGB",(372*5,235*6),(5,11,20))
+    for i,im in enumerate(thumbs): sheet.paste(im,((i%5)*372,(i//5)*235))
+    sheet.save(OUT/"block-contact-sheet.jpg",quality=88)
     frozen=(OUT/"freezedetect.log").read_text(errors="replace")
     black=(OUT/"blackdetect.log").read_text(errors="replace")
     checks={
