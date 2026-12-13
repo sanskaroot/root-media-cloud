@@ -3156,3 +3156,11 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Original vector graphics only; no reference frames, presenter, voice, music or source graphics copied. No TTS. Scientific copy checked against FDA, NCI, India DoT/TEC, Apple and JAMA sources.
 - Code commits: scene plan 57495dda1c5e960b71dcf2e8d4d4a9d5e9bbec99; validator 52a9b5cd152dd985dab91327ad4bc754a2c5b09b; composition 5f1498c86f6ce8b3ae684847b4604f9fbd6fcea8.
 - Runtime workflow, MP4 render, FFprobe/motion/black-frame QC, artifact and SHA-256 remain pending. Status: IMPLEMENTED / RUNTIME VERIFICATION PENDING.
+
+
+## 2026-12-13 — Phone-under-pillow video: visual review feedback registered
+- Detailed task register: `register/RM-REF-2026-12-13-PHONE-UNDER-PILLOW.md`.
+- Latest render run #49115374769 / commit `8ee9c8ca22849be3373fc6480472f581de63f50d`: technical workflow PASS; review MP4 artifact ID `16676442669`; 85.90s, 720x1280, 30fps, silent; MP4 SHA-256 `837b60be679b06cb0c37edd8aa227f7b9e9184de6e99d84666ad9d2294251661`.
+- User praised the Hindi copy/readability improvement and requested targeted refinement, not a redesign: fix top visual framing/cropping; add meaningful motion inside all 24 scenes; use Three.js for genuine 3D depth/camera/object movement and GSAP extensively for orchestrated motion/timelines/transitions; use controlled multicolour Hindi typography; remove opaque caption backing panel; include real photographs/video where valuable and rights-cleared, with provenance/licence in the asset manifest.
+- Visual status remains **PARTIAL / NOT ACCEPTED** despite technical QC PASS. Contact-sheet review found framing/scale and excessive empty-space/repetition issues. Three.js was not used in the current render; do not claim it was integrated. Real assets are a required next-stage consideration, subject to licensing.
+- Sequence: register first (done in task register) → implement → render → inspect → technical and visual verification → commit/report. No paid services, new credentials, public publishing or main merge.
