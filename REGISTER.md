@@ -3048,3 +3048,14 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Keep text legible with strong contrast, safe margins, consistent type hierarchy, and controlled duration. Preserve cinematic scene movement and avoid covering important subjects.
 - Workflow rule: record this creative direction before implementation; test one revised block and inspect its review artifact before propagating the treatment across the remaining blocks. Existing automated QC PASS is technical only; user creative approval remains separate. Do not silently treat previously rendered blocks as revised or approved.
 - Status: CREATIVE DIRECTION REGISTERED; renderer changes and visual evidence pending.
+
+
+### Shaurya Bhawan — creative treatment implementation merged — 2026-12-13
+- PR #138 merged to `main`: `42a2c1d6dd86c9b76f623c6e50da52a124a8881a`.
+- Implemented darker forest-green cinematic grade with restrained gold/yellow and saffron accents; bold editorial word groups; staggered smooth GSAP fade/slide/reveal; animated accent rule; matching Blender material palette.
+- Added visual-treatment unit tests and updated manifest contract checks to accept verified runtime evidence.
+- Updated per-block manifest push to fetch/rebase the evidence-only commit over independent main updates before pushing.
+- PR contract CI run #49085110925: all steps successful, including Python compilation/unit tests, Block 27 timing reconciliation, and workflow/composite-action YAML validation.
+- Current production run #49084263566: Blocks 01–11 RENDERED and artifacts saved; Block 12 MP4 artifact retained and QC PASS (1920x1080, 30fps, 10.6s, silent, SHA verified). Its manifest push was rejected by concurrent main update; Block 12 evidence was reconciled to the manifest in commit `7996db6b033db86df130722ba32c35c351e1b0a9`. Blocks 13–27 did not run.
+- Next gate: run a smoke render using the merged visual treatment, inspect its MP4/review evidence, then launch a fresh sequential 27-block production so every block uses the same approved treatment. No creative approval or final master assembly is claimed.
+- Status: IMPLEMENTED / CI PASS; runtime visual validation pending.
