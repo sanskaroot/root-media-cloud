@@ -171,6 +171,11 @@ storyboard = {
     "resolution": "1920x1080",
     "transcript_source": transcript_source,
     "scene_beats": [{"kind": b[0], "start": round(b[1],3), "title": b[2], "subtitle": b[3]} for b in clean],
+    "caption_groups": len(caption_items),
+    "source_audio": "assets/narration.wav",
+    "visual_note": "Original conceptual 2D vector/isometric artwork; not an exact architectural plan or security depiction."
+}
+
 # Director's shot treatment: explicit visual hierarchy, camera language and timed micro-beats.
 DIRECTION = {
     "opening": ("Establish the film's thesis with a restrained monumental emblem.", "Slow axial push-in; orbit lines resolve into a central insignia.", "Deep field / orbit geometry / hero title / quiet metadata.", "Gold-line iris into the India map."),
@@ -204,11 +209,6 @@ for i, beat in enumerate(clean):
     })
 storyboard["director_shot_plan"] = shot_plan
 storyboard["visual_acceptance"] = {"scene_local_lifetimes": True, "captions_in_dedicated_safe_band": True, "unintended_text_collisions_allowed": False, "conceptual_architecture_only": True}
-
-    "caption_groups": len(caption_items),
-    "source_audio": "assets/narration.wav",
-    "visual_note": "Original conceptual 2D vector/isometric artwork; not an exact architectural plan or security depiction."
-}
 (ROOT / "storyboard.json").write_text(json.dumps(storyboard, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 scene_js = []
