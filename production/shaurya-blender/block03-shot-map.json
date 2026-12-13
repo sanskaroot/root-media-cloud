@@ -1,0 +1,91 @@
+{
+  "title": "Shaurya Bhawan Block 03 — mixed real-media + conceptual 3D reveal",
+  "block": 3,
+  "source_start_seconds": 21.05,
+  "source_end_seconds": 42.73,
+  "duration_seconds": 21.68,
+  "audio_in_block": false,
+  "target": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "format": "silent H.264 MP4"
+  },
+  "source": {
+    "canonical_audio_release": "https://github.com/sanskaroot/root-media-cloud/releases/tag/Shaurya",
+    "transcript_artifact_id": 16653539057,
+    "transcript_status": "noisy timestamped ASR; timing aid only; not a clean approved Hindi script"
+  },
+  "editorial_note": "Do not render ASR wording as captions. Visual story only: historic headquarters association → Delhi establishing shot → conceptual modern headquarters reveal → Shaurya Bhawan identity. Generic stock is never represented as actual Shaurya Bhawan.",
+  "shots": [
+    {
+      "id": "B03-01",
+      "in": 0,
+      "out": 5.5,
+      "source_in": 21.05,
+      "source_out": 26.55,
+      "subject": "historic South Block association",
+      "engine": "HyperFrames+GSAP frame animation",
+      "media_asset": "south-block-at-new-delhi.jpg",
+      "action": "A small real South Block photo card slides in from left, gently tilts and scales forward, holds for visual inspection, then retracts with a warm light wipe.",
+      "palette": "archival sandstone, bronze, deep ink",
+      "text": "पुराना मुख्यालय"
+    },
+    {
+      "id": "B03-02",
+      "in": 5.5,
+      "out": 9,
+      "source_in": 26.55,
+      "source_out": 30.05,
+      "subject": "Delhi city establishing transition",
+      "engine": "HyperFrames+GSAP with short real video insert",
+      "media_asset": "delhi-aerial-pexels.mp4",
+      "action": "A 2.5–3 second Delhi aerial clip plays inside a moving cinematic frame; animated map locator and route line bridge toward Delhi Cantonment. Label only as Delhi aerial, not Shaurya Bhawan.",
+      "palette": "warm dusk neutral, copper, muted teal",
+      "text": "दिल्ली"
+    },
+    {
+      "id": "B03-03",
+      "in": 9,
+      "out": 15.2,
+      "source_in": 30.05,
+      "source_out": 36.25,
+      "subject": "new modern and expansive headquarters",
+      "engine": "Three.js+GSAP conceptual 3D",
+      "media_asset": null,
+      "action": "A clearly conceptual headquarters massing rises from a dark plinth; camera orbits, wings expand and a central atrium/core resolves. No exact building likeness is claimed.",
+      "palette": "deep peacock teal, emerald, warm ivory, champagne gold",
+      "text": "एक नया आधुनिक मुख्यालय"
+    },
+    {
+      "id": "B03-04",
+      "in": 15.2,
+      "out": 21.68,
+      "source_in": 36.25,
+      "source_out": 42.73,
+      "subject": "Shaurya Bhawan identity reveal",
+      "engine": "Three.js+GSAP + HyperFrames typography",
+      "media_asset": null,
+      "action": "The conceptual building settles into a hero angle; the name Shaurya Bhawan arrives with a restrained gold light sweep and readable hold; clean transition out.",
+      "palette": "midnight teal, emerald edge light, ivory, antique gold",
+      "text": "शौर्य भवन"
+    }
+  ],
+  "media_contract": {
+    "image": "Use only if asset preflight confirms CC BY-SA 4.0 metadata and checksum; display author credit in end-frame or source ledger.",
+    "video": "Use only if Pexels download is a valid video and checksum is registered; generic Delhi urban landscape only, not a location-specific military/office claim.",
+    "real_asset_behavior": "Framed insert → gentle motion → hold → clean exit. Do not use full-screen still slideshow.",
+    "conceptual_model_label": "CONCEPTUAL VISUALIZATION"
+  },
+  "execution_contract": {
+    "duration_seconds": 21.68,
+    "frames": 651,
+    "fps": 30,
+    "width": 1280,
+    "height": 720,
+    "audio": false,
+    "three_js": true,
+    "gsap_deterministic": true,
+    "source_timing_preserved": true
+  }
+}
