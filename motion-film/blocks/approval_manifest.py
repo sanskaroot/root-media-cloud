@@ -36,6 +36,12 @@ def record_render(args):
     if not re.fullmatch(r"[0-9a-f]{64}", digest):
         raise SystemExit("QC SHA-256 is missing or malformed")
     data = load(Path(args.manifest))
+    # A changed block can affect every later cut/transition. Invalidate this
+    # block and all downstream approvals before recording the replacement.
+    for downstream in data["blocks"][args.block - 1:]:
+        downstream.update({"status":"PENDING","run_id":None,"artifact_name":None,"sha256":None,
+            "render_duration_seconds":None,"rendered_commit":None,"rendered_at":None,
+            "reviewed_by":None,"approved_at":None,"notes":"Reset because this block or an earlier block was re-rendered."})
     row = data["blocks"][args.block - 1]
     row.update({
         "status": "RENDERED",
@@ -70,6 +76,13 @@ def approve(args):
     save(Path(args.manifest), data)
     print(json.dumps({"result":"APPROVED","block":args.block,"reviewed_by":args.reviewer}))
 
+def check_next(args):
+    data=load(Path(args.manifest))
+    pending=[x["block"] for x in data["blocks"][:args.block-1] if x["status"]!="APPROVED"]
+    if pending:
+        raise SystemExit(f"Serial gate blocked: approve earlier blocks first: {pending}")
+    print(json.dumps({"result":"PASS","next_block":args.block,"previous_blocks_approved":args.block-1}))
+
 def validate_all(args):
     data = load(Path(args.manifest))
     pending = [x["block"] for x in data["blocks"] if x["status"] != "APPROVED"]
@@ -94,10 +107,13 @@ def main():
     a.add_argument("--sha256",required=True)
     a.add_argument("--reviewer",required=True)
     a.add_argument("--confirmation",required=True)
+    n=sub.add_parser("check-next")
+    n.add_argument("--block",type=int,required=True,choices=range(1,28))
     v=sub.add_parser("validate-all")
     args=p.parse_args()
     if args.command=="record-render": record_render(args)
     elif args.command=="approve": approve(args)
+    elif args.command=="check-next": check_next(args)
     else: validate_all(args)
 
 if __name__=="__main__": main()
