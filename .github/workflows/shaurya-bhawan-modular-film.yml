@@ -105,6 +105,14 @@ jobs:
           npm ls --depth=0 > ../output/node-dependencies.txt
           npx hyperframes telemetry disable
 
+      - name: Enforce serial predecessor approval before rendering
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'block' }}
+        env:
+          BLOCK_NUMBER: ${{ inputs.block_number }}
+        run: |
+          set -euo pipefail
+          python3 motion-film/blocks/approval_manifest.py check-next --block "$BLOCK_NUMBER"
+
       - name: Build and validate only the selected block composition
         env:
           BLOCK_NUMBER: ${{ inputs.mode == 'block' && inputs.block_number || 1 }}
