@@ -359,3 +359,5 @@ REGISTERED FIRST — cinematic motion upgrade scope committed before implementat
 - Latest PR check at head `b4af857c814475df7adb018f9e652e770f04602b`: 11/12 checks succeeded; `preflight` failed again on ShellCheck `SC2251`.
 - The earlier fix covered the forbidden-content grep guard, but a second top-level negated pipeline remained in the final subtitle-stream check: `! ffprobe ... | grep -q subtitle`. Under `set -e`, actionlint flags this too. This is a separate missed guard, not evidence of a render failure.
 - Register-first remediation: replace the negated pipeline with an explicit `if ffprobe ... | grep -q subtitle; then echo ...; exit 1; fi`, then re-run and inspect all checks on the new exact head. No merge until checks pass; no render has run.
+
+- Implemented the second SC2251 fix after registering it: replaced the remaining top-level negated `ffprobe | grep` pipeline with a captured `ffprobe` result and explicit non-empty check. Commit: `60f7c11c4e10db48bbd8ec50db665be5dc205d7e`. Fresh PR checks are now required; merge remains gated on success.
