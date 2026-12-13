@@ -1,6 +1,6 @@
 {
   "production": "shaurya-bhawan-modular-cinematic-film",
-  "launch": "svg-visibility-smoke-only-2026-12-13",
+  "launch": "kinetic-typography-grade-smoke-2026-12-13",
   "registered_source_duration_seconds": 268.458667,
   "blocks": 27,
   "subtitles": false,
@@ -11,6 +11,6 @@
   "user_authorized": true,
   "execution_mode": "sequential-27-block-loop",
   "full_render_only_after_visual_review": true,
-  "mode": "production",
-  "reason": "Run the complete 27-block sequential loop automatically. Each block is saved as its own 90-day artifact and must pass automated QC before the next begins."
+  "mode": "smoke",
+  "reason": "Smoke-test the merged dark green, gold/yellow and saffron grade plus animated editorial typography on Block 01 before dispatching a fresh full sequential 27-block production."
 }
