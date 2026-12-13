@@ -4,7 +4,7 @@ from __future__ import annotations
 import argparse, hashlib, json, math, os, shutil, subprocess, sys, time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 PLAN = ROOT / "motion-film/blocks/shot-list.json"
 OUT = ROOT / "output"
 COMPS = ROOT / "motion-film/blocks/compositions"
@@ -201,8 +201,8 @@ def encode_png_sequence(folder, outfile, duration):
 
 def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument("--mode",choices=["build","render","validate"],default="build")
-    ap.add_argument("--benchmark-only",action="store_true")
+    ap.add_argument("--mode",choices=["build","render","validate","benchmark"],default="build")
+    ap.add_argument("--use-blender",action="store_true",help="Use Blender for the benchmark-approved 3D subset")
     args=ap.parse_args()
     plan=json.loads(PLAN.read_text(encoding="utf-8"))
     blocks=plan["blocks"]
@@ -218,7 +218,7 @@ def main():
     manifest={"source_duration_seconds":plan["source_duration_seconds"],"fps":FPS,"resolution":f"{W}x{H}",
       "transition_handle_seconds":HANDLE,"subtitles":False,"audio_embedded_in_blocks":False,
       "blocks":[{"index":b[0],"source_start":b[1],"source_end":b[2],"nominal_duration":round(b[2]-b[1],6),
-        "render_duration":round(d,6),"renderer":"Blender 3D" if b[0] in BLENDER_BLOCKS else "HyperFrames + GSAP",
+        "render_duration":round(d,6),"renderer":"Blender 3D" if (args.use_blender and b[0] in BLENDER_BLOCKS) else "HyperFrames + GSAP",
         "composition":str(COMPS/f"block-{b[0]:02d}.html")} for b,d in zip(blocks,durations)]}
     (OUT/"block-manifest.json").write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+"\n")
     if args.mode=="validate":
@@ -227,13 +227,28 @@ def main():
         print(json.dumps({"result":"PASS","blocks":27,"subtitles":False,"sum_render_durations":sum(durations)},indent=2))
         return
     if args.mode=="build":
-        print(json.dumps({"result":"BUILT","blocks":27,"compositions":str(COMPS),"blender_blocks":sorted(BLENDER_BLOCKS)},indent=2))
+        print(json.dumps({"result":"BUILT","blocks":27,"compositions":str(COMPS),"blender_candidates":sorted(BLENDER_BLOCKS)},indent=2))
+        return
+    if args.mode=="benchmark":
+        b=blocks[2]; frame_dir=OUT/"blender-benchmark-frames"; frame_dir.mkdir(exist_ok=True)
+        script=blender_script(b,2.0,OUT)
+        run(["blender","-b","--python",str(script),"--",str(frame_dir),str(60),str(b[0])])
+        encode_png_sequence(frame_dir,OUT/"blender-benchmark.mp4",2.0)
+        bp=probe(OUT/"blender-benchmark.mp4")
+        v=next(s for s in bp["streams"] if s["codec_type"]=="video")
+        checks={"video_stream":True,"dimensions":(v.get("width"),v.get("height"))==(W,H),
+                "fps":v.get("avg_frame_rate")=="30/1","duration":abs(float(bp["format"]["duration"])-2.0)<=.08}
+        report={"result":"PASS" if all(checks.values()) else "FAIL","checks":checks,"probe":bp,
+                "benchmark":"2-second 1920x1080 30fps Blender Eevee headless render"}
+        (OUT/"blender-benchmark.json").write_text(json.dumps(report,indent=2)+"\\n")
+        print(json.dumps(report,indent=2))
+        if not all(checks.values()): raise SystemExit("Blender benchmark failed")
         return
     # Runtime rendering is intentionally one workflow pass, never silently repeated.
     for b,d in zip(blocks,durations):
         n=b[0]; out=OUT/f"block-{n:02d}.mp4"
         started=time.time()
-        if n in BLENDER_BLOCKS:
+        if args.use_blender and n in BLENDER_BLOCKS:
             frame_dir=OUT/f"blender-{n:02d}"; frame_dir.mkdir(exist_ok=True)
             script=blender_script(b,d,OUT)
             frames=round(d*FPS)
