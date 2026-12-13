@@ -2731,3 +2731,9 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Latest verified run 49061123223 passed audio/hash, transcription and composition build but failed HyperFrames validation (35 errors, 27 warnings, 40 info); render and final QC were skipped. No final MP4 exists.
 - Detailed scope, scene arc, acceptance gates and safety boundaries: `register/SHAURYA_BHAWAN_VOICE_FILM_PILOT.md`.
 - Status remains PARTIAL / BLOCKED at visual validation; no merge or public publishing.
+
+
+### Shaurya Bhawan director-led composition implementation — 2026-12-13
+- Implemented narration-scoped scene/caption lifetimes, explicit scene exits, dedicated Hindi caption safe band, and generated director shot plan with camera/layer/micro-beat metadata.
+- Design guide updated; detailed commits and pending run evidence are in `register/SHAURYA_BHAWAN_VOICE_FILM_PILOT.md`.
+- Runtime run `49062704120` pending at time of update; no render/QC PASS claimed.
