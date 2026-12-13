@@ -1,0 +1,279 @@
+{
+  "title": "Shaurya Bhawan — 10-second modular visual shot plan",
+  "source_duration_seconds": 268.458667,
+  "block_seconds": 10,
+  "target": "1920x1080, 30fps CFR; independent silent video blocks; original narration muxed once in final assembly",
+  "subtitles": "disabled",
+  "blocks": [
+    [
+      1,
+      0,
+      10,
+      "A new chapter",
+      "A dark field resolves into a monumental Ashoka-Chakra-inspired radial light sculpture; concentric rings rotate at different speeds, then a razor-thin gold line draws a horizon. No static title card.",
+      "Macro-to-wide camera pullback; radial geometry rotates and locks; gold particles travel outward.",
+      "HyperFrames + GSAP",
+      "radial iris reveal"
+    ],
+    [
+      2,
+      10,
+      20,
+      "The weight of decisions",
+      "Abstract streams of illuminated data and map lines converge toward a single command hub, suggesting the scale of coordination without depicting sensitive operations.",
+      "Fast tracking shot through layered cartographic lines; depth parallax; convergence to center.",
+      "HyperFrames + GSAP",
+      "directional map wipe"
+    ],
+    [
+      3,
+      20,
+      30,
+      "The new headquarters",
+      "A conceptual 3D campus silhouette rises from a dark architectural model; camera orbits to reveal its overall massing, clearly treated as an illustrative concept, not an exact plan.",
+      "Low-angle crane rise into a 3/4 orbit; separate foreground, midground and skyline.",
+      "Blender 3D benchmark candidate",
+      "volumetric light sweep"
+    ],
+    [
+      4,
+      30,
+      40,
+      "What makes it distinctive",
+      "The conceptual building separates into floating architectural layers; the central circular motif becomes the visual anchor while wings hold in depth.",
+      "Orbit continues; layers separate and settle; no invented floorplan detail.",
+      "Blender 3D benchmark candidate",
+      "radial match cut"
+    ],
+    [
+      5,
+      40,
+      50,
+      "One coordinated centre",
+      "Dispersed abstract office nodes appear across a map-like field; their connecting routes draw toward one central point.",
+      "Top-down camera glide; lines animate in sequence; center brightens.",
+      "HyperFrames + GSAP",
+      "route-line wipe"
+    ],
+    [
+      6,
+      50,
+      60,
+      "The earlier dispersed structure",
+      "Multiple separate office clusters sit across a stylized Delhi map; camera travels between them, emphasizing distance and fragmentation without naming unsupported sites.",
+      "Parallax map flyover; node-to-node travel; restrained labels only if sourced.",
+      "HyperFrames + GSAP",
+      "map zoom-through"
+    ],
+    [
+      7,
+      60,
+      70,
+      "Why integration matters",
+      "The scattered nodes reorganize into a clear network; broken lines become continuous pathways and a central hub forms.",
+      "Network morph, node docking, camera pulls back to reveal the complete system.",
+      "HyperFrames + GSAP",
+      "network morph"
+    ],
+    [
+      8,
+      70,
+      80,
+      "India to Delhi",
+      "A dimensional map of India appears as layered terrain; a luminous route travels north toward Delhi.",
+      "3D-style map extrusion and camera push; location marker arrives with a pulse.",
+      "HyperFrames + GSAP",
+      "geographic push-in"
+    ],
+    [
+      9,
+      80,
+      90,
+      "Delhi Cantonment",
+      "A stylized Delhi locator map resolves into the Delhi Cantonment area; a marker and subtle compass establish orientation near Manekshaw Centre.",
+      "Satellite-to-cartographic transition; camera dives to the locator; avoid exact security layouts.",
+      "HyperFrames + GSAP",
+      "circular map reveal"
+    ],
+    [
+      10,
+      90,
+      100,
+      "A significant handover",
+      "A dignified ceremonial light path moves across a conceptual campus threshold; a flag-colour light accent appears abstractly, without fabricated event footage.",
+      "Slow forward dolly; light sweeps across architecture; restrained ceremonial rhythm.",
+      "Blender 3D or HyperFrames based on benchmark",
+      "soft light dissolve"
+    ],
+    [
+      11,
+      100,
+      110,
+      "The campus in context",
+      "Wide conceptual campus establishing shot with landscaped foreground, multiple building masses and a central court; no claim of exact architectural reconstruction.",
+      "High wide crane descent, subtle atmospheric depth, moving sun direction.",
+      "Blender 3D benchmark candidate",
+      "architectural parallax transition"
+    ],
+    [
+      12,
+      110,
+      120,
+      "Approach to the structure",
+      "Camera travels along a landscaped approach toward the conceptual main volume; foreground trees and light poles create strong parallax.",
+      "Low forward dolly; foreground passes at different speeds; building remains grounded.",
+      "Blender 3D benchmark candidate",
+      "foreground wipe"
+    ],
+    [
+      13,
+      120,
+      130,
+      "East and West wings",
+      "Two conceptual wings emerge from opposite sides, connected by a central circulation spine; clean geometry and light accents explain the relationship.",
+      "Symmetrical camera orbit; wings assemble in separate depth planes.",
+      "Blender 3D benchmark candidate",
+      "split-to-join transition"
+    ],
+    [
+      14,
+      130,
+      140,
+      "The central circular idea",
+      "A circular central motif rotates into alignment, inspired by the Ashoka Chakra; spokes and rings assemble as a design metaphor, not a literal structural drawing.",
+      "Close orbit around radial form; controlled highlights; layered mechanical motion.",
+      "Blender 3D benchmark candidate",
+      "radial spin transition"
+    ],
+    [
+      15,
+      140,
+      150,
+      "Architecture at human scale",
+      "Camera descends from the broad form to abstract facade modules, windows and shaded walkways; people appear only as generic scale silhouettes.",
+      "Crane-down with shallow parallax; window lights sequence on.",
+      "Blender 3D or HyperFrames depending on asset",
+      "facade line wipe"
+    ],
+    [
+      16,
+      150,
+      160,
+      "Forty acres",
+      "Aerial-style conceptual site footprint expands across a measured grid; the 40-acre fact is presented as a restrained dimensional marker, not an exact survey map.",
+      "Top-down camera pullback; site boundary traces on; dimensional scale pulse.",
+      "HyperFrames + GSAP",
+      "measured-line wipe"
+    ],
+    [
+      17,
+      160,
+      170,
+      "Eight storeys",
+      "A vertical architectural stack builds floor by floor; camera rises with the assembly, showing the scale without inventing interior layout.",
+      "Vertical crane; eight distinct bands illuminate in sequence.",
+      "Blender 3D",
+      "vertical lift transition"
+    ],
+    [
+      18,
+      170,
+      180,
+      "Capacity for about 5,500 personnel",
+      "Thousands of small light points populate a conceptual office volume; the pattern resolves into a human-scale network, not identifiable people or operational details.",
+      "Macro-to-wide pullback; points populate in waves; fact counter settles at approx. 5,500.",
+      "HyperFrames + GSAP",
+      "particle dissolve"
+    ],
+    [
+      19,
+      180,
+      190,
+      "Designed around connected wings",
+      "The two wings and central circular form are shown together from a new camera angle; connective bridges glow as the visual explanation.",
+      "Slow orbit with independent layer parallax; controlled reveal of connections.",
+      "Blender 3D",
+      "bridge-line transition"
+    ],
+    [
+      20,
+      190,
+      200,
+      "Built with people in mind",
+      "Abstract human silhouettes move through bright, open circulation spaces; daylight, shaded edges and clear routes communicate a people-centred workplace without claiming specific interior features.",
+      "Steadicam-like tracking; foreground silhouettes and architecture at different depths.",
+      "Blender 3D or HyperFrames depending on benchmark",
+      "match dissolve"
+    ],
+    [
+      21,
+      200,
+      210,
+      "Smart and green systems",
+      "Energy, water and building systems appear as elegant animated flows around a conceptual building section; use only verified feature categories.",
+      "Camera tracks along the building edge; energy and water paths animate distinctly.",
+      "HyperFrames + GSAP",
+      "flow-line wipe"
+    ],
+    [
+      22,
+      210,
+      220,
+      "Responsible resource use",
+      "A restrained sequence links sunlight, renewable energy, rainwater harvesting and waste/water management through clear visual metaphors; no unsupported performance figures.",
+      "Four visual beats with match cuts; layered icons are custom drawn, not emoji.",
+      "HyperFrames + GSAP",
+      "water ripple dissolve"
+    ],
+    [
+      23,
+      220,
+      230,
+      "A strong institution is its people",
+      "Human silhouettes and work groups form a coordinated constellation around the campus; avoid staged military stock imagery.",
+      "Slow orbit from individual to collective; warm practical light and layered depth.",
+      "Blender 3D or HyperFrames",
+      "people-to-network morph"
+    ],
+    [
+      24,
+      230,
+      240,
+      "Directorates under one roof",
+      "Separate directorate nodes move into a shared architectural hub; connections become a coherent network.",
+      "Top-down network camera rotates into an architectural perspective; labels omitted unless verified.",
+      "HyperFrames + GSAP",
+      "network-to-building transition"
+    ],
+    [
+      25,
+      240,
+      250,
+      "Coordination and shared purpose",
+      "Abstract pathways converge into a clear central axis; subtle pulses move between nodes to suggest collaboration, not live operational systems.",
+      "Forward dolly along the axis; synchronized light pulses; no HUD clutter.",
+      "HyperFrames + GSAP",
+      "axis push transition"
+    ],
+    [
+      26,
+      250,
+      260,
+      "A modern chapter of service",
+      "The camera rises from the people/network motif to the full conceptual campus; warm dawn light gives the architecture a dignified final scale.",
+      "Long crane rise; layered atmosphere; slow but continuously evolving composition.",
+      "Blender 3D",
+      "golden-hour light dissolve"
+    ],
+    [
+      27,
+      260,
+      268.458667,
+      "A dignified close",
+      "The conceptual campus recedes into a dark field; the radial emblem resolves, then a final gold horizon and clean end frame hold briefly. No subtitle track.",
+      "Controlled pullback; emblem locks; final fade to black over final frames.",
+      "HyperFrames + GSAP",
+      "final fade"
+    ]
+  ]
+}
