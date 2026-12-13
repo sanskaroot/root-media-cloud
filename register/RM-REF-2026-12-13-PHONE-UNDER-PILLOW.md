@@ -374,3 +374,50 @@ Register this feedback first → implement visual correction and genuine Three.j
 - Final MP4 local delivery path: /mnt/data/phone_final_delivery/renders/sleep-with-phone-final.mp4.
 - Visual sample frames were inspected; this task intentionally preserved the existing approved visual sequence. Creative acceptance of any source-text/overlay collisions is not newly claimed.
 - STATUS: TECHNICAL FINALIZATION GREEN; CREATIVE REVIEW remains as previously recorded / user-directed existing cut. BLOCKERS: none for requested audio attachment.
+
+
+## End-to-end production retrospective — user-approved process record (2026-12-13)
+
+### 1) Brief, source assets and creative direction
+- Project: Sanskaroot Kids — “Sleep With Phone” short-form educational video.
+- User supplied the source video through GitHub Release Sleep-with-phone. Source asset: vidssave.com.Sleeping.With.Your.Phone.Under_Your_Pillow_.Here.s.What.Happens._.Science.Facts.720P.mp4; source SHA-256 2b3d1d72dd40554ea3d54ecd58f26ad148829fd99a1c97c12bda2a1675aa9f87; source duration ~85.7857s; portrait 720x1280; ~29.97fps.
+- User supplied narration/audio separately through the same Release. Exact asset: sleepwithphone.m4a (2,861,745 bytes; tag Sleep-with-phone). Audio SHA-256 dfeb0b50747077e3853f29f5643cf723e54dbd1c39dbb4fad370e7381af2faf4.
+- Preserve the original story and recognizable source scenes. User explicitly corrected the edit requirement: 24 actual moving video segments, not 24 still images; variable clip lengths approximately 2–6 seconds; retain motion and choose cuts according to scene duration.
+- Creative direction: improve the existing footage in a tasteful 2D/2.5D style; use motion and transitions; make typography contextual rather than repetitive bottom-only captions (top/centre/bottom and within a scene when appropriate); use Three.js and GSAP more intelligently/strongly; apply restrained FFmpeg picture/audio finishing.
+- User praised improvements to text/background handling and 3D feel in earlier review, and asked for better colour combinations and more realistic visual polish. This is recorded as creative feedback for future projects, not as a claim that every visual issue was eliminated in this delivery.
+
+### 2) Moving-video edit and silent review master
+- The edit was assembled as 24 moving clips from the source video, not a slideshow of still frames.
+- Silent moving-video review master: sleep-with-phone-moving-clips-review.mp4.
+- Verified metadata: 85.800s, 720x1280 portrait, 30fps, H.264, yuv420p; size 26,252,818 bytes.
+- SHA-256: 5fba395d4390d4cc9915018fee504843ad48f744450b397f8e2bf0f046393cf9.
+- Initial successful render run 49121397696; artifact 16679083733 (archive 28,301,429 bytes; archive SHA-256 e2daa346d89bae8c0cb52cc7eeb8d031080de9e44004bdb6b309ee4daa490a80).
+- The silent review master was the completed visual version the user explicitly asked us to reuse for final audio attachment. Do not reinterpret the finalization request as permission to recreate the 24 scenes.
+
+### 3) Audio discovery, timing diagnosis and corrected scope
+- Release audio was located and downloaded by the workflow. FFprobe measured narration at 118.272s against the existing picture at 85.800s.
+- First proposed approach attempted a small, capped pitch-preserving narration speed correction. The measured mismatch was far beyond the 12% guardrail; the attempt failed closed rather than damaging or truncating the voice.
+- User then clarified the exact task: take the already-finished visual MP4, attach the Release audio, and render with FFmpeg. No second scene build, no 24-frame recreation, no unnecessary HyperFrames render.
+- Final technical treatment: preserve the complete narration at natural speed (atempo=1.0); retime the existing video only with FFmpeg setpts factor 1.3784615385, so the complete 118.272s narration fits. This makes the picture play at about 72.5% of its original speed (approximately 27.5% slower). This substantial visual slowdown is an explicit trade-off, not a minor adjustment.
+- The finalization workflow reused the prior artifact and Release audio; it did not regenerate visuals or run HyperFrames/GSAP/Three.js for the final audio-attachment pass.
+
+### 4) FFmpeg mastering and final technical verification
+- FFmpeg final picture chain: video-only setpts retime, 30fps output, restrained contrast/saturation adjustment, yuv420p.
+- Audio chain: loudness normalization target -16 LUFS, -1.5 dBTP ceiling, LRA 11; short fade-in/fade-out; complete narration retained.
+- Encode: H.264, CRF 18, AAC 192kbps, 48kHz, MP4 faststart.
+- Final output: sleep-with-phone-final.mp4, duration 118.272s, 720x1280 portrait, 30fps, H.264/yuv420p + AAC 192kbps/48kHz.
+- Audio volume evidence: measured mean -19.0dB, maximum -1.6dB.
+- Final SHA-256: 45c35bb854667564e81ae0c2a5b7e3790e823c6ba41d6693a3cd0e478a0d5eeb.
+- FFprobe/QC PASS: full narration duration retained; portrait dimensions correct; H.264; 30fps; AAC; 48kHz; audio begins at zero; existing visual source reused. Finalization run 49123883311; workflow commit 37e9d8f1b402773862a7fe296f5183841c1d92e2; artifact 16679934323 (42,932,095-byte ZIP; artifact SHA-256 dd417f05de52ec9886214c8bfbb0441b09592b70f07f44c4592cbc12b97f5c09; expires 2026-12-15 14:51 UTC).
+- Final deliverable copied to /mnt/data/phone_final_delivery/renders/sleep-with-phone-final.mp4.
+- User reviewed the final result and explicitly praised it: “बहुत बढ़िया… अच्छा वीडियो बनाया हो।”
+
+### 5) Feedback, process corrections and reusable rules for next projects
+- Keep the pipeline simple when the visual is already approved: reuse the finished MP4, attach user-provided audio with FFmpeg, render, probe, hash, deliver.
+- Do not regenerate scene cuts or still frames after the user says the final visual already exists.
+- Before choosing an A/V timing fix, measure both durations. Preserve all spoken content. Never silently accelerate narration by a large factor or truncate speech. If video retiming is substantial, state the playback-rate change plainly.
+- User expects actual motion footage rather than a still-image sequence, purposeful scene-specific typography, better colour grading, meaningful 2D/2.5D/3D motion, and clean audio/video finishing.
+- Register-first discipline remains mandatory: record brief, assets, decisions, changes, evidence and status in the task register and root REGISTER.md; then implement; verify; commit; report.
+- Source video and audio were fetched from Release assets and were not added to Git history. No paid service was used. No main-branch merge or public publishing was performed.
+- Scope boundary: technical QC is GREEN for the final render. The user's positive review confirms satisfaction with the delivered video. The final pass reused the already-produced visuals; it did not independently re-audit every scene's typography/creative details.
+- STATUS: USER REVIEW POSITIVE; FINAL VIDEO DELIVERED; TECHNICAL QC PASS; PROCESS RETROSPECTIVE REGISTERED.
