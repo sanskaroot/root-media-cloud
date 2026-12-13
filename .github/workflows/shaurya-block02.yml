@@ -1,0 +1,109 @@
+name: Shaurya Block 02 — phrase-led 720p render
+on:
+  push:
+    branches: [feat/shaurya-blender-block01-20261213]
+    paths:
+      - 'production/shaurya-blender/**'
+      - '.github/workflows/shaurya-block02.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: shaurya-block02-only
+  cancel-in-progress: false
+jobs:
+  render-block-02:
+    if: contains(github.event.head_commit.message, '[BLOCK02-PRODUCTION]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - name: Install free renderer, FFmpeg and Devanagari font
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core woff2 python3-pil
+          fc-cache -f
+          mkdir -p output motion-film/capture/assets/fonts
+          FONT="$(fc-match -f '%{file}' 'Noto Sans Devanagari:style=Regular')"
+          test -s "$FONT"
+          cp "$FONT" motion-film/capture/assets/fonts/noto-sans-devanagari.ttf
+          woff2_compress motion-film/capture/assets/fonts/noto-sans-devanagari.ttf
+          cd motion-film
+          npm install --no-audit --no-fund
+          mkdir -p blocks/compositions/assets
+          cp node_modules/gsap/dist/gsap.min.js blocks/compositions/assets/gsap.min.js
+          test -s node_modules/three/build/three.min.js
+          cp node_modules/three/build/three.min.js blocks/compositions/assets/three.min.js
+          cp capture/assets/fonts/noto-sans-devanagari.woff2 blocks/compositions/assets/noto-sans-devanagari.woff2
+          npx hyperframes telemetry disable
+          npx hyperframes --version
+      - name: Build Block 02 phrase composition
+        run: |
+          set -euo pipefail
+          python3 production/shaurya-blender/build_block02.py | tee output/block-02-build.json
+          test -s motion-film/blocks/compositions/block-02.html
+          python3 - <<'PY'
+          import json
+          m=json.load(open("production/shaurya-blender/block02-word-map.json",encoding="utf-8"))
+          h=open("motion-film/blocks/compositions/block-02.html",encoding="utf-8").read()
+          assert len(m["phrases"])==2 and all(p["id"] in h for p in m["phrases"])
+          assert 'data-duration="10"' in h and 'data-width="1280"' in h and 'data-height="720"' in h and 'data-fps="30"' in h
+          assert '<audio' not in h.lower()
+          assert 'assets/gsap.min.js' in h and 'assets/three.min.js' in h
+          assert 'new THREE.WebGLRenderer' in h and 'gsap.timeline' in h
+          assert 'requestAnimationFrame' not in h
+          print("PASS: two phrase cards; three visual beats; GSAP + deterministic Three.js; silent 10s composition")
+          PY
+      - name: HyperFrames lint, render and encode
+        working-directory: motion-film
+        run: |
+          set -euo pipefail
+          npx hyperframes lint blocks/compositions/block-02.html --json > ../output/block-02-hyperframes-lint.json
+          npx hyperframes render -c blocks/compositions/block-02.html --output ../output/block-02-source.mp4 --fps 30 --quality high
+          ffmpeg -hide_banner -y -i ../output/block-02-source.mp4 -t 10 -an -vf "scale=1280:720:flags=lanczos,fps=30,setsar=1,format=yuv420p" -c:v libx264 -preset veryfast -crf 18 -r 30 -fps_mode cfr ../output/block-02.mp4
+      - name: Technical QC and contact sheet
+        run: |
+          set -euo pipefail
+          ffprobe -v error -count_frames -show_entries format=duration,size:stream=codec_type,codec_name,width,height,avg_frame_rate,nb_read_frames,pix_fmt -of json output/block-02.mp4 > output/block-02-probe.json
+          ffmpeg -hide_banner -i output/block-02.mp4 -vf "blackdetect=d=0.15:pix_th=0.08,freezedetect=n=-50dB:d=0.8" -an -f null - 2> output/block-02-black-freeze.log
+          for t in 0.7 2.7 4.8 7.2 9.2; do ffmpeg -hide_banner -y -ss "$t" -i output/block-02.mp4 -frames:v 1 "output/frame-$t.png"; done
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          from PIL import Image
+          p=json.load(open("output/block-02-probe.json")); v=next(x for x in p["streams"] if x["codec_type"]=="video")
+          d=float(p["format"]["duration"])
+          checks={"duration_10s":abs(d-10)<=.04,"resolution_1280x720":(v.get("width"),v.get("height"))==(1280,720),"fps_30":v.get("avg_frame_rate")=="30/1","frames_300":int(v.get("nb_read_frames","0"))==300,"silent":not any(x["codec_type"]=="audio" for x in p["streams"])}
+          imgs=[Image.open(x).convert("RGB") for x in sorted(Path("output").glob("frame-*.png"))]
+          sheet=Image.new("RGB",(1280,1440),"white")
+          for i,im in enumerate(imgs):
+              im.thumbnail((640,360)); sheet.paste(im,((i%2)*640,(i//2)*360))
+          sheet.save("output/block-02-contact-sheet.jpg",quality=92)
+          sha=hashlib.sha256(Path("output/block-02.mp4").read_bytes()).hexdigest()
+          report={"result":"PASS" if all(checks.values()) else "FAIL","checks":checks,"probe":p,"sha256":sha,"creative_review":"HUMAN_REVIEW_REQUIRED","contact_sheet":"block-02-contact-sheet.jpg"}
+          Path("output/block-02-qc.json").write_text(json.dumps(report,indent=2)+"\n")
+          print(json.dumps(report,indent=2))
+          if not all(checks.values()): raise SystemExit("Block 02 technical QC failed")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: shaurya-bhawan-block-02-review
+          path: |
+            output/block-02.mp4
+            output/block-02-contact-sheet.jpg
+            output/block-02-qc.json
+            output/block-02-probe.json
+            output/block-02-black-freeze.log
+            output/block-02-build.json
+            output/block-02-hyperframes-lint.json
+            motion-film/blocks/compositions/assets/three.min.js
+            production/shaurya-blender/block02-word-map.json
+          if-no-files-found: warn
+          retention-days: 7
