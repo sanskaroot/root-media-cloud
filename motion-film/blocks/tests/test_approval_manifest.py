@@ -54,6 +54,27 @@ class ApprovalManifestTests(unittest.TestCase):
     def test_assembly_gate_requires_all_27_approved(self):
         self.run_cli("validate-all",ok=False)
 
+    def test_serial_order_blocks_skipping_unapproved_predecessor(self):
+        self.run_cli("check-next","--block","2",ok=False)
+        self.run_cli("record-render","--block","2","--run-id","124","--artifact-name","artifact",
+            "--qc",str(self.qc),"--commit","deadbeef",ok=False)
+
+    def test_rerender_invalidates_downstream_approvals(self):
+        data=json.loads(self.manifest.read_text())
+        for row in data["blocks"][:3]:
+            row.update({"status":"APPROVED","run_id":100+row["block"],
+                "artifact_name":"old-artifact","sha256":"b"*64,
+                "render_duration_seconds":10.6,"reviewed_by":"reviewer","approved_at":"yesterday"})
+        self.manifest.write_text(json.dumps(data))
+        qc=json.loads(self.qc.read_text());qc["block"]=2
+        self.qc.write_text(json.dumps(qc))
+        self.run_cli("record-render","--block","2","--run-id","124","--artifact-name","new-artifact",
+            "--qc",str(self.qc),"--commit","deadbeef")
+        rows=json.loads(self.manifest.read_text())["blocks"]
+        self.assertEqual(rows[1]["status"],"RENDERED")
+        self.assertEqual(rows[2]["status"],"PENDING")
+        self.assertIsNone(rows[2]["sha256"])
+
     def test_render_qc_must_be_all_true(self):
         qc=json.loads(self.qc.read_text());qc["checks"]["motion"]=False
         self.qc.write_text(json.dumps(qc))
