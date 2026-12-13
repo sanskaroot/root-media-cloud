@@ -518,3 +518,13 @@ REGISTERED FIRST — cinematic motion upgrade scope committed before implementat
 - Previous run 49075550627/artifact 16660238418 remains VISUAL FAIL. SVG fix branch has static 27/27 composition validation; hosted smoke remains pending.
 - PR #133 is open and diverged from main by one commit; refresh/rebase and re-review before merge.
 - Status: PARTIAL / BLOCKED — hosted smoke and visual acceptance pending.
+
+
+## HOSTED SMOKE EVIDENCE + CREATIVE REVIEW — 2026-12-13
+- Run #49079148106 completed successfully in smoke-only mode. Artifact: 16660828782 (`shaurya-bhawan-smoke-review`, 58.7 MB), expires 2026-12-16.
+- Technical evidence: HyperFrames v0.10.40 lint PASS (0 errors/warnings); 27 independent compositions built; plan validation PASS (27 blocks, no subtitles); smoke MP4 H.264 1920x1080 at 30 fps, 10.6 sec, silent by design; visible-art pixel gate PASS (central warm-pixel ratio 0.01358).
+- Visual inspection of extracted frames at 0.5s, 2s and 4s confirms SVG geometry is now visible and the title is legible; the prior blank-background defect is fixed.
+- Creative review is NOT accepted as final quality: current block-01 still reads as a restrained abstract radial emblem/title card with only subtle scale/reveal motion, not yet a compelling architectural cinematic shot. Do not launch the 27-block full render yet.
+- User explicitly authorizes Blender where it improves quality. Next iteration: use Blender for a genuine 3D architectural establishing shot / camera move as a benchmark; composite it into block-01 with HyperFrames/GSAP, SVG accents and FFmpeg finishing. Keep Blender selective, not mandatory for all blocks. Compare Blender shot against the 2D-only version on visual quality and runtime.
+- Acceptance gate: inspect Blender benchmark frame sequence and a short rendered clip, then decide whether to adopt the 3D shot and proceed to full 27 blocks. No final film claimed.
+- Status: PARTIAL — SVG fix and smoke technical gates PASS; creative quality BLOCKED pending architectural/Blender benchmark.
