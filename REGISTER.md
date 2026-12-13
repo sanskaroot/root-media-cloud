@@ -2954,3 +2954,8 @@ The Batch 1 runtime foundation is now present on main; this supersedes the earli
 - Artifact: ID `16659855188`, 53,104,937 bytes, 7-day retention. Contains source/build/diagnostic evidence and no final MP4. Run log confirms smoke step exit 1; no film render claim.
 - REMEDIATION PLAN (registered before code changes): inspect generated HTML/CSS and captured font files; provide a cloud-resolvable, captured font source via correct `@font-face` (or a supported packaged font format/path), ensure both root entrypoint and block compositions resolve it; add deterministic font existence/URL checks; run Python/static checks and HyperFrames lint plus block-01 smoke; only after smoke passes may full render proceed. Keep no-subtitle and continuous-narration contract unchanged.
 - Do not dispatch another production run until remediation is implemented, reviewed and registered. Status: **PARTIAL / BLOCKED at font lint; 27 composition build and project discovery verified; no smoke render or final film**.
+
+
+## Shaurya Bhawan — captured-font remediation implementation — 2026-12-13
+- Feature branch `fix/shaurya-font-face-capture-20261213`: block HTML now declares explicit WOFF2 `@font-face`; root entrypoint rewrites the relative font URL correctly. Workflow installs `woff2`, converts the runner-discovered Noto Sans Devanagari TTF, checks the WOFF2 file and records hashes before HyperFrames lint.
+- This is implementation evidence only; lint and smoke runtime are pending. No full production run has been repeated.
