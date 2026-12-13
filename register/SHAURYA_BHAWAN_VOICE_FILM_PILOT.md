@@ -169,3 +169,36 @@ REGISTERED FIRST — cinematic motion upgrade scope committed before implementat
 - Earlier run 49011576147 completed Hindi Whisper successfully (486 words / 268.4 seconds), so the narration/model path is known to work, but current run's elapsed time is abnormal and must not be reported as 54% real progress.
 - Registered remediation before code changes: switch transcription from `small` to the lighter `base` model for this CPU-only hosted runner; add a bounded step timeout and explicit timing/log markers; preserve Hindi language selection and fail closed on transcription failure. Do not skip transcription or validation, and do not claim an MP4 until artifact and QC are verified.
 - Current status: PARTIAL / BLOCKED at transcription; no MP4, no render, no QC, no final artifact.
+
+
+### Scene-direction and visual-composition redesign — registered before implementation — 2026-12-13
+
+**Reason / verified evidence**
+- Latest run 49061123223 (HEAD `16f807ef797190da1d022420efe67a751e92aeba`) completed audio download/hash, separate audio processing, Whisper Hindi transcription, and narration-timed composition build. HyperFrames validation then failed; render and final QC were skipped. No final MP4 exists.
+- Inspection returned 35 errors, 27 warnings, 40 info items (102 total; report truncated). Errors include `text_occluded` and `content_overlap`; the current generated HTML has 1,111 lines and repeated scene content/layer lifetimes. A handful of quick CSS offsets is not an adequate creative fix.
+- User clarified the acceptance target: world-class, deliberately art-directed, second-by-second / scene-by-scene storytelling, with strong composition and readable Hindi typography. Treat visual direction as the primary production work, not as cleanup after validation.
+
+**Design gate — before code changes**
+1. Replace the current keyword/fallback-only 10-beat approach with a complete narration-timed director's treatment spanning the full 268.459s source. Preserve verified speech timing; create purposeful sequences, not evenly spaced title cards.
+2. Build a shot/scene plan with explicit in/out, story purpose, visual metaphor/subject, camera path, foreground/midground/background, transition, on-screen copy, caption-safe zone, and audio/narration cue. Target 12–16 coherent sequences with purposeful internal motion beats; do not invent narration or facts.
+3. Establish one consistent art direction: premium documentary/editorial, restrained midnight/ivory/antique-gold palette with a measured vermilion accent; cinematic depth, map/cartographic detail, architectural linework, parallax, light sweeps, dimensional counters, and a strong final resolve. Avoid generic card grids, repeated hero panels, emoji-like icons, and excessive decorative labels.
+4. Define typography system: Noto Sans/Serif Devanagari with explicit scale/weight/line-height; Hindi headline, supporting line, data label and captions have separate roles. Keep caption track in a dedicated bottom safe band with opaque/gradient backing; never allow captions to collide with scene titles, data or edge-safe margins. Enforce max line length and line count.
+5. Use scene-local DOM/layer roots with explicit scene start/end and z-index contracts. Scene content must not exist as visible elements for the entire composition. Only intended transitions may overlap; avoid false-positive occlusion by removing accidental hidden text, not by globally suppressing validation. Decorative layers may be marked as non-content only when genuinely decorative.
+6. Split coherent scene compositions into maintainable files/components; reduce monolithic 1,111-line HTML. Generate a machine-readable shot list/storyboard with timestamps and layout metadata, plus validation summary.
+7. Add preflight assertions for non-overlapping text safe-zones, scene boundaries, caption/title separation, minimum readable dwell, and all scene lifetimes within 268.459s. Run HyperFrames current `check` workflow where supported; retain fail-closed visual inspection.
+8. Render low-cost contact-sheet/frame-sample diagnostics first, inspect them, then full 1080p/30fps render. Only after that run FFprobe, black/freeze, audio/loudness, A/V sync, duration and SHA QC. Upload MP4 plus storyboard, logs, and QC evidence.
+
+**Scene arc to art-direct (final timings must come from narration)**
+- Opening thesis / visual hook; India-to-Delhi cartographic journey; South Block legacy; Delhi Cantonment location reveal; Shaurya Bhawan title/reveal; conceptual East/West wing and Ashoka-Chakra-inspired core; scale (40 acres / 8 storeys / approx. 5,500 personnel); integrated directorates; green/smart-building features; operational unity; closing tribute / Jai Hind.
+- Facts remain limited to verified official claims already listed in the fact-check section. Any stylized building is explicitly conceptual, not an exact architectural reconstruction.
+
+**Acceptance**
+- Scene-by-scene shot list covers the entire narration with no unexplained gaps/overlaps.
+- No unintended `text_occluded` / `content_overlap` errors; caption safe-zone is consistent and readable.
+- Each scene has meaningful motion and visual progression; not a static slideshow or merely slow zoom.
+- Contact-sheet/frame samples visually reviewed before full render.
+- Full MP4, technical QC, SHA-256 and artifact independently inspected before status can be GREEN.
+
+**Execution boundary**
+- Feature branch only; preserve original MP3; free GitHub-hosted runner; no paid APIs/TTS, secrets, deployment, YouTube publishing, or PR merge. Chat remains text-only. Existing user approval for this film covers production work but not PR #130 merge or public publishing.
+- Status: PARTIAL / BLOCKED at visual validation. No final MP4 or completed visual acceptance claimed.
