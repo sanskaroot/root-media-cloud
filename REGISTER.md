@@ -3293,3 +3293,13 @@ GitHub में Actions → render → Run workflow दबाओ, फिर art
 - Final static GitHub readback: storyboard shots 37; HTML scene sections 37; referenced assets 10; missing assets 0; 1080×1920 root dimensions present; paused GSAP timeline present; timeline registration present.
 - The earlier readback had found two unresolved visual references; those are now corrected. Current missing asset list: none.
 - Static source structure checks pass. Runtime HyperFrames doctor/lint/validate/inspect and visual frame review remain unrun; do not mark the package GREEN or authorize render on static checks alone.
+
+
+## UPI SMS Alert Short — GitHub cloud execution authorization (2026-12-15)
+- User explicitly authorized the four HyperFrames runtime checks and a first-8-second draft MP4, with per-second frame/contact-sheet review; do not proceed to later shots without user approval.
+- User reaffirmed that all execution must use the Root Media Cloud GitHub-hosted gate; do not depend on the user's laptop.
+- The current package is silent-first and contains no user voice recording. No narration/TTS may be fabricated. A temporary synthetic SFX/ambience bed may be used for the 8-second visual proof only and must be labeled as non-narration audio.
+- Current CLI migration: run installed CLI help first. If `validate` is absent, use the current comprehensive `check` command; if `inspect` is absent, use `snapshot --at 0,1,2,3,4,5,6,7,8` and available review outputs. Render only `--start 0 --end 8` if supported by installed CLI help.
+- Workflow must run on a GitHub-hosted Ubuntu runner, free-first, no secrets or paid services. Upload logs, MP4, per-second frames, contact sheet, ffprobe QC and SHA-256 as short-retention artifact.
+- Acceptance: actual command outputs and successful Actions run required. Visual review is limited to the first 8 seconds. If any check/render fails, report BLOCKED/PARTIAL with exact error; never claim ready.
+- Status before execution: authorization received; cloud workflow implementation and runtime checks PENDING; MP4 NOT CREATED.
