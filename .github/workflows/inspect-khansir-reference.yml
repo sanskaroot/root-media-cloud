@@ -26,7 +26,7 @@ jobs:
           mkdir -p work
           curl -fL --retry 3 \
             -H "Accept: application/octet-stream" \
-            "https://api.github.com/repos/sanskaroot/root-media-cloud/releases/assets/875956072" \
+            "https://github.com/sanskaroot/root-media-cloud/releases/download/Khansir/vidssave.com.Khan.Sir.Accident.3D.by.Professor.Of.How.720P.mp4" \
             -o work/reference.mp4
           echo "Downloaded bytes: $(stat -c%s work/reference.mp4)"
           test "$(stat -c%s work/reference.mp4)" -eq 13545953
