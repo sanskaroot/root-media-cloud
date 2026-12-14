@@ -72,3 +72,10 @@ This is a production-instruction update only. It does not authorize paid service
 - Render stopped at HyperFrames lint: seven source-footage video elements lack `data-start`; 19 timed editorial sections lack `class="clip"`. The nested editorial markup is reported as warnings, not the seven blocking errors.
 - Registered repair: add explicit timeline start/duration/track metadata to the seven muted source videos, add `clip` class to the 19 existing timed sections, preserve all footage windows and original narration, then rerun the same cloud workflow and inspect the MP4 artifact.
 - Scope remains this Khan Sir video only; no paid service, publishing, source replacement, or laptop use.
+
+
+## HyperFrames lint repair implementation evidence
+- Focused fix committed in `videos/khan-sir-accident/index.html`: commit `8f60e54961211ae8fec67b3844ee4b6f7113fdb`.
+- Added `data-start`, `data-duration`, and `data-track-index` to all seven muted source-footage video elements; added `class="clip"` to all 19 timed editorial sections.
+- Production status evidence committed: `eba10afa91f3d131105d385436c5731e89519b43`.
+- The GitHub integration cannot dispatch Actions; push-event lookup returned no run. Manual dispatch is still required for workflow ID `452631117`. No final MP4 or QC claim until the run artifact is inspected.
