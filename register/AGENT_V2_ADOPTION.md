@@ -38,3 +38,11 @@ The previous v1 shortcut of moving directly from storyboard to production is sup
 
 ## Scope
 This is a production-instruction update only. It does not authorize paid services, publishing, destructive changes, or unrelated Root Media Engine modifications.
+
+
+## Immediate cloud execution plan — Khan Sir word-timestamp gate
+- Execution location: GitHub Actions `ubuntu-latest` only. The user's Windows device is not required and must not be requested.
+- Registered next action: add a free, CPU-only narration transcription workflow using faster-whisper with word timestamps; download only the registered narration release asset, verify its SHA256 and 91.946667s duration, and upload timestamp JSON + transcript as a short-retention workflow artifact.
+- This is a non-publishing, non-destructive action. No paid API, secret, or new credential is required.
+- After the artifact is inspected, revise the storyboard to 2–5s idea scenes grounded in the timestamps; then proceed to three style frames and the 10-second motion/audio approval gate.
+- No full render is authorized before those gates pass.
