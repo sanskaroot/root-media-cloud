@@ -14,52 +14,51 @@ permissions:
 jobs:
   extract-reference:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
-      - name: Download registered release asset
+      - name: Checkout source-shot extraction script
+        uses: actions/checkout@v4
+
+      - name: Download registered original release asset
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p work/frames
+          mkdir -p work
           curl -fL --retry 3 \
             -H "Accept: application/octet-stream" \
             "https://api.github.com/repos/sanskaroot/root-media-cloud/releases/assets/875956072" \
             -o work/reference.mp4
           echo "Downloaded bytes: $(stat -c%s work/reference.mp4)"
-          echo "Expected bytes: 13545953"
-          sha256sum work/reference.mp4 | tee work/reference.sha256
           test "$(stat -c%s work/reference.mp4)" -eq 13545953
-      - name: Install media inspection tools
+          sha256sum work/reference.mp4 | tee work/reference.sha256
+
+      - name: Install free media inspection tools
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg imagemagick
-          command -v ffprobe
-          command -v ffmpeg
-          command -v montage
-      - name: Probe and extract inspection frames
+          sudo apt-get install -y -qq ffmpeg
+          python -m pip install --upgrade pip
+          python -m pip install "scenedetect[opencv]" Pillow
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
+
+      - name: Probe original and extract every shot without source speech
         shell: bash
         run: |
-          set -euxo pipefail
+          set -euo pipefail
           ffprobe -v error -show_format -show_streams -of json work/reference.mp4 > work/probe.json
+          python videos/khan-sir-accident/scripts/extract_reference_shots.py work/reference.mp4 work/inspection
           ffmpeg -hide_banner -loglevel error -i work/reference.mp4 \
-            -vf "fps=1/2,scale=360:-1" -q:v 3 work/frames/frame-%03d.jpg
-          ffmpeg -hide_banner -loglevel error -i work/reference.mp4 \
-            -vf "select='gt(scene,0.22)',scale=480:-1" -vsync vfr -q:v 3 \
-            work/frames/cut-%03d.jpg || true
-          if compgen -G "work/frames/cut-*.jpg" > /dev/null; then
-            montage work/frames/cut-*.jpg -thumbnail 240x426 -tile 4x -geometry +8+8 work/scene-cuts.jpg
-          fi
-          montage work/frames/frame-*.jpg -thumbnail 180x320 -tile 5x -geometry +6+6 work/timeline-contact-sheet.jpg
-          cat > work/inspection.txt <<'EOF'
-          Reference asset downloaded from the registered public GitHub Release.
-          Frames: one every two seconds.
-          Scene-cut candidates: FFmpeg scene score > 0.22.
-          These are inspection aids; visual interpretation still requires human review.
-          EOF
-      - name: Upload inspection bundle
+            -vf "fps=1/2,scale=360:-1" -q:v 3 work/inspection/timeline-%03d.jpg
+          echo "All extracted shot clips are video-only; source audio is deliberately removed."
+          echo "Visual classification is a human review gate; scene detection does not decide which shots contain the speaker."
+
+      - name: Upload source-shot inspection bundle
         uses: actions/upload-artifact@v4
         with:
-          name: khan-sir-reference-inspection
-          path: work/
+          name: khan-sir-source-shot-inspection
+          path: |
+            work/inspection/
+            work/reference.sha256
+            work/probe.json
           retention-days: 3
           if-no-files-found: error
