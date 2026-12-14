@@ -56,3 +56,9 @@
 - Audio was removed from every extracted clip. Original narration remains separate and unchanged.
 - HUMAN REVIEW: speaker shots identified and excluded from the candidate visual list. This does not yet constitute full clip-by-clip motion QC or a finished re-edit.
 - REGISTERED NEXT: build a curated selects package using shots 001, 003, 005, 007, 008, 010, 011, 012; produce a preview/contact sheet for those selects; then integrate as visual layers in the HyperFrames/Three.js/GSAP composition. Preserve source clips and original narration. No final render claim until visual/audio QC.
+
+
+## CURATED SELECTS — FIRST VISUAL QC CORRECTION
+- Curated-selects workflow run `49201448875` SUCCESS; artifact `16711914611` (14,442,615 bytes), seven-day retention.
+- Eight candidate clips were generated and ffprobe-checked. Human visual review found shot 001 is split-screen and includes the speaking presenter in its lower half; therefore it is NOT approved for use as-is.
+- REGISTERED CORRECTION BEFORE REBUILD: remove shot 001 from the approved selects. Keep shots 003, 005, 007, 008, 010, 011 and 012 only. Rebuild and re-inspect package. Source captions/arrow graphics remain burned into source footage and must be handled by framing/masking/editorial overlays, not falsely reported as removed.
