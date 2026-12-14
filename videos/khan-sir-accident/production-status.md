@@ -62,3 +62,13 @@
 - Curated-selects workflow run `49201448875` SUCCESS; artifact `16711914611` (14,442,615 bytes), seven-day retention.
 - Eight candidate clips were generated and ffprobe-checked. Human visual review found shot 001 is split-screen and includes the speaking presenter in its lower half; therefore it is NOT approved for use as-is.
 - REGISTERED CORRECTION BEFORE REBUILD: remove shot 001 from the approved selects. Keep shots 003, 005, 007, 008, 010, 011 and 012 only. Rebuild and re-inspect package. Source captions/arrow graphics remain burned into source footage and must be handled by framing/masking/editorial overlays, not falsely reported as removed.
+
+
+## CURATED SELECTS V2 — VERIFIED SUCCESS
+- Script correction commit `3efb9da1d8a1dac98119abe9f10f93a7b4edb228` excludes split-screen presenter shot 001.
+- Workflow run `49201651574` SUCCESS; curated artifact `16713240298`, 13,058,403 bytes, SHA256 `f3ee7f3039eb9bdc3cd4659c88bbd6e205eecc94e9973512927ffaac5965915a`, expires 2026-12-21.
+- Downloaded and inspected the rebuilt manifest: exactly 7 selected clips (source shots 003, 005, 007, 008, 010, 011, 012); each clip is silent and ffprobe-readable. Combined intended footage duration 39.716s.
+- Speaker-only shots 002, 006, 013 excluded; split-screen presenter shot 001 excluded after visual QC.
+- Selected material includes Bihar/Patna map, Fortuner, night highway, truck/fog, injured passenger reconstruction, rescue arrival and hospital.
+- LIMITATION: original Romanized captions and graphic arrows are burned into source video pixels; they are still present in these selects. Next production stage must creatively mask/crop/reframe or replace these elements where appropriate, then integrate selected footage into HyperFrames/Three.js/GSAP scenes with the existing narration.
+- Current state: curated source footage extraction VERIFIED; cinematic re-edit/render NOT YET IMPLEMENTED; final MP4 NOT YET CREATED or QC-approved.
