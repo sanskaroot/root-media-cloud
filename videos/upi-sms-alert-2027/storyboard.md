@@ -1,4 +1,4 @@
-# UPI SMS Alert Short — 36-shot storyboard
+# UPI SMS Alert Short — 37-shot storyboard
 
 **1080×1920 · 30fps · 2.5D illustrated motion graphics · silent-first**  
 **Provisional runtime:** 79.03s. Voice not supplied; retime after recording.
