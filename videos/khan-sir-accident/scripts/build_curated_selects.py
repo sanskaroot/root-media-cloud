@@ -9,7 +9,6 @@ out = Path(sys.argv[2])
 out.mkdir(parents=True, exist_ok=True)
 # Human-reviewed candidate shots; exclude speaker-only shots 002, 006 and 013.
 selects = [
-    (1, 0.000, 5.167, "SUV road hook"),
     (3, 9.783, 12.250, "Bihar Patna map"),
     (5, 12.700, 23.233, "Fortuner road and vehicle"),
     (7, 29.050, 35.467, "Night highway follow"),
