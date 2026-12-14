@@ -18,7 +18,8 @@ thumbs.mkdir(exist_ok=True)
 video = open_video(str(source))
 manager = SceneManager()
 manager.add_detector(ContentDetector(threshold=24.0, min_scene_len=12))
-scenes = manager.detect_scenes(video)
+manager.detect_scenes(video)
+scenes = manager.get_scene_list()
 if not scenes:
     scenes = [(video.base_timecode, video.duration)]
 
