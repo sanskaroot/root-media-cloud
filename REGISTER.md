@@ -3286,3 +3286,10 @@ GitHub में Actions → render → Run workflow दबाओ, फिर art
 - Font note: no local Noto Sans Devanagari font file exists in the repository tree; README documents installing `fonts-noto-core` on the render runner before rendering.
 - No user voice, music or SFX audio is included. Voice will be added only after the user reviews the silent visual cut.
 - Current gate: source package authored; static structure/asset checks PASS; HyperFrames runtime validation PENDING; rendering NOT STARTED and requires separate explicit user approval.
+
+
+## UPI SMS Alert Short — source correction and static verification (2026-12-14)
+- Corrected final two visual references (`bell.svg`, `share.svg`) and corrected scene index denominator to 37. Correction commit: `9476334d1f20864e27709bdd58523605b90d229f`.
+- Final static GitHub readback: storyboard shots 37; HTML scene sections 37; referenced assets 10; missing assets 0; 1080×1920 root dimensions present; paused GSAP timeline present; timeline registration present.
+- The earlier readback had found two unresolved visual references; those are now corrected. Current missing asset list: none.
+- Static source structure checks pass. Runtime HyperFrames doctor/lint/validate/inspect and visual frame review remain unrun; do not mark the package GREEN or authorize render on static checks alone.
