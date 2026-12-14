@@ -3242,3 +3242,18 @@ GitHub में Actions → render → Run workflow दबाओ, फिर art
 
 ## Current gate
 **STEP 1 — SCRIPT DRAFT / AWAITING USER APPROVAL.** Stop after presenting the script. Do not begin STEP 2 until the user approves the script.
+
+
+## UPI SMS Alert Short — approved workflow change (2026-12-14)
+- User explicitly approved the Hindi script presented in chat.
+- User changed production order: **produce the complete visual video first, without the user's voice recording; user will provide voice after reviewing the full visual cut; then mix/synchronize the supplied voice with the video.**
+- This addendum supersedes the earlier STEP 2-first voice-recording order and any conflicting sequence in the initial step table.
+- Revised sequence:
+  1. SCRIPT — APPROVED (the exact script is the approved narrative source).
+  2. STORYBOARD — prepare 30–40 shots and asset list; stop for review/approval.
+  3. ASSETS — create layered SVG assets and contact sheet; stop for review/approval.
+  4. VISUAL PRODUCTION — create the complete silent visual cut using provisional timings, subtitles/on-screen text, transitions, motion and SFX/music only where permitted; maintain the 1080x1920, 30fps 2.5D specification. Produce reviewable MP4 and QC evidence; stop for user review.
+  5. VOICE & MIX — only after the user supplies their recording, derive word-level timing from that recording, retime shots/subtitles, mix voice with music/SFX, and run final audio/video QC.
+- Before voice is supplied, all scene durations, word-level sync, and subtitle timing are provisional. Do not fabricate or substitute narration/TTS. Do not call the silent visual cut the final audio master.
+- Preserve the original one-step-at-a-time rule: after each step, show actual outputs/evidence and stop for user approval before proceeding.
+- Current status: SCRIPT APPROVED; STORYBOARD NOT STARTED. No storyboard, assets, render, MP4, voice processing, or Actions run has been performed by this workflow change.
