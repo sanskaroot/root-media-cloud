@@ -6,6 +6,8 @@ on:
       - main
     paths:
       - ".github/workflows/khan-sir-draft-render.yml"
+      - "videos/khan-sir-accident/index.html"
+      - "videos/khan-sir-accident/scripts/build_curated_selects.py"
   workflow_dispatch:
 
 permissions:
@@ -26,6 +28,18 @@ jobs:
           sudo apt-get install -y -qq ffmpeg chromium-browser || sudo apt-get install -y -qq ffmpeg chromium
           ffmpeg -version | head -n 1
           node --version
+      - name: Fetch and verify reconstruction source
+        working-directory: videos/khan-sir-accident
+        run: |
+          set -euo pipefail
+          mkdir -p assets/source-selects renders
+          curl --fail --location --retry 3 --output /tmp/khansir-reference.mp4 "https://github.com/sanskaroot/root-media-cloud/releases/download/Khansir/vidssave.com.Khan.Sir.Accident.3D.by.Professor.Of.How.720P.mp4"
+          test "$(stat -c%s /tmp/khansir-reference.mp4)" -eq 13545953
+          echo "50903493460b95ca30ee2ca58c8ceed23df1e20800da5c7d69fb2e218f131b98  /tmp/khansir-reference.mp4" | sha256sum -c -
+          python scripts/build_curated_selects.py /tmp/khansir-reference.mp4 /tmp/khansir-selects
+          cp /tmp/khansir-selects/*.mp4 assets/source-selects/
+          cp /tmp/khansir-selects/selects.csv assets/source-selects/
+          for f in assets/source-selects/*.mp4; do ffprobe -v error -show_entries format=duration -of csv=p=0 "$f"; done
       - name: Fetch and verify narration
         working-directory: videos/khan-sir-accident
         run: |
