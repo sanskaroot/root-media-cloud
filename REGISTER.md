@@ -3303,3 +3303,14 @@ GitHub में Actions → render → Run workflow दबाओ, फिर art
 - Workflow must run on a GitHub-hosted Ubuntu runner, free-first, no secrets or paid services. Upload logs, MP4, per-second frames, contact sheet, ffprobe QC and SHA-256 as short-retention artifact.
 - Acceptance: actual command outputs and successful Actions run required. Visual review is limited to the first 8 seconds. If any check/render fails, report BLOCKED/PARTIAL with exact error; never claim ready.
 - Status before execution: authorization received; cloud workflow implementation and runtime checks PENDING; MP4 NOT CREATED.
+
+
+## UPI SMS Alert — HyperFrames lint remediation gate (2026-12-15)
+**Observed cloud run:** [Run 49377427218 — FAILURE](https://github.com/sanskaroot/root-media-cloud/actions/runs/49377427218), head `e428c26fbc295030fa9d7f38c0528f677e57fcd7`.
+- GitHub-hosted Ubuntu 24.04 setup, Node 22, FFmpeg and Noto packages all succeeded.
+- HyperFrames v0.10.44 doctor required checks passed (two optional local TTS/BGM packages absent; neither is required for this no-narration preview).
+- Lint failed on `font_family_without_font_face`: Noto Sans Devanagari was referenced without a renderer-captured font-face declaration.
+- Eight warnings: repeated identical SVG media discovery entries and 37 heavy-overlay CSS elements, with an explicit black-frame/capture-risk warning.
+- Render and downstream frame/audio/QC steps were skipped; no MP4 exists. Diagnostic artifact uploaded: `upi-sms-alert-8s-preview-49377427218`, artifact ID `16801373725`, 5,567 bytes, expires 2026-12-17.
+- Authorized remediation: register this failure first; add a renderer-resolvable Noto Sans Devanagari font-face (prefer bundled/captured WOFF2 or supported Google Fonts declaration); reduce capture-tree heavy overlays by splitting scenes or removing/scope-hiding unused overlays; correct duplicate media discovery where safe. Then rerun only the approved 0–8 second preview. Do not proceed beyond 8 seconds.
+- Acceptance remains blocked until Lint/Check pass, the 8-second MP4 is produced, per-second frames/contact sheet are inspectable, and QC evidence is recorded.
