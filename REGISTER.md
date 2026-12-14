@@ -3272,3 +3272,17 @@ GitHub में Actions → render → Run workflow दबाओ, फिर art
 - No TTS or substitute narration. Pre-voice timing remains provisional.
 - Preserve free-first and safety boundaries: no paid services, billing changes, new credentials, deployment/public publishing, destructive cleanup, unrelated RME changes, or large render artifacts committed to Git without explicit approval.
 - Current status: SCRIPT APPROVED; pre-render package NOT STARTED. No storyboard/assets/source/render have been produced by this change.
+
+
+## UPI SMS Alert Short — pre-render source package authored (2026-12-14)
+- User authorized the consolidated build to proceed; script remains APPROVED.
+- Created `videos/upi-sms-alert-2027/` on feature branch with: README, package.json, index.html, script.md, storyboard.md, storyboard.json, design.md, credits.md, and 10 original SVG assets.
+- Storyboard contains 37 shots (within the requested 30–40 range); planned silent visual runtime 79.03 seconds; 1080x1920 portrait; 30fps. All timing is provisional pending the user's voice recording.
+- Main composition uses HyperFrames root composition `upi-sms-alert`, GSAP paused timeline registration, scene transitions, and original SVG assets.
+- Static GitHub readback checks: scene count matches storyboard; all referenced SVG assets exist; 1080x1920 root dimensions present; GSAP timeline paused and registered; render command explicitly gated in README. Missing referenced assets: undefined.
+- Fact sources documented in `credits.md`: Canara Bank official notice, ICICI Bank official notice board, and HDFC policy/date cross-check. No copied bank logos, external stock images, TTS, narration or audio assets.
+- Package commits: source package `5755c0293d52d19789a07f1eb7b69a0d73eb5d15`; missing-asset/storyboard correction `c100497622449ed750e0dfb3e233fb91ded25cfa`.
+- **Not yet verified at runtime:** `npx hyperframes doctor`, `lint`, `validate`, `inspect`, visual snapshots and MP4 render have NOT run. No rendering workflow dispatched. These checks remain a pre-render blocker.
+- Font note: no local Noto Sans Devanagari font file exists in the repository tree; README documents installing `fonts-noto-core` on the render runner before rendering.
+- No user voice, music or SFX audio is included. Voice will be added only after the user reviews the silent visual cut.
+- Current gate: source package authored; static structure/asset checks PASS; HyperFrames runtime validation PENDING; rendering NOT STARTED and requires separate explicit user approval.
