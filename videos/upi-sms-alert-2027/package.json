@@ -1,0 +1,15 @@
+{
+  "name": "sanskaroot-upi-sms-alert-short",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "lint": "npx hyperframes lint",
+    "validate": "npx hyperframes validate",
+    "inspect": "npx hyperframes inspect --samples 15",
+    "render": "npx hyperframes render --fps 30 --quality standard --workers 1 --output renders/upi-sms-alert-silent.mp4"
+  },
+  "dependencies": {
+    "gsap": "3.14.2",
+    "hyperframes": "latest"
+  }
+}

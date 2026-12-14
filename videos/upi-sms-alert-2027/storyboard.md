@@ -1,0 +1,53 @@
+# UPI SMS Alert Short — 36-shot storyboard
+
+**1080×1920 · 30fps · 2.5D illustrated motion graphics · silent-first**  
+**Provisional runtime:** 79.03s. Voice not supplied; retime after recording.
+
+| Shot | Time | Spoken beat / headline | Hero visual | Motion | Transition | SFX cue |
+|---|---:|---|---|---|---|---|
+| S01 | 0–2.35s | HDFC, ICICI और Canara ग्राहक | bank | scale-pop + push-in | radial reveal | pop |
+| S02 | 2.13–4.48s | ध्यान दीजिए! | phone | vertical rise + camera drift | zoom-through | whoosh |
+| S03 | 4.26–6.61s | छोटे पेमेंट पर SMS | coin | coin orbit + parallax | card flip reveal | tick |
+| S04 | 6.39–8.74s | SMS alert बंद होंगे | sms | mask reveal + particle breakup | radial reveal | soft glitch |
+| S05 | 8.52–10.87s | सबसे पहले HDFC Bank | bank | scale-pop + push-in | zoom-through | pop |
+| S06 | 10.65–13s | 1 जनवरी 2027 से | calendar | vertical rise + camera drift | card flip reveal | whoosh |
+| S07 | 12.78–15.13s | ₹500 या उससे कम के UPI | coin | coin orbit + parallax | radial reveal | tick |
+| S08 | 14.91–17.26s | SMS नहीं आएगा | sms | mask reveal + particle breakup | zoom-through | soft glitch |
+| S09 | 17.04–19.39s | अब ICICI Bank | bank | scale-pop + push-in | card flip reveal | pop |
+| S10 | 19.17–21.52s | 7 जनवरी 2027 से | calendar | vertical rise + camera drift | radial reveal | whoosh |
+| S11 | 21.3–23.65s | ₹500 या उससे कम | coin | coin orbit + parallax | zoom-through | tick |
+| S12 | 23.43–25.78s | SMS alert बंद होंगे | sms | mask reveal + particle breakup | card flip reveal | soft glitch |
+| S13 | 25.56–27.91s | और Canara Bank | bank | scale-pop + push-in | radial reveal | pop |
+| S14 | 27.69–30.04s | 1 जनवरी 2027 से | calendar | vertical rise + camera drift | zoom-through | whoosh |
+| S15 | 29.82–32.17s | ₹200 तक debit पर SMS नहीं | coin | coin orbit + parallax | card flip reveal | tick |
+| S16 | 31.95–34.3s | ₹500 तक credit पर SMS नहीं | coin | mask reveal + particle breakup | radial reveal | soft glitch |
+| S17 | 34.08–36.43s | ईमेल अलर्ट जारी रहेंगे | email | scale-pop + push-in | zoom-through | pop |
+| S18 | 36.21–38.56s | अब जरा सोचिए… | person | vertical rise + camera drift | card flip reveal | whoosh |
+| S19 | 38.34–40.69s | चाय खरीदी ₹20 की | phone | coin orbit + parallax | radial reveal | tick |
+| S20 | 40.47–42.82s | दोस्त को भेजे ₹300 | coin | mask reveal + particle breakup | zoom-through | soft glitch |
+| S21 | 42.6–44.95s | दुकान पर छोटा पेमेंट | phone | scale-pop + push-in | card flip reveal | pop |
+| S22 | 44.73–47.08s | पैसे कट गए… | coin | vertical rise + camera drift | radial reveal | whoosh |
+| S23 | 46.86–49.21s | लेकिन SMS नहीं! | sms | coin orbit + parallax | zoom-through | tick |
+| S24 | 48.99–51.34s | अगर धोखेबाज छोटी रकम निकाले | shield | mask reveal + particle breakup | card flip reveal | soft glitch |
+| S25 | 51.12–53.47s | तो पता चलने में देर हो सकती है | email | scale-pop + push-in | radial reveal | pop |
+| S26 | 53.25–55.6s | ₹499 की एक transaction | coin | vertical rise + camera drift | zoom-through | whoosh |
+| S27 | 55.38–57.73s | फिर दूसरी… | phone | coin orbit + parallax | card flip reveal | tick |
+| S28 | 57.51–59.86s | और फिर तीसरी! | phone | mask reveal + particle breakup | radial reveal | soft glitch |
+| S29 | 59.64–61.99s | पैसा धीरे-धीरे गायब हो सकता है | shield | scale-pop + push-in | zoom-through | pop |
+| S30 | 61.77–64.12s | इसलिए तीन काम जरूर कीजिए | shield | vertical rise + camera drift | card flip reveal | whoosh |
+| S31 | 63.9–66.25s | पहला: Email ID अपडेट रखें | email | coin orbit + parallax | radial reveal | tick |
+| S32 | 66.03–68.38s | दूसरा: Push Notifications ऑन रखें | bell | mask reveal + particle breakup | zoom-through | soft glitch |
+| S33 | 68.16–70.51s | तीसरा: Transaction History चेक करें | phone | scale-pop + push-in | card flip reveal | pop |
+| S34 | 70.29–72.64s | अनजान transaction दिखे तो बैंक को बताएं | shield | vertical rise + camera drift | radial reveal | whoosh |
+| S35 | 72.42–74.77s | Cyber हेल्पलाइन 1930 पर शिकायत करें | phone | coin orbit + parallax | zoom-through | tick |
+| S36 | 74.55–76.9s | SMS नहीं आया, पैसा नहीं कटा—ऐसा नहीं | phone | mask reveal + particle breakup | card flip reveal | soft glitch |
+| S37 | 76.68–79.03s | यह जानकारी परिवार और दोस्तों से शेयर करें | share | scale-pop + push-in | radial reveal | pop |
+
+## Shot rules
+Every shot has three depth layers (moving background, SVG subject, foreground parallax) plus a separate type layer. Camera and entrance pattern vary. No stock imagery or slideshow. Hindi words/matra clusters remain intact.
+
+## Fact guardrails
+- HDFC: from 1 Jan 2027, no SMS for UPI transactions ₹500 or less; email alerts continue.
+- ICICI: from 7 Jan 2027, no SMS for electronic banking transactions ₹500 or less; email alerts continue.
+- Canara: from 1 Jan 2027, SMS only for debit above ₹200 and credit above ₹500; email notifications continue where a registered, updated email ID exists.
+- Payments are not being stopped; notification thresholds are changing. Missing SMS alone is not proof of fraud.
