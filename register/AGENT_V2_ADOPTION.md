@@ -55,3 +55,13 @@ This is a production-instruction update only. It does not authorize paid service
 - Input: registered Khan Sir narration release asset; SHA256 and expected 91.946667s duration are hard-checked before transcription.
 - Output: `word-timestamps.json`, `transcript-hi.txt`, and source-duration evidence as a 7-day workflow artifact.
 - Verification status: IMPLEMENTED; execution NOT YET VERIFIED. A push-event run lookup for the workflow commit returned no workflow run. Do not claim timestamps generated until a run and artifact are observed.
+
+
+## User override — current Khan Sir video stays on existing production path
+- Decision recorded 2026-12-14: user explicitly directs that this Khan Sir Accident video be completed using the already-downloaded source footage, existing narration and current project assets.
+- Agent V2 approval gates are deferred for this one video. They apply starting with the next video project.
+- Do not wait for word-timestamp transcription, three style-frame approval or the 10-second V2 test for this current video.
+- Reuse the existing 7 curated source selects, narration, storyboard and composition where valid; fix only the issues required to render this deliverable.
+- Preserve the original footage and narration; no new source download, paid service, new credentials or laptop action.
+- This override is limited to this Khan Sir video only; it does not change the default V2 policy for the next video.
+- Current next step: validate the existing composition/assets and cloud render workflow, implement a focused repair, run render + ffprobe + visual/audio inspection, then commit evidence and report honestly.
