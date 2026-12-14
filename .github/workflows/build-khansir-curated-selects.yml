@@ -1,0 +1,54 @@
+name: Build Khan Sir Curated Visual Selects
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  curated-selects:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout registered selects builder
+        uses: actions/checkout@v4
+
+      - name: Download and verify original source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          curl -fL --retry 3 \
+            "https://github.com/sanskaroot/root-media-cloud/releases/download/Khansir/vidssave.com.Khan.Sir.Accident.3D.by.Professor.Of.How.720P.mp4" \
+            -o work/reference.mp4
+          test "$(stat -c%s work/reference.mp4)" -eq 13545953
+          echo "50903493460b95ca30ee2ca58c8ceed23df1e20800da5c7d69fb2e218f131b98  work/reference.mp4" | sha256sum -c -
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
+
+      - name: Build human-reviewed silent selects
+        run: |
+          set -euo pipefail
+          python videos/khan-sir-accident/scripts/build_curated_selects.py work/reference.mp4 work/curated-selects
+          mkdir -p work/curated-selects/probes
+          for f in work/curated-selects/*.mp4; do
+            ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,r_frame_rate -of json "$f" > "work/curated-selects/probes/$(basename "$f").json"
+          done
+          ffmpeg -hide_banner -loglevel error -y -i work/curated-selects/select-01-source-shot-001.mp4 \
+            -vf "fps=1,scale=360:-1,tile=4x2" -frames:v 1 work/curated-selects/selects-contact-sheet.jpg || true
+          echo "Speaker-only source shots 002, 006 and 013 are not included."
+
+      - name: Upload curated selects
+        uses: actions/upload-artifact@v4
+        with:
+          name: khan-sir-curated-visual-selects
+          path: work/curated-selects/
+          retention-days: 7
+          if-no-files-found: error
