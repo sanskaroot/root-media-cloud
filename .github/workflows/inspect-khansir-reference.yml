@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/inspect-khansir-reference.yml"
+      - "videos/khan-sir-accident/scripts/extract_reference_shots.py"
   workflow_dispatch:
 
 permissions:
