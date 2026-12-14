@@ -72,3 +72,11 @@
 - Selected material includes Bihar/Patna map, Fortuner, night highway, truck/fog, injured passenger reconstruction, rescue arrival and hospital.
 - LIMITATION: original Romanized captions and graphic arrows are burned into source video pixels; they are still present in these selects. Next production stage must creatively mask/crop/reframe or replace these elements where appropriate, then integrate selected footage into HyperFrames/Three.js/GSAP scenes with the existing narration.
 - Current state: curated source footage extraction VERIFIED; cinematic re-edit/render NOT YET IMPLEMENTED; final MP4 NOT YET CREATED or QC-approved.
+
+
+## RE-EDIT IMPLEMENTATION PLAN — REGISTERED BEFORE CODE
+- Objective: integrate only the seven human-reviewed silent source selects into the existing portrait HyperFrames/Three.js/GSAP composition; preserve narration track and 91.946667s master duration.
+- Approved source footage shots: 003, 005, 007, 008, 010, 011, 012. Excluded speaker shots 002/006/013 and presenter split-screen 001.
+- Implementation order: (1) fix selects package contact-sheet path and retain per-clip probes; (2) add deterministic media staging workflow to place verified clips under the project assets path without committing binary renders; (3) integrate footage as timed visual planes/textures in Three.js with controlled camera framing and masks/crops where possible; (4) keep typography and existing original narration; (5) run HyperFrames doctor/lint/validate/render, inspect scene snapshots and audio-video QC.
+- Constraints: no subtitle/transcript overlay, no paid tools, no publishing, preserve original release assets. Burned-in Romanized captions/arrows cannot be assumed removable; frame/crop only when visual content remains legible.
+- Completion gate: no GREEN/final claim until rendered MP4 exists and scene/audio QC is reviewed. Current work remains implementation-in-progress.
