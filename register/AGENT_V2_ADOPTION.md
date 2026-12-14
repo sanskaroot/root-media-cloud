@@ -46,3 +46,12 @@ This is a production-instruction update only. It does not authorize paid service
 - This is a non-publishing, non-destructive action. No paid API, secret, or new credential is required.
 - After the artifact is inspected, revise the storyboard to 2–5s idea scenes grounded in the timestamps; then proceed to three style frames and the 10-second motion/audio approval gate.
 - No full render is authorized before those gates pass.
+
+
+## Cloud transcription workflow implementation
+- Workflow added: `.github/workflows/khan-sir-word-timestamps.yml`.
+- Implementation commit: `c22c64e7e77ce26a87e69518c3f47df0ef64f5e9`.
+- Runtime: GitHub Actions `ubuntu-latest`; FFmpeg + faster-whisper tiny CPU int8; no paid API or secret.
+- Input: registered Khan Sir narration release asset; SHA256 and expected 91.946667s duration are hard-checked before transcription.
+- Output: `word-timestamps.json`, `transcript-hi.txt`, and source-duration evidence as a 7-day workflow artifact.
+- Verification status: IMPLEMENTED; execution NOT YET VERIFIED. A push-event run lookup for the workflow commit returned no workflow run. Do not claim timestamps generated until a run and artifact are observed.
