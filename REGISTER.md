@@ -3257,3 +3257,18 @@ GitHub में Actions → render → Run workflow दबाओ, फिर art
 - Before voice is supplied, all scene durations, word-level sync, and subtitle timing are provisional. Do not fabricate or substitute narration/TTS. Do not call the silent visual cut the final audio master.
 - Preserve the original one-step-at-a-time rule: after each step, show actual outputs/evidence and stop for user approval before proceeding.
 - Current status: SCRIPT APPROVED; STORYBOARD NOT STARTED. No storyboard, assets, render, MP4, voice processing, or Actions run has been performed by this workflow change.
+
+
+## UPI SMS Alert Short — consolidated pre-render workflow (2026-12-14)
+- User's latest instruction supersedes the earlier per-step stop/approval gates: **complete all pre-render production work in one continuous pass, then ask the user for explicit permission before starting any rendering.**
+- Do not stop after storyboard, assets, or code for intermediate approval. Complete the entire pre-render package first:
+  - finalized 30–40-shot storyboard and asset inventory;
+  - all original layered SVG/illustration assets and contact sheet;
+  - project source, scene compositions, motion/transition definitions, text/subtitle layout, SFX/music plan, manifests and credits/provenance;
+  - validation/static checks and a complete render-ready package.
+- Do not render, dispatch GitHub Actions, or start any render job until the complete pre-render package is finished, checked, reported with actual evidence, and the user has explicitly authorized rendering.
+- Rendering permission is a separate gate. The user must be shown the prepared package, validation results, exact render command/workflow and expected outputs, then asked for permission. No implied permission.
+- Keep silent-first order: create the visual video without user voice; user supplies voice after reviewing the rendered visual cut; then derive word-level timing, retime and mix voice, and run final audio/video QC.
+- No TTS or substitute narration. Pre-voice timing remains provisional.
+- Preserve free-first and safety boundaries: no paid services, billing changes, new credentials, deployment/public publishing, destructive cleanup, unrelated RME changes, or large render artifacts committed to Git without explicit approval.
+- Current status: SCRIPT APPROVED; pre-render package NOT STARTED. No storyboard/assets/source/render have been produced by this change.
