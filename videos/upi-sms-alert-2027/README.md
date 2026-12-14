@@ -20,3 +20,7 @@ npx hyperframes inspect --samples 15
 npx hyperframes render --fps 30 --quality standard --workers 1 --output renders/upi-sms-alert-silent.mp4
 ```
 After voice delivery, retime shots/subtitles from the recording, then mix voice and sound design.
+
+
+## GitHub cloud preview gate
+The branch workflow `.github/workflows/upi-sms-alert-8s-preview.yml` runs the HyperFrames runtime checks and is limited to rendering seconds 0–8. It uploads logs, per-second review frames, contact sheet, MP4, ffprobe QC and SHA-256 as a short-retention Actions artifact. The preview uses a temporary synthetic tone only; narration is intentionally absent until the user's voice recording is supplied. Later shots are not part of this run.
