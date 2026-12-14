@@ -80,3 +80,13 @@
 - Implementation order: (1) fix selects package contact-sheet path and retain per-clip probes; (2) add deterministic media staging workflow to place verified clips under the project assets path without committing binary renders; (3) integrate footage as timed visual planes/textures in Three.js with controlled camera framing and masks/crops where possible; (4) keep typography and existing original narration; (5) run HyperFrames doctor/lint/validate/render, inspect scene snapshots and audio-video QC.
 - Constraints: no subtitle/transcript overlay, no paid tools, no publishing, preserve original release assets. Burned-in Romanized captions/arrows cannot be assumed removable; frame/crop only when visual content remains legible.
 - Completion gate: no GREEN/final claim until rendered MP4 exists and scene/audio QC is reviewed. Current work remains implementation-in-progress.
+
+
+## RE-EDIT IMPLEMENTATION — CODE INTEGRATED, RENDER NOT YET VERIFIED
+- Plan registered first: commit `2025157edb81c2407ed786a30e919cb5544a30ed`.
+- Curated selects contact-sheet workflow bug fixed: commit `d2709d8edf3062e6b8e63afbf2dba9ca262f7d96` (now references approved shot 003, not excluded shot 001).
+- Timed source-footage layers added to `index.html`: commit `d6f29cbf0afe00d8cde0e822821c6dfcd6dac0b5`. Seven local silent video assets are layered above Three.js environment and below editorial typography/vignette. GSAP seek-time callback synchronizes clip visibility/playback/currentTime to scene intervals. Footage windows: Fortuner 13.712–18.380s; map 18.380–23.048s; night highway 32.383–37.051s; aerial highway 37.051–41.719s; injury 65.058–69.726s; rescue 69.726–74.394s; hospital 74.394–79.062s.
+- Draft render workflow updated: commit `a81f28f62887534c2111de5e59356cfc4fbe7fdb`. It downloads and verifies the original source by byte count + SHA256, regenerates seven silent selects, stages them under `assets/source-selects/`, then runs HyperFrames Doctor/Lint/Validate/Inspect and draft render.
+- BLOCKER: this GitHub integration exposes read/write repository and Actions run/artifact inspection, but no workflow-dispatch action. GitHub App/API-created commits do not automatically trigger Actions runs. Latest workflow run list shows no new draft render run after the changes. Need a manual workflow dispatch in GitHub Actions or a connected tool with workflow-dispatch permission to execute the render.
+- TEST EVIDENCE: source footage clips individually generated and ffprobe-verified in run `49201651574`; new footage-layer integration has not yet been browser-rendered or inspected. Do not call this finished.
+- CURRENT: IMPLEMENTED code + workflow staging; PARTIAL verification; final MP4/render QC BLOCKED pending Actions execution.
