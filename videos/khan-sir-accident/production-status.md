@@ -90,3 +90,12 @@
 - BLOCKER: this GitHub integration exposes read/write repository and Actions run/artifact inspection, but no workflow-dispatch action. GitHub App/API-created commits do not automatically trigger Actions runs. Latest workflow run list shows no new draft render run after the changes. Need a manual workflow dispatch in GitHub Actions or a connected tool with workflow-dispatch permission to execute the render.
 - TEST EVIDENCE: source footage clips individually generated and ffprobe-verified in run `49201651574`; new footage-layer integration has not yet been browser-rendered or inspected. Do not call this finished.
 - CURRENT: IMPLEMENTED code + workflow staging; PARTIAL verification; final MP4/render QC BLOCKED pending Actions execution.
+
+
+## 2026-12-14 — HyperFrames lint repair applied; cloud dispatch still pending
+- Registered repair first: commit `b40f60fc6426775dd6d25e2cacb5fe6530f59e22`.
+- Failure evidence inspected from Khan Sir Draft Render run `49202143883`, job `151361970755`: original source download + SHA256 and narration download + SHA256/duration succeeded; HyperFrames Doctor succeeded; lint failed on 7 source-video elements missing `data-start`. The 19 timed editorial sections also lacked `class="clip"` (warnings).
+- IMPLEMENTED: added timeline metadata to all 7 footage videos, preserving their existing windows (map 18.380s; Fortuner 13.712s; night 32.383s; aerial 37.051s; injury 65.058s; rescue 69.726s; hospital 74.394s); added `clip` class to all 19 editorial sections.
+- Code commit: `8f60e54961211ae8fec67b3844ee4b6f7113fdb`.
+- TEST EVIDENCE: local patch consistency checks passed (7/7 video metadata, 19/19 editorial clip classes). A push-event run lookup for the repair commit returned no workflow run; GitHub connector does not expose workflow-dispatch. No new MP4 exists yet.
+- CURRENT: IMPLEMENTED repair; render remains BLOCKED until workflow `Khan Sir Draft Render` (workflow ID `452631117`) is manually dispatched in GitHub Actions. After dispatch, inspect render artifact, ffprobe and visual/audio QC before GREEN.
