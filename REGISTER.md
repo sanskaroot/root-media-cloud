@@ -3124,3 +3124,121 @@ Begin the first bounded implementation slice under Hybrid Film Production Consti
 - Unit/static validation: PENDING.
 - PR: PENDING.
 - Runtime render: NOT AUTHORIZED / NOT STARTED.
+
+
+---
+
+# UPI SMS Alert Short — Production Gate Registration
+**Registered:** 2026-12-14  
+**Project:** UPI SMS Alert Short  
+**Reference:** https://youtube.com/shorts/sF3uBd55uJM?si=IN230GvDTHRcCeUC  
+**Production branch:** `feat/upi-sms-alert-short-20261214`  
+**Status:** STEP 1 — SCRIPT DRAFT / AWAITING USER APPROVAL  
+**Registration rule:** Register first → implement second → verify third → commit fourth → report fifth. Execute exactly one user-defined STEP at a time. After each STEP, stop and show evidence. Do not start the next STEP until the user approves the current gate.
+
+## User's locked production brief (preserved)
+
+UPI SMS अलर्ट Short: ChatGPT / Codex के लिए step-by-step प्लान
+
+AGENTS.md के साथ पढ़ो। एक बार में एक ही STEP करो। हर STEP के बाद रुककर सबूत दिखाओ।
+
+### पुराने storyboard की गलतियाँ
+- 6-10 सेकंड के ब्लॉक में एक ही दृश्य है, इसलिए वीडियो slideshow बनेगा। हर 2-3 सेकंड में नया shot चाहिए।
+- इंटरनेट की तस्वीरें लगाई हैं। उन्हें इस्तेमाल मत करो। हर asset खुद बनाओ या license वाला लो।
+- परतें, शब्दों के timestamps और हर चीज़ की हरकत नहीं लिखी।
+
+### लॉक की हुई शैली
+- 1080x1920, 30fps, 2.5D illustrated motion graphics (असली जैसे इंसान कोड से बनाने की कोशिश मत करो)।
+- रंग: गहरा नीला #0B1026, पीला #FFD43B, लाल #FF4D5E, हरा #2EE59D, सफ़ेद।
+- फ़ॉन्ट: Noto Sans Devanagari (project में local)।
+- Characters और objects: परतों वाले SVG (सिर, आँख, हाथ, फोन अलग-अलग, ताकि हिल सकें)।
+
+### तथ्य (स्क्रीन पर ठीक यही)
+- HDFC: 1 जनवरी 2027 से, UPI ₹500 या कम पर SMS बंद।
+- ICICI: 7 जनवरी 2027 से, सभी electronic लेन-देन ₹500 या कम पर SMS बंद।
+- Canara: 1 जनवरी 2027 से, SMS सिर्फ़ ₹200 से ऊपर debit और ₹500 से ऊपर credit पर।
+- ईमेल अलर्ट जारी रहेंगे।
+- हुक में "आपका बैंक" नहीं, "HDFC, ICICI और Canara ग्राहक" कहो।
+
+### पहले 8 सेकंड का नमूना (बाकी सीन भी इतनी ही बारीकी से)
+| समय | दृश्य | हरकत | टेक्स्ट / SFX |
+|---|---|---|---|
+| 0.0-1.5 | बड़ा फोन, ₹20 payment हरा tick | फोन नीचे से उछलकर आए, कैमरा push-in | "₹20 कट गए" / pop |
+| 1.5-3.5 | SMS bubble आते-आते गायब | particles में टूटे, हल्का shake | "पर SMS नहीं!" लाल / glitch |
+| 3.5-5.5 | चौंका हुआ चेहरा | आँखें बड़ी, पीछे की परत धीमी zoom | "क्यों?" / hit |
+| 5.5-8.0 | तीन बैंक के नाम वाले cards | 3D flip, एक-एक करके | तारीखें / 3 ticks |
+
+### अनिवार्य STEPS
+1. Script: ऊपर के तथ्य मानकर, बोलचाल की हिंदी में 60-90 सेकंड की script। मंज़ूरी लो।
+2. आवाज़: मेरी recording लो, word timestamps निकालो।
+3. Storyboard: 30-40 shots, ऊपर वाली table के रूप में, साथ में asset list।
+4. Assets: सारे SVG बनाओ और एक contact sheet PNG दिखाओ। यह अच्छी न लगे तो आगे मत बढ़ो।
+5. पहले 8 सेकंड: code, render, MP4 और हर 1 सेकंड का frame दिखाओ।
+6. बाकी वीडियो: 10-15 सेकंड के हिस्सों में, हर हिस्सा अलग composition।
+7. Final: जोड़ो, subtitles, म्यूज़िक, SFX, loudness, फिर पूरी जाँच।
+
+हर STEP की रिपोर्ट: कौन सा command चलाया, output क्या आया, कौन सी फ़ाइल बनी। Render नहीं कर सकते तो साफ़ कहो।
+
+### GitHub Actions fallback (केवल जरूरत पड़ने पर; workflow path और root की पुष्टि के बाद)
+`.github/workflows/render.yml` (project repo के root में हो, वरना path बदलो):
+
+```yaml
+name: render
+on: [workflow_dispatch]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-core
+      - run: npx hyperframes render --quality draft --output out.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: out.mp4
+```
+
+GitHub में Actions → render → Run workflow दबाओ, फिर artifact से MP4 डाउनलोड करो। Error आए तो पूरा log ChatGPT को दो।
+
+## Additional user instructions — mandatory
+- पूरी वीडियो में ऊपर का brief अक्षरशः पालन करना है; हर STEP के बाद रुकना है और प्रमाण देना है।
+- पहले इस brief को Master Register में दर्ज करना है; registration से पहले production implementation शुरू नहीं करना।
+- इस्तेमाल: HyperFrames (मुख्य टाइमलाइन), Three.js, GSAP; Blender का उपयोग जरूरत के अनुसार original still imagery / layered scenes बनाने में; FFmpeg final audio, encoding और QC में। हर टूल वहीं इस्तेमाल हो जहाँ उसकी वास्तविक जरूरत हो; किसी टूल को दिखावे के लिए न लगाएँ।
+- इंटरनेट से random images या unlicensed imagery नहीं। सभी visuals self-created procedural/vector/Blender assets हों या documented licensed assets; `credits.md` में provenance दर्ज हो।
+- 2.5D illustrated style; photoreal human figures को code से बनाने की कोशिश नहीं। Characters/objects के SVG layers स्वतंत्र हों और animate किए जा सकें।
+- हर shot में background / subject / foreground / typography की layers, exact in/out times, word-level audio cue, position/scale/rotation/opacity/path/camera movement, transition और SFX दर्ज हों।
+- Shot cadence हर 2–3 सेकंड में नया shot; STEP 3 में 30–40 shots और complete asset inventory।
+- पहले 8 सेकंड का proof render और 1-second frame review अनिवार्य; user approval के बिना STEP 6 या final production में आगे न बढ़ें।
+- Contact sheet review gate अनिवार्य; user approval के बिना storyboard/asset design को आगे न बढ़ाएँ।
+- 60–90 second script में user-specified bank facts और hook wording ज्यों के त्यों रहें। Script approval से पहले voice recording या storyboard शुरू न करें।
+- User voice recording मिलने के बाद ही word-level timestamps और voice-led timing बनाएं। कोई TTS substitution नहीं, जब तक user अलग से न कहे।
+- Render न हो सके तो स्पष्ट BLOCKED/PARTIAL स्थिति, exact command, error/log और बनी हुई files बताएं; render हुआ होने का दावा न करें।
+- Free-first. कोई paid API, paid runner, billing change, secret/credential creation, deployment, public publishing, unrelated RME change या destructive cleanup नहीं।
+- Workflow dispatch केवल संबंधित चरण में स्पष्ट user authorization के बाद; Actions workflow को केवल तभी जोड़ें/बदलें जब वर्तमान repo में उसकी जरूरत और सही path सत्यापित हो।
+- प्रत्येक चरण में command, वास्तविक output, exact file paths, validation evidence और blockers की रिपोर्ट दें। Evidence के बिना GREEN/IMPLEMENTED/RENDERED न लिखें।
+- हर approved milestone के बाद उसी feature branch पर commit करें; बड़े render artifacts Git में न रखें; केवल आवश्यक source/assets/manifest/QC evidence register करें।
+
+## Step gates
+| STEP | Deliverable | Approval gate | Current status |
+|---|---|---|---|
+| 1 | 60–90 sec spoken-Hindi script | User explicitly approves exact script | IN PROGRESS |
+| 2 | User voice recording + word timestamps | Recording supplied; timing evidence reviewed | NOT STARTED |
+| 3 | 30–40 shot storyboard + asset list | Storyboard approval | NOT STARTED |
+| 4 | Original layered SVG assets + contact sheet PNG | Contact sheet approval | NOT STARTED |
+| 5 | First 8-sec code/render/MP4 + one frame per second | Visual proof approval | NOT STARTED |
+| 6 | Remaining 10–15 sec separately composed sections | Each section evidence/review | NOT STARTED |
+| 7 | Final assembly, subtitles, music/SFX, loudness and full QC | Final review | NOT STARTED |
+
+## Initial evidence
+- Read `agent.md` in full from `main`; blob SHA: `e06c63648317dcbcc7f02cbe3a6041694d9f10f8`.
+- `AGENTS.md` exact-case path was not found on repository root; actual root instruction file is `agent.md`.
+- Existing master register: root `REGISTER.md`; original blob SHA before this registration: `58e3d85e8f6f25460580f8b65d6e5cc4d39560fb`.
+- Feature branch created from `main` at `19ef122bde68b174de86e56ac1bcc3ce198f5958`.
+- Script, voice, storyboard, assets, render and Actions workflow have NOT been implemented by this registration.
+- No workflow dispatched; no paid service or external image source used.
+
+## Current gate
+**STEP 1 — SCRIPT DRAFT / AWAITING USER APPROVAL.** Stop after presenting the script. Do not begin STEP 2 until the user approves the script.
