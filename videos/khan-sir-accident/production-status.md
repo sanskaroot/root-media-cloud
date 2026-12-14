@@ -44,3 +44,15 @@
 - Extraction failed in the Python script at scene iteration: `TypeError: 'int' object is not iterable`. PySceneDetect `SceneManager.detect_scenes()` returns a scene count; actual timecode pairs must be read using `SceneManager.get_scene_list()`.
 - No artifact or clips were uploaded. This is a confirmed code bug, not a source download problem.
 - REGISTERED NEXT FIX: use `manager.detect_scenes(video)` followed by `manager.get_scene_list()`; retain fallback for no detected cuts; rerun the same workflow and inspect the artifact. Do not classify speaker removal complete until contact-sheet/clip review.
+
+
+## THIRD EXTRACTION RUN — SUCCESS + HUMAN CONTACT-SHEET CLASSIFICATION
+- Run `49201147394` SUCCESS, commit `4e67ebcc4ba2a305c63e714b6c4e175066b7eb1e`.
+- Original source downloaded and integrity-checked against registered SHA256.
+- Artifact `khan-sir-source-shot-inspection`, ID `16711624430`, 40,728,067 bytes; contains 14 silent H.264 shot clips, midpoint thumbnails, 32 timeline thumbnails, CSV/JSON manifests and contact sheet. Artifact retention expires 2026-12-17.
+- Artifact downloaded and contact sheet reviewed. Confirmed speaker-only podcast shots: 002 (5.167–9.783s), 006 (23.233–29.050s), 013 (55.983–62.950s). These are excluded from visual selects.
+- Candidate reconstruction/visual selects: 001 (0.000–5.167s, SUV road hook), 003 (9.783–12.250s, Bihar/Patna map), 005 (12.700–23.233s, Fortuner road/vehicle), 007 (29.050–35.467s, night highway follow), 008 (35.467–44.900s, aerial highway), 010 (45.117–47.500s, injured passenger close-up), 011 (47.500–50.750s, rescue arrival), 012 (50.750–55.983s, hospital). Shots 004 (0.45s), 009 (0.217s), 014 (0.12s) are too brief/dark/duplicative for primary use; keep only as source reference, not selected.
+- Source footage includes baked-in Romanized captions and graphic arrows. These are part of the source pixels, not separate subtitle tracks. Reframe/crop or mask only where visually clean; do not pretend captions were removed.
+- Audio was removed from every extracted clip. Original narration remains separate and unchanged.
+- HUMAN REVIEW: speaker shots identified and excluded from the candidate visual list. This does not yet constitute full clip-by-clip motion QC or a finished re-edit.
+- REGISTERED NEXT: build a curated selects package using shots 001, 003, 005, 007, 008, 010, 011, 012; produce a preview/contact sheet for those selects; then integrate as visual layers in the HyperFrames/Three.js/GSAP composition. Preserve source clips and original narration. No final render claim until visual/audio QC.
