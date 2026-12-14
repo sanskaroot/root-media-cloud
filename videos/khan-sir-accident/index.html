@@ -29,12 +29,26 @@
 #brand{position:absolute;z-index:5;top:72px;left:72px;color:#b9c4d0;font:700 22px "Rajdhani",sans-serif;letter-spacing:4px}
 #progress{position:absolute;z-index:5;left:0;bottom:0;height:8px;width:100%;background:rgba(255,255,255,.12)}
 #progress i{display:block;height:100%;width:0;background:#ffb547;transform-origin:left}
+.source-footage{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2.2;opacity:0;pointer-events:none;filter:saturate(.88) contrast(1.08)}
+.source-footage.map{object-position:center 42%;clip-path:inset(12% 0 12% 0)}
+.source-footage.vehicle{object-position:center 50%;clip-path:inset(8% 0 18% 0)}
+.source-footage.rescue{object-position:center 48%;clip-path:inset(6% 0 16% 0)}
+.source-footage.hospital{object-position:center 48%;clip-path:inset(8% 0 14% 0)}
+.source-footage::after{content:""}
 </style>
 </head>
 <body>
 <div id="main" data-composition-id="main" data-width="1080" data-height="1920" data-start="0.000" data-duration="91.946667">
 <audio id="narration" data-start="0.000" data-track-index="20" src="assets/khansiracc.m4a" data-volume="1"></audio>
-<canvas id="three-stage"></canvas><div id="atmosphere"></div><div id="brand">SANSKAROOT MOTION PICTURE</div>
+<canvas id="three-stage"></canvas><div id="atmosphere"></div>
+<video class="source-footage map" id="src-map" src="assets/source-selects/select-01-source-shot-003.mp4" muted playsinline preload="auto"></video>
+<video class="source-footage vehicle" id="src-fortuner" src="assets/source-selects/select-02-source-shot-005.mp4" muted playsinline preload="auto"></video>
+<video class="source-footage vehicle" id="src-night" src="assets/source-selects/select-03-source-shot-007.mp4" muted playsinline preload="auto"></video>
+<video class="source-footage vehicle" id="src-aerial" src="assets/source-selects/select-04-source-shot-008.mp4" muted playsinline preload="auto"></video>
+<video class="source-footage vehicle" id="src-injury" src="assets/source-selects/select-05-source-shot-010.mp4" muted playsinline preload="auto"></video>
+<video class="source-footage rescue" id="src-rescue" src="assets/source-selects/select-06-source-shot-011.mp4" muted playsinline preload="auto"></video>
+<video class="source-footage hospital" id="src-hospital" src="assets/source-selects/select-07-source-shot-012.mp4" muted playsinline preload="auto"></video>
+<div id="brand">SANSKAROOT MOTION PICTURE</div>
 <section class="shot" id="s01" data-start="0.000" data-duration="4.668" data-track-index="0"><div class="eyebrow">आधी रात</div><div class="headline">खान सर का<br><span class="red">एक्सीडेंट</span></div></section>
 <section class="shot" id="s02" data-start="4.668" data-duration="4.376" data-track-index="1"><div class="eyebrow">THE IMPACT</div><div class="headline">टक्कर की आवाज़<br><span class="key">लोग जाग उठे</span></div></section>
 <section class="shot" id="s03" data-start="9.044" data-duration="4.668" data-track-index="2"><div class="pill">हाईवे पर क्या हुआ?</div><div class="headline">हाईवे पर क्या हुआ?</div></section>
@@ -126,6 +140,28 @@
  for(let i=0;i<4;i++){const card=box(notify,4.8,1.35,.16,0x1b2b3d,3,5-i*1.7,-16-i*.1);card.material.emissive=new THREE.Color(0x101d2c);}
  const digits=box(notify,3.8,3.2,.4,0xffb547,-3,4,-15);
 
+ const footage=[
+  {id:"src-fortuner",start:13.712,end:18.380},
+  {id:"src-map",start:18.380,end:23.048},
+  {id:"src-night",start:32.383,end:37.051},
+  {id:"src-aerial",start:37.051,end:41.719},
+  {id:"src-injury",start:65.058,end:69.726},
+  {id:"src-rescue",start:69.726,end:74.394},
+  {id:"src-hospital",start:74.394,end:79.062}
+ ];
+ const media=footage.map(f=>({...f,el:document.getElementById(f.id)}));
+ media.forEach(f=>{f.el.pause();f.el.currentTime=0;});
+ function syncFootage(t){
+  media.forEach(f=>{
+   const active=t>=f.start&&t<f.end;
+   f.el.style.opacity=active?"0.92":"0";
+   if(active){
+    const local=Math.min(f.el.duration||0,Math.max(0,t-f.start));
+    if(Number.isFinite(local)&&Math.abs(f.el.currentTime-local)>.12) f.el.currentTime=local;
+    if(f.el.paused) f.el.play().catch(()=>{});
+   }else if(!f.el.paused){f.el.pause();}
+  });
+ }
  const tl=gsap.timeline({paused:true});
  const shots=[0.000,4.668,9.044,13.712,18.380,23.048,27.715,32.383,37.051,41.719,46.387,51.055,55.723,60.390,65.058,69.726,74.394,79.062,83.730];
  const els=[...document.querySelectorAll(".shot")];
@@ -167,7 +203,7 @@
  tl.to(truck.position,{x:-3,duration:1.2,ease:"power2.out"},69.726);
  tl.to(camera.position,{x:0,y:3,z:22,duration:3,ease:"sine.inOut"},79.062);
  tl.to(document.querySelector("#progress i"),{width:"100%",duration:D,ease:"none"},0.000);
- tl.eventCallback("onUpdate",()=>renderer.render(scene,camera));
+ tl.eventCallback("onUpdate",()=>{syncFootage(tl.time());renderer.render(scene,camera);});
  window.__timelines=window.__timelines||{};window.__timelines.main=tl;
  renderer.render(scene,camera);
 })();
