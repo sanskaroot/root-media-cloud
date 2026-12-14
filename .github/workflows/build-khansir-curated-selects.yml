@@ -1,6 +1,11 @@
 name: Build Khan Sir Curated Visual Selects
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/build-khansir-curated-selects.yml"
+      - "videos/khan-sir-accident/scripts/build_curated_selects.py"
   workflow_dispatch:
 
 permissions:
