@@ -46,8 +46,8 @@ jobs:
           for f in work/curated-selects/*.mp4; do
             ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,r_frame_rate -of json "$f" > "work/curated-selects/probes/$(basename "$f").json"
           done
-          ffmpeg -hide_banner -loglevel error -y -i work/curated-selects/select-01-source-shot-001.mp4 \
-            -vf "fps=1,scale=360:-1,tile=4x2" -frames:v 1 work/curated-selects/selects-contact-sheet.jpg || true
+          ffmpeg -hide_banner -loglevel error -y -i work/curated-selects/select-01-source-shot-003.mp4 \
+            -vf "fps=1,scale=360:-1,tile=4x2" -frames:v 1 work/curated-selects/selects-contact-sheet.jpg
           echo "Speaker-only source shots 002, 006 and 013 are not included."
 
       - name: Upload curated selects
