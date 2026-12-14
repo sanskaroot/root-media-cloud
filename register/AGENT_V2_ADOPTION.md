@@ -65,3 +65,10 @@ This is a production-instruction update only. It does not authorize paid service
 - Preserve the original footage and narration; no new source download, paid service, new credentials or laptop action.
 - This override is limited to this Khan Sir video only; it does not change the default V2 policy for the next video.
 - Current next step: validate the existing composition/assets and cloud render workflow, implement a focused repair, run render + ffprobe + visual/audio inspection, then commit evidence and report honestly.
+
+
+## Focused HyperFrames lint repair — registered before implementation
+- Latest Khan Sir Draft Render run 49202143883 confirmed source and narration downloads + SHA/duration checks pass; HyperFrames Doctor passes.
+- Render stopped at HyperFrames lint: seven source-footage video elements lack `data-start`; 19 timed editorial sections lack `class="clip"`. The nested editorial markup is reported as warnings, not the seven blocking errors.
+- Registered repair: add explicit timeline start/duration/track metadata to the seven muted source videos, add `clip` class to the 19 existing timed sections, preserve all footage windows and original narration, then rerun the same cloud workflow and inspect the MP4 artifact.
+- Scope remains this Khan Sir video only; no paid service, publishing, source replacement, or laptop use.
