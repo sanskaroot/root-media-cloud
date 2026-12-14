@@ -40,3 +40,11 @@
 - TEST EVIDENCE: run 49156008749 SUCCESS; 2,759 frames rendered; MP4 1080x1920/30fps/91.966667s; artifact uploaded.
 - SOURCE EXTRACTION: not started; awaiting source download and shot-level inspection.
 - FINAL: BLOCKED pending source-footage segmentation, re-edit, render and human QC.
+
+
+## SOURCE-FOOTAGE INSPECTION PIPELINE — REGISTERED
+- Reuse existing .github/workflows/inspect-khansir-reference.yml; it already fetches the exact release asset by registered asset ID 875956072 and verifies the expected byte size.
+- Extend inspection to detect shot boundaries, extract each source shot as a separate video-only clip (no source speech/audio), create a timestamped CSV/JSON manifest and contact sheets, and upload a short-lived inspection artifact.
+- Human visual review will classify each shot as 3D reconstruction / talking-head or podcast / other. Only 3D reconstruction shots will be selected for the new edit; speaker shots will be excluded.
+- After visual review, commit the selected clip timecodes, source provenance and a reproducible extraction manifest. The final build will re-fetch the immutable original release asset and regenerate the selected clips; no large binaries will be committed to Git.
+- No VideoDB/Runway paid usage: connected VideoDB account has no remaining upload or video-analysis allowance; no credits will be added.
