@@ -35,3 +35,12 @@
 - IMPLEMENTED: extraction script and workflow exist in GitHub.
 - TEST EVIDENCE: run 49200599565 FAILED at download (HTTP 403); no clips/artifact exist yet.
 - FINAL: BLOCKED pending corrected source fetch, shot segmentation, human visual classification, re-edit, render and QC.
+
+
+## SECOND EXTRACTION RUN — DOWNLOAD FIX VERIFIED, SCRIPT API BUG FOUND
+- Run `49200975105` downloaded the original release asset successfully from the public release URL.
+- Download integrity verified in runner log: 13,545,953 bytes; SHA256 exactly matches registered source hash `50903493460b95ca30ee2ca58c8ceed23df1e20800da5c7d69fb2e218f131b98`.
+- FFmpeg/ffprobe and PySceneDetect/Pillow installation succeeded.
+- Extraction failed in the Python script at scene iteration: `TypeError: 'int' object is not iterable`. PySceneDetect `SceneManager.detect_scenes()` returns a scene count; actual timecode pairs must be read using `SceneManager.get_scene_list()`.
+- No artifact or clips were uploaded. This is a confirmed code bug, not a source download problem.
+- REGISTERED NEXT FIX: use `manager.detect_scenes(video)` followed by `manager.get_scene_list()`; retain fallback for no detected cuts; rerun the same workflow and inspect the artifact. Do not classify speaker removal complete until contact-sheet/clip review.
