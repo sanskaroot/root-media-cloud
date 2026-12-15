@@ -4,7 +4,7 @@ on:
     branches:
       - feat/upi-sms-alert-short-20261214
     paths:
-      - '.github/workflows/upi-sms-alert-full-render.yml'
+      - '.github/workflows/upi-sms-alert-8s-preview.yml'
       - 'videos/upi-sms-alert-2027/**'
       - 'REGISTER.md'
 permissions:
@@ -148,7 +148,7 @@ jobs:
           report={"status":"PASS" if all(checks.values()) else "FAIL","duration_seconds":round(dur,3),"bytes":p.stat().st_size,"sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"video":v,"audio":a,"checks":checks,"black_frame_events":events,"audio_note":"Synthetic low-level non-narration test bed only; no user narration or final voice mix."}
           Path("evidence/upi-full/qc-report.json").write_text(json.dumps(report,indent=2)+"\n")
           print(json.dumps(report,indent=2))
-          if not all(checks.values()): sys.exit("UPI 8-second QC failed")
+          if not all(checks.values()): sys.exit("UPI full-length QC failed")
           PY
           sha256sum "$MP4" | tee evidence/upi-full/mp4.sha256
       - name: Upload MP4 and complete evidence even on failure
