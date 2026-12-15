@@ -1,16 +1,16 @@
-name: UPI SMS Alert — 8s Cloud Preview
+name: UPI SMS Alert — Full 79s Cloud Production Render
 on:
   push:
     branches:
       - feat/upi-sms-alert-short-20261214
     paths:
-      - '.github/workflows/upi-sms-alert-8s-preview.yml'
+      - '.github/workflows/upi-sms-alert-full-render.yml'
       - 'videos/upi-sms-alert-2027/**'
       - 'REGISTER.md'
 permissions:
   contents: read
 concurrency:
-  group: upi-sms-alert-8s-preview
+  group: upi-sms-alert-full-render
   cancel-in-progress: false
 jobs:
   validate-and-render:
@@ -55,8 +55,8 @@ jobs:
         shell: bash
         run: |
           set -uo pipefail
-          mkdir -p ../../evidence/upi-8s
-          LOG=../../evidence/upi-8s
+          mkdir -p ../../evidence/upi-full
+          LOG=../../evidence/upi-full
           npx hyperframes --help 2>&1 | tee "$LOG/00-cli-help.txt"
           npx hyperframes doctor --help 2>&1 | tee "$LOG/01-doctor-help.txt" || true
           npx hyperframes doctor 2>&1 | tee "$LOG/02-doctor.txt"
@@ -71,7 +71,7 @@ jobs:
           else
             echo 'validate command unavailable; help-guided fallback: hyperframes check' | tee "$LOG/06-validate-fallback.txt"
             npx hyperframes check --help 2>&1 | tee "$LOG/06-check-help.txt"
-            npx hyperframes check . --range 0,8 --json 2>&1 | tee "$LOG/06-check.json"
+            npx hyperframes check . --json 2>&1 | tee "$LOG/06-check.json"
             VALIDATE=$?
           fi
           npx hyperframes inspect --help 2>&1 | tee "$LOG/07-inspect-help.txt"
@@ -81,12 +81,12 @@ jobs:
           else
             echo 'inspect command unavailable; help-guided fallback: hyperframes snapshot' | tee "$LOG/08-inspect-fallback.txt"
             npx hyperframes snapshot --help 2>&1 | tee "$LOG/08-snapshot-help.txt"
-            npx hyperframes snapshot . --at 0,1,2,3,4,5,6,7,8 --no-end --json --output ../../evidence/upi-8s/snapshots 2>&1 | tee "$LOG/08-snapshot.json"
+            npx hyperframes snapshot . --at 0,2.13,4.26,6.39,8.52,10.65,12.78,14.91,17.04,19.17,21.3,23.43,25.56,27.69,29.82,31.95,34.08,36.21,38.34,40.47,42.6,44.73,46.86,48.99,51.12,53.25,55.38,57.51,59.64,61.77,63.9,66.03,68.16,70.29,72.42,74.55,76.68,79.03 --no-end --json --output ../../evidence/upi-full/snapshots 2>&1 | tee "$LOG/08-snapshot.json"
             INSPECT=$?
           fi
           printf 'doctor=%s\nlint=%s\nvalidate_or_check=%s\ninspect_or_snapshot=%s\n' "$DOCTOR" "$LINT" "$VALIDATE" "$INSPECT" | tee "$LOG/check-exit-codes.txt"
           [ "$DOCTOR" -eq 0 ] && [ "$LINT" -eq 0 ] && [ "$VALIDATE" -eq 0 ] && [ "$INSPECT" -eq 0 ]
-      - name: Render only the first eight seconds
+      - name: Render only the full 79.03-second timeline
         working-directory: videos/upi-sms-alert-2027
         env:
           HYPERFRAMES_NO_UPDATE_CHECK: '1'
@@ -95,73 +95,69 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p ../../renders/upi-8s ../../evidence/upi-8s
-          npx hyperframes render --help 2>&1 | tee ../../evidence/upi-8s/render-help.txt
-          if ! grep -q -- '--start' ../../evidence/upi-8s/render-help.txt || ! grep -q -- '--end' ../../evidence/upi-8s/render-help.txt; then
-            echo 'BLOCKED: installed HyperFrames CLI does not advertise bounded --start/--end rendering; full-length render intentionally not attempted.' | tee ../../evidence/upi-8s/render-blocker.txt
-            exit 2
-          fi
-          npx hyperframes render . --start 0 --end 8 --output ../../renders/upi-8s/upi-sms-alert-first-8s-silent.mp4 --fps 30 --quality draft --workers 1 2>&1 | tee ../../evidence/upi-8s/render.log
-          test -s ../../renders/upi-8s/upi-sms-alert-first-8s-silent.mp4
+          mkdir -p ../../renders/upi-full ../../evidence/upi-full
+          npx hyperframes render --help 2>&1 | tee ../../evidence/upi-full/render-help.txt
+          npx hyperframes render . --output ../../renders/upi-full/upi-sms-alert-full-79s-silent.mp4 --fps 30 --quality standard --workers 1 2>&1 | tee ../../evidence/upi-full/render.log
+          test -s ../../renders/upi-full/upi-sms-alert-full-79s-silent.mp4
       - name: Add temporary non-narration sound bed and create review frames
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p renders/upi-8s evidence/upi-8s/frames
+          mkdir -p renders/upi-full evidence/upi-full/frames
           ffmpeg -hide_banner -y \
-            -i renders/upi-8s/upi-sms-alert-first-8s-silent.mp4 \
-            -f lavfi -i "sine=frequency=220:sample_rate=48000:duration=8" \
-            -filter_complex "[1:a]volume=0.025,afade=t=in:st=0:d=0.5,afade=t=out:st=7.2:d=0.8[a]" \
-            -map 0:v:0 -map "[a]" -t 8 -c:v copy -c:a aac -b:a 96k -ar 48000 -movflags +faststart \
-            renders/upi-8s/upi-sms-alert-first-8s-with-temp-sound.mp4 2>&1 | tee evidence/upi-8s/audio-mux.log
-          ffmpeg -hide_banner -y -i renders/upi-8s/upi-sms-alert-first-8s-with-temp-sound.mp4 \
-            -vf "fps=1" -frames:v 8 evidence/upi-8s/frames/frame-%02d.png 2>&1 | tee evidence/upi-8s/frame-extract.log
-          ffmpeg -hide_banner -y -framerate 1 -i evidence/upi-8s/frames/frame-%02d.png \
-            -vf "scale=360:640,tile=3x3:padding=8:margin=8" -frames:v 1 \
-            evidence/upi-8s/contact-sheet.png 2>&1 | tee evidence/upi-8s/contact-sheet.log
+            -i renders/upi-full/upi-sms-alert-full-79s-silent.mp4 \
+            -f lavfi -i "sine=frequency=220:sample_rate=48000:duration=79.03" \
+            -filter_complex "[1:a]volume=0.012,afade=t=in:st=0:d=2,afade=t=out:st=75:d=4[a]" \
+            -map 0:v:0 -map "[a]" -t 79.03 -c:v copy -c:a aac -b:a 96k -ar 48000 -movflags +faststart \
+            renders/upi-full/upi-sms-alert-full-79s-with-temp-sound.mp4 2>&1 | tee evidence/upi-full/audio-mux.log
+          ffmpeg -hide_banner -y -i renders/upi-full/upi-sms-alert-full-79s-with-temp-sound.mp4 \
+            -vf "fps=1/2" -frames:v 40 evidence/upi-full/frames/frame-%02d.png 2>&1 | tee evidence/upi-full/frame-extract.log
+          ffmpeg -hide_banner -y -framerate 1 -i evidence/upi-full/frames/frame-%02d.png \
+            -vf "scale=216:384,tile=5x8:padding=8:margin=8" -frames:v 1 \
+            evidence/upi-full/contact-sheet.png 2>&1 | tee evidence/upi-full/contact-sheet.log
       - name: FFprobe, black-frame scan, SHA-256 and QC
         shell: bash
         run: |
           set -euo pipefail
-          MP4=renders/upi-8s/upi-sms-alert-first-8s-with-temp-sound.mp4
-          ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,width,height,avg_frame_rate,pix_fmt,sample_rate -of json "$MP4" | tee evidence/upi-8s/ffprobe.json
-          ffmpeg -hide_banner -i "$MP4" -vf "blackdetect=d=0.20:pix_th=0.10" -an -f null - 2> evidence/upi-8s/black-frame-scan.log
+          MP4=renders/upi-full/upi-sms-alert-full-79s-with-temp-sound.mp4
+          ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,width,height,avg_frame_rate,pix_fmt,sample_rate -of json "$MP4" | tee evidence/upi-full/ffprobe.json
+          ffmpeg -hide_banner -i "$MP4" -vf "blackdetect=d=0.20:pix_th=0.10" -an -f null - 2> evidence/upi-full/black-frame-scan.log
           python3 - <<'PY'
           import json, hashlib, subprocess, sys
           from pathlib import Path
-          p=Path("renders/upi-8s/upi-sms-alert-first-8s-with-temp-sound.mp4")
-          d=json.loads(Path("evidence/upi-8s/ffprobe.json").read_text())
+          p=Path("renders/upi-full/upi-sms-alert-full-79s-with-temp-sound.mp4")
+          d=json.loads(Path("evidence/upi-full/ffprobe.json").read_text())
           streams=d.get("streams",[])
           v=next((s for s in streams if s.get("codec_type")=="video"),None)
           a=next((s for s in streams if s.get("codec_type")=="audio"),None)
           dur=float(d.get("format",{}).get("duration",0))
           checks={
-            "duration_8_seconds":7.95<=dur<=8.05,
+            "duration_79_03_seconds":78.95<=dur<=79.10,
             "video_stream":v is not None,
             "portrait_1080x1920":bool(v and v.get("width")==1080 and v.get("height")==1920),
             "30fps":bool(v and v.get("avg_frame_rate")=="30/1"),
             "h264":bool(v and v.get("codec_name")=="h264"),
             "audio_stream":bool(a and a.get("codec_name")=="aac"),
             "audio_48khz":bool(a and a.get("sample_rate")=="48000"),
-            "eight_review_frames":len(list(Path("evidence/upi-8s/frames").glob("frame-*.png")))==8,
-            "contact_sheet_exists":Path("evidence/upi-8s/contact-sheet.png").is_file()
+            "forty_review_frames":len(list(Path("evidence/upi-full/frames").glob("frame-*.png")))==40,
+            "contact_sheet_exists":Path("evidence/upi-full/contact-sheet.png").is_file()
           }
-          black=Path("evidence/upi-8s/black-frame-scan.log").read_text(errors="replace")
+          black=Path("evidence/upi-full/black-frame-scan.log").read_text(errors="replace")
           events=[x.strip() for x in black.splitlines() if "black_start:" in x]
           checks["no_black_frame_events"]=not events
-          report={"status":"PASS" if all(checks.values()) else "FAIL","duration_seconds":round(dur,3),"bytes":p.stat().st_size,"sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"video":v,"audio":a,"checks":checks,"black_frame_events":events,"audio_note":"Temporary low-level synthetic tone only; no narration and not the final audio mix."}
-          Path("evidence/upi-8s/qc-report.json").write_text(json.dumps(report,indent=2)+"\n")
+          report={"status":"PASS" if all(checks.values()) else "FAIL","duration_seconds":round(dur,3),"bytes":p.stat().st_size,"sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"video":v,"audio":a,"checks":checks,"black_frame_events":events,"audio_note":"Synthetic low-level non-narration test bed only; no user narration or final voice mix."}
+          Path("evidence/upi-full/qc-report.json").write_text(json.dumps(report,indent=2)+"\n")
           print(json.dumps(report,indent=2))
           if not all(checks.values()): sys.exit("UPI 8-second QC failed")
           PY
-          sha256sum "$MP4" | tee evidence/upi-8s/mp4.sha256
+          sha256sum "$MP4" | tee evidence/upi-full/mp4.sha256
       - name: Upload MP4 and complete evidence even on failure
         if: always()
         uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
         with:
-          name: upi-sms-alert-8s-preview-${{ github.run_id }}
+          name: upi-sms-alert-full-render-${{ github.run_id }}
           path: |
-            renders/upi-8s/
-            evidence/upi-8s/
+            renders/upi-full/
+            evidence/upi-full/
           if-no-files-found: warn
           retention-days: 3
