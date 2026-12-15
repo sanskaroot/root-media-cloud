@@ -3329,3 +3329,21 @@ GitHub में Actions → render → Run workflow दबाओ, फिर art
 - FFprobe/QC PASS: 8.0 sec, H.264, AAC 48kHz, 1080x1920, 30fps, 8 extracted review frames, contact sheet exists, zero black-frame events. MP4 size 1,573,292 bytes. SHA256 `260a7116b45629dbe1058eb522102823d1384aaebd0d157bc80965d67a27d27e`.
 - Visual contact-sheet review: palette and typography are coherent, but the 8-second cut shows repeated/near-static first scene frames, an abrupt transition, ghosted overlap/duplicate scene labels, and the coin scene begins before prior phone imagery fully clears. Not production-ready; motion timing/scene crossfade and capture-tree cleanup are required.
 - Decision: technical 8-second draft rendered and machine QC PASS, but creative/visual review PARTIAL. Do not extend beyond 8 seconds. Correct duplicate media and transition overlap, rerun same 8-second preview, then seek user approval before proceeding.
+
+
+## UPI SMS Alert — full-length production render authorization (2026-12-15)
+**User authorization:** proceed from the reviewed 8-second preview to the complete 37-shot video; improve camera movement, layered graphics and GSAP animation, then render and report the actual result.
+
+### Registered implementation scope
+- Full timeline: 79.03 seconds, 1080×1920 portrait, 30 fps, H.264; retain all approved bank facts and safety wording.
+- Replace the 8-second-only render gate with a full-duration GitHub Actions render on the existing feature branch. GitHub-hosted Ubuntu runner only; no laptop processing.
+- Improve GSAP choreography: clean scene handoffs without stale-frame ghosting, deliberate camera push/pull and lateral drift, independent background/subject/foreground parallax, restrained ring/orbit motion, staggered typography entrances, and a readable end hold.
+- Keep motion graphics original SVG; no bank logos, stock footage, photoreal people, or paid APIs/services.
+- Audio boundary: no user narration/voice is present in this source package. Render an explicitly labelled synthetic, non-narration sound bed only if the cloud pipeline can create it without paid services; do not imply this is the final voice mix. Preserve a silent MP4 alongside any sound-bed version.
+- Cloud checks: doctor, lint, current HyperFrames check, snapshot/inspect, full render, FFprobe (duration/resolution/fps/codecs/audio), black-frame scan, per-shot review frames/contact sheet, SHA-256, and artifact upload. Visual review is required before final acceptance.
+- Do not publish to YouTube or deploy externally. Artifact remains a temporary GitHub Actions artifact.
+
+### Acceptance and reporting
+- Implementation is not acceptance: require successful Actions run, MP4 artifact, machine QC, inspectable visual evidence, and review of representative frames across the complete timeline.
+- Report IMPLEMENTED / INTEGRATED / TEST EVIDENCE / SHA / BLOCKERS separately. If full rendering or visual QC fails, report PARTIAL/BLOCKED and exact evidence; never call a draft production-final.
+- Prior 8-second result remains technical PASS / visual PARTIAL; this full-length gate supersedes the previous 8-second-only limit under the user's new explicit authorization.
