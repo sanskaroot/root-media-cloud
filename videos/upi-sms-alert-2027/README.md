@@ -1,26 +1,16 @@
-# UPI SMS Alert Short — render-ready source package
+# UPI SMS Alert — full-length video source package
 
-- Format: 1080×1920, 30fps, 36 shots, 79.03s provisional.
-- Source: index.html; storyboard: storyboard.md / storyboard.json.
-- Original vector art: assets/*.svg.
-- No narration, TTS, music or audio included. User voice will be added after silent visual review.
-- Noto Sans Devanagari is referenced; repository has no bundled font file. Install fonts-noto-core in render environment.
+- Format: 1080×1920 portrait, 30fps, H.264.
+- Duration: 79.03 seconds, 37 storyboard shots.
+- Source composition: `index.html`; shot plan: `storyboard.md` / `storyboard.json`.
+- Original vector illustrations: `assets/*.svg`.
+- Animation: GSAP scene choreography with camera push/pull, background and grid drift, ring rotation, subject parallax, staggered Hindi typography and clean scene handoffs.
+- Typography: Noto Sans Devanagari (loaded from Fontsource CDN in the current composition).
+- No user narration/voice is included. The cloud workflow creates both a silent master and a separate temporary synthetic non-narration sound-bed review copy. The sound-bed copy is not the final voice mix.
+- All rendering, frame extraction, FFprobe QC and artifact packaging run on GitHub-hosted Ubuntu; no laptop render required.
 
-## Checks (not yet executed)
-```bash
-npm install
-npx hyperframes doctor
-npx hyperframes lint
-npx hyperframes validate
-npx hyperframes inspect --samples 15
-```
+## Cloud production workflow
+The feature-branch workflow `.github/workflows/upi-sms-alert-8s-preview.yml` now renders the complete 79.03-second timeline. It runs HyperFrames doctor/lint/validate-or-check/inspect-or-snapshot, renders the full composition, exports review frames/contact sheet, checks media properties and black frames, computes SHA-256, and uploads both MP4s plus evidence as a 3-day GitHub Actions artifact.
 
-## Render command — DO NOT RUN until explicit user approval
-```bash
-npx hyperframes render --fps 30 --quality standard --workers 1 --output renders/upi-sms-alert-silent.mp4
-```
-After voice delivery, retime shots/subtitles from the recording, then mix voice and sound design.
-
-
-## GitHub cloud preview gate
-The branch workflow `.github/workflows/upi-sms-alert-8s-preview.yml` runs the HyperFrames runtime checks and is limited to rendering seconds 0–8. It uploads logs, per-second review frames, contact sheet, MP4, ffprobe QC and SHA-256 as a short-retention Actions artifact. The preview uses a temporary synthetic tone only; narration is intentionally absent until the user's voice recording is supplied. Later shots are not part of this run.
+## Acceptance
+A successful workflow run and automated QC are necessary but not sufficient. Review the full contact sheet and representative frames before calling the video production-final. No YouTube publishing or external deployment is part of this workflow.
