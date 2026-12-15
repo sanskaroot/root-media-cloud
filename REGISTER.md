@@ -3314,3 +3314,18 @@ GitHub में Actions → render → Run workflow दबाओ, फिर art
 - Render and downstream frame/audio/QC steps were skipped; no MP4 exists. Diagnostic artifact uploaded: `upi-sms-alert-8s-preview-49377427218`, artifact ID `16801373725`, 5,567 bytes, expires 2026-12-17.
 - Authorized remediation: register this failure first; add a renderer-resolvable Noto Sans Devanagari font-face (prefer bundled/captured WOFF2 or supported Google Fonts declaration); reduce capture-tree heavy overlays by splitting scenes or removing/scope-hiding unused overlays; correct duplicate media discovery where safe. Then rerun only the approved 0–8 second preview. Do not proceed beyond 8 seconds.
 - Acceptance remains blocked until Lint/Check pass, the 8-second MP4 is produced, per-second frames/contact sheet are inspectable, and QC evidence is recorded.
+
+
+## UPI SMS Alert — 8-second cloud preview result (2026-12-15)
+**Run:** [49378230707 — SUCCESS](https://github.com/sanskaroot/root-media-cloud/actions/runs/49378230707)  
+**Source commit:** `b039b31d55851957558d09a0e070f371e422d2f1`  
+**Artifact:** `upi-sms-alert-8s-preview-49378230707`, ID `16804227314`, 6,684,589 bytes, expires 2026-12-17.
+- Doctor: required checks PASS; two optional local Kokoro/MusicGen packages absent (not needed for this preview).
+- Lint: 0 errors, 7 warnings. All seven are duplicate media discovery risks from repeated SVG image sources (bank-card, phone, coin, sms, calendar, email, shield).
+- Validate: no console errors; 25 text elements pass WCAG AA. CLI reports validate deprecated in favor of check.
+- Inspect: warnings remain for intentional/out-of-bounds circles and multiple text occlusion/overlap reports at scene transitions; must visually correct before any full render.
+- Render: bounded 0–8 seconds only; 8.0 sec, H.264, 1080x1920, 30fps; HyperFrames render completed in 20.9 seconds.
+- Temporary low-level 220 Hz synthetic tone muxed only for pipeline audio-stream test; not narration or final sound design. No user voice used.
+- FFprobe/QC PASS: 8.0 sec, H.264, AAC 48kHz, 1080x1920, 30fps, 8 extracted review frames, contact sheet exists, zero black-frame events. MP4 size 1,573,292 bytes. SHA256 `260a7116b45629dbe1058eb522102823d1384aaebd0d157bc80965d67a27d27e`.
+- Visual contact-sheet review: palette and typography are coherent, but the 8-second cut shows repeated/near-static first scene frames, an abrupt transition, ghosted overlap/duplicate scene labels, and the coin scene begins before prior phone imagery fully clears. Not production-ready; motion timing/scene crossfade and capture-tree cleanup are required.
+- Decision: technical 8-second draft rendered and machine QC PASS, but creative/visual review PARTIAL. Do not extend beyond 8 seconds. Correct duplicate media and transition overlap, rerun same 8-second preview, then seek user approval before proceeding.
