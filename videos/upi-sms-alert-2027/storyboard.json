@@ -17,7 +17,9 @@
       "motion": "scale-pop + push-in",
       "transition": "radial reveal",
       "sfxCue": "pop",
-      "voiceSync": "PROVISIONAL — retime from supplied voice"
+      "voiceSync": "PROVISIONAL — retime from supplied voice",
+      "heroAsset": "assets/shot-01-bank-network.svg",
+      "artworkConcept": "bank network"
     },
     {
       "id": "S02",
@@ -30,7 +32,9 @@
       "motion": "vertical rise + camera drift",
       "transition": "zoom-through",
       "sfxCue": "whoosh",
-      "voiceSync": "PROVISIONAL — retime from supplied voice"
+      "voiceSync": "PROVISIONAL — retime from supplied voice",
+      "heroAsset": "assets/shot-02-attention-radar.svg",
+      "artworkConcept": "attention radar"
     },
     {
       "id": "S03",
@@ -43,7 +47,9 @@
       "motion": "coin orbit + parallax",
       "transition": "card flip reveal",
       "sfxCue": "tick",
-      "voiceSync": "PROVISIONAL — retime from supplied voice"
+      "voiceSync": "PROVISIONAL — retime from supplied voice",
+      "heroAsset": "assets/shot-03-small-payment-coins.svg",
+      "artworkConcept": "small payment coins"
     },
     {
       "id": "S04",
@@ -56,7 +62,9 @@
       "motion": "mask reveal + particle breakup",
       "transition": "radial reveal",
       "sfxCue": "soft glitch",
-      "voiceSync": "PROVISIONAL — retime from supplied voice"
+      "voiceSync": "PROVISIONAL — retime from supplied voice",
+      "heroAsset": "assets/shot-04-silent-message.svg",
+      "artworkConcept": "silent message"
     },
     {
       "id": "S05",
@@ -69,7 +77,9 @@
       "motion": "scale-pop + push-in",
       "transition": "zoom-through",
       "sfxCue": "pop",
-      "voiceSync": "PROVISIONAL — retime from supplied voice"
+      "voiceSync": "PROVISIONAL — retime from supplied voice",
+      "heroAsset": "assets/shot-05-hdfc-upi-lane.svg",
+      "artworkConcept": "hdfc upi lane"
     },
     {
       "id": "S06",
@@ -82,7 +92,9 @@
       "motion": "vertical rise + camera drift",
       "transition": "card flip reveal",
       "sfxCue": "whoosh",
-      "voiceSync": "PROVISIONAL — retime from supplied voice"
+      "voiceSync": "PROVISIONAL — retime from supplied voice",
+      "heroAsset": "assets/shot-06-calendar-flip.svg",
+      "artworkConcept": "calendar flip"
     },
     {
       "id": "S07",
@@ -95,7 +107,9 @@
       "motion": "coin orbit + parallax",
       "transition": "radial reveal",
       "sfxCue": "tick",
-      "voiceSync": "PROVISIONAL — retime from supplied voice"
+      "voiceSync": "PROVISIONAL — retime from supplied voice",
+      "heroAsset": "assets/shot-07-threshold-gauge.svg",
+      "artworkConcept": "threshold gauge"
     },
     {
       "id": "S08",
@@ -108,7 +122,9 @@
       "motion": "mask reveal + particle breakup",
       "transition": "zoom-through",
       "sfxCue": "soft glitch",
-      "voiceSync": "PROVISIONAL — retime from supplied voice"
+      "voiceSync": "PROVISIONAL — retime from supplied voice",
+      "heroAsset": "assets/shot-08-sms-cutoff.svg",
+      "artworkConcept": "sms cutoff"
     },
     {
       "id": "S09",
@@ -121,7 +137,9 @@
       "motion": "scale-pop + push-in",
       "transition": "card flip reveal",
       "sfxCue": "pop",
-      "voiceSync": "PROVISIONAL — retime from supplied voice"
+      "voiceSync": "PROVISIONAL — retime from supplied voice",
+      "heroAsset": "assets/shot-09-icici-electronic-grid.svg",
+      "artworkConcept": "icici electronic grid"
     },
     {
       "id": "S10",
@@ -134,7 +152,9 @@
       "motion": "vertical rise + camera drift",
       "transition": "radial reveal",
       "sfxCue": "whoosh",
-      "voiceSync": "PROVISIONAL — retime from supplied voice"
+      "voiceSync": "PROVISIONAL — retime from supplied voice",
+      "heroAsset": "assets/shot-10-date-clock.svg",
+      "artworkConcept": "date clock"
     },
     {
       "id": "S11",
@@ -147,7 +167,9 @@
       "motion": "coin orbit + parallax",
       "transition": "zoom-through",
       "sfxCue": "tick",
-      "voiceSync": "PROVISIONAL — retime from supplied voice"
+      "voiceSync": "PROVISIONAL — retime from supplied voice",
+      "heroAsset": "assets/shot-11-electronic-transaction-flow.svg",
+      "artworkConcept": "electronic transaction flow"
     },
     {
       "id": "S12",
@@ -160,7 +182,9 @@
       "motion": "mask reveal + particle breakup",
       "transition": "card flip reveal",
       "sfxCue": "soft glitch",
-      "voiceSync": "PROVISIONAL — retime from supplied voice"
+      "voiceSync": "PROVISIONAL — retime from supplied voice",
+      "heroAsset": "assets/shot-12-alert-envelope.svg",
+      "artworkConcept": "alert envelope"
     },
     {
       "id": "S13",
@@ -173,7 +197,9 @@
       "motion": "scale-pop + push-in",
       "transition": "radial reveal",
       "sfxCue": "pop",
-      "voiceSync": "PROVISIONAL — retime from supplied voice"
+      "voiceSync": "PROVISIONAL — retime from supplied voice",
+      "heroAsset": "assets/shot-13-canara-debit-credit.svg",
+      "artworkConcept": "canara debit credit"
     },
     {
       "id": "S14",
@@ -186,7 +212,9 @@
       "motion": "vertical rise + camera drift",
       "transition": "zoom-through",
       "sfxCue": "whoosh",
-      "voiceSync": "PROVISIONAL — retime from supplied voice"
+      "voiceSync": "PROVISIONAL — retime from supplied voice",
+      "heroAsset": "assets/shot-14-new-year-calendar.svg",
+      "artworkConcept": "new year calendar"
     },
     {
       "id": "S15",
@@ -199,7 +227,9 @@
       "motion": "coin orbit + parallax",
       "transition": "card flip reveal",
       "sfxCue": "tick",
-      "voiceSync": "PROVISIONAL — retime from supplied voice"
+      "voiceSync": "PROVISIONAL — retime from supplied voice",
+      "heroAsset": "assets/shot-15-debit-threshold.svg",
+      "artworkConcept": "debit threshold"
     },
     {
       "id": "S16",
@@ -212,7 +242,9 @@
       "motion": "mask reveal + particle breakup",
       "transition": "radial reveal",
       "sfxCue": "soft glitch",
-      "voiceSync": "PROVISIONAL — retime from supplied voice"
+      "voiceSync": "PROVISIONAL — retime from supplied voice",
+      "heroAsset": "assets/shot-16-credit-threshold.svg",
+      "artworkConcept": "credit threshold"
     },
     {
       "id": "S17",
@@ -225,7 +257,9 @@
       "motion": "scale-pop + push-in",
       "transition": "zoom-through",
       "sfxCue": "pop",
-      "voiceSync": "PROVISIONAL — retime from supplied voice"
+      "voiceSync": "PROVISIONAL — retime from supplied voice",
+      "heroAsset": "assets/shot-17-mailbox.svg",
+      "artworkConcept": "mailbox"
     },
     {
       "id": "S18",
@@ -238,7 +272,9 @@
       "motion": "vertical rise + camera drift",
       "transition": "card flip reveal",
       "sfxCue": "whoosh",
-      "voiceSync": "PROVISIONAL — retime from supplied voice"
+      "voiceSync": "PROVISIONAL — retime from supplied voice",
+      "heroAsset": "assets/shot-18-thinking-profile.svg",
+      "artworkConcept": "thinking profile"
     },
     {
       "id": "S19",
@@ -251,7 +287,9 @@
       "motion": "coin orbit + parallax",
       "transition": "radial reveal",
       "sfxCue": "tick",
-      "voiceSync": "PROVISIONAL — retime from supplied voice"
+      "voiceSync": "PROVISIONAL — retime from supplied voice",
+      "heroAsset": "assets/shot-19-tea-cup-payment.svg",
+      "artworkConcept": "tea cup payment"
     },
     {
       "id": "S20",
@@ -264,7 +302,9 @@
       "motion": "mask reveal + particle breakup",
       "transition": "zoom-through",
       "sfxCue": "soft glitch",
-      "voiceSync": "PROVISIONAL — retime from supplied voice"
+      "voiceSync": "PROVISIONAL — retime from supplied voice",
+      "heroAsset": "assets/shot-20-peer-transfer.svg",
+      "artworkConcept": "peer transfer"
     },
     {
       "id": "S21",
@@ -277,7 +317,9 @@
       "motion": "scale-pop + push-in",
       "transition": "card flip reveal",
       "sfxCue": "pop",
-      "voiceSync": "PROVISIONAL — retime from supplied voice"
+      "voiceSync": "PROVISIONAL — retime from supplied voice",
+      "heroAsset": "assets/shot-21-qr-shop.svg",
+      "artworkConcept": "qr shop"
     },
     {
       "id": "S22",
@@ -290,7 +332,9 @@
       "motion": "vertical rise + camera drift",
       "transition": "radial reveal",
       "sfxCue": "whoosh",
-      "voiceSync": "PROVISIONAL — retime from supplied voice"
+      "voiceSync": "PROVISIONAL — retime from supplied voice",
+      "heroAsset": "assets/shot-22-balance-drop.svg",
+      "artworkConcept": "balance drop"
     },
     {
       "id": "S23",
@@ -303,7 +347,9 @@
       "motion": "coin orbit + parallax",
       "transition": "zoom-through",
       "sfxCue": "tick",
-      "voiceSync": "PROVISIONAL — retime from supplied voice"
+      "voiceSync": "PROVISIONAL — retime from supplied voice",
+      "heroAsset": "assets/shot-23-empty-inbox.svg",
+      "artworkConcept": "empty inbox"
     },
     {
       "id": "S24",
@@ -316,7 +362,9 @@
       "motion": "mask reveal + particle breakup",
       "transition": "card flip reveal",
       "sfxCue": "soft glitch",
-      "voiceSync": "PROVISIONAL — retime from supplied voice"
+      "voiceSync": "PROVISIONAL — retime from supplied voice",
+      "heroAsset": "assets/shot-24-fraud-warning.svg",
+      "artworkConcept": "fraud warning"
     },
     {
       "id": "S25",
@@ -329,7 +377,9 @@
       "motion": "scale-pop + push-in",
       "transition": "radial reveal",
       "sfxCue": "pop",
-      "voiceSync": "PROVISIONAL — retime from supplied voice"
+      "voiceSync": "PROVISIONAL — retime from supplied voice",
+      "heroAsset": "assets/shot-25-delayed-alert-hourglass.svg",
+      "artworkConcept": "delayed alert hourglass"
     },
     {
       "id": "S26",
@@ -342,7 +392,9 @@
       "motion": "vertical rise + camera drift",
       "transition": "zoom-through",
       "sfxCue": "whoosh",
-      "voiceSync": "PROVISIONAL — retime from supplied voice"
+      "voiceSync": "PROVISIONAL — retime from supplied voice",
+      "heroAsset": "assets/shot-26-first-debit-receipt.svg",
+      "artworkConcept": "first debit receipt"
     },
     {
       "id": "S27",
@@ -355,7 +407,9 @@
       "motion": "coin orbit + parallax",
       "transition": "card flip reveal",
       "sfxCue": "tick",
-      "voiceSync": "PROVISIONAL — retime from supplied voice"
+      "voiceSync": "PROVISIONAL — retime from supplied voice",
+      "heroAsset": "assets/shot-27-ledger-second-entry.svg",
+      "artworkConcept": "ledger second entry"
     },
     {
       "id": "S28",
@@ -368,7 +422,9 @@
       "motion": "mask reveal + particle breakup",
       "transition": "radial reveal",
       "sfxCue": "soft glitch",
-      "voiceSync": "PROVISIONAL — retime from supplied voice"
+      "voiceSync": "PROVISIONAL — retime from supplied voice",
+      "heroAsset": "assets/shot-28-ledger-third-entry.svg",
+      "artworkConcept": "ledger third entry"
     },
     {
       "id": "S29",
@@ -381,7 +437,9 @@
       "motion": "scale-pop + push-in",
       "transition": "zoom-through",
       "sfxCue": "pop",
-      "voiceSync": "PROVISIONAL — retime from supplied voice"
+      "voiceSync": "PROVISIONAL — retime from supplied voice",
+      "heroAsset": "assets/shot-29-shielded-wallet.svg",
+      "artworkConcept": "shielded wallet"
     },
     {
       "id": "S30",
@@ -394,7 +452,9 @@
       "motion": "vertical rise + camera drift",
       "transition": "card flip reveal",
       "sfxCue": "whoosh",
-      "voiceSync": "PROVISIONAL — retime from supplied voice"
+      "voiceSync": "PROVISIONAL — retime from supplied voice",
+      "heroAsset": "assets/shot-30-three-actions.svg",
+      "artworkConcept": "three actions"
     },
     {
       "id": "S31",
@@ -407,7 +467,9 @@
       "motion": "coin orbit + parallax",
       "transition": "radial reveal",
       "sfxCue": "tick",
-      "voiceSync": "PROVISIONAL — retime from supplied voice"
+      "voiceSync": "PROVISIONAL — retime from supplied voice",
+      "heroAsset": "assets/shot-31-email-settings.svg",
+      "artworkConcept": "email settings"
     },
     {
       "id": "S32",
@@ -420,7 +482,9 @@
       "motion": "mask reveal + particle breakup",
       "transition": "zoom-through",
       "sfxCue": "soft glitch",
-      "voiceSync": "PROVISIONAL — retime from supplied voice"
+      "voiceSync": "PROVISIONAL — retime from supplied voice",
+      "heroAsset": "assets/shot-32-push-notification-bell.svg",
+      "artworkConcept": "push notification bell"
     },
     {
       "id": "S33",
@@ -433,7 +497,9 @@
       "motion": "scale-pop + push-in",
       "transition": "card flip reveal",
       "sfxCue": "pop",
-      "voiceSync": "PROVISIONAL — retime from supplied voice"
+      "voiceSync": "PROVISIONAL — retime from supplied voice",
+      "heroAsset": "assets/shot-33-transaction-history.svg",
+      "artworkConcept": "transaction history"
     },
     {
       "id": "S34",
@@ -446,7 +512,9 @@
       "motion": "vertical rise + camera drift",
       "transition": "radial reveal",
       "sfxCue": "whoosh",
-      "voiceSync": "PROVISIONAL — retime from supplied voice"
+      "voiceSync": "PROVISIONAL — retime from supplied voice",
+      "heroAsset": "assets/shot-34-bank-support-channel.svg",
+      "artworkConcept": "bank support channel"
     },
     {
       "id": "S35",
@@ -459,7 +527,9 @@
       "motion": "coin orbit + parallax",
       "transition": "zoom-through",
       "sfxCue": "tick",
-      "voiceSync": "PROVISIONAL — retime from supplied voice"
+      "voiceSync": "PROVISIONAL — retime from supplied voice",
+      "heroAsset": "assets/shot-35-cyber-helpline.svg",
+      "artworkConcept": "cyber helpline"
     },
     {
       "id": "S36",
@@ -472,7 +542,9 @@
       "motion": "mask reveal + particle breakup",
       "transition": "card flip reveal",
       "sfxCue": "soft glitch",
-      "voiceSync": "PROVISIONAL — retime from supplied voice"
+      "voiceSync": "PROVISIONAL — retime from supplied voice",
+      "heroAsset": "assets/shot-36-payment-vs-message.svg",
+      "artworkConcept": "payment vs message"
     },
     {
       "id": "S37",
@@ -485,7 +557,14 @@
       "motion": "scale-pop + push-in",
       "transition": "radial reveal",
       "sfxCue": "pop",
-      "voiceSync": "PROVISIONAL — retime from supplied voice"
+      "voiceSync": "PROVISIONAL — retime from supplied voice",
+      "heroAsset": "assets/shot-37-share-community.svg",
+      "artworkConcept": "share community"
     }
-  ]
+  ],
+  "artworkAcceptance": {
+    "uniqueHeroAssets": 37,
+    "oneToOneShotMapping": true,
+    "duplicateHeroAssetPathsAllowed": false
+  }
 }
