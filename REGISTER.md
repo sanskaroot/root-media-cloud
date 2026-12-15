@@ -3347,3 +3347,21 @@ GitHub में Actions → render → Run workflow दबाओ, फिर art
 - Implementation is not acceptance: require successful Actions run, MP4 artifact, machine QC, inspectable visual evidence, and review of representative frames across the complete timeline.
 - Report IMPLEMENTED / INTEGRATED / TEST EVIDENCE / SHA / BLOCKERS separately. If full rendering or visual QC fails, report PARTIAL/BLOCKED and exact evidence; never call a draft production-final.
 - Prior 8-second result remains technical PASS / visual PARTIAL; this full-length gate supersedes the previous 8-second-only limit under the user's new explicit authorization.
+
+
+## UPI SMS Alert — visual repetition defect and 37-shot artwork remediation (2026-12-15)
+**User review finding:** The 37-shot timeline reuses a small set of SVG assets (bank-card, phone, coin, SMS, calendar, email, shield, bell, character, share). This repetition makes the film feel templated and is not acceptable as final creative quality.
+
+### Required correction
+- Create a distinct, shot-specific hero illustration for each of the 37 storyboard shots (37 unique SVG scene assets; no same hero SVG reused between shots).
+- Keep each illustration semantically tied to its shot: bank comparison/identity without copied bank logos; date/calendar; threshold/payment amount; SMS absence; email; tea purchase/QR; transfer/ledger; suspicious debit pattern; shield/safety; app notification; transaction history; cyber helpline; share/end card.
+- Use a shared visual system (palette, stroke language, lighting, depth, line weight) but unique composition, silhouette, object arrangement, and focal point for every shot. Do not create 37 trivial recolors or number swaps of one template.
+- Each shot must have its own SVG filename and an explicit one-to-one mapping in storyboard JSON/Markdown and HTML scene markup. Automated validation must assert 37 unique hero asset paths for 37 scenes.
+- Continue GSAP camera/parallax choreography, but vary camera path and motion per shot so the artwork and movement reinforce each other; avoid repeating one generic entrance on all shots.
+- The currently running full-render attempt uses the repeated SVG set and must not be accepted as final even if technical QC passes. Its output is superseded by the 37-unique-artwork revision.
+- Preserve approved Hindi script, bank facts, safety guardrails, dimensions and duration. GitHub-hosted render only; no laptop, paid services, or public publishing.
+
+### Acceptance gate
+- 37/37 distinct SVG assets mapped one-to-one to S01–S37.
+- Automated duplicate-asset assertion passes; storyboard and rendered HTML mappings agree.
+- Full-length cloud render, FFprobe/QC, contact sheet and visual review across all shots pass before reporting production-final.
