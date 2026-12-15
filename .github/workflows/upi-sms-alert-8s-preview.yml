@@ -46,6 +46,20 @@ jobs:
           npm --version
           npm install --no-save --no-package-lock hyperframes@latest gsap@3.14.2
           npx hyperframes --version
+      - name: Assert one unique hero SVG per storyboard shot
+        working-directory: videos/upi-sms-alert-2027
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const board=JSON.parse(fs.readFileSync('storyboard.json','utf8'));
+          const html=fs.readFileSync('index.html','utf8');
+          const refs=[...html.matchAll(/<img src="(assets\/shot-[^"]+\.svg)"/g)].map(m=>m[1]);
+          const mapped=board.shots.map(s=>s.heroAsset);
+          if(board.shots.length!==37 || refs.length!==37 || new Set(refs).size!==37 || new Set(mapped).size!==37) throw new Error('Expected 37 shots and 37 unique hero SVG references');
+          if(refs.some((p,i)=>p!==mapped[i] || !fs.existsSync(p))) throw new Error('HTML/storyboard asset mapping mismatch or missing SVG');
+          console.log('PASS: 37 shots -> 37 unique, existing, one-to-one SVG hero assets');
+          NODE
       - name: Doctor, lint, validate-or-check, inspect-or-snapshot
         working-directory: videos/upi-sms-alert-2027
         env:
