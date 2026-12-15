@@ -3365,3 +3365,15 @@ GitHub में Actions → render → Run workflow दबाओ, फिर art
 - 37/37 distinct SVG assets mapped one-to-one to S01–S37.
 - Automated duplicate-asset assertion passes; storyboard and rendered HTML mappings agree.
 - Full-length cloud render, FFprobe/QC, contact sheet and visual review across all shots pass before reporting production-final.
+
+
+## UPI SMS Alert — 37 unique hero illustrations implemented (2026-12-15)
+**IMPLEMENTED:** Added 37 dedicated, original shot-specific SVG hero files under `videos/upi-sms-alert-2027/assets/shot-01-...svg` through `shot-37-...svg`. Each shot now has a one-to-one unique SVG path; the former repeated generic phone/coin/SMS/bank-card assets are no longer used as the 37 scene hero visuals.
+
+**INTEGRATED:** Updated all 37 HTML scene image references, added `heroAsset` and `artworkConcept` to each storyboard JSON shot, and rebuilt the Markdown shot table with unique artwork concepts. Added an Actions gate that asserts 37 shots, 37 unique paths, exact HTML/storyboard mapping, and existence of every SVG before doctor/lint/render.
+
+**GSAP IMPROVEMENT:** Camera choreography now varies across seven authored push/pull and lateral-drift profiles; each hero illustration receives its own image-level zoom and counter-drift, in addition to scene-level background/grid/ring and typography animation.
+
+**TEST EVIDENCE:** Source mapping was programmatically generated for 37 scene nodes and 37 storyboard entries; full cloud validation/render must still pass the new automated assertion and visual review. No production-final claim until complete MP4 and contact-sheet review.
+
+**Implementation commits:** HTML `69e832788a2d4c2aeb3e0a277110e784c7222d35`; storyboard JSON `2ea6ee49f4c55724186c7d29a57bfc0556e4a752`; storyboard MD `abde29fce8933347589db6443c5d8d0102c9a3a2`; cloud gate `7204021833d2c9309f13be6f639c56400baa6151`.
