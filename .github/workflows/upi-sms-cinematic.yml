@@ -47,7 +47,12 @@ jobs:
         run: |
           npm install --no-audit --no-fund
           AUDIO_SECONDS="$AUDIO_SECONDS" npm run build
-          test "$(find assets -maxdepth 1 -name 'shot-*.svg' | wc -l)" -eq 37
+          SVG_DIR="videos/upi-sms-cinematic/assets"
+          SVG_COUNT="$(find "$SVG_DIR" -maxdepth 1 -type f -name 'shot-*.svg' | wc -l)"
+          UNIQUE_SVG_COUNT="$(sha256sum "$SVG_DIR"/shot-*.svg | awk '{print $1}' | sort -u | wc -l)"
+          echo "SVG_COUNT=$SVG_COUNT UNIQUE_SVG_COUNT=$UNIQUE_SVG_COUNT"
+          test "$SVG_COUNT" -eq 37
+          test "$UNIQUE_SVG_COUNT" -eq 37
       - name: HyperFrames diagnostics
         working-directory: videos/upi-sms-cinematic
         run: |
