@@ -3164,3 +3164,15 @@ Begin the first bounded implementation slice under Hybrid Film Production Consti
 - **Read-back finding:** workflow runs with `working-directory: videos/upi-sms-cinematic`, while `build.mjs` used `path.resolve("videos/upi-sms-cinematic")`. This nested the generated output one directory too deep (`videos/upi-sms-cinematic/videos/upi-sms-cinematic/`), not merely the assertion path.
 - **Correction:** make the generator output root the package working directory (`path.resolve(".")`); then assert `assets/` and verify 37 SVG files plus 37 unique SHA-256 hashes from that same working directory.
 - **Gate:** rerun CI after both paths are consistent. No MP4/render/QC claim until the actual workflow proves it.
+
+
+## 2026-12-16 — UPI HyperFrames composition-contract audit (registered before next implementation)
+- **Observed run:** `49698561593` completed with failure. Voice download/SHA and build completed; exactly 37 SVG files and 37 unique hashes passed the generation gate.
+- **Blocking HyperFrames lint/check findings from job `153090097810`:**
+  1. `Missing window.__timelines registration`: root composition ID is `upi-sms-alert`, but generator only runs a free-playing GSAP tween and does not register a paused, seekable GSAP timeline keyed to that ID.
+  2. `Font family used without @font-face declaration: noto sans devanagari`: runner-installed OS font is not embedded for cloud capture; Hindi font fallback would be wrong.
+  3. `audio_file_without_element`: the composition contains `upisms.m4a` but no declarative `<audio>` element. The later FFmpeg mux does not satisfy HyperFrames' composition contract; include the voice clip in the composition timeline or explicitly exclude the file from diagnostics only if a separate verified render design handles it.
+  4. 37 warnings `nested_structure_needs_subcomposition` and one `timeline_track_too_dense`: shot sections are currently timed DOM wrappers rather than proper scene sub-compositions; restructure shots as composition clips/sub-compositions rather than hiding/showing all scenes through a custom wall-clock animation.
+- **Architecture correction required:** rebuild the composition as a deterministic, seekable HyperFrames root with 37 shot sub-compositions, per-shot timing/track metadata, registered paused timelines, bundled/captured Devanagari font, registered narration audio, and explicit portrait dimensions 1080x1920 at 30fps. Preserve 37 distinct SVGs and ensure Three.js/GSAP animation is driven by the composition playhead, not wall-clock autoplay.
+- **No render launched by this entry.** After implementation, run static generator tests, verify manifest/file paths, run HyperFrames lint/check and timeline inspection, and only then start one render attempt. No final MP4/QC claim until FFprobe and frame inspection pass.
+- **Format authority:** this specific UPI deliverable is portrait 1080x1920/30fps as explicitly locked in the UPI project instructions; the general 1280x720 Root Media Cloud default does not override this project-specific format.
