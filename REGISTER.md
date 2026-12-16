@@ -3150,3 +3150,11 @@ Begin the first bounded implementation slice under Hybrid Film Production Consti
 - **IMPLEMENTED:** pinned HyperFrames to `0.10.46`, removed npm cache config that required a missing lockfile, and switched CI diagnostics to `browser ensure`, `doctor`, `lint --json`, and `check --json`; commits `53d41fa61a2d5c9569f8a23d34307c88bdd98e0d` and `170f08033d971dbc2c95598f719c3edacbe3bf6a`.
 - **BLOCKER:** no successful render/QC evidence yet. The currently active run was started from the syntax-fix commit before the latest workflow changes; latest push run was cancelled. A fresh run against the latest branch head is required.
 - **FORMAT CHECK:** current composition is portrait 1080x1920, while the established Root Media Cloud default is 1280x720. Do not mark final until output format is reconciled with the registered project requirement.
+
+
+## 2026-12-16 — UPI Actions asset-path failure (registered before repair)
+- **Observed run:** GitHub Actions run `49698171511` failed in generation step after `npm run build` successfully generated 37 distinct SVGs; the next shell assertion searched `assets/` at the repository working-directory root, but generated files are under `videos/upi-sms-cinematic/assets/`.
+- **Voice evidence:** release asset download and registered SHA-256 check passed; FFprobe measured narration at 91.008 seconds.
+- **Repair scope:** correct the workflow assertion to the generator's actual output path and verify both exact file count (37) and unique SHA-256 count (37). Keep all render, QC and artifact steps gated behind this assertion.
+- **Format gate remains open:** production plan currently specifies portrait 1080x1920, while the Root Media Cloud general default is 1280x720. Do not silently change aspect ratio; reconcile the per-video delivery format before final approval.
+- **Status before repair:** render NOT STARTED; MP4/QC/artifact NOT AVAILABLE.
