@@ -3141,3 +3141,12 @@ Begin the first bounded implementation slice under Hybrid Film Production Consti
 - **Execution constraint discovered:** available GitHub connector supports repository reads/writes and workflow-run inspection, but no workflow-dispatch operation is exposed in this session. Do not imply Actions was started if it was not.
 - **Branch:** `feature/upi-sms-cinematic-production`, created from main `19ef122bde68b174de86e56ac1bcc3ce198f5958`.
 - **Gate status:** REGISTERED. Implementation, voice extraction/timing, render, QC, creative review, and final MP4 are pending.
+
+
+## 2026-12-16 — UPI SMS cinematic pipeline repair
+- **Gate:** implementation repair registered against the existing UPI production entry.
+- **Evidence:** prior run `49697809436` failed in `build.mjs` with nested-template-literal JavaScript syntax error near `translateX`; source narration download and SHA-256 verification passed and measured duration was 91.008 seconds.
+- **IMPLEMENTED:** replaced nested template literals in the generated browser script with safe string concatenation; commit `c4240de009449e7e2ac861d6be18b0410dfc9613`.
+- **IMPLEMENTED:** pinned HyperFrames to `0.10.46`, removed npm cache config that required a missing lockfile, and switched CI diagnostics to `browser ensure`, `doctor`, `lint --json`, and `check --json`; commits `53d41fa61a2d5c9569f8a23d34307c88bdd98e0d` and `170f08033d971dbc2c95598f719c3edacbe3bf6a`.
+- **BLOCKER:** no successful render/QC evidence yet. The currently active run was started from the syntax-fix commit before the latest workflow changes; latest push run was cancelled. A fresh run against the latest branch head is required.
+- **FORMAT CHECK:** current composition is portrait 1080x1920, while the established Root Media Cloud default is 1280x720. Do not mark final until output format is reconciled with the registered project requirement.
