@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const out = path.resolve("videos/upi-sms-cinematic");
+const out = path.resolve(".");
 const audioSeconds = Number(process.env.AUDIO_SECONDS || 79);
 if (!Number.isFinite(audioSeconds) || audioSeconds < 5 || audioSeconds > 900) throw new Error("Invalid AUDIO_SECONDS");
 const shots = [
