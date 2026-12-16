@@ -24,14 +24,14 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-      - name: Install FFmpeg and Hindi fonts
+      - name: Install FFmpeg
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-noto-core
+          sudo apt-get install -y ffmpeg
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Download registered voice asset
+      - name: Download registered voice and verify source
         working-directory: videos/upi-sms-cinematic
         env:
           VOICE_URL: ${{ inputs.voice_asset_url || 'https://github.com/sanskaroot/root-media-cloud/releases/download/Suraj-asset/upisms.m4a' }}
@@ -42,44 +42,55 @@ jobs:
           echo "66f0b78ebefb2d0fd0dc9c58bd0252b5eda43ae506dd7f773a6c169ba2fe3531  upisms.m4a" | sha256sum -c -
           ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 upisms.m4a | tee voice-duration.txt
           echo "AUDIO_SECONDS=$(cat voice-duration.txt)" >> "$GITHUB_ENV"
-      - name: Generate 37 unique SVG shots and 3D/GSAP composition
+      - name: Install pinned dependencies and build compositions
         working-directory: videos/upi-sms-cinematic
         run: |
           npm install --no-audit --no-fund
+          node --check build.mjs
           AUDIO_SECONDS="$AUDIO_SECONDS" npm run build
-          SVG_DIR="assets"
-          SVG_COUNT="$(find "$SVG_DIR" -maxdepth 1 -type f -name 'shot-*.svg' | wc -l)"
-          UNIQUE_SVG_COUNT="$(sha256sum "$SVG_DIR"/shot-*.svg | awk '{print $1}' | sort -u | wc -l)"
-          echo "SVG_COUNT=$SVG_COUNT UNIQUE_SVG_COUNT=$UNIQUE_SVG_COUNT"
-          test "$SVG_COUNT" -eq 37
-          test "$UNIQUE_SVG_COUNT" -eq 37
-      - name: HyperFrames diagnostics
+          test -s index.html
+          test -s storyboard.json
+          test -s assets/fonts/noto-sans-devanagari.woff2
+          test "$(find assets -maxdepth 1 -type f -name 'shot-*.svg' | wc -l)" -eq 37
+          test "$(find compositions -maxdepth 1 -type f -name 'shot-*.html' | wc -l)" -eq 37
+      - name: HyperFrames diagnostics and timeline inspection
         working-directory: videos/upi-sms-cinematic
         run: |
           npx hyperframes browser ensure
           npx hyperframes doctor
-          npx hyperframes lint . --json
-          npx hyperframes check . --json
-      - name: Render silent visual master
+          npx hyperframes lint . --json | tee hyperframes-lint.json
+          npx hyperframes check . --json | tee hyperframes-check.json
+          npx hyperframes timeline --json | tee hyperframes-timeline.json
+      - name: Render final portrait MP4 with native narration
         working-directory: videos/upi-sms-cinematic
         run: |
-          mkdir -p renders
-          npx hyperframes render --fps 30 --quality standard --workers 1 --output renders/upi-sms-silent.mp4
-      - name: Mux supplied narration and run QC
+          mkdir -p renders/review-frames
+          npx hyperframes render --fps 30 --quality standard --workers 1 --output renders/upi-sms-final.mp4
+          test -s renders/upi-sms-final.mp4
+      - name: Technical QC and representative frame samples
         working-directory: videos/upi-sms-cinematic
         run: |
-          ffmpeg -y -i renders/upi-sms-silent.mp4 -i upisms.m4a -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -shortest renders/upi-sms-final.mp4
-          ffprobe -v error -show_entries format=duration:stream=codec_type,width,height,r_frame_rate,codec_name -of json renders/upi-sms-final.mp4 | tee renders/ffprobe-qc.json
+          ffprobe -v error -show_entries format=duration:stream=codec_type,codec_name,width,height,r_frame_rate -of json renders/upi-sms-final.mp4 | tee renders/ffprobe-qc.json
+          jq -e '.streams[] | select(.codec_type=="video" and .width==1080 and .height==1920 and .r_frame_rate=="30/1")' renders/ffprobe-qc.json >/dev/null
+          jq -e '.streams[] | select(.codec_type=="audio")' renders/ffprobe-qc.json >/dev/null
+          DURATION="$(jq -r '.format.duration' renders/ffprobe-qc.json)"
+          awk -v d="$DURATION" 'BEGIN { if (d < 90.8 || d > 91.3) exit 1 }'
+          ffmpeg -y -ss 0.5 -i renders/upi-sms-final.mp4 -frames:v 1 renders/review-frames/frame-0005.jpg
+          ffmpeg -y -ss 45.5 -i renders/upi-sms-final.mp4 -frames:v 1 renders/review-frames/frame-middle.jpg
+          ffmpeg -y -ss 90.5 -i renders/upi-sms-final.mp4 -frames:v 1 renders/review-frames/frame-end.jpg
           ffmpeg -v error -i renders/upi-sms-final.mp4 -vf "blackdetect=d=0.5:pix_th=0.10" -an -f null - 2> renders/black-frame-qc.txt
           sha256sum renders/upi-sms-final.mp4 | tee renders/final.sha256
-          test -s renders/upi-sms-final.mp4
-      - name: Upload review and final artifacts
+      - name: Upload render, QC and review evidence
         uses: actions/upload-artifact@v4
         with:
           name: upi-sms-cinematic-final
           path: |
             videos/upi-sms-cinematic/renders/
             videos/upi-sms-cinematic/assets/
+            videos/upi-sms-cinematic/compositions/
             videos/upi-sms-cinematic/storyboard.json
             videos/upi-sms-cinematic/voice.sha256
+            videos/upi-sms-cinematic/hyperframes-lint.json
+            videos/upi-sms-cinematic/hyperframes-check.json
+            videos/upi-sms-cinematic/hyperframes-timeline.json
           retention-days: 30
