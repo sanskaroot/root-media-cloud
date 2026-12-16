@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
 
 const out = path.resolve(".");
 const audioSeconds = Number(process.env.AUDIO_SECONDS || 79);
@@ -83,29 +84,105 @@ function art(i, title, kind, slug) {
 }
 
 fs.mkdirSync(path.join(out,"assets"),{recursive:true});
-const per = audioSeconds/shots.length;
-const sections = shots.map((s,i)=>{
-  const start=i*per, end=(i+1)*per, slug=s[3];
-  fs.writeFileSync(path.join(out,"assets",`shot-${String(i+1).padStart(2,"0")}-${slug}.svg`),art(i,s[0],s[2],slug));
-  return `<section class="scene ${i%2?"alt":""}" id="shot${i+1}" data-start="${start.toFixed(4)}" data-duration="${per.toFixed(4)}"><div class="eyebrow">UPI ALERT UPDATE · ${String(i+1).padStart(2,"0")} / 37</div><h1>${esc(s[0])}</h1><div class="hero"><img src="assets/shot-${String(i+1).padStart(2,"0")}-${slug}.svg" alt="${esc(s[3])}"/></div><div class="orbit"></div><p class="support">${esc(s[1])}</p><div class="shotno">${String(i+1).padStart(2,"0")} / 37</div></section>`;
-}).join("\n");
-const html = `<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=1080,initial-scale=1"><title>UPI SMS Alert — Sanskaroot</title><script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"><\/script><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js"}}</script><style>
-*{box-sizing:border-box}html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070D20}#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#1d315c,#080e22 72%);color:#fff;font-family:"Noto Sans Devanagari",sans-serif}.scene{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;opacity:0;background:radial-gradient(ellipse at 50% 42%,#243b69,#0b132b 70%)}.scene:first-child{opacity:1}.scene:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:100px 100px;opacity:.035}.scene.alt{background:radial-gradient(ellipse at 50% 42%,#183c49,#091729 70%)}.eyebrow{position:absolute;top:130px;left:80px;color:#2EE59D;font:800 24px monospace;letter-spacing:4px}.scene h1{position:absolute;top:280px;left:70px;right:70px;margin:0;min-height:260px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:82px;line-height:1.22;font-weight:900;text-shadow:0 10px 35px #000a;z-index:5}.hero{position:absolute;left:50%;top:760px;width:690px;height:690px;transform:translateX(-50%);z-index:3;filter:drop-shadow(0 35px 55px #0009)}.hero img{width:100%;height:100%;object-fit:contain}.orbit{position:absolute;left:50%;top:760px;width:720px;height:720px;transform:translateX(-50%);border:2px solid #FFD43B55;border-radius:50%;z-index:2}.orbit:before,.orbit:after{content:"";position:absolute;inset:38px;border:2px dashed #2EE59D66;border-radius:50%;transform:rotate(23deg)}.orbit:after{inset:100px;border-color:#ff526766;transform:rotate(-28deg)}.support{position:absolute;left:82px;right:82px;bottom:300px;min-height:150px;padding:32px 38px;border:2px solid #ffffff30;border-radius:30px;background:#101d3bea;color:#f1f5ff;font-size:39px;line-height:1.4;font-weight:700;text-align:center;z-index:6;box-shadow:0 24px 60px #0006}.shotno{position:absolute;left:80px;right:80px;bottom:130px;color:#9fb1d9;font:700 23px monospace;letter-spacing:5px;text-align:center}#three-bg{position:absolute;inset:0;z-index:1;pointer-events:none}
-</style></head><body><div id="root" data-composition-id="upi-sms-alert" data-width="1080" data-height="1920" data-start="0" data-duration="${audioSeconds}"><canvas id="three-bg" width="1080" height="1920"></canvas>${sections}</div><script type="module">
-import * as THREE from "three";
-const canvas=document.querySelector("#three-bg"), renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});renderer.setPixelRatio(1);renderer.setSize(1080,1920,false);
-const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(42,1080/1920,.1,100);camera.position.set(0,0,17);
-const group=new THREE.Group();scene.add(group);
-for(let i=0;i<95;i++){const g=new THREE.IcosahedronGeometry(.025+(i%4)*.012,0),m=new THREE.MeshBasicMaterial({color:[0x2ee59d,0xffd43b,0x65d7ff][i%3],transparent:true,opacity:.22});const p=new THREE.Mesh(g,m);p.position.set(Math.sin(i*12.989)*7,Math.cos(i*4.141)*11,-(i%20)*.22);group.add(p);}
-const ring=new THREE.Mesh(new THREE.TorusGeometry(5.4,.012,6,160),new THREE.MeshBasicMaterial({color:0x2ee59d,transparent:true,opacity:.18}));ring.rotation.x=.4;group.add(ring);
-function draw(){renderer.render(scene,camera)}draw();
-window.__threeCamera={camera,group,ring,draw};
-</script><script>
-const shots=[...document.querySelectorAll(".scene")], total=Number(document.querySelector("#root").dataset.duration)||${audioSeconds};
-window.__setFrame=(t)=>{const i=Math.min(shots.length-1,Math.floor(t/total*shots.length));shots.forEach((s,j)=>{s.style.opacity=j===i?"1":"0";});const s=shots[i],local=(t-(i*total/shots.length))/(total/shots.length);const hero=s.querySelector(".hero"),title=s.querySelector("h1"),support=s.querySelector(".support"),orbit=s.querySelector(".orbit");hero.style.transform="translateX(-50%) scale("+(.88+Math.min(1,local)*.16)+") rotate("+(Math.sin(local*Math.PI)*((i%2)?-2:2))+"deg)";title.style.transform="translateY("+((1-local)*28)+"px)";support.style.transform="translateY("+((1-local)*20)+"px)";orbit.style.transform="translateX(-50%) rotate("+(local*45)+"deg) scale("+(.94+local*.08)+")";if(window.__threeCamera){window.__threeCamera.camera.position.x=Math.sin(t*.17)*.22;window.__threeCamera.camera.position.y=Math.cos(t*.13)*.28;window.__threeCamera.group.rotation.z=Math.sin(t*.08)*.018;window.__threeCamera.ring.rotation.z=t*.025;window.__threeCamera.draw();}};
-window.__duration=${audioSeconds};window.__shotCount=37;
-if(window.gsap){const root={time:0};gsap.to(root,{time:${audioSeconds},duration:${audioSeconds},ease:"none",onUpdate:()=>window.__setFrame(root.time)});}
-</script></body></html>`;
-fs.writeFileSync(path.join(out,"index.html"),html);
-fs.writeFileSync(path.join(out,"storyboard.json"),JSON.stringify({title:"UPI SMS Alert — voice synced",resolution:"1080x1920",fps:30,durationSeconds:audioSeconds,shotCount:37,voice:"upisms.m4a",timing:"equal provisional split; refine using speech transcription/beat detection",shots:shots.map((s,i)=>({id:`S${String(i+1).padStart(2,"0")}`,start:Number((i*per).toFixed(3)),end:Number(((i+1)*per).toFixed(3)),headline:s[0],support:s[1],asset:`assets/shot-${String(i+1).padStart(2,"0")}-${s[3]}.svg`,motion:"GSAP push-in + Three.js camera drift + layered parallax"}))},null,2));
-console.log(`Generated 37 distinct SVG assets; audio duration ${audioSeconds}s; shot duration ${per.toFixed(3)}s`);
+
+const per = audioSeconds / shots.length;
+const compositionDir = path.join(out, "compositions");
+const assetDir = path.join(out, "assets");
+const fontDir = path.join(assetDir, "fonts");
+fs.mkdirSync(assetDir, { recursive: true });
+fs.mkdirSync(compositionDir, { recursive: true });
+fs.mkdirSync(fontDir, { recursive: true });
+
+const installedFontDir = path.join(out, "node_modules", "@fontsource", "noto-sans-devanagari", "files");
+if (!fs.existsSync(installedFontDir)) throw new Error("Pinned Noto Sans Devanagari package files are missing");
+const fontFiles = fs.readdirSync(installedFontDir).filter(x => x.endsWith(".woff2") && x.includes("devanagari"));
+fontFiles.sort((a,b) => (b.includes("wght") ? 2 : b.includes("700-normal") ? 1 : 0) - (a.includes("wght") ? 2 : a.includes("700-normal") ? 1 : 0));
+if (!fontFiles.length) throw new Error("No Devanagari WOFF2 found in pinned Fontsource package");
+const fontSource = fontFiles[0];
+fs.copyFileSync(path.join(installedFontDir, fontSource), path.join(fontDir, "noto-sans-devanagari.woff2"));
+const fontWeight = fontSource.includes("wght") ? "100 900" : "700";
+const fontLicense = path.join(out, "node_modules", "@fontsource", "noto-sans-devanagari", "LICENSE");
+if (fs.existsSync(fontLicense)) fs.copyFileSync(fontLicense, path.join(fontDir, "OFL-1.1.txt"));
+
+const sceneRecords = shots.map((s, i) => {
+  const n = String(i + 1).padStart(2, "0");
+  const id = "shot-" + n;
+  const asset = "shot-" + n + "-" + s[3] + ".svg";
+  const start = i * per;
+  const slot = i === shots.length - 1 ? audioSeconds - start : per;
+  fs.writeFileSync(path.join(assetDir, asset), art(i, s[0], s[2], s[3]));
+  const child = [
+    '<template id="' + id + '-template">',
+    '<div data-composition-id="' + id + '" data-width="1080" data-height="1920" class="shot-root">',
+    '<style>',
+    '[data-composition-id="' + id + '"]{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,' + (i % 2 ? "#183c49" : "#243b69") + ',#080e22 72%);color:#fff;font-family:"Noto Sans Devanagari",sans-serif}',
+    '[data-composition-id="' + id + '"] .grid{position:absolute;inset:0;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:100px 100px;opacity:.035}',
+    '[data-composition-id="' + id + '"] .eyebrow{position:absolute;top:120px;left:76px;color:#2EE59D;font:800 24px monospace;letter-spacing:4px}',
+    '[data-composition-id="' + id + '"] .headline{position:absolute;top:270px;left:70px;right:70px;min-height:260px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:82px;line-height:1.22;font-weight:900;text-shadow:0 10px 35px #000a;margin:0}',
+    '[data-composition-id="' + id + '"] .art{position:absolute;left:195px;top:680px;width:690px;height:690px;object-fit:contain;filter:drop-shadow(0 35px 55px #0009)}',
+    '[data-composition-id="' + id + '"] .orbit{position:absolute;left:180px;top:665px;width:720px;height:720px;border:2px solid #FFD43B66;border-radius:50%;box-sizing:border-box}',
+    '[data-composition-id="' + id + '"] .orbit:before{content:"";position:absolute;inset:38px;border:2px dashed #2EE59D77;border-radius:50%}',
+    '[data-composition-id="' + id + '"] .support{position:absolute;left:78px;right:78px;bottom:270px;min-height:150px;padding:32px 38px;border:2px solid #ffffff30;border-radius:30px;background:#101d3bea;color:#f1f5ff;font-size:39px;line-height:1.4;font-weight:700;text-align:center;box-shadow:0 24px 60px #0006}',
+    '[data-composition-id="' + id + '"] .shotno{position:absolute;left:80px;right:80px;bottom:110px;color:#9fb1d9;font:700 23px monospace;letter-spacing:5px;text-align:center}',
+    '</style>',
+    '<div class="grid"></div><div class="eyebrow">UPI ALERT UPDATE · ' + n + ' / 37</div>',
+    '<h1 class="headline" id="' + id + '-title">' + esc(s[0]) + '</h1>',
+    '<div class="orbit" id="' + id + '-orbit"></div>',
+    '<img class="art" id="' + id + '-art" src="../assets/' + asset + '" alt="' + esc(s[3]) + '"/>',
+    '<p class="support" id="' + id + '-support">' + esc(s[1]) + '</p>',
+    '<div class="shotno">' + n + ' / 37</div>',
+    '<script>',
+    'const tl = gsap.timeline({ paused: true });',
+    'tl.fromTo("#' + id + '-title",{opacity:0,y:54,scale:.94},{opacity:1,y:0,scale:1,duration:.72,ease:"power3.out"},.08);',
+    'tl.fromTo("#' + id + '-art",{opacity:0,scale:.78,rotation:' + (i % 2 ? 7 : -7) + '},{opacity:1,scale:1,rotation:0,duration:.95,ease:"back.out(1.35)"},.18);',
+    'tl.fromTo("#' + id + '-support",{opacity:0,y:42},{opacity:1,y:0,duration:.62,ease:"power2.out"},.48);',
+    'tl.to("#' + id + '-orbit",{rotation:' + (i % 2 ? -18 : 18) + ',scale:1.04,duration:' + slot.toFixed(6) + ',ease:"none"},0);',
+    'tl.to({}, {duration:' + slot.toFixed(6) + '}, 0);',
+    'window.__timelines["' + id + '"] = tl;',
+    '</script>',
+    '</div></template>'
+  ].join("\n");
+  fs.writeFileSync(path.join(compositionDir, id + ".html"), child);
+  return { id, start: Number(start.toFixed(6)), duration: Number(slot.toFixed(6)), headline: s[0], support: s[1], asset: "assets/" + asset, composition: "compositions/" + id + ".html", motion: "paused GSAP scene timeline + unique SVG artwork" };
+});
+
+const rootClips = sceneRecords.map(r =>
+  '<div class="clip scene-host" id="host-' + r.id + '" data-composition-id="' + r.id + '" data-composition-src="' + r.composition + '" data-start="' + r.start + '" data-duration="' + r.duration + '" data-track-index="0" data-width="1080" data-height="1920"></div>'
+).join("\n");
+const html = [
+'<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=1080,initial-scale=1"><title>UPI SMS Alert — Sanskaroot</title>',
+'<style>@font-face{font-family:"Noto Sans Devanagari";src:url("assets/fonts/noto-sans-devanagari.woff2") format("woff2");font-style:normal;font-weight:' + fontWeight + ';font-display:block}*{box-sizing:border-box}html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070D20}#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#070D20}#three-bg{position:absolute;inset:0;width:1080px;height:1920px;z-index:0;pointer-events:none}.scene-host{position:absolute;inset:0;width:1080px;height:1920px;z-index:1}</style>',
+'<script src="node_modules/gsap/dist/gsap.min.js"></script></head><body>',
+'<div id="root" data-composition-id="upi-sms-alert" data-start="0" data-width="1080" data-height="1920" data-duration="' + audioSeconds + '">',
+'<canvas id="three-bg" width="1080" height="1920"></canvas>',
+rootClips,
+'<audio id="narration" data-start="0" data-duration="' + audioSeconds + '" data-track-index="10" data-volume="1" src="upisms.m4a"></audio>',
+'</div>',
+'<script>const rootTimeline=gsap.timeline({paused:true});rootTimeline.to({}, {duration:' + audioSeconds + '}, 0);window.__timelines["upi-sms-alert"]=rootTimeline;</script>',
+'<script type="module">',
+'import * as THREE from "./node_modules/three/build/three.module.js";',
+'const canvas=document.querySelector("#three-bg");const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});renderer.setPixelRatio(1);renderer.setSize(1080,1920,false);',
+'const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(42,1080/1920,.1,100);camera.position.set(0,0,17);',
+'const group=new THREE.Group();scene.add(group);',
+'for(let i=0;i<95;i++){const geo=new THREE.IcosahedronGeometry(.025+(i%4)*.012,0);const mat=new THREE.MeshBasicMaterial({color:[0x2ee59d,0xffd43b,0x65d7ff][i%3],transparent:true,opacity:.22});const p=new THREE.Mesh(geo,mat);p.position.set(Math.sin(i*12.989)*7,Math.cos(i*4.141)*11,-(i%20)*.22);group.add(p)}',
+'const ring=new THREE.Mesh(new THREE.TorusGeometry(5.4,.012,6,160),new THREE.MeshBasicMaterial({color:0x2ee59d,transparent:true,opacity:.18}));ring.rotation.x=.4;group.add(ring);',
+'const draw=()=>renderer.render(scene,camera);const master=window.__timelines["upi-sms-alert"];master.to(group.rotation,{z:.22,duration:' + audioSeconds + ',ease:"none",onUpdate:draw},0);master.to(ring.rotation,{z:Math.PI*2,duration:' + audioSeconds + ',ease:"none",onUpdate:draw},0);master.eventCallback("onUpdate",draw);draw();',
+'</script></body></html>'
+].join("\n");
+fs.writeFileSync(path.join(out, "index.html"), html);
+const storyboard = { title:"UPI SMS Alert — voice-led cinematic explainer", resolution:"1080x1920", fps:30, durationSeconds:audioSeconds, shotCount:37, voice:"upisms.m4a", timing:"equal provisional split; not speech-aligned; final creative approval requires narration alignment review", shots:sceneRecords };
+fs.writeFileSync(path.join(out, "storyboard.json"), JSON.stringify(storyboard, null, 2));
+
+const svgFiles = fs.readdirSync(assetDir).filter(x => /^shot-.*\.svg$/.test(x));
+const svgHashes = svgFiles.map(x => crypto.createHash("sha256").update(fs.readFileSync(path.join(assetDir,x))).digest("hex"));
+const childFiles = fs.readdirSync(compositionDir).filter(x => /^shot-\d\d\.html$/.test(x));
+const ids = sceneRecords.map(x => x.id);
+if (svgFiles.length !== 37 || new Set(svgHashes).size !== 37) throw new Error("Expected exactly 37 unique SVG assets");
+if (childFiles.length !== 37 || new Set(ids).size !== 37) throw new Error("Expected exactly 37 unique shot sub-compositions");
+if (Math.abs(sceneRecords.reduce((a,x)=>a+x.duration,0)-audioSeconds) > 0.00001) throw new Error("Shot host durations do not sum to narration duration");
+if (!html.includes('<audio id="narration"') || !html.includes('window.__timelines["upi-sms-alert"]')) throw new Error("Root narration/timeline contract missing");
+for (const r of sceneRecords) {
+  const child = fs.readFileSync(path.join(out,r.composition),"utf8");
+  if (!child.includes('window.__timelines["'+r.id+'"]') || !child.includes('data-composition-id="'+r.id+'"')) throw new Error("Missing child timeline registration: "+r.id);
+}
+console.log("BUILD PASS: 37 unique SVGs, 37 nested compositions, finite registered timelines, local font, root audio, portrait 1080x1920, "+audioSeconds+"s");
