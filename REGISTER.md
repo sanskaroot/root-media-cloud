@@ -3158,3 +3158,9 @@ Begin the first bounded implementation slice under Hybrid Film Production Consti
 - **Repair scope:** correct the workflow assertion to the generator's actual output path and verify both exact file count (37) and unique SHA-256 count (37). Keep all render, QC and artifact steps gated behind this assertion.
 - **Format gate remains open:** production plan currently specifies portrait 1080x1920, while the Root Media Cloud general default is 1280x720. Do not silently change aspect ratio; reconcile the per-video delivery format before final approval.
 - **Status before repair:** render NOT STARTED; MP4/QC/artifact NOT AVAILABLE.
+
+
+## 2026-12-16 — UPI generator output-root correction (registered before implementation)
+- **Read-back finding:** workflow runs with `working-directory: videos/upi-sms-cinematic`, while `build.mjs` used `path.resolve("videos/upi-sms-cinematic")`. This nested the generated output one directory too deep (`videos/upi-sms-cinematic/videos/upi-sms-cinematic/`), not merely the assertion path.
+- **Correction:** make the generator output root the package working directory (`path.resolve(".")`); then assert `assets/` and verify 37 SVG files plus 37 unique SHA-256 hashes from that same working directory.
+- **Gate:** rerun CI after both paths are consistent. No MP4/render/QC claim until the actual workflow proves it.
