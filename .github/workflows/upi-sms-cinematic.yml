@@ -41,6 +41,7 @@ jobs:
           curl -fL --retry 3 "$VOICE_URL" -o upisms.m4a
           test -s upisms.m4a
           sha256sum upisms.m4a | tee voice.sha256
+          echo "66f0b78ebefb2d0fd0dc9c58bd0252b5eda43ae506dd7f773a6c169ba2fe3531  upisms.m4a" | sha256sum -c -
           ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 upisms.m4a | tee voice-duration.txt
           echo "AUDIO_SECONDS=$(cat voice-duration.txt)" >> "$GITHUB_ENV"
       - name: Generate 37 unique SVG shots and 3D/GSAP composition
