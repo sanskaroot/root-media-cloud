@@ -3124,3 +3124,20 @@ Begin the first bounded implementation slice under Hybrid Film Production Consti
 - Unit/static validation: PENDING.
 - PR: PENDING.
 - Runtime render: NOT AUTHORIZED / NOT STARTED.
+
+
+## UPI SMS Alert — voice-synced cinematic production (2026-12-16)
+
+### Registration gate — before implementation
+- **User authorization:** User explicitly said “शुरू कर” after requesting completion of the UPI SMS video and supplying the voice asset named `upisms.m4a` in the `Suraj-asset` GitHub Release.
+- **Source package:** `videos/upi-sms-alert-2027/`; prior source commit `5755c0293d52d19789a07f1eb7b69a0d73eb5d15`; subsequent visual-reference fix `9476334d1f20864e27709bdd58523605b90d229f`.
+- **Voice source:** GitHub Release tag `Suraj-asset`, asset `upisms.m4a` (previously verified in this conversation as approximately 2.2 MB). Do not substitute another recording.
+- **Current package defect:** 37 storyboard shots are present, but the current HTML references a small set of 8 SVG assets repeatedly. This fails the user's requirement for 37 distinct shot-specific SVGs.
+- **Current timeline:** 79.03 seconds / 37 shots is provisional and must be replaced by timing measured from the supplied voice. No assumed fixed duration.
+- **Target creative treatment:** retain the existing UPI SMS explanatory content and visual identity; create 37 unique SVG illustrations (one unique primary SVG per shot), add camera-like focus/scale/pan/parallax and depth staging; use Three.js for restrained 2.5D/3D depth where it adds value and GSAP for deterministic shot animation/transitions. Avoid repeating hero artwork. Keep Hindi text/matra rendering intact and within safe areas.
+- **Audio:** voice-led edit; align scene boundaries and captions to actual speech. Do not synthesize or replace narration. Add only restrained sound design if compatible with the source and mix.
+- **Output target:** portrait 1080x1920, 30fps H.264 MP4; exact duration follows voice. Produce review render, run technical QC (ffprobe, audio/video stream, duration, dimensions, fps, black/frozen-frame checks, A/V sync where measurable, SHA-256), inspect representative frames, then final render.
+- **Safety / cost boundary:** free-first GitHub-hosted execution only; no paid runner/API, no new credentials, no external publishing, and no destructive changes to unrelated workflows. Do not claim a render or final MP4 until a real artifact and QC evidence exist.
+- **Execution constraint discovered:** available GitHub connector supports repository reads/writes and workflow-run inspection, but no workflow-dispatch operation is exposed in this session. Do not imply Actions was started if it was not.
+- **Branch:** `feature/upi-sms-cinematic-production`, created from main `19ef122bde68b174de86e56ac1bcc3ce198f5958`.
+- **Gate status:** REGISTERED. Implementation, voice extraction/timing, render, QC, creative review, and final MP4 are pending.
