@@ -47,7 +47,7 @@ jobs:
         run: |
           npm install --no-audit --no-fund
           AUDIO_SECONDS="$AUDIO_SECONDS" npm run build
-          SVG_DIR="videos/upi-sms-cinematic/assets"
+          SVG_DIR="assets"
           SVG_COUNT="$(find "$SVG_DIR" -maxdepth 1 -type f -name 'shot-*.svg' | wc -l)"
           UNIQUE_SVG_COUNT="$(sha256sum "$SVG_DIR"/shot-*.svg | awk '{print $1}' | sort -u | wc -l)"
           echo "SVG_COUNT=$SVG_COUNT UNIQUE_SVG_COUNT=$UNIQUE_SVG_COUNT"
