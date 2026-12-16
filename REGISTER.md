@@ -3202,3 +3202,12 @@ Begin the first bounded implementation slice under Hybrid Film Production Consti
 - **Audio contract:** narration is a declarative `<audio data-start="0" data-duration="91.008" data-track-index="..." data-volume="1" src="upisms.m4a">` primitive in the root; HyperFrames owns seeking/mixing. Remove the redundant post-render FFmpeg mux if native audio is proven in the render.
 - **Font/dependencies:** pin `@fontsource/noto-sans-devanagari@5.3.2` (SIL OFL-1.1) and copy a local Devanagari WOFF2 into project assets; use locally installed, pinned GSAP/Three.js assets, not render-time CDNs.
 - **Pre-render gate:** 37 external child composition files and unique IDs; root and each child timeline registered, finite and seekable; host slots cover exactly the measured narration duration; root audio duration matches; local font/JS assets resolve; timeline and snapshot checks pass. No workflow rerun until verified.
+
+
+## 2026-12-16 — UPI deterministic composition implementation
+- **IMPLEMENTED:** rebuilt `videos/upi-sms-cinematic/build.mjs` to emit a HyperFrames root plus 37 external shot sub-compositions, unique shot IDs, one SVG per shot, finite paused GSAP timelines, a root timeline, and declarative narration audio. Implementation commit: `9a6183584a6f9ff7a68035fb94c3a4c1307bd6cf`.
+- **IMPLEMENTED:** pinned `@fontsource/noto-sans-devanagari@5.3.2`; the build copies a Devanagari WOFF2 locally and loads GSAP/Three.js from pinned local dependencies. Package commit: `d9d2b806e0d24b8c526862366976fbad0fb283de`.
+- **IMPLEMENTED:** updated the production plan and CI to run build-time assertions, HyperFrames doctor/lint/check/timeline, one portrait render with native narration, ffprobe stream/duration checks, black-frame report, frame samples, SHA-256, and a 30-day artifact. Workflow commit: `7f31f683d63d429ca508c3b480e24e932ca3a21f`.
+- **TEST EVIDENCE (in progress):** Actions run `49701427790`, job `153099680233`; checkout passed and FFmpeg installation is in progress. Node setup, voice checksum, build, diagnostics, render, QC and artifact upload have not yet completed.
+- **BOUNDARIES:** no public release/publish; no paid API/runner; no RME changes. Equal 37-way timing remains provisional, not speech-aligned. Distinct SVG hashes and actual frame appearance still require workflow evidence and human visual review.
+- **Status:** IMPLEMENTATION COMMITTED / VERIFICATION RUNNING / MP4 NOT YET AVAILABLE.
