@@ -8,7 +8,7 @@
   },
   "dependencies": {
     "gsap": "3.14.2",
-    "hyperframes": "latest",
+    "hyperframes": "0.10.46",
     "three": "0.182.0"
   }
 }
