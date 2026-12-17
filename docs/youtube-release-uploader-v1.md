@@ -3,6 +3,8 @@
 Manual-first YouTube upload workflow for an exact MP4 attached to a GitHub Release.
 
 ## Workflow inputs
+
+The workflow defaults to dry_run=true. A dry run verifies the exact release asset, MP4 signature, request ID, title, visibility and schedule metadata without reading OAuth secrets or calling YouTube. Set dry_run=false only for a real upload.
 Open Actions → YouTube Release Uploader → Run workflow on the branch containing this workflow. Supply the exact release tag and exact MP4 asset name, a unique request ID (8–64 letters/digits/hyphens), title, description, comma-separated tags, category ID, and made-for-kids flag. Visibility defaults to Private. Reuse the same request ID to prevent a duplicate upload.
 
 An optional future publish_at timestamp uses RFC3339/ISO-8601 with timezone. YouTube keeps the video private until that time and then publishes it. Both public upload and scheduled publication require the exact confirmation value APPROVE_PUBLIC_PUBLISH.
