@@ -100,3 +100,21 @@
 - No cleanup has been executed. Current reclaimed storage remains **0 bytes**.
 
 **Next gates:** commit this registration first; then create the workflow; inspect the committed YAML and run syntax/security checks; provide the exact Actions URL. User manually runs dry-run and then, only after reviewing its output, may deliberately run destructive mode. Option 1 YouTube uploader remains a separate subsequent task.
+
+
+### Cleanup workflow implementation + verification — 2026-12-17
+
+- **IMPLEMENTED:** `.github/workflows/cleanup-published-media.yml` on `main`.
+- Workflow commit: `3656a0df48529ce01e29bfeedc4dec17f05786cc`.
+- Workflow file blob SHA (readback): `720e9f146f0a65f5a1155b79a2fa7e4c553dbc3b`.
+- **INTEGRATED:** GitHub Actions `workflow_dispatch` only; dry-run defaults to true; destructive mode requires `dry_run=false` plus exact confirmation `DELETE_ONLY_APPROVED_MEDIA`.
+- Exact allowlist: 12 registered UPI Actions artifact IDs and only two final MP4 release asset IDs. The workflow validates repository, target ID, exact asset/artifact name, and exact byte size before it will print or delete each target.
+- Permissions: `actions: write`, `contents: write`; token is supplied only through the runner's `GITHUB_TOKEN` environment and is never printed.
+- Explicit exclusions are encoded in workflow output: both audio assets, Sleep source/reference MP4, SVG/source assets, Shaurya, Khansir, all other artifacts/releases, repository files, and Git history.
+- **TEST EVIDENCE:** GitHub REST workflow lookup recognizes the file as workflow ID `458149002`, state `active`; file and register readback completed.
+- **SECURITY & EXECUTION-BOUNDARY EVIDENCE:** no schedule/push/PR trigger; no arbitrary deletion IDs; all targets are fixed in code; first-run default is dry-run; destructive execution requires a separate manual dispatch and exact confirmation.
+- **NOT YET TESTED:** No workflow run has been started; dry-run output has not yet been observed. No deletion has occurred; actual reclaimed storage remains **0 bytes**.
+- **BLOCKER / USER ACTION:** Open `https://github.com/sanskaroot/root-media-cloud/actions/workflows/cleanup-published-media.yml`, choose Run workflow, keep `dry_run=true`, and start the run. Review its complete target list before considering a separate destructive run. Do not enter destructive confirmation during the dry-run.
+- Option 1 YouTube uploader remains separate and has not been implemented.
+
+**Status:** Workflow IMPLEMENTED and GitHub-recognized; dry-run PENDING; deletion NOT EXECUTED; uploader NOT STARTED.
