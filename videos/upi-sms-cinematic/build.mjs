@@ -136,14 +136,14 @@ const sceneRecords = shots.map((s, i) => {
     'tl.fromTo("#' + id + '-title",{opacity:0,y:54,scale:.94},{opacity:1,y:0,scale:1,duration:.72,ease:"power3.out"},.08);',
     'tl.fromTo("#' + id + '-art",{opacity:0,scale:.78,rotation:' + (i % 2 ? 7 : -7) + '},{opacity:1,scale:1,rotation:0,duration:.95,ease:"back.out(1.35)"},.18);',
     'tl.fromTo("#' + id + '-support",{opacity:0,y:42},{opacity:1,y:0,duration:.62,ease:"power2.out"},.48);',
-    'tl.to("#' + id + '-orbit",{rotation:' + (i % 2 ? -18 : 18) + ',scale:1.04,duration:' + slot.toFixed(6) + ',ease:"none"},0);',
-    'tl.to({}, {duration:' + slot.toFixed(6) + '}, 0);',
+    'tl.to("#' + id + '-orbit",{rotation:' + (i % 2 ? -18 : 18) + ',scale:1.04,duration:' + slot.toFixed(9) + ',ease:"none"},0);',
+    'tl.to({}, {duration:' + slot.toFixed(9) + '}, 0);',
     'window.__timelines["' + id + '"] = tl;',
     '</script>',
     '</div></template>'
   ].join("\n");
   fs.writeFileSync(path.join(compositionDir, id + ".html"), child);
-  return { id, start: Number(start.toFixed(6)), duration: Number(slot.toFixed(6)), headline: s[0], support: s[1], asset: "assets/" + asset, composition: "compositions/" + id + ".html", motion: "paused GSAP scene timeline + unique SVG artwork" };
+  return { id, start: Number(start.toFixed(9)), duration: Number(slot.toFixed(9)), headline: s[0], support: s[1], asset: "assets/" + asset, composition: "compositions/" + id + ".html", motion: "paused GSAP scene timeline + unique SVG artwork" };
 });
 
 const rootClips = sceneRecords.map(r =>
@@ -179,7 +179,7 @@ const childFiles = fs.readdirSync(compositionDir).filter(x => /^shot-\d\d\.html$
 const ids = sceneRecords.map(x => x.id);
 if (svgFiles.length !== 37 || new Set(svgHashes).size !== 37) throw new Error("Expected exactly 37 unique SVG assets");
 if (childFiles.length !== 37 || new Set(ids).size !== 37) throw new Error("Expected exactly 37 unique shot sub-compositions");
-if (Math.abs(sceneRecords.reduce((a,x)=>a+x.duration,0)-audioSeconds) > 0.00001) throw new Error("Shot host durations do not sum to narration duration");
+if (Math.abs(sceneRecords.reduce((a,x)=>a+x.duration,0)-audioSeconds) > 0.0000001) throw new Error("Shot host durations do not sum to narration duration");
 if (!html.includes('<audio id="narration"') || !html.includes('window.__timelines["upi-sms-alert"]')) throw new Error("Root narration/timeline contract missing");
 for (const r of sceneRecords) {
   const child = fs.readFileSync(path.join(out,r.composition),"utf8");
