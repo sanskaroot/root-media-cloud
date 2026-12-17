@@ -74,3 +74,29 @@
 - Release binaries remain: Sleep final MP4 38,687,122 bytes; UPI final MP4 34,560,303 bytes. Preserve the Sleep reference MP4 and both audio assets until their source/reuse status is proven.
 
 **Updated status:** YouTube title/ID matching VERIFIED. Candidate artifact inventory VERIFIED. Deletion execution BLOCKED by missing authorized deletion capability. Uploader remains unimplemented.
+
+
+### Manual cleanup workflow registration — 2026-12-17
+
+**User go-ahead:** Proceed with preparing the guarded GitHub Actions cleanup workflow. This authorizes preparing the workflow, not an immediate deletion run.
+
+**Target file:** `.github/workflows/cleanup-published-media.yml`
+
+**Hard safety boundary**
+- Trigger: `workflow_dispatch` only; no schedule, push, pull-request, or automatic trigger.
+- Default mode: `dry_run=true`; first run must only print the exact allowlisted targets and byte totals.
+- Destructive mode requires BOTH `dry_run=false` and exact confirmation input `DELETE_ONLY_APPROVED_MEDIA`.
+- Hardcode exact approved asset/artifact IDs in the workflow; never accept arbitrary IDs, names, patterns, or user-provided deletion targets.
+- Actions artifacts allowlist (12 IDs): `17077709379`, `16843410024`, `16842542667`, `16840397905`, `16840168213`, `16840098338`, `16839449844`, `16833263260`, `16804227314`, `16802224022`, `16801373725`, `16801333863`.
+- Release assets allowlist (final MP4s only): Sleep `875634749`; UPI `896168514`.
+- Explicitly preserve Sleep audio `874994435`, Sleep reference/source MP4 `874863325`, UPI audio `886427305`, all SVG/source assets, Shaurya, Khansir, and every other release/artifact.
+- Permissions limited to `actions: write` and `contents: write` for the required GitHub REST DELETE endpoints. Do not delete releases, repository files, branches, commits, or Git history.
+- Before each deletion, assert repository identity and exact target ID is in the embedded allowlist; fail closed on API errors or mismatches. Print per-target success/failure and final byte totals; never claim reclaimed space until a subsequent read-only inventory confirms absence.
+- The workflow must not run automatically. The user will manually open the Actions workflow page and initiate the dry-run; destructive mode remains a separate deliberate user action.
+
+**Evidence / limitations**
+- Read-only inspection confirms UPI run `49970983131` is a successful run of `.github/workflows/upi-sms-cinematic.yml`; older run `49460968554` is cancelled and tied to `.github/workflows/upi-sms-alert-8s-preview.yml`. This does not prove every artifact is disposable; allowlist and explicit confirmation remain mandatory.
+- Connected GitHub actions cannot dispatch workflows or directly delete Actions artifacts/release assets. The registered workflow is the safe path to give the repository's own `GITHUB_TOKEN` the narrowly scoped capability.
+- No cleanup has been executed. Current reclaimed storage remains **0 bytes**.
+
+**Next gates:** commit this registration first; then create the workflow; inspect the committed YAML and run syntax/security checks; provide the exact Actions URL. User manually runs dry-run and then, only after reviewing its output, may deliberately run destructive mode. Option 1 YouTube uploader remains a separate subsequent task.
