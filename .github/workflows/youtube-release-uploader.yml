@@ -121,7 +121,7 @@ jobs:
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-          GITHUB_REF_NAME: ${{ github.ref_name }}
+          GITHUB_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
           VIDEO_FILE: ${{ runner.temp }}/youtube-upload/${{ inputs.asset_name }}
           REQUEST_ID: ${{ inputs.request_id }}
           RELEASE_TAG: ${{ inputs.release_tag }}
