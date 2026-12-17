@@ -184,3 +184,12 @@
 Follow-up review before merge found that the idempotency ledger was initially written to the workflow-dispatch branch. Corrected workflow/client so ledger reads and writes target the repository default branch (`GITHUB_DEFAULT_BRANCH`), keeping duplicate protection durable after feature-branch deletion. Commits: workflow `4e057766cdfd2afa32b1f3c6ccdca1dc172e8c63`; client `6a4c00d9fd029bd7e290eee46cc8da09b6104655`.
 
 PR #143 head updated; runtime dry-run still pending. No secrets configured and no YouTube upload/publish performed.
+
+
+### YouTube uploader v1 merged — 2026-12-17
+
+**INTEGRATED:** PR #143 merged to `main` by squash. Merge commit: `a092ea66ee4c7b467063ab70cd5fd652e3fd42d5`. PR state independently verified: `closed`, `merged=true`.
+
+**MAIN verification:** Workflow file blob SHA `9ad72db15070c2560adb728970dc0a5b6da36d48`; uploader script blob SHA `7b9e5272be3d0a925678b65a90fff7d1d1a6d2ce`. Files re-fetched from `main` after merge. Manual-only trigger, dry-run default, private default, exact Release MP4 selection, public confirmation gate, resumable YouTube upload and default-branch idempotency ledger confirmed in source.
+
+**Runtime test BLOCKED:** Paired Windows browser remains signed out of GitHub. GitHub connector has read-only Actions access and cannot dispatch workflow. User must sign in to GitHub in the paired browser before we can trigger the safe dry-run. No OAuth secrets configured; no YouTube API upload or public publishing performed.
