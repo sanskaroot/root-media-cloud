@@ -3219,3 +3219,10 @@ Begin the first bounded implementation slice under Hybrid Film Production Consti
 - **Next implementation:** retain 9 decimal places for scene start/duration and GSAP slot durations, then assert total within `1e-7` (or compute the final slot as the exact residual). Re-run generator locally in CI build step before allowing diagnostics; do not launch a render unless build and HyperFrames gates pass.
 - **Visual review note:** source audit also found that some shot kinds fall through to a generic SVG hero. Distinct SHA hashes alone do not prove subject-specific art; fix/validate shot-kind coverage before calling the visual design final.
 - **Status:** FAILURE ROOT CAUSE CONFIRMED / IMPLEMENTATION PENDING / NO MP4.
+
+
+## 2026-12-17 — UPI timing precision fix
+- **IMPLEMENTED:** changed shot start/duration serialization and GSAP slot durations from 6 to 9 decimal places; tightened the accumulated-duration assertion to `1e-7`. The original failure's measured accumulation at 6 decimals was greater than the prior `1e-5` tolerance; with 9 decimals the computed sum is `91.00800001200007` (error `1.2e-8`), inside the new bound.
+- **Git evidence:** `build.mjs` blob SHA `0e6c4931a820bb040eae65bdac81b43beebe1d74`; implementation commit `c7413e22ca1b77b30bdc5af76ff35c76f3aaaf73`.
+- **TEST EVIDENCE:** deterministic arithmetic reproduction passed. GitHub Actions execution of this commit has not yet been observed; no claim that the Node build or HyperFrames diagnostics passed.
+- **Status:** PRECISION FIX IMPLEMENTED / ARITHMETIC CHECK PASS / CI VERIFICATION PENDING / MP4 NOT AVAILABLE.
