@@ -118,3 +118,19 @@
 - Option 1 YouTube uploader remains separate and has not been implemented.
 
 **Status:** Workflow IMPLEMENTED and GitHub-recognized; dry-run PENDING; deletion NOT EXECUTED; uploader NOT STARTED.
+
+
+### Dry-run execution evidence — 2026-12-17
+
+- Two manual workflow dispatches observed: run `50098005153` (run #1) and `50098098607` (run #2).
+- Both completed with conclusion `success`; both logs explicitly show `DRY_RUN: true` and end with `DRY RUN ONLY: no data was deleted`.
+- Both runs independently verified all 14 exact allowlisted IDs against registered names and byte sizes.
+- Dry-run inventory: 2 final MP4 release assets + 12 UPI-named Actions artifacts.
+- Candidate size total: **379,602,176 bytes (362.02 MiB)**.
+- Exclusions printed and retained: audio, Sleep reference/source MP4, source SVGs, Shaurya, Khansir, all other releases/artifacts, repository files and Git history.
+- **TEST EVIDENCE:** both job logs show all 14 targets and the exact aggregate byte total; no API DELETE requests were executed because `dry_run=true`.
+- **Current actual deletion/reclaimed storage: 0 targets / 0 bytes.**
+- **Next gate:** a separate manual dispatch with `dry_run=false` and exact confirmation `DELETE_ONLY_APPROVED_MEDIA` is required to delete the allowlisted targets. This has not been requested/executed in this turn. Afterward, re-list artifacts/releases to verify removals before recording reclaimed storage.
+- Workflow run links: `https://github.com/sanskaroot/root-media-cloud/actions/runs/50098005153` and `https://github.com/sanskaroot/root-media-cloud/actions/runs/50098098607`.
+
+**Status:** Dry-run GREEN (2/2). Destructive cleanup PENDING. Actual storage reclaimed remains 0 bytes.
