@@ -3,6 +3,11 @@ name: YouTube Release Uploader
 on:
   workflow_dispatch:
     inputs:
+      dry_run:
+        description: Validate the release asset and metadata without uploading (default true)
+        required: true
+        default: true
+        type: boolean
       release_tag:
         description: Exact GitHub Release tag containing the MP4
         required: true
@@ -129,6 +134,7 @@ jobs:
           PRIVACY_STATUS: ${{ inputs.privacy_status }}
           PUBLISH_AT: ${{ inputs.publish_at }}
           PUBLIC_CONFIRMATION: ${{ inputs.public_confirmation }}
+          DRY_RUN: ${{ inputs.dry_run }}
         run: python tools/youtube-uploader/upload.py
 
       - name: Upload result summary
