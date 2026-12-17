@@ -177,3 +177,10 @@
 - Dry-run docs: `7eb9db4392562b9ebe31e10469a4b5af4e85a6be`
 
 **Verification status:** Files re-fetched from GitHub and SHA-verified. Static inspection confirms manual-only trigger, private/dry-run defaults, explicit public gate, exact asset selection, resumable upload, and idempotency ledger. Python compile-check is configured in workflow but has not yet run. No live dry-run or OAuth upload has run. **Status: PARTIAL — implementation committed on branch; runtime verification and PR review pending.**
+
+
+### YouTube uploader durability review — 2026-12-17
+
+Follow-up review before merge found that the idempotency ledger was initially written to the workflow-dispatch branch. Corrected workflow/client so ledger reads and writes target the repository default branch (`GITHUB_DEFAULT_BRANCH`), keeping duplicate protection durable after feature-branch deletion. Commits: workflow `4e057766cdfd2afa32b1f3c6ccdca1dc172e8c63`; client `6a4c00d9fd029bd7e290eee46cc8da09b6104655`.
+
+PR #143 head updated; runtime dry-run still pending. No secrets configured and no YouTube upload/publish performed.
