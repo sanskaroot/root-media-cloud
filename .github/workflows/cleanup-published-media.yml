@@ -1,0 +1,132 @@
+name: Guarded cleanup — published Sleep + UPI media
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Keep true for the first review run. Set false only after reviewing the dry-run."
+        required: true
+        type: boolean
+        default: true
+      confirmation:
+        description: "For destructive mode only, enter exactly DELETE_ONLY_APPROVED_MEDIA"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  actions: write
+  contents: write
+
+concurrency:
+  group: published-media-cleanup
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    name: Review / delete exact allowlisted media only
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Dry run or guarded deletion
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          CONFIRMATION: ${{ inputs.confirmation }}
+        run: |
+          python3 <<'PY'
+          import json
+          import os
+          import sys
+          import urllib.error
+          import urllib.request
+
+          EXPECTED_REPOSITORY = "sanskaroot/root-media-cloud"
+          ARTIFACTS = {
+              17077709379: ("upi-sms-cinematic-final", 34534923),
+              16843410024: ("upi-sms-alert-full-render-49460968554", 21994),
+              16842542667: ("upi-sms-alert-full-render-49461582696", 83821239),
+              16840397905: ("upi-sms-alert-8s-preview-49455928769", 6683362),
+              16840168213: ("upi-sms-alert-full-render-49456042249", 79818757),
+              16840098338: ("upi-sms-alert-8s-preview-49455995730", 8239158),
+              16839449844: ("upi-sms-alert-full-render-49456046718", 79849937),
+              16833263260: ("upi-sms-alert-8s-preview-49441258207", 6684048),
+              16804227314: ("upi-sms-alert-8s-preview-49378230707", 6684589),
+              16802224022: ("upi-sms-alert-8s-preview-49378106684", 5569),
+              16801373725: ("upi-sms-alert-8s-preview-49377427218", 5567),
+              16801333863: ("upi-sms-alert-8s-preview-49377449412", 5608),
+          }
+          RELEASE_ASSETS = {
+              875634749: ("sleep-with-phone-final.mp4", 38687122),
+              896168514: ("UPI-SMS-Cinematic-Final.mp4", 34560303),
+          }
+
+          repository = os.environ.get("REPOSITORY", "")
+          token = os.environ.get("GH_TOKEN", "")
+          dry_run = os.environ.get("DRY_RUN", "").lower() == "true"
+          confirmation = os.environ.get("CONFIRMATION", "")
+
+          if repository != EXPECTED_REPOSITORY:
+              sys.exit(f"BLOCKED: unexpected repository: {repository!r}")
+          if not token:
+              sys.exit("BLOCKED: GITHUB_TOKEN is unavailable.")
+          if not dry_run and confirmation != "DELETE_ONLY_APPROVED_MEDIA":
+              sys.exit("BLOCKED: destructive confirmation did not match exactly.")
+
+          api = "https://api.github.com/repos/" + EXPECTED_REPOSITORY
+          headers = {
+              "Authorization": "Bearer " + token,
+              "Accept": "application/vnd.github+json",
+              "X-GitHub-Api-Version": "2022-11-28",
+              "User-Agent": "root-media-cloud-allowlisted-cleanup",
+          }
+
+          def request_json(path):
+              req = urllib.request.Request(api + path, headers=headers, method="GET")
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  return json.loads(response.read().decode("utf-8"))
+
+          def delete_exact(path):
+              req = urllib.request.Request(api + path, headers=headers, method="DELETE")
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  if response.status != 204:
+                      raise RuntimeError(f"Unexpected DELETE status: {response.status}")
+
+          targets = []
+          for asset_id, (expected_name, expected_size) in RELEASE_ASSETS.items():
+              item = request_json(f"/releases/assets/{asset_id}")
+              if item.get("id") != asset_id or item.get("name") != expected_name or item.get("size") != expected_size:
+                  sys.exit(f"BLOCKED: release asset {asset_id} did not match its registered name/size.")
+              targets.append(("release asset", asset_id, expected_name, expected_size,
+                              f"/releases/assets/{asset_id}"))
+
+          for artifact_id, (expected_name, expected_size) in ARTIFACTS.items():
+              item = request_json(f"/actions/artifacts/{artifact_id}")
+              if item.get("id") != artifact_id or item.get("name") != expected_name or item.get("size_in_bytes") != expected_size:
+                  sys.exit(f"BLOCKED: Actions artifact {artifact_id} did not match its registered name/size.")
+              targets.append(("Actions artifact", artifact_id, expected_name, expected_size,
+                              f"/actions/artifacts/{artifact_id}"))
+
+          total = sum(target[3] for target in targets)
+          print(f"Repository: {EXPECTED_REPOSITORY}")
+          print("Scope: 2 final MP4 release assets + 12 exact UPI-named Actions artifacts.")
+          print("Explicitly excluded: audio, reference/source MP4, source SVGs, Shaurya, Khansir, all other releases/artifacts, repository files and Git history.")
+          for kind, item_id, name, size, endpoint in targets:
+              print(f"{'DRY-RUN' if dry_run else 'DELETE'} | {kind} | id={item_id} | {name} | {size} bytes")
+          print(f"Candidate total: {total} bytes ({total / 1024 / 1024:.2f} MiB)")
+
+          if dry_run:
+              print("DRY RUN ONLY: no data was deleted. Review this list before a separate destructive run.")
+              sys.exit(0)
+
+          print("CONFIRMATION ACCEPTED: beginning exact-ID deletion.")
+          deleted_bytes = 0
+          for kind, item_id, name, size, endpoint in targets:
+              delete_exact(endpoint)
+              deleted_bytes += size
+              print(f"DELETED | {kind} | id={item_id} | {name} | {size} bytes")
+          print(f"DELETE REQUESTS COMPLETED: {deleted_bytes} bytes ({deleted_bytes / 1024 / 1024:.2f} MiB).")
+          print("A separate read-only inventory check is still required before reporting storage as reclaimed.")
+          PY
