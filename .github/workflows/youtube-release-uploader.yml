@@ -1,0 +1,133 @@
+name: YouTube Release Uploader
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Exact GitHub Release tag containing the MP4
+        required: true
+        type: string
+      asset_name:
+        description: Exact MP4 asset filename (no wildcard)
+        required: true
+        type: string
+      request_id:
+        description: Unique idempotency key (letters, digits, hyphens; 8-64 chars)
+        required: true
+        type: string
+      title:
+        description: YouTube title (max 100 characters)
+        required: true
+        type: string
+      description:
+        description: YouTube description
+        required: true
+        type: string
+      tags:
+        description: Comma-separated tags
+        required: false
+        type: string
+      category_id:
+        description: YouTube category ID (27 = Education)
+        required: true
+        default: "27"
+        type: string
+      made_for_kids:
+        description: Is this video made for kids?
+        required: true
+        default: false
+        type: boolean
+      privacy_status:
+        description: Visibility
+        required: true
+        default: private
+        type: choice
+        options:
+          - private
+          - unlisted
+          - public
+      publish_at:
+        description: Optional future publish time in RFC3339 UTC
+        required: false
+        type: string
+      public_confirmation:
+        description: Required for public or scheduled-public release; enter APPROVE_PUBLIC_PUBLISH
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: youtube-release-upload-${{ inputs.request_id }}
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    name: Validate and upload selected release MP4
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout selected branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate inputs and download exact Release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          ASSET_NAME: ${{ inputs.asset_name }}
+          REQUEST_ID: ${{ inputs.request_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$REQUEST_ID" =~ ^[A-Za-z0-9-]{8,64}$ ]] || { echo "::error::Invalid request_id format"; exit 1; }
+          [[ "$ASSET_NAME" == *.mp4 ]] || { echo "::error::Only .mp4 release assets are accepted"; exit 1; }
+          [[ "$ASSET_NAME" != */* && "$ASSET_NAME" != *..* ]] || { echo "::error::Invalid asset filename"; exit 1; }
+          gh release view "$RELEASE_TAG" --repo "$GH_REPO" --json tagName,assets > "$RUNNER_TEMP/release.json"
+          python - <<'PY'
+          import json, os, sys
+          d=json.load(open(os.environ["RUNNER_TEMP"]+"/release.json", encoding="utf-8"))
+          names=[a["name"] for a in d.get("assets",[])]
+          wanted=os.environ["ASSET_NAME"]
+          if d.get("tagName") != os.environ["RELEASE_TAG"] or names.count(wanted) != 1:
+              print("::error::Exact release tag/asset match not found"); sys.exit(1)
+          print("Release and exact asset name verified.")
+          PY
+          mkdir -p "$RUNNER_TEMP/youtube-upload"
+          gh release download "$RELEASE_TAG" --repo "$GH_REPO" --pattern "$ASSET_NAME" --dir "$RUNNER_TEMP/youtube-upload"
+          test -f "$RUNNER_TEMP/youtube-upload/$ASSET_NAME"
+
+      - name: Install uploader dependencies
+        run: python -m pip install --disable-pip-version-check -r tools/youtube-uploader/requirements.txt
+
+      - name: Upload to YouTube (private by default; idempotent)
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+          VIDEO_FILE: ${{ runner.temp }}/youtube-upload/${{ inputs.asset_name }}
+          REQUEST_ID: ${{ inputs.request_id }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          ASSET_NAME: ${{ inputs.asset_name }}
+          VIDEO_TITLE: ${{ inputs.title }}
+          VIDEO_DESCRIPTION: ${{ inputs.description }}
+          VIDEO_TAGS: ${{ inputs.tags }}
+          CATEGORY_ID: ${{ inputs.category_id }}
+          MADE_FOR_KIDS: ${{ inputs.made_for_kids }}
+          PRIVACY_STATUS: ${{ inputs.privacy_status }}
+          PUBLISH_AT: ${{ inputs.publish_at }}
+          PUBLIC_CONFIRMATION: ${{ inputs.public_confirmation }}
+        run: python tools/youtube-uploader/upload.py
+
+      - name: Upload result summary
+        if: always()
+        run: echo "Review the preceding upload step for the final result." >> "$GITHUB_STEP_SUMMARY"
