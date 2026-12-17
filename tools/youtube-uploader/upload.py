@@ -80,7 +80,7 @@ def main() -> None:
     refresh_token=required("YOUTUBE_REFRESH_TOKEN")
     gh_token=required("GITHUB_TOKEN")
     repo=required("GITHUB_REPOSITORY")
-    branch=required("GITHUB_REF_NAME")
+    branch=required("GITHUB_DEFAULT_BRANCH")
     path=ledger_path(request_id)
     prior=check_ledger(repo,branch,path,gh_token)
     if prior:
