@@ -134,3 +134,22 @@
 - Workflow run links: `https://github.com/sanskaroot/root-media-cloud/actions/runs/50098005153` and `https://github.com/sanskaroot/root-media-cloud/actions/runs/50098098607`.
 
 **Status:** Dry-run GREEN (2/2). Destructive cleanup PENDING. Actual storage reclaimed remains 0 bytes.
+
+
+### YouTube uploader authorization — 2026-12-17
+
+**User instruction:** “My वो यूट्यूब पे वीडियो डालने वाला जो काम करना था ना, वो कर दो.” This authorizes proceeding with the previously proposed Option 1 uploader work.
+
+**Registered implementation scope (before code changes):**
+- Build a free-first GitHub Actions YouTube uploader for this repository.
+- Source: an explicitly selected MP4 attached to an existing GitHub Release; do not guess or auto-select the latest asset.
+- Trigger: manual workflow_dispatch first; scheduled publishing metadata may be supported, but no cron-based automatic publish until explicitly approved and verified.
+- YouTube API OAuth only through GitHub Actions secrets; never store or print secret values. Do not create credentials, configure secrets, or publish publicly in this task.
+- Inputs must include exact release tag or release ID, exact asset name, title, description, tags, category, audience/madeForKids flag, visibility, and optional publishAt; validate all inputs and asset MIME/size.
+- Upload path must use resumable upload, bounded retry/backoff, idempotency protection, and a non-public/private default. No public publish unless separately approved.
+- On successful upload, capture video ID/URL and sanitized metadata as workflow summary; never log OAuth tokens.
+- Do not change existing production/render workflows, RME, releases, artifacts, or existing video assets.
+
+**Acceptance gates:** Register first (this entry); implement on a dedicated feature branch; YAML/static validation and security review; dry-run without secrets; live upload requires the user to configure the named GitHub secrets and separately approve a private test upload. GitHub Actions scheduling is best-effort, not exact-time guaranteed; YouTube API quota applies.
+
+**Status at registration:** AUTHORIZED / REGISTERED. Implementation and test evidence pending. No upload, OAuth setup, GitHub secret creation, or public publication performed.
