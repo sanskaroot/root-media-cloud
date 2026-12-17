@@ -153,3 +153,27 @@
 **Acceptance gates:** Register first (this entry); implement on a dedicated feature branch; YAML/static validation and security review; dry-run without secrets; live upload requires the user to configure the named GitHub secrets and separately approve a private test upload. GitHub Actions scheduling is best-effort, not exact-time guaranteed; YouTube API quota applies.
 
 **Status at registration:** AUTHORIZED / REGISTERED. Implementation and test evidence pending. No upload, OAuth setup, GitHub secret creation, or public publication performed.
+
+
+### YouTube uploader implementation — 2026-12-17
+
+**IMPLEMENTED on feature branch:** `feat/youtube-release-uploader-v1`
+- `.github/workflows/youtube-release-uploader.yml`: manual workflow_dispatch; exact Release tag + exact MP4 asset; default `dry_run=true`; default visibility private; public/scheduled-public requires per-run confirmation `APPROVE_PUBLIC_PUBLISH`; no cron trigger.
+- `tools/youtube-uploader/upload.py`: YouTube Data API resumable upload; OAuth refresh-token flow; MP4 signature/title/time validation; GitHub Contents idempotency ledger; sanitized result URL and workflow summary.
+- `tools/youtube-uploader/requirements.txt`: pinned Python dependencies.
+- `docs/youtube-release-uploader-v1.md`: setup, secrets, safety and limitations.
+- Workflow includes a Python compile-check step before OAuth upload.
+
+**Security boundaries:** OAuth secret values are never placed in Git or workflow inputs. Required secret names only: `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN`. No secrets were created or read. No upload was performed. No public video was published. No production workflows or existing media were changed.
+
+**Commits on feature branch:**
+- Workflow initial: `a66f8f67dd61bcfcf27aff4fdc0559bdc5859059`
+- Uploader client: `1c7443bdaf7fcca38ab5a586d2693efbfffeeef4`
+- Dependency pins: `5383783d8c6d71b0f2a15cf02af2d6dd5e725599`
+- Setup documentation: `e810ae1a54edf052fbb6c87022a71346b77d24b0`
+- Compile-check gate: `a7b7131b5aa8fab096f6454d8c4e8486e17a2e6e`
+- Safe dry-run workflow: `da26c62f6d2d2ddeaa6310a590376a67c7db300f`
+- Safe dry-run client: `4a843e562c8cac6c14de1132677c075261243ebd`
+- Dry-run docs: `7eb9db4392562b9ebe31e10469a4b5af4e85a6be`
+
+**Verification status:** Files re-fetched from GitHub and SHA-verified. Static inspection confirms manual-only trigger, private/dry-run defaults, explicit public gate, exact asset selection, resumable upload, and idempotency ledger. Python compile-check is configured in workflow but has not yet run. No live dry-run or OAuth upload has run. **Status: PARTIAL — implementation committed on branch; runtime verification and PR review pending.**
