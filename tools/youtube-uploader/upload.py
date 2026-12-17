@@ -46,12 +46,6 @@ def save_ledger(repo: str, branch: str, path: str, token: str, record: dict) -> 
         fail(f"Video uploaded but ledger commit failed (HTTP {r.status_code}); reconcile before retrying.")
 
 def main() -> None:
-    client_id=required("YOUTUBE_CLIENT_ID")
-    client_secret=required("YOUTUBE_CLIENT_SECRET")
-    refresh_token=required("YOUTUBE_REFRESH_TOKEN")
-    gh_token=required("GITHUB_TOKEN")
-    repo=required("GITHUB_REPOSITORY")
-    branch=required("GITHUB_REF_NAME")
     video=Path(required("VIDEO_FILE"))
     request_id=required("REQUEST_ID")
     release_tag=required("RELEASE_TAG")
@@ -77,7 +71,16 @@ def main() -> None:
         if scheduled.tzinfo is None or scheduled<=datetime.now(timezone.utc): fail("publish_at must be a future timestamp with timezone.")
         if confirmation!="APPROVE_PUBLIC_PUBLISH": fail("Scheduled publication requires explicit public confirmation.")
     if privacy=="public" and confirmation!="APPROVE_PUBLIC_PUBLISH": fail("Public upload requires explicit public confirmation.")
+    if os.environ.get("DRY_RUN","true").lower()=="true":
+        print(f"DRY_RUN_SUCCESS: validated {asset_name} ({video.stat().st_size} bytes), release={release_tag}, title_length={len(title)}, privacy={privacy}. No YouTube API call was made.")
+        return
 
+    client_id=required("YOUTUBE_CLIENT_ID")
+    client_secret=required("YOUTUBE_CLIENT_SECRET")
+    refresh_token=required("YOUTUBE_REFRESH_TOKEN")
+    gh_token=required("GITHUB_TOKEN")
+    repo=required("GITHUB_REPOSITORY")
+    branch=required("GITHUB_REF_NAME")
     path=ledger_path(request_id)
     prior=check_ledger(repo,branch,path,gh_token)
     if prior:
