@@ -3211,3 +3211,11 @@ Begin the first bounded implementation slice under Hybrid Film Production Consti
 - **TEST EVIDENCE (in progress):** Actions run `49701427790`, job `153099680233`; checkout passed and FFmpeg installation is in progress. Node setup, voice checksum, build, diagnostics, render, QC and artifact upload have not yet completed.
 - **BOUNDARIES:** no public release/publish; no paid API/runner; no RME changes. Equal 37-way timing remains provisional, not speech-aligned. Distinct SVG hashes and actual frame appearance still require workflow evidence and human visual review.
 - **Status:** IMPLEMENTATION COMMITTED / VERIFICATION RUNNING / MP4 NOT YET AVAILABLE.
+
+
+## 2026-12-17 — UPI build gate failure root cause (registered before implementation)
+- **Latest run inspected:** GitHub Actions run `49701427790`, job `153099680233`; voice download, SHA-256 verification (`66f0b78ebefb2d0fd0dc9c58bd0252b5eda43ae506dd7f773a6c169ba2fe3531`), and ffprobe duration (`91.008000` seconds) passed.
+- **Exact blocker:** `npm run build` failed at `build.mjs:182` with `Shot host durations do not sum to narration duration`. Each of 37 scene durations and starts is rounded to 6 decimal places; accumulated rounding error exceeds the overly strict `0.00001` assertion. HyperFrames diagnostics and rendering were skipped. This is a deterministic arithmetic precision defect, not a voice/source/network failure.
+- **Next implementation:** retain 9 decimal places for scene start/duration and GSAP slot durations, then assert total within `1e-7` (or compute the final slot as the exact residual). Re-run generator locally in CI build step before allowing diagnostics; do not launch a render unless build and HyperFrames gates pass.
+- **Visual review note:** source audit also found that some shot kinds fall through to a generic SVG hero. Distinct SHA hashes alone do not prove subject-specific art; fix/validate shot-kind coverage before calling the visual design final.
+- **Status:** FAILURE ROOT CAUSE CONFIRMED / IMPLEMENTATION PENDING / NO MP4.
