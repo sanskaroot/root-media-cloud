@@ -2,7 +2,7 @@ name: Scheduled YouTube Queue
 
 on:
   schedule:
-    - cron: "0 15 * * *" # 20:30 Asia/Kolkata (GitHub schedule is UTC; best-effort)
+    - cron: "0 14 * * *" # 19:30 IST runner; queue items publish at 20:30 IST (best-effort)
   workflow_dispatch:
     inputs:
       dry_run:
