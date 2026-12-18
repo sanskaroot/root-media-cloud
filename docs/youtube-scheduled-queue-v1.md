@@ -6,7 +6,7 @@ This queue extends the manual YouTube Release Uploader. It uses only GitHub Acti
 - GitHub Actions starts the queue at 19:30 Asia/Kolkata (14:00 UTC).
 - Each queue item must contain an explicit future `publish_at`, normally 20:30 Asia/Kolkata in RFC3339 format, for example `2026-12-19T20:30:00+05:30`.
 - YouTube receives the upload as **private** with `publishAt`; YouTube handles the public release at the specified time.
-- GitHub Actions schedule is best-effort and may start late. If the runner starts after an item's publish time, validation fails safely; it does not publish immediately.
+- GitHub Actions schedule is best-effort and may start late. If the runner starts after an item's publish time, that expired item is skipped safely; it does not publish immediately. Update or remove expired queue entries.
 
 ## Queue file
 Edit `config/youtube-queue.json` on `main`. It starts empty, so the scheduled workflow does nothing until a queue item is deliberately added.
