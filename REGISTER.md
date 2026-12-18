@@ -227,3 +227,16 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - Render and encoding completed on GitHub runner. ffprobe confirms 10.000 seconds, 1280x720, 24fps, H.264, yuv420p, AAC 48kHz; no black frames.
 - **QC result: FAIL / PARTIAL.** Only `visible_motion` failed: sampled frame differences `[0.2323, 1.5733, 0.2639, 0.0]` did not meet the initial strict threshold. The MP4 was not uploaded because QC is fail-closed.
 - **Correction registered:** increase continuous zoom range/speed and calibrate motion threshold against sampled frames; rerun GitHub Actions. No local rendering.
+
+
+**Final 10-second test evidence — 2026-12-18**
+- Camera motion/QC correction commit: `c02e3702aaa550b0804c89496db37c65e0c191fe`.
+- Successful GitHub Actions run: `50219684394`; URL: https://github.com/sanskaroot/root-media-cloud/actions/runs/50219684394
+- All render, QC, and artifact-upload steps completed successfully on the GitHub-hosted runner.
+- **TEST EVIDENCE: GREEN.** ffprobe: duration 10.000s; 1280x720; 24/1 fps; H.264; yuv420p; AAC; 48kHz. QC checks all true: exact duration, resolution, frame rate, codec, pixel format, audio, nonempty MP4, no black frames, visible motion.
+- MP4 SHA-256: `6af70b9d1bd9f934eb34c8bf446ca245f952f497539ce69805c6346c3df79396`.
+- Actions artifact: `Jungle-Book-Safari-10s-50219684394`, artifact ID `17193176433`, 1,868,525 bytes, expires 2026-12-21.
+- First run failed only the initial visible-motion threshold and correctly withheld artifact upload. Threshold calibration was registered before workflow correction. Second run passed all checks.
+- **SECURITY & EXECUTION-BOUNDARY EVIDENCE:** render ran on GitHub-hosted Ubuntu; FFmpeg performed final MP4 encode; no local rendering, paid API, new secret, external media download, or public upload.
+- **Claude execution note:** The paired Claude Code CLI could not be reliably established in the cloned repository root during this quick test. The root-video skill was committed, and the manifest/scene/workflow were implemented through the GitHub repository integration. Do not misattribute these implementation commits to Claude Code.
+- **Status:** 10-second GitHub FFmpeg test GREEN; artifact available for 3 days. Claude-in-repo execution remains a separate follow-up if the user wants the method validated end-to-end through Claude itself.
