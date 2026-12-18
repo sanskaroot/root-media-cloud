@@ -36,6 +36,7 @@ for i, item in enumerate(items):
     tags = item.get("tags", [])
     if not isinstance(tags, list) or not all(isinstance(x, str) for x in tags):
         raise SystemExit(f"Queue item {i}: tags must be an array of strings")
+    item.setdefault("tags", [])
     item.setdefault("category_id", "27")
     item.setdefault("made_for_kids", False)
     out.append(item)
