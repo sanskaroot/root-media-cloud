@@ -201,7 +201,7 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 
 **Register-first scope**
 - Dedicated branch: `feat/youtube-scheduled-queue-v1`; base `main`.
-- Add a daily scheduled queue runner targeting 20:30 India Standard Time (15:00 UTC), matching the previously discussed evening publishing slot.
+- Add a daily scheduled queue runner targeting 20:30 India Standard Time (14:00 UTC runner starts at 19:30 IST), matching the previously discussed evening publishing slot.
 - Queue entries must explicitly identify the exact Release tag, exact MP4 asset, request ID, title, description, tags, category, audience flag, and visibility.
 - Scheduled uploads must use YouTube's private + publishAt mechanism; never upload public immediately. Public scheduling requires an explicit per-item approval flag / confirmation value.
 - Empty queue is a no-op. Do not guess the next video, release, title, or description.
@@ -236,6 +236,6 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - `config/youtube-queue.json`: `0ee90386797f1db8324c0500775257f01f8960c3`
 - `docs/youtube-scheduled-queue-v1.md`: `8d01da41e8dfd5b0711456bdcf72a3cf90e617eb`
 
-**Limitations / remaining gates:** GitHub Actions schedule is best-effort. No runtime YAML/Python execution has yet been performed in this environment; workflow dry-run is pending. OAuth secrets must be configured by the user through GitHub Settings; never share secret values in chat. Do not enable scheduled live uploads until dry-run evidence is reviewed.
+**Limitations / remaining gates:** GitHub Actions schedule is best-effort. No runtime YAML/Python execution has yet been performed in this environment; workflow dry-run is pending. Expired queue items are skipped safely rather than failing the entire queue. OAuth secrets must be configured by the user through GitHub Settings; never share secret values in chat. Do not enable scheduled live uploads until dry-run evidence is reviewed.
 
 **Status:** IMPLEMENTED / INTEGRATED on feature branch; static readback verified; runtime test PENDING; PR PENDING. No upload/publication occurred.
