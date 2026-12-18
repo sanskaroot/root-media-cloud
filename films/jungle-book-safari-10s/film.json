@@ -1,0 +1,51 @@
+{
+  "title": "Jungle Book Safari — 10 Second Motion Test",
+  "id": "jungle-book-safari-10s",
+  "language": "en",
+  "duration": 10,
+  "profile": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "video_codec": "h264",
+    "pixel_format": "yuv420p",
+    "audio_codec": "aac",
+    "sample_rate": 48000
+  },
+  "render_engine": "FFmpeg on GitHub Actions only",
+  "scenes": [
+    {
+      "start": 0,
+      "duration": 3.2,
+      "text": "WELCOME TO THE JUNGLE",
+      "scene_type": "motion_graphic",
+      "visual": "Original colorful jungle clearing with sunrise, palms, vines, friendly lion and elephant silhouettes",
+      "motion": "Slow camera push-in; sun rises; leaves sway; lion and elephant enter from opposite sides"
+    },
+    {
+      "start": 3.2,
+      "duration": 3.2,
+      "text": "A WILD SAFARI ADVENTURE",
+      "scene_type": "motion_graphic",
+      "visual": "Friendly original lion, elephant and birds in a lush green safari clearing",
+      "motion": "Animals glide gently; birds cross sky; foreground leaves drift"
+    },
+    {
+      "start": 6.4,
+      "duration": 3.6,
+      "text": "LET'S EXPLORE!",
+      "scene_type": "kinetic_text",
+      "visual": "Bright title over the jungle clearing with sparkling fireflies",
+      "motion": "Title scales in with soft bounce; camera eases back; fireflies pulse"
+    }
+  ],
+  "audio": {
+    "type": "synthetic_ambience",
+    "source": "FFmpeg-generated soft tonal jungle ambience; no external audio asset"
+  },
+  "safety": {
+    "original_characters_only": true,
+    "no_copyrighted_character_likeness": true,
+    "no_external_media_downloads": true
+  }
+}
