@@ -193,3 +193,25 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 **MAIN verification:** Workflow file blob SHA `9ad72db15070c2560adb728970dc0a5b6da36d48`; uploader script blob SHA `7b9e5272be3d0a925678b65a90fff7d1d1a6d2ce`. Files re-fetched from `main` after merge. Manual-only trigger, dry-run default, private default, exact Release MP4 selection, public confirmation gate, resumable YouTube upload and default-branch idempotency ledger confirmed in source.
 
 **Runtime test BLOCKED:** Paired Windows browser remains signed out of GitHub. GitHub connector has read-only Actions access and cannot dispatch workflow. User must sign in to GitHub in the paired browser before we can trigger the safe dry-run. No OAuth secrets configured; no YouTube API upload or public publishing performed.
+
+
+### Claude root-video skill — 10-second Jungle Book Safari test — 2026-12-18
+
+**User authorization:** Create and run a 10-second Jungle Book Safari motion-video test using Claude Code and the proposed `.claude/skills/root-video/SKILL.md` workflow. All rendering must run in GitHub Actions inside Root Media Cloud using FFmpeg; no local laptop rendering.
+
+**Register-first scope**
+- Repository: `sanskaroot/root-media-cloud`, default branch `main`.
+- Output target: 1280x720, 24 fps, H.264 MP4, 10 seconds.
+- Claude Code uses OmniRoute Gemini route already registered in `register/OMNIROUTE_CLAUDE_CODE_STANDARD_LAUNCH.md`.
+- Claude prepares the scene/manifest and commits source to GitHub; GitHub Actions performs render and QC with FFmpeg/ffprobe.
+- Reuse existing Jungle Friends SVG/GSAP scene assets and established HyperFrames + FFmpeg workflow where technically compatible; do not replace or damage existing 20-second production.
+- No paid APIs, new credentials, public YouTube upload, or local rendering.
+- QC must check duration, 1280x720, 24 fps, H.264/yuv420p, audio stream if included, visible motion, black frames, and SHA-256. Upload MP4 and evidence as short-retention Actions artifact.
+
+**Acceptance gates**
+1. Skill and test manifest committed before Claude implementation.
+2. Claude Code is launched from the actual Root Media Cloud repository root and explicitly asked to use the root-video skill.
+3. GitHub Actions run completes successfully and artifact is verified.
+4. Report exact run URL, artifact, ffprobe/QC results, SHA-256, and any blockers. Do not claim a finished video before artifact verification.
+
+**Status at registration:** AUTHORIZED / REGISTERED. Implementation, Claude execution, and render evidence pending.
