@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#54c7df"/><stop offset=".68" stop-color="#c6edb2"/><stop offset="1" stop-color="#f5d982"/></linearGradient>
+ <linearGradient id="grass" x2="0" y2="1"><stop stop-color="#8ed15d"/><stop offset="1" stop-color="#277b42"/></linearGradient>
+ <radialGradient id="sun"><stop stop-color="#fff7a8"/><stop offset="1" stop-color="#ffb93f"/></radialGradient>
+ <linearGradient id="lion"><stop stop-color="#ffd46b"/><stop offset="1" stop-color="#d9802d"/></linearGradient>
+ <linearGradient id="elephant" x2="0" y2="1"><stop stop-color="#a8c5bd"/><stop offset="1" stop-color="#678f8d"/></linearGradient>
+ <filter id="shadow"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<rect width="1280" height="720" fill="url(#sky)"/>
+<circle cx="1020" cy="130" r="78" fill="url(#sun)"/>
+<g fill="#fff" opacity=".62"><ellipse cx="260" cy="145" rx="105" ry="27"/><ellipse cx="320" cy="133" rx="68" ry="35"/><ellipse cx="760" cy="185" rx="90" ry="24"/></g>
+<path d="M0 400 Q160 285 330 395 T690 390 T1020 370 T1280 395 V720 H0Z" fill="#68b86a"/>
+<path d="M0 510 Q180 430 380 500 T790 490 T1280 470 V720 H0Z" fill="url(#grass)"/>
+<g fill="#1e7047"><path d="M40 540V190h34v350z"/><circle cx="55" cy="175" r="112"/><circle cx="0" cy="260" r="76"/><circle cx="135" cy="250" r="88"/><path d="M1170 530V160h34v370z"/><circle cx="1186" cy="160" r="118"/><circle cx="1105" cy="248" r="84"/><circle cx="1270" cy="252" r="90"/></g>
+<g fill="none" stroke="#267e4c" stroke-width="13" stroke-linecap="round"><path d="M0 0Q125 135 70 310"/><path d="M1280 0Q1155 140 1210 320"/></g>
+<g fill="#f7db6c"><path d="M185 590q-35-28-4-45 25-4 23 25 23-34 42-8 11 27-25 35 39 8 22 34-23 17-38-18-4 40-34 25-17-21 14-48z"/><circle cx="210" cy="594" r="9" fill="#8c542e"/></g>
+<g fill="#ff9bb0"><path d="M1060 586q-34-28-4-45 25-4 23 25 23-34 42-8 11 27-25 35 39 8 22 34-23 17-38-18-4 40-34 25-17-21 14-48z"/><circle cx="1085" cy="590" r="9" fill="#8c542e"/></g>
+<!-- original friendly lion -->
+<g transform="translate(390 470)">
+ <ellipse cx="0" cy="150" rx="120" ry="22" fill="#174c35" opacity=".3" filter="url(#shadow)"/>
+ <circle cx="0" cy="5" r="120" fill="url(#lion)" stroke="#a95d25" stroke-width="7"/>
+ <circle cx="0" cy="5" r="77" fill="#f8d18a"/>
+ <circle cx="-55" cy="-67" r="28" fill="#d88739"/><circle cx="55" cy="-67" r="28" fill="#d88739"/>
+ <circle cx="-55" cy="-67" r="14" fill="#f5c4a0"/><circle cx="55" cy="-67" r="14" fill="#f5c4a0"/>
+ <ellipse cx="-28" cy="-7" rx="9" ry="13" fill="#3a3027"/><ellipse cx="29" cy="-7" rx="9" ry="13" fill="#3a3027"/>
+ <ellipse cx="0" cy="24" rx="18" ry="13" fill="#fff0d6"/><path d="M-10 21q10-12 20 0q-10 10-20 0" fill="#5b3929"/>
+ <path d="M0 32q-4 20-24 19m24-19q4 20 24 19" fill="none" stroke="#714832" stroke-width="5" stroke-linecap="round"/>
+ <ellipse cx="-57" cy="18" rx="15" ry="9" fill="#ef9b89" opacity=".7"/><ellipse cx="57" cy="18" rx="15" ry="9" fill="#ef9b89" opacity=".7"/>
+ <path d="M-68 102q-48 10-56 54m124-54q48 10 56 54" fill="none" stroke="#d58b3d" stroke-width="20" stroke-linecap="round"/>
+ <path d="M84 138q70 5 64-57" fill="none" stroke="#a95d25" stroke-width="15" stroke-linecap="round"/><circle cx="148" cy="79" r="13" fill="#a95d25"/>
+</g>
+<!-- original friendly elephant -->
+<g transform="translate(845 480)">
+ <ellipse cx="0" cy="140" rx="145" ry="22" fill="#174c35" opacity=".28" filter="url(#shadow)"/>
+ <ellipse cx="0" cy="10" rx="118" ry="104" fill="url(#elephant)" stroke="#527f7b" stroke-width="7"/>
+ <ellipse cx="-102" cy="-7" rx="47" ry="73" fill="#789f9b" stroke="#527f7b" stroke-width="6"/>
+ <ellipse cx="-102" cy="-7" rx="25" ry="48" fill="#d8a2a0"/>
+ <ellipse cx="102" cy="-7" rx="47" ry="73" fill="#789f9b" stroke="#527f7b" stroke-width="6"/>
+ <ellipse cx="102" cy="-7" rx="25" ry="48" fill="#d8a2a0"/>
+ <ellipse cx="-35" cy="-24" rx="9" ry="13" fill="#243a38"/><ellipse cx="38" cy="-24" rx="9" ry="13" fill="#243a38"/>
+ <path d="M0 -5q-4 45 18 65 18 16 7 40-7 15-24 5" fill="none" stroke="#789f9b" stroke-width="31" stroke-linecap="round"/>
+ <path d="M-25 8q25 20 50 0" fill="none" stroke="#466c68" stroke-width="5" stroke-linecap="round"/>
+ <path d="M-70 90v48m55-48v48m65-48v48m55-48v48" stroke="#527f7b" stroke-width="23" stroke-linecap="round"/>
+ <path d="M-8 44q-18 14-30 4m46-4q18 14 30 4" fill="none" stroke="#fff2d7" stroke-width="7" stroke-linecap="round"/>
+</g>
+<!-- birds -->
+<g fill="none" stroke="#286a63" stroke-width="7" stroke-linecap="round"><path d="M570 205q18-20 36 0 18-20 36 0"/><path d="M665 160q14-16 28 0 14-16 28 0"/><path d="M760 245q15-18 30 0 15-18 30 0"/></g>
+<g fill="#fff6a6"><path d="M635 300l9 24 24 9-24 9-9 24-9-24-24-9 24-9z"/><path d="M720 370l6 16 16 6-16 6-6 16-6-16-16-6 16-6z"/></g>
+<g font-family="Arial,sans-serif" font-weight="900" text-anchor="middle">
+ <text x="640" y="90" font-size="32" letter-spacing="8" fill="#155d48">ROOT MEDIA CLOUD PRESENTS</text>
+ <text x="640" y="680" font-size="27" letter-spacing="5" fill="#fff" stroke="#155d48" stroke-width="2" paint-order="stroke">A FRIENDLY JUNGLE SAFARI</text>
+</g>
+</svg>
