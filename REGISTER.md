@@ -193,3 +193,31 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 **MAIN verification:** Workflow file blob SHA `9ad72db15070c2560adb728970dc0a5b6da36d48`; uploader script blob SHA `7b9e5272be3d0a925678b65a90fff7d1d1a6d2ce`. Files re-fetched from `main` after merge. Manual-only trigger, dry-run default, private default, exact Release MP4 selection, public confirmation gate, resumable YouTube upload and default-branch idempotency ledger confirmed in source.
 
 **Runtime test BLOCKED:** Paired Windows browser remains signed out of GitHub. GitHub connector has read-only Actions access and cannot dispatch workflow. User must sign in to GitHub in the paired browser before we can trigger the safe dry-run. No OAuth secrets configured; no YouTube API upload or public publishing performed.
+
+
+### OmniRoute → Claude Code CLI standard launch registration — 2026-12-18
+
+**User decision:** Save the successfully tested OmniRoute → Claude Code CLI method in Root Media Cloud and use it as the default method for future work.
+
+**Detailed runbook:** `register/OMNIROUTE_CLAUDE_CODE_STANDARD_LAUNCH.md`
+
+**Registered standard**
+- Reuse installed OmniRoute v3.8.54; local gateway port `20128`.
+- Dashboard: `http://127.0.0.1:20128/dashboard`; API base: `http://localhost:20128/v1`.
+- Windows launch through `%APPDATA%\npm\omniroute.cmd`, explicitly selecting `gemini/gemini-3.1-flash-lite`.
+- Start server with the existing CLI if needed; wait for **OmniRoute is running** before launching Claude Code.
+- Do not default to the unavailable `claude-opus-5` alias without a fresh successful model check.
+- Keep existing keys, provider configuration, model aliases, failover/quota settings and env files unchanged. Never commit or expose secrets.
+- This is the default coding CLI route; direct-provider mode remains manual fallback only.
+
+**Live evidence from paired Windows laptop**
+- OmniRoute v3.8.54 server started and dashboard loaded.
+- `omniroute models` listed `gemini/gemini-3.1-flash-lite`.
+- Non-interactive Claude Code CLI smoke test returned exact `OMNIROUTE_GEMINI_OK` with exit code 0.
+- A second live prompt returned `नमस्ते!` with exit code 0.
+- Interactive launch terminal opened; a sustained interactive conversation was not separately captured.
+- Known non-fatal warning: `[claude-code:unrecognized_model]` appeared even though the Gemini responses succeeded. Preserve this caveat in future reports.
+
+**Security / boundaries:** No API key values were read into the register, changed, or committed. No reinstall, paid service, billing change, new credential, or provider configuration change. Gateway remains local-only.
+
+**Status:** REGISTERED; live Gemini smoke test PASS; interactive session PARTIAL (warning / sustained-turn evidence outstanding). Use this route by default, and stop/report rather than silently switching providers if its smoke test fails.
