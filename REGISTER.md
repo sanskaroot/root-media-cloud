@@ -193,3 +193,28 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 **MAIN verification:** Workflow file blob SHA `9ad72db15070c2560adb728970dc0a5b6da36d48`; uploader script blob SHA `7b9e5272be3d0a925678b65a90fff7d1d1a6d2ce`. Files re-fetched from `main` after merge. Manual-only trigger, dry-run default, private default, exact Release MP4 selection, public confirmation gate, resumable YouTube upload and default-branch idempotency ledger confirmed in source.
 
 **Runtime test BLOCKED:** Paired Windows browser remains signed out of GitHub. GitHub connector has read-only Actions access and cannot dispatch workflow. User must sign in to GitHub in the paired browser before we can trigger the safe dry-run. No OAuth secrets configured; no YouTube API upload or public publishing performed.
+
+
+### Scheduled YouTube queue v1 — 2026-12-18
+
+**User authorization:** Proceed with Option 1: extend the existing Root Media Cloud uploader into a scheduled GitHub Actions queue. This is the previously selected Root Media Cloud + GitHub Actions + YouTube Data API route, not a Postiz installation.
+
+**Register-first scope**
+- Dedicated branch: `feat/youtube-scheduled-queue-v1`; base `main`.
+- Add a daily scheduled queue runner targeting 20:30 India Standard Time (15:00 UTC), matching the previously discussed evening publishing slot.
+- Queue entries must explicitly identify the exact Release tag, exact MP4 asset, request ID, title, description, tags, category, audience flag, and visibility.
+- Scheduled uploads must use YouTube's private + publishAt mechanism; never upload public immediately. Public scheduling requires an explicit per-item approval flag / confirmation value.
+- Empty queue is a no-op. Do not guess the next video, release, title, or description.
+- Retain manual workflow_dispatch and dry-run defaults; do not change existing RME/render workflows or existing media.
+- Reuse the existing OAuth GitHub Actions secrets and idempotency ledger; never create/read/expose secret values.
+- No paid services, deployments, or public immediate uploads.
+- GitHub Actions schedule is best-effort; queue workflow must state this limitation. YouTube API quota/OAuth still apply.
+
+**Acceptance gates**
+1. Registration committed on feature branch before implementation.
+2. Queue schema and schedule workflow reviewed; safe empty-queue and dry-run path.
+3. Validate YAML/Python and security boundaries; no arbitrary shell interpolation from queue metadata.
+4. Open PR for review; do not merge or run a live scheduled upload without explicit authorization.
+5. Report exact commit/PR and test evidence. OAuth secret setup remains a user-side prerequisite.
+
+**Status at registration:** AUTHORIZED / REGISTERED. Implementation and tests pending. No queue entries created and no upload/publication performed.
