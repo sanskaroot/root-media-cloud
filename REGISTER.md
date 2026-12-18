@@ -215,3 +215,15 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 4. Report exact run URL, artifact, ffprobe/QC results, SHA-256, and any blockers. Do not claim a finished video before artifact verification.
 
 **Status at registration:** AUTHORIZED / REGISTERED. Implementation, Claude execution, and render evidence pending.
+
+
+**Implementation evidence — first GitHub render attempt**
+- Skill committed: `2f1d0aaf3b31d730f97480ca664685309774d377`.
+- Register entry committed: `c1aa82991775c9c45f93e27478c4b4fea95defea`.
+- Manifest committed: `b515ee69f579da8551c5a009a03442349cd1d641`.
+- Original SVG scene committed: `9e37f27ee273c622d600c4dfb1f625726ea19dd0`.
+- Dedicated FFmpeg workflow committed: `a4ac088fc15e17280307a81d10c944f3449b5f5f`.
+- Workflow run: `50219578611`, push-triggered on main.
+- Render and encoding completed on GitHub runner. ffprobe confirms 10.000 seconds, 1280x720, 24fps, H.264, yuv420p, AAC 48kHz; no black frames.
+- **QC result: FAIL / PARTIAL.** Only `visible_motion` failed: sampled frame differences `[0.2323, 1.5733, 0.2639, 0.0]` did not meet the initial strict threshold. The MP4 was not uploaded because QC is fail-closed.
+- **Correction registered:** increase continuous zoom range/speed and calibrate motion threshold against sampled frames; rerun GitHub Actions. No local rendering.
