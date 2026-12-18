@@ -218,3 +218,24 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 5. Report exact commit/PR and test evidence. OAuth secret setup remains a user-side prerequisite.
 
 **Status at registration:** AUTHORIZED / REGISTERED. Implementation and tests pending. No queue entries created and no upload/publication performed.
+
+
+### Scheduled YouTube queue v1 implementation — 2026-12-18
+
+**IMPLEMENTED on `feat/youtube-scheduled-queue-v1`:**
+- `.github/workflows/youtube-scheduled-queue.yml`: daily UTC cron at 14:00 (19:30 IST runner), plus manual dry-run dispatch; serial matrix uploads; exact Release asset selection; scheduled YouTube publication.
+- `config/youtube-queue.json`: empty queue by default; no video is automatically selected or uploaded.
+- `tools/youtube-uploader/validate_queue.py`: schema, unique request ID, exact MP4 filename, title length, future timezone-aware publishAt, explicit per-item public approval, and tag validation.
+- `docs/youtube-scheduled-queue-v1.md`: setup and safety instructions.
+- Scheduled workflow stays dry-run-only until repository Actions variable `YOUTUBE_SCHEDULED_UPLOADS_ENABLED=true`; manual dispatch defaults to dry-run. Every item must explicitly set `approve_public_publish=true`; uploads are private with YouTube `publishAt` so the video is not made public immediately.
+- Existing manual uploader and idempotency ledger are reused; no secrets created/read, no queue items added, no video uploaded.
+
+**Readback verification:** all four new files fetched from the feature branch after writes. Blob SHAs:
+- `.github/workflows/youtube-scheduled-queue.yml`: `f030baa818ac5a63883377d58596ed9a8301cfd3`
+- `tools/youtube-uploader/validate_queue.py`: `3bc1fa23bcd44ba44832989351f3c611fe460e15`
+- `config/youtube-queue.json`: `0ee90386797f1db8324c0500775257f01f8960c3`
+- `docs/youtube-scheduled-queue-v1.md`: `8d01da41e8dfd5b0711456bdcf72a3cf90e617eb`
+
+**Limitations / remaining gates:** GitHub Actions schedule is best-effort. No runtime YAML/Python execution has yet been performed in this environment; workflow dry-run is pending. OAuth secrets must be configured by the user through GitHub Settings; never share secret values in chat. Do not enable scheduled live uploads until dry-run evidence is reviewed.
+
+**Status:** IMPLEMENTED / INTEGRATED on feature branch; static readback verified; runtime test PENDING; PR PENDING. No upload/publication occurred.
