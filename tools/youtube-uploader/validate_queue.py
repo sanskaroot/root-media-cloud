@@ -29,8 +29,11 @@ for i, item in enumerate(items):
         dt = datetime.fromisoformat(item["publish_at"].replace("Z", "+00:00"))
     except ValueError:
         raise SystemExit(f"Queue item {i}: publish_at must be RFC3339/ISO-8601")
-    if dt.tzinfo is None or dt <= datetime.now(timezone.utc):
-        raise SystemExit(f"Queue item {i}: publish_at must be future and timezone-aware")
+    if dt.tzinfo is None:
+        raise SystemExit(f"Queue item {i}: publish_at must include a timezone")
+    if dt <= datetime.now(timezone.utc):
+        print(f"QUEUE_EXPIRED_SKIPPED: {rid} publish_at has passed; update or remove this queue entry")
+        continue
     if item.get("approve_public_publish") is not True:
         raise SystemExit(f"Queue item {i}: explicit approve_public_publish=true required")
     tags = item.get("tags", [])
