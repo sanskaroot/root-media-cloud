@@ -309,3 +309,14 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - GitHub connector currently lacks workflow dispatch and cannot inspect Actions secret presence. Hosted run needs manual Actions launch and the three YouTube OAuth secret names configured in repository Actions Secrets.
 
 **Status:** REGISTERED. Implementation/runtime evidence pending; not GREEN.
+
+
+### SYA v1 implementation audit addendum — 2026-12-20
+
+- Private `sanskaroot/root-media-engine` was located; its README states the repository is initialized but existing media automation source has not yet been migrated. No private RME renderer can currently be called. v1 uses the already evidenced Root Media Cloud HyperFrames/GSAP + FFmpeg/FFprobe render lane and must not mislabel it as private RME.
+- Existing Film Studio human approval gates for outline, script and stills remain mandatory before final render/upload.
+- Pollinations Classic image adapter is restricted to private test runs only; 45-second per-IP spacing, 768×768 max-area, visible provider wordmark and model-license review pending. No public monetized use.
+- `edge-tts` is an optional online Microsoft Edge TTS wrapper; it is not offline or guaranteed. Human Hindi listening review and terms check required before adoption.
+- Implemented Piper/edge-tts adapter contract and private-test image fetch adapter. No actual TTS/image generation or video render/upload has yet been run.
+
+**Status:** B1 register + adapter contracts PARTIAL; hosted contract tests PASS; end-to-end milestone BLOCKED pending topic approvals, LLM endpoint reachable from GitHub Actions, TTS/image live smoke tests, and YouTube OAuth secrets.
