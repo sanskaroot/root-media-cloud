@@ -77,7 +77,7 @@ function createOpenAICompatibleAdapter({
           method: "POST",
           headers: {
             Authorization: `Bearer ${apiKey}`,
-            "Content-Type": "application/json`,
+            "Content-Type": "application/json",
             Accept: "application/json",
           },
           body: JSON.stringify(body),
