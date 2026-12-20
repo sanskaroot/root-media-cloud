@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "tools/sya/**"
+      - "src/llm/**"
+      - "tests/llm-openai-compatible.test.js"
       - "tests/sya/**"
       - "config/sya/**"
       - "register/SYA_V1_VERTICAL_SLICE_REGISTER.md"
@@ -33,6 +35,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Setup Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.19.0"
+      - name: Run OmniRoute adapter contract tests
+        run: node --test tests/llm-openai-compatible.test.js
       - name: Verify Python runtime
         run: python3 --version
       - name: Compile SYA adapters
