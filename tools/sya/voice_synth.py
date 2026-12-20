@@ -57,7 +57,7 @@ def piper_version(executable: str) -> str:
         return "version-unreported"
 
 
-def synthesize_piper(text: str, output: Path) -> tuple[str, str]:
+def synthesize_piper(text: str, output: Path) -> tuple[str, str, str]:
     executable = shutil.which("piper")
     model_value = os.environ.get("PIPER_MODEL", "").strip()
     if not executable or not model_value:
@@ -68,7 +68,8 @@ def synthesize_piper(text: str, output: Path) -> tuple[str, str]:
     run([executable, "--model", str(model), "--output_file", str(output)], input_text=text, timeout=240)
     if not output.is_file() or output.stat().st_size < 44:
         raise RuntimeError("Piper produced no valid WAV output")
-    return "piper", piper_version(executable)
+    voice_id = os.environ.get("PIPER_VOICE_ID", "hi_IN-rohan-medium").strip()
+    return voice_id, piper_version(executable), sha256_file(model)
 
 
 def edge_tts_version() -> str:
@@ -133,7 +134,7 @@ def synthesize(text: str, output: Path, engine: str = "piper", allow_edge_fallba
 
     if engine == "piper":
         try:
-            voice, version = synthesize_piper(text, output)
+            voice, version, model_sha = synthesize_piper(text, output)
         except Exception as exc:
             output.unlink(missing_ok=True)
             if not allow_edge_fallback:
@@ -141,8 +142,10 @@ def synthesize(text: str, output: Path, engine: str = "piper", allow_edge_fallba
             fallback_reason = type(exc).__name__
             selected_engine = "edge-tts"
             voice, version = synthesize_edge_tts(text, output)
+            model_sha = None
     else:
         voice, version = synthesize_edge_tts(text, output)
+        model_sha = None
 
     metrics = probe_audio(output)
     receipt = {
@@ -151,6 +154,7 @@ def synthesize(text: str, output: Path, engine: str = "piper", allow_edge_fallba
         "engine": selected_engine,
         "engine_version": version,
         "voice": voice,
+        "model_sha256": model_sha,
         "language": "hi-IN",
         "output": output.name,
         "sha256": sha256_file(output),
