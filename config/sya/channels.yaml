@@ -1,0 +1,6 @@
+version: 1
+# Empty by design: SYA must refuse uploads until a channel ID is explicitly allowlisted.
+approved_channels: []
+default_language: hi
+default_category_id: "27"
+require_channel_allowlist: true
