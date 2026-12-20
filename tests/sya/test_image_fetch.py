@@ -15,7 +15,7 @@ class ImageFetchContractTests(unittest.TestCase):
 
     def test_rate_limit_floor(self):
         with self.assertRaises(ValueError):
-            image_fetch.generate(Path("unused.json"), Path("unused"), interval_seconds=44)
+            image_fetch.generate(Path("unused.json"), Path("unused"), private_test_only=True, interval_seconds=44)
 
     def test_manifest_count_guard_before_network(self):
         import tempfile
@@ -23,7 +23,7 @@ class ImageFetchContractTests(unittest.TestCase):
             manifest = Path(directory) / "empty.json"
             manifest.write_text("[]", encoding="utf-8")
             with self.assertRaises(ValueError):
-                image_fetch.generate(manifest, Path(directory) / "out")
+                image_fetch.generate(manifest, Path(directory) / "out", private_test_only=True)
 
 
 if __name__ == "__main__":
