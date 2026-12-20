@@ -23,7 +23,7 @@ rendering:
 visuals:
   mode: ai_images_plus_2d_motion
   provider: pollinations_classic_candidate
-  provider_enabled: false
+  provider_enabled: true
   private_test_only_until_rights_review: true
   rights_review_status: pending
   width: 768
