@@ -320,3 +320,13 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - Implemented Piper/edge-tts adapter contract and private-test image fetch adapter. No actual TTS/image generation or video render/upload has yet been run.
 
 **Status:** B1 register + adapter contracts PARTIAL; hosted contract tests PASS; end-to-end milestone BLOCKED pending topic approvals, LLM endpoint reachable from GitHub Actions, TTS/image live smoke tests, and YouTube OAuth secrets.
+
+
+### SYA v1 adapter implementation evidence — 2026-12-20
+
+- IMPLEMENTED: Piper + optional edge-tts voice synthesis adapter; private-test-only AI image fetch adapter; OmniRoute OpenAI-compatible structured JSON adapter; CPU-only/2D production config; contract-test workflow.
+- TEST EVIDENCE: Actions run **50654094345 SUCCESS** — 6/6 Node OmniRoute adapter tests, 8/8 Python voice/image adapter tests, Python compile checks and policy assertions all PASS.
+- Tests used mocks for the OmniRoute API and did not generate live voice/images, render a video or upload to YouTube.
+- BLOCKERS: private RME repo is initialized but README says automation source has not been migrated; local OmniRoute 127.0.0.1 cannot be reached from GitHub-hosted runner; AI image commercial rights and watermark unresolved; YouTube OAuth secret presence unknown; topic and existing human approval gates still needed.
+
+**Status:** SYA adapter foundation IMPLEMENTED + TESTED; end-to-end vertical slice PARTIAL/BLOCKED, not GREEN.
