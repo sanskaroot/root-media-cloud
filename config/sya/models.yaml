@@ -1,0 +1,19 @@
+version: 1
+provider: omniroute
+api_style: openai_compatible
+base_url_env: OMNIROUTE_BASE_URL
+api_key_env: OMNIROUTE_API_KEY
+# Supply concrete model IDs only after checking the user's active OmniRoute routes.
+tasks:
+  research:
+    model_env: SYA_RESEARCH_MODEL
+  script:
+    model_env: SYA_SCRIPT_MODEL
+  seo:
+    model_env: SYA_SEO_MODEL
+timeouts:
+  connect_seconds: 15
+  read_seconds: 90
+retries:
+  max_attempts: 3
+  backoff_seconds: [2, 5, 12]
