@@ -1,9 +1,9 @@
-version: 1
-profile: cloud_cpu_720p
+version: 2
+profile: cloud_cpu_720p_vertical_slice
 video:
   width: 1280
   height: 720
-  fps: 30
+  fps: 24
   video_codec: libx264
   pixel_format: yuv420p
   crf: 18
@@ -12,16 +12,43 @@ video:
   workers: 1
 rendering:
   engine: root_media_engine
+  rme_interface_status: unverified_private_repository_boundary
   authoring: hyperframes
+  hyperframes_version: 0.10.18
+  motion_runtime: gsap
+  gsap_version: 3.14.2
   finishing: ffmpeg
   blender_enabled: false
+  heavy_3d_enabled: false
+visuals:
+  mode: ai_images_plus_2d_motion
+  provider: pollinations_classic_candidate
+  provider_enabled: false
+  private_test_only_until_rights_review: true
+  rights_review_status: pending
+  width: 768
+  height: 432
+  minimum_scene_images: 3
+  minimum_seconds_between_requests: 45
+  fallback: original_registered_svg
+  motion:
+    camera: zoom_pan_parallax
+    transitions: true
+    captions: true
+    kinetic_typography: true
 voice:
-  engine: piper
+  primary_engine: piper
   language: hi_IN
   voice: hi_IN-rohan-medium
   sample_rate: 22050
-  # Voice/model licensing and distribution terms must be checked for each use case.
+  fallback_engine: edge-tts
+  fallback_enabled: true
+  edge_tts_voice: hi-IN-MadhurNeural
+  selection_status: candidate_requires_human_listening_review
+  # Piper model voice terms and edge-tts service terms must be reviewed before public commercial use.
 qc:
+  duration_min_seconds: 30
+  duration_max_seconds: 60
   duration_tolerance_percent: 15
   require_video_stream: true
   require_audio_stream: true
@@ -29,4 +56,6 @@ qc:
   require_resolution_match: true
   require_av_sync_check: true
   require_black_frame_scan: true
+  require_freeze_frame_scan: true
+  require_audio_peak_check: true
 artifact_retention_days: 3
