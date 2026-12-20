@@ -1,0 +1,137 @@
+name: SYA Lean — QC + Private YouTube Upload
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Exact GitHub Release tag containing the finished MP4
+        required: true
+        type: string
+      asset_name:
+        description: Exact MP4 asset filename
+        required: true
+        type: string
+      request_id:
+        description: Unique idempotency key (8–64 letters/digits/hyphens)
+        required: true
+        type: string
+      title:
+        description: YouTube title (max 100 characters)
+        required: true
+        type: string
+      description:
+        description: YouTube description
+        required: false
+        type: string
+      tags:
+        description: Comma-separated tags
+        required: false
+        type: string
+      made_for_kids:
+        description: Is this video made for kids?
+        required: true
+        default: false
+        type: boolean
+      dry_run:
+        description: Validate only; do not call YouTube API
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sya-lean-upload-${{ inputs.request_id }}
+  cancel-in-progress: false
+
+jobs:
+  qc-and-private-upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python and FFmpeg
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -n 1
+
+      - name: Validate and download exact Release MP4
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          ASSET_NAME: ${{ inputs.asset_name }}
+          REQUEST_ID: ${{ inputs.request_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$REQUEST_ID" =~ ^[A-Za-z0-9-]{8,64}$ ]]
+          [[ "$ASSET_NAME" == *.mp4 && "$ASSET_NAME" != */* && "$ASSET_NAME" != *..* ]]
+          gh release view "$RELEASE_TAG" --repo "$GH_REPO" --json tagName,assets > "$RUNNER_TEMP/release.json"
+          python - <<'PY'
+          import json, os, sys
+          d=json.load(open(os.environ["RUNNER_TEMP"]+"/release.json",encoding="utf-8"))
+          names=[a["name"] for a in d.get("assets",[])]
+          if d.get("tagName") != os.environ["RELEASE_TAG"] or names.count(os.environ["ASSET_NAME"]) != 1:
+              sys.exit("Exact release tag/MP4 asset not found")
+          PY
+          mkdir -p "$RUNNER_TEMP/sya"
+          gh release download "$RELEASE_TAG" --repo "$GH_REPO" --pattern "$ASSET_NAME" --dir "$RUNNER_TEMP/sya"
+          test -s "$RUNNER_TEMP/sya/$ASSET_NAME"
+
+      - name: FFprobe technical QC
+        env:
+          VIDEO: ${{ runner.temp }}/sya/${{ inputs.asset_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,width,height,avg_frame_rate,sample_rate,channels,start_time,duration -of json "$VIDEO" > "$RUNNER_TEMP/sya/probe.json"
+          python - "$RUNNER_TEMP/sya/probe.json" <<'PY'
+          import json,sys
+          d=json.load(open(sys.argv[1]))
+          streams=d.get("streams",[])
+          v=next((x for x in streams if x.get("codec_type")=="video"),None)
+          a=next((x for x in streams if x.get("codec_type")=="audio"),None)
+          duration=float(d.get("format",{}).get("duration",0) or 0)
+          if not v or not a or duration<=0: raise SystemExit("QC FAIL: valid video and audio streams plus duration are required")
+          if int(v.get("width",0))<320 or int(v.get("height",0))<240: raise SystemExit("QC FAIL: resolution too small")
+          if int(d.get("format",{}).get("size",0))<1_000_000: raise SystemExit("QC FAIL: MP4 unexpectedly small")
+          print(json.dumps({"qc":"PASS","duration_sec":duration,"resolution":f'{v["width"]}x{v["height"]}',"video_codec":v.get("codec_name"),"audio_codec":a.get("codec_name")}))
+          PY
+
+      - name: Compile-check existing resumable uploader
+        run: python -m py_compile tools/youtube-uploader/upload.py
+
+      - name: Install uploader dependencies
+        run: python -m pip install --disable-pip-version-check -r tools/youtube-uploader/requirements.txt
+
+      - name: Upload privately using existing idempotent uploader
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          VIDEO_FILE: ${{ runner.temp }}/sya/${{ inputs.asset_name }}
+          REQUEST_ID: ${{ inputs.request_id }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          ASSET_NAME: ${{ inputs.asset_name }}
+          VIDEO_TITLE: ${{ inputs.title }}
+          VIDEO_DESCRIPTION: ${{ inputs.description }}
+          VIDEO_TAGS: ${{ inputs.tags }}
+          CATEGORY_ID: "27"
+          MADE_FOR_KIDS: ${{ inputs.made_for_kids }}
+          PRIVACY_STATUS: "private"
+          PUBLISH_AT: ""
+          PUBLIC_CONFIRMATION: ""
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: python tools/youtube-uploader/upload.py
