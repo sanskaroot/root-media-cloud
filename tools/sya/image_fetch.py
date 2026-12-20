@@ -62,7 +62,9 @@ def fetch_image(prompt: str, destination: Path, *, timeout: int = 120, opener=ur
     }
 
 
-def generate(manifest_path: Path, output_dir: Path, *, interval_seconds: int = MIN_INTERVAL_SECONDS) -> dict:
+def generate(manifest_path: Path, output_dir: Path, *, private_test_only: bool = False, interval_seconds: int = MIN_INTERVAL_SECONDS) -> dict:
+    if not private_test_only:
+        raise ValueError("AI image generation is restricted to private test runs until rights review passes")
     if interval_seconds < MIN_INTERVAL_SECONDS:
         raise ValueError("Pollinations Classic requests must be spaced at least 45 seconds apart")
     source = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -90,9 +92,10 @@ def main() -> int:
     parser.add_argument("--manifest", required=True)
     parser.add_argument("--output-dir", required=True)
     parser.add_argument("--receipt", required=True)
+    parser.add_argument("--private-test-only", action="store_true", required=True)
     args = parser.parse_args()
     try:
-        receipt = generate(Path(args.manifest), Path(args.output_dir))
+        receipt = generate(Path(args.manifest), Path(args.output_dir), private_test_only=args.private_test_only)
         Path(args.receipt).write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(json.dumps({"result": receipt["result"], "asset_count": len(receipt["assets"]), "usage_scope": receipt["usage_scope"]}))
         return 0
