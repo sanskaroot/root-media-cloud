@@ -1,0 +1,78 @@
+# SYA v1 Vertical Slice — Register First
+
+**Date:** 2026-12-20  
+**Repository of record:** `sanskaroot/root-media-cloud`  
+**Scope:** Topic → research/script → Hindi voice → original visuals → 2D motion render → QC → YouTube Private Upload  
+**Status at registration:** REGISTERED; implementation and runtime verification pending.
+
+## 1. Locked v1 decisions
+
+1. **CPU-only visuals:** AI-generated still images where a compliant, free and reachable image provider is verified; animate them with 2D camera motion, parallax, kinetic typography, captions and transitions. HyperFrames + GSAP is the default authoring/motion lane; FFmpeg is the finishing, mux and QC lane.
+2. **No heavy 3D in v1:** Blender/full 3D scene rendering is disabled. No GPU assumption. A future 3D lane requires a separate resource benchmark and approval.
+3. **Voice:** Piper Hindi is the first candidate; optional `edge-tts` Hindi neural voices are a second candidate. Neither is considered production-selected until an actual hosted audio sample passes technical QC, human Hindi listening review and a current terms/licensing check. Piper's existing candidate metadata is not proof of a working TTS adapter. Edge TTS is a network-backed service wrapper, not a guaranteed hosted API/SLA; keep it optional and fail closed if unavailable.
+4. **First end-to-end milestone:** one topic creates one original 30–60 second Hindi video, runs technical QC, and uploads to YouTube with `private` visibility. No public/unlisted publishing.
+5. **Free-first:** GitHub-hosted CPU runner, one worker, short bounded runtime, artifact retention, no paid APIs, no billing changes, no new credentials without approval.
+6. **Existing systems only:** reuse existing Film/Research/Script contracts, storyboard schema/engine, asset/character/background registries, HyperFrames/GSAP benchmark compositions, FFmpeg effects/QC, voice QC/receipt helpers and the existing resumable YouTube uploader/idempotency ledger. No duplicate renderer/uploader.
+7. **RME boundary:** do not edit the separate private Root Media Engine repository or workers. The current connected GitHub inspection is limited to public `root-media-cloud`; private RME source-level invocation cannot be claimed verified from this audit. The first implementation must use a narrow RME adapter boundary and mark it BLOCKED until private RME interface evidence is available. A cloud-side HyperFrames benchmark is reusable, but is not itself proof of private RME integration.
+
+## 2. Existing reuse audit (main branch read-only)
+
+| Capability | Existing evidence | Reuse decision |
+|---|---|---|
+| Research and script | `src/research/**`, Film Studio Batch 2 contracts and `.github/workflows/film-studio-research-adapters.yml` | Reuse contracts/providers; extend only missing topic-to-script orchestration |
+| Story/scene plan | `production-library/storyboard-engine/**`, `films/*/film.json`, Film schema/state machine | Reuse; do not introduce another canonical film manifest |
+| Visual asset rights | Asset Library Batch 8 and Character/Background Batch 9 registries | Reuse provenance/license checks |
+| HyperFrames motion | `motion-graphics/hyperframes-benchmark-v2/**`, `motion-graphics/hyperframes-pilot/**`, workflows `hyperframes-motion-graphics-benchmark-v2.yml` and `hyperframes-motion-graphics-pilot.yml` | Reuse pinned HyperFrames 0.10.18, GSAP 3.14.2, one worker, 1280x720 24fps CPU benchmark profile |
+| Visual scene treatment | `motion-film/build.py`, `motion-film/DESIGN.md`, GSAP components and existing vector scene pipelines | Reuse 2D motion patterns; this existing Shaurya lane is narration/transcript-driven, not a generic AI-image generator |
+| FFmpeg finishing | `FFMPEG_BUILTIN_EFFECTS_BENCHMARK.md`, `synthetic-60s-render.yml`, `scene-render.yml` | Reuse FFmpeg/FFprobe, zoompan/xfade/drawtext/overlay, Hindi font diagnostics and strict QC |
+| Voice | `src/voice/engine-registry.js`, `audio-qc.js`, alignment/line receipts and Batch 3 tests | Reuse contracts/QC. Piper remains candidate metadata; no complete generic Piper adapter is evidenced. Add optional edge-tts only behind an adapter and test gate |
+| YouTube upload | `tools/youtube-uploader/upload.py`, `youtube-release-uploader.yml`, `sya-lean-private-upload.yml` | Reuse resumable uploader, private-only call policy and idempotency ledger |
+
+## 3. Explicit gaps / blockers
+
+- No verified generic AI-image generation adapter was found in the public repository. Do not silently claim AI images are already implemented. Provider selection requires a no-cost, reachable endpoint, permitted usage/rights, timeout/size limits and a live smoke test.
+- No verified generic Piper or edge-tts production adapter was found. Existing registry/QC helpers are reusable; actual TTS synthesis and listening evidence remain to be built.
+- Private RME source and its callable contract were not accessible in this read-only audit. No private RME changes are authorized. Do not label a cloud-side HyperFrames render as an RME render.
+- GitHub Actions workflow dispatch is not exposed by the currently connected GitHub tool. Hosted end-to-end run requires manual Actions launch unless a supported dispatch capability becomes available.
+- YouTube OAuth secret presence cannot be inspected by the available public GitHub read API. Require the names `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN` in Actions Secrets; never request or print values.
+
+## 4. Ordered execution plan
+
+### Batch 1 — register and reconcile
+- Record this vertical-slice scope and the exact reuse map in `REGISTER.md`.
+- Confirm all implementation files against current main before edits.
+- No RME private repo writes.
+
+### Batch 2 — voice and visual adapters
+- Implement provider-neutral interfaces with strict timeouts, bounded retries and deterministic output paths.
+- Piper and edge-tts are selectable candidates; keep engine metadata, voice/model/version, terms review, audio duration, SHA-256 and QC receipt.
+- Add AI-image adapter only after a free provider passes availability/terms smoke test. If blocked, use original registered vector/SVG scene assets as a clearly labeled fallback, not a claim of AI-generated images.
+- Validate every visual asset against existing Asset Library provenance/rights rules.
+
+### Batch 3 — vertical-slice orchestrator
+- Input: topic, Hindi language, target duration 30–60 seconds, channel allowlist ID and unique request ID.
+- Reuse research/script/film/storyboard contracts; produce one canonical `film.json`.
+- Generate per-line voice; derive scene timing from measured audio duration.
+- Build 2D HyperFrames scene composition with images/vector layers, captions, transitions and camera motion.
+- FFmpeg final encode/mux and strict FFprobe/audio/video/black/freeze/A-V sync QC.
+- Fail closed on missing image provider, voice, RME contract, emergency stop, invalid rights, QC failure or missing YouTube credentials.
+
+### Batch 4 — private upload and recovery
+- Reuse existing uploader and GitHub ledger; upload only QC-passing output as `private`.
+- Verify YouTube processing and returned video ID; reconcile retry against ledger.
+- Save only compact logs/reports and a short-retention render artifact. Never commit MP4s or model weights.
+- No public publish, scheduling or unattended cron in v1.
+
+## 5. Acceptance evidence
+
+The first end-to-end milestone is GREEN only when all are true:
+- Actual topic research and Hindi script are generated from the run input.
+- Actual Hindi audio is generated by a reviewed TTS candidate and passes WAV/audio QC plus human listening review.
+- Visual assets are generated or sourced with recorded provenance and rights; scene motion is visible and not merely a still slideshow.
+- Actual 30–60s MP4 is rendered on a CPU GitHub runner; FFprobe, A/V sync, black/freeze, audio peak and SHA checks pass.
+- If private RME is required, the run uses its verified interface; otherwise report the RME gate as BLOCKED and do not mislabel the render.
+- Actual YouTube upload returns a video ID with `privacyStatus=private`; processing status succeeds; ledger prevents duplicate retry.
+- Actions run URL, artifact ID/retention, output SHA-256, uploader ledger evidence, commit SHA and blockers are recorded.
+- User can inspect the final artifact/output before any later public-publishing proposal.
+
+**Current status:** REGISTERED / NOT IMPLEMENTED / NOT RUN. This document records scope and reuse, not a runtime result.
