@@ -1,0 +1,13 @@
+version: 1
+mode: manual_first
+dry_run_default: true
+upload_visibility: private
+allow_public_publish: false
+require_explicit_public_approval: true
+daily_upload_limit: 2
+weekly_upload_limit: 7
+processing_must_succeed: true
+qc_must_pass: true
+require_idempotency_ledger: true
+emergency_stop_variable: SYA_EMERGENCY_STOP
+# Public publishing remains disabled in code as well as configuration.
