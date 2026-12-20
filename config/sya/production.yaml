@@ -1,0 +1,32 @@
+version: 1
+profile: cloud_cpu_720p
+video:
+  width: 1280
+  height: 720
+  fps: 30
+  video_codec: libx264
+  pixel_format: yuv420p
+  crf: 18
+  audio_codec: aac
+  audio_bitrate: 192k
+  workers: 1
+rendering:
+  engine: root_media_engine
+  authoring: hyperframes
+  finishing: ffmpeg
+  blender_enabled: false
+voice:
+  engine: piper
+  language: hi_IN
+  voice: hi_IN-rohan-medium
+  sample_rate: 22050
+  # Voice/model licensing and distribution terms must be checked for each use case.
+qc:
+  duration_tolerance_percent: 15
+  require_video_stream: true
+  require_audio_stream: true
+  require_nonzero_file: true
+  require_resolution_match: true
+  require_av_sync_check: true
+  require_black_frame_scan: true
+artifact_retention_days: 3
