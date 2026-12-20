@@ -76,3 +76,13 @@ The first end-to-end milestone is GREEN only when all are true:
 - User can inspect the final artifact/output before any later public-publishing proposal.
 
 **Current status:** REGISTERED / NOT IMPLEMENTED / NOT RUN. This document records scope and reuse, not a runtime result.
+
+
+## 6. Audit addendum — private RME and provider constraints (2026-12-20)
+
+- The connected private repository `sanskaroot/root-media-engine` was located and its README read. It states that the repository is initialized and existing media automation source has **not** yet been migrated. Therefore there is currently no private RME renderer implementation to call from SYA. The usable render implementations evidenced today are in `root-media-cloud`: HyperFrames/GSAP benchmark and motion-film workflows plus FFmpeg/FFprobe pipelines. v1 must call this existing cloud render lane through a narrow adapter and must not label it a private RME execution.
+- Pollinations Classic image documentation describes a no-key/no-payment image route at 768×768 max-area, one image per 45 seconds per IP, served by Sana. Current provider terms say model licences vary and must be checked before commercial use; the classic route also includes a visible Pollinations wordmark. Therefore the adapter is private-test-only, rights status pending, and is not approved for public monetized videos. Public use remains blocked until the exact model/output rights and watermark treatment are resolved.
+- `edge-tts` PyPI documentation confirms a Python/CLI wrapper for Microsoft's online Edge text-to-speech service and Hindi neural voices can be discovered through its voice list. It is an online service wrapper, not an offline TTS engine or a guaranteed SLA. Keep it optional; do not send confidential narration to it; require a hosted audio smoke test and human Hindi review before selection.
+- Existing Film Studio's human approval gates remain in force: outline, script and stills/visual selection must be approved before final rendering/upload. The vertical slice is automated between those approval gates; no bypass is authorized.
+
+**Revised RME status:** private RME implementation unavailable/not migrated; reuse the existing Root Media Cloud HyperFrames/FFmpeg render lane for v1, and register a separate RME migration/integration batch only if the user later approves it.
