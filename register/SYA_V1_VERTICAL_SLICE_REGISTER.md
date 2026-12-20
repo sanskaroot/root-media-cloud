@@ -86,3 +86,32 @@ The first end-to-end milestone is GREEN only when all are true:
 - Existing Film Studio's human approval gates remain in force: outline, script and stills/visual selection must be approved before final rendering/upload. The vertical slice is automated between those approval gates; no bypass is authorized.
 
 **Revised RME status:** private RME implementation unavailable/not migrated; reuse the existing Root Media Cloud HyperFrames/FFmpeg render lane for v1, and register a separate RME migration/integration batch only if the user later approves it.
+
+
+## 7. Implementation snapshot — adapter foundation (2026-12-20)
+
+### IMPLEMENTED
+- Updated `config/sya/production.yaml` to lock CPU-only 1280×720/24fps, one worker, HyperFrames 0.10.18 + GSAP 3.14.2 + FFmpeg, Blender/heavy 3D disabled, Piper primary, edge-tts optional, and AI image provider private-test-only with rights pending.
+- Added `tools/sya/voice_synth.py`: Piper synthesis, opt-in edge-tts fallback, canonical 22050 Hz mono PCM WAV, FFprobe checks, audio SHA-256, Piper model SHA-256 and receipt. It does not claim a real TTS run.
+- Added `tools/sya/image_fetch.py`: rate-limited Pollinations Classic fetch, prompt/response bounds, MIME/signature checks, SHA-256 and provenance receipt. It hard-requires private-test-only mode and marks model rights pending. It does not claim a real image generation run.
+- Added `src/llm/openai-compatible.js`: OmniRoute-compatible structured JSON adapter, environment-only key/model config, HTTPS enforcement in GitHub Actions, timeout and fail-closed response parsing.
+- Added `.github/workflows/sya-v1-contracts.yml` and contract tests.
+
+### TEST EVIDENCE
+- GitHub Actions run **50654094345**: SUCCESS — https://github.com/sanskaroot/root-media-cloud/actions/runs/50654094345
+- Node 22.19: 6/6 OmniRoute adapter contract tests PASS.
+- Python 3.12.3: 8/8 SYA voice/image adapter contract tests PASS.
+- Python bytecode compile PASS for both adapters.
+- Policy assertions PASS for CPU/2D/voice/private-image constraints.
+- This run used mocked provider responses for the OmniRoute contract; it did not call a live OmniRoute server, TTS service, image service, renderer or YouTube API.
+
+### NOT YET VERIFIED / BLOCKERS
+- No actual TTS audio generated or human-reviewed.
+- No actual AI image generated; Pollinations route has a visible wordmark and commercial model rights remain pending. Private test only.
+- No actual 30–60 second video render or upload.
+- Private `root-media-engine` repository README says media automation source has not yet been migrated. Use Root Media Cloud's existing HyperFrames/FFmpeg lane for the first test; do not claim private RME invocation.
+- Local OmniRoute `127.0.0.1:20128` is unreachable from GitHub-hosted runners. The adapter needs an already-approved reachable HTTPS endpoint and configured Actions secret; do not create a tunnel or paid deployment without authorization.
+- YouTube OAuth secret presence is not readable through the connected GitHub API; required names remain `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN`.
+- Outline, script and stills approvals remain required before final render/upload.
+
+**Status:** Adapter foundation IMPLEMENTED and contract-tested; full vertical slice remains PARTIAL/BLOCKED, not GREEN.
