@@ -279,3 +279,18 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - Sequence: REGISTER → IMPLEMENT → VERIFY → COMMIT → REPORT.
 
 **Initial status:** REGISTERED. No SYA implementation changes made yet. Next action is B1 audit and a scoped SYA blueprint/config commit. External blockers to be identified without requesting or exposing secret values.
+
+
+## SYA Lean v1 pivot — 2026-12-20
+
+**User decision:** Prioritize the fastest working end-to-end path. Defer Supabase, Cloudflare Tunnel, OmniRoute dependency, multi-agent decomposition and scheduled autonomy. Build inside this repository only.
+
+**Lean v1 scope:** GitHub Actions manual trigger → exact existing GitHub Release MP4 → FFprobe technical QC → existing `tools/youtube-uploader/upload.py` → YouTube PRIVATE upload → existing GitHub idempotency ledger. Reuse existing media render workflows and RME outputs; do not rebuild the renderer in this upload slice.
+
+**Implemented:** Added `.github/workflows/sya-lean-private-upload.yml` (commit `01c50e6694629aeade061504f1e2df93cfc21f8b`). The workflow has no public/unlisted choice and hardcodes `PRIVACY_STATUS=private`, `PUBLISH_AT=`, and blank public confirmation. It defaults to dry-run, checks the exact release tag/asset, validates MP4 streams with FFprobe, and calls the existing resumable/idempotent uploader.
+
+**Deferred:** Supabase, OmniRoute as a required dependency, Cloudflare Tunnel, autonomous topic generation, multi-agent framework, cron scheduling and public publishing. Revisit only after a successful private upload and explicit user direction.
+
+**External prerequisites:** The exact MP4 release tag/filename, a unique request ID, title/metadata, and configured GitHub Actions secrets `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN` are required for a real upload. Do not expose secret values. The connected GitHub tool can commit/read files but does not provide workflow_dispatch; user must launch via GitHub Actions UI unless a supported dispatch capability becomes available.
+
+**Current evidence:** Workflow file committed; runtime execution not yet triggered. Therefore status is IMPLEMENTED / NOT YET VERIFIED, not GREEN. No YouTube upload has been performed by this change.
