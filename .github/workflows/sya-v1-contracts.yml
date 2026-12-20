@@ -1,0 +1,61 @@
+name: SYA v1 — Adapter Contract Tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/sya/**"
+      - "tests/sya/**"
+      - "config/sya/**"
+      - "register/SYA_V1_VERTICAL_SLICE_REGISTER.md"
+      - "REGISTER.md"
+      - ".github/workflows/sya-v1-contracts.yml"
+  pull_request:
+    paths:
+      - "tools/sya/**"
+      - "tests/sya/**"
+      - "config/sya/**"
+      - "register/SYA_V1_VERTICAL_SLICE_REGISTER.md"
+      - "REGISTER.md"
+      - ".github/workflows/sya-v1-contracts.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sya-v1-contracts-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  adapter-contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify Python runtime
+        run: python3 --version
+      - name: Compile SYA adapters
+        run: python3 -m py_compile tools/sya/voice_synth.py tools/sya/image_fetch.py
+      - name: Run SYA adapter contract tests
+        run: python3 -m unittest discover -s tests/sya -v
+      - name: Verify v1 policy defaults
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("config/sya/production.yaml").read_text()
+          required = [
+              "blender_enabled: false",
+              "heavy_3d_enabled: false",
+              "authoring: hyperframes",
+              "finishing: ffmpeg",
+              "primary_engine: piper",
+              "fallback_engine: edge-tts",
+              "provider_enabled: true",
+              "private_test_only_until_rights_review: true",
+          ]
+          missing=[x for x in required if x not in p]
+          if missing:
+              raise SystemExit("Missing locked v1 policy: "+", ".join(missing))
+          print("SYA v1 CPU/2D/voice/private-image policy PASS")
+          PY
