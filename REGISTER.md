@@ -294,3 +294,18 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 **External prerequisites:** The exact MP4 release tag/filename, a unique request ID, title/metadata, and configured GitHub Actions secrets `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN` are required for a real upload. Do not expose secret values. The connected GitHub tool can commit/read files but does not provide workflow_dispatch; user must launch via GitHub Actions UI unless a supported dispatch capability becomes available.
 
 **Current evidence:** Workflow file committed; runtime execution not yet triggered. Therefore status is IMPLEMENTED / NOT YET VERIFIED, not GREEN. No YouTube upload has been performed by this change.
+
+
+## SYA v1 Topic-to-Private-Upload vertical slice — 2026-12-20
+
+**REGISTER FIRST:** `register/SYA_V1_VERTICAL_SLICE_REGISTER.md` committed before implementation.
+
+- Locked v1 to CPU-only AI stills (only after a free provider is verified) + HyperFrames/GSAP 2D motion + FFmpeg; heavy 3D/Blender disabled.
+- Piper Hindi and optional edge-tts are candidate voice engines only; actual adapters, hosted samples, audio QC and human Hindi listening review are required before selection.
+- First milestone: one topic → researched Hindi script → voice → visuals → 30–60 second MP4 → technical QC → YouTube Private Upload.
+- Reuse Film/Research/Script, Storyboard, Asset/Character/Background registries, HyperFrames/GSAP benchmarks, FFmpeg QC, voice QC/receipts and existing resumable uploader/idempotency ledger.
+- Public repository audit did not find a generic AI-image adapter or complete generic Piper/edge-tts TTS adapter. Private RME source/interface is not accessible in this audit; do not claim cloud HyperFrames render is private RME integration.
+- No private RME edits, paid services, billing changes, new credentials, public publishing or unattended schedule.
+- GitHub connector currently lacks workflow dispatch and cannot inspect Actions secret presence. Hosted run needs manual Actions launch and the three YouTube OAuth secret names configured in repository Actions Secrets.
+
+**Status:** REGISTERED. Implementation/runtime evidence pending; not GREEN.
