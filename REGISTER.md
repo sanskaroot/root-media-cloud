@@ -240,3 +240,42 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - **SECURITY & EXECUTION-BOUNDARY EVIDENCE:** render ran on GitHub-hosted Ubuntu; FFmpeg performed final MP4 encode; no local rendering, paid API, new secret, external media download, or public upload.
 - **Claude execution note:** The paired Claude Code CLI could not be reliably established in the cloned repository root during this quick test. The root-video skill was committed, and the manifest/scene/workflow were implemented through the GitHub repository integration. Do not misattribute these implementation commits to Claude Code.
 - **Status:** 10-second GitHub FFmpeg test GREEN; artifact available for 3 days. Claude-in-repo execution remains a separate follow-up if the user wants the method validated end-to-end through Claude itself.
+
+
+## Sanskaroot YouTube Agent (SYA) — serverless integration registration — 2026-12-20
+
+**User direction:** Build SYA inside the existing `sanskaroot/root-media-cloud` repository. Do not create a separate repository.
+
+**Register-first scope lock**
+- Repository of record: `sanskaroot/root-media-cloud`; default branch `main`.
+- Integrate SYA as a separately scoped subsystem under `sya/`, `agents/`, `integrations/`, `config/sya/` (or another non-conflicting scoped path confirmed by audit), and `.github/workflows/sya-*.yml`.
+- Preserve existing Root Media Engine scripts, production manifests, accepted benchmarks, workflows, release assets, and current YouTube uploader. Do not overwrite or duplicate existing capabilities.
+- Reuse the existing YouTube Release Uploader and its private-by-default, dry-run-first, idempotency-ledger design where suitable; audit its limitations before extending it.
+- RME remains the rendering authority. SYA may call existing RME/HyperFrames/FFmpeg/Piper interfaces through adapters; no edits to the separate private RME repository and no destructive changes to current RME scripts.
+- Free-first only. No paid APIs, deployments, subscriptions, new billing, or credential creation without explicit approval. Never put secrets in Git, workflow inputs, artifacts, or logs.
+- Initial publishing boundary: dry-run and private-only tests. Public publishing, scheduled public release, and any relaxation of visibility gates require a separate explicit user authorization. No automatic public publishing in initial implementation.
+- Supabase is a proposed optional persistence adapter, not a prerequisite until availability, free-tier constraints, and required secrets are confirmed. Prefer GitHub-native durable records/artifacts for an initial runnable slice where this avoids blocking setup; never claim Supabase integration before a real connection test.
+- GitHub Actions are ephemeral and quota-limited. Add bounded runtime, concurrency, retries, retention, and cost/quota checks. Do not promise uninterrupted 100% free operation.
+
+**Existing repository evidence before implementation**
+- Repository exists, is public, default branch `main`; connected GitHub permissions include admin/push.
+- Existing YouTube workflow: `.github/workflows/youtube-release-uploader.yml` (blob SHA `9ad72db15070c2560adb728970dc0a5b6da36d48`). It is manual-only, dry-run defaults true, private is the default, and public upload requires exact confirmation `APPROVE_PUBLIC_PUBLISH`.
+- Existing uploader: `tools/youtube-uploader/upload.py` (blob SHA `7b9e5272be3d0a925678b65a90fff7d1d1a6d2ce`), with resumable upload and GitHub-committed idempotency ledger.
+- Existing uploader documentation: `docs/youtube-release-uploader-v1.md` (blob SHA `65dd685558c44a55d710442de063cfc3c7b8f2a0`). It records no OAuth secrets configured and no live upload/publication performed at the time of registration.
+- Existing RME production architecture and policy are recorded in `register/ROOT_MEDIA_ENGINE_PRODUCTION_BLUEPRINT.md`; default backbone is HyperFrames + GSAP + FFmpeg/FFprobe, with Blender optional and shot-specific.
+- Repository root does not contain `README.md` or `package.json` at the checked default-branch tree; do not assume those files exist.
+
+**Implementation batches and GREEN criteria**
+1. **B1 — Repository/RME audit + SYA contract/config:** map existing uploader, production interfaces, workflow conventions, branch protection and free-tier assumptions; add SYA blueprint/config/register. GREEN only with readback and no RME script changes.
+2. **B2 — State/orchestration + manual dry-run:** implement job state, locking/idempotency, OmniRoute adapter contract and manual workflow. GREEN only when a GitHub Actions dry-run creates a durable job record and honors emergency stop; live Supabase connection is a separately evidenced sub-gate if configured.
+3. **B3 — Research/script/voice/SEO:** implement provider-neutral agents; use configured OmniRoute and existing Piper path; save validated outputs. GREEN only with actual generated JSON/audio and tests, not mocks alone.
+4. **B4 — RME integration + QC:** invoke existing renderer through a narrow adapter; validate MP4/audio/duration/resolution/sync/black frames with FFprobe. GREEN only with a real rendered artifact and QC report.
+5. **B5 — YouTube private upload:** reuse or extend existing uploader only after audit; preserve private default and duplicate protection. GREEN only with an authorized real private test upload, processing verification, and ledger reconciliation. Public flip remains separately disabled.
+6. **B6 — Scheduler/recovery/cleanup:** add schedule only after manual pipeline is stable; test interrupted-run resume and no duplicate upload; cleanup only SYA-owned temporary assets. GREEN only with real workflow-run evidence.
+
+**Required reporting**
+- Every batch: IMPLEMENTED / INTEGRATED / REUSED; TEST EVIDENCE; SECURITY & EXECUTION-BOUNDARY EVIDENCE; commit SHA; blockers.
+- Status GREEN/PARTIAL/BLOCKED only when backed by runtime evidence. Documentation or mocks alone are not GREEN.
+- Sequence: REGISTER → IMPLEMENT → VERIFY → COMMIT → REPORT.
+
+**Initial status:** REGISTERED. No SYA implementation changes made yet. Next action is B1 audit and a scoped SYA blueprint/config commit. External blockers to be identified without requesting or exposing secret values.
