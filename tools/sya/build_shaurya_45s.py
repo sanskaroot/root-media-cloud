@@ -211,21 +211,35 @@ def main():
          "-shortest","-movflags","+faststart",str(final)])
     p=probe(final); v=next(x for x in p["streams"] if x["codec_type"]=="video")
     a=next(x for x in p["streams"] if x["codec_type"]=="audio")
+    frame_dir=out/"qc-frames"; frame_dir.mkdir(exist_ok=True)
+    samples=[]
+    for label,at in (("start",0.5),("middle",float(p["format"]["duration"])/2),("end",max(0.5,float(p["format"]["duration"])-0.5))):
+        fp=frame_dir/f"{label}.png"
+        run(["ffmpeg","-hide_banner","-loglevel","error","-y","-ss",f"{at:.3f}","-i",str(final),"-frames:v","1",str(fp)])
+        samples.append(Image.open(fp).convert("RGB"))
+    from PIL import ImageChops, ImageStat
+    variances=[sum(ImageStat.Stat(im).var)/3 for im in samples]
+    differences=[sum(ImageStat.Stat(ImageChops.difference(samples[0],im)).mean)/3 for im in samples[1:]]
+    audio_duration=float(probe(out/"narration-excerpt.wav")["format"]["duration"])
+    video_duration=float(p["format"]["duration"])
     checks={
-        "duration_30_to_60":30 <= float(p["format"]["duration"]) <= 60,
+        "duration_30_to_60":30 <= video_duration <= 60,
         "resolution_1280x720":(v.get("width"),v.get("height"))==(W,H),
         "fps_24":v.get("avg_frame_rate")==f"{FPS}/1",
         "h264":v.get("codec_name")=="h264",
         "aac":a.get("codec_name")=="aac",
         "audio_present":True,
+        "av_sync_duration_delta_under_250ms":abs(audio_duration-video_duration)<=0.25,
         "source_sha_verified":sha(audio)==EXPECTED_SHA,
-        "excerpt_sentence_boundary":bool(re.search(r"[।.!?][\"'”’)]*$",selected.strip()))
+        "excerpt_sentence_boundary":bool(re.search(r"[।.!?][\\"'”’)]*$",selected.strip())),
+        "review_frames_nonblank":all(x>8 for x in variances),
+        "visible_motion_between_review_frames":all(x>0.25 for x in differences)
     }
     if not all(checks.values()):
         raise RuntimeError(f"Final QC failed: {checks}")
     report={"status":"PASS","job_id":"sya-shaurya-bhawan-45s-01","duration_seconds":float(p["format"]["duration"]),
             "video":v,"audio":a,"source_audio_sha256":EXPECTED_SHA,"output_sha256":sha(final),
-            "excerpt_start_seconds":start,"excerpt_end_seconds":end,"excerpt_transcript":selected,"checks":checks}
+            "excerpt_start_seconds":start,"excerpt_end_seconds":end,"excerpt_transcript":selected,"checks":checks,"frame_variance":variances,"frame_difference_mean":differences,"av_duration_delta_seconds":abs(audio_duration-video_duration)}
     (out/"final-qc.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(report,ensure_ascii=False))
 
