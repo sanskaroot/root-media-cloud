@@ -185,3 +185,8 @@ The first end-to-end milestone is GREEN only when all are true:
 - Removed stale WHISPER_MODEL env expression; model is explicitly passed as base.
 - Contract test run 50719344814 is SUCCESS (all adapter contract tests, including Shaurya excerpt tests).
 - The patchelf workaround is committed but NOT YET VERIFIED by a new Actions run. Next run must show the CTranslate2 import smoke check passing before the Whisper transcription/render step proceeds. No final MP4 or upload yet.
+
+### Run #12 dependency diagnosis — 2026-12-21
+- Actual run 50719510651: patchelf workaround verified; `ctranslate2==4.5.0` import succeeds; all 4 Shaurya excerpt tests pass; original audio download and SHA-256 pass.
+- Failure moved forward to `ModuleNotFoundError: No module named 'requests'` from `faster_whisper.utils`; transcription never started, so no MP4/QC/upload.
+- Next patch explicitly pins `requests` and adds import smoke tests before execution. Status remains PARTIAL/BLOCKED, not GREEN.
