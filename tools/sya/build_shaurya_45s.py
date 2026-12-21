@@ -41,6 +41,8 @@ def choose_excerpt(segments):
                 continue
             text = " ".join(x["text"].strip() for x in usable[i:j+1])
             hits = sum(1 for k in KEYWORDS if k in text)
+            if hits == 0:
+                continue
             score = abs(duration - 45.0) - hits * 2.0
             candidates.append((score, i, j, text, duration))
     if not candidates:
