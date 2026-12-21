@@ -330,3 +330,16 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - BLOCKERS: private RME repo is initialized but README says automation source has not been migrated; local OmniRoute 127.0.0.1 cannot be reached from GitHub-hosted runner; AI image commercial rights and watermark unresolved; YouTube OAuth secret presence unknown; topic and existing human approval gates still needed.
 
 **Status:** SYA adapter foundation IMPLEMENTED + TESTED; end-to-end vertical slice PARTIAL/BLOCKED, not GREEN.
+
+
+## SYA first vertical slice — Shaurya Bhawan 45s — 2026-12-21
+
+- Selected topic from the user's prior project decision: **Shaurya Bhawan — Indian Army's new headquarters**.
+- Detailed register: `register/SYA_SHAURYA_BHAWAN_45S_TEST.md`.
+- Reuse the user's existing `Shaurya/shaurya.audio.mp3` (6,494,385 bytes; SHA-256 `384ffb1ff5a24b1ae629c9abd18da1c7e188ecb8028b51fdfd806ac4dd4d5469`) as the selected narration source. Original asset is immutable. Choose a 30–60s excerpt only after Hindi transcription and sentence-boundary verification. Do not touch the old Bear–Elephant audio.
+- Draft outline: hook → dedication/date → 40 acres/eight storeys → East/West wings and Ashoka-Chakra-inspired centre → green features → approx. 5,500 personnel and directorates under one roof.
+- Visual master uses original SVG/vector + HyperFrames/GSAP 2D motion + FFmpeg; AI image provider remains private-test-only due watermark/model-rights uncertainty. No Blender/heavy 3D.
+- Script/narration excerpt and visual plan are not yet approved; render/upload must wait for the existing human approval gates.
+- No render, QC or YouTube upload claimed. Workflow dispatch remains a manual GitHub Actions step; local OmniRoute is not reachable from hosted runners.
+
+**Status:** TOPIC SELECTED / OUTLINE DRAFT / NOT RUN / PRIVATE UPLOAD PENDING.
