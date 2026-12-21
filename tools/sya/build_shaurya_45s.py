@@ -231,7 +231,7 @@ def main():
         "audio_present":True,
         "av_sync_duration_delta_under_250ms":abs(audio_duration-video_duration)<=0.25,
         "source_sha_verified":sha(audio)==EXPECTED_SHA,
-        "excerpt_sentence_boundary":bool(re.search(r"[।.!?][\\"'”’)]*$",selected.strip())),
+        "excerpt_sentence_boundary":bool(re.search(r"[।.!?]$",selected.strip())),
         "review_frames_nonblank":all(x>8 for x in variances),
         "visible_motion_between_review_frames":all(x>0.25 for x in differences)
     }
