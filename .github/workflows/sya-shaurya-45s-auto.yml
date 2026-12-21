@@ -38,7 +38,7 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install "ctranslate2==4.4.0" "faster-whisper==1.1.1" "Pillow==11.1.0"
           python -m py_compile tools/sya/build_shaurya_45s.py
-          python -m unittest tests/sya/test_shaurya45.py
+          python -m unittest discover -s tests/sya -p 'test_shaurya45.py'
           python --version
           ffmpeg -version | head -n 1
           ffprobe -version | head -n 1
