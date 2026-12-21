@@ -350,3 +350,27 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - Ask the user only after the final rendered video passes automated QC. That is the single creative approval gate; YouTube upload additionally waits for that approval and is hard-locked to Private.
 - Preserve original Shaurya audio and Bear–Elephant assets. CPU-only 2D; no Blender/heavy 3D, paid services, new credentials, tunnels, or private RME writes.
 - Authoritative detailed policy: register/SYA_V1_VERTICAL_SLICE_REGISTER.md and register/SYA_SHAURYA_BHAWAN_45S_TEST.md.
+
+
+## Shaurya 45s autonomous builder — implementation snapshot — 2026-12-21
+
+### IMPLEMENTED in repository
+- Added tools/sya/build_shaurya_45s.py: verifies the immutable 6,494,385-byte narration by SHA-256; runs Hindi Whisper CPU transcription; selects only a complete-sentence 30–60s excerpt containing Shaurya Bhawan topic evidence; preserves source audio; generates six original vector scenes with continuous 2D zoom motion; creates transcript-timed Hindi captions; renders 1280×720/24fps H.264/AAC; writes excerpt and final QC receipts.
+- Added .github/workflows/sya-shaurya-45s-auto.yml: GitHub-hosted CPU runner; free dependencies; pinned Whisper/CTranslate2/Pillow versions; source verification; Python syntax + unit tests; automatic render/QC; 14-day final-review artifact. Triggered on push to the registered builder/workflow paths and supports manual workflow_dispatch.
+- Added tests/sya/test_shaurya45.py for sentence-safe excerpt selection, topic-evidence requirement, incomplete-sentence rejection and SRT timestamp formatting.
+- Workflow intentionally does not upload to YouTube. Final video approval remains required before the separate Private-only upload stage.
+
+### REUSE / boundaries
+- Reuses the registered Shaurya Release narration and SHA; original MP3 is read-only.
+- Reuses FFmpeg/FFprobe and Noto Devanagari; 2D vector motion only. Does not invoke the existing 27-block 1920×1080/30fps Blender-capable workflow, does not modify private RME, and does not call paid APIs or OmniRoute.
+
+### Commit evidence
+- Approval policy/register updates: ab01a9ab997874375f1b1e7ce107d888ef1850f5; cb3f778b57e86737a615fe244eb604b93e1434d4; c60dd81465de4ebc15e5a6865c6cbd22f90962c0.
+- Builder and workflow commits include a580e73a4c6e3feaa096f3a0703161b59b021e37, d41d811eb86f3beea908bdcf7eddf18d03667c05, 26e5c998a1ff3ef36b016aebb5fc777b34e05331, 0ee6a6036d781aea0cf293fc89d071a18deeace7, 8c908035743039c1c48631fafabda51816dc516e, c6d1fd07939f78283e1c911c10f34e5d680f364c, c8c4056987f5e0c346d72cee8ddea0f6d2b2ef19, a3567c6e923bfd1f1179323716ddb10ea56bbbd9, 82e5fbd2e73f99a6e0292df25886d10cb1842ebf, 4b87e82bf8724de21c9cc04eca2cf0a7ffe7feeb.
+
+### TEST EVIDENCE / current status
+- The script, unit tests and workflow are committed and read back from GitHub.
+- No GitHub Actions run is visible for the latest push commits through the connected GitHub run lookup. The connector does not expose workflow_dispatch. Therefore Python tests, real transcription, rendering, and final QC have **NOT RUN**; no MP4 has been created and no upload has occurred.
+- Next execution: manually open https://github.com/sanskaroot/root-media-cloud/actions/workflows/sya-shaurya-45s-auto.yml and select Run workflow. This is an execution-launch limitation, not a creative approval gate. The workflow then builds automatically; the user is asked only after the final QC-passing video is ready.
+
+**Status:** IMPLEMENTATION COMMITTED / RUNTIME BLOCKED PENDING WORKFLOW LAUNCH / VIDEO NOT YET RENDERED / YOUTUBE UPLOAD NOT RUN.
