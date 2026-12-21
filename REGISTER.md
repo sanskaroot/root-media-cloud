@@ -343,3 +343,10 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - No render, QC or YouTube upload claimed. Workflow dispatch remains a manual GitHub Actions step; local OmniRoute is not reachable from hosted runners.
 
 **Status:** TOPIC SELECTED / OUTLINE DRAFT / NOT RUN / PRIVATE UPLOAD PENDING.
+
+
+## SYA approval policy update — 2026-12-21
+- User authorized autonomous execution through research, transcript, script, visuals, render, internal QC, and bounded automatic re-rendering; no intermediate outline/script/stills/render-start approvals.
+- Ask the user only after the final rendered video passes automated QC. That is the single creative approval gate; YouTube upload additionally waits for that approval and is hard-locked to Private.
+- Preserve original Shaurya audio and Bear–Elephant assets. CPU-only 2D; no Blender/heavy 3D, paid services, new credentials, tunnels, or private RME writes.
+- Authoritative detailed policy: register/SYA_V1_VERTICAL_SLICE_REGISTER.md and register/SYA_SHAURYA_BHAWAN_45S_TEST.md.
