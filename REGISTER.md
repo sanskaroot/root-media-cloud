@@ -412,3 +412,10 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - GitHub Actions run `50719510651` verified CTranslate2 4.5.0 import after runner-local patchelf, 4/4 excerpt tests, and immutable narration download/SHA-256.
 - Render step then failed because `faster-whisper` imports `requests`, which was not installed: `ModuleNotFoundError: No module named 'requests'`. No transcript or video was produced; no upload occurred.
 - Next correction: explicitly pin/install `requests`, add a `faster_whisper` import smoke test, then rerun. SYA remains PARTIAL/BLOCKED pending real transcript, render, QC, and artifact evidence.
+
+
+## SYA Shaurya run #14 — PyAV dependency correction — 2026-12-21
+- Actual run `50724065360` passed the prior CTranslate2 workaround, requests import, and immutable audio SHA check, then failed during audio decode because PyAV 19.1.0 removed `av.open(metadata_errors=...)` while faster-whisper 1.1.1 still calls it.
+- Registered detailed diagnosis in `register/SYA_SHAURYA_BHAWAN_45S_TEST.md` (register commit `e8f8476a9f59e5d990263aa53824551b63811bea`).
+- IMPLEMENTED workflow correction: pin `av==18.1.1`, assert PyAV major version 18, and decode the actual immutable source MP3 as a smoke test before transcription. Workflow commit: `98a874792833868e5f04f17f595f7a5f20288be5`.
+- Verification: workflow file read back from main; push-triggered Actions run not yet visible at register time. No transcript, MP4, QC artifact, or upload is claimed. Next gate is fresh-run decode/transcription/render/QC evidence.
