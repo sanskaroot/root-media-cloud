@@ -2,13 +2,6 @@ name: SYA — Shaurya Bhawan 45s Autonomous Build
 
 on:
   workflow_dispatch:
-    inputs:
-      whisper_model:
-        description: "CPU Whisper model (base recommended; tiny is faster)"
-        required: true
-        type: choice
-        options: [base, tiny]
-        default: base
   push:
     branches: [main]
     paths:
