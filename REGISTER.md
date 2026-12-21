@@ -419,3 +419,10 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - Registered detailed diagnosis in `register/SYA_SHAURYA_BHAWAN_45S_TEST.md` (register commit `e8f8476a9f59e5d990263aa53824551b63811bea`).
 - IMPLEMENTED workflow correction: pin `av==18.1.1`, assert PyAV major version 18, and decode the actual immutable source MP3 as a smoke test before transcription. Workflow commit: `98a874792833868e5f04f17f595f7a5f20288be5`.
 - Verification: workflow file read back from main; push-triggered Actions run not yet visible at register time. No transcript, MP4, QC artifact, or upload is claimed. Next gate is fresh-run decode/transcription/render/QC evidence.
+
+
+## SYA Shaurya run #16 — transcript-selection diagnostics — 2026-12-21
+- Run `50833695314`: CTranslate2/patchelf, requests, PyAV 18.1.1 and source audio verification passed; Whisper transcription ran. Selection then failed at `choose_excerpt` with no complete-sentence topic-matching 30–60s candidate. No MP4/QC/upload.
+- Exact register diagnosis and no-guessing policy: `register/SYA_SHAURYA_BHAWAN_45S_TEST.md` (commit `9ac3303fd5916d3de36cf0cfdb0a8112e0a4c592`).
+- IMPLEMENTED diagnostic artifact change: upload step now runs with `if: always()`, preserves transcript/source-probe and any partial render outputs, and warns rather than failing when final outputs are absent. Workflow commit `246dcbbd32157d2a7687f1dbe8f43d368efd98c7`.
+- Next: inspect actual transcript artifact, then repair sentence grouping/topic matching based on transcript evidence. Do not bypass sentence-safe narration or topic relevance.
