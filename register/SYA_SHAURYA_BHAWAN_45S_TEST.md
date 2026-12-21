@@ -144,3 +144,11 @@ Sources:
 - The patchelf workaround is committed but NOT YET VERIFIED by a new Actions run. Next run must show the CTranslate2 import smoke check passing before the Whisper transcription/render step proceeds. No final MP4 or upload yet.
 
 Record run #12: CTranslate2 import now succeeds after runner-local patchelf workaround; all 4 Shaurya excerpt tests pass; immutable audio download and SHA-256 verification pass. New failure is `ModuleNotFoundError: No module named 'requests'` while importing faster_whisper.utils. No transcript, excerpt, render, QC artifact, or YouTube upload. Next fix: explicitly install and pin requests in hosted dependency set, add import smoke test for requests/faster_whisper, then rerun. Run URL: https://github.com/sanskaroot/root-media-cloud/actions/runs/50719510651.
+
+
+## SYA Shaurya run #14 — PyAV compatibility diagnosis — 2026-12-21
+- Run `50724065360` checked out main commit `b832c34126f66264c70e3b21cf10ec648c4bcd99`. The earlier missing-`requests` defect was already fixed in that commit: requests and faster-whisper import smoke checks passed, source audio download/SHA passed, and execution reached real transcription.
+- Exact new failure: `TypeError: open() got an unexpected keyword argument 'metadata_errors'` from `faster_whisper/audio.py` calling `av.open(..., metadata_errors="ignore")`.
+- Root cause: resolver installed PyAV `av==19.1.0`; PyAV 19 removed the `metadata_errors` argument, while released faster-whisper 1.1.1 still passes it. Upstream faster-whisper issue #1589 and related issue #1738 document the incompatibility and the `av<19` workaround.
+- Next correction: explicitly pin PyAV to `av==18.1.1` (below 19) and add an actual audio-decode smoke test before invoking Whisper. Keep CTranslate2 4.5.0 + runner-local patchelf and requests pin. Do not claim transcription/render until a fresh run proves it.
+- Run #14 URL: https://github.com/sanskaroot/root-media-cloud/actions/runs/50724065360. No transcript, excerpt, MP4, QC artifact, or YouTube upload was produced.
