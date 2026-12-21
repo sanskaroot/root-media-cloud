@@ -3,7 +3,7 @@
 **Register-first brief — 2026-12-21**  
 **Repository:** `sanskaroot/root-media-cloud`  
 **Job ID:** `sya-shaurya-bhawan-45s-01`  
-**Status:** TOPIC SELECTED / OUTLINE DRAFT / HUMAN APPROVAL REQUIRED
+**Status:** TOPIC SELECTED / AUTO-BUILD AUTHORIZED / FINAL VIDEO APPROVAL REQUIRED
 
 ## 1. Topic and target
 - Topic: **Shaurya Bhawan — Indian Army's new headquarters**
@@ -72,3 +72,16 @@ Sources:
 - The GitHub connector does not expose workflow_dispatch; the hosted job must be launched from GitHub Actions UI.
 
 **Acceptance status:** NOT RUN. This file registers the first topic and gates; it does not claim a rendered or uploaded video.
+
+
+## User authorization update — render autonomy and final-video gate — 2026-12-21
+
+**Supersedes any earlier intermediate human-approval gates for this SYA job.**
+- Automation is authorized to perform research, transcript analysis, script preparation, visual generation, asset assembly, rendering, internal iterations, technical QC, and re-rendering without asking the user for per-step permission.
+- Do not pause for approval of the outline, script, stills, visual plan, or render start. Keep internal checkpoints and fail-closed safety checks, but they are not user approval gates.
+- After the complete final video has been rendered and passed automated QC, present the finished video and QC report to the user for the **single creative/final-video approval**.
+- Only after that approval may the system upload to YouTube. Upload visibility is hard-locked to **Private**; never Public or Unlisted. No scheduled/public publishing.
+- If automated QC fails, continue bounded automatic repair/re-render cycles; stop and report only if a real blocker prevents safe completion (e.g. source audio cannot be fetched/verified, no sentence-safe excerpt, unavailable renderer/dependency, or required credential missing for upload). Never silently replace the user's narration.
+- Preserve original Shaurya audio byte-for-byte and keep the Bear–Elephant source untouched. Render remains CPU-only 2D, 1280x720/24fps for this SYA v1 job; no Blender/heavy 3D, paid service, new credentials, tunnels, or private RME modifications.
+
+**Approval model:** AUTO_BUILD_AND_RENDER=true; AUTO_INTERNAL_QC_AND_RETRY=true; USER_FINAL_VIDEO_APPROVAL_REQUIRED=true; YOUTUBE_UPLOAD_APPROVAL_REQUIRED=true; YOUTUBE_VISIBILITY=private.
