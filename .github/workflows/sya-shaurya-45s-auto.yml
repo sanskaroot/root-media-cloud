@@ -36,11 +36,12 @@ jobs:
           sudo apt-get update
           sudo apt-get install --yes ffmpeg fonts-noto-core libraqm0 libharfbuzz0b libfribidi0 patchelf
           python -m pip install --upgrade pip
-          python -m pip install "ctranslate2==4.5.0" "faster-whisper==1.1.1" "Pillow==11.1.0"
+          python -m pip install "ctranslate2==4.5.0" "faster-whisper==1.1.1" "Pillow==11.1.0" "requests==2.32.5"
           LIB="$(python -c 'import glob,site; p=glob.glob(site.getsitepackages()[0]+"/ctranslate2.libs/libctranslate2-*.so*"); print(p[0] if p else "")')"
           test -n "$LIB"
           patchelf --clear-execstack "$LIB"
-          python -c 'import ctranslate2; print("CTranslate2 import OK:", ctranslate2.__version__)'
+          python -c 'import ctranslate2, requests; print("CTranslate2 import OK:", ctranslate2.__version__); print("Requests import OK:", requests.__version__)'
+          python -c 'from faster_whisper import WhisperModel; print("faster-whisper import OK")'
           python -m py_compile tools/sya/build_shaurya_45s.py
           python -m unittest discover -s tests/sya -p 'test_shaurya45.py'
           python --version
