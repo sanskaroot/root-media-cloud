@@ -170,3 +170,10 @@ The first end-to-end milestone is GREEN only when all are true:
 - Autonomous render run 50719344822 is IN_PROGRESS. Checkout/Python setup succeeded; dependency installation is currently running. No success claim until transcript, render, QC, and artifact upload all finish.
 - A duplicate push-triggered run 50719350212 was queued while successive workflow edits were committed; do not treat it as the primary evidence.
 - Final output remains blocked pending successful run and artifact/QC inspection. YouTube upload remains disabled pending user's final-video approval.
+
+
+## Follow-up render attempt — 2026-12-21
+- Run 50719344822 (run #10) failed because that run checked out the earlier workflow revision that still installed CTranslate2 4.4.0; the log confirms the same executable-stack import failure. This does not test the 4.5.0 correction.
+- Updated workflow revision b21a8303ecae1600e08e158d657b14b5cf2ae8c7 pins CTranslate2 4.5.0 and uses --model base. Its autonomous run 50719350212 (run #11) is now IN_PROGRESS at dependency installation. Awaiting its actual logs before declaring the native-library fix verified.
+- The contract-test suite run 50719344814 passed after the Pillow lazy-import fix.
+- The stale escaped WHISPER_MODEL env entry was removed in subsequent commit d6c50b176b9a5a2e9cce51f9e0201bd6f18af54a; run #11 was already started from the prior workflow revision, but the command itself explicitly passes --model base so the env value is unused.
