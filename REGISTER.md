@@ -399,3 +399,11 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - Updated workflow revision b21a8303ecae1600e08e158d657b14b5cf2ae8c7 pins CTranslate2 4.5.0 and uses --model base. Its autonomous run 50719350212 (run #11) is now IN_PROGRESS at dependency installation. Awaiting its actual logs before declaring the native-library fix verified.
 - The contract-test suite run 50719344814 passed after the Pillow lazy-import fix.
 - The stale escaped WHISPER_MODEL env entry was removed in subsequent commit d6c50b176b9a5a2e9cce51f9e0201bd6f18af54a; run #11 was already started from the prior workflow revision, but the command itself explicitly passes --model base so the env value is unused.
+
+
+## CTranslate2 hardened-runner workaround — 2026-12-21
+- Run 50719350212 (run #11) confirmed CTranslate2 4.5.0 still requests an executable stack on this hosted runner; render stopped at faster-whisper import. Audio download and SHA check passed; no transcript or MP4 produced.
+- Implemented a more direct runner-local workaround in workflow commit c827267598291735f774f8cdb275d8006b7bff37: install patchelf, locate the CTranslate2 shared library under the ephemeral Python site-packages directory, run patchelf --clear-execstack on that library, then perform an explicit `import ctranslate2` smoke check before continuing. This modifies only the disposable GitHub-hosted runner, not the repo or user's machine.
+- Removed stale WHISPER_MODEL env expression; model is explicitly passed as base.
+- Contract test run 50719344814 is SUCCESS (all adapter contract tests, including Shaurya excerpt tests).
+- The patchelf workaround is committed but NOT YET VERIFIED by a new Actions run. Next run must show the CTranslate2 import smoke check passing before the Whisper transcription/render step proceeds. No final MP4 or upload yet.
