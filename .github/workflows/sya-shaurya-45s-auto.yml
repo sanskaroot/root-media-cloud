@@ -77,16 +77,18 @@ jobs:
             --font "$FONT" \
             --model base
 
-      - name: Upload final video and QC evidence for user review
+      - name: Upload render result and failure diagnostics
+        if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: sya-shaurya-bhawan-final-review
+          name: sya-shaurya-bhawan-run-diagnostics
           path: |
+            output/source-probe.json
             output/shaurya-bhawan-45s-final.mp4
             output/final-qc.json
             output/selected-excerpt.txt
             output/excerpt-selection.json
             output/transcript.json
             output/captions.srt
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 14
