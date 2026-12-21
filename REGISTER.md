@@ -407,3 +407,8 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - Removed stale WHISPER_MODEL env expression; model is explicitly passed as base.
 - Contract test run 50719344814 is SUCCESS (all adapter contract tests, including Shaurya excerpt tests).
 - The patchelf workaround is committed but NOT YET VERIFIED by a new Actions run. Next run must show the CTranslate2 import smoke check passing before the Whisper transcription/render step proceeds. No final MP4 or upload yet.
+
+### SYA Shaurya run #12 — 2026-12-21
+- GitHub Actions run `50719510651` verified CTranslate2 4.5.0 import after runner-local patchelf, 4/4 excerpt tests, and immutable narration download/SHA-256.
+- Render step then failed because `faster-whisper` imports `requests`, which was not installed: `ModuleNotFoundError: No module named 'requests'`. No transcript or video was produced; no upload occurred.
+- Next correction: explicitly pin/install `requests`, add a `faster_whisper` import smoke test, then rerun. SYA remains PARTIAL/BLOCKED pending real transcript, render, QC, and artifact evidence.
