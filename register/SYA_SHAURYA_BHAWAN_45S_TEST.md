@@ -142,3 +142,5 @@ Sources:
 - Removed stale WHISPER_MODEL env expression; model is explicitly passed as base.
 - Contract test run 50719344814 is SUCCESS (all adapter contract tests, including Shaurya excerpt tests).
 - The patchelf workaround is committed but NOT YET VERIFIED by a new Actions run. Next run must show the CTranslate2 import smoke check passing before the Whisper transcription/render step proceeds. No final MP4 or upload yet.
+
+Record run #12: CTranslate2 import now succeeds after runner-local patchelf workaround; all 4 Shaurya excerpt tests pass; immutable audio download and SHA-256 verification pass. New failure is `ModuleNotFoundError: No module named 'requests'` while importing faster_whisper.utils. No transcript, excerpt, render, QC artifact, or YouTube upload. Next fix: explicitly install and pin requests in hosted dependency set, add import smoke test for requests/faster_whisper, then rerun. Run URL: https://github.com/sanskaroot/root-media-cloud/actions/runs/50719510651.
