@@ -152,3 +152,11 @@ Record run #12: CTranslate2 import now succeeds after runner-local patchelf work
 - Root cause: resolver installed PyAV `av==19.1.0`; PyAV 19 removed the `metadata_errors` argument, while released faster-whisper 1.1.1 still passes it. Upstream faster-whisper issue #1589 and related issue #1738 document the incompatibility and the `av<19` workaround.
 - Next correction: explicitly pin PyAV to `av==18.1.1` (below 19) and add an actual audio-decode smoke test before invoking Whisper. Keep CTranslate2 4.5.0 + runner-local patchelf and requests pin. Do not claim transcription/render until a fresh run proves it.
 - Run #14 URL: https://github.com/sanskaroot/root-media-cloud/actions/runs/50724065360. No transcript, excerpt, MP4, QC artifact, or YouTube upload was produced.
+
+
+## SYA Shaurya run #16 — excerpt selection blocker — 2026-12-21
+- Run `50833695314` verified PyAV 18.1.1 audio decoding and progressed through real Hindi Whisper transcription. The earlier CTranslate2, requests, and PyAV dependency failures are now passed in this run.
+- Exact terminal exception: `RuntimeError: No complete-sentence Hindi narration excerpt between 30 and 60 seconds. No audio was altered.` Raised by `choose_excerpt(segments)` in `tools/sya/build_shaurya_45s.py:48`.
+- This is now a transcript/selection logic blocker, not an environment/package failure. Current selector requires Whisper segment text to end with explicit Hindi/ASCII sentence punctuation and requires an exact topic keyword in the same 30–60 second joined window. We do not yet have the emitted transcript artifact from the failed run, so we must not guess whether the cause is punctuation segmentation, transcript wording/topic evidence, or both.
+- Next diagnostic correction: preserve/upload `output/transcript.json` and source probe even when render fails; set the artifact step to `if: always()` and non-fatal missing files. Then inspect actual transcript and repair sentence grouping/topic evidence against evidence. Do not weaken the complete-sentence or topic-evidence safety gate by blindly taking the first 45 seconds.
+- Run #16: https://github.com/sanskaroot/root-media-cloud/actions/runs/50833695314. No excerpt WAV, MP4, final QC, or YouTube upload was produced.
