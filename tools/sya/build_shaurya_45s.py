@@ -3,7 +3,6 @@
 from __future__ import annotations
 import argparse, hashlib, json, re, subprocess
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont
 
 W, H, FPS = 1280, 720, 24
 EXPECTED_SHA = "384ffb1ff5a24b1ae629c9abd18da1c7e188ecb8028b51fdfd806ac4dd4d5469"
@@ -95,6 +94,7 @@ def centered(draw, text, y, f, fill, anchor="mm"):
     draw.text((W//2, y), text, font=f, fill=fill, anchor=anchor, language="hi")
 
 def draw_scene(index, out, font_path, duration):
+    from PIL import Image, ImageDraw, ImageFont
     im = Image.new("RGB", (W,H), (5,15,20))
     px = im.load()
     for y in range(H):
@@ -213,13 +213,13 @@ def main():
          "-shortest","-movflags","+faststart",str(final)])
     p=probe(final); v=next(x for x in p["streams"] if x["codec_type"]=="video")
     a=next(x for x in p["streams"] if x["codec_type"]=="audio")
+    from PIL import Image, ImageChops, ImageStat
     frame_dir=out/"qc-frames"; frame_dir.mkdir(exist_ok=True)
     samples=[]
     for label,at in (("start",0.5),("middle",float(p["format"]["duration"])/2),("end",max(0.5,float(p["format"]["duration"])-0.5))):
         fp=frame_dir/f"{label}.png"
         run(["ffmpeg","-hide_banner","-loglevel","error","-y","-ss",f"{at:.3f}","-i",str(final),"-frames:v","1",str(fp)])
         samples.append(Image.open(fp).convert("RGB"))
-    from PIL import ImageChops, ImageStat
     variances=[sum(ImageStat.Stat(im).var)/3 for im in samples]
     differences=[sum(ImageStat.Stat(ImageChops.difference(samples[0],im)).mean)/3 for im in samples[1:]]
     audio_duration=float(probe(out/"narration-excerpt.wav")["format"]["duration"])
