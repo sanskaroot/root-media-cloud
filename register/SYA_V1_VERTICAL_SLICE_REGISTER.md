@@ -152,3 +152,21 @@ The first end-to-end milestone is GREEN only when all are true:
 - Next execution: manually open https://github.com/sanskaroot/root-media-cloud/actions/workflows/sya-shaurya-45s-auto.yml and select Run workflow. This is an execution-launch limitation, not a creative approval gate. The workflow then builds automatically; the user is asked only after the final QC-passing video is ready.
 
 **Status:** IMPLEMENTATION COMMITTED / RUNTIME BLOCKED PENDING WORKFLOW LAUNCH / VIDEO NOT YET RENDERED / YOUTUBE UPLOAD NOT RUN.
+
+
+## Failure diagnosis and repair — 2026-12-21
+
+### Observed failures (from actual GitHub Actions logs)
+- First autonomous run 50709378947: immutable Shaurya audio download, size check and SHA-256 verification passed. Python deps/fonts installed. Render step failed at faster-whisper import: CTranslate2 4.4.0 shared library requested executable stack and was rejected by the Ubuntu hosted runner (glibc/kernel hardening). No transcript or MP4 was produced.
+- Contract test run 50709522242: 8 existing adapter tests passed; new test module failed to import because the builder imported Pillow at module import time, while this independent contract-test job does not install Pillow.
+
+### FIXES IMPLEMENTED
+- Upgraded pinned CTranslate2 to 4.5.0 (fix line for the executable-stack regression); faster-whisper remains pinned 1.1.1.
+- Made Pillow imports lazy inside image/render functions so pure excerpt-selection unit tests can import the builder without installing visual dependencies.
+- Removed the stale escaped GitHub expression for WHISPER_MODEL; render command now deterministically uses base.
+- Contract suite rerun 50719344814: SUCCESS after lazy-import change.
+
+### Current verification
+- Autonomous render run 50719344822 is IN_PROGRESS. Checkout/Python setup succeeded; dependency installation is currently running. No success claim until transcript, render, QC, and artifact upload all finish.
+- A duplicate push-triggered run 50719350212 was queued while successive workflow edits were committed; do not treat it as the primary evidence.
+- Final output remains blocked pending successful run and artifact/QC inspection. YouTube upload remains disabled pending user's final-video approval.
