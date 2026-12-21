@@ -36,7 +36,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install --yes ffmpeg fonts-noto-core libraqm0 libharfbuzz0b libfribidi0
           python -m pip install --upgrade pip
-          python -m pip install "ctranslate2==4.4.0" "faster-whisper==1.1.1" "Pillow==11.1.0"
+          python -m pip install "ctranslate2==4.5.0" "faster-whisper==1.1.1" "Pillow==11.1.0"
           python -m py_compile tools/sya/build_shaurya_45s.py
           python -m unittest discover -s tests/sya -p 'test_shaurya45.py'
           python --version
@@ -69,7 +69,7 @@ jobs:
             --audio output/source-original.mp3 \
             --out output \
             --font "$FONT" \
-            --model "$WHISPER_MODEL"
+            --model base
 
       - name: Upload final video and QC evidence for user review
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
