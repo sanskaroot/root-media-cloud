@@ -229,3 +229,5 @@ jobs:
           PUBLIC_CONFIRMATION: "APPROVE_PUBLIC_PUBLISH"
           DRY_RUN: "false"
         run: python tools/youtube-uploader/upload.py
+
+# Production workflow: registered, pinned, QC-gated; no source asset mutation.
