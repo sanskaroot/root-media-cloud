@@ -456,3 +456,32 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - No rendering or upload has yet been claimed for this job.
 
 **Status:** REGISTERED — implementation pending.
+
+
+### Khargosh–Kachhua production implementation snapshot — 2026-12-23
+
+**IMPLEMENTED on main**
+- Register entry committed first: `b02c26ec0428c448cd0d04e044d623c96ac6bec4`.
+- Storyboard: `videos/khargosh-kachhua/storyboard.md`.
+- Source edit plan with all 15 exact filenames in ascending embedded upload-timestamp order: `videos/khargosh-kachhua/edit-plan.md`.
+- Hindi narration script: `videos/khargosh-kachhua/narration-hi.txt`.
+- YouTube metadata: `videos/khargosh-kachhua/metadata.json`.
+- Deterministic source probe / composition builder: `videos/khargosh-kachhua/build_shorts.py`.
+- GitHub Actions workflow: `.github/workflows/khargosh-kachhua-shorts.yml`.
+- Workflow implementation commits: `273e2ae5e5e753de808bdb17e56f29bef4c6a01c`, `7d54807396af3f3cd8b84d1ce0f9c1fa47bedb55`, expression correction `751e19719069ea6133b5a9cc4bbfa135e3a31551`.
+- Workflow recognized by GitHub as active, workflow ID `465530007`: https://github.com/sanskaroot/root-media-cloud/actions/workflows/khargosh-kachhua-shorts.yml
+- Uses HyperFrames 0.10.18 + GSAP 3.14.2, bundled Noto Sans Devanagari, FFmpeg, free Edge Hindi neural voice, one worker, 1080×1920/30fps, separate narration/audio mix, 15-clip measured scene manifest, final technical QC, 3-day artifact retention, and existing YouTube uploader.
+- Upload metadata is set for a public, Made-for-Kids Short. The workflow will upload only after all preceding render/QC steps succeed; existing YouTube secrets are referenced by name only.
+
+**TEST EVIDENCE / current state**
+- GitHub recognizes the workflow file as active.
+- Exact Release inventory was read as 15 MP4 assets and embedded in the builder's allowlist.
+- GitHub connector push-event lookup for implementation commits `7d54807396af3f3cd8b84d1ce0f9c1fa47bedb55` and `751e19719069ea6133b5a9cc4bbfa135e3a31551` returned no Actions run. The connector has no GitHub workflow-dispatch action; API-created pushes did not start the run.
+- Therefore Python compilation on runner, Release binary download, actual ffprobe, TTS, HyperFrames lint/render, final QC and YouTube upload are **NOT YET RUN**. No final MP4 or YouTube URL is claimed.
+
+**Execution boundary / next action**
+- User does not need to fill any workflow inputs. One manual launch is still required because the connected GitHub capability is read-only for workflow dispatch.
+- Open the workflow URL above, select branch `main`, and click **Run workflow** (no inputs). Then the workflow autonomously downloads the 15 clips, builds and QC-checks the Short, and uploads publicly only if every gate passes.
+- No source asset, other Release, previous video, secret, or unrelated workflow was modified or deleted.
+
+**Status:** IMPLEMENTATION COMMITTED / WORKFLOW ACTIVE / RUNTIME BLOCKED PENDING ONE MANUAL WORKFLOW LAUNCH.
