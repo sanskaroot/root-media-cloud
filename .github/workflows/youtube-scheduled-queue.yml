@@ -1,0 +1,92 @@
+name: Scheduled YouTube Queue
+
+on:
+  schedule:
+    - cron: "0 14 * * *" # 19:30 IST runner; queue items publish at 20:30 IST (best-effort)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Validate queue without uploading (keep true for first run)
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scheduled-youtube-queue
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.queue.outputs.matrix }}
+      has_items: ${{ steps.queue.outputs.has_items }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: queue
+        name: Validate explicit queue entries
+        run: python tools/youtube-uploader/validate_queue.py
+
+  upload:
+    needs: prepare
+    if: needs.prepare.outputs.has_items == 'true'
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: ${{ fromJson(needs.prepare.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download exact Release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ matrix.release_tag }}
+          ASSET_NAME: ${{ matrix.asset_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release view "$RELEASE_TAG" --repo "$GH_REPO" --json tagName,assets > "$RUNNER_TEMP/release.json"
+          python - <<'PY'
+          import json, os, sys
+          d=json.load(open(os.environ["RUNNER_TEMP"]+"/release.json", encoding="utf-8"))
+          wanted=os.environ["ASSET_NAME"]
+          if d.get("tagName") != os.environ["RELEASE_TAG"] or sum(a["name"] == wanted for a in d.get("assets", [])) != 1:
+              print("::error::Exact release tag/asset not found"); sys.exit(1)
+          PY
+          mkdir -p "$RUNNER_TEMP/youtube-upload"
+          gh release download "$RELEASE_TAG" --repo "$GH_REPO" --pattern "$ASSET_NAME" --dir "$RUNNER_TEMP/youtube-upload"
+          test -f "$RUNNER_TEMP/youtube-upload/$ASSET_NAME"
+      - name: Compile-check and install dependencies
+        run: |
+          python -m py_compile tools/youtube-uploader/upload.py
+          python -m pip install --disable-pip-version-check -r tools/youtube-uploader/requirements.txt
+      - name: Upload as scheduled private video
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          VIDEO_FILE: ${{ runner.temp }}/youtube-upload/${{ matrix.asset_name }}
+          REQUEST_ID: ${{ matrix.request_id }}
+          RELEASE_TAG: ${{ matrix.release_tag }}
+          ASSET_NAME: ${{ matrix.asset_name }}
+          VIDEO_TITLE: ${{ matrix.title }}
+          VIDEO_DESCRIPTION: ${{ matrix.description }}
+          VIDEO_TAGS: ${{ join(matrix.tags, ',') }}
+          CATEGORY_ID: ${{ matrix.category_id }}
+          MADE_FOR_KIDS: ${{ matrix.made_for_kids }}
+          PRIVACY_STATUS: private
+          PUBLISH_AT: ${{ matrix.publish_at }}
+          PUBLIC_CONFIRMATION: APPROVE_PUBLIC_PUBLISH
+          DRY_RUN: ${{ github.event_name == 'schedule' && vars.YOUTUBE_SCHEDULED_UPLOADS_ENABLED != 'true' || github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: python tools/youtube-uploader/upload.py
