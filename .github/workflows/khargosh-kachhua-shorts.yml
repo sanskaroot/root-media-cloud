@@ -45,8 +45,8 @@ jobs:
 
       - name: Download exact 15 registered release assets
         env:
-          GH_TOKEN: \${{ github.token }}
-          GH_REPO: \${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         shell: bash
         run: |
           set -euo pipefail
@@ -123,8 +123,8 @@ jobs:
           ffmpeg -hide_banner -y \
             -i work/output/khargosh-kachhua-hyperframes-intermediate.mp4 \
             -i work/job/narration-hi.mp3 \
-            -f lavfi -i "anoisesrc=color=pink:amplitude=0.002:sample_rate=48000:duration=\${DURATION}" \
-            -filter_complex "[1:a]aresample=48000,volume=1.0,apad,atrim=duration=\${DURATION}[voice];[2:a]volume=0.035,highpass=f=180,lowpass=f=5200,afade=t=in:st=0:d=2,afade=t=out:st=\${FADE_START}:d=3[amb];[voice][amb]amix=inputs=2:duration=longest:dropout_transition=1,loudnorm=I=-14:TP=-1.5:LRA=11[a]" \
+            -f lavfi -i "anoisesrc=color=pink:amplitude=0.002:sample_rate=48000:duration=${DURATION}" \
+            -filter_complex "[1:a]aresample=48000,volume=1.0,apad,atrim=duration=${DURATION}[voice];[2:a]volume=0.035,highpass=f=180,lowpass=f=5200,afade=t=in:st=0:d=2,afade=t=out:st=${FADE_START}:d=3[amb];[voice][amb]amix=inputs=2:duration=longest:dropout_transition=1,loudnorm=I=-14:TP=-1.5:LRA=11[a]" \
             -map 0:v:0 -map "[a]" -t "$DURATION" \
             -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -r 30 \
             -c:a aac -b:a 192k -ar 48000 -movflags +faststart \
@@ -168,8 +168,8 @@ jobs:
           print(json.dumps(report,indent=2))
           PY
           for spec in "hook:1" "quarter:$(python -c 'import json; print(round(json.load(open("work/job/scene_manifest.json"))["duration_seconds"]*.25,2))')" "middle:$(python -c 'import json; print(round(json.load(open("work/job/scene_manifest.json"))["duration_seconds"]*.5,2))')" "threequarter:$(python -c 'import json; print(round(json.load(open("work/job/scene_manifest.json"))["duration_seconds"]*.75,2))')" "end:$(python -c 'import json; print(max(.2,round(json.load(open("work/job/scene_manifest.json"))["duration_seconds"]-.2,2)))')"; do
-            label="\${spec%%:*}"; at="\${spec#*:}"
-            ffmpeg -hide_banner -loglevel error -y -ss "$at" -i "$FINAL" -frames:v 1 "work/job/qc-frames/\${label}.png"
+            label="${spec%%:*}"; at="${spec#*:}"
+            ffmpeg -hide_banner -loglevel error -y -ss "$at" -i "$FINAL" -frames:v 1 "work/job/qc-frames/${label}.png"
           done
           ffmpeg -hide_banner -i "$FINAL" -af volumedetect -vn -f null - 2> work/job/audio-levels.txt
           grep -E "mean_volume|max_volume" work/job/audio-levels.txt
@@ -178,7 +178,7 @@ jobs:
       - name: Preserve final video and QC evidence
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: khargosh-kachhua-cinematic-shorts-\${{ github.run_id }}
+          name: khargosh-kachhua-cinematic-shorts-${{ github.run_id }}
           path: |
             work/output/KHARGOSH-KACHHUA-CINEMATIC-SHORT.mp4
             work/job/scene_manifest.json
@@ -202,12 +202,12 @@ jobs:
 
       - name: Upload final QC-passing Short to YouTube
         env:
-          YOUTUBE_CLIENT_ID: \${{ secrets.YOUTUBE_CLIENT_ID }}
-          YOUTUBE_CLIENT_SECRET: \${{ secrets.YOUTUBE_CLIENT_SECRET }}
-          YOUTUBE_REFRESH_TOKEN: \${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-          GITHUB_TOKEN: \${{ github.token }}
-          GITHUB_REPOSITORY: \${{ github.repository }}
-          GITHUB_DEFAULT_BRANCH: \${{ github.event.repository.default_branch }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
           VIDEO_FILE: work/output/KHARGOSH-KACHHUA-CINEMATIC-SHORT.mp4
           REQUEST_ID: KHARGOSH-KACHHUA-SHORTS-20261223
           RELEASE_TAG: Khargoshkachua
