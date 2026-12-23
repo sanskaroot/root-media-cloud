@@ -6,31 +6,37 @@ on:
       dry_run:
         description: Validate the release asset and metadata without uploading (default true)
         required: true
-        default: true
+        default: false
         type: boolean
       release_tag:
         description: Exact GitHub Release tag containing the MP4
         required: true
+        default: "Suraj-asset"
         type: string
       asset_name:
         description: Exact MP4 asset filename (no wildcard)
         required: true
+        default: "UPI-SMS-Cinematic-Final.mp4"
         type: string
       request_id:
         description: Unique idempotency key (letters, digits, hyphens; 8-64 chars)
         required: true
+        default: "UPI-SMS-PRIVATE-20261223"
         type: string
       title:
         description: YouTube title (max 100 characters)
         required: true
+        default: "UPI SMS का सच: Payment Message को कैसे समझें? | Sanskaroot"
         type: string
       description:
         description: YouTube description
         required: true
+        default: "UPI SMS और payment messages को सही तरीके से समझें। इस वीडियो में UPI transaction message की जानकारी और सावधानियों को आसान भाषा में समझाया गया है. #UPI #UPISafety #DigitalPayments #Sanskaroot"
         type: string
       tags:
         description: Comma-separated tags
         required: false
+        default: "UPI, UPI SMS, UPI safety, digital payments, payment message, online payment, Sanskaroot"
         type: string
       category_id:
         description: YouTube category ID (27 = Education)
