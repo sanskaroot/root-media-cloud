@@ -1,0 +1,231 @@
+name: Khargosh-Kachhua Cinematic YouTube Shorts
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/khargosh-kachhua-shorts.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: khargosh-kachhua-shorts-20261223
+  cancel-in-progress: false
+
+jobs:
+  render-qc-upload:
+    name: Build, QC and publish the Hindi moral-story Short
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout registered production
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.19.0"
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+
+      - name: Install FFmpeg and fonts
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
+
+      - name: Download exact 15 registered release assets
+        env:
+          GH_TOKEN: \${{ github.token }}
+          GH_REPO: \${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p work/source work/job work/output
+          gh release download Khargoshkachua --repo "$GH_REPO" --pattern "*.mp4" --dir work/source
+          python - <<'PY'
+          from pathlib import Path
+          expected = {
+            "287538533_1796178543008316.mp4","61789553_1796178549842685.mp4",
+            "1071537995_1796178555052487.mp4","11180186_1796178560075205.mp4",
+            "301507484_1796178566001520.mp4","496345410_1796178571614606.mp4",
+            "239756728_1796178576388853.mp4","246052563_1796178581954224.mp4",
+            "531892582_1796178588200308.mp4","191648480_1796178594600152.mp4",
+            "376214077_1796178599738616.mp4","930867637_1796178605924686.mp4",
+            "595254953_1796178613199458.mp4","911467177_1796178619879402.mp4",
+            "840092431_1796178626899134.mp4"
+          }
+          actual = {p.name for p in Path("work/source").glob("*.mp4")}
+          if actual != expected:
+              raise SystemExit(f"Release asset mismatch: expected {len(expected)}, found {len(actual)}; missing={sorted(expected-actual)}; extra={sorted(actual-expected)}")
+          print(f"EXACT_RELEASE_INVENTORY: {len(actual)} / 15")
+          PY
+
+      - name: Generate measured storyboard and HyperFrames composition
+        run: |
+          set -euo pipefail
+          python -m py_compile videos/khargosh-kachhua/build_shorts.py
+          python videos/khargosh-kachhua/build_shorts.py \
+            --assets-dir work/source \
+            --job-dir work/job \
+            --composition-dir videos/khargosh-kachhua/composition
+          cat work/job/scene_manifest.json
+
+      - name: Generate Hindi narration with free Hindi neural voice
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check edge-tts==7.2.3
+          edge-tts --voice hi-IN-MadhurNeural --rate=+4% \
+            --text-file videos/khargosh-kachhua/narration-hi.txt \
+            --write-media work/job/narration-hi.mp3
+          test -s work/job/narration-hi.mp3
+          ffprobe -v error -show_entries format=duration,size -of json work/job/narration-hi.mp3 | tee work/job/narration-probe.json
+
+      - name: Install pinned HyperFrames, GSAP and Devanagari font
+        run: |
+          set -euo pipefail
+          npm install --prefix videos/khargosh-kachhua --no-save --no-package-lock \
+            gsap@3.14.2 @fontsource/noto-sans-devanagari@5.3.2
+          mkdir -p videos/khargosh-kachhua/composition/assets/fonts
+          FONT_FILE="$(find videos/khargosh-kachhua/node_modules/@fontsource/noto-sans-devanagari/files -type f -name '*devanagari-400-normal.woff2' -print -quit)"
+          test -n "$FONT_FILE"
+          cp "$FONT_FILE" videos/khargosh-kachhua/composition/assets/fonts/NotoSansDevanagari.woff2
+          npx --yes hyperframes@0.10.18 --version
+
+      - name: Lint and render the full HyperFrames + GSAP composition
+        env:
+          HYPERFRAMES_NO_UPDATE_CHECK: "1"
+          HYPERFRAMES_SKIP_SKILLS: "1"
+          DO_NOT_TRACK: "1"
+        run: |
+          set -euo pipefail
+          npx --yes hyperframes@0.10.18 lint ./videos/khargosh-kachhua/composition
+          npx --yes hyperframes@0.10.18 render ./videos/khargosh-kachhua/composition \
+            --output work/output/khargosh-kachhua-hyperframes-intermediate.mp4 \
+            --fps 30 --quality draft --workers 1
+          test -s work/output/khargosh-kachhua-hyperframes-intermediate.mp4
+
+      - name: Finish vertical MP4 with narration, ambience and loudness control
+        shell: bash
+        run: |
+          set -euo pipefail
+          DURATION="$(python -c 'import json; print(json.load(open("work/job/scene_manifest.json"))["duration_seconds"])')"
+          FADE_START="$(python -c "print(max(0,float('$DURATION')-3))")"
+          ffmpeg -hide_banner -y \
+            -i work/output/khargosh-kachhua-hyperframes-intermediate.mp4 \
+            -i work/job/narration-hi.mp3 \
+            -f lavfi -i "anoisesrc=color=pink:amplitude=0.002:sample_rate=48000:duration=\${DURATION}" \
+            -filter_complex "[1:a]aresample=48000,volume=1.0,apad,atrim=duration=\${DURATION}[voice];[2:a]volume=0.035,highpass=f=180,lowpass=f=5200,afade=t=in:st=0:d=2,afade=t=out:st=\${FADE_START}:d=3[amb];[voice][amb]amix=inputs=2:duration=longest:dropout_transition=1,loudnorm=I=-14:TP=-1.5:LRA=11[a]" \
+            -map 0:v:0 -map "[a]" -t "$DURATION" \
+            -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -r 30 \
+            -c:a aac -b:a 192k -ar 48000 -movflags +faststart \
+            work/output/KHARGOSH-KACHHUA-CINEMATIC-SHORT.mp4
+          test -s work/output/KHARGOSH-KACHHUA-CINEMATIC-SHORT.mp4
+
+      - name: Run technical QC and capture inspection frames
+        shell: bash
+        run: |
+          set -euo pipefail
+          FINAL=work/output/KHARGOSH-KACHHUA-CINEMATIC-SHORT.mp4
+          mkdir -p work/job/qc-frames
+          ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,width,height,avg_frame_rate,pix_fmt,sample_rate,channels -of json "$FINAL" | tee work/job/final-ffprobe.json
+          python - <<'PY'
+          import hashlib, json, subprocess, sys
+          from pathlib import Path
+          p=Path("work/output/KHARGOSH-KACHHUA-CINEMATIC-SHORT.mp4")
+          d=json.loads(Path("work/job/final-ffprobe.json").read_text())
+          streams=d.get("streams",[])
+          v=next((s for s in streams if s.get("codec_type")=="video"),None)
+          a=next((s for s in streams if s.get("codec_type")=="audio"),None)
+          duration=float((d.get("format") or {}).get("duration",0))
+          manifest=json.loads(Path("work/job/scene_manifest.json").read_text())
+          checks={
+            "all_15_registered_clips_used":manifest.get("clip_count")==15 and len(manifest.get("clips",[]))==15,
+            "duration_matches_storyboard":abs(duration-float(manifest["duration_seconds"]))<=0.25,
+            "shorts_duration_under_180s":0<duration<180,
+            "vertical_1080x1920":bool(v and v.get("width")==1080 and v.get("height")==1920),
+            "30fps":bool(v and v.get("avg_frame_rate")=="30/1"),
+            "h264_yuv420p":bool(v and v.get("codec_name")=="h264" and v.get("pix_fmt")=="yuv420p"),
+            "aac_48khz_audio":bool(a and a.get("codec_name")=="aac" and a.get("sample_rate")=="48000"),
+            "file_over_1mb":p.stat().st_size>1_000_000
+          }
+          if not all(checks.values()):
+            print(json.dumps({"status":"FAIL","checks":checks},indent=2)); sys.exit("Final media QC failed")
+          report={"status":"PASS","duration_seconds":duration,"size_bytes":p.stat().st_size,
+            "sha256":hashlib.sha256(p.read_bytes()).hexdigest(),"video":v,"audio":a,
+            "checks":checks,"source_clip_count":len(manifest["clips"]),
+            "source_clip_sha256":[x["sha256"] for x in manifest["clips"]]}
+          Path("work/job/final-qc.json").write_text(json.dumps(report,indent=2)+"\n")
+          print(json.dumps(report,indent=2))
+          PY
+          for spec in "hook:1" "quarter:$(python -c 'import json; print(round(json.load(open("work/job/scene_manifest.json"))["duration_seconds"]*.25,2))')" "middle:$(python -c 'import json; print(round(json.load(open("work/job/scene_manifest.json"))["duration_seconds"]*.5,2))')" "threequarter:$(python -c 'import json; print(round(json.load(open("work/job/scene_manifest.json"))["duration_seconds"]*.75,2))')" "end:$(python -c 'import json; print(max(.2,round(json.load(open("work/job/scene_manifest.json"))["duration_seconds"]-.2,2)))')"; do
+            label="\${spec%%:*}"; at="\${spec#*:}"
+            ffmpeg -hide_banner -loglevel error -y -ss "$at" -i "$FINAL" -frames:v 1 "work/job/qc-frames/\${label}.png"
+          done
+          ffmpeg -hide_banner -i "$FINAL" -af volumedetect -vn -f null - 2> work/job/audio-levels.txt
+          grep -E "mean_volume|max_volume" work/job/audio-levels.txt
+          sha256sum "$FINAL" | tee work/job/final-sha256.txt
+
+      - name: Preserve final video and QC evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: khargosh-kachhua-cinematic-shorts-\${{ github.run_id }}
+          path: |
+            work/output/KHARGOSH-KACHHUA-CINEMATIC-SHORT.mp4
+            work/job/scene_manifest.json
+            work/job/storyboard-measured.md
+            work/job/edit-plan-measured.md
+            work/job/narration-hi.mp3
+            work/job/narration-probe.json
+            work/job/final-ffprobe.json
+            work/job/final-qc.json
+            work/job/final-sha256.txt
+            work/job/audio-levels.txt
+            work/job/qc-frames/
+          if-no-files-found: error
+          retention-days: 3
+
+      - name: Compile-check existing YouTube uploader
+        run: |
+          set -euo pipefail
+          python -m py_compile tools/youtube-uploader/upload.py
+          python -m pip install --disable-pip-version-check -r tools/youtube-uploader/requirements.txt
+
+      - name: Upload final QC-passing Short to YouTube
+        env:
+          YOUTUBE_CLIENT_ID: \${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: \${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: \${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          GITHUB_TOKEN: \${{ github.token }}
+          GITHUB_REPOSITORY: \${{ github.repository }}
+          GITHUB_DEFAULT_BRANCH: \${{ github.event.repository.default_branch }}
+          VIDEO_FILE: work/output/KHARGOSH-KACHHUA-CINEMATIC-SHORT.mp4
+          REQUEST_ID: KHARGOSH-KACHHUA-SHORTS-20261223
+          RELEASE_TAG: Khargoshkachua
+          ASSET_NAME: KHARGOSH-KACHHUA-CINEMATIC-SHORT.mp4
+          VIDEO_TITLE: "खरगोश की रफ्तार हारी, कछुए की लगन जीती! 🐢🐇 | Hindi Moral Story #Shorts"
+          VIDEO_DESCRIPTION: |
+            क्या तेज़ दौड़ने वाला ही हमेशा जीतता है? 🐇🐢
+            देखिए खरगोश और कछुए की मज़ेदार रेस, और सीखिए धैर्य, लगातार मेहनत और कभी हार न मानने की कहानी।
+
+            सीख: धीरे चलो, लेकिन रुकना मत!
+
+            ऐसी और प्यारी कहानियों के लिए Sanskaroot Kids को Subscribe करें।
+
+            #Shorts #HindiKahani #MoralStory #RabbitAndTortoise #SanskarootKids
+          VIDEO_TAGS: "खरगोश और कछुआ,खरगोश कछुआ कहानी,hindi moral story,hindi kahani,rabbit and tortoise,rabbit and turtle race,kids story hindi,moral stories for kids,bedtime story hindi,dhairya aur mehnat,patience story,sanskaroot kids,animated story,shorts"
+          CATEGORY_ID: "27"
+          MADE_FOR_KIDS: "true"
+          PRIVACY_STATUS: "public"
+          PUBLIC_CONFIRMATION: "APPROVE_PUBLIC_PUBLISH"
+          DRY_RUN: "false"
+        run: python tools/youtube-uploader/upload.py
