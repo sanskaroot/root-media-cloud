@@ -448,3 +448,6 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 **Verification:** all four new files and existing uploader/requirements fetched back from the rebased branch. Existing uploader confirms scheduled items are uploaded as private with `publishAt`, and dry-run exits before YouTube API calls. Runtime Python/YAML execution and Actions dry-run are still pending; no queue entries, OAuth reads, uploads or publications.
 
 **Status:** IMPLEMENTED / INTEGRATED on rebased branch; READBACK VERIFIED; RUNTIME TEST PENDING; fresh PR pending. Original stale PR #144 remains untouched.
+
+
+**PR CREATED — 2026-12-23:** Fresh rebased integration is proposed in PR #146: https://github.com/sanskaroot/root-media-cloud/pull/146. GitHub metadata refresh reports `mergeable=true`; PR remains OPEN and unmerged. No workflow runs or commit statuses are attached to the new head yet, so runtime validation remains pending. Original PR #144 is stale and remains untouched/open; do not merge it.
