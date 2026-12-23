@@ -426,3 +426,14 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - Exact register diagnosis and no-guessing policy: `register/SYA_SHAURYA_BHAWAN_45S_TEST.md` (commit `9ac3303fd5916d3de36cf0cfdb0a8112e0a4c592`).
 - IMPLEMENTED diagnostic artifact change: upload step now runs with `if: always()`, preserves transcript/source-probe and any partial render outputs, and warns rather than failing when final outputs are absent. Workflow commit `246dcbbd32157d2a7687f1dbe8f43d368efd98c7`.
 - Next: inspect actual transcript artifact, then repair sentence grouping/topic matching based on transcript evidence. Do not bypass sentence-safe narration or topic relevance.
+
+
+## Scheduled YouTube queue v1 — rebased integration — 2026-12-23
+
+**REGISTER FIRST — new integration branch:** `feat/youtube-scheduled-queue-v1-rebased-20261223`, based on current `main` HEAD `9d969afc5f87a508ef0cb7be26892056b56160f6`. Original PR #144 is 78 commits behind current main and diverged; do not merge that stale branch.
+
+**Scope:** Reapply the already-reviewed scheduled YouTube queue v1 files on current main without overwriting intervening main changes. Keep queue empty, default dry-run, exact Release tag/MP4 selection, per-item explicit public approval, private + publishAt scheduling, and existing idempotency ledger. Reuse existing OAuth secrets only; never read or expose secret values.
+
+**Acceptance gates:** (1) add this registration before implementation; (2) re-add workflow, empty queue config, strict validator and setup documentation; (3) inspect uploader integration and safety boundaries; (4) run available static/runtime checks and record evidence; (5) open a fresh PR against current main. Do not merge, enable scheduled live mode, or publish any video without explicit approval.
+
+**Status:** REGISTERED on rebased branch. Implementation and validation pending. No queue entries, uploads, or publications.
