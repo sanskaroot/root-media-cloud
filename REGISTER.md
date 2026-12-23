@@ -426,3 +426,33 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - Exact register diagnosis and no-guessing policy: `register/SYA_SHAURYA_BHAWAN_45S_TEST.md` (commit `9ac3303fd5916d3de36cf0cfdb0a8112e0a4c592`).
 - IMPLEMENTED diagnostic artifact change: upload step now runs with `if: always()`, preserves transcript/source-probe and any partial render outputs, and warns rather than failing when final outputs are absent. Workflow commit `246dcbbd32157d2a7687f1dbe8f43d368efd98c7`.
 - Next: inspect actual transcript artifact, then repair sentence grouping/topic matching based on transcript evidence. Do not bypass sentence-safe narration or topic relevance.
+
+
+## Khargosh–Kachhua cinematic Shorts production — 2026-12-23
+
+**User authorization:** The user supplied the GitHub Release containing the generated rabbit-and-tortoise race clips and explicitly authorized end-to-end editing, narration, metadata creation, QC, and direct YouTube Shorts upload without further questions. Public Shorts publication is included in that authorization. No paid generation service or new credentials are authorized/needed.
+
+**Register-first scope**
+- Repository: `sanskaroot/root-media-cloud`; default branch `main`.
+- Exact source release: `Khargoshkachua` — https://github.com/sanskaroot/root-media-cloud/releases/tag/Khargoshkachua
+- Source inventory read from GitHub Release: 15 MP4 assets; preserve every source asset unchanged.
+- Production output: one vertical 9:16 YouTube Short, 1080×1920, H.264/AAC, assembled in source-upload chronology using exact release assets.
+- Creative direction: engaging Hindi children's fable; strong 1–2 second hook, coherent narration, Hindi kinetic typography, sound design, transitions, clear moral, concise CTA/brand end-card. Keep original clip visuals intact; use HyperFrames + GSAP for motion-graphics/typography, FFmpeg for clip assembly, audio mix, vertical finishing and QC. Add Three.js only if it provides a deterministic, useful depth/particle layer without compromising render reliability or source footage.
+- Narration: generate Hindi voiceover in the cloud using a free voice path; no paid API. If cloud TTS is unavailable, fail closed and report the exact blocker rather than silently omit narration.
+- YouTube metadata: create optimized title, description, tags and hashtags; classify as Education/Film & Animation as appropriate. This is a child-oriented animal fable; set Made for Kids=true and disable comments through YouTube's platform behavior.
+- Upload: public YouTube Shorts upload is authorized by the user's explicit instruction in this conversation. Use only existing GitHub Actions secrets `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN`; never expose secret values.
+- No other releases, artifacts, videos, credentials, source files or unrelated workflows may be deleted or modified.
+
+**Production gates**
+1. Source release/15-asset inventory recorded before implementation.
+2. Probe each clip, confirm codecs/durations/portrait-or-landscape dimensions, derive deterministic chronology from the numeric timestamp embedded in each exact filename, and create a storyboard/edit plan.
+3. Render with pinned HyperFrames/GSAP and FFmpeg. Prefer one worker; no laptop/Blender full-frame render.
+4. Run ffprobe, duration/resolution/frame-rate/audio checks, black-frame scan, clip-order/coverage checks, audio peak/loudness checks, and inspect representative frames. Fail closed on missing assets, malformed media, missing narration or failed QC.
+5. Upload only after all QC gates pass. Upload one public Short with Made for Kids=true; use a unique idempotency request ID and write back the YouTube video ID/URL to a production ledger.
+6. Record workflow run URL, commit SHA, output SHA-256, technical QC evidence, upload ledger and any blocker.
+
+**Initial evidence**
+- Release tag `Khargoshkachua` exists and contains 15 uploaded MP4 assets (all content-type video/mp4); exact names and sizes were read from the GitHub Releases API.
+- No rendering or upload has yet been claimed for this job.
+
+**Status:** REGISTERED — implementation pending.
