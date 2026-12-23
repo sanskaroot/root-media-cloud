@@ -437,3 +437,14 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 **Acceptance gates:** (1) add this registration before implementation; (2) re-add workflow, empty queue config, strict validator and setup documentation; (3) inspect uploader integration and safety boundaries; (4) run available static/runtime checks and record evidence; (5) open a fresh PR against current main. Do not merge, enable scheduled live mode, or publish any video without explicit approval.
 
 **Status:** REGISTERED on rebased branch. Implementation and validation pending. No queue entries, uploads, or publications.
+
+
+**IMPLEMENTATION READBACK — 2026-12-23:** Reapplied the four queue files on current main after registration. Empty queue config retained; workflow remains dry-run by default and requires the repository Actions variable for scheduled execution. Exact asset matching and uploader's own validation/idempotency ledger are reused. Readback blob SHAs:
+- Workflow: `f030baa818ac5a63883377d58596ed9a8301cfd3`
+- Queue config: `0ee90386797f1db8324c0500775257f01f8960c3`
+- Validator: `7b3dad8205ab206ae8bfa12bd2dc6d993ea92e39`
+- Documentation: `8af127c99153d58dbb23c209bd08daaf704302e5`
+
+**Verification:** all four new files and existing uploader/requirements fetched back from the rebased branch. Existing uploader confirms scheduled items are uploaded as private with `publishAt`, and dry-run exits before YouTube API calls. Runtime Python/YAML execution and Actions dry-run are still pending; no queue entries, OAuth reads, uploads or publications.
+
+**Status:** IMPLEMENTED / INTEGRATED on rebased branch; READBACK VERIFIED; RUNTIME TEST PENDING; fresh PR pending. Original stale PR #144 remains untouched.
