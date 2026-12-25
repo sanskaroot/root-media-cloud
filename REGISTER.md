@@ -553,3 +553,9 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - Checks: source blob SHA, all non-empty instructional source lines accounted for, unique stable IDs, source text/line integrity, board and VO mappings present, table row/cell extraction parity, and required MCQ/answer/solution line coverage.
 - Explicit limitation: validator confirms mapping integrity only; it does not claim narration audio, visual rendering, legibility, sync, or final MP4 quality.
 - No credentials, paid services, external network calls, destructive operations, or publishing actions.
+
+
+## Chapter 03 GitHub Actions coverage gate — registered before workflow code — 2026-12-25
+- Add a free GitHub Actions workflow triggered by relevant Chapter 03 pull-request/push changes and manual dispatch.
+- Workflow runs only the standard-library source/manifest/storyboard coverage validator; no TTS, render, upload, secrets, paid APIs or destructive actions.
+- Expected evidence: workflow run URL and validator output. A green workflow validates mapping integrity only, not the eventual MP4.
