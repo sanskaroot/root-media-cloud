@@ -1,0 +1,46 @@
+# Chapter 3 — Sectors of the Indian Economy
+
+Date: 2026-12-25
+Status: SOURCE REGISTRATION — source script to be stored verbatim; production pending
+
+## User-approved production brief
+- One complete English-language educational documentary video.
+- Narration: one consistent, pleasant English TTS voice, generated as one continuous narration track where practical.
+- Final output: 1280×720 (720p), 30 fps, H.264/yuv420p, AAC 192 kbps.
+- Visual approach: cinematic Sanskar host plus deterministic full-screen educational boards. Use HyperFrames + GSAP for typography, transitions, camera-like motion and visual sequencing; use Three.js selectively for meaningful 2.5D/3D explanatory scenes; use FFmpeg/RME for final assembly.
+- Every topic, line, figure, table, MCQ, answer and explanation in the supplied source must be represented on screen and covered in narration. No omissions, silent truncation, clipped text or unreadable dense layouts.
+- One complete video only; no chapter splitting into separate deliverables.
+- Free-first. No paid services, new credentials, public publishing or destructive changes without separate approval.
+
+## Source preservation
+- Store the user-provided source script in `production/sanskaroot-kids/chapter-03/source.md` without silently rewriting factual claims.
+- Create a separate editorial/fact-check ledger for questionable or conflicting claims; retain the original text and explicitly annotate any proposed corrections.
+- The source includes all five economic sectors; primary-sector revolutions and summary table; GDP contribution table; secondary-sector employment trends; sunrise sectors; organized/unorganized comparison; six questions; answer key and full explanations.
+- Known internal source conflict to review before final educational narration: Q1 answer key marks (a), while its explanation lists all three causes and therefore supports (d). Q3 wording/options may permit multiple correct answers. Do not silently alter; resolve in an editorial ledger and keep source wording available.
+
+## Storyboard and production architecture
+1. Build a line-by-line source inventory and stable content IDs.
+2. Build a single English narration script covering every source content ID, with simple child-friendly explanations and examples; retain all original facts/tables/questions.
+3. Generate one consistent English TTS narration track; select the clearest natural-sounding free-first voice available in the RMC environment, and record exact voice/model/settings.
+4. Create full-screen HTML/CSS learning boards for all text-heavy material and exact tables; animate every heading, bullet, row and key figure using HyperFrames + GSAP.
+5. Add a limited number of high-quality cinematic host/key visual scenes; use Three.js for selective 2.5D/3D only where it improves understanding, not as decoration that competes with reading.
+6. Use a coherent visual language, readable typography, strong color contrast, meaningful motion, smooth transitions and safe margins.
+7. Assemble one continuous 720p video with RME/FFmpeg, narration-led timing and synchronized captions.
+8. Validate source coverage, TTS continuity/pronunciation, board legibility, timing, audio sync, frame dimensions/codecs and full decode.
+
+## Acceptance gates
+- Source file read-back matches the supplied content and includes every section/table/question/solution.
+- Content inventory has no unassigned source lines or data values.
+- Narration script maps every content ID; no topic is skipped.
+- All tables are fully represented; dense data may span multiple animated boards but must not be dropped.
+- Every MCQ, option, answer and explanation is visible and narrated.
+- English narration uses one consistent voice and has no missing/corrupt segments.
+- HyperFrames/GSAP animation is smooth and does not compromise readability; Three.js scenes remain purposeful and performant.
+- Final file is exactly 1280×720 at 30 fps, H.264/yuv420p with AAC 192 kbps; FFprobe metadata and full FFmpeg decode pass.
+- One final MP4 only; no public upload without separate authorization.
+
+## Current status
+- REGISTERED: Chapter 3 production brief and content-preservation requirements.
+- SOURCE: pending commit/read-back verification.
+- SCRIPT/STORYBOARD/TTS/RENDER: not yet implemented.
+- TEST EVIDENCE: no render or QC claimed yet.
