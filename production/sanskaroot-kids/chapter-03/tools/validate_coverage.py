@@ -13,6 +13,7 @@ CHAPTER = ROOT / "production" / "sanskaroot-kids" / "chapter-03"
 SOURCE = CHAPTER / "source.md"
 MANIFEST = CHAPTER / "coverage-manifest.json"
 STORYBOARD = CHAPTER / "storyboard.md"
+NARRATION = CHAPTER / "narration-script.md"
 
 
 def git_blob_sha(text: str) -> str:
@@ -45,6 +46,7 @@ def main() -> int:
     source_lines = source_text.splitlines()
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     storyboard_text = STORYBOARD.read_text(encoding="utf-8")
+    narration_text = NARRATION.read_text(encoding="utf-8")
 
     errors: list[str] = []
     if git_blob_sha(source_text) != manifest.get("source_blob_sha"):
@@ -103,6 +105,43 @@ def main() -> int:
         for line_no in range(start, end + 1):
             if line_no in expected and line_no not in by_line:
                 errors.append(f"required MCQ/solution source line {line_no} is unmapped")
+
+    # Verify that every source inventory entry has an actual narration-script segment.
+    segment_headers = re.findall(
+        r"^## (VO-\\d{3}) — (SRC-L\\d{3}) \\(source line (\\d+)\\)$",
+        narration_text,
+        flags=re.MULTILINE,
+    )
+    script_by_line = {int(line): (vo_id, source_id) for vo_id, source_id, line in segment_headers}
+    if len(segment_headers) != len(inventory):
+        errors.append(
+            f"narration segment count mismatch; script={len(segment_headers)}, "
+            f"inventory={len(inventory)}"
+        )
+    for line_no, item in by_line.items():
+        vo_id = f"VO-{line_no:03d}"
+        if script_by_line.get(line_no) != (vo_id, item.get("id")):
+            errors.append(f"line {line_no}: narration segment header missing or mismatched")
+            continue
+        header = f"## {vo_id} — {item.get('id')} (source line {line_no})"
+        start = narration_text.find(header)
+        next_start = narration_text.find("\\n## VO-", start + len(header))
+        segment = narration_text[start:] if next_start < 0 else narration_text[start:next_start]
+        if f"- Source: {item.get('text')}" not in segment:
+            errors.append(f"line {line_no}: narration segment does not preserve source text")
+        if "- Narration: " not in segment:
+            errors.append(f"line {line_no}: narration text is missing")
+        expected_boards = ", ".join(item.get("board_ids", []))
+        if f"- Board: {expected_boards}" not in segment:
+            errors.append(f"line {line_no}: narration board mapping differs from manifest")
+        if item.get("text", "").strip().startswith("|") and "---" in item.get("text", ""):
+            if "- Type: formatting_only" not in segment:
+                errors.append(f"line {line_no}: table separator must be formatting_only")
+
+    if manifest.get("narration_script_blob_sha") != git_blob_sha(narration_text):
+        errors.append("narration-script.md Git blob SHA does not match manifest")
+    if manifest.get("narration_segments") != len(segment_headers):
+        errors.append("manifest narration_segments count is stale")
 
     if manifest.get("counts", {}).get("instructional_source_lines") != len(expected):
         errors.append("manifest instructional_source_lines count is stale")
