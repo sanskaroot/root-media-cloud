@@ -507,3 +507,11 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - Known editorial checks: Q1 key (a) conflicts with explanation supporting (d); Q3 options may allow multiple correct answers. Resolve transparently before final narration.
 - One final video only. Free-first; no new paid services/credentials or public upload without separate approval.
 - **Status:** production brief REGISTERED. Source file, storyboard, TTS, renderer integration, final render and QC remain pending until separately evidenced.
+
+
+### Chapter 3 source + storyboard progress — 2026-12-25
+- Source saved/read-back verified: `production/sanskaroot-kids/chapter-03/source.md` (18,057 characters; includes GDP table, revolution table, organized/unorganized table, all six MCQs, answer key and solutions).
+- Storyboard draft saved: `production/sanskaroot-kids/chapter-03/storyboard.md` (S00–S13 sequence; full-screen readable boards, line-by-line coverage requirements, HyperFrames/GSAP and selective Three.js direction).
+- Editorial ledger saved: `production/sanskaroot-kids/chapter-03/editorial-fact-check.md`; includes Q1 key conflict, Q3 multiple-valid-answer issue, revolution table attribution checks, GDP-vs-GVA denominator concern, and initial references to PIB, ICAR-CIWA, Economic Survey and RBI.
+- Existing HyperFrames CLI 0.10.18 + GSAP 3.14.2 workflows inspected for reuse. Existing samples are pilot/reference workflows only.
+- **Status:** SOURCE SAVED / READ-BACK VERIFIED; STORYBOARD DRAFTED; EDITORIAL FACT-CHECK OPEN. English TTS, full chapter composition, Three.js scenes, 720p render and QC are pending. No final MP4 or runtime success claimed.
