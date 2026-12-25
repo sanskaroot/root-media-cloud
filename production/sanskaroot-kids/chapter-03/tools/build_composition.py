@@ -144,7 +144,7 @@ doc=f"""<!doctype html>
 *{{box-sizing:border-box}}html,body{{margin:0;width:100%;height:100%;overflow:hidden;background:#07111f;color:#f7f4ec;font-family:Inter,'Arial',sans-serif}}
 #root{{position:relative;width:1280px;height:720px;overflow:hidden;background:radial-gradient(ellipse at 78% 15%,#173b4c 0%,#0b1b2b 42%,#070d18 100%);}}
 #space{{position:absolute;inset:0;width:1280px;height:720px;opacity:.8}}
-.board{{position:absolute;inset:0;opacity:0;visibility:hidden}}
+.board{{position:absolute;inset:0}}
 </style></head>
 <body><div id="root" data-composition-id="root" data-start="0" data-width="1280" data-height="720" data-duration="{duration:.3f}">
 <canvas id="space"></canvas>{''.join(sections)}
@@ -190,7 +190,13 @@ assert all(x["duration"] > 0 for x in board_records), "Every board must have a p
 assert abs(duration-target) < 0.05, f"Board timeline {duration:.3f}s does not align to narration {target:.3f}s"
 (OUT/"index.html").write_text(doc,encoding="utf-8")
 (OUT/"board-timing.json").write_text(json.dumps({"width":1280,"height":720,"fps":30,"duration_seconds":duration,"boards":board_records},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-assert all('<template>' in (BOARDS_DIR/f"{x['id']}.html").read_text(encoding="utf-8") and f'data-composition-id="{x["id"]}"' in (BOARDS_DIR/f"{x['id']}.html").read_text(encoding="utf-8") for x in board_records)
+for board in board_records:
+    bid=board["id"]
+    child_text=(BOARDS_DIR/f"{bid}.html").read_text(encoding="utf-8")
+    assert "<template>" in child_text, f"Missing template wrapper: {bid}"
+    assert f'data-composition-id="{bid}"' in child_text, f"Child composition ID mismatch: {bid}"
+    assert f'window.__timelines["{bid}"]' in child_text, f"Child GSAP timeline missing: {bid}"
+    assert f'data-composition-id="{bid}"' in doc, f"Host composition ID missing: {bid}"
 print("PREFLIGHT=PASS deterministic Three.js / GSAP parent + 65 matched child timelines / narration alignment")
 print(f"BOARDS={len(board_records)}")
 print(f"DURATION_SECONDS={duration:.3f}")
