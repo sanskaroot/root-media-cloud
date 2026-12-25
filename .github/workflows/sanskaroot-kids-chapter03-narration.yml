@@ -1,0 +1,70 @@
+name: Sanskaroot Kids Chapter 03 — English Narration
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "production/sanskaroot-kids/chapter-03/narration-script.md"
+      - "production/sanskaroot-kids/chapter-03/tools/generate_narration.py"
+      - ".github/workflows/sanskaroot-kids-chapter03-narration.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chapter03-narration-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  generate-english-narration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install FFmpeg and Python dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python3 -m pip install --disable-pip-version-check edge-tts==7.2.3
+      - name: Verify complete narration segment count
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          p=Path("production/sanskaroot-kids/chapter-03/narration-script.md")
+          text=p.read_text(encoding="utf-8")
+          segments=re.findall(r"(?m)^## (VO-\\d{3}) — (SRC-L\\d{3}) \\(source line (\\d+)\\)$",text)
+          assert len(segments)==230, f"Expected 230 source segments, found {len(segments)}"
+          assert len({x[0] for x in segments})==230, "Duplicate VO IDs"
+          print(f"PASS: {len(segments)} source-linked narration records")
+          PY
+      - name: Generate one consistent English Neural voice track
+        run: python3 production/sanskaroot-kids/chapter-03/tools/generate_narration.py
+      - name: Verify audio file and timing manifest
+        run: |
+          set -euo pipefail
+          test -s production/sanskaroot-kids/chapter-03/audio/chapter-03-english-narration.mp3
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("production/sanskaroot-kids/chapter-03/audio/narration-timings.json")
+          d=json.loads(p.read_text())
+          assert d["voice"]=="en-US-AriaNeural"
+          assert d["segment_count"]==227, d["segment_count"]
+          assert d["total_duration_seconds"]>0
+          print("PASS:",d["voice"],d["segment_count"],round(d["total_duration_seconds"],2),"seconds")
+          PY
+          ffprobe -v error -show_entries format=duration,size -of json production/sanskaroot-kids/chapter-03/audio/chapter-03-english-narration.mp3
+      - name: Upload narration artifact for production use
+        uses: actions/upload-artifact@v4
+        with:
+          name: sanskaroot-kids-chapter03-english-narration
+          path: production/sanskaroot-kids/chapter-03/audio/
+          if-no-files-found: error
+          retention-days: 14
