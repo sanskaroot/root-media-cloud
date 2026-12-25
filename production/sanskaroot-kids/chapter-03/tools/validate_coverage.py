@@ -17,7 +17,7 @@ STORYBOARD = CHAPTER / "storyboard.md"
 
 def git_blob_sha(text: str) -> str:
     payload = text.encode("utf-8")
-    header = f"blob {len(payload)}\\0".encode("ascii")
+    header = f"blob {len(payload)}\0".encode("ascii")
     return hashlib.sha1(header + payload).hexdigest()
 
 
@@ -34,8 +34,8 @@ def parse_table_cells(lines: list[str]) -> list[tuple[int, int, str]]:
 
 
 def storyboard_board_ids(text: str) -> set[str]:
-    ids = set(re.findall(r"BRD-\\d{3}", text))
-    for start, end in re.findall(r"BRD-(\\d{3})[–-]BRD-(\\d{3})", text):
+    ids = set(re.findall(r"BRD-\d{3}", text))
+    for start, end in re.findall(r"BRD-(\d{3})[–-]BRD-(\d{3})", text):
         ids.update(f"BRD-{number:03d}" for number in range(int(start), int(end) + 1))
     return ids
 
