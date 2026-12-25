@@ -587,3 +587,9 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 ## Chapter 03 narration-script integrity gate — registered before code — 2026-12-25
 - Extend the validator to verify the generated narration script against all source inventory records, VO IDs, source text, board IDs, and formatting-only separator handling.
 - Add no external calls, credentials, paid services or rendering dependencies.
+
+
+**Narration-script integrity implementation — 2026-12-25**
+- Extended tools/validate_coverage.py to require one narration-script segment for each of the 230 inventoried source lines, verify source text and board mapping, and verify the narration file Git blob SHA against the manifest.
+- The generated narration script remains pending natural-voice selection, pronunciation review and audio generation.
+- Awaiting GitHub Actions rerun for the extended validator.
