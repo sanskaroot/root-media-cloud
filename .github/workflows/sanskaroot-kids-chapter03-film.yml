@@ -115,23 +115,28 @@ jobs:
         run: |
           set -euo pipefail
           OUT=production/sanskaroot-kids/chapter-03/output/SANSKAROOT-KIDS-CHAPTER-03-720p.mp4
-          ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,width,height,r_frame_rate,pix_fmt,sample_rate -of json "$OUT" | tee production/sanskaroot-kids/chapter-03/output/ffprobe.json
+          ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,width,height,r_frame_rate,avg_frame_rate,pix_fmt,sample_rate -of json "$OUT" | tee production/sanskaroot-kids/chapter-03/output/ffprobe.json
           python3 - <<'PY'
           import json
           from pathlib import Path
-          d=json.loads(Path("production/sanskaroot-kids/chapter-03/output/ffprobe.json").read_text())
+          chapter=Path("production/sanskaroot-kids/chapter-03")
+          d=json.loads((chapter/"output/ffprobe.json").read_text())
+          narration=json.loads((chapter/"audio/narration-timings.json").read_text())
           v=next(x for x in d["streams"] if x["codec_type"]=="video")
           a=next(x for x in d["streams"] if x["codec_type"]=="audio")
+          final_duration=float(d["format"]["duration"])
+          narration_duration=float(narration["total_duration_seconds"])
           checks={
             "1280x720":(v.get("width"),v.get("height"))==(1280,720),
             "H264":v.get("codec_name")=="h264",
             "yuv420p":v.get("pix_fmt")=="yuv420p",
             "30fps":v.get("avg_frame_rate")=="30/1",
             "AAC":a.get("codec_name")=="aac",
-            "192kHz_audio_rate":a.get("sample_rate")=="48000",
+            "48kHz_audio_rate":a.get("sample_rate")=="48000",
+            "complete_narration_duration":abs(final_duration-narration_duration)<=0.5,
           }
-          print(checks)
-          assert all(checks.values()), "Final media metadata failed"
+          print({"checks":checks,"final_duration":final_duration,"narration_duration":narration_duration})
+          assert all(checks.values()), "Final media metadata or complete narration duration failed"
           PY
           ffmpeg -v error -i "$OUT" -f null -
       - name: Upload complete film and evidence
