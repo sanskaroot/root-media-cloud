@@ -577,3 +577,13 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - Speak table rows as explicit labelled values; repeat table headings where needed. Preserve all options, answer-key entries and complete explanations.
 - Produce a generated narration script artifact linked to source IDs, board IDs and VO IDs. Validate one-to-one source coverage before selecting/testing a TTS voice.
 - This batch does not generate audio or imply final video completion.
+
+
+**Narration script generated — 2026-12-25**
+- Added production/sanskaroot-kids/chapter-03/narration-script.md with 230 source-linked VO segments: 227 spoken segments plus 3 formatting-only Markdown table separators.
+- Each segment carries a source line ID, source line number, planned board IDs, original source text and narration text. Table rows are converted into labelled spoken values.
+- Manifest now records the narration-script blob SHA and pending voice-review status. No audio has been generated; voice selection remains pending.
+
+## Chapter 03 narration-script integrity gate — registered before code — 2026-12-25
+- Extend the validator to verify the generated narration script against all source inventory records, VO IDs, source text, board IDs, and formatting-only separator handling.
+- Add no external calls, credentials, paid services or rendering dependencies.
