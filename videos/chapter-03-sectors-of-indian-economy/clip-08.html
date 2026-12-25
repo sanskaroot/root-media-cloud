@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280,height=720,initial-scale=1">
+<title>Clip 08 — Revolutions in Primary Sector (Part 3)</title>
+<link rel="stylesheet" href="./shared/studio.css">
+<style>
+  .rev-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+  .rev-card { padding: 13px 14px; border-top: 4px solid #38bdf8; }
+  .rev-name { font-size: 17px; font-weight: 900; color: #fff; }
+  .rev-year { font-size: 12px; font-weight: 800; color: #fde68a; margin-top: 3px; }
+  .rev-meta { font-size: 12.5px; font-weight: 700; color: #93c5fd; margin-top: 5px; }
+  .rev-desc { font-size: 12.5px; color: #cbd5e1; margin-top: 4px; line-height: 1.3; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="root" data-width="1280" data-height="720" data-start="0" data-duration="10">
+  <canvas id="three-canvas"></canvas>
+  <div class="studio-vignette"></div>
+
+  <div class="top-bar">
+    <div class="series-pill"><span class="series-dot"></span>INDIAN ECONOMY • DOCUMENTARY SERIES</div>
+    <div class="clip-badge">CLIP 08 / 15 • REVOLUTIONS (PART 3)</div>
+  </div>
+
+  <div class="educator-wrap" id="educator"></div>
+
+  <div class="content-zone">
+    <div class="eyebrow beat" id="b1-eye" style="color:#38bdf8;">PRIMARY SECTOR • COMPLETE REVOLUTIONS MATRIX</div>
+    <div class="title-lg beat" id="b1-title">BROWN, SILVER, BLACK &amp; <span class="hl-emerald">MODERN</span></div>
+
+    <div class="rev-grid-3">
+      <div class="glass-panel rev-card beat" id="m1" style="border-top-color:#b45309;">
+        <div class="rev-name" style="color:#fdba74;">BROWN REVOLUTION</div>
+        <div class="rev-year">1970s • Hirial Chaudri</div>
+        <div class="rev-meta">Leather, Cocoa &amp; Non-Conv. Energy</div>
+        <div class="rev-desc">Modern tanning &amp; quality control</div>
+      </div>
+
+      <div class="glass-panel rev-card beat" id="m2" style="border-top-color:#e2e8f0;">
+        <div class="rev-name" style="color:#f1f5f9;">SILVER &amp; SILVER FIBER</div>
+        <div class="rev-year">1969–78 (Indira Gandhi) | 2000s</div>
+        <div class="rev-meta">Eggs/Poultry &amp; Cotton</div>
+        <div class="rev-desc">Improved breeding &amp; feed quality</div>
+      </div>
+
+      <div class="glass-panel rev-card beat" id="m3" style="border-top-color:#475569;">
+        <div class="rev-name" style="color:#94a3b8;">BLACK REVOLUTION</div>
+        <div class="rev-year">Petroleum Products</div>
+        <div class="rev-meta">Exploration &amp; Drilling Tech</div>
+        <div class="rev-desc">Enhance fuel output &amp; processing</div>
+      </div>
+
+      <div class="glass-panel rev-card beat" id="m4" style="border-top-color:#10b981;">
+        <div class="rev-name hl-emerald">EVERGREEN REVOLUTION</div>
+        <div class="rev-year">2014–2022 • M.S. Swaminathan</div>
+        <div class="rev-meta">Overall Agriculture Output</div>
+        <div class="rev-desc">Sustainable long-term productivity</div>
+      </div>
+
+      <div class="glass-panel rev-card beat" id="m5" style="border-top-color:#d97706;">
+        <div class="rev-name hl-gold">ROUND REVOLUTION</div>
+        <div class="rev-year">1965–2005</div>
+        <div class="rev-meta">Potato Production</div>
+        <div class="rev-desc">High-yield tuber cultivation</div>
+      </div>
+
+      <div class="glass-panel rev-card beat" id="m6" style="border-top-color:#38bdf8;">
+        <div class="rev-name hl-cyan">PROTEIN REVOLUTION</div>
+        <div class="rev-year">Up to 2020 • Narendra Modi</div>
+        <div class="rev-meta">Higher Agricultural Production</div>
+        <div class="rev-desc">Technology-driven nutrition output</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="clip-progress"><div class="clip-progress-fill"></div></div>
+</div>
+
+<script src="./node_modules/gsap/dist/gsap.min.js"></script>
+<script src="./node_modules/three/build/three.min.js"></script>
+<script src="./shared/studio-engine.js"></script>
+<script>
+StudioEngine.mountEducator("#educator");
+const studio3D = StudioEngine.createStudio3D("#three-canvas", (scene, camera) => {
+  const wheel = new THREE.Group();
+  wheel.position.set(1.8, 0.2, -2.5);
+  const ring = new THREE.Mesh(
+    new THREE.TorusGeometry(3.2, 0.08, 12, 64),
+    new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.5, roughness: 0.25, transparent: true, opacity: 0.6 })
+  );
+  wheel.add(ring);
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2;
+    const node = new THREE.Mesh(
+      new THREE.SphereGeometry(0.32, 16, 16),
+      new THREE.MeshStandardMaterial({ color: [0xb45309, 0xe2e8f0, 0x475569, 0x10b981, 0xd97706, 0x38bdf8][i] })
+    );
+    node.position.set(Math.cos(a) * 3.2, Math.sin(a) * 3.2, 0);
+    wheel.add(node);
+  }
+  scene.add(wheel);
+
+  return (t, p) => {
+    camera.position.x = 1.6 - p * 1.4;
+    camera.position.z = 11.5 + p * 1.5;
+    camera.lookAt(0.8, 0.3, 0);
+    wheel.rotation.z = t * 0.4;
+  };
+});
+
+const tl = StudioEngine.createClipTimeline(10, studio3D);
+tl.from("#b1-eye", { y: 16, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.1);
+tl.from("#b1-title", { x: -40, opacity: 0, duration: 0.55, ease: "power3.out" }, 0.25);
+tl.from("#m1", { y: 24, opacity: 0, scale: 0.92, duration: 0.5, ease: "back.out(1.4)" }, 1.2);
+tl.from("#m2", { y: 24, opacity: 0, scale: 0.92, duration: 0.5, ease: "back.out(1.4)" }, 2.7);
+tl.from("#m3", { y: 24, opacity: 0, scale: 0.92, duration: 0.5, ease: "back.out(1.4)" }, 4.2);
+tl.from("#m4", { y: 24, opacity: 0, scale: 0.92, duration: 0.5, ease: "back.out(1.4)" }, 5.7);
+tl.from("#m5", { y: 24, opacity: 0, scale: 0.92, duration: 0.5, ease: "back.out(1.4)" }, 7.0);
+tl.from("#m6", { y: 24, opacity: 0, scale: 0.92, duration: 0.5, ease: "back.out(1.4)" }, 8.2);
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+name: Chapter 3 — Sectors of the Indian Economy (15-Clip Render & QC)
+on:
+  workflow_dispatch:
+    inputs:
+      quality:
+        description: Render quality (draft or high)
+        required: false
+        default: draft
+permissions:
+  contents: read
+concurrency:
+  group: chapter-03-sectors-indian-economy
+  cancel-in-progress: false
+jobs:
+  render-chapter-03:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Set up Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.19.0'
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Install Chapter 3 dependencies
+        run: npm install --prefix videos/chapter-03-sectors-of-indian-economy
+      - name: Lint all 15 clips
+        env:
+          HYPERFRAMES_NO_UPDATE_CHECK: '1'
+          HYPERFRAMES_SKIP_SKILLS: '1'
+          DO_NOT_TRACK: '1'
+        run: |
+          cd videos/chapter-03-sectors-of-indian-economy
+          for i in $(seq -w 1 15); do
+            npx --yes hyperframes@0.10.72 lint "clip-${i}.html"
+          done
+      - name: Render all 15 clips and concatenate master
+        env:
+          HYPERFRAMES_NO_UPDATE_CHECK: '1'
+          HYPERFRAMES_SKIP_SKILLS: '1'
+          DO_NOT_TRACK: '1'
+        run: |
+          mkdir -p renders/chapter-03-clips
+          cd videos/chapter-03-sectors-of-indian-economy
+          : > ../../renders/concat.txt
+          for i in $(seq -w 1 15); do
+            npx --yes hyperframes@0.10.72 render "clip-${i}.html" \
+              --output "../../renders/chapter-03-clips/clip-${i}.mp4" \
+              --fps 24 --quality "${{ github.event.inputs.quality || 'draft' }}" --workers 1
+            echo "file 'chapter-03-clips/clip-${i}.mp4'" >> ../../renders/concat.txt
+          done
+          cd ../../renders
+          ffmpeg -y -f concat -safe 0 -i concat.txt -c copy chapter-03-sectors-indian-economy-full.mp4
+      - name: Upload rendered clips and full documentary
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: chapter-03-sectors-indian-economy
+          path: |
+            renders/chapter-03-clips/
+            renders/chapter-03-sectors-indian-economy-full.mp4
+          retention-days: 7

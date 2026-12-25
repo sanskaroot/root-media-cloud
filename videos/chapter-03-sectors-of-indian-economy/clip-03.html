@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280,height=720,initial-scale=1">
+<title>Clip 03 — Secondary Sector: Role &amp; Importance</title>
+<link rel="stylesheet" href="./shared/studio.css">
+<style>
+  .grid-2 { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; margin-top: 18px; }
+  .panel { padding: 18px 20px; }
+  .transform-box { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; padding: 14px; border-radius: 14px; background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.35); }
+  .t-node { padding: 10px 14px; border-radius: 10px; background: rgba(15, 23, 42, 0.65); font-size: 14px; font-weight: 800; color: #fff; text-align: center; }
+  .infra-row { display: flex; gap: 10px; margin-top: 12px; }
+  .infra-pill { flex: 1; padding: 10px; border-radius: 10px; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35); font-size: 14px; font-weight: 800; text-align: center; color: #e0f2fe; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="root" data-width="1280" data-height="720" data-start="0" data-duration="10">
+  <canvas id="three-canvas"></canvas>
+  <div class="studio-vignette"></div>
+
+  <div class="top-bar">
+    <div class="series-pill"><span class="series-dot"></span>INDIAN ECONOMY • DOCUMENTARY SERIES</div>
+    <div class="clip-badge">CLIP 03 / 15 • SECONDARY SECTOR</div>
+  </div>
+
+  <div class="educator-wrap" id="educator"></div>
+
+  <div class="content-zone">
+    <div class="eyebrow beat" id="b1-eye" style="color:#fbbf24;">SECTOR 02 • MANUFACTURING &amp; INFRASTRUCTURE</div>
+    <div class="title-xl beat" id="b1-title"><span class="hl-gold">SECONDARY</span> SECTOR</div>
+
+    <div class="grid-2">
+      <!-- ROLE -->
+      <div class="glass-panel glass-accent-gold panel beat" id="p-role">
+        <span class="tag" style="background:rgba(251,191,36,0.2);border-color:rgba(251,191,36,0.45);color:#fde68a;">ROLE</span>
+        <div class="card-title" style="margin-top:10px;">Manufacturing &amp; Processing</div>
+        <div class="transform-box beat" id="t-flow">
+          <div class="t-node">RAW<br>MATERIALS</div>
+          <div class="hl-gold" style="font-size:22px;font-weight:900;">⟶</div>
+          <div class="t-node" style="border:1px solid #fbbf24;">FACTORY<br>PROCESS</div>
+          <div class="hl-emerald" style="font-size:22px;font-weight:900;">⟶</div>
+          <div class="t-node" style="background:rgba(16,185,129,0.25);">FINISHED<br>GOODS</div>
+        </div>
+        <div style="margin-top:16px;" class="beat" id="infra-box">
+          <div class="card-title" style="font-size:17px;">Infrastructure Building</div>
+          <div class="infra-row">
+            <div class="infra-pill">ROADS</div>
+            <div class="infra-pill">BUILDINGS</div>
+            <div class="infra-pill">BRIDGES</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- IMPORTANCE -->
+      <div class="glass-panel glass-accent-cyan panel beat" id="p-imp">
+        <span class="tag">IMPORTANCE</span>
+        <div style="margin-top:14px;" class="beat" id="i1">
+          <div class="card-title hl-gold">1. Value Addition</div>
+          <div class="card-sub">Transforms low-value raw inputs into high-value goods</div>
+          <div style="display:flex;align-items:center;gap:12px;margin-top:10px;">
+            <span style="font-size:13px;font-weight:700;color:#94a3b8;">RAW 1x</span>
+            <div style="flex:1;height:12px;border-radius:99px;background:rgba(255,255,255,0.1);overflow:hidden;">
+              <div id="val-bar" style="height:100%;width:15%;background:linear-gradient(90deg,#fbbf24,#f97316);"></div>
+            </div>
+            <span class="hl-gold" style="font-size:14px;font-weight:900;">VALUE 5x+</span>
+          </div>
+        </div>
+        <div style="margin-top:22px;" class="beat" id="i2">
+          <div class="card-title hl-cyan">2. Industrial Growth</div>
+          <div class="card-sub">Fuels industrialization &amp; economic modernization</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="clip-progress"><div class="clip-progress-fill"></div></div>
+</div>
+
+<script src="./node_modules/gsap/dist/gsap.min.js"></script>
+<script src="./node_modules/three/build/three.min.js"></script>
+<script src="./shared/studio-engine.js"></script>
+<script>
+StudioEngine.mountEducator("#educator");
+const studio3D = StudioEngine.createStudio3D("#three-canvas", (scene, camera) => {
+  const group = new THREE.Group();
+  group.position.set(1.8, -1.2, -2.0);
+  // Rotating 3D industrial gears
+  const gearMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.6, roughness: 0.25, transparent: true, opacity: 0.85 });
+  const g1 = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.22, 10, 12), gearMat);
+  g1.position.set(-1.6, 0.5, 0);
+  const g2 = new THREE.Mesh(new THREE.TorusGeometry(0.8, 0.18, 10, 10), new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.55, roughness: 0.3, transparent: true, opacity: 0.85 }));
+  g2.position.set(0.1, -0.1, 0.3);
+  // Skyline towers
+  const towers = [1.4, 2.3, 1.8, 2.8].map((h, i) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(0.65, h, 0.65), new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.3, roughness: 0.35, transparent: true, opacity: 0.72 }));
+    m.position.set(1.8 + i * 0.9, h / 2 - 1.2, -0.5);
+    group.add(m);
+    return { m, h, i };
+  });
+  group.add(g1, g2);
+  scene.add(group);
+
+  return (t, p) => {
+    camera.position.x = 2.0 - p * 1.6;
+    camera.position.y = 2.4 + p * 0.6;
+    camera.position.z = 11.8 + p * 1.0;
+    camera.lookAt(0.8, 0.3, 0);
+    g1.rotation.z = t * 1.1;
+    g2.rotation.z = -t * 1.5;
+    towers.forEach((tw) => {
+      const s = Math.min(1, Math.max(0.1, p * 1.7 - tw.i * 0.15));
+      tw.m.scale.y = s;
+      tw.m.position.y = (tw.h * s) / 2 - 1.2;
+    });
+  };
+});
+
+const tl = StudioEngine.createClipTimeline(10, studio3D);
+tl.from("#b1-eye", { y: 18, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.1);
+tl.from("#b1-title", { x: -40, opacity: 0, duration: 0.55, ease: "power3.out" }, 0.25);
+tl.from("#p-role", { y: 30, opacity: 0, duration: 0.6, ease: "power3.out" }, 1.2);
+tl.from("#t-flow", { scale: 0.9, opacity: 0, duration: 0.6, ease: "back.out(1.5)" }, 2.0);
+tl.from("#infra-box", { y: 20, opacity: 0, duration: 0.55, ease: "power2.out" }, 3.8);
+tl.from("#p-imp", { y: 30, opacity: 0, duration: 0.6, ease: "power3.out" }, 5.2);
+tl.from("#i1", { x: 24, opacity: 0, duration: 0.5, ease: "power2.out" }, 5.8);
+tl.to("#val-bar", { width: "92%", duration: 0.9, ease: "power3.out" }, 6.3);
+tl.from("#i2", { x: 24, opacity: 0, duration: 0.5, ease: "power2.out" }, 7.8);
+</script>
+</body>
+</html>

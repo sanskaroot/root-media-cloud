@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280,height=720,initial-scale=1">
+<title>Clip 06 — Revolutions in Primary Sector (Part 1)</title>
+<link rel="stylesheet" href="./shared/studio.css">
+<style>
+  .rev-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+  .rev-card { padding: 14px 16px; border-left: 5px solid #34d399; }
+  .rev-head { display: flex; justify-content: space-between; align-items: center; }
+  .rev-name { font-size: 20px; font-weight: 900; }
+  .rev-year { font-size: 13px; font-weight: 800; padding: 4px 10px; border-radius: 99px; background: rgba(255,255,255,0.1); color: #fde68a; }
+  .rev-meta { font-size: 13px; font-weight: 700; color: #93c5fd; margin-top: 5px; }
+  .rev-desc { font-size: 13.5px; color: #e2e8f0; margin-top: 5px; line-height: 1.3; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="root" data-width="1280" data-height="720" data-start="0" data-duration="10">
+  <canvas id="three-canvas"></canvas>
+  <div class="studio-vignette"></div>
+
+  <div class="top-bar">
+    <div class="series-pill"><span class="series-dot"></span>INDIAN ECONOMY • DOCUMENTARY SERIES</div>
+    <div class="clip-badge">CLIP 06 / 15 • REVOLUTIONS (PART 1)</div>
+  </div>
+
+  <div class="educator-wrap" id="educator"></div>
+
+  <div class="content-zone">
+    <div class="eyebrow beat" id="b1-eye" style="color:#34d399;">PRIMARY SECTOR • PRODUCTION &amp; TECH LEAPS</div>
+    <div class="title-lg beat" id="b1-title">REVOLUTIONS IN <span class="hl-emerald">INDIA</span></div>
+
+    <div class="rev-grid">
+      <div class="glass-panel rev-card beat" id="rv1" style="border-left-color:#22c55e;">
+        <div class="rev-head"><span class="rev-name hl-emerald">GREEN REVOLUTION</span><span class="rev-year">1966–1978</span></div>
+        <div class="rev-meta">Agriculture • Father: M.S. Swaminathan</div>
+        <div class="rev-desc">Aim: Food grains • Methods: HYV seeds, modern farming</div>
+      </div>
+
+      <div class="glass-panel rev-card beat" id="rv2" style="border-left-color:#f8fafc;">
+        <div class="rev-head"><span class="rev-name" style="color:#f8fafc;">WHITE (OPERATION FLOOD)</span><span class="rev-year">1970–1996</span></div>
+        <div class="rev-meta">Dairy / Milk • Father: Verghese Kurien</div>
+        <div class="rev-desc">Aim: Milk output • Methods: Cooperatives, better breeding</div>
+      </div>
+
+      <div class="glass-panel rev-card beat" id="rv3" style="border-left-color:#38bdf8;">
+        <div class="rev-head"><span class="rev-name hl-cyan">BLUE REVOLUTION</span><span class="rev-year">1973–2002</span></div>
+        <div class="rev-meta">Fisheries &amp; Aqua • Father: Dr. Arun Krishnan</div>
+        <div class="rev-desc">Aim: Fish output • Methods: New species, aquaculture tech</div>
+      </div>
+
+      <div class="glass-panel rev-card beat" id="rv4" style="border-left-color:#facc15;">
+        <div class="rev-head"><span class="rev-name hl-gold">YELLOW REVOLUTION</span><span class="rev-year">1986–1990</span></div>
+        <div class="rev-meta">Oilseeds • Father: Sam Pitroda</div>
+        <div class="rev-desc">Aim: Edible oils • Methods: Improved seeds &amp; techniques</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="clip-progress"><div class="clip-progress-fill"></div></div>
+</div>
+
+<script src="./node_modules/gsap/dist/gsap.min.js"></script>
+<script src="./node_modules/three/build/three.min.js"></script>
+<script src="./shared/studio-engine.js"></script>
+<script>
+StudioEngine.mountEducator("#educator");
+const studio3D = StudioEngine.createStudio3D("#three-canvas", (scene, camera) => {
+  const cols = [0x22c55e, 0xf8fafc, 0x38bdf8, 0xfacc15];
+  const orbs = cols.map((c, i) => {
+    const m = new THREE.Mesh(
+      new THREE.SphereGeometry(0.75, 24, 24),
+      new THREE.MeshStandardMaterial({ color: c, metalness: 0.35, roughness: 0.2, transparent: true, opacity: 0.85 })
+    );
+    const angle = (i / 4) * Math.PI * 2;
+    m.position.set(1.8 + Math.cos(angle) * 2.8, 0.2 + Math.sin(angle) * 1.4, -2.2);
+    scene.add(m);
+    return { m, angle };
+  });
+
+  return (t, p) => {
+    camera.position.z = 13.0 - p * 1.5;
+    camera.position.x = 0.8 - p * 0.6;
+    camera.lookAt(0.8, 0.3, 0);
+    orbs.forEach((o, idx) => {
+      const a = o.angle + t * 0.55;
+      o.m.position.x = 1.8 + Math.cos(a) * 2.8;
+      o.m.position.y = 0.2 + Math.sin(a) * 1.3;
+      o.m.rotation.y = t + idx;
+    });
+  };
+});
+
+const tl = StudioEngine.createClipTimeline(10, studio3D);
+tl.from("#b1-eye", { y: 16, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.1);
+tl.from("#b1-title", { x: -40, opacity: 0, duration: 0.55, ease: "power3.out" }, 0.25);
+tl.from("#rv1", { x: -30, opacity: 0, scale: 0.94, duration: 0.6, ease: "back.out(1.4)" }, 1.6);
+tl.from("#rv2", { x: 30, opacity: 0, scale: 0.94, duration: 0.6, ease: "back.out(1.4)" }, 3.6);
+tl.from("#rv3", { x: -30, opacity: 0, scale: 0.94, duration: 0.6, ease: "back.out(1.4)" }, 5.6);
+tl.from("#rv4", { x: 30, opacity: 0, scale: 0.94, duration: 0.6, ease: "back.out(1.4)" }, 7.6);
+</script>
+</body>
+</html>
