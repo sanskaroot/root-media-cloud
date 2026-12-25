@@ -68,3 +68,10 @@ Status: SOURCE REGISTERED + STORYBOARD DRAFTED — narration/render implementati
 - Added GitHub Actions coverage gate: .github/workflows/sanskaroot-kids-chapter03-coverage.yml (read-only contents permission; no secrets, TTS, rendering or publishing).
 - First Actions run ID 51756072527 completed with failure caused by escaped board-ID regex patterns. Validator code has been corrected and the master register records the failure honestly.
 - The corrected validator has not yet produced a verified green Actions run. Coverage validation therefore remains PARTIAL.
+
+
+## Narration script and integrity validator — 2026-12-25
+- Generated narration-script.md: 230 source-linked segments, including 227 spoken segments and 3 non-spoken Markdown table separators.
+- Updated coverage-manifest.json with narration script path/blob SHA and voice-review pending status.
+- Extended validate_coverage.py to validate source lines, table cells, narration segment headers, exact source text, board mapping and script blob SHA.
+- GitHub Actions rerun is pending; do not report the extended gate as green until its output is checked.
