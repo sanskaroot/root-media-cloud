@@ -593,3 +593,11 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - Extended tools/validate_coverage.py to require one narration-script segment for each of the 230 inventoried source lines, verify source text and board mapping, and verify the narration file Git blob SHA against the manifest.
 - The generated narration script remains pending natural-voice selection, pronunciation review and audio generation.
 - Awaiting GitHub Actions rerun for the extended validator.
+
+
+## Chapter 03 narration and visual renderer build — registered before implementation — 2026-12-25
+- Implement a free-first English TTS generation path using Microsoft Edge TTS (edge-tts) in GitHub Actions, subject to runner/network availability and voice-list verification. Select one natural English voice and keep it consistent; do not use paid voice services or require credentials.
+- Generate narration audio in source order, split only at safe segment boundaries, then concatenate into one continuous voice track while retaining source/VO mapping and measured durations.
+- Build the 1280x720 HTML/CSS/GSAP visual board renderer with selective lightweight Three.js set pieces and RME/FFmpeg assembly. Keep full content legible; split boards as required.
+- Add automated coverage, TTS completeness, media metadata and full-decode checks. Do not claim final MP4 until an artifact is actually produced and verified.
+- Execution is GitHub Actions/cloud-first to avoid stressing the user's low-spec laptop. No public upload or publishing.
