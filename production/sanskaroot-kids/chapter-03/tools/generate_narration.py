@@ -5,7 +5,7 @@ import asyncio, json, re, shutil, subprocess, sys
 from pathlib import Path
 import edge_tts
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 CHAPTER = ROOT / "production" / "sanskaroot-kids" / "chapter-03"
 SCRIPT = CHAPTER / "narration-script.md"
 OUT = CHAPTER / "audio"
