@@ -130,13 +130,23 @@ const renderer=new THREE.WebGLRenderer({{canvas,alpha:true,antialias:true}});
 renderer.setSize(1280,720);renderer.setPixelRatio(1);
 const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(55,1280/720,.1,100);camera.position.z=34;
 const geometry=new THREE.BufferGeometry();const pts=[];
-for(let i=0;i<700;i++)pts.push((Math.random()-.5)*70,(Math.random()-.5)*42,(Math.random()-.5)*30);
+let seed=20261225;
+const seeded=()=>{{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}};
+for(let i=0;i<700;i++)pts.push((seeded()-.5)*70,(seeded()-.5)*42,(seeded()-.5)*30);
 geometry.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));
 const material=new THREE.PointsMaterial({{color:0x78cfc4,size:.075,transparent:true,opacity:.7}});
 const stars=new THREE.Points(geometry,material);scene.add(stars);
 const globe=new THREE.Mesh(new THREE.IcosahedronGeometry(7,2),new THREE.MeshBasicMaterial({{color:0xd9a84d,wireframe:true,transparent:true,opacity:.13}}));
 globe.position.set(19,5,-5);scene.add(globe);
-function tick(){{stars.rotation.y+=.00025;globe.rotation.y+=.0008;globe.rotation.x+=.0002;renderer.render(scene,camera);requestAnimationFrame(tick)}}tick();
+function renderScene(){{
+ const t=window.__timelines?.root?.time()||0;
+ stars.rotation.y=t*.035;globe.rotation.y=t*.11;globe.rotation.x=t*.025;
+ renderer.render(scene,camera);
+}}
+window.__renderThreeScene=renderScene;
+const rootTimeline=window.__timelines?.root;
+if(rootTimeline){{rootTimeline.eventCallback('onUpdate',renderScene);rootTimeline.eventCallback('onStart',renderScene);}}
+renderScene();
 </script>
 <script>
 window.__timelines=window.__timelines||{{}};
@@ -153,8 +163,16 @@ boards.forEach((el,i)=>{{
 window.__timelines['root']=tl;
 </script>
 </div></body></html>"""
+# Fail before HyperFrames if the generated composition violates deterministic frame-capture rules.
+assert "Math.random(" not in doc, "Non-deterministic Math.random() is forbidden in rendered compositions"
+assert "requestAnimationFrame(" not in doc, "Wall-clock requestAnimationFrame() is forbidden; use GSAP timeline callbacks"
+assert doc.count('class="board"') == 65, f"Expected 65 board clips, found {doc.count('class=\"board\"')}"
+assert len({x["id"] for x in board_records}) == 65, "Board IDs must be unique"
+assert all(x["duration"] > 0 for x in board_records), "Every board must have a positive duration"
+assert abs(duration-target) < 0.05, f"Board timeline {duration:.3f}s does not align to narration {target:.3f}s"
 (OUT/"index.html").write_text(doc,encoding="utf-8")
 (OUT/"board-timing.json").write_text(json.dumps({"width":1280,"height":720,"fps":30,"duration_seconds":duration,"boards":board_records},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+print("PREFLIGHT=PASS deterministic scene / GSAP timeline / 65 unique boards / narration-aligned duration")
 print(f"BOARDS={len(board_records)}")
 print(f"DURATION_SECONDS={duration:.3f}")
 print(f"HTML={OUT/'index.html'}")
