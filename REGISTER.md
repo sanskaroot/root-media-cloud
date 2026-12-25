@@ -617,3 +617,12 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - Latest full film workflow run: 51757120559. Checkout succeeded; FFmpeg/TTS dependency installation is in progress. Remaining stages are narration synthesis, composition build, HyperFrames render, FFmpeg mux and final QC.
 - Earlier superseded run 51756989704 was cancelled by the newer commit/concurrency policy before audio generation; it produced no MP4.
 - Keep status PARTIAL until the latest run produces and passes QC on a complete MP4 artifact.
+
+
+**Chapter 03 HyperFrames failure diagnosis and remediation — registered before implementation — 2026-12-25**
+- Failed run 51757206578 (job 160003697381): narration generation and board composition both succeeded; HyperFrames lint failed before render, so mux/QC/artifact steps were skipped.
+- Exact blocking lint errors: non-deterministic `Math.random()` in the Three.js scene and wall-clock `requestAnimationFrame` in the composition. HyperFrames requires deterministic frame output and timeline-driven rendering.
+- Linter also reported 131 warnings, including 65 nested timeline-board structure warnings. These are recorded for review; the two blocking errors are the immediate fail cause.
+- Remediation batch: replace random positions with a deterministic seeded sequence; remove requestAnimationFrame and render Three.js from the GSAP timeline update; add a mandatory pre-render lint gate and static checks for forbidden nondeterministic/wall-clock animation APIs. Run the exact pinned HyperFrames lint before allowing expensive rendering.
+- Do not start a new full render until the deterministic composition passes local/static preflight and HyperFrames lint. Keep source/coverage/narration unchanged; no public upload, credentials, paid services or 1080p.
+- Status at registration: PARTIAL / remediation registered; no final MP4 exists.
