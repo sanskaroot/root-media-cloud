@@ -1,7 +1,7 @@
 # Chapter 3 — Sectors of the Indian Economy
 
 Date: 2026-12-25
-Status: SOURCE REGISTRATION — source script to be stored verbatim; production pending
+Status: SOURCE REGISTERED + STORYBOARD DRAFTED — narration/render implementation pending
 
 ## User-approved production brief
 - One complete English-language educational documentary video.
@@ -44,3 +44,12 @@ Status: SOURCE REGISTRATION — source script to be stored verbatim; production 
 - SOURCE: pending commit/read-back verification.
 - SCRIPT/STORYBOARD/TTS/RENDER: not yet implemented.
 - TEST EVIDENCE: no render or QC claimed yet.
+
+
+## Progress update — 2026-12-25
+- Source saved: `production/sanskaroot-kids/chapter-03/source.md` (complete user-provided source; read-back verified; 18,057 characters).
+- Storyboard saved: `production/sanskaroot-kids/chapter-03/storyboard.md` (S00–S13 coverage map; includes all source sections and all six questions/solutions).
+- Editorial ledger saved: `production/sanskaroot-kids/chapter-03/editorial-fact-check.md` (Q1/Q3 ambiguity, revolution attribution checks, GDP/GVA denominator caution and initial official-source references).
+- Master index updated in `REGISTER.md` before source implementation.
+- Existing RMC workflows inspected: HyperFrames CLI 0.10.18 and GSAP 3.14.2 are already used in repository; existing HyperFrames/GSAP and Sanskaroot Kids 20s examples are reusable references, not proof of a full Chapter 3 render.
+- **Current status:** SOURCE SAVED / READ-BACK VERIFIED; STORYBOARD DRAFTED; FACT-CHECK OPEN. English TTS generation, full HyperFrames + GSAP + selective Three.js composition, 720p render and QC are still pending. No final MP4 is claimed.
