@@ -135,3 +135,10 @@ Status: SOURCE REGISTERED + STORYBOARD DRAFTED — narration/render implementati
 - QC currently reads `avg_frame_rate` while FFprobe requests only `r_frame_rate`; this mismatch would cause a false QC failure. Request both fields and assert the available average frame rate.
 - Correct the audio sample-rate label to 48 kHz and assert the final MP4 duration is within 0.5 seconds of the measured full narration duration, preventing silent voice truncation by `-shortest`.
 - Record this as a pre-acceptance correction; no final MP4 is accepted without these checks.
+
+
+## Final QC implementation and integrated run — 2026-12-25
+- FFprobe now requests `avg_frame_rate` as well as `r_frame_rate`; the 30fps check reads the emitted average frame-rate field.
+- Audio sample-rate label corrected to 48 kHz. Added a final MP4 duration check against the complete measured narration duration with 0.5-second tolerance to prevent silent narration truncation.
+- Builder prints explicit evidence for all 65 HyperFrames child-composition mounts, matching IDs, templates, dimensions, tracks and child GSAP timelines.
+- Integrated final workflow run 51758385638 is pending/queued. Status remains PARTIAL until all render and media QC gates pass and the artifact is verified.
