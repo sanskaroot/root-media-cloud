@@ -39,7 +39,7 @@ jobs:
           from pathlib import Path
           p=Path("production/sanskaroot-kids/chapter-03/narration-script.md")
           text=p.read_text(encoding="utf-8")
-          segments=re.findall(r"(?m)^## (VO-\\d{3}) — (SRC-L\\d{3}) \\(source line (\\d+)\\)$",text)
+          segments=re.findall(r"(?m)^## (VO-\d{3}) — (SRC-L\d{3}) \(source line (\d+)\)$",text)
           assert len(segments)==230, f"Expected 230 source segments, found {len(segments)}"
           assert len({x[0] for x in segments})==230, "Duplicate VO IDs"
           print(f"PASS: {len(segments)} source-linked narration records")
