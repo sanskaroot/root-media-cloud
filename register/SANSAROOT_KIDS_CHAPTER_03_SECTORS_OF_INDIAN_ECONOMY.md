@@ -110,3 +110,9 @@ Status: SOURCE REGISTERED + STORYBOARD DRAFTED — narration/render implementati
 - Added Actions preflight to validate child composition count, mount count, IDs, deterministic APIs, audio presence and narration/timeline duration. HyperFrames lint now runs as its own mandatory gate; render is a separate downstream step and cannot start on lint failure.
 - **Verification pending:** this code is committed, but the new Actions run has not yet proved HyperFrames lint/render compatibility. Continue to report PARTIAL until one MP4 artifact passes FFprobe metadata checks and full decode.
 - Preserve original source, all 230 source-linked narration records and all 163 table cells. No public upload, paid services, credentials or 1080p.
+
+
+## HyperFrames child-composition schema refinement — registered before correction — 2026-12-25
+- The new 65-board split must meet the exact HyperFrames mount contract: host `data-composition-id` must match the child root ID; host requires `data-composition-src`, `data-start`, `data-duration`, `data-track-index`, `data-width` and `data-height`.
+- Child HTML will use a `<template>` containing one root with matching composition ID, dimensions, styles and content. Static child roots will be marked `data-no-timeline`; the parent root timeline remains responsible for transitions and the deterministic Three.js scene.
+- Strengthen preflight to verify every host/child ID pair, template root, dimensions, track index and timing before HyperFrames lint/render.
