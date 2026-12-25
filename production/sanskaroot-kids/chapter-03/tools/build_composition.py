@@ -14,11 +14,11 @@ OUT.mkdir(parents=True,exist_ok=True)
 
 def clean(raw):
     value=raw.strip()
-    value=re.sub(r"^#{1,6}\\s*","",value)
-    value=re.sub(r"^[-*]\\s+","",value)
-    value=re.sub(r"^\\d+\\.\\s+","",value)
+    value=re.sub(r"^#{1,6}\s*","",value)
+    value=re.sub(r"^[-*]\s+","",value)
+    value=re.sub(r"^\d+\.\s+","",value)
     value=value.replace("**","").replace("*","").replace("`","")
-    value=re.sub(r"\\s+"," ",value)
+    value=re.sub(r"\s+"," ",value)
     return value.strip()
 
 boards={f"BRD-{i:03d}":[] for i in range(1,66)}
