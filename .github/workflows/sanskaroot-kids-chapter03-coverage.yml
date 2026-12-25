@@ -1,0 +1,38 @@
+name: Sanskaroot Kids Chapter 03 Coverage Gate
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "**"
+    paths:
+      - "production/sanskaroot-kids/chapter-03/**"
+      - "register/SANSAROOT_KIDS_CHAPTER_03_SECTORS_OF_INDIAN_ECONOMY.md"
+      - ".github/workflows/sanskaroot-kids-chapter03-coverage.yml"
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "production/sanskaroot-kids/chapter-03/**"
+      - "register/SANSAROOT_KIDS_CHAPTER_03_SECTORS_OF_INDIAN_ECONOMY.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chapter03-coverage-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-source-coverage:
+    name: Validate source-to-board coverage metadata
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate line and table-cell coverage
+        run: python production/sanskaroot-kids/chapter-03/tools/validate_coverage.py
