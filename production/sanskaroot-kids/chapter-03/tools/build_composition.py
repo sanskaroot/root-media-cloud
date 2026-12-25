@@ -86,6 +86,8 @@ def render_items(items):
 sections=[]
 BOARDS_DIR=OUT/"boards"
 BOARDS_DIR.mkdir(parents=True,exist_ok=True)
+for stale_board in BOARDS_DIR.glob("BRD-*.html"):
+    stale_board.unlink()
 board_css="""
 *{box-sizing:border-box}
 #root{position:relative;width:1280px;height:720px;overflow:hidden;background:radial-gradient(ellipse at 78% 15%,#173b4c 0%,#0b1b2b 42%,#070d18 100%);padding:48px 72px 42px;display:flex;flex-direction:column}
