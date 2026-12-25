@@ -642,3 +642,11 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - Current remediation refactor must conform to the pinned HyperFrames sub-composition contract: every host mount needs a matching `data-composition-id`, source path, timing, track and canvas dimensions; every child source should use a `<template>` containing its single root and scoped style; static child roots must explicitly opt out of a child timeline or register one.
 - Before final verification, update all 65 host mounts and child templates to this contract, then strengthen preflight to verify host/child ID parity, track/dimensions and template structure. Keep the root GSAP timeline as the conductor and Three.js frame rendering tied to that timeline.
 - This refinement is based on the official HyperFrames composition and lint references; do not render until the contract preflight and lint gate both pass.
+
+
+**Chapter 03 HyperFrames schema-conformant board composition — implementation — 2026-12-25**
+- Refined all 65 board mounts to the official HyperFrames child-composition contract: each host has matching `data-composition-id`, `data-composition-src`, start/duration, track index and 1280x720 dimensions; each child is a `<template>` with one matching root and scoped inline styles.
+- Each child composition registers its own GSAP intro timeline; the parent root timeline is the conductor and drives deterministic Three.js rendering. HyperFrames, not custom GSAP visibility toggles, owns clip visibility and timing.
+- Pinned GSAP vendor bundle is copied into the project-local child vendor path; no parent-directory asset traversal is used.
+- Builder assertions verify child template, host/child ID parity and registered GSAP timeline for all 65 boards. Workflow preflight checks the same contract plus narration/audio alignment before lint.
+- Latest attempted run 51757989429 was cancelled before TTS because the branch continued receiving corrective commits. It is not a pass/fail result for the final code. A new run is still required; no final MP4 exists.
