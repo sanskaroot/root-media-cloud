@@ -496,3 +496,14 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - Applies to Chapter 3 and all subsequent Sanskaroot Kids educational videos. Free-first; no new paid services/credentials; no public upload without separate explicit authorization.
 - Register commit: `d4bcf61de123706aed838ceae505fe4adf51a18c`.
 - Status: **REGISTERED**. Renderer integration and a real Chapter 3 pilot render/QC remain pending; do not claim implementation or runtime success until evidenced.
+
+
+## Sanskaroot Kids — Chapter 3: Sectors of the Indian Economy — 2026-12-25
+- Chapter production brief registered before source implementation: `register/SANSAROOT_KIDS_CHAPTER_03_SECTORS_OF_INDIAN_ECONOMY.md`.
+- User-approved delivery: one complete English-narrated documentary, 1280×720 (720p), 30 fps, H.264/yuv420p, AAC 192 kbps.
+- Visual direction: HyperFrames + GSAP for animated learning boards, kinetic typography and transitions; selective Three.js 2.5D/3D scenes; consistent Sanskar host; RME/FFmpeg final assembly.
+- Mandatory coverage: every source line/topic, all five sectors, all revolution entries and summary table, all GDP figures, employment trends, sunrise sectors, organized/unorganized comparison, all six MCQs, answer key and explanations.
+- Source preservation: verbatim source is to be stored separately; factual concerns and ambiguous MCQ keys go in an editorial ledger, never silently overwritten.
+- Known editorial checks: Q1 key (a) conflicts with explanation supporting (d); Q3 options may allow multiple correct answers. Resolve transparently before final narration.
+- One final video only. Free-first; no new paid services/credentials or public upload without separate approval.
+- **Status:** production brief REGISTERED. Source file, storyboard, TTS, renderer integration, final render and QC remain pending until separately evidenced.
