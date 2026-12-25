@@ -53,3 +53,11 @@ Status: SOURCE REGISTERED + STORYBOARD DRAFTED — narration/render implementati
 - Master index updated in `REGISTER.md` before source implementation.
 - Existing RMC workflows inspected: HyperFrames CLI 0.10.18 and GSAP 3.14.2 are already used in repository; existing HyperFrames/GSAP and Sanskaroot Kids 20s examples are reusable references, not proof of a full Chapter 3 render.
 - **Current status:** SOURCE SAVED / READ-BACK VERIFIED; STORYBOARD DRAFTED; FACT-CHECK OPEN. English TTS generation, full HyperFrames + GSAP + selective Three.js composition, 720p render and QC are still pending. No final MP4 is claimed.
+
+
+## Progress update — exhaustive cinematic storyboard V2 — 2026-12-25
+- Storyboard expanded to a board-by-board production blueprint with 65 numbered board concepts, full line coverage ranges, visual direction, narration requirements, transition choreography, table-splitting rules, timing policy and acceptance gate.
+- Coverage manifest created: production/sanskaroot-kids/chapter-03/coverage-manifest.json.
+- Inventory: 230 non-empty instructional source lines and 163 table cells. Every inventory record has a stable source line ID, planned board mapping and narration segment ID. Current status is mapped-pending-script-and-render, not rendered/verified.
+- All six MCQs, options, answer key and complete solutions are explicitly covered. Q1 and Q3 editorial issues remain flagged; original source remains unchanged.
+- Next: validator, narration script, voice selection/test, then implementation of the continuous 720p animated film renderer. Final MP4 is not yet produced.
