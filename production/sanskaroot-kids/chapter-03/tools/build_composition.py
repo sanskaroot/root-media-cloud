@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build a 720p HyperFrames/GSAP/Three.js board composition from the source manifest."""
 from __future__ import annotations
-import html, json, re
+import html, json, re, shutil
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[4]
@@ -87,9 +87,9 @@ sections=[]
 BOARDS_DIR=OUT/"boards"
 BOARDS_DIR.mkdir(parents=True,exist_ok=True)
 board_css="""
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07111f;color:#f7f4ec;font-family:Inter,'Arial',sans-serif}
-#board-root{position:relative;width:1280px;height:720px;overflow:hidden;background:radial-gradient(ellipse at 78% 15%,#173b4c 0%,#0b1b2b 42%,#070d18 100%);padding:48px 72px 42px;display:flex;flex-direction:column}
-#board-root:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 0 55%,#e4aa4420 55.2%,transparent 56%);pointer-events:none}
+*{box-sizing:border-box}
+#root{position:relative;width:1280px;height:720px;overflow:hidden;background:radial-gradient(ellipse at 78% 15%,#173b4c 0%,#0b1b2b 42%,#070d18 100%);padding:48px 72px 42px;display:flex;flex-direction:column}
+#root:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 0 55%,#e4aa4420 55.2%,transparent 56%);pointer-events:none}
 .eyebrow{font-size:15px;font-weight:800;letter-spacing:4px;color:#e6b85f;margin-bottom:15px}
 h1{font-size:40px;line-height:1.12;margin:0;max-width:1120px;color:#fff7e8;font-weight:850;letter-spacing:-.8px;text-shadow:0 3px 20px #0008}
 .accent{width:130px;height:5px;border-radius:6px;background:linear-gradient(90deg,#f2bd55,#29c6b3);margin:18px 0}
@@ -105,19 +105,36 @@ tr:nth-child(even) td{background:#ffffff0b}
 .footer{position:relative;z-index:2;display:flex;justify-content:space-between;margin-top:18px;padding-top:13px;border-top:1px solid #ffffff30;color:#9fb5c0;font-size:13px;font-weight:800;letter-spacing:2.5px}
 .quiet{font-size:32px;color:#e8c47b}
 """
+(BOARDS_DIR/"vendor").mkdir(parents=True,exist_ok=True)
+gsap_source=OUT/"node_modules/gsap/dist/gsap.min.js"
+assert gsap_source.is_file(), "Pinned GSAP dependency missing"
+shutil.copy2(gsap_source,BOARDS_DIR/"vendor/gsap.min.js")
+sections=[]
 for index,board in enumerate(board_records):
     items=board["items"]
     title=next((x["text"] for x in items if x["raw"].lstrip().startswith("#")),"India's Economy")
     content=render_items(items)
     bid=board["id"]
-    child=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title><style>{board_css}</style></head><body>
-<div id="board-root" data-composition-id="{bid}" data-start="0" data-width="1280" data-height="720" data-duration="{board["duration"]:.3f}">
+    child=f"""<template>
+<style>{board_css}</style>
+<div id="root" data-composition-id="{bid}" data-width="1280" data-height="720">
 <div class="eyebrow">SANSKAROOT KIDS • TOPIC 03 • BOARD {index+1:02d}/65</div>
 <h1>{html.escape(title)}</h1><div class="accent"></div><main>{content}</main>
 <div class="footer"><span>SECTORS OF THE INDIAN ECONOMY</span><span>{index+1:02d} / 65</span></div>
-</div></body></html>"""
+</div>
+<script src="./vendor/gsap.min.js"></script>
+<script>
+const tl=gsap.timeline({{paused:true}});
+tl.from("#root h1",{{opacity:0,y:24,duration:.62,ease:"power3.out"}},0);
+tl.from("#root .accent",{{scaleX:0,transformOrigin:"left center",duration:.48,ease:"power2.out"}},.12);
+tl.from("#root main",{{opacity:0,y:18,duration:.7,ease:"power2.out"}},.24);
+window.__timelines=window.__timelines||{{}};
+window.__timelines["{bid}"]=tl;
+</script>
+</template>"""
     (BOARDS_DIR/f"{bid}.html").write_text(child,encoding="utf-8")
-    sections.append(f'<div class="board clip" id="{bid}" data-composition-src="./boards/{bid}.html" data-start="{board["start"]:.3f}" data-duration="{board["duration"]:.3f}"></div>')
+    sections.append(f'<div class="board clip" id="{bid}" data-composition-id="{bid}" data-composition-src="./boards/{bid}.html" data-start="{board["start"]:.3f}" data-duration="{board["duration"]:.3f}" data-track-index="1" data-width="1280" data-height="720"></div>')
+
 
 duration=sum(x["duration"] for x in board_records)
 doc=f"""<!doctype html>
@@ -160,13 +177,7 @@ renderScene();
 <script>
 window.__timelines=window.__timelines||{{}};
 const tl=gsap.timeline({{paused:true}});
-const boards=[...document.querySelectorAll('.board')];
-boards.forEach((el,i)=>{{
- const start=Number(el.dataset.start), dur=Number(el.dataset.duration);
- tl.set(el,{{visibility:'visible'}},start);
- tl.fromTo(el,{{autoAlpha:0,y:30,scale:.985,filter:'blur(8px)'}},{{autoAlpha:1,y:0,scale:1,filter:'blur(0px)',duration:Math.min(1.05,dur*.22),ease:'power3.out'}},start);
- if(i<boards.length-1)tl.to(el,{{autoAlpha:0,scale:1.015,filter:'blur(5px)',duration:.42,ease:'power2.in'}},start+Math.max(.15,dur-.42));
-}});
+tl.to({{}},{{duration:{duration:.3f}}},0);
 window.__timelines['root']=tl;
 </script>
 </div></body></html>"""
@@ -179,7 +190,8 @@ assert all(x["duration"] > 0 for x in board_records), "Every board must have a p
 assert abs(duration-target) < 0.05, f"Board timeline {duration:.3f}s does not align to narration {target:.3f}s"
 (OUT/"index.html").write_text(doc,encoding="utf-8")
 (OUT/"board-timing.json").write_text(json.dumps({"width":1280,"height":720,"fps":30,"duration_seconds":duration,"boards":board_records},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-print("PREFLIGHT=PASS deterministic Three.js scene / GSAP timeline / 65 sub-compositions / narration-aligned duration")
+assert all('<template>' in (BOARDS_DIR/f"{x['id']}.html").read_text(encoding="utf-8") and f'data-composition-id="{x["id"]}"' in (BOARDS_DIR/f"{x['id']}.html").read_text(encoding="utf-8") for x in board_records)
+print("PREFLIGHT=PASS deterministic Three.js / GSAP parent + 65 matched child timelines / narration alignment")
 print(f"BOARDS={len(board_records)}")
 print(f"DURATION_SECONDS={duration:.3f}")
 print(f"HTML={OUT/'index.html'}")
