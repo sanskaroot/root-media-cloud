@@ -1,0 +1,4629 @@
+{
+  "schema_version": "1.0",
+  "project": "Sanskaroot Kids",
+  "chapter": "Topic 3 — Sectors of the Indian Economy",
+  "source_path": "production/sanskaroot-kids/chapter-03/source.md",
+  "source_blob_sha": "eb518fbe4407748fd9198a5f965b9023d7d8031c",
+  "generated_on": "2026-12-25",
+  "policy": "No instructional source line, table cell, MCQ option, answer or explanation may be omitted. Mapping is planned, not yet verified in a rendered film.",
+  "counts": {
+    "instructional_source_lines": 230,
+    "table_cells": 163,
+    "source_lines_total": 301,
+    "boards_referenced": 63
+  },
+  "inventory": [
+    {
+      "id": "SRC-L001",
+      "line": 1,
+      "text": "# Topic 3: Sectors of the Indian Economy",
+      "board_ids": [
+        "BRD-001"
+      ],
+      "narration_segment_ids": [
+        "VO-001"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L005",
+      "line": 5,
+      "text": "## INTRODUCTION",
+      "board_ids": [
+        "BRD-001"
+      ],
+      "narration_segment_ids": [
+        "VO-005"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L007",
+      "line": 7,
+      "text": "The economic sectors can be categorized into five main groups: Primary, Secondary, Tertiary, Quaternary, and Quinary. Each plays a unique role in the economy, contributing to development, employment, and overall growth.",
+      "board_ids": [
+        "BRD-001"
+      ],
+      "narration_segment_ids": [
+        "VO-007"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L009",
+      "line": 9,
+      "text": "## Primary Sector",
+      "board_ids": [
+        "BRD-002"
+      ],
+      "narration_segment_ids": [
+        "VO-009"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L011",
+      "line": 11,
+      "text": "### Role",
+      "board_ids": [
+        "BRD-002"
+      ],
+      "narration_segment_ids": [
+        "VO-011"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L012",
+      "line": 12,
+      "text": "- Natural Resource Extraction: Includes agriculture, fishing, forestry, and mining.",
+      "board_ids": [
+        "BRD-002"
+      ],
+      "narration_segment_ids": [
+        "VO-012"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L013",
+      "line": 13,
+      "text": "- Food Production: Supplies essential food products.",
+      "board_ids": [
+        "BRD-002"
+      ],
+      "narration_segment_ids": [
+        "VO-013"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L015",
+      "line": 15,
+      "text": "### Importance",
+      "board_ids": [
+        "BRD-002"
+      ],
+      "narration_segment_ids": [
+        "VO-015"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L016",
+      "line": 16,
+      "text": "- Foundation of Economy: Base for all other products and industries.",
+      "board_ids": [
+        "BRD-002"
+      ],
+      "narration_segment_ids": [
+        "VO-016"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L017",
+      "line": 17,
+      "text": "- Employment: Major source of employment in many countries, especially developing ones.",
+      "board_ids": [
+        "BRD-002"
+      ],
+      "narration_segment_ids": [
+        "VO-017"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L019",
+      "line": 19,
+      "text": "## Secondary Sector",
+      "board_ids": [
+        "BRD-003"
+      ],
+      "narration_segment_ids": [
+        "VO-019"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L021",
+      "line": 21,
+      "text": "### Role",
+      "board_ids": [
+        "BRD-003"
+      ],
+      "narration_segment_ids": [
+        "VO-021"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L022",
+      "line": 22,
+      "text": "- Manufacturing and Processing: Transforms raw materials into finished goods.",
+      "board_ids": [
+        "BRD-003"
+      ],
+      "narration_segment_ids": [
+        "VO-022"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L023",
+      "line": 23,
+      "text": "- Infrastructure Building: Includes construction of roads, buildings, bridges, etc.",
+      "board_ids": [
+        "BRD-003"
+      ],
+      "narration_segment_ids": [
+        "VO-023"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L025",
+      "line": 25,
+      "text": "### Importance",
+      "board_ids": [
+        "BRD-003"
+      ],
+      "narration_segment_ids": [
+        "VO-025"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L026",
+      "line": 26,
+      "text": "- Value Addition: Adds value to raw materials by transforming them.",
+      "board_ids": [
+        "BRD-003"
+      ],
+      "narration_segment_ids": [
+        "VO-026"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L027",
+      "line": 27,
+      "text": "- Industrial Growth: Fuels industrialization and modernization.",
+      "board_ids": [
+        "BRD-003"
+      ],
+      "narration_segment_ids": [
+        "VO-027"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L029",
+      "line": 29,
+      "text": "## Tertiary Sector",
+      "board_ids": [
+        "BRD-004"
+      ],
+      "narration_segment_ids": [
+        "VO-029"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L031",
+      "line": 31,
+      "text": "### Role",
+      "board_ids": [
+        "BRD-004"
+      ],
+      "narration_segment_ids": [
+        "VO-031"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L032",
+      "line": 32,
+      "text": "- Services Provision: Includes banking, retail, education, healthcare, etc.",
+      "board_ids": [
+        "BRD-004"
+      ],
+      "narration_segment_ids": [
+        "VO-032"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L033",
+      "line": 33,
+      "text": "- Support to Other Sectors: Provides support to primary and secondary sectors through services like transportation, finance, etc.",
+      "board_ids": [
+        "BRD-004"
+      ],
+      "narration_segment_ids": [
+        "VO-033"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L035",
+      "line": 35,
+      "text": "### Importance",
+      "board_ids": [
+        "BRD-004"
+      ],
+      "narration_segment_ids": [
+        "VO-035"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L036",
+      "line": 36,
+      "text": "- Economic Development: Often the largest sector in developed economies.",
+      "board_ids": [
+        "BRD-004"
+      ],
+      "narration_segment_ids": [
+        "VO-036"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L037",
+      "line": 37,
+      "text": "- Quality of Life: Enhances living standards by providing essential services.",
+      "board_ids": [
+        "BRD-004"
+      ],
+      "narration_segment_ids": [
+        "VO-037"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L039",
+      "line": 39,
+      "text": "## Quaternary Sector",
+      "board_ids": [
+        "BRD-005"
+      ],
+      "narration_segment_ids": [
+        "VO-039"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L041",
+      "line": 41,
+      "text": "### Role",
+      "board_ids": [
+        "BRD-005"
+      ],
+      "narration_segment_ids": [
+        "VO-041"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L042",
+      "line": 42,
+      "text": "- Information and Knowledge Services: Includes research, consultancy, etc.",
+      "board_ids": [
+        "BRD-005"
+      ],
+      "narration_segment_ids": [
+        "VO-042"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L043",
+      "line": 43,
+      "text": "- Technological Advancement: Focus on innovation and technological development.",
+      "board_ids": [
+        "BRD-005"
+      ],
+      "narration_segment_ids": [
+        "VO-043"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L045",
+      "line": 45,
+      "text": "### Importance",
+      "board_ids": [
+        "BRD-005"
+      ],
+      "narration_segment_ids": [
+        "VO-045"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L046",
+      "line": 46,
+      "text": "- Knowledge Economy: Drives the modern knowledge-based economy.",
+      "board_ids": [
+        "BRD-005"
+      ],
+      "narration_segment_ids": [
+        "VO-046"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L047",
+      "line": 47,
+      "text": "- Global Competitiveness: Helps in building a competitive edge in the global market.",
+      "board_ids": [
+        "BRD-005"
+      ],
+      "narration_segment_ids": [
+        "VO-047"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L049",
+      "line": 49,
+      "text": "## Quinary Sector",
+      "board_ids": [
+        "BRD-006"
+      ],
+      "narration_segment_ids": [
+        "VO-049"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L051",
+      "line": 51,
+      "text": "### Role",
+      "board_ids": [
+        "BRD-006"
+      ],
+      "narration_segment_ids": [
+        "VO-051"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L052",
+      "line": 52,
+      "text": "- High-level Decision Making: Includes top executives, legislators, non-profit organizers, etc.",
+      "board_ids": [
+        "BRD-006"
+      ],
+      "narration_segment_ids": [
+        "VO-052"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L053",
+      "line": 53,
+      "text": "- Human Services: Focuses on human health, education, culture, and scientific research.",
+      "board_ids": [
+        "BRD-006"
+      ],
+      "narration_segment_ids": [
+        "VO-053"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L055",
+      "line": 55,
+      "text": "### Importance",
+      "board_ids": [
+        "BRD-006"
+      ],
+      "narration_segment_ids": [
+        "VO-055"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L056",
+      "line": 56,
+      "text": "- Strategic Management: Governs and guides other sectors.",
+      "board_ids": [
+        "BRD-006"
+      ],
+      "narration_segment_ids": [
+        "VO-056"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L057",
+      "line": 57,
+      "text": "- Human Development: Focuses on services that improve human well-being.",
+      "board_ids": [
+        "BRD-006"
+      ],
+      "narration_segment_ids": [
+        "VO-057"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L059",
+      "line": 59,
+      "text": "## REVOLUTIONS IN PRIMARY SECTOR",
+      "board_ids": [
+        "BRD-007"
+      ],
+      "narration_segment_ids": [
+        "VO-059"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L061",
+      "line": 61,
+      "text": "The primary sector, which includes agriculture, fishing, forestry, and mining, has seen several revolutionary movements or \"revolutions\" aimed at enhancing production, improving technology, and increasing efficiency. Here are some of the significant revolutions within the primary sector in India.",
+      "board_ids": [
+        "BRD-007"
+      ],
+      "narration_segment_ids": [
+        "VO-061"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L063",
+      "line": 63,
+      "text": "### Green Revolution",
+      "board_ids": [
+        "BRD-007"
+      ],
+      "narration_segment_ids": [
+        "VO-063"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L064",
+      "line": 64,
+      "text": "- Focus: Agriculture",
+      "board_ids": [
+        "BRD-007"
+      ],
+      "narration_segment_ids": [
+        "VO-064"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L065",
+      "line": 65,
+      "text": "- Aim: Increase food grain production.",
+      "board_ids": [
+        "BRD-007"
+      ],
+      "narration_segment_ids": [
+        "VO-065"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L066",
+      "line": 66,
+      "text": "- Methods: High-yielding variety seeds, modern farming techniques.",
+      "board_ids": [
+        "BRD-007"
+      ],
+      "narration_segment_ids": [
+        "VO-066"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L068",
+      "line": 68,
+      "text": "### White Revolution",
+      "board_ids": [
+        "BRD-008"
+      ],
+      "narration_segment_ids": [
+        "VO-068"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L069",
+      "line": 69,
+      "text": "- Focus: Dairy",
+      "board_ids": [
+        "BRD-008"
+      ],
+      "narration_segment_ids": [
+        "VO-069"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L070",
+      "line": 70,
+      "text": "- Aim: Increase milk production.",
+      "board_ids": [
+        "BRD-008"
+      ],
+      "narration_segment_ids": [
+        "VO-070"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L071",
+      "line": 71,
+      "text": "- Methods: Cooperative milk marketing, better breeding.",
+      "board_ids": [
+        "BRD-008"
+      ],
+      "narration_segment_ids": [
+        "VO-071"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L073",
+      "line": 73,
+      "text": "### Blue Revolution",
+      "board_ids": [
+        "BRD-008"
+      ],
+      "narration_segment_ids": [
+        "VO-073"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L074",
+      "line": 74,
+      "text": "- Focus: Fisheries",
+      "board_ids": [
+        "BRD-008"
+      ],
+      "narration_segment_ids": [
+        "VO-074"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L075",
+      "line": 75,
+      "text": "- Aim: Enhance fish production.",
+      "board_ids": [
+        "BRD-008"
+      ],
+      "narration_segment_ids": [
+        "VO-075"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L076",
+      "line": 76,
+      "text": "- Methods: Introduction of new species, aquaculture technologies.",
+      "board_ids": [
+        "BRD-008"
+      ],
+      "narration_segment_ids": [
+        "VO-076"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L078",
+      "line": 78,
+      "text": "### Yellow Revolution",
+      "board_ids": [
+        "BRD-009"
+      ],
+      "narration_segment_ids": [
+        "VO-078"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L079",
+      "line": 79,
+      "text": "- Focus: Oilseeds",
+      "board_ids": [
+        "BRD-009"
+      ],
+      "narration_segment_ids": [
+        "VO-079"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L080",
+      "line": 80,
+      "text": "- Aim: Increase production of edible oils.",
+      "board_ids": [
+        "BRD-009"
+      ],
+      "narration_segment_ids": [
+        "VO-080"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L081",
+      "line": 81,
+      "text": "- Methods: Improved seed varieties, farming techniques.",
+      "board_ids": [
+        "BRD-009"
+      ],
+      "narration_segment_ids": [
+        "VO-081"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L083",
+      "line": 83,
+      "text": "### Golden Revolution",
+      "board_ids": [
+        "BRD-009"
+      ],
+      "narration_segment_ids": [
+        "VO-083"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L084",
+      "line": 84,
+      "text": "- Focus: Horticulture and Fruits",
+      "board_ids": [
+        "BRD-009"
+      ],
+      "narration_segment_ids": [
+        "VO-084"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L085",
+      "line": 85,
+      "text": "- Aim: Increase production of fruits, vegetables, and flowers.",
+      "board_ids": [
+        "BRD-009"
+      ],
+      "narration_segment_ids": [
+        "VO-085"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L086",
+      "line": 86,
+      "text": "- Methods: Use of hybrid seeds, post-harvest technology.",
+      "board_ids": [
+        "BRD-009"
+      ],
+      "narration_segment_ids": [
+        "VO-086"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L088",
+      "line": 88,
+      "text": "### Red Revolution",
+      "board_ids": [
+        "BRD-010"
+      ],
+      "narration_segment_ids": [
+        "VO-088"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L089",
+      "line": 89,
+      "text": "- Focus: Meat & Tomatoes",
+      "board_ids": [
+        "BRD-010"
+      ],
+      "narration_segment_ids": [
+        "VO-089"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L090",
+      "line": 90,
+      "text": "- Aim: Increase meat production.",
+      "board_ids": [
+        "BRD-010"
+      ],
+      "narration_segment_ids": [
+        "VO-090"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L091",
+      "line": 91,
+      "text": "- Methods: Improved breeding, veterinary services.",
+      "board_ids": [
+        "BRD-010"
+      ],
+      "narration_segment_ids": [
+        "VO-091"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L093",
+      "line": 93,
+      "text": "### Grey Revolution",
+      "board_ids": [
+        "BRD-010"
+      ],
+      "narration_segment_ids": [
+        "VO-093"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L094",
+      "line": 94,
+      "text": "- Focus: Fertilizers",
+      "board_ids": [
+        "BRD-010"
+      ],
+      "narration_segment_ids": [
+        "VO-094"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L095",
+      "line": 95,
+      "text": "- Aim: Increase fertilizer production.",
+      "board_ids": [
+        "BRD-010"
+      ],
+      "narration_segment_ids": [
+        "VO-095"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L096",
+      "line": 96,
+      "text": "- Methods: Expansion of fertilizer manufacturing plants.",
+      "board_ids": [
+        "BRD-010"
+      ],
+      "narration_segment_ids": [
+        "VO-096"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L098",
+      "line": 98,
+      "text": "### Pink Revolution",
+      "board_ids": [
+        "BRD-011"
+      ],
+      "narration_segment_ids": [
+        "VO-098"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L099",
+      "line": 99,
+      "text": "- Focus: Prawn and Onions",
+      "board_ids": [
+        "BRD-011"
+      ],
+      "narration_segment_ids": [
+        "VO-099"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L100",
+      "line": 100,
+      "text": "- Aim: Enhance production and export.",
+      "board_ids": [
+        "BRD-011"
+      ],
+      "narration_segment_ids": [
+        "VO-100"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L101",
+      "line": 101,
+      "text": "- Methods: Modern fishing techniques, cold storage.",
+      "board_ids": [
+        "BRD-011"
+      ],
+      "narration_segment_ids": [
+        "VO-101"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L103",
+      "line": 103,
+      "text": "### Brown Revolution",
+      "board_ids": [
+        "BRD-011"
+      ],
+      "narration_segment_ids": [
+        "VO-103"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L104",
+      "line": 104,
+      "text": "- Focus: Leather/Cocoa",
+      "board_ids": [
+        "BRD-011"
+      ],
+      "narration_segment_ids": [
+        "VO-104"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L105",
+      "line": 105,
+      "text": "- Aim: Improve quality and production.",
+      "board_ids": [
+        "BRD-011"
+      ],
+      "narration_segment_ids": [
+        "VO-105"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L106",
+      "line": 106,
+      "text": "- Methods: Modern tanning methods, quality control.",
+      "board_ids": [
+        "BRD-011"
+      ],
+      "narration_segment_ids": [
+        "VO-106"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L108",
+      "line": 108,
+      "text": "### Silver Revolution",
+      "board_ids": [
+        "BRD-012"
+      ],
+      "narration_segment_ids": [
+        "VO-108"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L109",
+      "line": 109,
+      "text": "- Focus: Egg/Poultry",
+      "board_ids": [
+        "BRD-012"
+      ],
+      "narration_segment_ids": [
+        "VO-109"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L110",
+      "line": 110,
+      "text": "- Aim: Increase egg and poultry production.",
+      "board_ids": [
+        "BRD-012"
+      ],
+      "narration_segment_ids": [
+        "VO-110"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L111",
+      "line": 111,
+      "text": "- Methods: Improved breeding, feed quality.",
+      "board_ids": [
+        "BRD-012"
+      ],
+      "narration_segment_ids": [
+        "VO-111"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L113",
+      "line": 113,
+      "text": "### Black Revolution",
+      "board_ids": [
+        "BRD-012"
+      ],
+      "narration_segment_ids": [
+        "VO-113"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L114",
+      "line": 114,
+      "text": "- Focus: Petroleum Products",
+      "board_ids": [
+        "BRD-012"
+      ],
+      "narration_segment_ids": [
+        "VO-114"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L115",
+      "line": 115,
+      "text": "- Aim: Enhance production and processing.",
+      "board_ids": [
+        "BRD-012"
+      ],
+      "narration_segment_ids": [
+        "VO-115"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L116",
+      "line": 116,
+      "text": "- Methods: Exploration, drilling technology.",
+      "board_ids": [
+        "BRD-012"
+      ],
+      "narration_segment_ids": [
+        "VO-116"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L118",
+      "line": 118,
+      "text": "### Revolutions Summary Table",
+      "board_ids": [
+        "BRD-013"
+      ],
+      "narration_segment_ids": [
+        "VO-118"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L120",
+      "line": 120,
+      "text": "| Revolution | Field/Product | Period | Father of Revolutions |",
+      "board_ids": [
+        "BRD-013"
+      ],
+      "narration_segment_ids": [
+        "VO-120"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L121",
+      "line": 121,
+      "text": "|---|---|---|---|",
+      "board_ids": [
+        "BRD-013"
+      ],
+      "narration_segment_ids": [
+        "VO-121"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L122",
+      "line": 122,
+      "text": "| Green Revolution | Agriculture | 1966-1978 | Mr. M.S. Swaminathan |",
+      "board_ids": [
+        "BRD-013"
+      ],
+      "narration_segment_ids": [
+        "VO-122"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L123",
+      "line": 123,
+      "text": "| White Revolution or Operation Flood | Milk/Dairy products | 1970-1996 | Mr. Verghese Kurien |",
+      "board_ids": [
+        "BRD-013"
+      ],
+      "narration_segment_ids": [
+        "VO-123"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L124",
+      "line": 124,
+      "text": "| Yellow Revolution | Oil Seeds | 1986-1990 | Mr. Sam Pitroda |",
+      "board_ids": [
+        "BRD-013"
+      ],
+      "narration_segment_ids": [
+        "VO-124"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L125",
+      "line": 125,
+      "text": "| Blue Revolution | Fish & Aqua | 1973-2002 | Dr. Arun Krishnan |",
+      "board_ids": [
+        "BRD-013"
+      ],
+      "narration_segment_ids": [
+        "VO-125"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L126",
+      "line": 126,
+      "text": "| Golden Revolution | Fruits, Honey, Horticulture | 1991-2003 | Mr. Nirpakh Tutej |",
+      "board_ids": [
+        "BRD-014"
+      ],
+      "narration_segment_ids": [
+        "VO-126"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L127",
+      "line": 127,
+      "text": "| Golden Fibre Revolution | Jute | 1991-2003 | Mr. Nirpakh Tutej |",
+      "board_ids": [
+        "BRD-014"
+      ],
+      "narration_segment_ids": [
+        "VO-127"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L128",
+      "line": 128,
+      "text": "| Silver Revolution | Eggs | 1969-1978 | Mrs. Indira Gandhi |",
+      "board_ids": [
+        "BRD-014"
+      ],
+      "narration_segment_ids": [
+        "VO-128"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L129",
+      "line": 129,
+      "text": "| Silver Fiber Revolution | Cotton | 2000s | N/A |",
+      "board_ids": [
+        "BRD-014"
+      ],
+      "narration_segment_ids": [
+        "VO-129"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L130",
+      "line": 130,
+      "text": "| Pink Revolution | Pharmaceuticals, Prawns, Onion | 1970s | Mr. Durgesh Patel |",
+      "board_ids": [
+        "BRD-015"
+      ],
+      "narration_segment_ids": [
+        "VO-130"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L131",
+      "line": 131,
+      "text": "| Brown Revolution | Leather, Cocoa, non-conventional energy | 1970s | Mr. Hirial Chaudri |",
+      "board_ids": [
+        "BRD-015"
+      ],
+      "narration_segment_ids": [
+        "VO-131"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L132",
+      "line": 132,
+      "text": "| Red Revolution | Meat, Tomato | 1980s | Mr. Vishal Tewari |",
+      "board_ids": [
+        "BRD-015"
+      ],
+      "narration_segment_ids": [
+        "VO-132"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L133",
+      "line": 133,
+      "text": "| Grey Revolution | Fertilisers | 1960-1970 | N/A |",
+      "board_ids": [
+        "BRD-015"
+      ],
+      "narration_segment_ids": [
+        "VO-133"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L134",
+      "line": 134,
+      "text": "| Evergreen Revolution | Overall Production of Agriculture | 2014-2022 | Mr. M.S. Swaminathan |",
+      "board_ids": [
+        "BRD-016"
+      ],
+      "narration_segment_ids": [
+        "VO-134"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L135",
+      "line": 135,
+      "text": "| Black Revolution | Petroleum | N/A | N/A |",
+      "board_ids": [
+        "BRD-016"
+      ],
+      "narration_segment_ids": [
+        "VO-135"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L136",
+      "line": 136,
+      "text": "| Round Revolution | Potato | 1965-2005 | N/A |",
+      "board_ids": [
+        "BRD-016"
+      ],
+      "narration_segment_ids": [
+        "VO-136"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L137",
+      "line": 137,
+      "text": "| Protein Revolution | Agriculture (Higher Production) | -2020 | Mr. Narendra Modi |",
+      "board_ids": [
+        "BRD-016"
+      ],
+      "narration_segment_ids": [
+        "VO-137"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L139",
+      "line": 139,
+      "text": "(Note: Right-edge columns in the top-right mini-table of page 10 are partially cut off/blurred in the photo, so only the readable entries are listed above.)",
+      "board_ids": [
+        "BRD-017"
+      ],
+      "narration_segment_ids": [
+        "VO-139"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L141",
+      "line": 141,
+      "text": "## GDP CONTRIBUTION OF DIFFERENT SECTORS",
+      "board_ids": [
+        "BRD-018"
+      ],
+      "narration_segment_ids": [
+        "VO-141"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L143",
+      "line": 143,
+      "text": "| Year | Agriculture & Allied | Industry | Services |",
+      "board_ids": [
+        "BRD-018"
+      ],
+      "narration_segment_ids": [
+        "VO-143"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L144",
+      "line": 144,
+      "text": "|---|---:|---:|---:|",
+      "board_ids": [
+        "BRD-018"
+      ],
+      "narration_segment_ids": [
+        "VO-144"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L145",
+      "line": 145,
+      "text": "| 1950-51 | 51.8 | 14.2 | 33.3 |",
+      "board_ids": [
+        "BRD-018"
+      ],
+      "narration_segment_ids": [
+        "VO-145"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L146",
+      "line": 146,
+      "text": "| 1960-61 | 42.6 | 19.3 | 36.3 |",
+      "board_ids": [
+        "BRD-018"
+      ],
+      "narration_segment_ids": [
+        "VO-146"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L147",
+      "line": 147,
+      "text": "| 1970-71 | 42 | 20.5 | 37.2 |",
+      "board_ids": [
+        "BRD-018"
+      ],
+      "narration_segment_ids": [
+        "VO-147"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L148",
+      "line": 148,
+      "text": "| 1980-81 | 35.4 | 24.3 | 39.9 |",
+      "board_ids": [
+        "BRD-019"
+      ],
+      "narration_segment_ids": [
+        "VO-148"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L149",
+      "line": 149,
+      "text": "| 1990-91 | 29 | 26.5 | 44.2 |",
+      "board_ids": [
+        "BRD-019"
+      ],
+      "narration_segment_ids": [
+        "VO-149"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L150",
+      "line": 150,
+      "text": "| 2000-01 | 23 | 26 | 51 |",
+      "board_ids": [
+        "BRD-019"
+      ],
+      "narration_segment_ids": [
+        "VO-150"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L151",
+      "line": 151,
+      "text": "| 2010-11 | 18.2 | 27.2 | 54.6 |",
+      "board_ids": [
+        "BRD-019"
+      ],
+      "narration_segment_ids": [
+        "VO-151"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L152",
+      "line": 152,
+      "text": "| 2019-20 | 18.3 | 26.9 | 54.8 |",
+      "board_ids": [
+        "BRD-020"
+      ],
+      "narration_segment_ids": [
+        "VO-152"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L153",
+      "line": 153,
+      "text": "| 2020-21 | 20 | 26.9 | 53.1 |",
+      "board_ids": [
+        "BRD-020"
+      ],
+      "narration_segment_ids": [
+        "VO-153"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L154",
+      "line": 154,
+      "text": "| 2021-22 | 18.6 | 28.6 | 52.8 |",
+      "board_ids": [
+        "BRD-020"
+      ],
+      "narration_segment_ids": [
+        "VO-154"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L156",
+      "line": 156,
+      "text": "- These trends showcase the structural transformation of the Indian economy over time.",
+      "board_ids": [
+        "BRD-020"
+      ],
+      "narration_segment_ids": [
+        "VO-156"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L157",
+      "line": 157,
+      "text": "- The decline in the agriculture sector's contribution to GDP doesn't diminish its importance, as it still employs a significant portion of the Indian workforce.",
+      "board_ids": [
+        "BRD-020"
+      ],
+      "narration_segment_ids": [
+        "VO-157"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L158",
+      "line": 158,
+      "text": "- The growth in the services sector mirrors global trends and reflects India's competitiveness in areas like technology and business services.",
+      "board_ids": [
+        "BRD-020"
+      ],
+      "narration_segment_ids": [
+        "VO-158"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L160",
+      "line": 160,
+      "text": "## EMPLOYMENT GROWTH RATE IN SECONDARY SECTOR",
+      "board_ids": [
+        "BRD-021"
+      ],
+      "narration_segment_ids": [
+        "VO-160"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L162",
+      "line": 162,
+      "text": "The employment growth rate in the secondary sector, which includes manufacturing, construction, and related industries, has been a subject of concern and focus in India. Here's a broad overview of the trends.",
+      "board_ids": [
+        "BRD-021"
+      ],
+      "narration_segment_ids": [
+        "VO-162"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L164",
+      "line": 164,
+      "text": "- 1960s-70s: This period saw a slow growth in employment in the secondary sector as the Indian economy was largely agrarian.",
+      "board_ids": [
+        "BRD-022"
+      ],
+      "narration_segment_ids": [
+        "VO-164"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L165",
+      "line": 165,
+      "text": "- 1980s-90s: With liberalization policies and the opening up of the Indian economy in the early 1990s, there was a moderate increase in employment opportunities in this sector.",
+      "board_ids": [
+        "BRD-022"
+      ],
+      "narration_segment_ids": [
+        "VO-165"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L166",
+      "line": 166,
+      "text": "- 2000s-2010s: The growth rate in employment in the secondary sector remained inconsistent. While there was a focus on manufacturing and construction, challenges such as regulations, infrastructure, and labor laws impacted growth.",
+      "board_ids": [
+        "BRD-022"
+      ],
+      "narration_segment_ids": [
+        "VO-166"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L167",
+      "line": 167,
+      "text": "- 2020s: The COVID-19 pandemic has had an impact on the secondary sector, causing disruptions and changes in employment patterns.",
+      "board_ids": [
+        "BRD-022"
+      ],
+      "narration_segment_ids": [
+        "VO-167"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L169",
+      "line": 169,
+      "text": "## SUNRISE SECTOR OF INDIAN ECONOMY",
+      "board_ids": [
+        "BRD-023"
+      ],
+      "narration_segment_ids": [
+        "VO-169"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L171",
+      "line": 171,
+      "text": "The term \"Sunrise Sector\" refers to a new and fast-growing industry that is expected to develop rapidly in the future. In the context of the Indian economy, several sectors have been identified as Sunrise Sectors due to their potential for growth, investment, and job creation. Here's an overview of some of the prominent Sunrise Sectors in India.",
+      "board_ids": [
+        "BRD-023"
+      ],
+      "narration_segment_ids": [
+        "VO-171"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L173",
+      "line": 173,
+      "text": "### Information Technology (IT) and IT-Enabled Services (ITES)",
+      "board_ids": [
+        "BRD-024"
+      ],
+      "narration_segment_ids": [
+        "VO-173"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L174",
+      "line": 174,
+      "text": "- Focus: Software development, outsourcing, data analytics, and more.",
+      "board_ids": [
+        "BRD-024"
+      ],
+      "narration_segment_ids": [
+        "VO-174"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L175",
+      "line": 175,
+      "text": "- Potential: Continues to be a significant contributor to GDP and a leading exporter.",
+      "board_ids": [
+        "BRD-024"
+      ],
+      "narration_segment_ids": [
+        "VO-175"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L177",
+      "line": 177,
+      "text": "### Renewable Energy",
+      "board_ids": [
+        "BRD-025"
+      ],
+      "narration_segment_ids": [
+        "VO-177"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L178",
+      "line": 178,
+      "text": "- Focus: Solar, wind, and other renewable energy sources.",
+      "board_ids": [
+        "BRD-025"
+      ],
+      "narration_segment_ids": [
+        "VO-178"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L179",
+      "line": 179,
+      "text": "- Potential: Commitment to sustainable energy targets makes this sector promising.",
+      "board_ids": [
+        "BRD-025"
+      ],
+      "narration_segment_ids": [
+        "VO-179"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L181",
+      "line": 181,
+      "text": "### Biotechnology and Pharmaceuticals",
+      "board_ids": [
+        "BRD-026"
+      ],
+      "narration_segment_ids": [
+        "VO-181"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L182",
+      "line": 182,
+      "text": "- Focus: Research and development, manufacturing of vaccines, generic medicines, etc.",
+      "board_ids": [
+        "BRD-026"
+      ],
+      "narration_segment_ids": [
+        "VO-182"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L183",
+      "line": 183,
+      "text": "- Potential: Growing demand for healthcare solutions both domestically and globally.",
+      "board_ids": [
+        "BRD-026"
+      ],
+      "narration_segment_ids": [
+        "VO-183"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L185",
+      "line": 185,
+      "text": "### E-Commerce and Online Retail",
+      "board_ids": [
+        "BRD-027"
+      ],
+      "narration_segment_ids": [
+        "VO-185"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L186",
+      "line": 186,
+      "text": "- Focus: Online shopping platforms, digital payments, etc.",
+      "board_ids": [
+        "BRD-027"
+      ],
+      "narration_segment_ids": [
+        "VO-186"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L187",
+      "line": 187,
+      "text": "- Potential: Surge in internet penetration and a shift in consumer behavior towards online shopping.",
+      "board_ids": [
+        "BRD-027"
+      ],
+      "narration_segment_ids": [
+        "VO-187"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L189",
+      "line": 189,
+      "text": "### Electric Vehicles (EVs)",
+      "board_ids": [
+        "BRD-028"
+      ],
+      "narration_segment_ids": [
+        "VO-189"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L190",
+      "line": 190,
+      "text": "- Focus: Manufacturing and infrastructure development for electric cars, bikes, etc.",
+      "board_ids": [
+        "BRD-028"
+      ],
+      "narration_segment_ids": [
+        "VO-190"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L191",
+      "line": 191,
+      "text": "- Potential: Push towards cleaner transportation and government incentives.",
+      "board_ids": [
+        "BRD-028"
+      ],
+      "narration_segment_ids": [
+        "VO-191"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L193",
+      "line": 193,
+      "text": "### Telecommunications and 5G Technology",
+      "board_ids": [
+        "BRD-029"
+      ],
+      "narration_segment_ids": [
+        "VO-193"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L194",
+      "line": 194,
+      "text": "- Focus: Infrastructure for 5G technology, increased mobile and internet penetration.",
+      "board_ids": [
+        "BRD-029"
+      ],
+      "narration_segment_ids": [
+        "VO-194"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L195",
+      "line": 195,
+      "text": "- Potential: Growing demand for high-speed internet and digital communication.",
+      "board_ids": [
+        "BRD-029"
+      ],
+      "narration_segment_ids": [
+        "VO-195"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L197",
+      "line": 197,
+      "text": "### Food Processing and Agri-Business",
+      "board_ids": [
+        "BRD-030"
+      ],
+      "narration_segment_ids": [
+        "VO-197"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L198",
+      "line": 198,
+      "text": "- Focus: Processing, packaging, exporting agricultural products.",
+      "board_ids": [
+        "BRD-030"
+      ],
+      "narration_segment_ids": [
+        "VO-198"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L199",
+      "line": 199,
+      "text": "- Potential: Strong agricultural base and potential for value addition.",
+      "board_ids": [
+        "BRD-030"
+      ],
+      "narration_segment_ids": [
+        "VO-199"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L201",
+      "line": 201,
+      "text": "### Tourism and Hospitality",
+      "board_ids": [
+        "BRD-031"
+      ],
+      "narration_segment_ids": [
+        "VO-201"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L202",
+      "line": 202,
+      "text": "- Focus: Promoting tourism, including medical tourism, adventure tourism, etc.",
+      "board_ids": [
+        "BRD-031"
+      ],
+      "narration_segment_ids": [
+        "VO-202"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L203",
+      "line": 203,
+      "text": "- Potential: Diverse cultural heritage and natural beauty.",
+      "board_ids": [
+        "BRD-031"
+      ],
+      "narration_segment_ids": [
+        "VO-203"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L205",
+      "line": 205,
+      "text": "### Space and Aerospace Industry",
+      "board_ids": [
+        "BRD-032"
+      ],
+      "narration_segment_ids": [
+        "VO-205"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L206",
+      "line": 206,
+      "text": "- Focus: Manufacturing, launching satellites, space exploration.",
+      "board_ids": [
+        "BRD-032"
+      ],
+      "narration_segment_ids": [
+        "VO-206"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L207",
+      "line": 207,
+      "text": "- Potential: Global collaborations, commercial opportunities.",
+      "board_ids": [
+        "BRD-032"
+      ],
+      "narration_segment_ids": [
+        "VO-207"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L209",
+      "line": 209,
+      "text": "### Financial Technology (FinTech)",
+      "board_ids": [
+        "BRD-033"
+      ],
+      "narration_segment_ids": [
+        "VO-209"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L210",
+      "line": 210,
+      "text": "- Focus: Digital banking, online lending, blockchain technology.",
+      "board_ids": [
+        "BRD-033"
+      ],
+      "narration_segment_ids": [
+        "VO-210"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L211",
+      "line": 211,
+      "text": "- Potential: Growing digital economy and financial inclusion efforts.",
+      "board_ids": [
+        "BRD-033"
+      ],
+      "narration_segment_ids": [
+        "VO-211"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L213",
+      "line": 213,
+      "text": "## ORGANISED AND UNORGANISED SECTORS",
+      "board_ids": [
+        "BRD-034"
+      ],
+      "narration_segment_ids": [
+        "VO-213"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L215",
+      "line": 215,
+      "text": "| Aspect | Organized Sector | Unorganized Sector |",
+      "board_ids": [
+        "BRD-034"
+      ],
+      "narration_segment_ids": [
+        "VO-215"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L216",
+      "line": 216,
+      "text": "|---|---|---|",
+      "board_ids": [
+        "BRD-034"
+      ],
+      "narration_segment_ids": [
+        "VO-216"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L217",
+      "line": 217,
+      "text": "| Meaning | A sector where the employment terms are fixed and regular, and the employees get assured work. | The unorganised sector is characterised by small and scattered units, which are largely not registered with the government. |",
+      "board_ids": [
+        "BRD-034"
+      ],
+      "narration_segment_ids": [
+        "VO-217"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L218",
+      "line": 218,
+      "text": "| Regulation | Strict Compliance | Limited/None |",
+      "board_ids": [
+        "BRD-034"
+      ],
+      "narration_segment_ids": [
+        "VO-218"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L219",
+      "line": 219,
+      "text": "| Employment Terms | Formal | Informal |",
+      "board_ids": [
+        "BRD-034"
+      ],
+      "narration_segment_ids": [
+        "VO-219"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L220",
+      "line": 220,
+      "text": "| Size | Larger | Smaller |",
+      "board_ids": [
+        "BRD-034"
+      ],
+      "narration_segment_ids": [
+        "VO-220"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L221",
+      "line": 221,
+      "text": "| Taxation | Regular | Irregular/None |",
+      "board_ids": [
+        "BRD-035"
+      ],
+      "narration_segment_ids": [
+        "VO-221"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L222",
+      "line": 222,
+      "text": "| Record Keeping | Proper Records | Often None |",
+      "board_ids": [
+        "BRD-035"
+      ],
+      "narration_segment_ids": [
+        "VO-222"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L223",
+      "line": 223,
+      "text": "| Governed by | Various acts like Factories Act, Bonus Act, PF Act, Minimum Wages Act, etc. | Not governed by any act. |",
+      "board_ids": [
+        "BRD-035"
+      ],
+      "narration_segment_ids": [
+        "VO-223"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L224",
+      "line": 224,
+      "text": "| Government rules | Strictly followed | Not strictly followed |",
+      "board_ids": [
+        "BRD-035"
+      ],
+      "narration_segment_ids": [
+        "VO-224"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L225",
+      "line": 225,
+      "text": "| Remuneration | Regular monthly salary | Daily wages |",
+      "board_ids": [
+        "BRD-036"
+      ],
+      "narration_segment_ids": [
+        "VO-225"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L226",
+      "line": 226,
+      "text": "| Job security | Yes, workers enjoy the security of employment | No, employment is not secure. People can be asked to leave without any reason |",
+      "board_ids": [
+        "BRD-036"
+      ],
+      "narration_segment_ids": [
+        "VO-226"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L227",
+      "line": 227,
+      "text": "| Working hours | Fixed | Not fixed |",
+      "board_ids": [
+        "BRD-036"
+      ],
+      "narration_segment_ids": [
+        "VO-227"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L228",
+      "line": 228,
+      "text": "| Salary of workers | As prescribed by the government | Less than the salary prescribed by the government |",
+      "board_ids": [
+        "BRD-036"
+      ],
+      "narration_segment_ids": [
+        "VO-228"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L229",
+      "line": 229,
+      "text": "| Contribution to Provident fund by the employer | Yes | No |",
+      "board_ids": [
+        "BRD-037"
+      ],
+      "narration_segment_ids": [
+        "VO-229"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L230",
+      "line": 230,
+      "text": "| Increment in salary | Once in a while | Rarely |",
+      "board_ids": [
+        "BRD-037"
+      ],
+      "narration_segment_ids": [
+        "VO-230"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L231",
+      "line": 231,
+      "text": "| Benefits and perquisites | Employees get add-on benefits like medical facilities, pension, leave travel compensation, etc. | Not provided |",
+      "board_ids": [
+        "BRD-037"
+      ],
+      "narration_segment_ids": [
+        "VO-231"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L232",
+      "line": 232,
+      "text": "| Examples | Examples: Government employees, registered industrial workers, etc. | Examples: Shop keeping, Farming, Domestic works, etc. |",
+      "board_ids": [
+        "BRD-037"
+      ],
+      "narration_segment_ids": [
+        "VO-232"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L234",
+      "line": 234,
+      "text": "## QUESTIONS",
+      "board_ids": [
+        "BRD-039",
+        "BRD-040",
+        "BRD-041"
+      ],
+      "narration_segment_ids": [
+        "VO-234"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L236",
+      "line": 236,
+      "text": "1. Mira, a researcher in economic growth and development, is studying employment growth trends in India's secondary sector over the last decade. She came across a report stating that despite the economic growth, the employment rate in the secondary sector has not shown a significant rise. What could be the potential reason for this trend?",
+      "board_ids": [
+        "BRD-039",
+        "BRD-040",
+        "BRD-041"
+      ],
+      "narration_segment_ids": [
+        "VO-236"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L237",
+      "line": 237,
+      "text": "   - (a) Technological advancement has reduced the need for manual labor in the secondary sector.",
+      "board_ids": [
+        "BRD-039",
+        "BRD-040",
+        "BRD-041"
+      ],
+      "narration_segment_ids": [
+        "VO-237"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L238",
+      "line": 238,
+      "text": "   - (b) There has been a massive shift of the workforce towards the tertiary sector.",
+      "board_ids": [
+        "BRD-039",
+        "BRD-040",
+        "BRD-041"
+      ],
+      "narration_segment_ids": [
+        "VO-238"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L239",
+      "line": 239,
+      "text": "   - (c) Stringent labor laws and regulations have discouraged growth in employment in the secondary sector.",
+      "board_ids": [
+        "BRD-039",
+        "BRD-040",
+        "BRD-041"
+      ],
+      "narration_segment_ids": [
+        "VO-239"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L240",
+      "line": 240,
+      "text": "   - (d) All of the above.",
+      "board_ids": [
+        "BRD-039",
+        "BRD-040",
+        "BRD-041"
+      ],
+      "narration_segment_ids": [
+        "VO-240"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L242",
+      "line": 242,
+      "text": "2. The __________ Revolution focused on increasing the production of __________ and was launched in India in __________.",
+      "board_ids": [
+        "BRD-042",
+        "BRD-043"
+      ],
+      "narration_segment_ids": [
+        "VO-242"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L243",
+      "line": 243,
+      "text": "   - (a) Green, food grains, 1960s",
+      "board_ids": [
+        "BRD-042",
+        "BRD-043"
+      ],
+      "narration_segment_ids": [
+        "VO-243"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L244",
+      "line": 244,
+      "text": "   - (b) White, dairy products, 1970s",
+      "board_ids": [
+        "BRD-042",
+        "BRD-043"
+      ],
+      "narration_segment_ids": [
+        "VO-244"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L245",
+      "line": 245,
+      "text": "   - (c) Green, dairy products, 1960s",
+      "board_ids": [
+        "BRD-042",
+        "BRD-043"
+      ],
+      "narration_segment_ids": [
+        "VO-245"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L246",
+      "line": 246,
+      "text": "   - (d) White, food grains, 1970s",
+      "board_ids": [
+        "BRD-042",
+        "BRD-043"
+      ],
+      "narration_segment_ids": [
+        "VO-246"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L248",
+      "line": 248,
+      "text": "3. The __________ Revolution in India is primarily associated with the increased production of __________.",
+      "board_ids": [
+        "BRD-044",
+        "BRD-045"
+      ],
+      "narration_segment_ids": [
+        "VO-248"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L249",
+      "line": 249,
+      "text": "   - (a) green, grains",
+      "board_ids": [
+        "BRD-044",
+        "BRD-045"
+      ],
+      "narration_segment_ids": [
+        "VO-249"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L250",
+      "line": 250,
+      "text": "   - (b) white, milk and dairy products",
+      "board_ids": [
+        "BRD-044",
+        "BRD-045"
+      ],
+      "narration_segment_ids": [
+        "VO-250"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L251",
+      "line": 251,
+      "text": "   - (c) blue, fisheries",
+      "board_ids": [
+        "BRD-044",
+        "BRD-045"
+      ],
+      "narration_segment_ids": [
+        "VO-251"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L252",
+      "line": 252,
+      "text": "   - (d) yellow oilseed",
+      "board_ids": [
+        "BRD-044",
+        "BRD-045"
+      ],
+      "narration_segment_ids": [
+        "VO-252"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L254",
+      "line": 254,
+      "text": "4. Arrange the following revolutions in the primary sector in India in chronological order:",
+      "board_ids": [
+        "BRD-046",
+        "BRD-047"
+      ],
+      "narration_segment_ids": [
+        "VO-254"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L255",
+      "line": 255,
+      "text": "   - I. Blue Revolution (Fisheries)",
+      "board_ids": [
+        "BRD-046",
+        "BRD-047"
+      ],
+      "narration_segment_ids": [
+        "VO-255"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L256",
+      "line": 256,
+      "text": "   - II. Green Revolution (Agriculture)",
+      "board_ids": [
+        "BRD-046",
+        "BRD-047"
+      ],
+      "narration_segment_ids": [
+        "VO-256"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L257",
+      "line": 257,
+      "text": "   - III. White Revolution (Milk/Dairy)",
+      "board_ids": [
+        "BRD-046",
+        "BRD-047"
+      ],
+      "narration_segment_ids": [
+        "VO-257"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L258",
+      "line": 258,
+      "text": "   - IV. Yellow Revolution (Oil seeds)",
+      "board_ids": [
+        "BRD-046",
+        "BRD-047"
+      ],
+      "narration_segment_ids": [
+        "VO-258"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L259",
+      "line": 259,
+      "text": "   - (a) II-I-III-IV",
+      "board_ids": [
+        "BRD-046",
+        "BRD-047"
+      ],
+      "narration_segment_ids": [
+        "VO-259"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L260",
+      "line": 260,
+      "text": "   - (b) III-IV-I-II",
+      "board_ids": [
+        "BRD-046",
+        "BRD-047"
+      ],
+      "narration_segment_ids": [
+        "VO-260"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L261",
+      "line": 261,
+      "text": "   - (c) IV-II-III-I",
+      "board_ids": [
+        "BRD-046",
+        "BRD-047"
+      ],
+      "narration_segment_ids": [
+        "VO-261"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L262",
+      "line": 262,
+      "text": "   - (d) II-III-I-IV",
+      "board_ids": [
+        "BRD-046",
+        "BRD-047"
+      ],
+      "narration_segment_ids": [
+        "VO-262"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L264",
+      "line": 264,
+      "text": "5. Fill in the blanks in the given statements:",
+      "board_ids": [
+        "BRD-048",
+        "BRD-049"
+      ],
+      "narration_segment_ids": [
+        "VO-264"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L265",
+      "line": 265,
+      "text": "   - I. The sunrise sector in the Indian economy signifies industries that have __________ (a) __________.",
+      "board_ids": [
+        "BRD-048",
+        "BRD-049"
+      ],
+      "narration_segment_ids": [
+        "VO-265"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L266",
+      "line": 266,
+      "text": "   - II. These sectors show __________ (b) __________ in terms of revenue and job opportunities.",
+      "board_ids": [
+        "BRD-048",
+        "BRD-049"
+      ],
+      "narration_segment_ids": [
+        "VO-266"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L267",
+      "line": 267,
+      "text": "   - III. One of the examples of the sunrise sector in India is __________ (c) __________.",
+      "board_ids": [
+        "BRD-048",
+        "BRD-049"
+      ],
+      "narration_segment_ids": [
+        "VO-267"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L268",
+      "line": 268,
+      "text": "   - (a) (a): just started (b): slow growth (c): the textile industry",
+      "board_ids": [
+        "BRD-048",
+        "BRD-049"
+      ],
+      "narration_segment_ids": [
+        "VO-268"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L269",
+      "line": 269,
+      "text": "   - (b) (a): a promising future (b): rapid growth (c): the IT industry",
+      "board_ids": [
+        "BRD-048",
+        "BRD-049"
+      ],
+      "narration_segment_ids": [
+        "VO-269"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L270",
+      "line": 270,
+      "text": "   - (c) (a): just started (b): rapid growth (c): the agriculture industry",
+      "board_ids": [
+        "BRD-048",
+        "BRD-049"
+      ],
+      "narration_segment_ids": [
+        "VO-270"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L271",
+      "line": 271,
+      "text": "   - (d) (a): a promising future (b): slow growth (c): the textile industry",
+      "board_ids": [
+        "BRD-048",
+        "BRD-049"
+      ],
+      "narration_segment_ids": [
+        "VO-271"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L273",
+      "line": 273,
+      "text": "6. In recent years, the term \"Sunrise Sector\" has been used to describe industries that have promising growth potential and are expected to be the driving forces of economic growth in the future. Which among the following sectors has been recognized as a \"Sunrise Sector\" in the Indian economy due to its potential to drive exports and employment?",
+      "board_ids": [
+        "BRD-050",
+        "BRD-051"
+      ],
+      "narration_segment_ids": [
+        "VO-273"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L274",
+      "line": 274,
+      "text": "   - (a) Coal Mining",
+      "board_ids": [
+        "BRD-050",
+        "BRD-051"
+      ],
+      "narration_segment_ids": [
+        "VO-274"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L275",
+      "line": 275,
+      "text": "   - (b) Information Technology (IT) and IT-enabled Services",
+      "board_ids": [
+        "BRD-050",
+        "BRD-051"
+      ],
+      "narration_segment_ids": [
+        "VO-275"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L276",
+      "line": 276,
+      "text": "   - (c) Traditional Textiles",
+      "board_ids": [
+        "BRD-050",
+        "BRD-051"
+      ],
+      "narration_segment_ids": [
+        "VO-276"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L277",
+      "line": 277,
+      "text": "   - (d) Petroleum Refining",
+      "board_ids": [
+        "BRD-050",
+        "BRD-051"
+      ],
+      "narration_segment_ids": [
+        "VO-277"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L279",
+      "line": 279,
+      "text": "## HINTS & SOLUTION",
+      "board_ids": [
+        "BRD-052"
+      ],
+      "narration_segment_ids": [
+        "VO-279"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L281",
+      "line": 281,
+      "text": "**Answer Key:** 1. (a) | 2. (a) | 3. (b) | 4. (d) | 5. (b) | 6. (b)",
+      "board_ids": [
+        "BRD-052"
+      ],
+      "narration_segment_ids": [
+        "VO-281"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L283",
+      "line": 283,
+      "text": "1. **(a)** There are various factors that could contribute to a stagnant or slow employment growth rate in the secondary sector despite economic growth. These can include technological advancements that replace manual labor, a shift of the workforce towards service-based industries (the tertiary sector), and stringent labor laws and regulations that might discourage employment growth in this sector.",
+      "board_ids": [
+        "BRD-053",
+        "BRD-054"
+      ],
+      "narration_segment_ids": [
+        "VO-283"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L285",
+      "line": 285,
+      "text": "2. **(a)** The Green Revolution focused on increasing the production of food grains and was launched in India in the 1960s. The Green Revolution in India started in the 1960s to address the issue of food scarcity. It was focused on improving the yield of food grain crops, particularly wheat and rice, by promoting high yielding varieties, double cropping, and using modern technology and practices, including the use of fertilizers and pesticides. It led to a substantial increase in the production of food grains in the country, contributing to food security and transforming India from a food-deficient country into a food-surplus country. Other notable revolutions in the primary sector include the White Revolution (or Operation Flood), which focused on increasing dairy production and was launched in the 1970s.",
+      "board_ids": [
+        "BRD-055",
+        "BRD-056"
+      ],
+      "narration_segment_ids": [
+        "VO-285"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L287",
+      "line": 287,
+      "text": "3. **(b)** The White Revolution in India is primarily associated with the increased production of Milk and Dairy products. This movement, also known as \"Operation Flood,\" was the world's biggest dairy development program, initiated in 1970. Dr. Verghese Kurien is often referred to as the father of the White Revolution in India. The primary objective was to increase milk production, augment rural income, and provide fair prices to consumers. The successful implementation of this program made India one of the largest milk producers in the world.",
+      "board_ids": [
+        "BRD-057",
+        "BRD-058"
+      ],
+      "narration_segment_ids": [
+        "VO-287"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L289",
+      "line": 289,
+      "text": "4. **(d)**",
+      "board_ids": [
+        "BRD-059",
+        "BRD-060"
+      ],
+      "narration_segment_ids": [
+        "VO-289"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L290",
+      "line": 290,
+      "text": "   - Step 1: Green Revolution (Agriculture) - The first major revolution in the primary sector in India was the Green Revolution, which took place in the late 1960s and early 1970s. This revolution aimed at increasing agricultural productivity with the help of high yielding varieties of seeds, irrigation, and the use of fertilisers and pesticides.",
+      "board_ids": [
+        "BRD-059",
+        "BRD-060"
+      ],
+      "narration_segment_ids": [
+        "VO-290"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L291",
+      "line": 291,
+      "text": "   - Step 2: White Revolution (Milk/Dairy) - The next major revolution was the White Revolution in the 1970s, also known as Operation Flood. It transformed India from a milk-deficient nation to the world's largest milk producer.",
+      "board_ids": [
+        "BRD-059",
+        "BRD-060"
+      ],
+      "narration_segment_ids": [
+        "VO-291"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L292",
+      "line": 292,
+      "text": "   - Step 3: Blue Revolution (Fisheries) - The Blue Revolution, aimed at increasing the production of fish and marine products, began in 1985 till 1990.",
+      "board_ids": [
+        "BRD-059",
+        "BRD-060"
+      ],
+      "narration_segment_ids": [
+        "VO-292"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L293",
+      "line": 293,
+      "text": "   - Step 4: Yellow Revolution (Oil seeds) - The Yellow Revolution, which launched in 1986-87, focused on increasing the production of oil seeds, particularly mustard and sunflower.",
+      "board_ids": [
+        "BRD-059",
+        "BRD-060"
+      ],
+      "narration_segment_ids": [
+        "VO-293"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L295",
+      "line": 295,
+      "text": "5. **(b)**",
+      "board_ids": [
+        "BRD-061",
+        "BRD-062"
+      ],
+      "narration_segment_ids": [
+        "VO-295"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L296",
+      "line": 296,
+      "text": "   - I. The sunrise sector in the Indian economy signifies industries that have a promising future. Sunrise sectors are the most promising and dynamic segments of the economy that are expected to grow significantly in the future. These sectors are characterized by high growth potential, considerable investments, and cutting-edge technology.",
+      "board_ids": [
+        "BRD-061",
+        "BRD-062"
+      ],
+      "narration_segment_ids": [
+        "VO-296"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L297",
+      "line": 297,
+      "text": "   - II. These sectors show rapid growth in terms of revenue and job opportunities. Given their potential, sunrise sectors often exhibit a high growth rate, resulting in increased revenue and employment opportunities. They are expected to become key drivers of economic growth.",
+      "board_ids": [
+        "BRD-061",
+        "BRD-062"
+      ],
+      "narration_segment_ids": [
+        "VO-297"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L298",
+      "line": 298,
+      "text": "   - III. One of the examples of the sunrise sector in India is the IT industry. Information Technology is one of the sunrise sectors in India, witnessing tremendous growth and contributing significantly to the economy in terms of revenue and job creation. Other examples could include renewable energy, electric vehicles, biotechnology, etc., depending on the time and evolving economic trends.",
+      "board_ids": [
+        "BRD-061",
+        "BRD-062"
+      ],
+      "narration_segment_ids": [
+        "VO-298"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    },
+    {
+      "id": "SRC-L300",
+      "line": 300,
+      "text": "6. **(b)** The \"Sunrise Sector\" refers to sectors of the economy that promise strong growth potential and the capability to become significant in terms of revenue, employment, and contribution to the nation's GDP. In the context of the Indian economy, the Information Technology (IT) and IT-enabled Services (ITES) sector have been termed as a \"Sunrise Sector\" because of its rapid growth over the past few decades. This sector has not only added significantly to export earnings but has also provided vast employment opportunities, especially for the young and educated population of the country.",
+      "board_ids": [
+        "BRD-063",
+        "BRD-064"
+      ],
+      "narration_segment_ids": [
+        "VO-300"
+      ],
+      "coverage": "mapped_pending_script_and_render"
+    }
+  ],
+  "table_cells": [
+    {
+      "id": "SRC-L120-C01",
+      "source_line": 120,
+      "row": 1,
+      "column": 1,
+      "value": "Revolution",
+      "board_ids": [
+        "BRD-013"
+      ],
+      "narration_segment_id": "VO-120"
+    },
+    {
+      "id": "SRC-L120-C02",
+      "source_line": 120,
+      "row": 1,
+      "column": 2,
+      "value": "Field/Product",
+      "board_ids": [
+        "BRD-013"
+      ],
+      "narration_segment_id": "VO-120"
+    },
+    {
+      "id": "SRC-L120-C03",
+      "source_line": 120,
+      "row": 1,
+      "column": 3,
+      "value": "Period",
+      "board_ids": [
+        "BRD-013"
+      ],
+      "narration_segment_id": "VO-120"
+    },
+    {
+      "id": "SRC-L120-C04",
+      "source_line": 120,
+      "row": 1,
+      "column": 4,
+      "value": "Father of Revolutions",
+      "board_ids": [
+        "BRD-013"
+      ],
+      "narration_segment_id": "VO-120"
+    },
+    {
+      "id": "SRC-L122-C01",
+      "source_line": 122,
+      "row": 2,
+      "column": 1,
+      "value": "Green Revolution",
+      "board_ids": [
+        "BRD-013"
+      ],
+      "narration_segment_id": "VO-122"
+    },
+    {
+      "id": "SRC-L122-C02",
+      "source_line": 122,
+      "row": 2,
+      "column": 2,
+      "value": "Agriculture",
+      "board_ids": [
+        "BRD-013"
+      ],
+      "narration_segment_id": "VO-122"
+    },
+    {
+      "id": "SRC-L122-C03",
+      "source_line": 122,
+      "row": 2,
+      "column": 3,
+      "value": "1966-1978",
+      "board_ids": [
+        "BRD-013"
+      ],
+      "narration_segment_id": "VO-122"
+    },
+    {
+      "id": "SRC-L122-C04",
+      "source_line": 122,
+      "row": 2,
+      "column": 4,
+      "value": "Mr. M.S. Swaminathan",
+      "board_ids": [
+        "BRD-013"
+      ],
+      "narration_segment_id": "VO-122"
+    },
+    {
+      "id": "SRC-L123-C01",
+      "source_line": 123,
+      "row": 3,
+      "column": 1,
+      "value": "White Revolution or Operation Flood",
+      "board_ids": [
+        "BRD-013"
+      ],
+      "narration_segment_id": "VO-123"
+    },
+    {
+      "id": "SRC-L123-C02",
+      "source_line": 123,
+      "row": 3,
+      "column": 2,
+      "value": "Milk/Dairy products",
+      "board_ids": [
+        "BRD-013"
+      ],
+      "narration_segment_id": "VO-123"
+    },
+    {
+      "id": "SRC-L123-C03",
+      "source_line": 123,
+      "row": 3,
+      "column": 3,
+      "value": "1970-1996",
+      "board_ids": [
+        "BRD-013"
+      ],
+      "narration_segment_id": "VO-123"
+    },
+    {
+      "id": "SRC-L123-C04",
+      "source_line": 123,
+      "row": 3,
+      "column": 4,
+      "value": "Mr. Verghese Kurien",
+      "board_ids": [
+        "BRD-013"
+      ],
+      "narration_segment_id": "VO-123"
+    },
+    {
+      "id": "SRC-L124-C01",
+      "source_line": 124,
+      "row": 4,
+      "column": 1,
+      "value": "Yellow Revolution",
+      "board_ids": [
+        "BRD-013"
+      ],
+      "narration_segment_id": "VO-124"
+    },
+    {
+      "id": "SRC-L124-C02",
+      "source_line": 124,
+      "row": 4,
+      "column": 2,
+      "value": "Oil Seeds",
+      "board_ids": [
+        "BRD-013"
+      ],
+      "narration_segment_id": "VO-124"
+    },
+    {
+      "id": "SRC-L124-C03",
+      "source_line": 124,
+      "row": 4,
+      "column": 3,
+      "value": "1986-1990",
+      "board_ids": [
+        "BRD-013"
+      ],
+      "narration_segment_id": "VO-124"
+    },
+    {
+      "id": "SRC-L124-C04",
+      "source_line": 124,
+      "row": 4,
+      "column": 4,
+      "value": "Mr. Sam Pitroda",
+      "board_ids": [
+        "BRD-013"
+      ],
+      "narration_segment_id": "VO-124"
+    },
+    {
+      "id": "SRC-L125-C01",
+      "source_line": 125,
+      "row": 5,
+      "column": 1,
+      "value": "Blue Revolution",
+      "board_ids": [
+        "BRD-013"
+      ],
+      "narration_segment_id": "VO-125"
+    },
+    {
+      "id": "SRC-L125-C02",
+      "source_line": 125,
+      "row": 5,
+      "column": 2,
+      "value": "Fish & Aqua",
+      "board_ids": [
+        "BRD-013"
+      ],
+      "narration_segment_id": "VO-125"
+    },
+    {
+      "id": "SRC-L125-C03",
+      "source_line": 125,
+      "row": 5,
+      "column": 3,
+      "value": "1973-2002",
+      "board_ids": [
+        "BRD-013"
+      ],
+      "narration_segment_id": "VO-125"
+    },
+    {
+      "id": "SRC-L125-C04",
+      "source_line": 125,
+      "row": 5,
+      "column": 4,
+      "value": "Dr. Arun Krishnan",
+      "board_ids": [
+        "BRD-013"
+      ],
+      "narration_segment_id": "VO-125"
+    },
+    {
+      "id": "SRC-L126-C01",
+      "source_line": 126,
+      "row": 6,
+      "column": 1,
+      "value": "Golden Revolution",
+      "board_ids": [
+        "BRD-014"
+      ],
+      "narration_segment_id": "VO-126"
+    },
+    {
+      "id": "SRC-L126-C02",
+      "source_line": 126,
+      "row": 6,
+      "column": 2,
+      "value": "Fruits, Honey, Horticulture",
+      "board_ids": [
+        "BRD-014"
+      ],
+      "narration_segment_id": "VO-126"
+    },
+    {
+      "id": "SRC-L126-C03",
+      "source_line": 126,
+      "row": 6,
+      "column": 3,
+      "value": "1991-2003",
+      "board_ids": [
+        "BRD-014"
+      ],
+      "narration_segment_id": "VO-126"
+    },
+    {
+      "id": "SRC-L126-C04",
+      "source_line": 126,
+      "row": 6,
+      "column": 4,
+      "value": "Mr. Nirpakh Tutej",
+      "board_ids": [
+        "BRD-014"
+      ],
+      "narration_segment_id": "VO-126"
+    },
+    {
+      "id": "SRC-L127-C01",
+      "source_line": 127,
+      "row": 7,
+      "column": 1,
+      "value": "Golden Fibre Revolution",
+      "board_ids": [
+        "BRD-014"
+      ],
+      "narration_segment_id": "VO-127"
+    },
+    {
+      "id": "SRC-L127-C02",
+      "source_line": 127,
+      "row": 7,
+      "column": 2,
+      "value": "Jute",
+      "board_ids": [
+        "BRD-014"
+      ],
+      "narration_segment_id": "VO-127"
+    },
+    {
+      "id": "SRC-L127-C03",
+      "source_line": 127,
+      "row": 7,
+      "column": 3,
+      "value": "1991-2003",
+      "board_ids": [
+        "BRD-014"
+      ],
+      "narration_segment_id": "VO-127"
+    },
+    {
+      "id": "SRC-L127-C04",
+      "source_line": 127,
+      "row": 7,
+      "column": 4,
+      "value": "Mr. Nirpakh Tutej",
+      "board_ids": [
+        "BRD-014"
+      ],
+      "narration_segment_id": "VO-127"
+    },
+    {
+      "id": "SRC-L128-C01",
+      "source_line": 128,
+      "row": 8,
+      "column": 1,
+      "value": "Silver Revolution",
+      "board_ids": [
+        "BRD-014"
+      ],
+      "narration_segment_id": "VO-128"
+    },
+    {
+      "id": "SRC-L128-C02",
+      "source_line": 128,
+      "row": 8,
+      "column": 2,
+      "value": "Eggs",
+      "board_ids": [
+        "BRD-014"
+      ],
+      "narration_segment_id": "VO-128"
+    },
+    {
+      "id": "SRC-L128-C03",
+      "source_line": 128,
+      "row": 8,
+      "column": 3,
+      "value": "1969-1978",
+      "board_ids": [
+        "BRD-014"
+      ],
+      "narration_segment_id": "VO-128"
+    },
+    {
+      "id": "SRC-L128-C04",
+      "source_line": 128,
+      "row": 8,
+      "column": 4,
+      "value": "Mrs. Indira Gandhi",
+      "board_ids": [
+        "BRD-014"
+      ],
+      "narration_segment_id": "VO-128"
+    },
+    {
+      "id": "SRC-L129-C01",
+      "source_line": 129,
+      "row": 9,
+      "column": 1,
+      "value": "Silver Fiber Revolution",
+      "board_ids": [
+        "BRD-014"
+      ],
+      "narration_segment_id": "VO-129"
+    },
+    {
+      "id": "SRC-L129-C02",
+      "source_line": 129,
+      "row": 9,
+      "column": 2,
+      "value": "Cotton",
+      "board_ids": [
+        "BRD-014"
+      ],
+      "narration_segment_id": "VO-129"
+    },
+    {
+      "id": "SRC-L129-C03",
+      "source_line": 129,
+      "row": 9,
+      "column": 3,
+      "value": "2000s",
+      "board_ids": [
+        "BRD-014"
+      ],
+      "narration_segment_id": "VO-129"
+    },
+    {
+      "id": "SRC-L129-C04",
+      "source_line": 129,
+      "row": 9,
+      "column": 4,
+      "value": "N/A",
+      "board_ids": [
+        "BRD-014"
+      ],
+      "narration_segment_id": "VO-129"
+    },
+    {
+      "id": "SRC-L130-C01",
+      "source_line": 130,
+      "row": 10,
+      "column": 1,
+      "value": "Pink Revolution",
+      "board_ids": [
+        "BRD-015"
+      ],
+      "narration_segment_id": "VO-130"
+    },
+    {
+      "id": "SRC-L130-C02",
+      "source_line": 130,
+      "row": 10,
+      "column": 2,
+      "value": "Pharmaceuticals, Prawns, Onion",
+      "board_ids": [
+        "BRD-015"
+      ],
+      "narration_segment_id": "VO-130"
+    },
+    {
+      "id": "SRC-L130-C03",
+      "source_line": 130,
+      "row": 10,
+      "column": 3,
+      "value": "1970s",
+      "board_ids": [
+        "BRD-015"
+      ],
+      "narration_segment_id": "VO-130"
+    },
+    {
+      "id": "SRC-L130-C04",
+      "source_line": 130,
+      "row": 10,
+      "column": 4,
+      "value": "Mr. Durgesh Patel",
+      "board_ids": [
+        "BRD-015"
+      ],
+      "narration_segment_id": "VO-130"
+    },
+    {
+      "id": "SRC-L131-C01",
+      "source_line": 131,
+      "row": 11,
+      "column": 1,
+      "value": "Brown Revolution",
+      "board_ids": [
+        "BRD-015"
+      ],
+      "narration_segment_id": "VO-131"
+    },
+    {
+      "id": "SRC-L131-C02",
+      "source_line": 131,
+      "row": 11,
+      "column": 2,
+      "value": "Leather, Cocoa, non-conventional energy",
+      "board_ids": [
+        "BRD-015"
+      ],
+      "narration_segment_id": "VO-131"
+    },
+    {
+      "id": "SRC-L131-C03",
+      "source_line": 131,
+      "row": 11,
+      "column": 3,
+      "value": "1970s",
+      "board_ids": [
+        "BRD-015"
+      ],
+      "narration_segment_id": "VO-131"
+    },
+    {
+      "id": "SRC-L131-C04",
+      "source_line": 131,
+      "row": 11,
+      "column": 4,
+      "value": "Mr. Hirial Chaudri",
+      "board_ids": [
+        "BRD-015"
+      ],
+      "narration_segment_id": "VO-131"
+    },
+    {
+      "id": "SRC-L132-C01",
+      "source_line": 132,
+      "row": 12,
+      "column": 1,
+      "value": "Red Revolution",
+      "board_ids": [
+        "BRD-015"
+      ],
+      "narration_segment_id": "VO-132"
+    },
+    {
+      "id": "SRC-L132-C02",
+      "source_line": 132,
+      "row": 12,
+      "column": 2,
+      "value": "Meat, Tomato",
+      "board_ids": [
+        "BRD-015"
+      ],
+      "narration_segment_id": "VO-132"
+    },
+    {
+      "id": "SRC-L132-C03",
+      "source_line": 132,
+      "row": 12,
+      "column": 3,
+      "value": "1980s",
+      "board_ids": [
+        "BRD-015"
+      ],
+      "narration_segment_id": "VO-132"
+    },
+    {
+      "id": "SRC-L132-C04",
+      "source_line": 132,
+      "row": 12,
+      "column": 4,
+      "value": "Mr. Vishal Tewari",
+      "board_ids": [
+        "BRD-015"
+      ],
+      "narration_segment_id": "VO-132"
+    },
+    {
+      "id": "SRC-L133-C01",
+      "source_line": 133,
+      "row": 13,
+      "column": 1,
+      "value": "Grey Revolution",
+      "board_ids": [
+        "BRD-015"
+      ],
+      "narration_segment_id": "VO-133"
+    },
+    {
+      "id": "SRC-L133-C02",
+      "source_line": 133,
+      "row": 13,
+      "column": 2,
+      "value": "Fertilisers",
+      "board_ids": [
+        "BRD-015"
+      ],
+      "narration_segment_id": "VO-133"
+    },
+    {
+      "id": "SRC-L133-C03",
+      "source_line": 133,
+      "row": 13,
+      "column": 3,
+      "value": "1960-1970",
+      "board_ids": [
+        "BRD-015"
+      ],
+      "narration_segment_id": "VO-133"
+    },
+    {
+      "id": "SRC-L133-C04",
+      "source_line": 133,
+      "row": 13,
+      "column": 4,
+      "value": "N/A",
+      "board_ids": [
+        "BRD-015"
+      ],
+      "narration_segment_id": "VO-133"
+    },
+    {
+      "id": "SRC-L134-C01",
+      "source_line": 134,
+      "row": 14,
+      "column": 1,
+      "value": "Evergreen Revolution",
+      "board_ids": [
+        "BRD-016"
+      ],
+      "narration_segment_id": "VO-134"
+    },
+    {
+      "id": "SRC-L134-C02",
+      "source_line": 134,
+      "row": 14,
+      "column": 2,
+      "value": "Overall Production of Agriculture",
+      "board_ids": [
+        "BRD-016"
+      ],
+      "narration_segment_id": "VO-134"
+    },
+    {
+      "id": "SRC-L134-C03",
+      "source_line": 134,
+      "row": 14,
+      "column": 3,
+      "value": "2014-2022",
+      "board_ids": [
+        "BRD-016"
+      ],
+      "narration_segment_id": "VO-134"
+    },
+    {
+      "id": "SRC-L134-C04",
+      "source_line": 134,
+      "row": 14,
+      "column": 4,
+      "value": "Mr. M.S. Swaminathan",
+      "board_ids": [
+        "BRD-016"
+      ],
+      "narration_segment_id": "VO-134"
+    },
+    {
+      "id": "SRC-L135-C01",
+      "source_line": 135,
+      "row": 15,
+      "column": 1,
+      "value": "Black Revolution",
+      "board_ids": [
+        "BRD-016"
+      ],
+      "narration_segment_id": "VO-135"
+    },
+    {
+      "id": "SRC-L135-C02",
+      "source_line": 135,
+      "row": 15,
+      "column": 2,
+      "value": "Petroleum",
+      "board_ids": [
+        "BRD-016"
+      ],
+      "narration_segment_id": "VO-135"
+    },
+    {
+      "id": "SRC-L135-C03",
+      "source_line": 135,
+      "row": 15,
+      "column": 3,
+      "value": "N/A",
+      "board_ids": [
+        "BRD-016"
+      ],
+      "narration_segment_id": "VO-135"
+    },
+    {
+      "id": "SRC-L135-C04",
+      "source_line": 135,
+      "row": 15,
+      "column": 4,
+      "value": "N/A",
+      "board_ids": [
+        "BRD-016"
+      ],
+      "narration_segment_id": "VO-135"
+    },
+    {
+      "id": "SRC-L136-C01",
+      "source_line": 136,
+      "row": 16,
+      "column": 1,
+      "value": "Round Revolution",
+      "board_ids": [
+        "BRD-016"
+      ],
+      "narration_segment_id": "VO-136"
+    },
+    {
+      "id": "SRC-L136-C02",
+      "source_line": 136,
+      "row": 16,
+      "column": 2,
+      "value": "Potato",
+      "board_ids": [
+        "BRD-016"
+      ],
+      "narration_segment_id": "VO-136"
+    },
+    {
+      "id": "SRC-L136-C03",
+      "source_line": 136,
+      "row": 16,
+      "column": 3,
+      "value": "1965-2005",
+      "board_ids": [
+        "BRD-016"
+      ],
+      "narration_segment_id": "VO-136"
+    },
+    {
+      "id": "SRC-L136-C04",
+      "source_line": 136,
+      "row": 16,
+      "column": 4,
+      "value": "N/A",
+      "board_ids": [
+        "BRD-016"
+      ],
+      "narration_segment_id": "VO-136"
+    },
+    {
+      "id": "SRC-L137-C01",
+      "source_line": 137,
+      "row": 17,
+      "column": 1,
+      "value": "Protein Revolution",
+      "board_ids": [
+        "BRD-016"
+      ],
+      "narration_segment_id": "VO-137"
+    },
+    {
+      "id": "SRC-L137-C02",
+      "source_line": 137,
+      "row": 17,
+      "column": 2,
+      "value": "Agriculture (Higher Production)",
+      "board_ids": [
+        "BRD-016"
+      ],
+      "narration_segment_id": "VO-137"
+    },
+    {
+      "id": "SRC-L137-C03",
+      "source_line": 137,
+      "row": 17,
+      "column": 3,
+      "value": "-2020",
+      "board_ids": [
+        "BRD-016"
+      ],
+      "narration_segment_id": "VO-137"
+    },
+    {
+      "id": "SRC-L137-C04",
+      "source_line": 137,
+      "row": 17,
+      "column": 4,
+      "value": "Mr. Narendra Modi",
+      "board_ids": [
+        "BRD-016"
+      ],
+      "narration_segment_id": "VO-137"
+    },
+    {
+      "id": "SRC-L143-C01",
+      "source_line": 143,
+      "row": 18,
+      "column": 1,
+      "value": "Year",
+      "board_ids": [
+        "BRD-018"
+      ],
+      "narration_segment_id": "VO-143"
+    },
+    {
+      "id": "SRC-L143-C02",
+      "source_line": 143,
+      "row": 18,
+      "column": 2,
+      "value": "Agriculture & Allied",
+      "board_ids": [
+        "BRD-018"
+      ],
+      "narration_segment_id": "VO-143"
+    },
+    {
+      "id": "SRC-L143-C03",
+      "source_line": 143,
+      "row": 18,
+      "column": 3,
+      "value": "Industry",
+      "board_ids": [
+        "BRD-018"
+      ],
+      "narration_segment_id": "VO-143"
+    },
+    {
+      "id": "SRC-L143-C04",
+      "source_line": 143,
+      "row": 18,
+      "column": 4,
+      "value": "Services",
+      "board_ids": [
+        "BRD-018"
+      ],
+      "narration_segment_id": "VO-143"
+    },
+    {
+      "id": "SRC-L145-C01",
+      "source_line": 145,
+      "row": 19,
+      "column": 1,
+      "value": "1950-51",
+      "board_ids": [
+        "BRD-018"
+      ],
+      "narration_segment_id": "VO-145"
+    },
+    {
+      "id": "SRC-L145-C02",
+      "source_line": 145,
+      "row": 19,
+      "column": 2,
+      "value": "51.8",
+      "board_ids": [
+        "BRD-018"
+      ],
+      "narration_segment_id": "VO-145"
+    },
+    {
+      "id": "SRC-L145-C03",
+      "source_line": 145,
+      "row": 19,
+      "column": 3,
+      "value": "14.2",
+      "board_ids": [
+        "BRD-018"
+      ],
+      "narration_segment_id": "VO-145"
+    },
+    {
+      "id": "SRC-L145-C04",
+      "source_line": 145,
+      "row": 19,
+      "column": 4,
+      "value": "33.3",
+      "board_ids": [
+        "BRD-018"
+      ],
+      "narration_segment_id": "VO-145"
+    },
+    {
+      "id": "SRC-L146-C01",
+      "source_line": 146,
+      "row": 20,
+      "column": 1,
+      "value": "1960-61",
+      "board_ids": [
+        "BRD-018"
+      ],
+      "narration_segment_id": "VO-146"
+    },
+    {
+      "id": "SRC-L146-C02",
+      "source_line": 146,
+      "row": 20,
+      "column": 2,
+      "value": "42.6",
+      "board_ids": [
+        "BRD-018"
+      ],
+      "narration_segment_id": "VO-146"
+    },
+    {
+      "id": "SRC-L146-C03",
+      "source_line": 146,
+      "row": 20,
+      "column": 3,
+      "value": "19.3",
+      "board_ids": [
+        "BRD-018"
+      ],
+      "narration_segment_id": "VO-146"
+    },
+    {
+      "id": "SRC-L146-C04",
+      "source_line": 146,
+      "row": 20,
+      "column": 4,
+      "value": "36.3",
+      "board_ids": [
+        "BRD-018"
+      ],
+      "narration_segment_id": "VO-146"
+    },
+    {
+      "id": "SRC-L147-C01",
+      "source_line": 147,
+      "row": 21,
+      "column": 1,
+      "value": "1970-71",
+      "board_ids": [
+        "BRD-018"
+      ],
+      "narration_segment_id": "VO-147"
+    },
+    {
+      "id": "SRC-L147-C02",
+      "source_line": 147,
+      "row": 21,
+      "column": 2,
+      "value": "42",
+      "board_ids": [
+        "BRD-018"
+      ],
+      "narration_segment_id": "VO-147"
+    },
+    {
+      "id": "SRC-L147-C03",
+      "source_line": 147,
+      "row": 21,
+      "column": 3,
+      "value": "20.5",
+      "board_ids": [
+        "BRD-018"
+      ],
+      "narration_segment_id": "VO-147"
+    },
+    {
+      "id": "SRC-L147-C04",
+      "source_line": 147,
+      "row": 21,
+      "column": 4,
+      "value": "37.2",
+      "board_ids": [
+        "BRD-018"
+      ],
+      "narration_segment_id": "VO-147"
+    },
+    {
+      "id": "SRC-L148-C01",
+      "source_line": 148,
+      "row": 22,
+      "column": 1,
+      "value": "1980-81",
+      "board_ids": [
+        "BRD-019"
+      ],
+      "narration_segment_id": "VO-148"
+    },
+    {
+      "id": "SRC-L148-C02",
+      "source_line": 148,
+      "row": 22,
+      "column": 2,
+      "value": "35.4",
+      "board_ids": [
+        "BRD-019"
+      ],
+      "narration_segment_id": "VO-148"
+    },
+    {
+      "id": "SRC-L148-C03",
+      "source_line": 148,
+      "row": 22,
+      "column": 3,
+      "value": "24.3",
+      "board_ids": [
+        "BRD-019"
+      ],
+      "narration_segment_id": "VO-148"
+    },
+    {
+      "id": "SRC-L148-C04",
+      "source_line": 148,
+      "row": 22,
+      "column": 4,
+      "value": "39.9",
+      "board_ids": [
+        "BRD-019"
+      ],
+      "narration_segment_id": "VO-148"
+    },
+    {
+      "id": "SRC-L149-C01",
+      "source_line": 149,
+      "row": 23,
+      "column": 1,
+      "value": "1990-91",
+      "board_ids": [
+        "BRD-019"
+      ],
+      "narration_segment_id": "VO-149"
+    },
+    {
+      "id": "SRC-L149-C02",
+      "source_line": 149,
+      "row": 23,
+      "column": 2,
+      "value": "29",
+      "board_ids": [
+        "BRD-019"
+      ],
+      "narration_segment_id": "VO-149"
+    },
+    {
+      "id": "SRC-L149-C03",
+      "source_line": 149,
+      "row": 23,
+      "column": 3,
+      "value": "26.5",
+      "board_ids": [
+        "BRD-019"
+      ],
+      "narration_segment_id": "VO-149"
+    },
+    {
+      "id": "SRC-L149-C04",
+      "source_line": 149,
+      "row": 23,
+      "column": 4,
+      "value": "44.2",
+      "board_ids": [
+        "BRD-019"
+      ],
+      "narration_segment_id": "VO-149"
+    },
+    {
+      "id": "SRC-L150-C01",
+      "source_line": 150,
+      "row": 24,
+      "column": 1,
+      "value": "2000-01",
+      "board_ids": [
+        "BRD-019"
+      ],
+      "narration_segment_id": "VO-150"
+    },
+    {
+      "id": "SRC-L150-C02",
+      "source_line": 150,
+      "row": 24,
+      "column": 2,
+      "value": "23",
+      "board_ids": [
+        "BRD-019"
+      ],
+      "narration_segment_id": "VO-150"
+    },
+    {
+      "id": "SRC-L150-C03",
+      "source_line": 150,
+      "row": 24,
+      "column": 3,
+      "value": "26",
+      "board_ids": [
+        "BRD-019"
+      ],
+      "narration_segment_id": "VO-150"
+    },
+    {
+      "id": "SRC-L150-C04",
+      "source_line": 150,
+      "row": 24,
+      "column": 4,
+      "value": "51",
+      "board_ids": [
+        "BRD-019"
+      ],
+      "narration_segment_id": "VO-150"
+    },
+    {
+      "id": "SRC-L151-C01",
+      "source_line": 151,
+      "row": 25,
+      "column": 1,
+      "value": "2010-11",
+      "board_ids": [
+        "BRD-019"
+      ],
+      "narration_segment_id": "VO-151"
+    },
+    {
+      "id": "SRC-L151-C02",
+      "source_line": 151,
+      "row": 25,
+      "column": 2,
+      "value": "18.2",
+      "board_ids": [
+        "BRD-019"
+      ],
+      "narration_segment_id": "VO-151"
+    },
+    {
+      "id": "SRC-L151-C03",
+      "source_line": 151,
+      "row": 25,
+      "column": 3,
+      "value": "27.2",
+      "board_ids": [
+        "BRD-019"
+      ],
+      "narration_segment_id": "VO-151"
+    },
+    {
+      "id": "SRC-L151-C04",
+      "source_line": 151,
+      "row": 25,
+      "column": 4,
+      "value": "54.6",
+      "board_ids": [
+        "BRD-019"
+      ],
+      "narration_segment_id": "VO-151"
+    },
+    {
+      "id": "SRC-L152-C01",
+      "source_line": 152,
+      "row": 26,
+      "column": 1,
+      "value": "2019-20",
+      "board_ids": [
+        "BRD-020"
+      ],
+      "narration_segment_id": "VO-152"
+    },
+    {
+      "id": "SRC-L152-C02",
+      "source_line": 152,
+      "row": 26,
+      "column": 2,
+      "value": "18.3",
+      "board_ids": [
+        "BRD-020"
+      ],
+      "narration_segment_id": "VO-152"
+    },
+    {
+      "id": "SRC-L152-C03",
+      "source_line": 152,
+      "row": 26,
+      "column": 3,
+      "value": "26.9",
+      "board_ids": [
+        "BRD-020"
+      ],
+      "narration_segment_id": "VO-152"
+    },
+    {
+      "id": "SRC-L152-C04",
+      "source_line": 152,
+      "row": 26,
+      "column": 4,
+      "value": "54.8",
+      "board_ids": [
+        "BRD-020"
+      ],
+      "narration_segment_id": "VO-152"
+    },
+    {
+      "id": "SRC-L153-C01",
+      "source_line": 153,
+      "row": 27,
+      "column": 1,
+      "value": "2020-21",
+      "board_ids": [
+        "BRD-020"
+      ],
+      "narration_segment_id": "VO-153"
+    },
+    {
+      "id": "SRC-L153-C02",
+      "source_line": 153,
+      "row": 27,
+      "column": 2,
+      "value": "20",
+      "board_ids": [
+        "BRD-020"
+      ],
+      "narration_segment_id": "VO-153"
+    },
+    {
+      "id": "SRC-L153-C03",
+      "source_line": 153,
+      "row": 27,
+      "column": 3,
+      "value": "26.9",
+      "board_ids": [
+        "BRD-020"
+      ],
+      "narration_segment_id": "VO-153"
+    },
+    {
+      "id": "SRC-L153-C04",
+      "source_line": 153,
+      "row": 27,
+      "column": 4,
+      "value": "53.1",
+      "board_ids": [
+        "BRD-020"
+      ],
+      "narration_segment_id": "VO-153"
+    },
+    {
+      "id": "SRC-L154-C01",
+      "source_line": 154,
+      "row": 28,
+      "column": 1,
+      "value": "2021-22",
+      "board_ids": [
+        "BRD-020"
+      ],
+      "narration_segment_id": "VO-154"
+    },
+    {
+      "id": "SRC-L154-C02",
+      "source_line": 154,
+      "row": 28,
+      "column": 2,
+      "value": "18.6",
+      "board_ids": [
+        "BRD-020"
+      ],
+      "narration_segment_id": "VO-154"
+    },
+    {
+      "id": "SRC-L154-C03",
+      "source_line": 154,
+      "row": 28,
+      "column": 3,
+      "value": "28.6",
+      "board_ids": [
+        "BRD-020"
+      ],
+      "narration_segment_id": "VO-154"
+    },
+    {
+      "id": "SRC-L154-C04",
+      "source_line": 154,
+      "row": 28,
+      "column": 4,
+      "value": "52.8",
+      "board_ids": [
+        "BRD-020"
+      ],
+      "narration_segment_id": "VO-154"
+    },
+    {
+      "id": "SRC-L215-C01",
+      "source_line": 215,
+      "row": 29,
+      "column": 1,
+      "value": "Aspect",
+      "board_ids": [
+        "BRD-034"
+      ],
+      "narration_segment_id": "VO-215"
+    },
+    {
+      "id": "SRC-L215-C02",
+      "source_line": 215,
+      "row": 29,
+      "column": 2,
+      "value": "Organized Sector",
+      "board_ids": [
+        "BRD-034"
+      ],
+      "narration_segment_id": "VO-215"
+    },
+    {
+      "id": "SRC-L215-C03",
+      "source_line": 215,
+      "row": 29,
+      "column": 3,
+      "value": "Unorganized Sector",
+      "board_ids": [
+        "BRD-034"
+      ],
+      "narration_segment_id": "VO-215"
+    },
+    {
+      "id": "SRC-L217-C01",
+      "source_line": 217,
+      "row": 30,
+      "column": 1,
+      "value": "Meaning",
+      "board_ids": [
+        "BRD-034"
+      ],
+      "narration_segment_id": "VO-217"
+    },
+    {
+      "id": "SRC-L217-C02",
+      "source_line": 217,
+      "row": 30,
+      "column": 2,
+      "value": "A sector where the employment terms are fixed and regular, and the employees get assured work.",
+      "board_ids": [
+        "BRD-034"
+      ],
+      "narration_segment_id": "VO-217"
+    },
+    {
+      "id": "SRC-L217-C03",
+      "source_line": 217,
+      "row": 30,
+      "column": 3,
+      "value": "The unorganised sector is characterised by small and scattered units, which are largely not registered with the government.",
+      "board_ids": [
+        "BRD-034"
+      ],
+      "narration_segment_id": "VO-217"
+    },
+    {
+      "id": "SRC-L218-C01",
+      "source_line": 218,
+      "row": 31,
+      "column": 1,
+      "value": "Regulation",
+      "board_ids": [
+        "BRD-034"
+      ],
+      "narration_segment_id": "VO-218"
+    },
+    {
+      "id": "SRC-L218-C02",
+      "source_line": 218,
+      "row": 31,
+      "column": 2,
+      "value": "Strict Compliance",
+      "board_ids": [
+        "BRD-034"
+      ],
+      "narration_segment_id": "VO-218"
+    },
+    {
+      "id": "SRC-L218-C03",
+      "source_line": 218,
+      "row": 31,
+      "column": 3,
+      "value": "Limited/None",
+      "board_ids": [
+        "BRD-034"
+      ],
+      "narration_segment_id": "VO-218"
+    },
+    {
+      "id": "SRC-L219-C01",
+      "source_line": 219,
+      "row": 32,
+      "column": 1,
+      "value": "Employment Terms",
+      "board_ids": [
+        "BRD-034"
+      ],
+      "narration_segment_id": "VO-219"
+    },
+    {
+      "id": "SRC-L219-C02",
+      "source_line": 219,
+      "row": 32,
+      "column": 2,
+      "value": "Formal",
+      "board_ids": [
+        "BRD-034"
+      ],
+      "narration_segment_id": "VO-219"
+    },
+    {
+      "id": "SRC-L219-C03",
+      "source_line": 219,
+      "row": 32,
+      "column": 3,
+      "value": "Informal",
+      "board_ids": [
+        "BRD-034"
+      ],
+      "narration_segment_id": "VO-219"
+    },
+    {
+      "id": "SRC-L220-C01",
+      "source_line": 220,
+      "row": 33,
+      "column": 1,
+      "value": "Size",
+      "board_ids": [
+        "BRD-034"
+      ],
+      "narration_segment_id": "VO-220"
+    },
+    {
+      "id": "SRC-L220-C02",
+      "source_line": 220,
+      "row": 33,
+      "column": 2,
+      "value": "Larger",
+      "board_ids": [
+        "BRD-034"
+      ],
+      "narration_segment_id": "VO-220"
+    },
+    {
+      "id": "SRC-L220-C03",
+      "source_line": 220,
+      "row": 33,
+      "column": 3,
+      "value": "Smaller",
+      "board_ids": [
+        "BRD-034"
+      ],
+      "narration_segment_id": "VO-220"
+    },
+    {
+      "id": "SRC-L221-C01",
+      "source_line": 221,
+      "row": 34,
+      "column": 1,
+      "value": "Taxation",
+      "board_ids": [
+        "BRD-035"
+      ],
+      "narration_segment_id": "VO-221"
+    },
+    {
+      "id": "SRC-L221-C02",
+      "source_line": 221,
+      "row": 34,
+      "column": 2,
+      "value": "Regular",
+      "board_ids": [
+        "BRD-035"
+      ],
+      "narration_segment_id": "VO-221"
+    },
+    {
+      "id": "SRC-L221-C03",
+      "source_line": 221,
+      "row": 34,
+      "column": 3,
+      "value": "Irregular/None",
+      "board_ids": [
+        "BRD-035"
+      ],
+      "narration_segment_id": "VO-221"
+    },
+    {
+      "id": "SRC-L222-C01",
+      "source_line": 222,
+      "row": 35,
+      "column": 1,
+      "value": "Record Keeping",
+      "board_ids": [
+        "BRD-035"
+      ],
+      "narration_segment_id": "VO-222"
+    },
+    {
+      "id": "SRC-L222-C02",
+      "source_line": 222,
+      "row": 35,
+      "column": 2,
+      "value": "Proper Records",
+      "board_ids": [
+        "BRD-035"
+      ],
+      "narration_segment_id": "VO-222"
+    },
+    {
+      "id": "SRC-L222-C03",
+      "source_line": 222,
+      "row": 35,
+      "column": 3,
+      "value": "Often None",
+      "board_ids": [
+        "BRD-035"
+      ],
+      "narration_segment_id": "VO-222"
+    },
+    {
+      "id": "SRC-L223-C01",
+      "source_line": 223,
+      "row": 36,
+      "column": 1,
+      "value": "Governed by",
+      "board_ids": [
+        "BRD-035"
+      ],
+      "narration_segment_id": "VO-223"
+    },
+    {
+      "id": "SRC-L223-C02",
+      "source_line": 223,
+      "row": 36,
+      "column": 2,
+      "value": "Various acts like Factories Act, Bonus Act, PF Act, Minimum Wages Act, etc.",
+      "board_ids": [
+        "BRD-035"
+      ],
+      "narration_segment_id": "VO-223"
+    },
+    {
+      "id": "SRC-L223-C03",
+      "source_line": 223,
+      "row": 36,
+      "column": 3,
+      "value": "Not governed by any act.",
+      "board_ids": [
+        "BRD-035"
+      ],
+      "narration_segment_id": "VO-223"
+    },
+    {
+      "id": "SRC-L224-C01",
+      "source_line": 224,
+      "row": 37,
+      "column": 1,
+      "value": "Government rules",
+      "board_ids": [
+        "BRD-035"
+      ],
+      "narration_segment_id": "VO-224"
+    },
+    {
+      "id": "SRC-L224-C02",
+      "source_line": 224,
+      "row": 37,
+      "column": 2,
+      "value": "Strictly followed",
+      "board_ids": [
+        "BRD-035"
+      ],
+      "narration_segment_id": "VO-224"
+    },
+    {
+      "id": "SRC-L224-C03",
+      "source_line": 224,
+      "row": 37,
+      "column": 3,
+      "value": "Not strictly followed",
+      "board_ids": [
+        "BRD-035"
+      ],
+      "narration_segment_id": "VO-224"
+    },
+    {
+      "id": "SRC-L225-C01",
+      "source_line": 225,
+      "row": 38,
+      "column": 1,
+      "value": "Remuneration",
+      "board_ids": [
+        "BRD-036"
+      ],
+      "narration_segment_id": "VO-225"
+    },
+    {
+      "id": "SRC-L225-C02",
+      "source_line": 225,
+      "row": 38,
+      "column": 2,
+      "value": "Regular monthly salary",
+      "board_ids": [
+        "BRD-036"
+      ],
+      "narration_segment_id": "VO-225"
+    },
+    {
+      "id": "SRC-L225-C03",
+      "source_line": 225,
+      "row": 38,
+      "column": 3,
+      "value": "Daily wages",
+      "board_ids": [
+        "BRD-036"
+      ],
+      "narration_segment_id": "VO-225"
+    },
+    {
+      "id": "SRC-L226-C01",
+      "source_line": 226,
+      "row": 39,
+      "column": 1,
+      "value": "Job security",
+      "board_ids": [
+        "BRD-036"
+      ],
+      "narration_segment_id": "VO-226"
+    },
+    {
+      "id": "SRC-L226-C02",
+      "source_line": 226,
+      "row": 39,
+      "column": 2,
+      "value": "Yes, workers enjoy the security of employment",
+      "board_ids": [
+        "BRD-036"
+      ],
+      "narration_segment_id": "VO-226"
+    },
+    {
+      "id": "SRC-L226-C03",
+      "source_line": 226,
+      "row": 39,
+      "column": 3,
+      "value": "No, employment is not secure. People can be asked to leave without any reason",
+      "board_ids": [
+        "BRD-036"
+      ],
+      "narration_segment_id": "VO-226"
+    },
+    {
+      "id": "SRC-L227-C01",
+      "source_line": 227,
+      "row": 40,
+      "column": 1,
+      "value": "Working hours",
+      "board_ids": [
+        "BRD-036"
+      ],
+      "narration_segment_id": "VO-227"
+    },
+    {
+      "id": "SRC-L227-C02",
+      "source_line": 227,
+      "row": 40,
+      "column": 2,
+      "value": "Fixed",
+      "board_ids": [
+        "BRD-036"
+      ],
+      "narration_segment_id": "VO-227"
+    },
+    {
+      "id": "SRC-L227-C03",
+      "source_line": 227,
+      "row": 40,
+      "column": 3,
+      "value": "Not fixed",
+      "board_ids": [
+        "BRD-036"
+      ],
+      "narration_segment_id": "VO-227"
+    },
+    {
+      "id": "SRC-L228-C01",
+      "source_line": 228,
+      "row": 41,
+      "column": 1,
+      "value": "Salary of workers",
+      "board_ids": [
+        "BRD-036"
+      ],
+      "narration_segment_id": "VO-228"
+    },
+    {
+      "id": "SRC-L228-C02",
+      "source_line": 228,
+      "row": 41,
+      "column": 2,
+      "value": "As prescribed by the government",
+      "board_ids": [
+        "BRD-036"
+      ],
+      "narration_segment_id": "VO-228"
+    },
+    {
+      "id": "SRC-L228-C03",
+      "source_line": 228,
+      "row": 41,
+      "column": 3,
+      "value": "Less than the salary prescribed by the government",
+      "board_ids": [
+        "BRD-036"
+      ],
+      "narration_segment_id": "VO-228"
+    },
+    {
+      "id": "SRC-L229-C01",
+      "source_line": 229,
+      "row": 42,
+      "column": 1,
+      "value": "Contribution to Provident fund by the employer",
+      "board_ids": [
+        "BRD-037"
+      ],
+      "narration_segment_id": "VO-229"
+    },
+    {
+      "id": "SRC-L229-C02",
+      "source_line": 229,
+      "row": 42,
+      "column": 2,
+      "value": "Yes",
+      "board_ids": [
+        "BRD-037"
+      ],
+      "narration_segment_id": "VO-229"
+    },
+    {
+      "id": "SRC-L229-C03",
+      "source_line": 229,
+      "row": 42,
+      "column": 3,
+      "value": "No",
+      "board_ids": [
+        "BRD-037"
+      ],
+      "narration_segment_id": "VO-229"
+    },
+    {
+      "id": "SRC-L230-C01",
+      "source_line": 230,
+      "row": 43,
+      "column": 1,
+      "value": "Increment in salary",
+      "board_ids": [
+        "BRD-037"
+      ],
+      "narration_segment_id": "VO-230"
+    },
+    {
+      "id": "SRC-L230-C02",
+      "source_line": 230,
+      "row": 43,
+      "column": 2,
+      "value": "Once in a while",
+      "board_ids": [
+        "BRD-037"
+      ],
+      "narration_segment_id": "VO-230"
+    },
+    {
+      "id": "SRC-L230-C03",
+      "source_line": 230,
+      "row": 43,
+      "column": 3,
+      "value": "Rarely",
+      "board_ids": [
+        "BRD-037"
+      ],
+      "narration_segment_id": "VO-230"
+    },
+    {
+      "id": "SRC-L231-C01",
+      "source_line": 231,
+      "row": 44,
+      "column": 1,
+      "value": "Benefits and perquisites",
+      "board_ids": [
+        "BRD-037"
+      ],
+      "narration_segment_id": "VO-231"
+    },
+    {
+      "id": "SRC-L231-C02",
+      "source_line": 231,
+      "row": 44,
+      "column": 2,
+      "value": "Employees get add-on benefits like medical facilities, pension, leave travel compensation, etc.",
+      "board_ids": [
+        "BRD-037"
+      ],
+      "narration_segment_id": "VO-231"
+    },
+    {
+      "id": "SRC-L231-C03",
+      "source_line": 231,
+      "row": 44,
+      "column": 3,
+      "value": "Not provided",
+      "board_ids": [
+        "BRD-037"
+      ],
+      "narration_segment_id": "VO-231"
+    },
+    {
+      "id": "SRC-L232-C01",
+      "source_line": 232,
+      "row": 45,
+      "column": 1,
+      "value": "Examples",
+      "board_ids": [
+        "BRD-037"
+      ],
+      "narration_segment_id": "VO-232"
+    },
+    {
+      "id": "SRC-L232-C02",
+      "source_line": 232,
+      "row": 45,
+      "column": 2,
+      "value": "Examples: Government employees, registered industrial workers, etc.",
+      "board_ids": [
+        "BRD-037"
+      ],
+      "narration_segment_id": "VO-232"
+    },
+    {
+      "id": "SRC-L232-C03",
+      "source_line": 232,
+      "row": 45,
+      "column": 3,
+      "value": "Examples: Shop keeping, Farming, Domestic works, etc.",
+      "board_ids": [
+        "BRD-037"
+      ],
+      "narration_segment_id": "VO-232"
+    }
+  ]
+}
