@@ -559,3 +559,9 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - Add a free GitHub Actions workflow triggered by relevant Chapter 03 pull-request/push changes and manual dispatch.
 - Workflow runs only the standard-library source/manifest/storyboard coverage validator; no TTS, render, upload, secrets, paid APIs or destructive actions.
 - Expected evidence: workflow run URL and validator output. A green workflow validates mapping integrity only, not the eventual MP4.
+
+
+**Coverage gate test evidence — 2026-12-25**
+- GitHub Actions workflow Sanskaroot Kids Chapter 03 Coverage Gate executed on the branch (run ID 51756072527).
+- Checkout and Python setup passed. Validator initially failed because regex escaping in the first implementation treated board-ID patterns literally; the validator has since been corrected, including the Git blob header null-byte handling.
+- The initial run is retained as a failed test; a subsequent green run is still required. Do not report coverage validation as passed until that evidence exists.
