@@ -601,3 +601,12 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - Build the 1280x720 HTML/CSS/GSAP visual board renderer with selective lightweight Three.js set pieces and RME/FFmpeg assembly. Keep full content legible; split boards as required.
 - Add automated coverage, TTS completeness, media metadata and full-decode checks. Do not claim final MP4 until an artifact is actually produced and verified.
 - Execution is GitHub Actions/cloud-first to avoid stressing the user's low-spec laptop. No public upload or publishing.
+
+
+**Narration + 720p film pipeline implementation — 2026-12-25**
+- Added free-first Edge Neural TTS generator (`tools/generate_narration.py`) using one voice `en-US-AriaNeural`, per-source-line audio segments, concatenated narration MP3 and measured per-segment timing JSON.
+- Added a 720p HyperFrames composition builder (`tools/build_composition.py`) that lays out all source-mapped boards, uses GSAP for board transitions and a lightweight Three.js particle/globe environment. Tables render as structured tables; original source remains unchanged.
+- Added GitHub Actions film workflow `.github/workflows/sanskaroot-kids-chapter03-film.yml`: TTS → GSAP/Three.js composition → HyperFrames render → FFmpeg narration mux → FFprobe metadata checks → full decode → private workflow artifact (14-day retention).
+- Output target remains one 1280x720, 30fps H.264/yuv420p MP4 with AAC 192 kbps. Workflow is cloud-first; no laptop rendering, paid service, credentials or public publishing.
+- Runtime follows measured narration duration. No target runtime cap.
+- Verification pending: actual Actions execution must validate TTS service availability, HyperFrames composition compatibility, and final media QC. Do not claim video complete until artifact is produced and checked.
