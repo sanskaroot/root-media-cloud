@@ -661,3 +661,9 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - Final review found the FFprobe command requested `r_frame_rate` but the QC assertion read `avg_frame_rate`, a field not included in the JSON output. Add `avg_frame_rate` to the requested stream fields and correct the 48 kHz label.
 - Strengthen final QC to compare the produced MP4 duration against the measured complete narration duration (within a small frame/encoder tolerance), so `-shortest` cannot silently truncate narration while metadata checks still pass.
 - Apply this before accepting any final run; no MP4 is claimed until this QC passes.
+
+
+**Chapter 03 integrated final-gate trigger — registered before implementation — 2026-12-25**
+- The final FFprobe field mismatch is corrected in the workflow, including a check that final MP4 duration preserves the complete measured narration (±0.5s).
+- A small renderer diagnostic will be added under the registered hygiene batch to make the child-composition contract evidence explicit in the build log. This production-path update will trigger one integrated PR run using the latest workflow and QC logic.
+- Avoid any further commits while that run is active. Report only the actual gate outcomes.
