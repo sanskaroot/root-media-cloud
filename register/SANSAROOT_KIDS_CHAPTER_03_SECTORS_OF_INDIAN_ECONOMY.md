@@ -100,3 +100,13 @@ Status: SOURCE REGISTERED + STORYBOARD DRAFTED — narration/render implementati
 - Registered remediation: deterministic seeded particle coordinates; remove requestAnimationFrame; drive Three.js scene rendering from GSAP timeline updates; add static guards and run the exact pinned HyperFrames lint before any full render.
 - No new full render until lint passes. Keep 230 source records/163 table cells and narration intact. No public upload, paid service, secrets or 1080p.
 - Status: PARTIAL. No final MP4 produced or verified.
+
+
+## Deterministic HyperFrames renderer remediation — implementation — 2026-12-25
+- Failure diagnosis from run 51757206578: two lint blockers, `non_deterministic_code` for `Math.random()` and `requestanimationframe_in_composition` for wall-clock `requestAnimationFrame()`. Narration synthesis and composition build had succeeded; render/mux/QC/artifact were skipped.
+- Implemented deterministic seeded Three.js particle coordinates and removed requestAnimationFrame. Three.js rendering is now attached to GSAP root timeline update/start callbacks.
+- Split the 65 boards into individual child HTML compositions under `renderer/boards/`, mounted as 65 empty root timeline clip elements via `data-composition-src`; each clip has the `.clip` class.
+- Added builder assertions for 65 unique clips, deterministic APIs, positive durations and narration-aligned total duration.
+- Added Actions preflight to validate child composition count, mount count, IDs, deterministic APIs, audio presence and narration/timeline duration. HyperFrames lint now runs as its own mandatory gate; render is a separate downstream step and cannot start on lint failure.
+- **Verification pending:** this code is committed, but the new Actions run has not yet proved HyperFrames lint/render compatibility. Continue to report PARTIAL until one MP4 artifact passes FFprobe metadata checks and full decode.
+- Preserve original source, all 230 source-linked narration records and all 163 table cells. No public upload, paid services, credentials or 1080p.
