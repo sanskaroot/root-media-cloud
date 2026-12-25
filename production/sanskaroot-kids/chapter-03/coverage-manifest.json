@@ -23,7 +23,8 @@
       "narration_segment_ids": [
         "VO-001"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L005",
@@ -35,7 +36,8 @@
       "narration_segment_ids": [
         "VO-005"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L007",
@@ -47,7 +49,8 @@
       "narration_segment_ids": [
         "VO-007"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L009",
@@ -59,7 +62,8 @@
       "narration_segment_ids": [
         "VO-009"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L011",
@@ -71,7 +75,8 @@
       "narration_segment_ids": [
         "VO-011"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L012",
@@ -83,7 +88,8 @@
       "narration_segment_ids": [
         "VO-012"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L013",
@@ -95,7 +101,8 @@
       "narration_segment_ids": [
         "VO-013"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L015",
@@ -107,7 +114,8 @@
       "narration_segment_ids": [
         "VO-015"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L016",
@@ -119,7 +127,8 @@
       "narration_segment_ids": [
         "VO-016"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L017",
@@ -131,7 +140,8 @@
       "narration_segment_ids": [
         "VO-017"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L019",
@@ -143,7 +153,8 @@
       "narration_segment_ids": [
         "VO-019"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L021",
@@ -155,7 +166,8 @@
       "narration_segment_ids": [
         "VO-021"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L022",
@@ -167,7 +179,8 @@
       "narration_segment_ids": [
         "VO-022"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L023",
@@ -179,7 +192,8 @@
       "narration_segment_ids": [
         "VO-023"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L025",
@@ -191,7 +205,8 @@
       "narration_segment_ids": [
         "VO-025"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L026",
@@ -203,7 +218,8 @@
       "narration_segment_ids": [
         "VO-026"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L027",
@@ -215,7 +231,8 @@
       "narration_segment_ids": [
         "VO-027"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L029",
@@ -227,7 +244,8 @@
       "narration_segment_ids": [
         "VO-029"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L031",
@@ -239,7 +257,8 @@
       "narration_segment_ids": [
         "VO-031"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L032",
@@ -251,7 +270,8 @@
       "narration_segment_ids": [
         "VO-032"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L033",
@@ -263,7 +283,8 @@
       "narration_segment_ids": [
         "VO-033"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L035",
@@ -275,7 +296,8 @@
       "narration_segment_ids": [
         "VO-035"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L036",
@@ -287,7 +309,8 @@
       "narration_segment_ids": [
         "VO-036"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L037",
@@ -299,7 +322,8 @@
       "narration_segment_ids": [
         "VO-037"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L039",
@@ -311,7 +335,8 @@
       "narration_segment_ids": [
         "VO-039"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L041",
@@ -323,7 +348,8 @@
       "narration_segment_ids": [
         "VO-041"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L042",
@@ -335,7 +361,8 @@
       "narration_segment_ids": [
         "VO-042"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L043",
@@ -347,7 +374,8 @@
       "narration_segment_ids": [
         "VO-043"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L045",
@@ -359,7 +387,8 @@
       "narration_segment_ids": [
         "VO-045"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L046",
@@ -371,7 +400,8 @@
       "narration_segment_ids": [
         "VO-046"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L047",
@@ -383,7 +413,8 @@
       "narration_segment_ids": [
         "VO-047"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L049",
@@ -395,7 +426,8 @@
       "narration_segment_ids": [
         "VO-049"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L051",
@@ -407,7 +439,8 @@
       "narration_segment_ids": [
         "VO-051"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L052",
@@ -419,7 +452,8 @@
       "narration_segment_ids": [
         "VO-052"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L053",
@@ -431,7 +465,8 @@
       "narration_segment_ids": [
         "VO-053"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L055",
@@ -443,7 +478,8 @@
       "narration_segment_ids": [
         "VO-055"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L056",
@@ -455,7 +491,8 @@
       "narration_segment_ids": [
         "VO-056"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L057",
@@ -467,7 +504,8 @@
       "narration_segment_ids": [
         "VO-057"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L059",
@@ -479,7 +517,8 @@
       "narration_segment_ids": [
         "VO-059"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L061",
@@ -491,7 +530,8 @@
       "narration_segment_ids": [
         "VO-061"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L063",
@@ -503,7 +543,8 @@
       "narration_segment_ids": [
         "VO-063"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L064",
@@ -515,7 +556,8 @@
       "narration_segment_ids": [
         "VO-064"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L065",
@@ -527,7 +569,8 @@
       "narration_segment_ids": [
         "VO-065"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L066",
@@ -539,7 +582,8 @@
       "narration_segment_ids": [
         "VO-066"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L068",
@@ -551,7 +595,8 @@
       "narration_segment_ids": [
         "VO-068"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L069",
@@ -563,7 +608,8 @@
       "narration_segment_ids": [
         "VO-069"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L070",
@@ -575,7 +621,8 @@
       "narration_segment_ids": [
         "VO-070"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L071",
@@ -587,7 +634,8 @@
       "narration_segment_ids": [
         "VO-071"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L073",
@@ -599,7 +647,8 @@
       "narration_segment_ids": [
         "VO-073"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L074",
@@ -611,7 +660,8 @@
       "narration_segment_ids": [
         "VO-074"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L075",
@@ -623,7 +673,8 @@
       "narration_segment_ids": [
         "VO-075"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L076",
@@ -635,7 +686,8 @@
       "narration_segment_ids": [
         "VO-076"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L078",
@@ -647,7 +699,8 @@
       "narration_segment_ids": [
         "VO-078"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L079",
@@ -659,7 +712,8 @@
       "narration_segment_ids": [
         "VO-079"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L080",
@@ -671,7 +725,8 @@
       "narration_segment_ids": [
         "VO-080"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L081",
@@ -683,7 +738,8 @@
       "narration_segment_ids": [
         "VO-081"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L083",
@@ -695,7 +751,8 @@
       "narration_segment_ids": [
         "VO-083"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L084",
@@ -707,7 +764,8 @@
       "narration_segment_ids": [
         "VO-084"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L085",
@@ -719,7 +777,8 @@
       "narration_segment_ids": [
         "VO-085"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L086",
@@ -731,7 +790,8 @@
       "narration_segment_ids": [
         "VO-086"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L088",
@@ -743,7 +803,8 @@
       "narration_segment_ids": [
         "VO-088"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L089",
@@ -755,7 +816,8 @@
       "narration_segment_ids": [
         "VO-089"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L090",
@@ -767,7 +829,8 @@
       "narration_segment_ids": [
         "VO-090"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L091",
@@ -779,7 +842,8 @@
       "narration_segment_ids": [
         "VO-091"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L093",
@@ -791,7 +855,8 @@
       "narration_segment_ids": [
         "VO-093"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L094",
@@ -803,7 +868,8 @@
       "narration_segment_ids": [
         "VO-094"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L095",
@@ -815,7 +881,8 @@
       "narration_segment_ids": [
         "VO-095"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L096",
@@ -827,7 +894,8 @@
       "narration_segment_ids": [
         "VO-096"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L098",
@@ -839,7 +907,8 @@
       "narration_segment_ids": [
         "VO-098"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L099",
@@ -851,7 +920,8 @@
       "narration_segment_ids": [
         "VO-099"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L100",
@@ -863,7 +933,8 @@
       "narration_segment_ids": [
         "VO-100"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L101",
@@ -875,7 +946,8 @@
       "narration_segment_ids": [
         "VO-101"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L103",
@@ -887,7 +959,8 @@
       "narration_segment_ids": [
         "VO-103"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L104",
@@ -899,7 +972,8 @@
       "narration_segment_ids": [
         "VO-104"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L105",
@@ -911,7 +985,8 @@
       "narration_segment_ids": [
         "VO-105"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L106",
@@ -923,7 +998,8 @@
       "narration_segment_ids": [
         "VO-106"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L108",
@@ -935,7 +1011,8 @@
       "narration_segment_ids": [
         "VO-108"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L109",
@@ -947,7 +1024,8 @@
       "narration_segment_ids": [
         "VO-109"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L110",
@@ -959,7 +1037,8 @@
       "narration_segment_ids": [
         "VO-110"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L111",
@@ -971,7 +1050,8 @@
       "narration_segment_ids": [
         "VO-111"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L113",
@@ -983,7 +1063,8 @@
       "narration_segment_ids": [
         "VO-113"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L114",
@@ -995,7 +1076,8 @@
       "narration_segment_ids": [
         "VO-114"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L115",
@@ -1007,7 +1089,8 @@
       "narration_segment_ids": [
         "VO-115"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L116",
@@ -1019,7 +1102,8 @@
       "narration_segment_ids": [
         "VO-116"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L118",
@@ -1031,7 +1115,8 @@
       "narration_segment_ids": [
         "VO-118"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L120",
@@ -1043,7 +1128,8 @@
       "narration_segment_ids": [
         "VO-120"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L121",
@@ -1055,7 +1141,8 @@
       "narration_segment_ids": [
         "VO-121"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L122",
@@ -1067,7 +1154,8 @@
       "narration_segment_ids": [
         "VO-122"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L123",
@@ -1079,7 +1167,8 @@
       "narration_segment_ids": [
         "VO-123"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L124",
@@ -1091,7 +1180,8 @@
       "narration_segment_ids": [
         "VO-124"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L125",
@@ -1103,7 +1193,8 @@
       "narration_segment_ids": [
         "VO-125"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L126",
@@ -1115,7 +1206,8 @@
       "narration_segment_ids": [
         "VO-126"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L127",
@@ -1127,7 +1219,8 @@
       "narration_segment_ids": [
         "VO-127"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L128",
@@ -1139,7 +1232,8 @@
       "narration_segment_ids": [
         "VO-128"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L129",
@@ -1151,7 +1245,8 @@
       "narration_segment_ids": [
         "VO-129"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L130",
@@ -1163,7 +1258,8 @@
       "narration_segment_ids": [
         "VO-130"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L131",
@@ -1175,7 +1271,8 @@
       "narration_segment_ids": [
         "VO-131"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L132",
@@ -1187,7 +1284,8 @@
       "narration_segment_ids": [
         "VO-132"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L133",
@@ -1199,7 +1297,8 @@
       "narration_segment_ids": [
         "VO-133"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L134",
@@ -1211,7 +1310,8 @@
       "narration_segment_ids": [
         "VO-134"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L135",
@@ -1223,7 +1323,8 @@
       "narration_segment_ids": [
         "VO-135"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L136",
@@ -1235,7 +1336,8 @@
       "narration_segment_ids": [
         "VO-136"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L137",
@@ -1247,7 +1349,8 @@
       "narration_segment_ids": [
         "VO-137"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L139",
@@ -1259,7 +1362,8 @@
       "narration_segment_ids": [
         "VO-139"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L141",
@@ -1271,7 +1375,8 @@
       "narration_segment_ids": [
         "VO-141"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L143",
@@ -1283,7 +1388,8 @@
       "narration_segment_ids": [
         "VO-143"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L144",
@@ -1295,7 +1401,8 @@
       "narration_segment_ids": [
         "VO-144"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L145",
@@ -1307,7 +1414,8 @@
       "narration_segment_ids": [
         "VO-145"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L146",
@@ -1319,7 +1427,8 @@
       "narration_segment_ids": [
         "VO-146"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L147",
@@ -1331,7 +1440,8 @@
       "narration_segment_ids": [
         "VO-147"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L148",
@@ -1343,7 +1453,8 @@
       "narration_segment_ids": [
         "VO-148"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L149",
@@ -1355,7 +1466,8 @@
       "narration_segment_ids": [
         "VO-149"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L150",
@@ -1367,7 +1479,8 @@
       "narration_segment_ids": [
         "VO-150"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L151",
@@ -1379,7 +1492,8 @@
       "narration_segment_ids": [
         "VO-151"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L152",
@@ -1391,7 +1505,8 @@
       "narration_segment_ids": [
         "VO-152"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L153",
@@ -1403,7 +1518,8 @@
       "narration_segment_ids": [
         "VO-153"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L154",
@@ -1415,7 +1531,8 @@
       "narration_segment_ids": [
         "VO-154"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L156",
@@ -1427,7 +1544,8 @@
       "narration_segment_ids": [
         "VO-156"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L157",
@@ -1439,7 +1557,8 @@
       "narration_segment_ids": [
         "VO-157"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L158",
@@ -1451,7 +1570,8 @@
       "narration_segment_ids": [
         "VO-158"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L160",
@@ -1463,7 +1583,8 @@
       "narration_segment_ids": [
         "VO-160"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L162",
@@ -1475,7 +1596,8 @@
       "narration_segment_ids": [
         "VO-162"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L164",
@@ -1487,7 +1609,8 @@
       "narration_segment_ids": [
         "VO-164"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L165",
@@ -1499,7 +1622,8 @@
       "narration_segment_ids": [
         "VO-165"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L166",
@@ -1511,7 +1635,8 @@
       "narration_segment_ids": [
         "VO-166"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L167",
@@ -1523,7 +1648,8 @@
       "narration_segment_ids": [
         "VO-167"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L169",
@@ -1535,7 +1661,8 @@
       "narration_segment_ids": [
         "VO-169"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L171",
@@ -1547,7 +1674,8 @@
       "narration_segment_ids": [
         "VO-171"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L173",
@@ -1559,7 +1687,8 @@
       "narration_segment_ids": [
         "VO-173"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L174",
@@ -1571,7 +1700,8 @@
       "narration_segment_ids": [
         "VO-174"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L175",
@@ -1583,7 +1713,8 @@
       "narration_segment_ids": [
         "VO-175"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L177",
@@ -1595,7 +1726,8 @@
       "narration_segment_ids": [
         "VO-177"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L178",
@@ -1607,7 +1739,8 @@
       "narration_segment_ids": [
         "VO-178"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L179",
@@ -1619,7 +1752,8 @@
       "narration_segment_ids": [
         "VO-179"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L181",
@@ -1631,7 +1765,8 @@
       "narration_segment_ids": [
         "VO-181"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L182",
@@ -1643,7 +1778,8 @@
       "narration_segment_ids": [
         "VO-182"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L183",
@@ -1655,7 +1791,8 @@
       "narration_segment_ids": [
         "VO-183"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L185",
@@ -1667,7 +1804,8 @@
       "narration_segment_ids": [
         "VO-185"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L186",
@@ -1679,7 +1817,8 @@
       "narration_segment_ids": [
         "VO-186"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L187",
@@ -1691,7 +1830,8 @@
       "narration_segment_ids": [
         "VO-187"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L189",
@@ -1703,7 +1843,8 @@
       "narration_segment_ids": [
         "VO-189"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L190",
@@ -1715,7 +1856,8 @@
       "narration_segment_ids": [
         "VO-190"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L191",
@@ -1727,7 +1869,8 @@
       "narration_segment_ids": [
         "VO-191"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L193",
@@ -1739,7 +1882,8 @@
       "narration_segment_ids": [
         "VO-193"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L194",
@@ -1751,7 +1895,8 @@
       "narration_segment_ids": [
         "VO-194"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L195",
@@ -1763,7 +1908,8 @@
       "narration_segment_ids": [
         "VO-195"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L197",
@@ -1775,7 +1921,8 @@
       "narration_segment_ids": [
         "VO-197"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L198",
@@ -1787,7 +1934,8 @@
       "narration_segment_ids": [
         "VO-198"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L199",
@@ -1799,7 +1947,8 @@
       "narration_segment_ids": [
         "VO-199"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L201",
@@ -1811,7 +1960,8 @@
       "narration_segment_ids": [
         "VO-201"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L202",
@@ -1823,7 +1973,8 @@
       "narration_segment_ids": [
         "VO-202"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L203",
@@ -1835,7 +1986,8 @@
       "narration_segment_ids": [
         "VO-203"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L205",
@@ -1847,7 +1999,8 @@
       "narration_segment_ids": [
         "VO-205"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L206",
@@ -1859,7 +2012,8 @@
       "narration_segment_ids": [
         "VO-206"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L207",
@@ -1871,7 +2025,8 @@
       "narration_segment_ids": [
         "VO-207"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L209",
@@ -1883,7 +2038,8 @@
       "narration_segment_ids": [
         "VO-209"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L210",
@@ -1895,7 +2051,8 @@
       "narration_segment_ids": [
         "VO-210"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L211",
@@ -1907,7 +2064,8 @@
       "narration_segment_ids": [
         "VO-211"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L213",
@@ -1919,7 +2077,8 @@
       "narration_segment_ids": [
         "VO-213"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L215",
@@ -1931,7 +2090,8 @@
       "narration_segment_ids": [
         "VO-215"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L216",
@@ -1943,7 +2103,8 @@
       "narration_segment_ids": [
         "VO-216"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L217",
@@ -1955,7 +2116,8 @@
       "narration_segment_ids": [
         "VO-217"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L218",
@@ -1967,7 +2129,8 @@
       "narration_segment_ids": [
         "VO-218"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L219",
@@ -1979,7 +2142,8 @@
       "narration_segment_ids": [
         "VO-219"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L220",
@@ -1991,7 +2155,8 @@
       "narration_segment_ids": [
         "VO-220"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L221",
@@ -2003,7 +2168,8 @@
       "narration_segment_ids": [
         "VO-221"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L222",
@@ -2015,7 +2181,8 @@
       "narration_segment_ids": [
         "VO-222"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L223",
@@ -2027,7 +2194,8 @@
       "narration_segment_ids": [
         "VO-223"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L224",
@@ -2039,7 +2207,8 @@
       "narration_segment_ids": [
         "VO-224"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L225",
@@ -2051,7 +2220,8 @@
       "narration_segment_ids": [
         "VO-225"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L226",
@@ -2063,7 +2233,8 @@
       "narration_segment_ids": [
         "VO-226"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L227",
@@ -2075,7 +2246,8 @@
       "narration_segment_ids": [
         "VO-227"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L228",
@@ -2087,7 +2259,8 @@
       "narration_segment_ids": [
         "VO-228"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L229",
@@ -2099,7 +2272,8 @@
       "narration_segment_ids": [
         "VO-229"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L230",
@@ -2111,7 +2285,8 @@
       "narration_segment_ids": [
         "VO-230"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L231",
@@ -2123,7 +2298,8 @@
       "narration_segment_ids": [
         "VO-231"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L232",
@@ -2135,7 +2311,8 @@
       "narration_segment_ids": [
         "VO-232"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L234",
@@ -2149,7 +2326,8 @@
       "narration_segment_ids": [
         "VO-234"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L236",
@@ -2163,7 +2341,8 @@
       "narration_segment_ids": [
         "VO-236"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L237",
@@ -2177,7 +2356,8 @@
       "narration_segment_ids": [
         "VO-237"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L238",
@@ -2191,7 +2371,8 @@
       "narration_segment_ids": [
         "VO-238"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L239",
@@ -2205,7 +2386,8 @@
       "narration_segment_ids": [
         "VO-239"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L240",
@@ -2219,7 +2401,8 @@
       "narration_segment_ids": [
         "VO-240"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L242",
@@ -2232,7 +2415,8 @@
       "narration_segment_ids": [
         "VO-242"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L243",
@@ -2245,7 +2429,8 @@
       "narration_segment_ids": [
         "VO-243"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L244",
@@ -2258,7 +2443,8 @@
       "narration_segment_ids": [
         "VO-244"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L245",
@@ -2271,7 +2457,8 @@
       "narration_segment_ids": [
         "VO-245"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L246",
@@ -2284,7 +2471,8 @@
       "narration_segment_ids": [
         "VO-246"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L248",
@@ -2297,7 +2485,8 @@
       "narration_segment_ids": [
         "VO-248"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L249",
@@ -2310,7 +2499,8 @@
       "narration_segment_ids": [
         "VO-249"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L250",
@@ -2323,7 +2513,8 @@
       "narration_segment_ids": [
         "VO-250"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L251",
@@ -2336,7 +2527,8 @@
       "narration_segment_ids": [
         "VO-251"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L252",
@@ -2349,7 +2541,8 @@
       "narration_segment_ids": [
         "VO-252"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L254",
@@ -2362,7 +2555,8 @@
       "narration_segment_ids": [
         "VO-254"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L255",
@@ -2375,7 +2569,8 @@
       "narration_segment_ids": [
         "VO-255"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L256",
@@ -2388,7 +2583,8 @@
       "narration_segment_ids": [
         "VO-256"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L257",
@@ -2401,7 +2597,8 @@
       "narration_segment_ids": [
         "VO-257"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L258",
@@ -2414,7 +2611,8 @@
       "narration_segment_ids": [
         "VO-258"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L259",
@@ -2427,7 +2625,8 @@
       "narration_segment_ids": [
         "VO-259"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L260",
@@ -2440,7 +2639,8 @@
       "narration_segment_ids": [
         "VO-260"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L261",
@@ -2453,7 +2653,8 @@
       "narration_segment_ids": [
         "VO-261"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L262",
@@ -2466,7 +2667,8 @@
       "narration_segment_ids": [
         "VO-262"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L264",
@@ -2479,7 +2681,8 @@
       "narration_segment_ids": [
         "VO-264"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L265",
@@ -2492,7 +2695,8 @@
       "narration_segment_ids": [
         "VO-265"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L266",
@@ -2505,7 +2709,8 @@
       "narration_segment_ids": [
         "VO-266"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L267",
@@ -2518,7 +2723,8 @@
       "narration_segment_ids": [
         "VO-267"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L268",
@@ -2531,7 +2737,8 @@
       "narration_segment_ids": [
         "VO-268"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L269",
@@ -2544,7 +2751,8 @@
       "narration_segment_ids": [
         "VO-269"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L270",
@@ -2557,7 +2765,8 @@
       "narration_segment_ids": [
         "VO-270"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L271",
@@ -2570,7 +2779,8 @@
       "narration_segment_ids": [
         "VO-271"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L273",
@@ -2583,7 +2793,8 @@
       "narration_segment_ids": [
         "VO-273"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L274",
@@ -2596,7 +2807,8 @@
       "narration_segment_ids": [
         "VO-274"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L275",
@@ -2609,7 +2821,8 @@
       "narration_segment_ids": [
         "VO-275"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L276",
@@ -2622,7 +2835,8 @@
       "narration_segment_ids": [
         "VO-276"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L277",
@@ -2635,7 +2849,8 @@
       "narration_segment_ids": [
         "VO-277"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L279",
@@ -2647,7 +2862,8 @@
       "narration_segment_ids": [
         "VO-279"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L281",
@@ -2659,7 +2875,8 @@
       "narration_segment_ids": [
         "VO-281"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L283",
@@ -2672,7 +2889,8 @@
       "narration_segment_ids": [
         "VO-283"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L285",
@@ -2685,7 +2903,8 @@
       "narration_segment_ids": [
         "VO-285"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L287",
@@ -2698,7 +2917,8 @@
       "narration_segment_ids": [
         "VO-287"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L289",
@@ -2711,7 +2931,8 @@
       "narration_segment_ids": [
         "VO-289"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L290",
@@ -2724,7 +2945,8 @@
       "narration_segment_ids": [
         "VO-290"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L291",
@@ -2737,7 +2959,8 @@
       "narration_segment_ids": [
         "VO-291"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L292",
@@ -2750,7 +2973,8 @@
       "narration_segment_ids": [
         "VO-292"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L293",
@@ -2763,7 +2987,8 @@
       "narration_segment_ids": [
         "VO-293"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L295",
@@ -2776,7 +3001,8 @@
       "narration_segment_ids": [
         "VO-295"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L296",
@@ -2789,7 +3015,8 @@
       "narration_segment_ids": [
         "VO-296"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L297",
@@ -2802,7 +3029,8 @@
       "narration_segment_ids": [
         "VO-297"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L298",
@@ -2815,7 +3043,8 @@
       "narration_segment_ids": [
         "VO-298"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     },
     {
       "id": "SRC-L300",
@@ -2828,7 +3057,8 @@
       "narration_segment_ids": [
         "VO-300"
       ],
-      "coverage": "mapped_pending_script_and_render"
+      "coverage": "mapped_pending_script_and_render",
+      "narration_status": "script_segment_generated_pending_voice_review"
     }
   ],
   "table_cells": [
@@ -4625,5 +4855,12 @@
       ],
       "narration_segment_id": "VO-232"
     }
-  ]
+  ],
+  "narration_script_path": "production/sanskaroot-kids/chapter-03/narration-script.md",
+  "narration_script_blob_sha": "19fbeea4651346cb7cbda9c72644a9ad63584200",
+  "narration_segments": 230,
+  "spoken_segments": 227,
+  "formatting_only_segments": 3,
+  "narration_status": "script_generated_pending_voice_review",
+  "coverage_status": "line_and_table_mapping_validated_script_generated_audio_and_render_pending"
 }
