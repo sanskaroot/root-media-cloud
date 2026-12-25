@@ -538,3 +538,11 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - Source script is saved and read-back verified in production/sanskaroot-kids/chapter-03/source.md.
 - Existing storyboard is a high-level S00–S13 outline; this pass expands it into exhaustive board-level production instructions.
 - Renderer, narration audio and final MP4 are not yet claimed as complete.
+
+
+**Progress update — 2026-12-25 (exhaustive storyboard pass)**
+- Expanded chapter storyboard into V2 exhaustive board-by-board production blueprint: line-level source ranges, visual treatment, narration requirements, transition choreography, timing rules, and hard acceptance gate.
+- Added source coverage manifest at production/sanskaroot-kids/chapter-03/coverage-manifest.json. It inventories 230 non-empty instructional source lines and 163 table cells, with source IDs, planned board IDs and narration segment IDs.
+- Manifest status is explicitly mapped-pending-script-and-render; this is a coverage plan, not proof of narration or final video completion.
+- Storyboard protects all 6 MCQs, all options, printed answer key and full solutions. Q1 and Q3 review markers remain mandatory.
+- Next batch: deterministic validator + full narration script + voice test, then animated renderer. No final MP4 exists yet.
