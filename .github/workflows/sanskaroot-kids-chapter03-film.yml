@@ -64,12 +64,19 @@ jobs:
           assert len(children)==65, f"Expected 65 board sub-compositions, got {len(children)}"
           assert root.count('data-composition-src="./boards/BRD-')==65
           assert root.count('class="board clip"')==65
+          assert root.count('data-track-index="1"')==65
           assert "Math.random(" not in root and "requestAnimationFrame(" not in root
           assert len(timing["boards"])==65 and len({x["id"] for x in timing["boards"]})==65
           assert abs(float(timing["duration_seconds"])-float(audio_timing["total_duration_seconds"]))<0.05
           for child in children:
+              bid=child.stem
               content=child.read_text(encoding="utf-8")
-              assert 'data-composition-id="BRD-' in content, f"Missing child composition root: {child.name}"
+              assert content.strip().startswith("<template>"), f"Child template wrapper missing: {child.name}"
+              assert f'data-composition-id="{bid}"' in root, f"Host ID mismatch: {bid}"
+              assert f'data-composition-id="{bid}"' in content, f"Child ID mismatch: {bid}"
+              assert f'window.__timelines["{bid}"]' in content, f"Child GSAP timeline missing: {bid}"
+          gsap_vendor=renderer/"boards/vendor/gsap.min.js"
+          assert gsap_vendor.is_file() and gsap_vendor.stat().st_size>10000, "Child GSAP vendor bundle missing"
           narration=chapter/"audio/chapter-03-english-narration.mp3"
           assert narration.is_file() and narration.stat().st_size>10000, "Narration MP3 missing or implausibly small"
           print("PREFLIGHT GREEN: 65 child compositions, unique board IDs, deterministic timeline, narration alignment, audio file")
