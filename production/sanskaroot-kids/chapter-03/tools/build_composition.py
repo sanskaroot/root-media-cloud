@@ -200,6 +200,7 @@ for board in board_records:
     assert f'window.__timelines["{bid}"]' in child_text, f"Child GSAP timeline missing: {bid}"
     assert f'data-composition-id="{bid}"' in doc, f"Host composition ID missing: {bid}"
 print("PREFLIGHT=PASS deterministic Three.js / GSAP parent + 65 matched child timelines / narration alignment")
+print("HYPERFRAMES_CHILD_COMPOSITIONS=65/65 host IDs, templates, dimensions, tracks and child GSAP timelines")
 print(f"BOARDS={len(board_records)}")
 print(f"DURATION_SECONDS={duration:.3f}")
 print(f"HTML={OUT/'index.html'}")
