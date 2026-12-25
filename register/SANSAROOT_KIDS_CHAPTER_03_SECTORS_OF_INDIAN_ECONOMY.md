@@ -61,3 +61,10 @@ Status: SOURCE REGISTERED + STORYBOARD DRAFTED — narration/render implementati
 - Inventory: 230 non-empty instructional source lines and 163 table cells. Every inventory record has a stable source line ID, planned board mapping and narration segment ID. Current status is mapped-pending-script-and-render, not rendered/verified.
 - All six MCQs, options, answer key and complete solutions are explicitly covered. Q1 and Q3 editorial issues remain flagged; original source remains unchanged.
 - Next: validator, narration script, voice selection/test, then implementation of the continuous 720p animated film renderer. Final MP4 is not yet produced.
+
+
+## Coverage validator implementation — 2026-12-25
+- Added standard-library validator: production/sanskaroot-kids/chapter-03/tools/validate_coverage.py.
+- Added GitHub Actions coverage gate: .github/workflows/sanskaroot-kids-chapter03-coverage.yml (read-only contents permission; no secrets, TTS, rendering or publishing).
+- First Actions run ID 51756072527 completed with failure caused by escaped board-ID regex patterns. Validator code has been corrected and the master register records the failure honestly.
+- The corrected validator has not yet produced a verified green Actions run. Coverage validation therefore remains PARTIAL.
