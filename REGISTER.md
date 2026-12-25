@@ -215,3 +215,32 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 4. Report exact run URL, artifact, ffprobe/QC results, SHA-256, and any blockers. Do not claim a finished video before artifact verification.
 
 **Status at registration:** AUTHORIZED / REGISTERED. Implementation, Claude execution, and render evidence pending.
+
+
+## Reusable video assembly + Uplika agent handoff workflow â€” 2026-12-25
+
+**User request:** Preserve the successful Khargosh-Kachhua final-video handoff process as a reusable Root Media Cloud workflow.
+
+**Register-first scope**
+- Sort source clips by the numeric suffix after the final underscore, ascending, when that is the intended production order.
+- Preserve original embedded audio by default. Never add narration, music, or other audio unless explicitly requested.
+- For a simple join, use FFmpeg concat demuxer with stream copy when source streams are compatible. Do not silently alter audio or re-encode.
+- Validate input streams; probe output with FFprobe; run a full decode check; record duration, resolution, size, and SHA-256.
+- Keep assets/projects/cache/exports on E: under `E:\Shotcut-Studio`; final output in `08_OUTPUT_FINAL`.
+- Open the exact user-provided Uplika agent upload URL in the paired laptop browser. File picker path: `This PC > E: > Shotcut-Studio > 08_OUTPUT_FINAL`; select the exact final MP4 and click Open.
+- Confirm the selected file card has a green check and the page says `All set` before reporting success. Otherwise report upload as unconfirmed.
+- Do not publish to YouTube. Uplika handoff and YouTube publication are separate; YouTube remains the user's step unless explicitly delegated.
+- Never store private Uplika upload links/tokens in public repository files.
+
+**2026-12-25 execution evidence**
+- Final file: `Khargosh-Kachhua_Sanskaroot_Final.mp4`
+- Path: `E:\Shotcut-Studio\08_OUTPUT_FINAL\Khargosh-Kachhua_Sanskaroot_Final.mp4`
+- 15 clips, ascending numeric suffix order; original audio retained; no added VO/music.
+- FFprobe: H.264 360x640 at 24 fps + AAC; duration 150.4 s; 26,611,820 bytes.
+- Full decode: `FULL_DECODE_PASS`
+- SHA-256: `19B41474781A2E67B9B1262A8586700E533DA9CDD52AB379AF807FCD51C90677`
+- Uplika page showed a green check and `All set`, confirming the agent can see the file.
+- Uplika URL/token intentionally omitted.
+
+**Status:** REGISTERED. No YouTube upload/publication performed.
+
