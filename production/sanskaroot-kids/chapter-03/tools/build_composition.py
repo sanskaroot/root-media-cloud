@@ -84,16 +84,40 @@ def render_items(items):
     return ''.join(chunks)
 
 sections=[]
+BOARDS_DIR=OUT/"boards"
+BOARDS_DIR.mkdir(parents=True,exist_ok=True)
+board_css="""
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07111f;color:#f7f4ec;font-family:Inter,'Arial',sans-serif}
+#board-root{position:relative;width:1280px;height:720px;overflow:hidden;background:radial-gradient(ellipse at 78% 15%,#173b4c 0%,#0b1b2b 42%,#070d18 100%);padding:48px 72px 42px;display:flex;flex-direction:column}
+#board-root:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 0 55%,#e4aa4420 55.2%,transparent 56%);pointer-events:none}
+.eyebrow{font-size:15px;font-weight:800;letter-spacing:4px;color:#e6b85f;margin-bottom:15px}
+h1{font-size:40px;line-height:1.12;margin:0;max-width:1120px;color:#fff7e8;font-weight:850;letter-spacing:-.8px;text-shadow:0 3px 20px #0008}
+.accent{width:130px;height:5px;border-radius:6px;background:linear-gradient(90deg,#f2bd55,#29c6b3);margin:18px 0}
+main{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.copy-stack{display:flex;flex-direction:column;gap:13px;max-height:100%;overflow:hidden}
+.copy-stack p{margin:0;font-size:27px;line-height:1.32;color:#f1f4f4;font-weight:560;text-shadow:0 2px 12px #0008}
+.copy-stack p:first-child{color:#ffe1a0}
+.table-wrap{width:100%;max-height:100%;overflow:hidden;border:1px solid #ffffff28;border-radius:14px;background:#071521bb;box-shadow:0 16px 40px #0005}
+table{width:100%;border-collapse:collapse;font-size:20px;line-height:1.25}
+th{text-align:left;background:#d39a3c;color:#101b26;font-size:18px;padding:12px 13px;letter-spacing:.2px}
+td{padding:11px 13px;border-bottom:1px solid #ffffff24;color:#f5f2e9;vertical-align:top}
+tr:nth-child(even) td{background:#ffffff0b}
+.footer{position:relative;z-index:2;display:flex;justify-content:space-between;margin-top:18px;padding-top:13px;border-top:1px solid #ffffff30;color:#9fb5c0;font-size:13px;font-weight:800;letter-spacing:2.5px}
+.quiet{font-size:32px;color:#e8c47b}
+"""
 for index,board in enumerate(board_records):
     items=board["items"]
     title=next((x["text"] for x in items if x["raw"].lstrip().startswith("#")),"India's Economy")
     content=render_items(items)
-    sections.append(
-      f'<section class="board" id="{board["id"]}" data-start="{board["start"]:.3f}" data-duration="{board["duration"]:.3f}">'
-      f'<div class="eyebrow">SANSKAROOT KIDS • TOPIC 03 • BOARD {index+1:02d}/65</div>'
-      f'<h1>{html.escape(title)}</h1><div class="accent"></div><main>{content}</main>'
-      f'<div class="footer"><span>SECTORS OF THE INDIAN ECONOMY</span><span>{index+1:02d} / 65</span></div></section>'
-    )
+    bid=board["id"]
+    child=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title><style>{board_css}</style></head><body>
+<div id="board-root" data-composition-id="{bid}" data-start="0" data-width="1280" data-height="720" data-duration="{board["duration"]:.3f}">
+<div class="eyebrow">SANSKAROOT KIDS • TOPIC 03 • BOARD {index+1:02d}/65</div>
+<h1>{html.escape(title)}</h1><div class="accent"></div><main>{content}</main>
+<div class="footer"><span>SECTORS OF THE INDIAN ECONOMY</span><span>{index+1:02d} / 65</span></div>
+</div></body></html>"""
+    (BOARDS_DIR/f"{bid}.html").write_text(child,encoding="utf-8")
+    sections.append(f'<div class="board clip" id="{bid}" data-composition-src="./boards/{bid}.html" data-start="{board["start"]:.3f}" data-duration="{board["duration"]:.3f}"></div>')
 
 duration=sum(x["duration"] for x in board_records)
 doc=f"""<!doctype html>
@@ -103,22 +127,7 @@ doc=f"""<!doctype html>
 *{{box-sizing:border-box}}html,body{{margin:0;width:100%;height:100%;overflow:hidden;background:#07111f;color:#f7f4ec;font-family:Inter,'Arial',sans-serif}}
 #root{{position:relative;width:1280px;height:720px;overflow:hidden;background:radial-gradient(ellipse at 78% 15%,#173b4c 0%,#0b1b2b 42%,#070d18 100%);}}
 #space{{position:absolute;inset:0;width:1280px;height:720px;opacity:.8}}
-.board{{position:absolute;inset:0;padding:48px 72px 42px;opacity:0;visibility:hidden;display:flex;flex-direction:column;background:linear-gradient(115deg,#081522ee,#0c2030dd 62%,#102b36dd)}}
-.board:before{{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 0 55%,#e4aa4420 55.2%,transparent 56%);pointer-events:none}}
-.eyebrow{{font-size:15px;font-weight:800;letter-spacing:4px;color:#e6b85f;margin-bottom:15px}}
-h1{{font-size:40px;line-height:1.12;margin:0;max-width:1120px;color:#fff7e8;font-weight:850;letter-spacing:-.8px;text-shadow:0 3px 20px #0008}}
-.accent{{width:130px;height:5px;border-radius:6px;background:linear-gradient(90deg,#f2bd55,#29c6b3);margin:18px 0 18px}}
-main{{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden}}
-.copy-stack{{display:flex;flex-direction:column;gap:13px;max-height:100%;overflow:hidden}}
-.copy-stack p{{margin:0;font-size:27px;line-height:1.32;color:#f1f4f4;font-weight:560;text-shadow:0 2px 12px #0008}}
-.copy-stack p:first-child{{color:#ffe1a0}}
-.table-wrap{{width:100%;max-height:100%;overflow:hidden;border:1px solid #ffffff28;border-radius:14px;background:#071521bb;box-shadow:0 16px 40px #0005}}
-table{{width:100%;border-collapse:collapse;font-size:20px;line-height:1.25}}
-th{{text-align:left;background:#d39a3c;color:#101b26;font-size:18px;padding:12px 13px;letter-spacing:.2px}}
-td{{padding:11px 13px;border-bottom:1px solid #ffffff24;color:#f5f2e9;vertical-align:top}}
-tr:nth-child(even) td{{background:#ffffff0b}}
-.footer{{position:relative;z-index:2;display:flex;justify-content:space-between;margin-top:18px;padding-top:13px;border-top:1px solid #ffffff30;color:#9fb5c0;font-size:13px;font-weight:800;letter-spacing:2.5px}}
-.quiet{{font-size:32px;color:#e8c47b}}
+.board{{position:absolute;inset:0;opacity:0;visibility:hidden}}
 </style></head>
 <body><div id="root" data-composition-id="root" data-start="0" data-width="1280" data-height="720" data-duration="{duration:.3f}">
 <canvas id="space"></canvas>{''.join(sections)}
@@ -156,23 +165,21 @@ boards.forEach((el,i)=>{{
  const start=Number(el.dataset.start), dur=Number(el.dataset.duration);
  tl.set(el,{{visibility:'visible'}},start);
  tl.fromTo(el,{{autoAlpha:0,y:30,scale:.985,filter:'blur(8px)'}},{{autoAlpha:1,y:0,scale:1,filter:'blur(0px)',duration:Math.min(1.05,dur*.22),ease:'power3.out'}},start);
- tl.fromTo(el.querySelector('h1'),{{y:22,opacity:0}},{{y:0,opacity:1,duration:.55,ease:'power3.out'}},start+.12);
- tl.fromTo(el.querySelector('main'),{{y:18,opacity:0}},{{y:0,opacity:1,duration:.65,ease:'power2.out'}},start+.28);
  if(i<boards.length-1)tl.to(el,{{autoAlpha:0,scale:1.015,filter:'blur(5px)',duration:.42,ease:'power2.in'}},start+Math.max(.15,dur-.42));
 }});
 window.__timelines['root']=tl;
 </script>
 </div></body></html>"""
-# Fail before HyperFrames if the generated composition violates deterministic frame-capture rules.
-assert "Math.random(" not in doc, "Non-deterministic Math.random() is forbidden in rendered compositions"
-assert "requestAnimationFrame(" not in doc, "Wall-clock requestAnimationFrame() is forbidden; use GSAP timeline callbacks"
-assert doc.count('class="board"') == 65, f"Expected 65 board clips, found {doc.count('class=\"board\"')}"
+board_count=doc.count('class="board clip"')
+assert "Math.random(" not in doc, "Non-deterministic Math.random() is forbidden"
+assert "requestAnimationFrame(" not in doc, "Wall-clock requestAnimationFrame() is forbidden"
+assert board_count == 65, f"Expected 65 board clips, found {board_count}"
 assert len({x["id"] for x in board_records}) == 65, "Board IDs must be unique"
 assert all(x["duration"] > 0 for x in board_records), "Every board must have a positive duration"
 assert abs(duration-target) < 0.05, f"Board timeline {duration:.3f}s does not align to narration {target:.3f}s"
 (OUT/"index.html").write_text(doc,encoding="utf-8")
 (OUT/"board-timing.json").write_text(json.dumps({"width":1280,"height":720,"fps":30,"duration_seconds":duration,"boards":board_records},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-print("PREFLIGHT=PASS deterministic scene / GSAP timeline / 65 unique boards / narration-aligned duration")
+print("PREFLIGHT=PASS deterministic Three.js scene / GSAP timeline / 65 sub-compositions / narration-aligned duration")
 print(f"BOARDS={len(board_records)}")
 print(f"DURATION_SECONDS={duration:.3f}")
 print(f"HTML={OUT/'index.html'}")
