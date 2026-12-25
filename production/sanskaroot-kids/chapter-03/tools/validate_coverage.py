@@ -108,7 +108,7 @@ def main() -> int:
 
     # Verify that every source inventory entry has an actual narration-script segment.
     segment_headers = re.findall(
-        r"^## (VO-\\d{3}) — (SRC-L\\d{3}) \\(source line (\\d+)\\)$",
+        r"^## (VO-\d{3}) — (SRC-L\d{3}) \(source line (\d+)\)$",
         narration_text,
         flags=re.MULTILINE,
     )
@@ -125,7 +125,7 @@ def main() -> int:
             continue
         header = f"## {vo_id} — {item.get('id')} (source line {line_no})"
         start = narration_text.find(header)
-        next_start = narration_text.find("\\n## VO-", start + len(header))
+        next_start = narration_text.find("\n## VO-", start + len(header))
         segment = narration_text[start:] if next_start < 0 else narration_text[start:next_start]
         if f"- Source: {item.get('text')}" not in segment:
             errors.append(f"line {line_no}: narration segment does not preserve source text")
