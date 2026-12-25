@@ -75,3 +75,11 @@ Status: SOURCE REGISTERED + STORYBOARD DRAFTED — narration/render implementati
 - Updated coverage-manifest.json with narration script path/blob SHA and voice-review pending status.
 - Extended validate_coverage.py to validate source lines, table cells, narration segment headers, exact source text, board mapping and script blob SHA.
 - GitHub Actions rerun is pending; do not report the extended gate as green until its output is checked.
+
+
+## Narration and film renderer implementation — 2026-12-25
+- Added `tools/generate_narration.py`: Edge Neural TTS, one consistent `en-US-AriaNeural` voice, source-linked VO segments, continuous MP3 and measured timing manifest.
+- Added `tools/build_composition.py`: 65-board 1280x720 composition, GSAP transitions, selective Three.js background scene, exact source text cards and structured table display.
+- Added `.github/workflows/sanskaroot-kids-chapter03-film.yml` to generate narration, render with HyperFrames, mux with FFmpeg, verify FFprobe metadata/full decode and upload a private 14-day workflow artifact.
+- Execution is cloud-first. No paid voice API, credentials, public upload or 1080p output.
+- TTS/render/QC remain pending until GitHub Actions returns a successful run and the MP4 artifact is verified.
