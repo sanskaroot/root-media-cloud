@@ -83,3 +83,10 @@ Status: SOURCE REGISTERED + STORYBOARD DRAFTED — narration/render implementati
 - Added `.github/workflows/sanskaroot-kids-chapter03-film.yml` to generate narration, render with HyperFrames, mux with FFmpeg, verify FFprobe metadata/full decode and upload a private 14-day workflow artifact.
 - Execution is cloud-first. No paid voice API, credentials, public upload or 1080p output.
 - TTS/render/QC remain pending until GitHub Actions returns a successful run and the MP4 artifact is verified.
+
+
+## Active film pipeline run — 2026-12-25
+- Corrected markdown parsing regexes in the composition builder before latest workflow checkout.
+- Latest workflow run 51757120559 is executing: dependency installation started; narration, render and QC pending.
+- Superseded run 51756989704 was cancelled before TTS generation and produced no output artifact.
+- Status remains PARTIAL until one continuous MP4 passes FFprobe and full decode.
