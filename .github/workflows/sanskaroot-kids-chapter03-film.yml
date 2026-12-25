@@ -1,0 +1,152 @@
+name: Sanskaroot Kids Chapter 03 — English Narration and 720p Film
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "production/sanskaroot-kids/chapter-03/**"
+      - ".github/workflows/sanskaroot-kids-chapter03-narration.yml"
+      - ".github/workflows/sanskaroot-kids-chapter03-film.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chapter03-film-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  generate-and-render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install FFmpeg and Python TTS
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python3 -m pip install --disable-pip-version-check edge-tts==7.2.3
+      - name: Validate narration source inventory
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          text=Path("production/sanskaroot-kids/chapter-03/narration-script.md").read_text(encoding="utf-8")
+          segments=re.findall(r"(?m)^## (VO-\d{3}) — (SRC-L\d{3}) \(source line (\d+)\)$",text)
+          assert len(segments)==230, f"Expected 230 narration records, got {len(segments)}"
+          assert len({x[0] for x in segments})==230
+          print("Narration source records: 230/230")
+          PY
+      - name: Generate complete natural English narration
+        run: python3 production/sanskaroot-kids/chapter-03/tools/generate_narration.py
+      - name: Build board-by-board 720p composition
+        run: |
+          set -euo pipefail
+          npm install --prefix production/sanskaroot-kids/chapter-03/renderer --no-save --no-package-lock gsap@3.14.2 three@0.160.0
+          python3 production/sanskaroot-kids/chapter-03/tools/build_composition.py
+      - name: Preflight generated renderer and narration alignment
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          chapter=Path("production/sanskaroot-kids/chapter-03")
+          renderer=chapter/"renderer"
+          root=(renderer/"index.html").read_text(encoding="utf-8")
+          timing=json.loads((renderer/"board-timing.json").read_text(encoding="utf-8"))
+          audio_timing=json.loads((chapter/"audio/narration-timings.json").read_text(encoding="utf-8"))
+          children=sorted((renderer/"boards").glob("BRD-*.html"))
+          assert len(children)==65, f"Expected 65 board sub-compositions, got {len(children)}"
+          assert root.count('data-composition-src="./boards/BRD-')==65
+          assert root.count('class="board clip"')==65
+          assert root.count('data-track-index="1"')==65
+          assert "Math.random(" not in root and "requestAnimationFrame(" not in root
+          assert len(timing["boards"])==65 and len({x["id"] for x in timing["boards"]})==65
+          assert abs(float(timing["duration_seconds"])-float(audio_timing["total_duration_seconds"]))<0.05
+          for child in children:
+              bid=child.stem
+              content=child.read_text(encoding="utf-8")
+              assert content.strip().startswith("<template>"), f"Child template wrapper missing: {child.name}"
+              assert f'data-composition-id="{bid}"' in root, f"Host ID mismatch: {bid}"
+              assert f'data-composition-id="{bid}"' in content, f"Child ID mismatch: {bid}"
+              assert f'window.__timelines["{bid}"]' in content, f"Child GSAP timeline missing: {bid}"
+          gsap_vendor=renderer/"boards/vendor/gsap.min.js"
+          assert gsap_vendor.is_file() and gsap_vendor.stat().st_size>10000, "Child GSAP vendor bundle missing"
+          narration=chapter/"audio/chapter-03-english-narration.mp3"
+          assert narration.is_file() and narration.stat().st_size>10000, "Narration MP3 missing or implausibly small"
+          print("PREFLIGHT GREEN: 65 child compositions, unique board IDs, deterministic timeline, narration alignment, audio file")
+          PY
+      - name: HyperFrames lint gate (must pass before render)
+        env:
+          HYPERFRAMES_NO_UPDATE_CHECK: "1"
+          HYPERFRAMES_SKIP_SKILLS: "1"
+          DO_NOT_TRACK: "1"
+        run: |
+          set -euo pipefail
+          npx --yes hyperframes@0.10.18 lint production/sanskaroot-kids/chapter-03/renderer
+      - name: Render HyperFrames composition after lint passes
+        env:
+          HYPERFRAMES_NO_UPDATE_CHECK: "1"
+          HYPERFRAMES_SKIP_SKILLS: "1"
+          DO_NOT_TRACK: "1"
+        run: |
+          set -euo pipefail
+          mkdir -p production/sanskaroot-kids/chapter-03/output
+          npx --yes hyperframes@0.10.18 render production/sanskaroot-kids/chapter-03/renderer --output production/sanskaroot-kids/chapter-03/output/chapter03-visual.mp4 --fps 30 --quality draft --workers 1
+          test -s production/sanskaroot-kids/chapter-03/output/chapter03-visual.mp4
+      - name: Mux continuous narration and encode final 720p film
+        run: |
+          set -euo pipefail
+          ffmpeg -hide_banner -y \
+            -i production/sanskaroot-kids/chapter-03/output/chapter03-visual.mp4 \
+            -i production/sanskaroot-kids/chapter-03/audio/chapter-03-english-narration.mp3 \
+            -map 0:v:0 -map 1:a:0 -c:v libx264 -preset veryfast -crf 20 \
+            -pix_fmt yuv420p -r 30 -c:a aac -b:a 192k -ar 48000 \
+            -shortest -movflags +faststart \
+            production/sanskaroot-kids/chapter-03/output/SANSKAROOT-KIDS-CHAPTER-03-720p.mp4
+          test -s production/sanskaroot-kids/chapter-03/output/SANSKAROOT-KIDS-CHAPTER-03-720p.mp4
+      - name: FFprobe and full decode quality gate
+        run: |
+          set -euo pipefail
+          OUT=production/sanskaroot-kids/chapter-03/output/SANSKAROOT-KIDS-CHAPTER-03-720p.mp4
+          ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,width,height,r_frame_rate,avg_frame_rate,pix_fmt,sample_rate -of json "$OUT" | tee production/sanskaroot-kids/chapter-03/output/ffprobe.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          chapter=Path("production/sanskaroot-kids/chapter-03")
+          d=json.loads((chapter/"output/ffprobe.json").read_text())
+          narration=json.loads((chapter/"audio/narration-timings.json").read_text())
+          v=next(x for x in d["streams"] if x["codec_type"]=="video")
+          a=next(x for x in d["streams"] if x["codec_type"]=="audio")
+          final_duration=float(d["format"]["duration"])
+          narration_duration=float(narration["total_duration_seconds"])
+          checks={
+            "1280x720":(v.get("width"),v.get("height"))==(1280,720),
+            "H264":v.get("codec_name")=="h264",
+            "yuv420p":v.get("pix_fmt")=="yuv420p",
+            "30fps":v.get("avg_frame_rate")=="30/1",
+            "AAC":a.get("codec_name")=="aac",
+            "48kHz_audio_rate":a.get("sample_rate")=="48000",
+            "complete_narration_duration":abs(final_duration-narration_duration)<=0.5,
+          }
+          print({"checks":checks,"final_duration":final_duration,"narration_duration":narration_duration})
+          assert all(checks.values()), "Final media metadata or complete narration duration failed"
+          PY
+          ffmpeg -v error -i "$OUT" -f null -
+      - name: Upload complete film and evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: sanskaroot-kids-chapter03-complete-720p-film
+          path: |
+            production/sanskaroot-kids/chapter-03/output/SANSKAROOT-KIDS-CHAPTER-03-720p.mp4
+            production/sanskaroot-kids/chapter-03/output/ffprobe.json
+            production/sanskaroot-kids/chapter-03/renderer/board-timing.json
+            production/sanskaroot-kids/chapter-03/audio/narration-timings.json
+          if-no-files-found: error
+          retention-days: 14

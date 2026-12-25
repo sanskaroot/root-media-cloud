@@ -485,3 +485,192 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - No source asset, other Release, previous video, secret, or unrelated workflow was modified or deleted.
 
 **Status:** IMPLEMENTATION COMMITTED / WORKFLOW ACTIVE / RUNTIME BLOCKED PENDING ONE MANUAL WORKFLOW LAUNCH.
+
+
+## Sanskaroot Kids — reusable educational documentary workflow (720p) — 2026-12-25
+- User-approved default output: **1280×720 (720p), 30 fps, H.264/yuv420p, AAC 192 kbps**. 1080p is not the default.
+- Registered workflow: `register/SANSAROOT_KIDS_EDUCATIONAL_DOCUMENTARY_720P.md`.
+- Two-layer hybrid approach: (1) one consistent continuous Hindi/English narration plus exact HTML/CSS boards for all lines, tables, values and MCQs; (2) a consistent Sanskar host and a limited number of purposeful AI/Flow or 2D/2.5D visual shots, rather than one Flow clip per 10 seconds/every line.
+- Assemble using Root Media Cloud / Sanskaroot Motion Engine and FFmpeg; audio timing is the master timeline; use Noto Devanagari captions, restrained motion and transitions.
+- Mandatory QC: line-by-line source coverage, no clipping/overlap, readable boards, narration consistency, subtitle/audio sync, FFprobe metadata and full decode, representative-frame inspection.
+- Applies to Chapter 3 and all subsequent Sanskaroot Kids educational videos. Free-first; no new paid services/credentials; no public upload without separate explicit authorization.
+- Register commit: `d4bcf61de123706aed838ceae505fe4adf51a18c`.
+- Status: **REGISTERED**. Renderer integration and a real Chapter 3 pilot render/QC remain pending; do not claim implementation or runtime success until evidenced.
+
+
+## Sanskaroot Kids — Chapter 3: Sectors of the Indian Economy — 2026-12-25
+- Chapter production brief registered before source implementation: `register/SANSAROOT_KIDS_CHAPTER_03_SECTORS_OF_INDIAN_ECONOMY.md`.
+- User-approved delivery: one complete English-narrated documentary, 1280×720 (720p), 30 fps, H.264/yuv420p, AAC 192 kbps.
+- Visual direction: HyperFrames + GSAP for animated learning boards, kinetic typography and transitions; selective Three.js 2.5D/3D scenes; consistent Sanskar host; RME/FFmpeg final assembly.
+- Mandatory coverage: every source line/topic, all five sectors, all revolution entries and summary table, all GDP figures, employment trends, sunrise sectors, organized/unorganized comparison, all six MCQs, answer key and explanations.
+- Source preservation: verbatim source is to be stored separately; factual concerns and ambiguous MCQ keys go in an editorial ledger, never silently overwritten.
+- Known editorial checks: Q1 key (a) conflicts with explanation supporting (d); Q3 options may allow multiple correct answers. Resolve transparently before final narration.
+- One final video only. Free-first; no new paid services/credentials or public upload without separate approval.
+- **Status:** production brief REGISTERED. Source file, storyboard, TTS, renderer integration, final render and QC remain pending until separately evidenced.
+
+
+### Chapter 3 source + storyboard progress — 2026-12-25
+- Source saved/read-back verified: `production/sanskaroot-kids/chapter-03/source.md` (18,057 characters; includes GDP table, revolution table, organized/unorganized table, all six MCQs, answer key and solutions).
+- Storyboard draft saved: `production/sanskaroot-kids/chapter-03/storyboard.md` (S00–S13 sequence; full-screen readable boards, line-by-line coverage requirements, HyperFrames/GSAP and selective Three.js direction).
+- Editorial ledger saved: `production/sanskaroot-kids/chapter-03/editorial-fact-check.md`; includes Q1 key conflict, Q3 multiple-valid-answer issue, revolution table attribution checks, GDP-vs-GVA denominator concern, and initial references to PIB, ICAR-CIWA, Economic Survey and RBI.
+- Existing HyperFrames CLI 0.10.18 + GSAP 3.14.2 workflows inspected for reuse. Existing samples are pilot/reference workflows only.
+- **Status:** SOURCE SAVED / READ-BACK VERIFIED; STORYBOARD DRAFTED; EDITORIAL FACT-CHECK OPEN. English TTS, full chapter composition, Three.js scenes, 720p render and QC are pending. No final MP4 or runtime success claimed.
+
+
+## Sanskaroot Kids Chapter 03 — exhaustive line-by-line cinematic storyboard pass — 2026-12-25
+
+**User direction / hard acceptance rule**
+- Storyboard is the controlling production document. Every source topic, heading, paragraph, bullet, table header/cell/value, MCQ stem/option, answer and explanation must appear in the final film; no omission for runtime reasons.
+- Runtime is content-driven and may be long. Never compress by shrinking dense text, skipping repeated table cells, paraphrasing away source details, or converting the film into a slideshow.
+- Use one continuous 720p film (1280×720, 30 fps), English narration, one consistent natural-sounding voice, cinematic visual storytelling, strong but purposeful transitions, and readable full-screen boards.
+- Every content unit must have a stable source ID, board ID, narration segment ID and coverage status. No source unit may be marked covered until both visual and narration mapping exist.
+- Dense tables are split across as many sequential boards as needed, with repeated headers and exact values. Each cell remains legible; transitions may animate between rows/columns but must not hide content.
+- Motion design: HyperFrames + GSAP; Three.js selectively for lightweight 2.5D/3D scenes and transitions; HTML/CSS for precise full-screen boards; FFmpeg for final assembly. No PowerPoint/slideshow and no heavy full-frame Blender dependency.
+
+**Implementation sequence**
+1. Upgrade storyboard into a shot-by-shot, line-by-line coverage plan with visual treatment, on-screen text, narration intent, transition, and timing rule per content block.
+2. Build deterministic source inventory and coverage manifest; assert every source block maps to both screen and narration.
+3. Create continuous English narration and generate/test one consistent natural voice; scene timing follows actual audio duration.
+4. Implement 720p animated film renderer and selective Three.js scenes; keep the user's original source immutable.
+5. Run coverage, text-fit, audio-sync, FFprobe and full-decode checks before calling the film complete.
+
+**Current state at registration**
+- Source script is saved and read-back verified in production/sanskaroot-kids/chapter-03/source.md.
+- Existing storyboard is a high-level S00–S13 outline; this pass expands it into exhaustive board-level production instructions.
+- Renderer, narration audio and final MP4 are not yet claimed as complete.
+
+
+**Progress update — 2026-12-25 (exhaustive storyboard pass)**
+- Expanded chapter storyboard into V2 exhaustive board-by-board production blueprint: line-level source ranges, visual treatment, narration requirements, transition choreography, timing rules, and hard acceptance gate.
+- Added source coverage manifest at production/sanskaroot-kids/chapter-03/coverage-manifest.json. It inventories 230 non-empty instructional source lines and 163 table cells, with source IDs, planned board IDs and narration segment IDs.
+- Manifest status is explicitly mapped-pending-script-and-render; this is a coverage plan, not proof of narration or final video completion.
+- Storyboard protects all 6 MCQs, all options, printed answer key and full solutions. Q1 and Q3 review markers remain mandatory.
+- Next batch: deterministic validator + full narration script + voice test, then animated renderer. No final MP4 exists yet.
+
+
+## Chapter 03 coverage-validator implementation batch — registered before code — 2026-12-25
+- Scope: add a deterministic standard-library Python validator for the saved source and coverage manifest.
+- Checks: source blob SHA, all non-empty instructional source lines accounted for, unique stable IDs, source text/line integrity, board and VO mappings present, table row/cell extraction parity, and required MCQ/answer/solution line coverage.
+- Explicit limitation: validator confirms mapping integrity only; it does not claim narration audio, visual rendering, legibility, sync, or final MP4 quality.
+- No credentials, paid services, external network calls, destructive operations, or publishing actions.
+
+
+## Chapter 03 GitHub Actions coverage gate — registered before workflow code — 2026-12-25
+- Add a free GitHub Actions workflow triggered by relevant Chapter 03 pull-request/push changes and manual dispatch.
+- Workflow runs only the standard-library source/manifest/storyboard coverage validator; no TTS, render, upload, secrets, paid APIs or destructive actions.
+- Expected evidence: workflow run URL and validator output. A green workflow validates mapping integrity only, not the eventual MP4.
+
+
+**Coverage gate test evidence — 2026-12-25**
+- GitHub Actions workflow Sanskaroot Kids Chapter 03 Coverage Gate executed on the branch (run ID 51756072527).
+- Checkout and Python setup passed. Validator initially failed because regex escaping in the first implementation treated board-ID patterns literally; the validator has since been corrected, including the Git blob header null-byte handling.
+- The initial run is retained as a failed test; a subsequent green run is still required. Do not report coverage validation as passed until that evidence exists.
+
+
+**Coverage validator GREEN — 2026-12-25**
+- GitHub Actions run 51756220740: checkout, Python setup and validator all succeeded.
+- Verified output: 230 / 230 instructional source lines inventoried; 163 / 163 table cells inventoried; 65 storyboard board IDs recognized.
+- Result: COVERAGE VALIDATION: PASS (mapping integrity only; no narration audio or rendered-film claim).
+
+## Chapter 03 complete narration script generation — registered before implementation — 2026-12-25
+- Convert every inventoried instructional source line into a stable VO segment; retain exact source meaning and all original facts.
+- Speak table rows as explicit labelled values; repeat table headings where needed. Preserve all options, answer-key entries and complete explanations.
+- Produce a generated narration script artifact linked to source IDs, board IDs and VO IDs. Validate one-to-one source coverage before selecting/testing a TTS voice.
+- This batch does not generate audio or imply final video completion.
+
+
+**Narration script generated — 2026-12-25**
+- Added production/sanskaroot-kids/chapter-03/narration-script.md with 230 source-linked VO segments: 227 spoken segments plus 3 formatting-only Markdown table separators.
+- Each segment carries a source line ID, source line number, planned board IDs, original source text and narration text. Table rows are converted into labelled spoken values.
+- Manifest now records the narration-script blob SHA and pending voice-review status. No audio has been generated; voice selection remains pending.
+
+## Chapter 03 narration-script integrity gate — registered before code — 2026-12-25
+- Extend the validator to verify the generated narration script against all source inventory records, VO IDs, source text, board IDs, and formatting-only separator handling.
+- Add no external calls, credentials, paid services or rendering dependencies.
+
+
+**Narration-script integrity implementation — 2026-12-25**
+- Extended tools/validate_coverage.py to require one narration-script segment for each of the 230 inventoried source lines, verify source text and board mapping, and verify the narration file Git blob SHA against the manifest.
+- The generated narration script remains pending natural-voice selection, pronunciation review and audio generation.
+- Awaiting GitHub Actions rerun for the extended validator.
+
+
+## Chapter 03 narration and visual renderer build — registered before implementation — 2026-12-25
+- Implement a free-first English TTS generation path using Microsoft Edge TTS (edge-tts) in GitHub Actions, subject to runner/network availability and voice-list verification. Select one natural English voice and keep it consistent; do not use paid voice services or require credentials.
+- Generate narration audio in source order, split only at safe segment boundaries, then concatenate into one continuous voice track while retaining source/VO mapping and measured durations.
+- Build the 1280x720 HTML/CSS/GSAP visual board renderer with selective lightweight Three.js set pieces and RME/FFmpeg assembly. Keep full content legible; split boards as required.
+- Add automated coverage, TTS completeness, media metadata and full-decode checks. Do not claim final MP4 until an artifact is actually produced and verified.
+- Execution is GitHub Actions/cloud-first to avoid stressing the user's low-spec laptop. No public upload or publishing.
+
+
+**Narration + 720p film pipeline implementation — 2026-12-25**
+- Added free-first Edge Neural TTS generator (`tools/generate_narration.py`) using one voice `en-US-AriaNeural`, per-source-line audio segments, concatenated narration MP3 and measured per-segment timing JSON.
+- Added a 720p HyperFrames composition builder (`tools/build_composition.py`) that lays out all source-mapped boards, uses GSAP for board transitions and a lightweight Three.js particle/globe environment. Tables render as structured tables; original source remains unchanged.
+- Added GitHub Actions film workflow `.github/workflows/sanskaroot-kids-chapter03-film.yml`: TTS → GSAP/Three.js composition → HyperFrames render → FFmpeg narration mux → FFprobe metadata checks → full decode → private workflow artifact (14-day retention).
+- Output target remains one 1280x720, 30fps H.264/yuv420p MP4 with AAC 192 kbps. Workflow is cloud-first; no laptop rendering, paid service, credentials or public publishing.
+- Runtime follows measured narration duration. No target runtime cap.
+- Verification pending: actual Actions execution must validate TTS service availability, HyperFrames composition compatibility, and final media QC. Do not claim video complete until artifact is produced and checked.
+
+
+**Renderer implementation correction and execution — 2026-12-25**
+- Corrected markdown whitespace parsing in build_composition.py before the latest film workflow checkout.
+- Latest full film workflow run: 51757120559. Checkout succeeded; FFmpeg/TTS dependency installation is in progress. Remaining stages are narration synthesis, composition build, HyperFrames render, FFmpeg mux and final QC.
+- Earlier superseded run 51756989704 was cancelled by the newer commit/concurrency policy before audio generation; it produced no MP4.
+- Keep status PARTIAL until the latest run produces and passes QC on a complete MP4 artifact.
+
+
+**Chapter 03 HyperFrames failure diagnosis and remediation — registered before implementation — 2026-12-25**
+- Failed run 51757206578 (job 160003697381): narration generation and board composition both succeeded; HyperFrames lint failed before render, so mux/QC/artifact steps were skipped.
+- Exact blocking lint errors: non-deterministic `Math.random()` in the Three.js scene and wall-clock `requestAnimationFrame` in the composition. HyperFrames requires deterministic frame output and timeline-driven rendering.
+- Linter also reported 131 warnings, including 65 nested timeline-board structure warnings. These are recorded for review; the two blocking errors are the immediate fail cause.
+- Remediation batch: replace random positions with a deterministic seeded sequence; remove requestAnimationFrame and render Three.js from the GSAP timeline update; add a mandatory pre-render lint gate and static checks for forbidden nondeterministic/wall-clock animation APIs. Run the exact pinned HyperFrames lint before allowing expensive rendering.
+- Do not start a new full render until the deterministic composition passes local/static preflight and HyperFrames lint. Keep source/coverage/narration unchanged; no public upload, credentials, paid services or 1080p.
+- Status at registration: PARTIAL / remediation registered; no final MP4 exists.
+
+
+**Chapter 03 deterministic HyperFrames remediation implementation — 2026-12-25**
+- Diagnosed failed run 51757206578 from job logs: the only two blocking lint errors were `Math.random()` and `requestAnimationFrame()`; narration and composition generation had passed.
+- Updated `tools/build_composition.py`: seeded deterministic Three.js particle placement; removed wall-clock animation; Three.js scene now renders from GSAP timeline update callbacks.
+- Refactored the 65 board clips into 65 separate HTML child compositions mounted by the root timeline using `data-composition-src`; board clip containers are marked `.clip` to satisfy HyperFrames timeline semantics and eliminate the previous nested-board structure warnings at the root.
+- Added generator assertions for deterministic APIs, 65 unique board clips and narration-aligned timeline duration.
+- Updated film workflow with a preflight gate checking 65 child files, composition mounts, unique IDs, deterministic animation APIs, timing alignment and non-empty narration audio; split HyperFrames lint and render into separate steps so rendering cannot start unless lint passes.
+- **Runtime verification pending:** latest PR-triggered Actions run must pass preflight + pinned HyperFrames lint, render, FFmpeg mux, FFprobe and full decode before the MP4 artifact is considered complete. No final MP4 is claimed yet.
+- No paid APIs, new credentials, public publishing, or 1080p. Output remains 1280x720 / 30fps.
+
+
+**Chapter 03 HyperFrames sub-composition contract refinement — registered before correction — 2026-12-25**
+- Current remediation refactor must conform to the pinned HyperFrames sub-composition contract: every host mount needs a matching `data-composition-id`, source path, timing, track and canvas dimensions; every child source should use a `<template>` containing its single root and scoped style; static child roots must explicitly opt out of a child timeline or register one.
+- Before final verification, update all 65 host mounts and child templates to this contract, then strengthen preflight to verify host/child ID parity, track/dimensions and template structure. Keep the root GSAP timeline as the conductor and Three.js frame rendering tied to that timeline.
+- This refinement is based on the official HyperFrames composition and lint references; do not render until the contract preflight and lint gate both pass.
+
+
+**Chapter 03 HyperFrames schema-conformant board composition — implementation — 2026-12-25**
+- Refined all 65 board mounts to the official HyperFrames child-composition contract: each host has matching `data-composition-id`, `data-composition-src`, start/duration, track index and 1280x720 dimensions; each child is a `<template>` with one matching root and scoped inline styles.
+- Each child composition registers its own GSAP intro timeline; the parent root timeline is the conductor and drives deterministic Three.js rendering. HyperFrames, not custom GSAP visibility toggles, owns clip visibility and timing.
+- Pinned GSAP vendor bundle is copied into the project-local child vendor path; no parent-directory asset traversal is used.
+- Builder assertions verify child template, host/child ID parity and registered GSAP timeline for all 65 boards. Workflow preflight checks the same contract plus narration/audio alignment before lint.
+- Latest attempted run 51757989429 was cancelled before TTS because the branch continued receiving corrective commits. It is not a pass/fail result for the final code. A new run is still required; no final MP4 exists.
+
+
+**Chapter 03 final render-run hygiene — registered before implementation — 2026-12-25**
+- Before the final PR-triggered verification, make the board generator remove only stale generated `BRD-*.html` files from its own renderer/boards output folder before recreating the exact 65-board set. This prevents stale generated compositions from contaminating HyperFrames project discovery if a workspace is reused.
+- Then allow one final PR-triggered workflow run to exercise the latest builder and workflow together. Do not commit further changes while that run is active; inspect the exact lint, render and QC outcomes before any further action.
+
+
+**Chapter 03 final media QC field correction — registered before implementation — 2026-12-25**
+- Final review found the FFprobe command requested `r_frame_rate` but the QC assertion read `avg_frame_rate`, a field not included in the JSON output. Add `avg_frame_rate` to the requested stream fields and correct the 48 kHz label.
+- Strengthen final QC to compare the produced MP4 duration against the measured complete narration duration (within a small frame/encoder tolerance), so `-shortest` cannot silently truncate narration while metadata checks still pass.
+- Apply this before accepting any final run; no MP4 is claimed until this QC passes.
+
+
+**Chapter 03 integrated final-gate trigger — registered before implementation — 2026-12-25**
+- The final FFprobe field mismatch is corrected in the workflow, including a check that final MP4 duration preserves the complete measured narration (±0.5s).
+- A small renderer diagnostic will be added under the registered hygiene batch to make the child-composition contract evidence explicit in the build log. This production-path update will trigger one integrated PR run using the latest workflow and QC logic.
+- Avoid any further commits while that run is active. Report only the actual gate outcomes.
+
+
+**Chapter 03 final QC implementation and integrated verification run — 2026-12-25**
+- Corrected FFprobe selection to request both `r_frame_rate` and `avg_frame_rate`; final 30fps assertion now reads a field actually emitted in the JSON.
+- Corrected audio sample-rate label to 48 kHz and added a final duration assertion against the measured full narration manifest (±0.5 seconds), protecting against narration truncation from `-shortest`.
+- Added explicit renderer build-log evidence for the 65-board host/child composition contract.
+- Latest integrated PR workflow run: 51758385638. It is pending/queued at the time of registration. Do not claim final MP4 until this run passes HyperFrames lint, render, FFmpeg mux, FFprobe, full decode and artifact upload.
