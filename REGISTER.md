@@ -485,3 +485,14 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - No source asset, other Release, previous video, secret, or unrelated workflow was modified or deleted.
 
 **Status:** IMPLEMENTATION COMMITTED / WORKFLOW ACTIVE / RUNTIME BLOCKED PENDING ONE MANUAL WORKFLOW LAUNCH.
+
+
+## Sanskaroot Kids — reusable educational documentary workflow (720p) — 2026-12-25
+- User-approved default output: **1280×720 (720p), 30 fps, H.264/yuv420p, AAC 192 kbps**. 1080p is not the default.
+- Registered workflow: `register/SANSAROOT_KIDS_EDUCATIONAL_DOCUMENTARY_720P.md`.
+- Two-layer hybrid approach: (1) one consistent continuous Hindi/English narration plus exact HTML/CSS boards for all lines, tables, values and MCQs; (2) a consistent Sanskar host and a limited number of purposeful AI/Flow or 2D/2.5D visual shots, rather than one Flow clip per 10 seconds/every line.
+- Assemble using Root Media Cloud / Sanskaroot Motion Engine and FFmpeg; audio timing is the master timeline; use Noto Devanagari captions, restrained motion and transitions.
+- Mandatory QC: line-by-line source coverage, no clipping/overlap, readable boards, narration consistency, subtitle/audio sync, FFprobe metadata and full decode, representative-frame inspection.
+- Applies to Chapter 3 and all subsequent Sanskaroot Kids educational videos. Free-first; no new paid services/credentials; no public upload without separate explicit authorization.
+- Register commit: `d4bcf61de123706aed838ceae505fe4adf51a18c`.
+- Status: **REGISTERED**. Renderer integration and a real Chapter 3 pilot render/QC remain pending; do not claim implementation or runtime success until evidenced.
