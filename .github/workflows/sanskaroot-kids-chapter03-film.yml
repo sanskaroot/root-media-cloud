@@ -7,6 +7,7 @@ on:
     paths:
       - "production/sanskaroot-kids/chapter-03/**"
       - ".github/workflows/sanskaroot-kids-chapter03-narration.yml"
+      - ".github/workflows/sanskaroot-kids-chapter03-film.yml"
 
 permissions:
   contents: read
