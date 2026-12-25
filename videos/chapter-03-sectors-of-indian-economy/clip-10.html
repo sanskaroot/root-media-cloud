@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280,height=720,initial-scale=1">
+<title>Clip 10 — Employment Growth Rate in Secondary Sector</title>
+<link rel="stylesheet" href="./shared/studio.css">
+<style>
+  .timeline-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 20px; }
+  .era-card { padding: 18px 20px; border-left: 5px solid #fbbf24; }
+  .era-badge { font-size: 13px; font-weight: 900; letter-spacing: 1.5px; color: #fde68a; }
+  .era-title { font-size: 21px; font-weight: 900; color: #fff; margin-top: 6px; }
+  .era-desc { font-size: 14.5px; color: #cbd5e1; margin-top: 6px; line-height: 1.38; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="root" data-width="1280" data-height="720" data-start="0" data-duration="10">
+  <canvas id="three-canvas"></canvas>
+  <div class="studio-vignette"></div>
+
+  <div class="top-bar">
+    <div class="series-pill"><span class="series-dot"></span>INDIAN ECONOMY • DOCUMENTARY SERIES</div>
+    <div class="clip-badge">CLIP 10 / 15 • SECONDARY EMPLOYMENT</div>
+  </div>
+
+  <div class="educator-wrap" id="educator"></div>
+
+  <div class="content-zone">
+    <div class="eyebrow beat" id="b1-eye" style="color:#fbbf24;">MANUFACTURING &amp; CONSTRUCTION TRENDS</div>
+    <div class="title-lg beat" id="b1-title">EMPLOYMENT IN <span class="hl-gold">SECONDARY SECTOR</span></div>
+
+    <div class="timeline-grid">
+      <div class="glass-panel era-card beat" id="e1" style="border-left-color:#94a3b8;">
+        <div class="era-badge">1960s – 1970s</div>
+        <div class="era-title">Slow Employment Growth</div>
+        <div class="era-desc">Indian economy was largely agrarian with limited industrial absorption.</div>
+      </div>
+
+      <div class="glass-panel era-card beat" id="e2" style="border-left-color:#34d399;">
+        <div class="era-badge">1980s – 1990s</div>
+        <div class="era-title hl-emerald">Liberalization Boost</div>
+        <div class="era-desc">Early 1990s economic opening triggered moderate growth in industrial jobs.</div>
+      </div>
+
+      <div class="glass-panel era-card beat" id="e3" style="border-left-color:#fbbf24;">
+        <div class="era-badge">2000s – 2010s</div>
+        <div class="era-title hl-gold">Inconsistent Growth</div>
+        <div class="era-desc">Regulations, infrastructure gaps &amp; labor laws slowed job creation.</div>
+      </div>
+
+      <div class="glass-panel era-card beat" id="e4" style="border-left-color:#fb7185;">
+        <div class="era-badge">2020s</div>
+        <div class="era-title hl-rose">COVID-19 Disruptions</div>
+        <div class="era-desc">Pandemic shocked supply chains and reshaped employment patterns.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="clip-progress"><div class="clip-progress-fill"></div></div>
+</div>
+
+<script src="./node_modules/gsap/dist/gsap.min.js"></script>
+<script src="./node_modules/three/build/three.min.js"></script>
+<script src="./shared/studio-engine.js"></script>
+<script>
+StudioEngine.mountEducator("#educator");
+const studio3D = StudioEngine.createStudio3D("#three-canvas", (scene, camera) => {
+  const steps = [0.7, 1.8, 1.3, 1.1].map((h, i) => {
+    const m = new THREE.Mesh(
+      new THREE.BoxGeometry(1.4, h, 1.4),
+      new THREE.MeshStandardMaterial({ color: [0x94a3b8, 0x34d399, 0xfbbf24, 0xfb7185][i], metalness: 0.35, roughness: 0.3, transparent: true, opacity: 0.8 })
+    );
+    m.position.set(-1.5 + i * 2.2, h / 2 - 1.5, -2.5);
+    scene.add(m);
+    return m;
+  });
+  return (t, p) => {
+    camera.position.x = 1.0 - p * 0.8;
+    camera.position.z = 11.5 + p * 1.2;
+    camera.lookAt(0.8, 0.3, 0);
+    steps.forEach((s, i) => { s.rotation.y = t * 0.3 + i * 0.2; });
+  };
+});
+
+const tl = StudioEngine.createClipTimeline(10, studio3D);
+tl.from("#b1-eye", { y: 16, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.1);
+tl.from("#b1-title", { x: -40, opacity: 0, duration: 0.55, ease: "power3.out" }, 0.25);
+tl.from("#e1", { x: -30, opacity: 0, duration: 0.6, ease: "back.out(1.4)" }, 1.6);
+tl.from("#e2", { x: 30, opacity: 0, duration: 0.6, ease: "back.out(1.4)" }, 3.5);
+tl.from("#e3", { x: -30, opacity: 0, duration: 0.6, ease: "back.out(1.4)" }, 5.5);
+tl.from("#e4", { x: 30, opacity: 0, duration: 0.6, ease: "back.out(1.4)" }, 7.5);
+</script>
+</body>
+</html>

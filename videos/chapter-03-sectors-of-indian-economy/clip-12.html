@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280,height=720,initial-scale=1">
+<title>Clip 12 — Sunrise Sectors of Indian Economy (Part 2)</title>
+<link rel="stylesheet" href="./shared/studio.css">
+<style>
+  .sun-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; margin-top: 14px; }
+  .sun-card { padding: 13px 16px; border-left: 4px solid #38bdf8; }
+  .sun-card.span2 { grid-column: span 2; }
+  .sun-title { font-size: 18px; font-weight: 900; color: #fff; }
+  .sun-desc { font-size: 13px; color: #cbd5e1; margin-top: 4px; line-height: 1.35; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="root" data-width="1280" data-height="720" data-start="0" data-duration="10">
+  <canvas id="three-canvas"></canvas>
+  <div class="studio-vignette"></div>
+
+  <div class="top-bar">
+    <div class="series-pill"><span class="series-dot"></span>INDIAN ECONOMY • DOCUMENTARY SERIES</div>
+    <div class="clip-badge">CLIP 12 / 15 • SUNRISE SECTORS (2/2)</div>
+  </div>
+
+  <div class="educator-wrap" id="educator"></div>
+
+  <div class="content-zone">
+    <div class="eyebrow beat" id="b1-eye" style="color:#38bdf8;">MOBILITY, 5G, AGRI, TOURISM &amp; SPACE</div>
+    <div class="title-lg beat" id="b1-title"><span class="hl-cyan">SUNRISE SECTORS</span> (CONTINUED)</div>
+
+    <div class="sun-grid">
+      <div class="glass-panel sun-card beat" id="sn6" style="border-left-color:#34d399;">
+        <div class="sun-title hl-emerald">6. Electric Vehicles (EVs)</div>
+        <div class="sun-desc">EV manufacturing &amp; charging • Clean transport &amp; govt incentives</div>
+      </div>
+
+      <div class="glass-panel sun-card beat" id="sn7" style="border-left-color:#38bdf8;">
+        <div class="sun-title hl-cyan">7. Telecom &amp; 5G Technology</div>
+        <div class="sun-desc">5G infrastructure • High-speed internet &amp; digital connectivity</div>
+      </div>
+
+      <div class="glass-panel sun-card beat" id="sn8" style="border-left-color:#fbbf24;">
+        <div class="sun-title hl-gold">8. Food Processing &amp; Agri-Business</div>
+        <div class="sun-desc">Processing, packaging &amp; exports • Value addition to farm output</div>
+      </div>
+
+      <div class="glass-panel sun-card beat" id="sn9" style="border-left-color:#fb7185;">
+        <div class="sun-title hl-rose">9. Tourism &amp; Hospitality</div>
+        <div class="sun-desc">Medical &amp; adventure tourism • Diverse heritage &amp; natural beauty</div>
+      </div>
+
+      <div class="glass-panel sun-card span2 beat" id="sn10" style="border-left-color:#a78bfa;">
+        <div class="sun-title hl-violet">10. Space &amp; Aerospace Industry</div>
+        <div class="sun-desc">Satellite manufacturing, launches &amp; exploration • Global commercial collaborations</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="clip-progress"><div class="clip-progress-fill"></div></div>
+</div>
+
+<script src="./node_modules/gsap/dist/gsap.min.js"></script>
+<script src="./node_modules/three/build/three.min.js"></script>
+<script src="./shared/studio-engine.js"></script>
+<script>
+StudioEngine.mountEducator("#educator");
+const studio3D = StudioEngine.createStudio3D("#three-canvas", (scene, camera) => {
+  const sat = new THREE.Group();
+  sat.position.set(2.2, 0.8, -3.0);
+  const body = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.45, 0.45, 1.4, 16),
+    new THREE.MeshStandardMaterial({ color: 0xa78bfa, metalness: 0.6, roughness: 0.25, transparent: true, opacity: 0.85 })
+  );
+  const panelL = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.06, 0.7), new THREE.MeshStandardMaterial({ color: 0x38bdf8 }));
+  panelL.position.x = -1.4;
+  const panelR = panelL.clone();
+  panelR.position.x = 1.4;
+  sat.add(body, panelL, panelR);
+  scene.add(sat);
+
+  return (t, p) => {
+    camera.position.x = 0.8 - p * 0.6;
+    camera.position.z = 11.2 + p * 1.4;
+    camera.lookAt(0.8, 0.4, 0);
+    sat.rotation.y = t * 0.5;
+    sat.rotation.z = 0.25;
+  };
+});
+
+const tl = StudioEngine.createClipTimeline(10, studio3D);
+tl.from("#b1-eye", { y: 16, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.1);
+tl.from("#b1-title", { x: -40, opacity: 0, duration: 0.55, ease: "power3.out" }, 0.25);
+tl.from("#sn6", { y: 24, opacity: 0, duration: 0.5, ease: "back.out(1.4)" }, 1.4);
+tl.from("#sn7", { y: 24, opacity: 0, duration: 0.5, ease: "back.out(1.4)" }, 3.0);
+tl.from("#sn8", { y: 24, opacity: 0, duration: 0.5, ease: "back.out(1.4)" }, 4.6);
+tl.from("#sn9", { y: 24, opacity: 0, duration: 0.5, ease: "back.out(1.4)" }, 6.2);
+tl.from("#sn10", { y: 24, opacity: 0, duration: 0.55, ease: "back.out(1.4)" }, 7.8);
+</script>
+</body>
+</html>

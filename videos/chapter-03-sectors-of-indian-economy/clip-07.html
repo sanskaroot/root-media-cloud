@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280,height=720,initial-scale=1">
+<title>Clip 07 — Revolutions in Primary Sector (Part 2)</title>
+<link rel="stylesheet" href="./shared/studio.css">
+<style>
+  .rev-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+  .rev-card { padding: 14px 16px; border-left: 5px solid #fbbf24; }
+  .rev-head { display: flex; justify-content: space-between; align-items: center; }
+  .rev-name { font-size: 19px; font-weight: 900; }
+  .rev-year { font-size: 13px; font-weight: 800; padding: 4px 10px; border-radius: 99px; background: rgba(255,255,255,0.1); color: #fde68a; }
+  .rev-meta { font-size: 13px; font-weight: 700; color: #93c5fd; margin-top: 5px; }
+  .rev-desc { font-size: 13.5px; color: #e2e8f0; margin-top: 5px; line-height: 1.3; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="root" data-width="1280" data-height="720" data-start="0" data-duration="10">
+  <canvas id="three-canvas"></canvas>
+  <div class="studio-vignette"></div>
+
+  <div class="top-bar">
+    <div class="series-pill"><span class="series-dot"></span>INDIAN ECONOMY • DOCUMENTARY SERIES</div>
+    <div class="clip-badge">CLIP 07 / 15 • REVOLUTIONS (PART 2)</div>
+  </div>
+
+  <div class="educator-wrap" id="educator"></div>
+
+  <div class="content-zone">
+    <div class="eyebrow beat" id="b1-eye" style="color:#fbbf24;">PRIMARY SECTOR • HORTICULTURE, FERTILIZERS &amp; EXPORTS</div>
+    <div class="title-lg beat" id="b1-title">GOLDEN, RED, GREY &amp; <span class="hl-rose">PINK</span></div>
+
+    <div class="rev-grid">
+      <div class="glass-panel rev-card beat" id="rv1" style="border-left-color:#f59e0b;">
+        <div class="rev-head"><span class="rev-name hl-gold">GOLDEN &amp; GOLDEN FIBRE</span><span class="rev-year">1991–2003</span></div>
+        <div class="rev-meta">Fruits, Honey, Horticulture &amp; Jute • Nirpakh Tutej</div>
+        <div class="rev-desc">Hybrid seeds, post-harvest tech &amp; jute fiber growth</div>
+      </div>
+
+      <div class="glass-panel rev-card beat" id="rv2" style="border-left-color:#ef4444;">
+        <div class="rev-head"><span class="rev-name" style="color:#fca5a5;">RED REVOLUTION</span><span class="rev-year">1980s</span></div>
+        <div class="rev-meta">Meat &amp; Tomatoes • Father: Vishal Tewari</div>
+        <div class="rev-desc">Improved breeding &amp; veterinary services</div>
+      </div>
+
+      <div class="glass-panel rev-card beat" id="rv3" style="border-left-color:#94a3b8;">
+        <div class="rev-head"><span class="rev-name" style="color:#cbd5e1;">GREY REVOLUTION</span><span class="rev-year">1960–1970</span></div>
+        <div class="rev-meta">Fertilizers • Manufacturing Expansion</div>
+        <div class="rev-desc">Aim: Boost fertilizer production for agriculture</div>
+      </div>
+
+      <div class="glass-panel rev-card beat" id="rv4" style="border-left-color:#f472b6;">
+        <div class="rev-head"><span class="rev-name hl-rose">PINK REVOLUTION</span><span class="rev-year">1970s</span></div>
+        <div class="rev-meta">Prawns, Onions &amp; Pharma • Durgesh Patel</div>
+        <div class="rev-desc">Modern fishing, cold storage &amp; export growth</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="clip-progress"><div class="clip-progress-fill"></div></div>
+</div>
+
+<script src="./node_modules/gsap/dist/gsap.min.js"></script>
+<script src="./node_modules/three/build/three.min.js"></script>
+<script src="./shared/studio-engine.js"></script>
+<script>
+StudioEngine.mountEducator("#educator");
+const studio3D = StudioEngine.createStudio3D("#three-canvas", (scene, camera) => {
+  const cols = [0xf59e0b, 0xef4444, 0x94a3b8, 0xf472b6];
+  const capsules = cols.map((c, i) => {
+    const m = new THREE.Mesh(
+      new THREE.CapsuleGeometry(0.55, 1.1, 8, 16),
+      new THREE.MeshStandardMaterial({ color: c, metalness: 0.35, roughness: 0.25, transparent: true, opacity: 0.85 })
+    );
+    m.position.set(-1.5 + i * 2.1, 0.2, -2.2);
+    scene.add(m);
+    return { m, i };
+  });
+
+  return (t, p) => {
+    camera.position.z = 11.5;
+    camera.position.x = 0.2 + p * 1.4;
+    camera.lookAt(0.8, 0.3, 0);
+    capsules.forEach((c) => {
+      c.m.rotation.z = Math.sin(t * 1.2 + c.i) * 0.25;
+      c.m.position.y = 0.2 + Math.cos(t * 1.5 + c.i) * 0.3;
+    });
+  };
+});
+
+const tl = StudioEngine.createClipTimeline(10, studio3D);
+tl.from("#b1-eye", { y: 16, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.1);
+tl.from("#b1-title", { x: -40, opacity: 0, duration: 0.55, ease: "power3.out" }, 0.25);
+tl.from("#rv1", { y: 28, opacity: 0, duration: 0.6, ease: "back.out(1.4)" }, 1.5);
+tl.from("#rv2", { y: 28, opacity: 0, duration: 0.6, ease: "back.out(1.4)" }, 3.5);
+tl.from("#rv3", { y: 28, opacity: 0, duration: 0.6, ease: "back.out(1.4)" }, 5.5);
+tl.from("#rv4", { y: 28, opacity: 0, duration: 0.6, ease: "back.out(1.4)" }, 7.5);
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280,height=720,initial-scale=1">
+<title>Clip 13 — Organised vs Unorganised Sectors</title>
+<link rel="stylesheet" href="./shared/studio.css">
+<style>
+  .cmp-table { margin-top: 14px; padding: 14px 18px; }
+  .cmp-row { display: grid; grid-template-columns: 165px 1fr 1fr; gap: 12px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1); align-items: center; }
+  .cmp-row:last-child { border-bottom: none; }
+  .cmp-head { font-size: 13px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; padding-bottom: 6px; border-bottom: 2px solid rgba(56,189,248,0.4); }
+  .cmp-asp { font-size: 13px; font-weight: 800; color: #fde68a; }
+  .cmp-org { font-size: 13px; font-weight: 600; color: #d1fae5; line-height: 1.3; }
+  .cmp-un { font-size: 13px; font-weight: 600; color: #fecdd3; line-height: 1.3; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="root" data-width="1280" data-height="720" data-start="0" data-duration="10">
+  <canvas id="three-canvas"></canvas>
+  <div class="studio-vignette"></div>
+
+  <div class="top-bar">
+    <div class="series-pill"><span class="series-dot"></span>INDIAN ECONOMY • DOCUMENTARY SERIES</div>
+    <div class="clip-badge">CLIP 13 / 15 • ORGANISED VS UNORGANISED</div>
+  </div>
+
+  <div class="educator-wrap compact" id="educator"></div>
+
+  <div class="content-zone wide">
+    <div class="eyebrow beat" id="b1-eye" style="color:#34d399;">EMPLOYMENT STRUCTURE COMPARISON</div>
+    <div class="title-lg beat" id="b1-title"><span class="hl-emerald">ORGANISED</span> VS <span class="hl-rose">UNORGANISED</span></div>
+
+    <div class="glass-panel cmp-table beat" id="tbl">
+      <div class="cmp-row cmp-head">
+        <div>ASPECT</div>
+        <div class="hl-emerald">ORGANISED SECTOR</div>
+        <div class="hl-rose">UNORGANISED SECTOR</div>
+      </div>
+      <div class="cmp-row beat" id="row1">
+        <div class="cmp-asp">TERMS &amp; SIZE</div>
+        <div class="cmp-org">Fixed, formal, larger &amp; registered units</div>
+        <div class="cmp-un">Informal, small, scattered &amp; unregistered</div>
+      </div>
+      <div class="cmp-row beat" id="row2">
+        <div class="cmp-asp">REGULATION &amp; ACTS</div>
+        <div class="cmp-org">Strict: Factories, Bonus, PF &amp; Min. Wages Acts</div>
+        <div class="cmp-un">Limited/None • Not governed by any act</div>
+      </div>
+      <div class="cmp-row beat" id="row3">
+        <div class="cmp-asp">PAY &amp; SECURITY</div>
+        <div class="cmp-org">Regular monthly salary, increments &amp; job security</div>
+        <div class="cmp-un">Daily wages, rare increment, no job security</div>
+      </div>
+      <div class="cmp-row beat" id="row4">
+        <div class="cmp-asp">HOURS, PF &amp; TAX</div>
+        <div class="cmp-org">Fixed hours, PF, medical/pension, regular tax &amp; records</div>
+        <div class="cmp-un">Unfixed hours, below min. wage, no benefits/records</div>
+      </div>
+      <div class="cmp-row beat" id="row5">
+        <div class="cmp-asp">EXAMPLES</div>
+        <div class="cmp-org">Govt employees, registered industrial workers</div>
+        <div class="cmp-un">Shopkeeping, farming, domestic workers</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="clip-progress"><div class="clip-progress-fill"></div></div>
+</div>
+
+<script src="./node_modules/gsap/dist/gsap.min.js"></script>
+<script src="./node_modules/three/build/three.min.js"></script>
+<script src="./shared/studio-engine.js"></script>
+<script>
+StudioEngine.mountEducator("#educator");
+const studio3D = StudioEngine.createStudio3D("#three-canvas", (scene, camera) => {
+  const left = new THREE.Mesh(
+    new THREE.BoxGeometry(2.2, 2.2, 2.2),
+    new THREE.MeshStandardMaterial({ color: 0x10b981, metalness: 0.4, roughness: 0.25, transparent: true, opacity: 0.55 })
+  );
+  left.position.set(-1.0, 0.2, -3.5);
+  const right = new THREE.Mesh(
+    new THREE.DodecahedronGeometry(1.3, 0),
+    new THREE.MeshStandardMaterial({ color: 0xfb7185, metalness: 0.3, roughness: 0.35, transparent: true, opacity: 0.55 })
+  );
+  right.position.set(3.8, 0.2, -3.5);
+  scene.add(left, right);
+
+  return (t, p) => {
+    camera.position.x = 0.2 + p * 0.5;
+    camera.position.z = 12.6 - p * 1.4;
+    camera.lookAt(0.8, 0.3, 0);
+    left.rotation.y = t * 0.4;
+    right.rotation.y = -t * 0.6;
+  };
+});
+
+const tl = StudioEngine.createClipTimeline(10, studio3D);
+tl.from("#b1-eye", { y: 16, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.1);
+tl.from("#b1-title", { x: -40, opacity: 0, duration: 0.55, ease: "power3.out" }, 0.25);
+tl.from("#tbl", { y: 24, opacity: 0, duration: 0.5, ease: "power3.out" }, 0.9);
+tl.from("#row1", { x: -24, opacity: 0, duration: 0.5, ease: "power2.out" }, 1.6);
+tl.from("#row2", { x: -24, opacity: 0, duration: 0.5, ease: "power2.out" }, 3.2);
+tl.from("#row3", { x: -24, opacity: 0, duration: 0.5, ease: "power2.out" }, 4.8);
+tl.from("#row4", { x: -24, opacity: 0, duration: 0.5, ease: "power2.out" }, 6.4);
+tl.from("#row5", { x: -24, opacity: 0, duration: 0.5, ease: "power2.out" }, 8.0);
+</script>
+</body>
+</html>

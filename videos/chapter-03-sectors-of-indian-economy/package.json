@@ -1,0 +1,10 @@
+{
+  "name": "chapter-03-sectors-of-indian-economy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Topic 3: Sectors of the Indian Economy — 15-clip 16:9 1280x720 educational documentary series built with Three.js, GSAP, and HyperFrames.",
+  "dependencies": {
+    "gsap": "3.14.2",
+    "three": "0.160.0"
+  }
+}

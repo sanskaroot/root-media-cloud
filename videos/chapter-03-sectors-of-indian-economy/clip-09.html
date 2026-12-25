@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280,height=720,initial-scale=1">
+<title>Clip 09 — GDP Contribution of Different Sectors</title>
+<link rel="stylesheet" href="./shared/studio.css">
+<style>
+  .chart-panel { margin-top: 14px; padding: 16px 20px; }
+  .legend { display: flex; gap: 18px; font-size: 13px; font-weight: 800; margin-bottom: 10px; }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-dot { width: 11px; height: 11px; border-radius: 3px; }
+  .bars-wrap { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; height: 225px; align-items: end; padding-top: 18px; border-bottom: 1px solid rgba(255,255,255,0.2); }
+  .yr-col { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
+  .yr-bars { display: flex; gap: 3px; align-items: flex-end; height: 185px; width: 100%; justify-content: center; }
+  .bar { width: 14px; border-radius: 4px 4px 0 0; transform-origin: bottom; }
+  .bar.agri { background: #34d399; }
+  .bar.ind { background: #fbbf24; }
+  .bar.serv { background: #38bdf8; }
+  .yr-lbl { font-size: 11px; font-weight: 800; color: #cbd5e1; margin-top: 6px; }
+  .yr-val { font-size: 10px; font-weight: 800; color: #f8fafc; margin-bottom: 3px; }
+  .insights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+  .ins-card { padding: 10px 14px; font-size: 12.5px; font-weight: 700; color: #e2e8f0; line-height: 1.3; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="root" data-width="1280" data-height="720" data-start="0" data-duration="10">
+  <canvas id="three-canvas"></canvas>
+  <div class="studio-vignette"></div>
+
+  <div class="top-bar">
+    <div class="series-pill"><span class="series-dot"></span>INDIAN ECONOMY • DOCUMENTARY SERIES</div>
+    <div class="clip-badge">CLIP 09 / 15 • GDP CONTRIBUTION (%)</div>
+  </div>
+
+  <div class="educator-wrap compact" id="educator"></div>
+
+  <div class="content-zone wide">
+    <div class="eyebrow beat" id="b1-eye" style="color:#38bdf8;">STRUCTURAL TRANSFORMATION • 1950–51 TO 2021–22</div>
+    <div class="title-lg beat" id="b1-title">GDP CONTRIBUTION BY <span class="hl-cyan">SECTORS</span></div>
+
+    <div class="glass-panel chart-panel beat" id="chart-box">
+      <div class="legend">
+        <div class="leg-item"><span class="leg-dot" style="background:#34d399;"></span>AGRICULTURE &amp; ALLIED</div>
+        <div class="leg-item"><span class="leg-dot" style="background:#fbbf24;"></span>INDUSTRY</div>
+        <div class="leg-item"><span class="leg-dot" style="background:#38bdf8;"></span>SERVICES</div>
+      </div>
+      <div class="bars-wrap" id="bars-wrap"></div>
+    </div>
+
+    <div class="insights">
+      <div class="glass-panel glass-accent-emerald ins-card beat" id="in1"><span class="hl-emerald">STRUCTURAL SHIFT:</span> Agri share fell 51.8% → 18.6%, yet employs huge workforce.</div>
+      <div class="glass-panel glass-accent-gold ins-card beat" id="in2"><span class="hl-gold">STEADY INDUSTRY:</span> Rose from 14.2% (1950-51) to 28.6% (2021-22).</div>
+      <div class="glass-panel glass-accent-cyan ins-card beat" id="in3"><span class="hl-cyan">SERVICES BOOM:</span> Surged 33.3% → 52.8% (54.8% peak in 2019-20).</div>
+    </div>
+  </div>
+
+  <div class="clip-progress"><div class="clip-progress-fill"></div></div>
+</div>
+
+<script src="./node_modules/gsap/dist/gsap.min.js"></script>
+<script src="./node_modules/three/build/three.min.js"></script>
+<script src="./shared/studio-engine.js"></script>
+<script>
+const data = [
+  ["50-51", 51.8, 14.2, 33.3], ["60-61", 42.6, 19.3, 36.3], ["70-71", 42.0, 20.5, 37.2],
+  ["80-81", 35.4, 24.3, 39.9], ["90-91", 29.0, 26.5, 44.2], ["00-01", 23.0, 26.0, 51.0],
+  ["10-11", 18.2, 27.2, 54.6], ["19-20", 18.3, 26.9, 54.8], ["20-21", 20.0, 26.9, 53.1],
+  ["21-22", 18.6, 28.6, 52.8]
+];
+const wrap = document.getElementById("bars-wrap");
+data.forEach(([yr, a, i, s], idx) => {
+  const col = document.createElement("div");
+  col.className = "yr-col";
+  col.innerHTML = `
+    <div class="yr-val">${a}/${s}</div>
+    <div class="yr-bars">
+      <div class="bar agri" id="ba-${idx}" style="height:${a * 2.8}px"></div>
+      <div class="bar ind" id="bi-${idx}" style="height:${i * 2.8}px"></div>
+      <div class="bar serv" id="bs-${idx}" style="height:${s * 2.8}px"></div>
+    </div>
+    <div class="yr-lbl">${yr}</div>
+  `;
+  wrap.appendChild(col);
+});
+
+StudioEngine.mountEducator("#educator");
+const studio3D = StudioEngine.createStudio3D("#three-canvas", (scene, camera) => {
+  const bars3d = data.map((d, idx) => {
+    const m = new THREE.Mesh(
+      new THREE.BoxGeometry(0.45, d[3] * 0.06, 0.45),
+      new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.4, roughness: 0.25, transparent: true, opacity: 0.4 })
+    );
+    m.position.set((idx - 4.5) * 1.1 + 1.2, -1.6, -3.5);
+    scene.add(m);
+    return m;
+  });
+  return (t, p) => {
+    camera.position.x = 0.2 + p * 0.8;
+    camera.position.z = 13.0 - p * 1.5;
+    camera.lookAt(0.8, 0.3, 0);
+  };
+});
+
+const tl = StudioEngine.createClipTimeline(10, studio3D);
+tl.from("#b1-eye", { y: 16, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.1);
+tl.from("#b1-title", { x: -40, opacity: 0, duration: 0.55, ease: "power3.out" }, 0.25);
+tl.from("#chart-box", { y: 24, opacity: 0, duration: 0.55, ease: "power3.out" }, 1.0);
+tl.from(".bar", { scaleY: 0, duration: 0.65, stagger: 0.08, ease: "power3.out" }, 1.6);
+tl.from("#in1", { y: 20, opacity: 0, duration: 0.5, ease: "power2.out" }, 5.6);
+tl.from("#in2", { y: 20, opacity: 0, duration: 0.5, ease: "power2.out" }, 6.9);
+tl.from("#in3", { y: 20, opacity: 0, duration: 0.5, ease: "power2.out" }, 8.2);
+</script>
+</body>
+</html>

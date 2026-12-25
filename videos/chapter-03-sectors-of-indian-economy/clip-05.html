@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280,height=720,initial-scale=1">
+<title>Clip 05 — Quaternary &amp; Quinary Sectors</title>
+<link rel="stylesheet" href="./shared/studio.css">
+<style>
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 16px; }
+  .panel { padding: 18px 20px; }
+  .item-box { margin-top: 12px; padding: 11px 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(255, 255, 255, 0.12); }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="root" data-width="1280" data-height="720" data-start="0" data-duration="10">
+  <canvas id="three-canvas"></canvas>
+  <div class="studio-vignette"></div>
+
+  <div class="top-bar">
+    <div class="series-pill"><span class="series-dot"></span>INDIAN ECONOMY • DOCUMENTARY SERIES</div>
+    <div class="clip-badge">CLIP 05 / 15 • QUATERNARY &amp; QUINARY</div>
+  </div>
+
+  <div class="educator-wrap" id="educator"></div>
+
+  <div class="content-zone">
+    <div class="eyebrow beat" id="b1-eye" style="color:#a78bfa;">SECTORS 04 &amp; 05 • KNOWLEDGE &amp; APEX DECISIONS</div>
+    <div class="title-lg beat" id="b1-title"><span class="hl-violet">QUATERNARY</span> &amp; <span class="hl-rose">QUINARY</span> SECTORS</div>
+
+    <div class="grid-2">
+      <!-- QUATERNARY -->
+      <div class="glass-panel glass-accent-violet panel beat" id="q4-panel">
+        <span class="tag" style="background:rgba(167,139,250,0.2);border-color:rgba(167,139,250,0.45);color:#ddd6fe;">04 • QUATERNARY</span>
+        <div class="item-box beat" id="q4-r1">
+          <div class="card-title" style="font-size:16px;">Role: Info &amp; Knowledge Services</div>
+          <div class="card-sub" style="font-size:13px;">Research, Consultancy, Tech Innovation &amp; Development</div>
+        </div>
+        <div class="item-box beat" id="q4-i1">
+          <div class="card-title hl-violet" style="font-size:16px;">Importance: Knowledge Economy</div>
+          <div class="card-sub" style="font-size:13px;">Drives modern economy &amp; Global Competitiveness</div>
+        </div>
+      </div>
+
+      <!-- QUINARY -->
+      <div class="glass-panel glass-accent-rose panel beat" id="q5-panel">
+        <span class="tag" style="background:rgba(251,113,133,0.2);border-color:rgba(251,113,133,0.45);color:#fecdd3;">05 • QUINARY</span>
+        <div class="item-box beat" id="q5-r1">
+          <div class="card-title" style="font-size:16px;">Role: High-Level Decision Making</div>
+          <div class="card-sub" style="font-size:13px;">Top Executives, Legislators, Non-profits &amp; Human Services (Health, Education, Culture, Science)</div>
+        </div>
+        <div class="item-box beat" id="q5-i1">
+          <div class="card-title hl-rose" style="font-size:16px;">Importance: Strategic Management</div>
+          <div class="card-sub" style="font-size:13px;">Governs &amp; guides all sectors • Focuses on Human Development</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="clip-progress"><div class="clip-progress-fill"></div></div>
+</div>
+
+<script src="./node_modules/gsap/dist/gsap.min.js"></script>
+<script src="./node_modules/three/build/three.min.js"></script>
+<script src="./shared/studio-engine.js"></script>
+<script>
+StudioEngine.mountEducator("#educator");
+const studio3D = StudioEngine.createStudio3D("#three-canvas", (scene, camera) => {
+  const crystal = new THREE.Mesh(
+    new THREE.OctahedronGeometry(1.35, 0),
+    new THREE.MeshStandardMaterial({ color: 0xa78bfa, metalness: 0.5, roughness: 0.15, transparent: true, opacity: 0.78 })
+  );
+  crystal.position.set(1.8, -0.3, -2.0);
+  const crown = new THREE.Mesh(
+    new THREE.TorusKnotGeometry(0.9, 0.18, 64, 12),
+    new THREE.MeshStandardMaterial({ color: 0xfb7185, metalness: 0.5, roughness: 0.2, transparent: true, opacity: 0.8 })
+  );
+  crown.position.set(1.8, 1.8, -2.0);
+  scene.add(crystal, crown);
+
+  return (t, p) => {
+    camera.position.z = 10.8 + p * 2.2;
+    camera.position.y = 2.4 - p * 0.2;
+    camera.lookAt(0.8, 0.5, 0);
+    crystal.rotation.y = t * 0.9;
+    crown.rotation.y = -t * 0.7;
+    crown.rotation.x = Math.sin(t) * 0.25;
+  };
+});
+
+const tl = StudioEngine.createClipTimeline(10, studio3D);
+tl.from("#b1-eye", { y: 18, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.1);
+tl.from("#b1-title", { x: -40, opacity: 0, duration: 0.55, ease: "power3.out" }, 0.25);
+tl.from("#q4-panel", { y: 30, opacity: 0, duration: 0.55, ease: "power3.out" }, 1.2);
+tl.from("#q4-r1", { x: -20, opacity: 0, duration: 0.5, ease: "power2.out" }, 1.9);
+tl.from("#q4-i1", { x: -20, opacity: 0, duration: 0.5, ease: "power2.out" }, 3.5);
+tl.from("#q5-panel", { y: 30, opacity: 0, duration: 0.55, ease: "power3.out" }, 5.0);
+tl.from("#q5-r1", { x: 20, opacity: 0, duration: 0.5, ease: "power2.out" }, 5.7);
+tl.from("#q5-i1", { x: 20, opacity: 0, duration: 0.5, ease: "power2.out" }, 7.4);
+</script>
+</body>
+</html>

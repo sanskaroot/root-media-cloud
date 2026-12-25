@@ -1,0 +1,229 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 1280px;
+  height: 720px;
+  overflow: hidden;
+  background: #060d1a;
+  color: #f4f8ff;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+#stage {
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 65% 28%, rgba(34, 118, 195, 0.24), transparent 58%),
+    radial-gradient(ellipse at 22% 72%, rgba(245, 158, 11, 0.14), transparent 50%),
+    linear-gradient(155deg, #060d1b 0%, #0b1930 52%, #071122 100%);
+}
+
+#three-canvas {
+  position: absolute;
+  inset: 0;
+  width: 1280px;
+  height: 720px;
+  z-index: 1;
+}
+
+.studio-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 48%, transparent 52%, rgba(4, 9, 18, 0.65) 100%),
+    linear-gradient(180deg, rgba(6, 13, 27, 0.45) 0%, transparent 18%, transparent 82%, rgba(6, 13, 27, 0.72) 100%);
+}
+
+/* Studio Top Bar */
+.top-bar {
+  position: absolute;
+  top: 24px;
+  left: 38px;
+  right: 38px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.series-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(12, 24, 48, 0.38);
+  border: 1px solid rgba(125, 211, 252, 0.32);
+  backdrop-filter: blur(12px);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: #bae6fd;
+}
+
+.series-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 10px #38bdf8;
+}
+
+.clip-badge {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(12, 24, 48, 0.38);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  backdrop-filter: blur(12px);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  color: #fde68a;
+}
+
+/* Consistent Indian Female Educator */
+.educator-wrap {
+  position: absolute;
+  left: 26px;
+  bottom: 0;
+  width: 270px;
+  height: 390px;
+  z-index: 8;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.55));
+}
+
+.educator-wrap.compact {
+  transform: scale(0.86);
+  left: 16px;
+}
+
+/* Translucent Glass Panels (~38% opacity) */
+.glass-panel {
+  background: rgba(12, 24, 48, 0.38);
+  border: 1px solid rgba(148, 210, 255, 0.28);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px);
+  border-radius: 18px;
+}
+
+.glass-accent-gold {
+  border-color: rgba(251, 191, 36, 0.42);
+}
+
+.glass-accent-emerald {
+  border-color: rgba(52, 211, 153, 0.42);
+}
+
+.glass-accent-cyan {
+  border-color: rgba(56, 189, 248, 0.42);
+}
+
+.glass-accent-violet {
+  border-color: rgba(167, 139, 250, 0.42);
+}
+
+.glass-accent-rose {
+  border-color: rgba(251, 113, 133, 0.42);
+}
+
+/* Typography */
+.content-zone {
+  position: absolute;
+  top: 82px;
+  left: 300px;
+  right: 44px;
+  bottom: 44px;
+  z-index: 6;
+}
+
+.content-zone.wide {
+  left: 265px;
+  right: 36px;
+}
+
+.eyebrow {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #38bdf8;
+  margin-bottom: 8px;
+}
+
+.title-xl {
+  font-size: 48px;
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.5px;
+  color: #ffffff;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+}
+
+.title-lg {
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.12;
+  color: #ffffff;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+}
+
+.hl-gold { color: #fbbf24; }
+.hl-cyan { color: #38bdf8; }
+.hl-emerald { color: #34d399; }
+.hl-violet { color: #a78bfa; }
+.hl-rose { color: #fb7185; }
+
+.tag {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  background: rgba(56, 189, 248, 0.18);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #e0f2fe;
+}
+
+.card-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.2px;
+}
+
+.card-sub {
+  font-size: 15px;
+  font-weight: 600;
+  color: #cbd5e1;
+  margin-top: 4px;
+  line-height: 1.35;
+}
+
+/* Progress Bar */
+.clip-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.1);
+  z-index: 20;
+}
+
+.clip-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #38bdf8, #fbbf24);
+}
+
+.beat {
+  will-change: transform, opacity;
+}
