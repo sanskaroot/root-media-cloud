@@ -124,3 +124,8 @@ Status: SOURCE REGISTERED + STORYBOARD DRAFTED — narration/render implementati
 - HyperFrames owns clip visibility from data timing; removed script-based host visibility toggles. GSAP vendor bundle is copied into `renderer/boards/vendor/` so child script paths stay within project root.
 - Builder checks every host/child ID pair, template wrapper and GSAP timeline registration. Workflow preflight checks all 65 mounts and children, timeline/audio duration alignment, and narration file presence before HyperFrames lint.
 - Run 51757989429 was cancelled during dependency setup while successive corrective commits were landing; it did not validate the final version. Final run pending. No MP4 produced.
+
+
+## Final renderer run hygiene — registered before implementation — 2026-12-25
+- Generator will clear only stale generated `renderer/boards/BRD-*.html` files before writing the current 65 child compositions. This avoids accidental stale composition discovery on reused workspaces; vendor bundle and unrelated assets are preserved.
+- After this small hygiene change, let one final PR-triggered run validate the latest builder and workflow together. Do not push more commits while it is running.
