@@ -626,3 +626,13 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - Remediation batch: replace random positions with a deterministic seeded sequence; remove requestAnimationFrame and render Three.js from the GSAP timeline update; add a mandatory pre-render lint gate and static checks for forbidden nondeterministic/wall-clock animation APIs. Run the exact pinned HyperFrames lint before allowing expensive rendering.
 - Do not start a new full render until the deterministic composition passes local/static preflight and HyperFrames lint. Keep source/coverage/narration unchanged; no public upload, credentials, paid services or 1080p.
 - Status at registration: PARTIAL / remediation registered; no final MP4 exists.
+
+
+**Chapter 03 deterministic HyperFrames remediation implementation — 2026-12-25**
+- Diagnosed failed run 51757206578 from job logs: the only two blocking lint errors were `Math.random()` and `requestAnimationFrame()`; narration and composition generation had passed.
+- Updated `tools/build_composition.py`: seeded deterministic Three.js particle placement; removed wall-clock animation; Three.js scene now renders from GSAP timeline update callbacks.
+- Refactored the 65 board clips into 65 separate HTML child compositions mounted by the root timeline using `data-composition-src`; board clip containers are marked `.clip` to satisfy HyperFrames timeline semantics and eliminate the previous nested-board structure warnings at the root.
+- Added generator assertions for deterministic APIs, 65 unique board clips and narration-aligned timeline duration.
+- Updated film workflow with a preflight gate checking 65 child files, composition mounts, unique IDs, deterministic animation APIs, timing alignment and non-empty narration audio; split HyperFrames lint and render into separate steps so rendering cannot start unless lint passes.
+- **Runtime verification pending:** latest PR-triggered Actions run must pass preflight + pinned HyperFrames lint, render, FFmpeg mux, FFprobe and full decode before the MP4 artifact is considered complete. No final MP4 is claimed yet.
+- No paid APIs, new credentials, public publishing, or 1080p. Output remains 1280x720 / 30fps.
