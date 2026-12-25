@@ -515,3 +515,26 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - Editorial ledger saved: `production/sanskaroot-kids/chapter-03/editorial-fact-check.md`; includes Q1 key conflict, Q3 multiple-valid-answer issue, revolution table attribution checks, GDP-vs-GVA denominator concern, and initial references to PIB, ICAR-CIWA, Economic Survey and RBI.
 - Existing HyperFrames CLI 0.10.18 + GSAP 3.14.2 workflows inspected for reuse. Existing samples are pilot/reference workflows only.
 - **Status:** SOURCE SAVED / READ-BACK VERIFIED; STORYBOARD DRAFTED; EDITORIAL FACT-CHECK OPEN. English TTS, full chapter composition, Three.js scenes, 720p render and QC are pending. No final MP4 or runtime success claimed.
+
+
+## Sanskaroot Kids Chapter 03 — exhaustive line-by-line cinematic storyboard pass — 2026-12-25
+
+**User direction / hard acceptance rule**
+- Storyboard is the controlling production document. Every source topic, heading, paragraph, bullet, table header/cell/value, MCQ stem/option, answer and explanation must appear in the final film; no omission for runtime reasons.
+- Runtime is content-driven and may be long. Never compress by shrinking dense text, skipping repeated table cells, paraphrasing away source details, or converting the film into a slideshow.
+- Use one continuous 720p film (1280×720, 30 fps), English narration, one consistent natural-sounding voice, cinematic visual storytelling, strong but purposeful transitions, and readable full-screen boards.
+- Every content unit must have a stable source ID, board ID, narration segment ID and coverage status. No source unit may be marked covered until both visual and narration mapping exist.
+- Dense tables are split across as many sequential boards as needed, with repeated headers and exact values. Each cell remains legible; transitions may animate between rows/columns but must not hide content.
+- Motion design: HyperFrames + GSAP; Three.js selectively for lightweight 2.5D/3D scenes and transitions; HTML/CSS for precise full-screen boards; FFmpeg for final assembly. No PowerPoint/slideshow and no heavy full-frame Blender dependency.
+
+**Implementation sequence**
+1. Upgrade storyboard into a shot-by-shot, line-by-line coverage plan with visual treatment, on-screen text, narration intent, transition, and timing rule per content block.
+2. Build deterministic source inventory and coverage manifest; assert every source block maps to both screen and narration.
+3. Create continuous English narration and generate/test one consistent natural voice; scene timing follows actual audio duration.
+4. Implement 720p animated film renderer and selective Three.js scenes; keep the user's original source immutable.
+5. Run coverage, text-fit, audio-sync, FFprobe and full-decode checks before calling the film complete.
+
+**Current state at registration**
+- Source script is saved and read-back verified in production/sanskaroot-kids/chapter-03/source.md.
+- Existing storyboard is a high-level S00–S13 outline; this pass expands it into exhaustive board-level production instructions.
+- Renderer, narration audio and final MP4 are not yet claimed as complete.
