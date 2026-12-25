@@ -546,3 +546,10 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - Manifest status is explicitly mapped-pending-script-and-render; this is a coverage plan, not proof of narration or final video completion.
 - Storyboard protects all 6 MCQs, all options, printed answer key and full solutions. Q1 and Q3 review markers remain mandatory.
 - Next batch: deterministic validator + full narration script + voice test, then animated renderer. No final MP4 exists yet.
+
+
+## Chapter 03 coverage-validator implementation batch — registered before code — 2026-12-25
+- Scope: add a deterministic standard-library Python validator for the saved source and coverage manifest.
+- Checks: source blob SHA, all non-empty instructional source lines accounted for, unique stable IDs, source text/line integrity, board and VO mappings present, table row/cell extraction parity, and required MCQ/answer/solution line coverage.
+- Explicit limitation: validator confirms mapping integrity only; it does not claim narration audio, visual rendering, legibility, sync, or final MP4 quality.
+- No credentials, paid services, external network calls, destructive operations, or publishing actions.
