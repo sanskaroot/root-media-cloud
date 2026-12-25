@@ -565,3 +565,15 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - GitHub Actions workflow Sanskaroot Kids Chapter 03 Coverage Gate executed on the branch (run ID 51756072527).
 - Checkout and Python setup passed. Validator initially failed because regex escaping in the first implementation treated board-ID patterns literally; the validator has since been corrected, including the Git blob header null-byte handling.
 - The initial run is retained as a failed test; a subsequent green run is still required. Do not report coverage validation as passed until that evidence exists.
+
+
+**Coverage validator GREEN — 2026-12-25**
+- GitHub Actions run 51756220740: checkout, Python setup and validator all succeeded.
+- Verified output: 230 / 230 instructional source lines inventoried; 163 / 163 table cells inventoried; 65 storyboard board IDs recognized.
+- Result: COVERAGE VALIDATION: PASS (mapping integrity only; no narration audio or rendered-film claim).
+
+## Chapter 03 complete narration script generation — registered before implementation — 2026-12-25
+- Convert every inventoried instructional source line into a stable VO segment; retain exact source meaning and all original facts.
+- Speak table rows as explicit labelled values; repeat table headings where needed. Preserve all options, answer-key entries and complete explanations.
+- Produce a generated narration script artifact linked to source IDs, board IDs and VO IDs. Validate one-to-one source coverage before selecting/testing a TTS voice.
+- This batch does not generate audio or imply final video completion.
