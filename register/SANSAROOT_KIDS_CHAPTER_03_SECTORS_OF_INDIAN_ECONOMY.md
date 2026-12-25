@@ -116,3 +116,11 @@ Status: SOURCE REGISTERED + STORYBOARD DRAFTED — narration/render implementati
 - The new 65-board split must meet the exact HyperFrames mount contract: host `data-composition-id` must match the child root ID; host requires `data-composition-src`, `data-start`, `data-duration`, `data-track-index`, `data-width` and `data-height`.
 - Child HTML will use a `<template>` containing one root with matching composition ID, dimensions, styles and content. Static child roots will be marked `data-no-timeline`; the parent root timeline remains responsible for transitions and the deterministic Three.js scene.
 - Strengthen preflight to verify every host/child ID pair, template root, dimensions, track index and timing before HyperFrames lint/render.
+
+
+## HyperFrames schema-conformant 65-board composition — implementation — 2026-12-25
+- Each board is now a separate template-based HyperFrames sub-composition. All 65 host clips include matching composition ID, source path, timeline start/duration, track index and 1280x720 canvas dimensions.
+- Each child root uses the same composition ID as its host and registers its own paused GSAP timeline for title, accent and content entrance. Parent GSAP timeline spans the full narration and drives deterministic Three.js scene updates.
+- HyperFrames owns clip visibility from data timing; removed script-based host visibility toggles. GSAP vendor bundle is copied into `renderer/boards/vendor/` so child script paths stay within project root.
+- Builder checks every host/child ID pair, template wrapper and GSAP timeline registration. Workflow preflight checks all 65 mounts and children, timeline/audio duration alignment, and narration file presence before HyperFrames lint.
+- Run 51757989429 was cancelled during dependency setup while successive corrective commits were landing; it did not validate the final version. Final run pending. No MP4 produced.
