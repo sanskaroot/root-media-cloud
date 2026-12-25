@@ -650,3 +650,8 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - Pinned GSAP vendor bundle is copied into the project-local child vendor path; no parent-directory asset traversal is used.
 - Builder assertions verify child template, host/child ID parity and registered GSAP timeline for all 65 boards. Workflow preflight checks the same contract plus narration/audio alignment before lint.
 - Latest attempted run 51757989429 was cancelled before TTS because the branch continued receiving corrective commits. It is not a pass/fail result for the final code. A new run is still required; no final MP4 exists.
+
+
+**Chapter 03 final render-run hygiene — registered before implementation — 2026-12-25**
+- Before the final PR-triggered verification, make the board generator remove only stale generated `BRD-*.html` files from its own renderer/boards output folder before recreating the exact 65-board set. This prevents stale generated compositions from contaminating HyperFrames project discovery if a workspace is reused.
+- Then allow one final PR-triggered workflow run to exercise the latest builder and workflow together. Do not commit further changes while that run is active; inspect the exact lint, render and QC outcomes before any further action.
