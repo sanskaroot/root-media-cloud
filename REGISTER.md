@@ -655,3 +655,9 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 **Chapter 03 final render-run hygiene — registered before implementation — 2026-12-25**
 - Before the final PR-triggered verification, make the board generator remove only stale generated `BRD-*.html` files from its own renderer/boards output folder before recreating the exact 65-board set. This prevents stale generated compositions from contaminating HyperFrames project discovery if a workspace is reused.
 - Then allow one final PR-triggered workflow run to exercise the latest builder and workflow together. Do not commit further changes while that run is active; inspect the exact lint, render and QC outcomes before any further action.
+
+
+**Chapter 03 final media QC field correction — registered before implementation — 2026-12-25**
+- Final review found the FFprobe command requested `r_frame_rate` but the QC assertion read `avg_frame_rate`, a field not included in the JSON output. Add `avg_frame_rate` to the requested stream fields and correct the 48 kHz label.
+- Strengthen final QC to compare the produced MP4 duration against the measured complete narration duration (within a small frame/encoder tolerance), so `-shortest` cannot silently truncate narration while metadata checks still pass.
+- Apply this before accepting any final run; no MP4 is claimed until this QC passes.
