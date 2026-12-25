@@ -636,3 +636,9 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - Updated film workflow with a preflight gate checking 65 child files, composition mounts, unique IDs, deterministic animation APIs, timing alignment and non-empty narration audio; split HyperFrames lint and render into separate steps so rendering cannot start unless lint passes.
 - **Runtime verification pending:** latest PR-triggered Actions run must pass preflight + pinned HyperFrames lint, render, FFmpeg mux, FFprobe and full decode before the MP4 artifact is considered complete. No final MP4 is claimed yet.
 - No paid APIs, new credentials, public publishing, or 1080p. Output remains 1280x720 / 30fps.
+
+
+**Chapter 03 HyperFrames sub-composition contract refinement — registered before correction — 2026-12-25**
+- Current remediation refactor must conform to the pinned HyperFrames sub-composition contract: every host mount needs a matching `data-composition-id`, source path, timing, track and canvas dimensions; every child source should use a `<template>` containing its single root and scoped style; static child roots must explicitly opt out of a child timeline or register one.
+- Before final verification, update all 65 host mounts and child templates to this contract, then strengthen preflight to verify host/child ID parity, track/dimensions and template structure. Keep the root GSAP timeline as the conductor and Three.js frame rendering tied to that timeline.
+- This refinement is based on the official HyperFrames composition and lint references; do not render until the contract preflight and lint gate both pass.
