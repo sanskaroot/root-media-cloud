@@ -129,3 +129,9 @@ Status: SOURCE REGISTERED + STORYBOARD DRAFTED — narration/render implementati
 ## Final renderer run hygiene — registered before implementation — 2026-12-25
 - Generator will clear only stale generated `renderer/boards/BRD-*.html` files before writing the current 65 child compositions. This avoids accidental stale composition discovery on reused workspaces; vendor bundle and unrelated assets are preserved.
 - After this small hygiene change, let one final PR-triggered run validate the latest builder and workflow together. Do not push more commits while it is running.
+
+
+## Final media QC correction — registered before implementation — 2026-12-25
+- QC currently reads `avg_frame_rate` while FFprobe requests only `r_frame_rate`; this mismatch would cause a false QC failure. Request both fields and assert the available average frame rate.
+- Correct the audio sample-rate label to 48 kHz and assert the final MP4 duration is within 0.5 seconds of the measured full narration duration, preventing silent voice truncation by `-shortest`.
+- Record this as a pre-acceptance correction; no final MP4 is accepted without these checks.
