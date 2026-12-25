@@ -610,3 +610,10 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - Output target remains one 1280x720, 30fps H.264/yuv420p MP4 with AAC 192 kbps. Workflow is cloud-first; no laptop rendering, paid service, credentials or public publishing.
 - Runtime follows measured narration duration. No target runtime cap.
 - Verification pending: actual Actions execution must validate TTS service availability, HyperFrames composition compatibility, and final media QC. Do not claim video complete until artifact is produced and checked.
+
+
+**Renderer implementation correction and execution — 2026-12-25**
+- Corrected markdown whitespace parsing in build_composition.py before the latest film workflow checkout.
+- Latest full film workflow run: 51757120559. Checkout succeeded; FFmpeg/TTS dependency installation is in progress. Remaining stages are narration synthesis, composition build, HyperFrames render, FFmpeg mux and final QC.
+- Earlier superseded run 51756989704 was cancelled by the newer commit/concurrency policy before audio generation; it produced no MP4.
+- Keep status PARTIAL until the latest run produces and passes QC on a complete MP4 artifact.
