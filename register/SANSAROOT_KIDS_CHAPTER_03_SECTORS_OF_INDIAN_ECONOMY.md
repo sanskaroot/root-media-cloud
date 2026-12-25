@@ -90,3 +90,13 @@ Status: SOURCE REGISTERED + STORYBOARD DRAFTED — narration/render implementati
 - Latest workflow run 51757120559 is executing: dependency installation started; narration, render and QC pending.
 - Superseded run 51756989704 was cancelled before TTS generation and produced no output artifact.
 - Status remains PARTIAL until one continuous MP4 passes FFprobe and full decode.
+
+
+## HyperFrames failure diagnosis and corrective batch — registered before implementation — 2026-12-25
+- Failed workflow run: 51757206578; job: 160003697381.
+- Successful stages: dependency installation, 230-record narration inventory check, complete English narration generation, 65-board composition build.
+- Blocking stage: HyperFrames lint. Exact errors: (1) `Math.random()` makes Three.js particle placement nondeterministic; (2) `requestAnimationFrame` uses wall-clock timing and cannot synchronize with HyperFrames frame capture/GSAP timeline. FFmpeg mux, FFprobe/full decode and artifact upload were skipped.
+- Additional lint diagnostics: 131 warnings, including nested board markup warnings; review these and remove avoidable warnings where the composition contract permits.
+- Registered remediation: deterministic seeded particle coordinates; remove requestAnimationFrame; drive Three.js scene rendering from GSAP timeline updates; add static guards and run the exact pinned HyperFrames lint before any full render.
+- No new full render until lint passes. Keep 230 source records/163 table cells and narration intact. No public upload, paid service, secrets or 1080p.
+- Status: PARTIAL. No final MP4 produced or verified.
