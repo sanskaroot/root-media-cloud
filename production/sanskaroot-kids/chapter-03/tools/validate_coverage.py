@@ -8,7 +8,7 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 CHAPTER = ROOT / "production" / "sanskaroot-kids" / "chapter-03"
 SOURCE = CHAPTER / "source.md"
 MANIFEST = CHAPTER / "coverage-manifest.json"
