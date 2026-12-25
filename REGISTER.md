@@ -667,3 +667,10 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - The final FFprobe field mismatch is corrected in the workflow, including a check that final MP4 duration preserves the complete measured narration (±0.5s).
 - A small renderer diagnostic will be added under the registered hygiene batch to make the child-composition contract evidence explicit in the build log. This production-path update will trigger one integrated PR run using the latest workflow and QC logic.
 - Avoid any further commits while that run is active. Report only the actual gate outcomes.
+
+
+**Chapter 03 final QC implementation and integrated verification run — 2026-12-25**
+- Corrected FFprobe selection to request both `r_frame_rate` and `avg_frame_rate`; final 30fps assertion now reads a field actually emitted in the JSON.
+- Corrected audio sample-rate label to 48 kHz and added a final duration assertion against the measured full narration manifest (±0.5 seconds), protecting against narration truncation from `-shortest`.
+- Added explicit renderer build-log evidence for the 65-board host/child composition contract.
+- Latest integrated PR workflow run: 51758385638. It is pending/queued at the time of registration. Do not claim final MP4 until this run passes HyperFrames lint, render, FFmpeg mux, FFprobe, full decode and artifact upload.
