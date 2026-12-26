@@ -38,3 +38,13 @@ For full 12–16 minute videos built in blocks (`Block01 0–3m`, `Block02 3–6
 3. **Gate 3 — First 30–60s Hook:** Pause for user approval before building the rest of the film.
 4. **Gate 4 — Modular Blocks (`Block01..Block04`):** Lint (`0 errors, 0 warnings`), inspect PNG contact sheets, verify no >5s static frames and clean Hindi *matras*.
 5. **Gate 5 — Final Mix & Release:** Concat + Whisper/WordBoundary sync + SFX + `sidechaincompress` music ducking + `ffprobe` QC + automatic `gh release upload`.
+
+---
+
+## 4. Golden Hard Rules — Storage & Media Lifecycle
+1. **Git Repo = Code Only:** Never commit `.mp4`, `.mov`, raw audio, or `renders/` into Git (`100 MB` file cap / `2 GB` push cap). Always list them in `.gitignore`.
+2. **GitHub Releases = Final `.mp4` Hosting:** Upload finals inside GitHub Actions using `gh release upload` (`permissions: contents: write`). No total storage/bandwidth limit; max `2 GB` per file; gives a direct `.mp4` URL.
+3. **Actions Artifacts = Temporary (`retention-days: 3` or `7`):** Free accounts share a `500 MB` Actions + Packages pool — clean up old artifacts after release verification.
+4. **Raw Footage & Backups → External Cloud:** Use Google Drive / Cloudflare R2 / YouTube Unlisted (avoid Git LFS for heavy video — only 1 GB free).
+5. **Cleanup Discipline:** Never delete text, source code, or Git history; always audit exact IDs/bytes before deleting Releases or Artifacts.
+
