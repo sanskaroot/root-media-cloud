@@ -1,0 +1,385 @@
+{
+  "title": "Topic 3: Sectors of the Indian Economy",
+  "voice": "en-IN-NeerjaNeural",
+  "scenes": [
+    {
+      "id": "scene-01",
+      "badge": "INTRO • 5 SECTORS",
+      "eyebrow": "Topic 3 • Indian Economy",
+      "title": "Sectors of the <span class='hl-emerald'>Indian Economy</span>",
+      "layout": "cards-5",
+      "items": [
+        { "accent": "emerald", "tag": "01", "title": "Primary", "body": "Natural resources &amp; food" },
+        { "accent": "amber", "tag": "02", "title": "Secondary", "body": "Manufacturing &amp; infrastructure" },
+        { "accent": "sky", "tag": "03", "title": "Tertiary", "body": "Services &amp; support" },
+        { "accent": "indigo", "tag": "04", "title": "Quaternary", "body": "Knowledge, R&amp;D &amp; tech" },
+        { "accent": "rose", "tag": "05", "title": "Quinary", "body": "High-level decisions" }
+      ],
+      "cues": [
+        "Namaste students! Welcome to Topic 3: Sectors of the Indian Economy.",
+        "The economic sectors can be categorized into five main groups: Primary, Secondary, Tertiary, Quaternary, and Quinary.",
+        "Each sector plays a unique role in the economy, contributing to development, employment, and overall national growth."
+      ]
+    },
+    {
+      "id": "scene-02",
+      "badge": "PRIMARY SECTOR",
+      "eyebrow": "Sector 01 • Natural Resource Base",
+      "title": "<span class='hl-emerald'>Primary</span> Sector: Role &amp; Importance",
+      "layout": "grid-2",
+      "items": [
+        { "accent": "emerald", "tag": "ROLE 1", "title": "Natural Resource Extraction", "body": "Includes agriculture, fishing, forestry, and mining." },
+        { "accent": "teal", "tag": "ROLE 2", "title": "Food Production", "body": "Supplies essential food products for the nation." },
+        { "accent": "amber", "tag": "IMPORTANCE 1", "title": "Foundation of Economy", "body": "Forms the base for all other products and industries." },
+        { "accent": "sky", "tag": "IMPORTANCE 2", "title": "Major Employment", "body": "Major source of employment, especially in developing countries like India." }
+      ],
+      "cues": [
+        "Let us begin with the Primary Sector.",
+        "Its role starts with natural resource extraction, which includes agriculture, fishing, forestry, and mining.",
+        "It is also responsible for food production, supplying essential food products to everyone.",
+        "Why is it so important? First, it is the foundation of the economy—the base for all other products and industries.",
+        "Second, it is a major source of employment in many countries, especially developing nations."
+      ]
+    },
+    {
+      "id": "scene-03",
+      "badge": "SECONDARY SECTOR",
+      "eyebrow": "Sector 02 • Industry &amp; Construction",
+      "title": "<span class='hl-amber'>Secondary</span> Sector: Role &amp; Importance",
+      "layout": "grid-2",
+      "items": [
+        { "accent": "amber", "tag": "ROLE 1", "title": "Manufacturing &amp; Processing", "body": "Transforms raw materials into finished goods." },
+        { "accent": "sky", "tag": "ROLE 2", "title": "Infrastructure Building", "body": "Construction of roads, buildings, bridges, and more." },
+        { "accent": "emerald", "tag": "IMPORTANCE 1", "title": "Value Addition", "body": "Adds economic value to raw materials by transforming them." },
+        { "accent": "indigo", "tag": "IMPORTANCE 2", "title": "Industrial Growth", "body": "Fuels industrialization and modernization of the nation." }
+      ],
+      "cues": [
+        "Next is the Secondary Sector, which builds on primary inputs.",
+        "Its first role is manufacturing and processing—transforming raw materials into finished goods.",
+        "Its second role is infrastructure building, including the construction of roads, buildings, and bridges.",
+        "Its importance lies in value addition: transforming raw materials makes them much more valuable.",
+        "And it drives industrial growth, fueling industrialization and modernization."
+      ]
+    },
+    {
+      "id": "scene-04",
+      "badge": "TERTIARY SECTOR",
+      "eyebrow": "Sector 03 • Service Engine",
+      "title": "<span class='hl-sky'>Tertiary</span> Sector: Role &amp; Importance",
+      "layout": "grid-2",
+      "items": [
+        { "accent": "sky", "tag": "ROLE 1", "title": "Services Provision", "body": "Includes banking, retail, education, healthcare, and more." },
+        { "accent": "teal", "tag": "ROLE 2", "title": "Support to Other Sectors", "body": "Supports primary and secondary sectors via transport and finance." },
+        { "accent": "emerald", "tag": "IMPORTANCE 1", "title": "Economic Development", "body": "Often the largest sector in developed economies." },
+        { "accent": "amber", "tag": "IMPORTANCE 2", "title": "Quality of Life", "body": "Enhances living standards by providing essential services." }
+      ],
+      "cues": [
+        "Now let us explore the Tertiary Sector, also known as the service sector.",
+        "Its role is services provision, including banking, retail, education, and healthcare.",
+        "It also provides vital support to primary and secondary sectors through services like transportation and finance.",
+        "In terms of importance, it drives economic development and is often the largest sector in developed economies.",
+        "It also improves quality of life and enhances living standards through essential services."
+      ]
+    },
+    {
+      "id": "scene-05",
+      "badge": "QUATERNARY SECTOR",
+      "eyebrow": "Sector 04 • Knowledge &amp; Innovation",
+      "title": "<span class='hl-indigo'>Quaternary</span> Sector: Role &amp; Importance",
+      "layout": "grid-2",
+      "items": [
+        { "accent": "indigo", "tag": "ROLE 1", "title": "Info &amp; Knowledge Services", "body": "Includes research, consultancy, and information services." },
+        { "accent": "sky", "tag": "ROLE 2", "title": "Technological Advancement", "body": "Focuses on innovation and technological development." },
+        { "accent": "emerald", "tag": "IMPORTANCE 1", "title": "Knowledge Economy", "body": "Drives the modern knowledge-based global economy." },
+        { "accent": "amber", "tag": "IMPORTANCE 2", "title": "Global Competitiveness", "body": "Builds a strong competitive edge in the global market." }
+      ],
+      "cues": [
+        "Moving up the value chain, we have the Quaternary Sector.",
+        "Its role focuses on information and knowledge services, such as research and consultancy.",
+        "It drives technological advancement with a strong focus on innovation and development.",
+        "This sector is crucial because it powers the modern knowledge-based economy.",
+        "And it builds global competitiveness, helping a nation stand out in the world market."
+      ]
+    },
+    {
+      "id": "scene-06",
+      "badge": "QUINARY SECTOR",
+      "eyebrow": "Sector 05 • Leadership &amp; Human Well-Being",
+      "title": "<span class='hl-rose'>Quinary</span> Sector: Role &amp; Importance",
+      "layout": "grid-2",
+      "items": [
+        { "accent": "rose", "tag": "ROLE 1", "title": "High-Level Decision Making", "body": "Top executives, legislators, and non-profit organizers." },
+        { "accent": "indigo", "tag": "ROLE 2", "title": "Human Services", "body": "Human health, education, culture, and scientific research." },
+        { "accent": "amber", "tag": "IMPORTANCE 1", "title": "Strategic Management", "body": "Governs and guides all other sectors of the economy." },
+        { "accent": "emerald", "tag": "IMPORTANCE 2", "title": "Human Development", "body": "Focuses on services that improve overall human well-being." }
+      ],
+      "cues": [
+        "At the top sits the Quinary Sector.",
+        "Its role involves high-level decision making by top executives, legislators, and non-profit organizers.",
+        "It also covers specialized human services including health, education, culture, and scientific research.",
+        "Its importance lies in strategic management—governing and guiding every other economic sector.",
+        "Most importantly, it champions human development and overall well-being."
+      ]
+    },
+    {
+      "id": "scene-07",
+      "badge": "REVOLUTIONS • 1/3",
+      "eyebrow": "Primary Sector Revolutions in India",
+      "title": "<span class='hl-emerald'>Green, White, Blue</span> &amp; <span class='hl-amber'>Yellow</span>",
+      "layout": "grid-2",
+      "items": [
+        { "accent": "emerald", "tag": "1966–1978", "title": "Green Revolution (Agriculture)", "meta": "Father: M.S. Swaminathan", "body": "Increase food grains using HYV seeds and modern farming." },
+        { "accent": "sky", "tag": "1970–1996", "title": "White Revolution (Dairy / Milk)", "meta": "Operation Flood • Verghese Kurien", "body": "Boost milk production via cooperative marketing and breeding." },
+        { "accent": "teal", "tag": "1973–2002", "title": "Blue Revolution (Fisheries)", "meta": "Father: Dr. Arun Krishnan", "body": "Enhance fish output with new species and aquaculture tech." },
+        { "accent": "amber", "tag": "1986–1990", "title": "Yellow Revolution (Oilseeds)", "meta": "Father: Sam Pitroda", "body": "Increase edible oils via improved seed varieties and farming." }
+      ],
+      "cues": [
+        "India's primary sector has witnessed several revolutionary movements to boost production, technology, and efficiency.",
+        "First is the Green Revolution, from 1966 to 1978, led by M. S. Swaminathan. It focused on agriculture to increase food grain production using high-yielding variety seeds and modern farming techniques.",
+        "Second is the White Revolution, or Operation Flood, from 1970 to 1996, led by Verghese Kurien. It boosted dairy and milk production through cooperative milk marketing and better breeding.",
+        "Third is the Blue Revolution, from 1973 to 2002, led by Dr. Arun Krishnan. It enhanced fisheries using new species and aquaculture technologies.",
+        "Fourth is the Yellow Revolution, from 1986 to 1990, led by Sam Pitroda. It aimed to increase oilseeds and edible oil production with improved seed varieties."
+      ]
+    },
+    {
+      "id": "scene-08",
+      "badge": "REVOLUTIONS • 2/3",
+      "eyebrow": "Primary Sector Revolutions in India",
+      "title": "<span class='hl-amber'>Golden, Red, Grey</span> &amp; <span class='hl-rose'>Pink</span>",
+      "layout": "grid-2",
+      "items": [
+        { "accent": "amber", "tag": "1991–2003", "title": "Golden &amp; Golden Fibre", "meta": "Father: Nirpakh Tutej", "body": "Fruits, honey, horticulture, flowers, and Jute production." },
+        { "accent": "rose", "tag": "1980s", "title": "Red Revolution (Meat &amp; Tomatoes)", "meta": "Father: Vishal Tewari", "body": "Improved breeding, veterinary services, and output." },
+        { "accent": "teal", "tag": "1960–1970", "title": "Grey Revolution (Fertilizers)", "meta": "Industrial Support", "body": "Expansion of fertilizer manufacturing plants." },
+        { "accent": "indigo", "tag": "1970s", "title": "Pink Revolution (Prawns &amp; Onions)", "meta": "Also Pharma • Durgesh Patel", "body": "Modern fishing techniques, cold storage, and exports." }
+      ],
+      "cues": [
+        "Continuing with the revolutions in India:",
+        "The Golden Revolution, from 1991 to 2003 under Nirpakh Tutej, focused on horticulture, fruits, honey, vegetables, and flowers using hybrid seeds and post-harvest technology. The Golden Fibre Revolution focused on jute during the same period.",
+        "The Red Revolution of the 1980s, linked to Vishal Tewari, focused on meat and tomatoes through improved breeding and veterinary services.",
+        "The Grey Revolution, from 1960 to 1970, focused on increasing fertilizer production by expanding fertilizer manufacturing plants.",
+        "The Pink Revolution of the 1970s, led by Durgesh Patel, boosted prawns, onions, and pharmaceuticals using modern fishing techniques and cold storage."
+      ]
+    },
+    {
+      "id": "scene-09",
+      "badge": "REVOLUTIONS • 3/3",
+      "eyebrow": "Remaining &amp; Modern Revolutions",
+      "title": "<span class='hl-teal'>Brown, Silver, Black</span> &amp; <span class='hl-emerald'>Modern</span>",
+      "layout": "grid-3",
+      "items": [
+        { "accent": "amber", "tag": "1970s", "title": "Brown Revolution", "meta": "Hirial Chaudri", "body": "Leather, cocoa &amp; non-conventional energy via modern tanning." },
+        { "accent": "sky", "tag": "1969–78 / 2000s", "title": "Silver &amp; Silver Fiber", "meta": "Indira Gandhi (Eggs)", "body": "Eggs, poultry (breeding &amp; feed) and Cotton." },
+        { "accent": "indigo", "tag": "Petroleum", "title": "Black Revolution", "meta": "Energy Sector", "body": "Petroleum products via exploration &amp; drilling tech." },
+        { "accent": "emerald", "tag": "2014–2022", "title": "Evergreen Revolution", "meta": "M.S. Swaminathan", "body": "Overall sustainable agricultural production." },
+        { "accent": "teal", "tag": "1965–2005", "title": "Round Revolution", "meta": "Horticulture", "body": "Focused on boosting potato production." },
+        { "accent": "rose", "tag": "Up to 2020", "title": "Protein Revolution", "meta": "Narendra Modi", "body": "Higher overall agricultural production &amp; nutrition." }
+      ],
+      "cues": [
+        "Here are the remaining revolutions from the summary table:",
+        "Brown Revolution of the 1970s, associated with Hirial Chaudri, focused on leather, cocoa, and non-conventional energy using modern tanning and quality control.",
+        "Silver Revolution, 1969 to 1978, led by Mrs. Indira Gandhi, boosted egg and poultry production. Silver Fiber Revolution in the 2000s focused on cotton.",
+        "Black Revolution focused on petroleum products through exploration and drilling technology.",
+        "Evergreen Revolution, 2014 to 2022 under M. S. Swaminathan, aimed at overall agricultural production.",
+        "Round Revolution, 1965 to 2005, boosted potatoes. And the Protein Revolution, up to 2020 associated with Narendra Modi, focused on higher agricultural production."
+      ]
+    },
+    {
+      "id": "scene-10",
+      "badge": "GDP CONTRIBUTION",
+      "eyebrow": "Structural Transformation • 1950–51 to 2021–22",
+      "title": "GDP Share by <span class='hl-sky'>Economic Sectors (%)</span>",
+      "layout": "gdp-chart",
+      "chart": [
+        ["50-51", 51.8, 14.2, 33.3],
+        ["60-61", 42.6, 19.3, 36.3],
+        ["70-71", 42.0, 20.5, 37.2],
+        ["80-81", 35.4, 24.3, 39.9],
+        ["90-91", 29.0, 26.5, 44.2],
+        ["00-01", 23.0, 26.0, 51.0],
+        ["10-11", 18.2, 27.2, 54.6],
+        ["19-20", 18.3, 26.9, 54.8],
+        ["20-21", 20.0, 26.9, 53.1],
+        ["21-22", 18.6, 28.6, 52.8]
+      ],
+      "insights": [
+        "Agriculture declined from 51.8% to 18.6% of GDP, yet still employs a huge workforce.",
+        "Industry grew steadily from 14.2% in 1950–51 to 28.6% in 2021–22.",
+        "Services surged from 33.3% to 52.8% (peaking at 54.8% in 2019–20)."
+      ],
+      "cues": [
+        "Now let us examine the GDP contribution of different sectors in India from 1950-51 to 2021-22.",
+        "In 1950-51, agriculture contributed 51.8 percent, industry 14.2 percent, and services 33.3 percent.",
+        "By 1980-81, agriculture dropped to 35.4 percent while industry rose to 24.3 and services to 39.9 percent.",
+        "By 2000-01, services crossed halfway at 51 percent, and by 2019-20 peaked at 54.8 percent.",
+        "In 2021-22, agriculture stood at 18.6 percent, industry at 28.6 percent, and services at 52.8 percent.",
+        "Remember: this decline in agriculture's GDP share does not diminish its importance, as it still employs a major portion of India's workforce. Meanwhile, the booming services sector mirrors global trends."
+      ]
+    },
+    {
+      "id": "scene-11",
+      "badge": "SECONDARY JOBS",
+      "eyebrow": "Employment Growth Rate Trends",
+      "title": "Employment in <span class='hl-amber'>Secondary Sector</span>",
+      "layout": "grid-2",
+      "items": [
+        { "accent": "teal", "tag": "1960s–1970s", "title": "Slow Growth", "body": "Indian economy was largely agrarian, keeping industrial jobs limited." },
+        { "accent": "emerald", "tag": "1980s–1990s", "title": "Liberalization Boost", "body": "Early 1990s policy opening led to a moderate increase in employment." },
+        { "accent": "amber", "tag": "2000s–2010s", "title": "Inconsistent Growth", "body": "Regulations, infrastructure gaps, and labor laws impacted growth." },
+        { "accent": "rose", "tag": "2020s", "title": "COVID-19 Impact", "body": "Pandemic caused disruptions and shifted employment patterns." }
+      ],
+      "cues": [
+        "Let us look at employment growth rate trends in the secondary sector, including manufacturing and construction.",
+        "During the 1960s and 70s, employment grew slowly because the Indian economy was largely agrarian.",
+        "In the 1980s and 90s, liberalization policies opened up the economy, bringing a moderate increase in job opportunities.",
+        "In the 2000s and 2010s, growth remained inconsistent due to regulations, infrastructure challenges, and labor laws.",
+        "And in the 2020s, the COVID-19 pandemic disrupted operations and changed employment patterns."
+      ]
+    },
+    {
+      "id": "scene-12",
+      "badge": "SUNRISE SECTORS • 1/2",
+      "eyebrow": "High-Growth Future Industries",
+      "title": "<span class='hl-amber'>Sunrise Sectors</span> of India (1–5)",
+      "layout": "grid-5-list",
+      "items": [
+        { "accent": "sky", "tag": "01", "title": "IT &amp; ITES", "body": "Software, outsourcing, data analytics • Major GDP contributor &amp; leading exporter." },
+        { "accent": "emerald", "tag": "02", "title": "Renewable Energy", "body": "Solar, wind &amp; clean sources • Backed by sustainable energy targets." },
+        { "accent": "indigo", "tag": "03", "title": "Biotech &amp; Pharmaceuticals", "body": "R&amp;D, vaccines &amp; generic medicines • Rising domestic and global demand." },
+        { "accent": "rose", "tag": "04", "title": "E-Commerce &amp; Online Retail", "body": "Shopping platforms &amp; digital payments • Driven by surging internet penetration." },
+        { "accent": "amber", "tag": "05", "title": "FinTech (Financial Tech)", "body": "Digital banking, online lending &amp; blockchain • Powering financial inclusion." }
+      ],
+      "cues": [
+        "A Sunrise Sector is a new, fast-growing industry expected to develop rapidly in the future.",
+        "First is IT and IT-Enabled Services, focusing on software, outsourcing, and data analytics—a leading exporter and GDP contributor.",
+        "Second is Renewable Energy, like solar and wind, backed by strong sustainability targets.",
+        "Third is Biotechnology and Pharmaceuticals, covering R&amp;D, vaccines, and generic medicines.",
+        "Fourth is E-Commerce and Online Retail, driven by digital payments and internet adoption.",
+        "Fifth is Financial Technology or FinTech, advancing digital banking, online lending, and blockchain for financial inclusion."
+      ]
+    },
+    {
+      "id": "scene-13",
+      "badge": "SUNRISE SECTORS • 2/2",
+      "eyebrow": "High-Growth Future Industries",
+      "title": "<span class='hl-sky'>Sunrise Sectors</span> of India (6–10)",
+      "layout": "grid-5-list",
+      "items": [
+        { "accent": "emerald", "tag": "06", "title": "Electric Vehicles (EVs)", "body": "EV manufacturing &amp; charging infra • Push for cleaner transport &amp; govt incentives." },
+        { "accent": "sky", "tag": "07", "title": "Telecom &amp; 5G Technology", "body": "5G network infrastructure • Rising demand for high-speed digital connectivity." },
+        { "accent": "amber", "tag": "08", "title": "Food Processing &amp; Agri-Business", "body": "Processing, packaging &amp; exports • Adds value to India's strong farm base." },
+        { "accent": "rose", "tag": "09", "title": "Tourism &amp; Hospitality", "body": "Medical &amp; adventure tourism • Leverages rich heritage and natural beauty." },
+        { "accent": "indigo", "tag": "10", "title": "Space &amp; Aerospace Industry", "body": "Satellites, launches &amp; exploration • Growing global commercial collaborations." }
+      ],
+      "cues": [
+        "Continuing with the remaining five Sunrise Sectors in India:",
+        "Sixth is Electric Vehicles, driving cleaner transportation supported by government incentives.",
+        "Seventh is Telecommunications and 5G Technology, building high-speed internet infrastructure.",
+        "Eighth is Food Processing and Agri-Business, adding value through packaging and exporting farm products.",
+        "Ninth is Tourism and Hospitality, including medical and adventure tourism powered by diverse heritage.",
+        "Tenth is the Space and Aerospace Industry, focusing on satellites, launches, and global commercial collaborations."
+      ]
+    },
+    {
+      "id": "scene-14",
+      "badge": "COMPARISON • 1/2",
+      "eyebrow": "Organised vs Unorganised Sectors",
+      "title": "<span class='hl-emerald'>Organised</span> vs <span class='hl-rose'>Unorganised</span> (1–8)",
+      "layout": "compare-table",
+      "rows": [
+        ["Meaning", "Fixed, regular employment &amp; assured work", "Small, scattered, unregistered units"],
+        ["Regulation", "Strict compliance", "Limited / None"],
+        ["Terms &amp; Size", "Formal terms • Larger size", "Informal terms • Smaller size"],
+        ["Taxation", "Regular taxation", "Irregular / None"],
+        ["Record Keeping", "Proper records maintained", "Often none"],
+        ["Governed By", "Factories, Bonus, PF &amp; Min. Wages Acts", "Not governed by any act"],
+        ["Govt Rules", "Strictly followed", "Not strictly followed"]
+      ],
+      "cues": [
+        "Now let us compare the Organised and Unorganised sectors across every aspect.",
+        "In meaning, the organised sector has fixed, regular, and assured work, while the unorganised sector consists of small, scattered, unregistered units.",
+        "The organised sector has strict compliance, formal terms, larger size, regular taxation, and proper records.",
+        "By contrast, the unorganised sector has limited regulation, informal terms, smaller units, irregular or no taxes, and often no records.",
+        "The organised sector is governed by acts such as the Factories Act, Bonus Act, PF Act, and Minimum Wages Act, strictly following government rules."
+      ]
+    },
+    {
+      "id": "scene-15",
+      "badge": "COMPARISON • 2/2",
+      "eyebrow": "Organised vs Unorganised Sectors",
+      "title": "<span class='hl-emerald'>Organised</span> vs <span class='hl-rose'>Unorganised</span> (Pay &amp; Examples)",
+      "layout": "compare-table",
+      "rows": [
+        ["Remuneration", "Regular monthly salary", "Daily wages"],
+        ["Job Security", "Yes, secure employment", "No, can be asked to leave anytime"],
+        ["Working Hours", "Fixed working hours", "Not fixed"],
+        ["Wage Level", "As prescribed by government", "Less than government prescribed rate"],
+        ["PF Contribution", "Yes, employer contributes", "No contribution"],
+        ["Increments", "Once in a while", "Rarely"],
+        ["Benefits", "Medical, pension, leave travel comp.", "Not provided"],
+        ["Examples", "Govt employees, registered workers", "Shop keeping, farming, domestic work"]
+      ],
+      "cues": [
+        "Looking at worker pay and security:",
+        "Organised workers earn a regular monthly salary as prescribed by the government, enjoy job security, and have fixed working hours.",
+        "They also receive employer Provident Fund contributions, occasional increments, and benefits like medical facilities, pension, and leave travel compensation.",
+        "Unorganised workers receive daily wages often below prescribed minimums, lack job security, have unfixed hours, rarely get increments, and receive no PF or add-on benefits.",
+        "Examples of organised workers include government employees and registered industrial workers, while shopkeeping, farming, and domestic work fall under the unorganised sector."
+      ]
+    },
+    {
+      "id": "scene-16",
+      "badge": "PRACTICE • Q1–Q3",
+      "eyebrow": "Exam Questions &amp; Solutions",
+      "title": "Concept Check <span class='hl-sky'>Questions 1 to 3</span>",
+      "layout": "quiz-3",
+      "items": [
+        { "accent": "sky", "tag": "Q1 • KEY: (a) / ALL FACTORS", "title": "Why hasn't secondary sector employment grown sharply?", "body": "Tech reduces manual labor, workforce shifts to tertiary sector, and stringent labor laws discourage hiring. Note: Answer Key lists (a)." },
+        { "accent": "emerald", "tag": "Q2 • ANS: (a) GREEN, FOOD GRAINS, 1960s", "title": "The ____ Revolution focused on ____ and launched in ____.", "body": "Green Revolution (1960s) boosted wheat &amp; rice using HYV seeds, making India food-surplus." },
+        { "accent": "amber", "tag": "Q3 • ANS: (b) WHITE, MILK &amp; DAIRY", "title": "The ____ Revolution is linked to increased ____.", "body": "White Revolution (Operation Flood, 1970) led by Dr. Verghese Kurien made India a top milk producer." }
+      ],
+      "cues": [
+        "Let us practice six exam questions with clear solutions.",
+        "Question 1: Why has employment in the secondary sector remained slow despite economic growth? Technology reduces manual labor, workers shift toward the tertiary sector, and stringent labor laws discourage hiring. Note that the provided answer key highlights option a.",
+        "Question 2: The Green Revolution focused on increasing food grains and was launched in India in the 1960s. So the answer is option a.",
+        "Question 3: The White Revolution in India, also called Operation Flood, is primarily associated with milk and dairy products. Option b is correct."
+      ]
+    },
+    {
+      "id": "scene-17",
+      "badge": "PRACTICE • Q4–Q6",
+      "eyebrow": "Exam Questions &amp; Solutions",
+      "title": "Concept Check <span class='hl-indigo'>Questions 4 to 6</span>",
+      "layout": "quiz-3",
+      "items": [
+        { "accent": "indigo", "tag": "Q4 • ANS: (d) II → III → I → IV", "title": "Chronological Order of Revolutions", "body": "Green (late 1960s) → White (1970s) → Blue (1985–90) → Yellow (1986–87)." },
+        { "accent": "amber", "tag": "Q5 • ANS: (b) PROMISING, RAPID, IT", "title": "Sunrise Sector Fill in the Blanks", "body": "Signifies a promising future, shows rapid growth in revenue &amp; jobs; example: the IT industry." },
+        { "accent": "emerald", "tag": "Q6 • ANS: (b) IT &amp; ITES", "title": "Which sector drives exports &amp; youth employment?", "body": "Information Technology (IT) and IT-enabled Services (ITES) are India's flagship Sunrise Sector." }
+      ],
+      "cues": [
+        "Question 4: Arrange the revolutions in chronological order. First came Green, then White, then Blue, and finally Yellow. That gives II, III, I, IV—option d.",
+        "Question 5: The sunrise sector signifies industries with a promising future, showing rapid growth in revenue and jobs, such as the IT industry. Option b is correct.",
+        "Question 6: Which sector has been recognized as a Sunrise Sector driving exports and employment? Information Technology and IT-enabled Services—option b."
+      ]
+    },
+    {
+      "id": "scene-18",
+      "badge": "CHAPTER COMPLETE",
+      "eyebrow": "Summary &amp; Key Takeaway",
+      "title": "<span class='hl-emerald'>Chapter 3</span> Mastered!",
+      "layout": "cards-5",
+      "items": [
+        { "accent": "emerald", "tag": "✓", "title": "5 Sectors", "body": "Primary to Quinary roles &amp; importance" },
+        { "accent": "amber", "tag": "✓", "title": "16 Revolutions", "body": "Products, years &amp; fathers" },
+        { "accent": "sky", "tag": "✓", "title": "GDP &amp; Jobs", "body": "1950–2022 structural shift" },
+        { "accent": "indigo", "tag": "✓", "title": "10 Sunrise", "body": "India's future growth engines" },
+        { "accent": "rose", "tag": "✓", "title": "Org vs Unorg", "body": "16 aspects &amp; 6 MCQs solved" }
+      ],
+      "cues": [
+        "Congratulations! You have completed Topic 3: Sectors of the Indian Economy.",
+        "Today we covered all five sectors, sixteen primary sector revolutions, India's GDP transformation from 1950 to 2022, secondary employment trends, ten sunrise sectors, the organised versus unorganised comparison, and six practice questions.",
+        "Keep revising, stay curious, and thank you for learning with Sanskaroot!"
+      ]
+    }
+  ]
+}
