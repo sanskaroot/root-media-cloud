@@ -505,5 +505,20 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
   2. Interactive UI/Window Mockups (Split-screen *Weak vs Strong Prompt*, *Before/After Artifacts*, *Connectors Permissions Check*, *Claude Code Editor*, *Voice Mode Waveform*)
   3. Motion Graphics (GSAP punch-in zoom, golden highlight boxes, dim-sibling spotlighting, live Hindi Devanagari caption strip)
   4. Environment Layer (Navy blue grid studio, blue & gold glow, deterministic Three.js orbital rings & luminous particles)
-- **Status:** IMPLEMENTED & LINT/SNAPSHOT VERIFIED (ready to merge & trigger GitHub Actions render).
+- **Status:** **RENDERED & VERIFIED** — Run `52008547466` **SUCCESS** (https://github.com/sanskaroot/root-media-cloud/actions/runs/52008547466), Artifact `17936447133` (`145,688,345 bytes` ZIP), MP4 `779.18s` (~13.0 min), `74,551,838 bytes` (~71.1 MB), `1280×720 / 30 fps` H.264 + AAC.
+
+
+## Master Explainer Engine Benchmark v4.1 — HyperFrames Blueprint (UPGRADED FINAL) — 2026-12-26
+
+- **Detailed Upgraded Benchmark:** `register/MASTER_EXPLAINER_ENGINE_V4_1_BENCHMARK.md`
+- **Engine Locked:** **HyperFrames** (Apache 2.0 free at any team size; pure 2D + CSS Perspective + seeded Canvas particles — no GPU/Blender required)
+- **Upgrades Merged Over v2/v3/v4:**
+  1. **Zero repeated flat SVG shell** — real visual change every **2–5 seconds** with unique scene compositions
+  2. **Strong 30s Hook focus** + **13 modular component blueprint** (`Background`, `Particles`, `Presenter`, `PiP`, `KineticTitle`, `CardStack`, `BigNumber`, `ProgressBar`, `ScreenDemo`, `SplitScreen`, `Diagram`, `PricingTable`, `EndScreen`)
+  3. **Live Typing, Self-Drawing Arrows/Checkmarks, Moving Cursor & Digital Timer** demonstrated in `explainer-engine-v4/sample-10s/`
+  4. **Clean Hindi Voice + `WordBoundary` JSON** (`hi-IN-SwaraNeural`, plug-and-play for own recording / Indic Parler-TTS + Whisper)
+  5. **Real Synthesized SFX** (`whoosh`, `pop`, `chime`) + FFmpeg `loudnorm=-14 LUFS` (and `sidechaincompress` ducking for BGM)
+  6. **Automatic Direct `.mp4` GitHub Release Upload** via `.github/workflows/explainer-engine-v4-sample-10s.yml` (`permissions: contents: write`)
+- **Status:** **10s SAMPLE BUILT & SNAPSHOT-VERIFIED; READY FOR PR MERGE & CI RENDER.**
+
 

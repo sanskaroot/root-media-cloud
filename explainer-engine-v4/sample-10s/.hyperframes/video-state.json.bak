@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "historyId": "bb35f4f3-a8f9-496d-9b42-2315d23d8606",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "index.html": {
+      "hash": "84c03ca56d0146e033a02832925116148bee26ce9295f4a2fe6585b7557f3e05",
+      "content": "/home/antigravity/.cache/hyperframes/history/bb35f4f3-a8f9-496d-9b42-2315d23d8606/blobs/84/84c03ca56d0146e033a02832925116148bee26ce9295f4a2fe6585b7557f3e05"
+    },
+    "package-lock.json": {
+      "hash": "0c36ddf0d43378033dfd7e960a09a4afd7035ff5ea809cc4631580080a0bd32f",
+      "content": "/home/antigravity/.cache/hyperframes/history/bb35f4f3-a8f9-496d-9b42-2315d23d8606/blobs/0c/0c36ddf0d43378033dfd7e960a09a4afd7035ff5ea809cc4631580080a0bd32f"
+    },
+    "package.json": {
+      "hash": "3caccf4248b0dd625f866b53fcf3f20ee2dc3bed786ad7efc05c9c461f15dfd9",
+      "content": "/home/antigravity/.cache/hyperframes/history/bb35f4f3-a8f9-496d-9b42-2315d23d8606/blobs/3c/3caccf4248b0dd625f866b53fcf3f20ee2dc3bed786ad7efc05c9c461f15dfd9"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "explainer-engine-v4-sample-10s",
+  "version": "1.0.0",
+  "private": true,
+  "description": "10-second HyperFrames v4.1 Explainer Engine sample: 4 rapid beats (0-10s), exact WordBoundary/audio sync, synthesized SFX (whoosh/pop/chime), Hindi TTS, and direct GitHub Release MP4.",
+  "dependencies": {
+    "gsap": "3.14.2"
+  }
+}
