@@ -1,0 +1,76 @@
+name: Claude AI Masterclass — Zero to Pro (Hindi 30fps Documentary)
+on:
+  workflow_dispatch:
+    inputs:
+      quality:
+        description: Render quality (draft or high)
+        required: false
+        default: draft
+      voice:
+        description: Edge TTS Hindi neural voice
+        required: false
+        default: hi-IN-SwaraNeural
+permissions:
+  contents: read
+concurrency:
+  group: claude-ai-masterclass
+  cancel-in-progress: false
+jobs:
+  render-claude-masterclass:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Set up Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.19.0'
+      - name: Set up Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install FFmpeg and edge-tts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          pip install --no-cache-dir edge-tts
+      - name: Install Node dependencies
+        run: npm install --prefix videos/claude-ai-masterclass
+      - name: Generate Hindi TTS narration and audio-synced scenes
+        run: |
+          cd videos/claude-ai-masterclass
+          python3 build_claude.py --generate-tts --voice "${{ github.event.inputs.voice || 'hi-IN-SwaraNeural' }}"
+      - name: Lint, render all 16 scenes at 30fps, and normalize master
+        env:
+          HYPERFRAMES_NO_UPDATE_CHECK: '1'
+          HYPERFRAMES_SKIP_SKILLS: '1'
+          DO_NOT_TRACK: '1'
+        run: |
+          mkdir -p renders/claude-scenes
+          cd videos/claude-ai-masterclass
+          : > ../../renders/claude-concat.txt
+          for i in $(seq -w 1 16); do
+            cp "build/scene-${i}.html" index.html
+            npx --yes hyperframes@0.10.72 lint index.html
+            npx --yes hyperframes@0.10.72 render . \
+              --output "../../renders/claude-scenes/scene-${i}.mp4" \
+              --fps 30 --quality "${{ github.event.inputs.quality || 'draft' }}" --workers 1
+            echo "file 'claude-scenes/scene-${i}.mp4'" >> ../../renders/claude-concat.txt
+          done
+          rm -f index.html
+          cd ../../renders
+          ffmpeg -y -f concat -safe 0 -i claude-concat.txt \
+            -c:v copy -af "loudnorm=I=-14:TP=-1.5:LRA=11" -c:a aac -b:a 192k \
+            claude-ai-masterclass-full.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,codec_type,width,height,r_frame_rate -of json claude-ai-masterclass-full.mp4 | tee claude-ffprobe.json
+      - name: Upload Claude AI Masterclass full documentary and scenes
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: claude-ai-masterclass-hindi-30fps
+          path: |
+            renders/claude-ai-masterclass-full.mp4
+            renders/claude-scenes/
+            renders/claude-ffprobe.json
+            videos/claude-ai-masterclass/build/manifest.json
+          retention-days: 7
