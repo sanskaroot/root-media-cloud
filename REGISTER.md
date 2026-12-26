@@ -519,6 +519,28 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
   4. **Clean Hindi Voice + `WordBoundary` JSON** (`hi-IN-SwaraNeural`, plug-and-play for own recording / Indic Parler-TTS + Whisper)
   5. **Real Synthesized SFX** (`whoosh`, `pop`, `chime`) + FFmpeg `loudnorm=-14 LUFS` (and `sidechaincompress` ducking for BGM)
   6. **Automatic Direct `.mp4` GitHub Release Upload** via `.github/workflows/explainer-engine-v4-sample-10s.yml` (`permissions: contents: write`)
-- **Status:** **10s SAMPLE BUILT & SNAPSHOT-VERIFIED; READY FOR PR MERGE & CI RENDER.**
+- **Status:** **10s SAMPLE RENDERED & VERIFIED** — Run `52017610323` **SUCCESS** (https://github.com/sanskaroot/root-media-cloud/actions/runs/52017610323), Direct MP4: https://github.com/sanskaroot/root-media-cloud/releases/download/explainer-v4-sample-10s/explainer-v4-sample-10s.mp4 (`3,234,743 bytes`).
+
+
+## GOLDEN HARD RULES — Repository Storage & Media Lifecycle — 2026-12-26
+
+These rules are **mandatory** for every human and AI agent working in `sanskaroot/root-media-cloud`:
+
+1. **NEVER commit heavy media binaries (`.mp4`, `.mov`, `.wav`, raw renders) to Git.**
+   - GitHub blocks single files above **100 MB** (warns at **50 MB**), caps a single push at **2 GB**, and permanently bloats repo history.
+   - Always keep `renders/`, `audio/`, `*.mp4`, `*.mov`, and `node_modules/` in `.gitignore`.
+   - **Git Repo = ONLY** source code, scripts, `scenes.json`, small SVGs, fonts, docs, and register files.
+2. **FINAL `.mp4` Videos → GitHub Releases (Primary, Free, Unlimited).**
+   - Upload rendered finals directly from **inside GitHub Actions** (`permissions: contents: write`) using `gh release upload "<TAG>" "<FILE>.mp4" --clobber` (never via remote proxies that block `uploads.github.com`).
+   - Limits: **no total release storage or bandwidth limit** on public repos; max **2 GB per single asset**; provides a direct one-click `.mp4` URL.
+3. **Actions Artifacts = Temporary Only (`retention-days: 3` or `7`).**
+   - Shared account quota on GitHub Free is **500 MB** (Actions + Packages combined).
+   - Delete obsolete artifacts after verifying/publishing the final Release asset.
+4. **Raw Footage & Backups → External Cloud (Google Drive / Cloudflare R2 / YouTube Unlisted).**
+   - Do **not** rely on Git LFS for video production (Free tier gives only 1 GB storage & 1 GB/mo bandwidth).
+5. **Cleanup Safety Rule:**
+   - Never delete source code, text, register files, or Git history during storage cleanup.
+   - Always list exact targets, IDs, and byte sizes and get confirmation before deleting Releases/Artifacts.
+
 
 
