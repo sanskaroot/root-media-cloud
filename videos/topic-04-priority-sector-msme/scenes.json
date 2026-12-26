@@ -1,0 +1,392 @@
+{
+  "title": "Topic 4: Role of Priority Sector and MSME in the Indian Economy",
+  "voice": "hi-IN-SwaraNeural",
+  "scenes": [
+    {
+      "id": "scene-01",
+      "mode": "full",
+      "badge": "ZERO → PRO • ROADMAP",
+      "eyebrow": "Topic 4 • Master Explainer Series",
+      "title": "Priority Sector &amp; <span class='hl-emerald'>MSME</span>",
+      "layout": "cards-5",
+      "items": [
+        { "accent": "emerald", "tag": "01", "title": "PSL Basics", "body": "Role &amp; 9 sectors list" },
+        { "accent": "sky", "tag": "02", "title": "RBI Norms", "body": "40% / 75% targets tables" },
+        { "accent": "amber", "tag": "03", "title": "MSME Guide", "body": "Limits, 9 roles &amp; GVA" },
+        { "accent": "indigo", "tag": "04", "title": "Schemes", "body": "8 Govt initiatives" },
+        { "accent": "rose", "tag": "05", "title": "Quiz + Trick", "body": "6 MCQs &amp; Secret Rule" }
+      ],
+      "cues": [
+        "Namaste dosto! Aaj ek hi video mein Topic 4, Role of Priority Sector and MSME in the Indian Economy, ZERO se PRO tak poora samjhenge.",
+        "Is class mein hum paanch blocks cover karenge: Priority Sector ke roles aur list, RBI ke lending norms tables, MSME ka classification aur GVA data, sabhi 8 government initiatives, aur aakhir mein 6 exam MCQs plus ek golden Secret Line trick!"
+      ]
+    },
+    {
+      "id": "scene-02",
+      "mode": "full",
+      "badge": "CONCEPT & ROLE",
+      "eyebrow": "Priority Sector • RBI Framework",
+      "title": "Role of <span class='hl-emerald'>Priority Sector</span>",
+      "layout": "grid-2",
+      "items": [
+        { "accent": "emerald", "tag": "1. BALANCE", "title": "Economic Development", "body": "Neglected sectors ko credit dekar balanced economic growth lata hai." },
+        { "accent": "sky", "tag": "2. FAIRNESS", "title": "Social Equity", "body": "Underserved areas tak loan pahuncha kar inequality kam karta hai." },
+        { "accent": "amber", "tag": "3. JOBS", "title": "Employment Generation", "body": "Agriculture aur micro enterprises labor-intensive hain aur jobs banate hain." },
+        { "accent": "indigo", "tag": "4. INCLUSION", "title": "Inclusive Growth", "body": "Marginalized sections tak financial services aur financial inclusion pahunchata hai." }
+      ],
+      "cues": [
+        "Priority Sector woh sectors hain jinhe financial system se adequate attention nahi mil pata, lekin overall development ke liye yeh bahut zaroori hain. RBI inhe categorize karta hai taaki timely aur adequate credit mile.",
+        "Pehla role hai Economic Development: neglected sectors ko credit channel karke balanced growth laana.",
+        "Doosra role hai Social Equity: underserved areas tak credit pahuncha kar asamanata kam karna.",
+        "Teesra role hai Employment Generation: agriculture, small aur micro enterprises labor-intensive hote hain aur khoob jobs create karte hain.",
+        "Chautha role hai Inclusive Growth: marginalized sections ko credit dekar financial inclusion ensure karna."
+      ]
+    },
+    {
+      "id": "scene-03",
+      "mode": "full",
+      "badge": "PSL LIST • 1/2",
+      "eyebrow": "RBI Identified Categories",
+      "title": "List of <span class='hl-sky'>Priority Sectors</span> (1–5)",
+      "layout": "grid-5-list",
+      "items": [
+        { "accent": "emerald", "tag": "01", "title": "Agriculture", "body": "Farm credit to individual farmers, agriculture infrastructure, and ancillary activities." },
+        { "accent": "amber", "tag": "02", "title": "MSMEs", "body": "Micro, Small &amp; Medium Enterprises in manufacturing, services, and trading." },
+        { "accent": "sky", "tag": "03", "title": "Export Credit", "body": "Financing support to exporters to boost foreign trade." },
+        { "accent": "indigo", "tag": "04", "title": "Education", "body": "Loans for educational purposes including school and higher education." },
+        { "accent": "rose", "tag": "05", "title": "Housing", "body": "Loans for home purchase, construction, and home improvement." }
+      ],
+      "cues": [
+        "Ab dekhte hain India mein identify kiye gaye Priority Sectors ki poori list.",
+        "Number 1: Agriculture — individual farmers ko farm credit, agri infrastructure aur ancillary activities.",
+        "Number 2: MSMEs — manufacturing, services aur trading se jude chhote-madhyam businesses ko lending.",
+        "Number 3: Export Credit — exporters ko finance taaki foreign trade badhe.",
+        "Number 4: Education — school aur higher education ke liye loans.",
+        "Number 5: Housing — ghar kharidne, banane aur improvement ke liye loans."
+      ]
+    },
+    {
+      "id": "scene-04",
+      "mode": "full",
+      "badge": "PSL LIST • 2/2",
+      "eyebrow": "RBI Identified Categories",
+      "title": "List of <span class='hl-indigo'>Priority Sectors</span> (6–9)",
+      "layout": "grid-2",
+      "items": [
+        { "accent": "teal", "tag": "06", "title": "Social Infrastructure", "body": "Schools, healthcare facilities aur essential social infrastructure ka development." },
+        { "accent": "emerald", "tag": "07", "title": "Renewable Energy", "body": "Solar, wind aur hydroelectric power projects ke liye financing." },
+        { "accent": "rose", "tag": "08", "title": "Weaker Sections", "body": "Low-income individuals, women, Scheduled Castes (SCs) aur Scheduled Tribes (STs)." },
+        { "accent": "amber", "tag": "09", "title": "Others", "body": "RBI dwara samay-samay par specify ki gayi anya categories." }
+      ],
+      "cues": [
+        "Aage dekhte hain remaining chaar categories:",
+        "Number 6: Social Infrastructure — schools, healthcare facilities jaise essential social setup ke liye funding.",
+        "Number 7: Renewable Energy — solar, wind aur hydroelectric power projects ki financing.",
+        "Number 8: Weaker Sections — low-income individuals, women, SCs aur STs ke liye targeted lending.",
+        "Aur Number 9: Others — woh categories jo RBI samay-samay par specify karta hai."
+      ]
+    },
+    {
+      "id": "scene-05",
+      "mode": "pip",
+      "badge": "EXAM IMP • PSL NORMS",
+      "eyebrow": "RBI Lending Targets Table",
+      "title": "Priority Sector <span class='hl-emerald'>Lending Norms</span>",
+      "layout": "table-window",
+      "windowTitle": "RBI PSL Norms — ANBC or CEOBE, whichever is higher",
+      "headers": ["Category", "Domestic & Foreign (≥20 br)", "Foreign (<20 br)", "RRBs", "Small Finance Banks"],
+      "rows": [
+        ["Total PSL", "40%", "40% (≤32% Export, ≥8% Other)", "N/A", "75%"],
+        ["Agriculture", "18% (10% SMFS)", "18% (10% SMFS)", "N/A", "18% (10% SMFS)"],
+        ["Micro Enterprises", "7.5%", "Not Applicable", "N/A", "7.5%"],
+        ["Weaker Sections", "12%", "Not Applicable", "N/A", "15%"]
+      ],
+      "cues": [
+        "Yeh table exam ke liye super important hai! Dhyan se dekho: saare targets ANBC ya CEOBE, whichever is higher, par calculate hote hain.",
+        "Total Priority Sector: Domestic banks aur 20 ya zyada branch wale foreign banks ke liye 40 percent. 20 se kam branch wale foreign banks ke liye bhi 40 percent, jisme 32 percent tak export aur kam se kam 8 percent doosra priority sector. Small Finance Banks ke liye 75 percent, aur is table mein RRBs ke liye Not Applicable likha hai.",
+        "Agriculture target sabhi applicable banks ke liye 18 percent hai, jisme 10 percent Small and Marginal Farmers yaani SMFS ke liye hai.",
+        "Micro Enterprises: Domestic aur Small Finance Banks ke liye 7.5 percent.",
+        "Aur Weaker Sections: Domestic banks ke liye 12 percent, jabki Small Finance Banks ke liye 15 percent!"
+      ]
+    },
+    {
+      "id": "scene-06",
+      "mode": "pip",
+      "badge": "PHASED TARGETS",
+      "eyebrow": "SMFS &amp; Weaker Sections Progression",
+      "title": "Year-Wise <span class='hl-sky'>Targets (2020–24)</span>",
+      "layout": "table-window",
+      "windowTitle": "Phased Targets — Small & Marginal Farmers & Weaker Sections",
+      "headers": ["Financial Year", "Small & Marginal Farmers (SMFS)", "Weaker Sections Target"],
+      "rows": [
+        ["2020–21", "8%", "10%"],
+        ["2021–22", "9%", "11%"],
+        ["2022–23", "9.50%", "11.50%"],
+        ["2023–24", "10%", "12%"]
+      ],
+      "cues": [
+        "Small and Marginal Farmers aur Weaker Sections ke targets step-by-step badhaye gaye hain.",
+        "2020-21 mein SMFS 8 percent aur Weaker Sections 10 percent tha.",
+        "2021-22 mein yeh 9 percent aur 11 percent hua.",
+        "2022-23 mein 9.50 percent aur 11.50 percent.",
+        "Aur 2023-24 mein final target pahuncha: SMFS 10 percent aur Weaker Sections 12 percent!"
+      ]
+    },
+    {
+      "id": "scene-07",
+      "mode": "pip",
+      "badge": "UCB TARGETS",
+      "eyebrow": "Primary Urban Co-operative Banks",
+      "title": "UCB Targets <span class='hl-amber'>(FY 2019–20 to 2025–26)</span>",
+      "layout": "table-window",
+      "windowTitle": "Primary Urban Co-operative Banks — Phased PSL Targets",
+      "headers": ["Category", "FY 19-20", "FY 20-21", "FY 21-22", "FY 22-23", "FY 23-24", "FY 25-26"],
+      "rows": [
+        ["Total / Priority Sector", "40%", "45%", "50%", "60%", "60%", "75%"],
+        ["Agriculture", "18%", "19%", "20%", "22%", "22%", "25%"],
+        ["Micro Enterprises", "7.50%", "8%", "8.50%", "9.50%", "9.50%", "11.25%"],
+        ["Weaker Sections", "12%", "12.50%", "13%", "14%", "14%", "15%"]
+      ],
+      "cues": [
+        "Ab dekhte hain Primary Urban Co-operative Banks ke targets FY 2019-20 se FY 2025-26 tak.",
+        "Total aur Priority Sector target 40 percent se badhkar 45, 50, 60, 60 aur FY 2025-26 tak 75 percent ho jata hai.",
+        "Agriculture target 18 percent se 19, 20, 22, 22 aur 25 percent tak badhta hai.",
+        "Micro Enterprises 7.50 percent se 8, 8.50, 9.50, 9.50 aur 11.25 percent hota hai.",
+        "Aur Advances to Weaker Sections 12 percent se badhkar 12.50, 13, 14, 14 aur 15 percent tak pahunchta hai!"
+      ]
+    },
+    {
+      "id": "scene-08",
+      "mode": "pip",
+      "badge": "MSME CLASSIFICATION",
+      "eyebrow": "Backbone of Indian Economy",
+      "title": "What are <span class='hl-amber'>MSMEs?</span> Classification Table",
+      "layout": "table-window",
+      "windowTitle": "MSME Classification — Investment, Turnover & Employment",
+      "headers": ["Classification", "Micro", "Small", "Medium"],
+      "rows": [
+        ["Investment (Plant & Machinery / Equip.)", "≤ Rs 10 crore", "≤ Rs 50 crore", "≤ Rs 250 crore"],
+        ["Annual Turnover", "≤ Rs 20 crore", "≤ Rs 100 crore", "≤ Rs 500 crore"],
+        ["Employment", "Not more than 50", "Not more than 200", "Not more than 500"]
+      ],
+      "cues": [
+        "MSME ka matlab hai Micro, Small, and Medium Enterprises. Inhe Indian economy ki backbone kaha jata hai kyunki yeh employment, industrial output aur exports mein bada yogdaan dete hain.",
+        "Script ke table ke hisab se classification dekho:",
+        "Micro: investment Rs 10 crore tak, turnover Rs 20 crore tak, employment 50 tak.",
+        "Small: investment Rs 50 crore tak, turnover Rs 100 crore tak, employment 200 tak.",
+        "Medium: investment Rs 250 crore tak, turnover Rs 500 crore tak, aur employment 500 tak!"
+      ]
+    },
+    {
+      "id": "scene-09",
+      "mode": "full",
+      "badge": "MSME ROLE • 1/2",
+      "eyebrow": "Significance in Economic Development",
+      "title": "Role of <span class='hl-emerald'>MSME</span> (Part 1)",
+      "layout": "grid-2",
+      "items": [
+        { "accent": "emerald", "tag": "01 • JOBS", "title": "Employment Generation", "body": "Major source of jobs &amp; rural livelihoods — rural-urban migration kam karta hai." },
+        { "accent": "sky", "tag": "02 • GDP", "title": "Contribution to GDP", "body": "Manufacturing, services, exports aur raw materials mein value addition." },
+        { "accent": "amber", "tag": "03 • EXPORTS", "title": "Promotion of Exports", "body": "Diverse products aur chhote scale ke karan competitive flexible pricing." },
+        { "accent": "indigo", "tag": "04 • REGIONS", "title": "Regional Balance", "body": "Remote aur underdeveloped areas mein local infra aur resources ka upyog." }
+      ],
+      "cues": [
+        "Ab samjhte hain MSME ka economic development mein role.",
+        "Number 1, Employment Generation: yeh un logon ko jobs deta hai jo badi companies mein mauka nahi pa pate, aur rural migration rokta hai.",
+        "Number 2, Contribution to GDP: manufacturing, services, exports aur value addition mein bada hissa.",
+        "Number 3, Promotion of Exports: diverse products aur competitive pricing se international market mein majboot pakad.",
+        "Number 4, Regional Balanced Development: remote aur underdeveloped ilakon mein local infrastructure aur resources ka vikas."
+      ]
+    },
+    {
+      "id": "scene-10",
+      "mode": "full",
+      "badge": "MSME ROLE • 2/2",
+      "eyebrow": "Significance in Economic Development",
+      "title": "Role of <span class='hl-indigo'>MSME</span> (Part 2)",
+      "layout": "grid-5-list",
+      "items": [
+        { "accent": "indigo", "tag": "05", "title": "Innovation &amp; Entrepreneurship", "body": "Kam financial risk mein innovation, experimentation aur low-investment business." },
+        { "accent": "rose", "tag": "06", "title": "Social Inclusion", "body": "Women, minorities aur disadvantaged groups ko mauka aur hands-on skill training." },
+        { "accent": "sky", "tag": "07", "title": "Supply Chain Integration", "body": "Badi industries ko ancillary parts dete hain aur market demand par tezi se react karte hain." },
+        { "accent": "emerald", "tag": "08", "title": "Environmental Care", "body": "Kai MSMEs sustainable practices apnakar environment goals mein madad karte hain." },
+        { "accent": "amber", "tag": "09", "title": "Crisis Resilience", "body": "Diverse aur localized hone se economic downturns aur shocks mein resilience dete hain." }
+      ],
+      "cues": [
+        "Baaki paanch shandar roles dekho:",
+        "Number 5: Innovation and Entrepreneurship — kam risk mein naye experiments aur kam investment mein apna business.",
+        "Number 6: Social Inclusion — women, minorities aur disadvantaged groups ko avsar aur skill development.",
+        "Number 7: Supply Chain Integration — badi industries ke liye ancillary units aur agile market response.",
+        "Number 8: Environmental Considerations — sustainable practices.",
+        "Aur Number 9: Crisis Resilience — economic shocks ke dauran localized stability!"
+      ]
+    },
+    {
+      "id": "scene-11",
+      "mode": "pip",
+      "badge": "GVA DATA • 2014–22",
+      "eyebrow": "Contribution of MSME to GDP / GVA",
+      "title": "MSME Share in <span class='hl-sky'>Total GVA (%)</span>",
+      "layout": "gdp-chart",
+      "chart": [
+        ["14-15", 83.59, 10.9, 72.3],
+        ["15-16", 91.10, 9.7, 72.7],
+        ["16-17", 99.44, 11.2, 71.2],
+        ["17-18", 108.24, 10.3, 65.3],
+        ["18-19", 114.93, 6.6, 60.9],
+        ["19-20", 124.67, 8.9, 59.6],
+        ["20-21", 139.65, 12.1, 62.6],
+        ["21-22", 155.58, 11.1, 64.6]
+      ],
+      "insights": [
+        "2014-15: ₹83.59L Cr (10.9% growth) vs Total ₹115.04L Cr → 72.3% share",
+        "2019-20: ₹124.67L Cr (8.9% growth) vs Total ₹208.03L Cr → 59.6% share",
+        "2021-22: ₹155.58L Cr (11.1% growth) vs Total ₹241.26L Cr → 64.6% share"
+      ],
+      "cues": [
+        "Ab dekhte hain MSME ka Total GVA mein contribution 2014-15 se 2021-22 tak.",
+        "2014-15 mein Total MSME GVA 83.59 lakh crore tha, 10.9 percent growth aur 72.3 percent share.",
+        "2015-16 mein 91.10 lakh crore, 9.7 percent growth aur 72.7 percent share.",
+        "2016-17 mein 99.44 lakh crore aur 71.2 percent share; 2017-18 mein 108.24 lakh crore aur 65.3 percent share.",
+        "2018-19 mein 114.93 lakh crore, 6.6 percent growth, 60.9 percent share; 2019-20 mein 124.67 lakh crore aur 59.6 percent share.",
+        "2020-21 mein 139.65 lakh crore, highest 12.1 percent growth, 62.6 percent share. Aur 2021-22 mein 155.58 lakh crore, 11.1 percent growth aur 64.6 percent share!"
+      ]
+    },
+    {
+      "id": "scene-12",
+      "mode": "full",
+      "badge": "GOVT SCHEMES • 1/2",
+      "eyebrow": "Recent Initiatives in MSME Sector",
+      "title": "4 Flagship <span class='hl-amber'>Initiatives</span>",
+      "layout": "grid-2",
+      "items": [
+        { "accent": "amber", "tag": "SELF-RELIANT INDIA", "title": "Atmanirbhar Bharat Package", "body": "Collateral-free loans, equity support, subordinate debt aur MSME definition revised." },
+        { "accent": "sky", "tag": "MANUFACTURING HUB", "title": "Make in India", "body": "Incentives, easy compliance, textiles, electronics aur automotive ko targeted support." },
+        { "accent": "indigo", "tag": "INNOVATION", "title": "Start-up India", "body": "Funding, incubation, tax benefits, easy registration aur investors/mentors se link." },
+        { "accent": "emerald", "tag": "SOCIAL INCLUSION", "title": "Stand-up India", "body": "Women, SCs aur STs ko manufacturing, services, trading ke liye collateral-free loans." }
+      ],
+      "cues": [
+        "MSMEs ko support karne ke liye sarkar ne kai bade initiatives liye hain.",
+        "Pehla hai Atmanirbhar Bharat Package: collateral-free loans, equity support, subordinate debt aur revised MSME definition taaki zyada businesses ko fayda mile.",
+        "Doosra hai Make in India: India ko global manufacturing hub banana, textiles, electronics aur automotive mein incentives aur easy compliance.",
+        "Teesra hai Start-up India: funding, incubation, tax benefits aur tech-driven MSMEs ko mentors aur investors se jodna.",
+        "Chautha hai Stand-up India: women, SCs aur STs ko naye enterprise ke liye collateral-free loans dekar social inclusion badhana."
+      ]
+    },
+    {
+      "id": "scene-13",
+      "mode": "full",
+      "badge": "GOVT SCHEMES • 2/2",
+      "eyebrow": "Support Portals &amp; Credit Schemes",
+      "title": "4 Other Notable <span class='hl-teal'>Initiatives</span>",
+      "layout": "grid-2",
+      "items": [
+        { "accent": "emerald", "tag": "COLLATERAL-FREE", "title": "CGTMSE Scheme", "body": "Credit Guarantee Scheme jo financial institutions ko collateral-free loans par guarantee deti hai." },
+        { "accent": "rose", "tag": "DELAYED PAYMENTS", "title": "MSME Samadhaan", "body": "Ek portal jahan MSMEs delayed payment grievances file kar sakte hain." },
+        { "accent": "sky", "tag": "EASY PORTAL", "title": "Udyam Registration", "body": "MSMEs ke liye simplified aur smooth registration process." },
+        { "accent": "amber", "tag": "GROWTH PLATFORM", "title": "MSME Champions Portal", "body": "Growth, finance, market access aur doosri challenges mein assist karne ka platform." }
+      ],
+      "cues": [
+        "Chaar aur super important initiatives yaad rakho:",
+        "CGTMSE — collateral-free loans ke liye banks ko credit guarantee deta hai.",
+        "MSME Samadhaan — delayed payments ki shikayat file karne ka portal.",
+        "Udyam Registration — MSMEs ka simplified registration process.",
+        "Aur MSME Champions Portal — growth, finance aur market access mein madad karne wala platform."
+      ]
+    },
+    {
+      "id": "scene-14",
+      "mode": "full",
+      "badge": "EXAM QUIZ • Q1–Q3",
+      "eyebrow": "Practice Questions &amp; Solutions",
+      "title": "Concept Check <span class='hl-sky'>Q1 to Q3</span>",
+      "layout": "quiz-3",
+      "items": [
+        { "accent": "sky", "tag": "Q1 • ANS: (c) MSMEs", "title": "Priority sector known for innovation, jobs &amp; value addition?", "body": "MSMEs drive high knowledge intensity, innovation, employment &amp; significant value addition." },
+        { "accent": "emerald", "tag": "Q2 • ANS: (c) PRIORITY SECTORS", "title": "Sectors struggling for credit given special RBI lending target?", "body": "Called Priority Sectors (agriculture, SSI, housing, education, etc.) for growth &amp; equity." },
+        { "accent": "amber", "tag": "Q3 • ANS: (b) >90% UNITS, >6,000 PRODUCTS", "title": "Best statement describing MSMEs in India?", "body": "Over 90% of industrial units are MSMEs producing more than 6,000 different products!" }
+      ],
+      "cues": [
+        "Ab solve karte hain exam practice Questions 1 se 3!",
+        "Question 1: Kaunsa priority sector innovation, job creation aur value addition ke liye jana jata hai? Sahi jawab hai option c, Micro, Small and Medium Enterprises.",
+        "Question 2: RBI dwara special lending percentage wale sectors kya kehlate hain? Option c, Priority Sectors.",
+        "Question 3: MSMEs ke baare mein kaunsa statement sabse sahi hai? Option b — India ke 90 percent se zyada industrial units MSMEs hain aur 6,000 se zyada alag products banate hain."
+      ]
+    },
+    {
+      "id": "scene-15",
+      "mode": "full",
+      "badge": "EXAM QUIZ • Q4–Q6",
+      "eyebrow": "Practice Questions &amp; Solutions",
+      "title": "Concept Check <span class='hl-indigo'>Q4 to Q6</span>",
+      "layout": "quiz-3",
+      "items": [
+        { "accent": "indigo", "tag": "Q4 • ANS: (d) ALL OF THE ABOVE", "title": "Why could bank reject Karthik's rural priority sector loan?", "body": "Not under RBI category, bank target already met, OR high default risk in credit history." },
+        { "accent": "rose", "tag": "Q5 • ANS: (d) MONOPOLISTIC CONTROL", "title": "Which statement about MSMEs is INCORRECT?", "body": "MSMEs promote competition &amp; fair pricing — they do NOT create monopolies!" },
+        { "accent": "emerald", "tag": "Q6 • ANS: (c) REAL ESTATE", "title": "Which is NOT a part of Priority Sectors by RBI?", "body": "MSMEs, Export Credit &amp; Agriculture are PSL; Real Estate is NOT included." }
+      ],
+      "cues": [
+        "Ab dekhte hain Questions 4 se 6!",
+        "Question 4: Bank Karthik ka loan kyun reject kar sakta hai? Kyunki shayad business category mein na ho, bank ka target poora ho chuka ho, ya credit history mein default risk ho. Jawab option d, All of the above.",
+        "Question 5: Karan ke draft mein kaunsa statement galat hai? Option d, Monopolistic Control — MSMEs monopoly nahi, balki competition aur competitive pricing badhate hain.",
+        "Question 6: Kaunsa sector RBI ke Priority Sector mein NAHI aata? Option c, Real Estate!"
+      ]
+    },
+    {
+      "id": "scene-16",
+      "mode": "full",
+      "badge": "TRAP ALERT • THE CATCH",
+      "eyebrow": "3 Common Exam Mistakes",
+      "title": "The Catch: <span class='hl-rose'>3 Exam Traps</span>",
+      "layout": "quiz-3",
+      "items": [
+        { "accent": "rose", "tag": "TRAP 1 • NOT IN PSL", "title": "Real Estate vs Housing Confusion", "body": "Housing loans PSL mein hain, lekin commercial Real Estate bilkul NAHI hai!" },
+        { "accent": "amber", "tag": "TRAP 2 • NO MONOPOLY", "title": "MSMEs = Competition, NOT Monopoly", "body": "Exam mein agar monopoly likha ho toh turant galat mark karo." },
+        { "accent": "indigo", "tag": "TRAP 3 • SFB vs DOMESTIC", "title": "40% vs 75% Total PSL Target", "body": "Domestic banks = 40% (12% Weaker), Small Finance Banks = 75% (15% Weaker)!" }
+      ],
+      "cues": [
+        "Ruko! Exam mein yeh 3 common traps bilkul mat phansna.",
+        "Trap 1: Housing loan priority sector hai, par Real Estate bilkul nahi hai.",
+        "Trap 2: MSMEs kabhi monopolistic control nahi banate — woh competition badhate hain.",
+        "Trap 3: Domestic banks ka total target 40 percent aur weaker sections 12 percent hai, jabki Small Finance Banks ka total target 75 percent aur weaker sections 15 percent hai!"
+      ]
+    },
+    {
+      "id": "scene-17",
+      "mode": "full",
+      "badge": "SECRET LINE • GOLDEN TRICK",
+      "eyebrow": "Unforgettable Memory Shortcut",
+      "title": "The <span class='hl-amber'>Secret Formula</span> to Remember",
+      "layout": "grid-2",
+      "items": [
+        { "accent": "emerald", "tag": "SECRET 1 • PSL CODE", "title": "40 – 18 – 10 – 7.5 – 12", "body": "Total 40% • Agri 18% • SMFS 10% • Micro 7.5% • Weaker 12% (Domestic Banks)." },
+        { "accent": "amber", "tag": "SECRET 2 • MSME ×5", "title": "10 → 50 → 250 | Double = Turnover", "body": "Investment har step 5x (10, 50, 250 Cr) • Turnover theek Double (20, 100, 500 Cr)!" }
+      ],
+      "cues": [
+        "Ab sunti hain is poore chapter ki Secret Line — bas 2 codes yaad kar lo!",
+        "Domestic banks ke PSL targets ke liye yaad rakho: 40, 18, 10, 7.5, 12 — Total, Agri, SMFS, Micro, Weaker!",
+        "Aur MSME limits ke liye: Investment 10, 50, 250 crore — har step 5 guna! Aur Turnover theek double: 20, 100, 500 crore!"
+      ]
+    },
+    {
+      "id": "scene-18",
+      "mode": "full",
+      "badge": "RECAP • 20% → 100%",
+      "eyebrow": "Topic 4 Mastery Complete",
+      "title": "Fast Recap: <span class='hl-emerald'>100% Locked!</span>",
+      "layout": "cards-5",
+      "items": [
+        { "accent": "emerald", "tag": "✓", "title": "9 Sectors", "body": "Agri to Others (No Real Estate)" },
+        { "accent": "sky", "tag": "✓", "title": "PSL Norms", "body": "40% / 75% &amp; UCB 2025-26" },
+        { "accent": "amber", "tag": "✓", "title": "MSME Table", "body": "10-50-250 / 20-100-500" },
+        { "accent": "indigo", "tag": "✓", "title": "GVA &amp; Schemes", "body": "₹155.58L Cr &amp; 8 Initiatives" },
+        { "accent": "rose", "tag": "✓", "title": "6 MCQs", "body": "Traps &amp; Secret Line mastered" }
+      ],
+      "cues": [
+        "Badhai ho! Aapka confidence 20 percent se 100 percent pahunch gaya hai.",
+        "Ek fast recap: Priority Sector ke 4 roles aur 9 categories, saare RBI lending norms aur UCB targets, MSME classification aur 9 significance points, 2014 se 2022 ka GVA data, 8 government initiatives, 6 solved MCQs, 3 exam traps aur Secret Line shortcut!",
+        "Milte hain agle chapter mein — Sanskaroot ke saath seekhte raho!"
+      ]
+    }
+  ]
+}
