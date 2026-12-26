@@ -505,5 +505,21 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
   2. Interactive UI/Window Mockups (Split-screen *Weak vs Strong Prompt*, *Before/After Artifacts*, *Connectors Permissions Check*, *Claude Code Editor*, *Voice Mode Waveform*)
   3. Motion Graphics (GSAP punch-in zoom, golden highlight boxes, dim-sibling spotlighting, live Hindi Devanagari caption strip)
   4. Environment Layer (Navy blue grid studio, blue & gold glow, deterministic Three.js orbital rings & luminous particles)
-- **Status:** IMPLEMENTED & LINT/SNAPSHOT VERIFIED (ready to merge & trigger GitHub Actions render).
+- **Status:** **RENDERED & VERIFIED** — Run `52008547466` **SUCCESS** (https://github.com/sanskaroot/root-media-cloud/actions/runs/52008547466), Artifact `17936447133` (`145,688,345 bytes` ZIP), MP4 `779.18s` (~13.0 min), `74,551,838 bytes` (~71.1 MB), `1280×720 / 30 fps` H.264 + AAC. Release tag `claude-ai-masterclass-v1` created (asset upload from remote proxy returned `HTTP 401` on `uploads.github.com`; in-workflow `gh release upload` adopted in v4).
+
+
+## Master Cinematic Explainer Benchmark v4 — Anti-Template Leap — 2026-12-26
+
+- **Detailed Standard:** `register/MASTER_CINEMATIC_EXPLAINER_V4_BENCHMARK.md`
+- **Honest Lesson Learned:** v2/v3 changed colors and JSON content while repeating the same shell (same top pills, same flat SVG avatar, same bottom caption strip, same card grids, word-count sync, no SFX).
+- **Mandatory v4 Upgrades (All Future Videos):**
+  1. **No Repeated Shell:** Every scene composed uniquely (full-screen kinetic hook, live typing prompt/code window, Before/After wipe, self-drawing SVG flowcharts/arrows, lock→unlock secret reveal, varied framing).
+  2. **Retire Repeated Flat SVG Avatar:** Use custom generated artwork, real presenter cutouts (if supplied), or clean character-free motion graphics.
+  3. **Exact Word-Level Sync:** Use `edge-tts` `WordBoundary` events (or `whisper.cpp`) instead of word-count estimates.
+  4. **Real Sound Design:** Transition whooshes, pop/click reveals, checkmark chimes + optional ducked ambient bed at `-14 LUFS`.
+  5. **Direct `.mp4` Release Delivery:** Run `gh release upload` inside GitHub Actions (`permissions: contents: write`) so every video publishes a direct `.mp4` link automatically.
+  6. **Pilot-First Gate:** Always build and review a **2-minute pilot (Scenes 01–03)** before rendering a full 12–16 minute video.
+
+**Status:** **REGISTERED & LOCKED FOR ALL FUTURE PRODUCTIONS.**
+
 
