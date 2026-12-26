@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "historyId": "2e4bb747-e41c-477d-880d-2c520a363538",
+  "currentRevision": "30d37964-2d76-4fac-a1a6-e8b8a62d3418",
+  "pendingChanges": false,
+  "files": {
+    "build_claude.py": {
+      "hash": "f44d13fdfad46c37663c5b9e5b6acd2f04f3dfd4f665b37b09f43e1611abbf30",
+      "content": "/home/antigravity/.cache/hyperframes/history/2e4bb747-e41c-477d-880d-2c520a363538/blobs/f4/f44d13fdfad46c37663c5b9e5b6acd2f04f3dfd4f665b37b09f43e1611abbf30"
+    },
+    "index.html": {
+      "hash": "16576ab98a025159105401819b4665ec287ad0c75a9dc9145f3f0dcb6cdec71a",
+      "content": "/home/antigravity/.cache/hyperframes/history/2e4bb747-e41c-477d-880d-2c520a363538/blobs/16/16576ab98a025159105401819b4665ec287ad0c75a9dc9145f3f0dcb6cdec71a"
+    },
+    "package-lock.json": {
+      "hash": "62c05640fba638bbba25eb763474738c72dffddf58bb357e9bab05f3e71b0187",
+      "content": "/home/antigravity/.cache/hyperframes/history/2e4bb747-e41c-477d-880d-2c520a363538/blobs/62/62c05640fba638bbba25eb763474738c72dffddf58bb357e9bab05f3e71b0187"
+    },
+    "package.json": {
+      "hash": "e73e893bfd8d4e9b9f4cab822991a46020d77f8cb2ad1f5e5aa4ba6a54ccef3c",
+      "content": "/home/antigravity/.cache/hyperframes/history/2e4bb747-e41c-477d-880d-2c520a363538/blobs/e7/e73e893bfd8d4e9b9f4cab822991a46020d77f8cb2ad1f5e5aa4ba6a54ccef3c"
+    },
+    "scenes.json": {
+      "hash": "bab85df2d57164d6e7f32f96251e8eb800a3d776e99c069af0aeebf06b6e044d",
+      "content": "/home/antigravity/.cache/hyperframes/history/2e4bb747-e41c-477d-880d-2c520a363538/blobs/ba/bab85df2d57164d6e7f32f96251e8eb800a3d776e99c069af0aeebf06b6e044d"
+    },
+    "shared/studio-claude.css": {
+      "hash": "a0c637c5b26a35a1c1b94027115f09c6bdc7203a7e5150130ffeaddfc2715387",
+      "content": "/home/antigravity/.cache/hyperframes/history/2e4bb747-e41c-477d-880d-2c520a363538/blobs/a0/a0c637c5b26a35a1c1b94027115f09c6bdc7203a7e5150130ffeaddfc2715387"
+    },
+    "shared/studio-engine-claude.js": {
+      "hash": "24b00e0bdafc1f14ef693f5a4d6895379bafc4089feffda770e0500f72f262ad",
+      "content": "/home/antigravity/.cache/hyperframes/history/2e4bb747-e41c-477d-880d-2c520a363538/blobs/24/24b00e0bdafc1f14ef693f5a4d6895379bafc4089feffda770e0500f72f262ad"
+    }
+  },
+  "revisions": {
+    "30d37964-2d76-4fac-a1a6-e8b8a62d3418": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798305736633,
+      "endedAt": 1798305736635,
+      "files": {
+        "index.html": {
+          "before": "/home/antigravity/.cache/hyperframes/history/2e4bb747-e41c-477d-880d-2c520a363538/blobs/fe/fe5967365d75f2e9bf69f1b10f7fd5c419e48a9afddc52ede6277c1437bd9849",
+          "after": "/home/antigravity/.cache/hyperframes/history/2e4bb747-e41c-477d-880d-2c520a363538/blobs/16/16576ab98a025159105401819b4665ec287ad0c75a9dc9145f3f0dcb6cdec71a"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "9a8c6f54-82f9-4f62-a60e-587f851f43ea-1"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "9a8c6f54-82f9-4f62-a60e-587f851f43ea-0",
+        "image": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/ab63e3cf-3751-4074-8ba0-7a8a6895b095/scratch/claude-snap-04/frame-00-at-14s.png",
+        "time": 14,
+        "metadata": {
+          "width": 1280,
+          "height": 720,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798305731721,
+        "contentHash": "d07c89e1400da4a8363a1f37fedb62ac11f2f55c8be5445cce4a545a918096b2",
+        "revision": null,
+        "inputFingerprint": "b725ef1b088b2c5329170576e67c47b73e04bb87bf6c01606dfab4d07e22741a",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "9a8c6f54-82f9-4f62-a60e-587f851f43ea-1",
+        "image": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/ab63e3cf-3751-4074-8ba0-7a8a6895b095/scratch/claude-snap-04/frame-01-at-60.06s.png",
+        "time": 60.06,
+        "metadata": {
+          "width": 1280,
+          "height": 720,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798305731721,
+        "contentHash": "4a153a4fd1a61dbd4a7aef1c30c1ad7573255738e75c7ffc5e3f4b2d20ef5350",
+        "revision": null,
+        "inputFingerprint": "b725ef1b088b2c5329170576e67c47b73e04bb87bf6c01606dfab4d07e22741a",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  }
+}
