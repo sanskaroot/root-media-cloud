@@ -485,3 +485,19 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - No source asset, other Release, previous video, secret, or unrelated workflow was modified or deleted.
 
 **Status:** IMPLEMENTATION COMMITTED / WORKFLOW ACTIVE / RUNTIME BLOCKED PENDING ONE MANUAL WORKFLOW LAUNCH.
+
+
+## OFFICIAL FINAL BASELINE BENCHMARK — Chapter 3 v2 (Nature Theme + Upgraded Educator + Full Indian TTS) — 2026-12-26
+
+- **Reusable Line-by-Line Master SOP:** `register/MASTER_EDUCATIONAL_VIDEO_BENCHMARK.md`
+- **Chapter Report:** `register/CHAPTER_03_SECTORS_INDIAN_ECONOMY_BENCHMARK.md`
+- **Golden Reference Project:** `videos/chapter-03-sectors-v2/` (`1280×720`, `24 fps`, 18 audio-synced scenes, `en-IN-NeerjaNeural` TTS)
+- **Golden Reference Workflow:** `.github/workflows/chapter-03-sectors-v2-tts.yml`
+- **v1 → v2 Delivery History:**
+  - v1 PR #148 (15-clip silent draft): merged `2026-12-25T17:10:56Z`
+  - v1 PR #149 (fix: copy `clip-${i}.html` → `index.html`, run `hyperframes render .`): merged `2026-12-26T01:29:06Z`
+  - v1 Run `51877700337`: **SUCCESS** (Artifact `17884776817`, `chapter-03-sectors-indian-economy`, `26,974,275 bytes`)
+  - v2 PR #151 (light nature theme, larger fonts, upgraded educator, full Indian TTS, dynamic duration & sync): merged `2026-12-26T01:58:17Z`
+  - v2 Run `51880836367`: **SUCCESS** — https://github.com/sanskaroot/root-media-cloud/actions/runs/51880836367 (Artifact `17885984250`, `chapter-03-sectors-indian-economy-v2`, **`127,407,507 bytes` / ~121.5 MiB**)
+- **Status:** **USER-APPROVED & LOCKED AS OFFICIAL FINAL BASELINE BENCHMARK.** All future educational documentaries MUST follow `register/MASTER_EDUCATIONAL_VIDEO_BENCHMARK.md` line-by-line and improve iteratively video by video.
+
