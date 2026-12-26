@@ -485,3 +485,27 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - No source asset, other Release, previous video, secret, or unrelated workflow was modified or deleted.
 
 **Status:** IMPLEMENTATION COMMITTED / WORKFLOW ACTIVE / RUNTIME BLOCKED PENDING ONE MANUAL WORKFLOW LAUNCH.
+
+
+## Chapter 3 — Sectors of the Indian Economy (v1 Render Verified + Master Benchmark v2 Requirements) — 2026-12-26
+
+- **Detailed Report:** `register/CHAPTER_03_SECTORS_INDIAN_ECONOMY_BENCHMARK.md`
+- **Project:** `videos/chapter-03-sectors-of-indian-economy/` (15 modular 10s clips, `1280×720`, `24 fps`, Three.js `0.160.0` + GSAP `3.14.2` + HyperFrames `0.10.72` + FFmpeg concat).
+- **Workflow:** `.github/workflows/chapter-03-sectors-indian-economy.yml`
+- **Delivery History:**
+  - PR #148 (initial 15-clip series + workflow): merged `2026-12-25T17:10:56Z`.
+  - Run `51820012156`: failed because `hyperframes render` required a directory containing `index.html` instead of a single `.html` path (all 15 clips passed lint with 0 errors/warnings).
+  - PR #149 (fix: copy each `clip-${i}.html` to `index.html` and run `hyperframes render .`): merged `2026-12-26T01:29:06Z`.
+  - Run `51877700337`: **SUCCESS** — https://github.com/sanskaroot/root-media-cloud/actions/runs/51877700337 (Artifact ID `17884776817`, `chapter-03-sectors-indian-economy`, `26,974,275 bytes`).
+- **Master Benchmark v2 Upgrade Requirements (User Review Locked):**
+  1. **Lighter color theme** with crisp contrast so all text is clearly readable.
+  2. **Larger font sizes** across titles, cards, tables, and labels for effortless student reading.
+  3. **Nature-inspired visual design & motion** (fresh daylight/sky mood, leaves, sunlight rays, organic motion — *ताजगी*).
+  4. **Upgraded, beautiful, expressive educator character** designed specifically to teach on-screen with natural gestures and speaking cues.
+  5. **Indian-accent TTS narration** generated from the script.
+  6. **Full script narration** — explain the entire provided script completely without skipping or over-compressing.
+  7. **Audio-driven duration** — video length matches the actual TTS narration runtime (not fixed 10s caps).
+  8. **Tight audio–script–visual sync** — animations, highlights, and transitions locked precisely to spoken word/sentence timings.
+
+**Status:** v1 RENDERED & VERIFIED; v2 MASTER BENCHMARK REQUIREMENTS REGISTERED.
+
