@@ -1,0 +1,67 @@
+name: Explainer Engine v4.1 — 10s HyperFrames Sample + Direct MP4 Release
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: explainer-engine-v4-sample-10s
+  cancel-in-progress: false
+jobs:
+  render-sample-10s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Set up Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.19.0'
+      - name: Set up Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install FFmpeg and edge-tts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          pip install --no-cache-dir edge-tts
+      - name: Install Node dependencies
+        run: npm install --prefix explainer-engine-v4/sample-10s
+      - name: Generate Hindi TTS (WordBoundary) and synthesized SFX
+        run: |
+          cd explainer-engine-v4/sample-10s
+          python3 mix_audio.py
+      - name: Lint and render 10s 30fps video
+        env:
+          HYPERFRAMES_NO_UPDATE_CHECK: '1'
+          HYPERFRAMES_SKIP_SKILLS: '1'
+          DO_NOT_TRACK: '1'
+        run: |
+          mkdir -p renders
+          cd explainer-engine-v4/sample-10s
+          npx --yes hyperframes@0.10.72 lint index.html
+          npx --yes hyperframes@0.10.72 render . \
+            --output ../../renders/sample-10s-silent.mp4 \
+            --fps 30 --quality high --workers 1
+          ffmpeg -y -i ../../renders/sample-10s-silent.mp4 \
+            -i assets/audio/mixed-10s.m4a \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a copy -shortest \
+            ../../renders/explainer-v4-sample-10s.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,codec_type,width,height,r_frame_rate -of json ../../renders/explainer-v4-sample-10s.mp4 | tee ../../renders/sample-10s-ffprobe.json
+      - name: Publish direct MP4 to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="explainer-v4-sample-10s"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Explainer Engine v4.1 — 10s HyperFrames Sample" --notes "Direct MP4 download: 4 rapid beats (0-10s), Hindi voice (hi-IN-SwaraNeural + WordBoundary), whoosh/pop/chime SFX, 1280x720 30fps, -14 LUFS."
+          gh release upload "$TAG" renders/explainer-v4-sample-10s.mp4 --clobber
+      - name: Upload artifact and WordBoundary JSON
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: explainer-v4-sample-10s
+          path: |
+            renders/explainer-v4-sample-10s.mp4
+            renders/sample-10s-ffprobe.json
+            explainer-engine-v4/sample-10s/assets/audio/word_boundaries.json
+          retention-days: 7
