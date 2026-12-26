@@ -1,0 +1,284 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 1280px;
+  height: 720px;
+  overflow: hidden;
+  background: #edf7f1;
+  color: #0f2922;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+#stage {
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 86% 12%, rgba(254, 240, 138, 0.65) 0%, rgba(254, 249, 195, 0.18) 28%, transparent 54%),
+    radial-gradient(ellipse at 18% 82%, rgba(110, 231, 183, 0.28) 0%, transparent 52%),
+    linear-gradient(155deg, #e0f4ff 0%, #effaf3 48%, #fefae8 100%);
+}
+
+/* Soft diagonal sunlight rays */
+.sun-rays {
+  position: absolute;
+  inset: -40px;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(122deg, rgba(255, 250, 210, 0.48) 0%, rgba(255, 250, 210, 0.0) 32%),
+    linear-gradient(138deg, transparent 15%, rgba(255, 255, 255, 0.34) 26%, transparent 38%),
+    linear-gradient(112deg, transparent 48%, rgba(254, 243, 199, 0.28) 58%, transparent 68%);
+}
+
+/* Nature-inspired distant rolling hills silhouette */
+.nature-hills {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 185px;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+#three-canvas {
+  position: absolute;
+  inset: 0;
+  width: 1280px;
+  height: 720px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Top Bar */
+.top-bar {
+  position: absolute;
+  top: 18px;
+  left: 34px;
+  right: 34px;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.series-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1.5px solid rgba(16, 185, 129, 0.35);
+  box-shadow: 0 6px 18px rgba(15, 41, 34, 0.08);
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #065f46;
+}
+
+.series-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.65);
+}
+
+.scene-badge {
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1.5px solid rgba(217, 119, 6, 0.35);
+  box-shadow: 0 6px 18px rgba(15, 41, 34, 0.08);
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  color: #92400e;
+}
+
+/* Upgraded Educator Character Slot */
+.educator-wrap {
+  position: absolute;
+  left: 16px;
+  bottom: 54px;
+  width: 285px;
+  height: 410px;
+  z-index: 9;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 14px 22px rgba(15, 41, 34, 0.18));
+}
+
+.educator-wrap.compact {
+  transform: scale(0.84);
+  left: 4px;
+}
+
+/* Frosted Light Glass Cards */
+.glass-card {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1.5px solid rgba(15, 118, 110, 0.18);
+  box-shadow: 0 12px 30px rgba(15, 41, 34, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+}
+
+.accent-emerald { border-top: 5px solid #059669; }
+.accent-amber   { border-top: 5px solid #d97706; }
+.accent-sky     { border-top: 5px solid #0284c7; }
+.accent-indigo  { border-top: 5px solid #4f46e5; }
+.accent-rose    { border-top: 5px solid #e11d48; }
+.accent-teal    { border-top: 5px solid #0d9488; }
+
+.left-emerald { border-left: 6px solid #059669; }
+.left-amber   { border-left: 6px solid #d97706; }
+.left-sky     { border-left: 6px solid #0284c7; }
+.left-indigo  { border-left: 6px solid #4f46e5; }
+.left-rose    { border-left: 6px solid #e11d48; }
+.left-teal    { border-left: 6px solid #0d9488; }
+
+/* Main Content Area */
+.content-zone {
+  position: absolute;
+  top: 72px;
+  left: 304px;
+  right: 36px;
+  bottom: 92px;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.content-zone.wide {
+  left: 256px;
+  right: 30px;
+}
+
+.eyebrow {
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 2.6px;
+  text-transform: uppercase;
+  color: #047857;
+  margin-bottom: 6px;
+}
+
+.title-xl {
+  font-size: 48px;
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.6px;
+  color: #0f2922;
+}
+
+.title-lg {
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.4px;
+  color: #0f2922;
+}
+
+.hl-emerald { color: #047857; }
+.hl-amber   { color: #b45309; }
+.hl-sky     { color: #0369a1; }
+.hl-indigo  { color: #4338ca; }
+.hl-rose    { color: #be123c; }
+.hl-teal    { color: #0f766e; }
+
+.tag {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: #d1fae5;
+  color: #065f46;
+  border: 1px solid rgba(5, 150, 105, 0.3);
+}
+
+.tag-amber  { background: #fef3c7; color: #92400e; border-color: rgba(217, 119, 6, 0.3); }
+.tag-sky    { background: #e0f2fe; color: #075985; border-color: rgba(2, 132, 199, 0.3); }
+.tag-indigo { background: #e0e7ff; color: #3730a3; border-color: rgba(79, 70, 229, 0.3); }
+.tag-rose   { background: #ffe4e6; color: #9f1239; border-color: rgba(225, 29, 72, 0.3); }
+
+.card-title {
+  font-size: 23px;
+  font-weight: 900;
+  color: #0f2922;
+  line-height: 1.18;
+}
+
+.card-body {
+  font-size: 17.5px;
+  font-weight: 600;
+  color: #1f3b34;
+  line-height: 1.38;
+  margin-top: 6px;
+}
+
+.card-meta {
+  font-size: 15px;
+  font-weight: 800;
+  color: #0369a1;
+  margin-top: 5px;
+}
+
+/* Highlight active spoken card */
+.active-cue {
+  box-shadow: 0 0 0 3px #10b981, 0 18px 34px rgba(16, 185, 129, 0.22) !important;
+}
+
+/* Live Narration Caption Strip at bottom */
+.caption-strip {
+  position: absolute;
+  left: 34px;
+  right: 34px;
+  bottom: 18px;
+  min-height: 54px;
+  padding: 10px 24px;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: rgba(15, 41, 34, 0.9);
+  border: 1.5px solid rgba(110, 231, 183, 0.45);
+  border-radius: 16px;
+  box-shadow: 0 10px 24px rgba(15, 41, 34, 0.2);
+}
+
+.caption-text {
+  font-size: 19px;
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1.28;
+  letter-spacing: 0.1px;
+}
+
+/* Progress Bar */
+.clip-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  background: rgba(15, 41, 34, 0.12);
+  z-index: 20;
+}
+
+.clip-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #059669, #0284c7, #d97706);
+}
+
+.beat {
+  will-change: transform, opacity;
+}

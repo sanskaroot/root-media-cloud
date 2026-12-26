@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "historyId": "242e44fb-3332-4267-be3a-ac5b3f630187",
+  "currentRevision": "e6dc43d8-c544-467e-b7ba-89587d125822",
+  "pendingChanges": false,
+  "files": {
+    "build_v2.py": {
+      "hash": "ff9f062b61397dc70463c1226477c9b6b7b0ab01b249838aa132e0e5b198cb51",
+      "content": "/home/antigravity/.cache/hyperframes/history/242e44fb-3332-4267-be3a-ac5b3f630187/blobs/ff/ff9f062b61397dc70463c1226477c9b6b7b0ab01b249838aa132e0e5b198cb51"
+    },
+    "index.html": {
+      "hash": "81c90130a1cfc137863e5e6d684d5a0f7ed38032e837d142d549a60bba9153bb",
+      "content": "/home/antigravity/.cache/hyperframes/history/242e44fb-3332-4267-be3a-ac5b3f630187/blobs/81/81c90130a1cfc137863e5e6d684d5a0f7ed38032e837d142d549a60bba9153bb"
+    },
+    "package-lock.json": {
+      "hash": "62c05640fba638bbba25eb763474738c72dffddf58bb357e9bab05f3e71b0187",
+      "content": "/home/antigravity/.cache/hyperframes/history/242e44fb-3332-4267-be3a-ac5b3f630187/blobs/62/62c05640fba638bbba25eb763474738c72dffddf58bb357e9bab05f3e71b0187"
+    },
+    "package.json": {
+      "hash": "e73e893bfd8d4e9b9f4cab822991a46020d77f8cb2ad1f5e5aa4ba6a54ccef3c",
+      "content": "/home/antigravity/.cache/hyperframes/history/242e44fb-3332-4267-be3a-ac5b3f630187/blobs/e7/e73e893bfd8d4e9b9f4cab822991a46020d77f8cb2ad1f5e5aa4ba6a54ccef3c"
+    },
+    "scenes.json": {
+      "hash": "aaa4be41cbbf8902b6a53ed793799ec2f735f4f6aeb93d7952397ccfdb2ef457",
+      "content": "/home/antigravity/.cache/hyperframes/history/242e44fb-3332-4267-be3a-ac5b3f630187/blobs/aa/aaa4be41cbbf8902b6a53ed793799ec2f735f4f6aeb93d7952397ccfdb2ef457"
+    },
+    "shared/studio-engine-v2.js": {
+      "hash": "68d277e63fc14e0b72f00dcbe59ea0279f99153f5be446f350453a33148a426e",
+      "content": "/home/antigravity/.cache/hyperframes/history/242e44fb-3332-4267-be3a-ac5b3f630187/blobs/68/68d277e63fc14e0b72f00dcbe59ea0279f99153f5be446f350453a33148a426e"
+    },
+    "shared/studio-v2.css": {
+      "hash": "d7d3d1baaa2884bfd68fd5bed1ca54def2cc73b6b49a17d0ccd86300501df22d",
+      "content": "/home/antigravity/.cache/hyperframes/history/242e44fb-3332-4267-be3a-ac5b3f630187/blobs/d7/d7d3d1baaa2884bfd68fd5bed1ca54def2cc73b6b49a17d0ccd86300501df22d"
+    }
+  },
+  "revisions": {
+    "e6dc43d8-c544-467e-b7ba-89587d125822": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798250127506,
+      "endedAt": 1798250127508,
+      "files": {
+        "index.html": {
+          "before": "/home/antigravity/.cache/hyperframes/history/242e44fb-3332-4267-be3a-ac5b3f630187/blobs/86/867a66aa299e300e022061467a34cfca49523c1cad87dce95739dbd7f73de7c3",
+          "after": "/home/antigravity/.cache/hyperframes/history/242e44fb-3332-4267-be3a-ac5b3f630187/blobs/81/81c90130a1cfc137863e5e6d684d5a0f7ed38032e837d142d549a60bba9153bb"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "04f86393-90b5-4823-8f17-aab315742efa-1"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "04f86393-90b5-4823-8f17-aab315742efa-0",
+        "image": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/ab63e3cf-3751-4074-8ba0-7a8a6895b095/scratch/v2-snap-01/frame-00-at-8s.png",
+        "time": 8,
+        "metadata": {
+          "width": 1280,
+          "height": 720,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798250122026,
+        "contentHash": "9c3bb2b1116f72e79ce922b54992e67045e88f84a22d5725321c05363be48bbe",
+        "revision": null,
+        "inputFingerprint": "652fcf5a25fe9863f17aec73850dadd53adf9c07a65382d8f82e030f83875925",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "04f86393-90b5-4823-8f17-aab315742efa-1",
+        "image": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/ab63e3cf-3751-4074-8ba0-7a8a6895b095/scratch/v2-snap-01/frame-01-at-19.88s.png",
+        "time": 19.88,
+        "metadata": {
+          "width": 1280,
+          "height": 720,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798250122026,
+        "contentHash": "207059e1529bc04fc8ef73c9ae1491467b82c4ca2512959d8a2cf9b0e0852395",
+        "revision": null,
+        "inputFingerprint": "652fcf5a25fe9863f17aec73850dadd53adf9c07a65382d8f82e030f83875925",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  }
+}
