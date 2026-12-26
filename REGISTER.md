@@ -485,3 +485,17 @@ PR #143 head updated; runtime dry-run still pending. No secrets configured and n
 - No source asset, other Release, previous video, secret, or unrelated workflow was modified or deleted.
 
 **Status:** IMPLEMENTATION COMMITTED / WORKFLOW ACTIVE / RUNTIME BLOCKED PENDING ONE MANUAL WORKFLOW LAUNCH.
+
+
+## Master Explainer System v3 Benchmark — Enhanced + Hybrid (Reference `P_58qzW25Ww`) — 2026-12-26
+
+- **Detailed Benchmark Document:** `register/MASTER_EXPLAINER_SYSTEM_V3_BENCHMARK.md`
+- **Reference Video:** https://youtu.be/P_58qzW25Ww (*Claude AI Full Course in Hindi — Zero to Pro in 16 Minutes!*)
+- **Mode Locked:** **Enhanced + Hybrid** (Sanskaroot identity + 4-layer presentation system: Presenter/Educator + Screen/UI Mockups + Motion Graphics + Environment)
+- **Default Voice Locked (Unit 4+):** **Hinglish (`hi-IN-SwaraNeural`)** via `edge-tts`
+- **Target Output:** `1280×720`, **`30 FPS`**, modular production blocks (Hook → Core/Formula → Split-Screen Demos → Workflows/Rules → 3 Traps + Secret Line → Fast Recap `20% → 100%`), `-14 LUFS` audio mastering
+- **Core Rules:** Visual change every **2–5 seconds**, Circular PiP educator during dense UI/tables, smooth punch-in zoom, yellow/gold highlight boxes, relatable Indian analogies, visual proof for every claim, zero decorative clutter.
+- **Stack:** `HTML + CSS + GSAP 3.14.2` + `Three.js 0.160.0` + `HyperFrames 0.10.72` + `FFmpeg` (optional `Blender` for hero 3D shots).
+
+**Status:** REGISTERED & LOCKED FOR UNIT 4 AND FUTURE EXPLAINER VIDEOS.
+
