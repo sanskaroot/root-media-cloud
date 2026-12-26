@@ -1,0 +1,319 @@
+{
+  "title": "CLAUDE AI MASTERCLASS — Zero to Pro",
+  "voice": "hi-IN-SwaraNeural",
+  "scenes": [
+    {
+      "id": "scene-01",
+      "mode": "full",
+      "badge": "SCENE 01 • THE HOOK",
+      "eyebrow": "ZERO TO PRO • HINDI EXPLAINER DOCUMENTARY",
+      "title": "<span class='hl-gold'>ASK LESS.</span> CREATE MORE.",
+      "layout": "cards-5",
+      "items": [
+        { "accent": "cyan", "tag": "01", "title": "Researcher", "body": "Deep fact-checking" },
+        { "accent": "gold", "tag": "02", "title": "Writer", "body": "Scripts &amp; proposals" },
+        { "accent": "green", "tag": "03", "title": "Programmer", "body": "Apps &amp; websites" },
+        { "accent": "violet", "tag": "04", "title": "Designer", "body": "UI &amp; presentations" },
+        { "accent": "rose", "tag": "05", "title": "Assistant", "body": "Daily AI workflows" }
+      ],
+      "cues": [
+        "कल्पना कीजिए... आप अपने कंप्यूटर के सामने बैठे हैं। आपको एक बिजनेस शुरू करना है, लेकिन आपके पास न वेबसाइट है, न डेवलपर, न डिजाइनर और न ही कोई बड़ी टीम।",
+        "आप बस एक AI को बताते हैं कि आपको क्या चाहिए... और कुछ ही समय में आपके सामने एक वेबसाइट का डिजाइन है, एक बिजनेस प्लान है, प्रेजेंटेशन है और काम करने के लिए तैयार कोड भी!",
+        "अब सवाल है... क्या AI सिर्फ सवालों के जवाब देने वाली मशीन है? या फिर यह आपका रिसर्चर, राइटर, प्रोग्रामर, डिजाइनर और डिजिटल असिस्टेंट भी बन सकता है?",
+        "आज हम बात करने वाले हैं Claude AI की। लेकिन यह कोई साधारण Introduction वीडियो नहीं है। आज हम Claude को बिल्कुल शुरुआत से समझेंगे, इसके सबसे शक्तिशाली फीचर्स देखेंगे और जानेंगे कि इसे इस्तेमाल करके अपने काम को कई गुना बेहतर कैसे बनाया जा सकता है।",
+        "वीडियो के अंत तक आपको समझ आ जाएगा कि AI से सिर्फ बातचीत कैसे नहीं, बल्कि असली काम कैसे करवाया जाता है। चलिए शुरू करते हैं!"
+      ]
+    },
+    {
+      "id": "scene-02",
+      "mode": "full",
+      "badge": "SCENE 02 • OVERVIEW",
+      "eyebrow": "ANTHROPIC • AI ASSISTANT",
+      "title": "AI ASSISTANT <span class='hl-rose'>≠</span> सिर्फ CHATBOT",
+      "layout": "grid-2",
+      "items": [
+        { "accent": "cyan", "tag": "CREATOR", "title": "Anthropic का AI Assistant", "body": "सामान्य भाषा में बात, सवाल, रिसर्च और लंबी फाइलें समझने में माहिर।" },
+        { "accent": "gold", "tag": "CORE STRENGTH", "title": "लंबे डॉक्यूमेंट और लेखन", "body": "100-पन्नों की फाइल विश्लेषण, लेख, रिपोर्ट और संरचनात्मक ड्राफ्ट।" },
+        { "accent": "green", "tag": "ENGINEERING", "title": "कोडिंग और जटिल निर्देश", "body": "वेबसाइट, ऐप, स्क्रिप्ट और जटिल बहु-चरणीय निर्देशों पर काम।" },
+        { "accent": "violet", "tag": "MINDSET", "title": "काम के तरीके का हिस्सा", "body": "हर AI अलग है — इसे सही ढंग से इस्तेमाल करने पर यह आपका वर्कफ्लो बनता है।" }
+      ],
+      "cues": [
+        "सबसे पहले समझते हैं कि Claude AI आखिर है क्या? Claude, Anthropic नाम की AI कंपनी का बनाया हुआ एक AI assistant है।",
+        "आप इससे सामान्य भाषा में बात कर सकते हैं। आप सवाल पूछ सकते हैं, किसी विषय पर रिसर्च करवा सकते हैं, लंबी फाइलें समझ सकते हैं, लेख लिखवा सकते हैं, कोड बनवा सकते हैं और कई तरह के कामों में सहायता ले सकते हैं।",
+        "लेकिन एक बात ध्यान रखिए। Claude को केवल ChatGPT का दूसरा नाम समझना गलती होगी। हर AI सिस्टम की अपनी खूबियाँ, सीमाएँ और काम करने का तरीका होता है।",
+        "Claude की खासियतों में लंबे दस्तावेजों के साथ काम करना, लेखन, कोडिंग और जटिल निर्देशों को समझकर काम तैयार करना शामिल है। इसे इस्तेमाल करने का सही तरीका सीख लिया, तो यह सिर्फ जवाब देने वाला टूल नहीं रहेगा। यह आपके काम करने का हिस्सा बन सकता है।"
+      ]
+    },
+    {
+      "id": "scene-03",
+      "mode": "pip",
+      "badge": "SCENE 03 • SETUP",
+      "eyebrow": "ACCOUNT & MODEL SELECTION",
+      "title": "सही <span class='hl-cyan'>Model</span> और प्लान कैसे चुनें?",
+      "layout": "split-window",
+      "windowTitle": "claude.ai — Account Setup & Model Selector",
+      "leftTag": "STEP 1 • ACCOUNT SETUP",
+      "leftTitle": "आधिकारिक वेबसाइट पर शुरुआत",
+      "leftBody": "• Official site (claude.ai) खोलें\n• अपना अकाउंट बनाएँ और लॉगिन करें\n• मुख्य इंटरफेस और उपयोग सीमाएँ देखें\n• Paid प्लान से पहले Free विकल्प समझें",
+      "rightTag": "STEP 2 • MODEL SELECTION",
+      "rightTitle": "काम के अनुसार मॉडल चुनें",
+      "rightBody": "• अलग-अलग मॉडल, अलग क्षमताएँ\n• सामान्य बातचीत → Fast / Light मॉडल\n• जटिल काम & Reasoning → Advance मॉडल\n• हमेशा काम की ज़रूरत से मॉडल मैच करें",
+      "cues": [
+        "Claude इस्तेमाल करने के लिए सबसे पहले इसकी आधिकारिक वेबसाइट खोलिए। यहाँ अपना अकाउंट बनाइए और लॉगिन की प्रक्रिया पूरी कीजिए।",
+        "अब आपको Claude का मुख्य इंटरफेस दिखाई देगा। यहाँ एक महत्वपूर्ण बात समझिए। Claude में अलग-अलग मॉडल और उपयोग की सीमाएँ हो सकती हैं।",
+        "हर मॉडल हर काम के लिए एक जैसा प्रदर्शन नहीं करता। किसी मॉडल को सामान्य बातचीत के लिए इस्तेमाल किया जा सकता है, जबकि अधिक जटिल कामों के लिए उपलब्ध बेहतर reasoning क्षमताओं वाला मॉडल उपयोगी हो सकता है।",
+        "इसलिए हमेशा अपने काम के अनुसार मॉडल चुनिए। और हाँ, पेड प्लान लेने से पहले फ्री विकल्पों और उनकी सीमाओं को जरूर समझिए।"
+      ]
+    },
+    {
+      "id": "scene-04",
+      "mode": "pip",
+      "badge": "SCENE 04 • PROMPTING",
+      "eyebrow": "PROMPT ENGINEERING FORMULA",
+      "title": "Weak Prompt बनाम <span class='hl-gold'>Strong Prompt</span>",
+      "layout": "split-window",
+      "windowTitle": "Prompt Engineering — 4 Golden Principles (Role • Context • Goal • Format)",
+      "leftTag": "❌ WEAK PROMPT",
+      "leftTitle": "“मेरे लिए एक बिजनेस प्लान बनाओ।”",
+      "leftBody": "• बहुत सामान्य निर्देश\n• कोई भूमिका या संदर्भ नहीं\n• लक्ष्य और बजट गायब\n• परिणाम: साधारण, अधूरा जवाब",
+      "rightTag": "✅ STRONG PROMPT (4 PARTS)",
+      "rightTitle": "भूमिका + Context + लक्ष्य + Format",
+      "rightBody": "“अनुभवी कंसल्टेंट बनो। बिहार में कम बजट वाले 3 बिजनेस आइडिया दो — लागत, ग्राहक, कमाई, जोखिम और 30 दिनों का एक्शन प्लान बताओ।”",
+      "cues": [
+        "अब आते हैं उस चीज पर जो Claude से बेहतर परिणाम पाने का सबसे महत्वपूर्ण तरीका है। और वह है Prompt Engineering.",
+        "मान लीजिए आप Claude से कहते हैं... मेरे लिए एक बिजनेस प्लान बनाओ। यह एक बहुत सामान्य निर्देश है।",
+        "अब इसकी जगह आप कहिए... तुम एक अनुभवी बिजनेस कंसल्टेंट की तरह काम करो। मुझे बिहार में कम बजट से शुरू होने वाले तीन बिजनेस आइडिया दो। हर आइडिया की शुरुआती लागत, संभावित ग्राहक, कमाई के तरीके, जोखिम और पहले 30 दिनों का एक्शन प्लान बताओ।",
+        "एक अच्छा Prompt बनाने के लिए चार बातें याद रखिए: पहली भूमिका, दूसरी पूरा Context, तीसरी साफ परिणाम, और चौथी जवाब का Format।",
+        "और अगर पहला जवाब अच्छा नहीं आता, तो नया चैट शुरू करने की जरूरत नहीं — उसी बातचीत में सुधार करने को कहिए।"
+      ]
+    },
+    {
+      "id": "scene-05",
+      "mode": "pip",
+      "badge": "SCENE 05 • ARTIFACTS",
+      "eyebrow": "IDEAS → REAL INTERACTIVE OUTPUT",
+      "title": "<span class='hl-violet'>Artifacts:</span> प्रोटोटाइप तुरंत देखें",
+      "layout": "split-window",
+      "windowTitle": "Claude Artifacts — Live Interactive Prototype",
+      "leftTag": "BEFORE • PROMPT",
+      "leftTitle": "“आधुनिक वेबसाइट प्रोटोटाइप बनाओ”",
+      "leftBody": "• “डिजाइन और आधुनिक बनाओ”\n• “मोबाइल स्क्रीन के लिए बेहतर करो”\n• “इसमें एक नया सेक्शन जोड़ो”",
+      "rightTag": "AFTER • LIVE OUTPUT",
+      "rightTitle": "टेक्स्ट से सीधा इंटरैक्टिव प्रिव्यू",
+      "rightBody": "• Live UI preview उसी विंडो में\n• आइडिया से प्रोटोटाइप की दूरी कम\n• ⚠️ हर Artifact तुरंत production-ready नहीं — जांचना ज़रूरी!",
+      "cues": [
+        "अब Claude की एक दिलचस्प क्षमता की बात करते हैं — Artifacts. मान लीजिए आपको एक वेबसाइट का छोटा-सा प्रोटोटाइप बनाना है।",
+        "आप Claude को बताते हैं कि आपको किस तरह की वेबसाइट चाहिए। Claude आपके निर्देशों के अनुसार एक इंटरैक्टिव आउटपुट तैयार कर सकता है।",
+        "आप कह सकते हैं: इसका डिजाइन और आधुनिक बनाओ। मोबाइल स्क्रीन के लिए इसे बेहतर करो। इसमें एक नया सेक्शन जोड़ो।",
+        "यानी आइडिया से प्रोटोटाइप तक की दूरी कम हो जाती है। लेकिन ध्यान रहे, हर Artifact अपने आप एक सुरक्षित, प्रकाशित या production-ready वेबसाइट नहीं बन जाता। उसे इस्तेमाल करने से पहले जांचना जरूरी है।"
+      ]
+    },
+    {
+      "id": "scene-06",
+      "mode": "full",
+      "badge": "SCENE 06 • FILES",
+      "eyebrow": "DOCUMENT ANALYSIS • 100 PAGES → REPORT",
+      "title": "Files और <span class='hl-green'>Document Analysis</span>",
+      "layout": "grid-2",
+      "items": [
+        { "accent": "cyan", "tag": "COMMAND 1", "title": "सारांश तैयार करें", "body": "“इस 100-पन्नों की PDF का संक्षिप्त सारांश बनाओ।”" },
+        { "accent": "gold", "tag": "COMMAND 2", "title": "मुख्य 10 पॉइंट्स", "body": "“इसके सबसे महत्वपूर्ण 10 पॉइंट अलग निकालो।”" },
+        { "accent": "rose", "tag": "COMMAND 3", "title": "जोखिम और गलतियाँ", "body": "“इसमें मौजूद जोखिम और गलतियाँ पहचानो।”" },
+        { "accent": "green", "tag": "⚠️ SAFETY", "title": "मूल दस्तावेज से जांचें", "body": "आंकड़े, कानूनी जानकारी और वित्तीय निर्णय हमेशा मूल फाइल से verify करें।" }
+      ],
+      "cues": [
+        "अब सोचिए आपके पास 100 पन्नों की PDF है और आपको पूरी फाइल पढ़ने का समय नहीं है।",
+        "आप Claude से कह सकते हैं: इस डॉक्यूमेंट का सारांश बनाओ। इसके सबसे महत्वपूर्ण 10 पॉइंट निकालो। इसमें मौजूद जोखिम और गलतियाँ पहचानो। मेरे लिए इससे एक रिपोर्ट तैयार करो।",
+        "लेकिन एक जरूरी सावधानी है। AI कभी-कभी डॉक्यूमेंट को गलत समझ सकता है या ऐसी बात बता सकता है जो असल फाइल में मौजूद नहीं है। इसलिए महत्वपूर्ण आंकड़े, कानूनी जानकारी और वित्तीय निर्णय हमेशा मूल दस्तावेज से जांचिए।"
+      ]
+    },
+    {
+      "id": "scene-07",
+      "mode": "full",
+      "badge": "SCENE 07 • RESEARCH",
+      "eyebrow": "WEB SEARCH & DEEP RESEARCH",
+      "title": "<span class='hl-gold'>VERIFY</span> BEFORE YOU TRUST",
+      "layout": "grid-2",
+      "items": [
+        { "accent": "cyan", "tag": "SEARCH", "title": "अलग-अलग स्रोतों की तुलना", "body": "केवल सामान्य जवाब नहीं — स्रोतों और तथ्यों की तुलनात्मक खोज।" },
+        { "accent": "gold", "tag": "EXAMPLE", "title": "Rooftop Solar Market", "body": "सरकारी योजनाएँ, सब्सिडी नियम, शुरुआती लागत और उपभोक्ता विकल्प।" },
+        { "accent": "green", "tag": "OUTPUT", "title": "व्यवस्थित रिसर्च रिपोर्ट", "body": "आधिकारिक स्रोतों को प्राथमिकता देकर रिपोर्ट का मजबूत आधार।" },
+        { "accent": "rose", "tag": "RULE", "title": "स्रोत और तारीख जांचें", "body": "AI का जवाब अंतिम सत्य नहीं — नियमों और तारीखों की पुष्टि करें।" }
+      ],
+      "cues": [
+        "अब बात करते हैं Research की। किसी नए बिजनेस, टेक्नोलॉजी या मार्केट के लिए आपको चाहिए सही जानकारी, अलग-अलग स्रोत और तथ्यों की तुलना।",
+        "Claude में उपलब्ध Web Search या Research जैसी सुविधाएँ इसमें मदद करती हैं। उदाहरण के लिए: भारत में Rooftop Solar Market का विश्लेषण करो — सरकारी योजनाएँ, सब्सिडी नियम, लागत और आधिकारिक स्रोत।",
+        "लेकिन याद रखिए, AI का जवाब अंतिम सत्य नहीं है। महत्वपूर्ण जानकारी में स्रोत, तारीख और वास्तविक नियमों की जांच जरूरी है।"
+      ]
+    },
+    {
+      "id": "scene-08",
+      "mode": "full",
+      "badge": "SCENE 08 • PROJECTS",
+      "eyebrow": "LONG-TERM WORKSPACE",
+      "title": "<span class='hl-cyan'>Projects:</span> हर काम का अलग Workspace",
+      "layout": "cards-5",
+      "items": [
+        { "accent": "rose", "tag": "PROBLEM", "title": "बार-बार परिचय", "body": "हर नए चैट में वही संदर्भ दोहराना" },
+        { "accent": "gold", "tag": "WORKSPACE 1", "title": "बिजनेस", "body": "रणनीति, प्लान और दस्तावेज़" },
+        { "accent": "cyan", "tag": "WORKSPACE 2", "title": "वीडियो प्रोडक्शन", "body": "स्क्रिप्ट और स्टोरीबोर्ड" },
+        { "accent": "green", "tag": "WORKSPACE 3", "title": "सॉफ्टवेयर", "body": "कोड और तकनीकी निर्देश" },
+        { "accent": "violet", "tag": "RESULT", "title": "साफ़ Context", "body": "समय बचे, बेहतर परिणाम" }
+      ],
+      "cues": [
+        "हर बार नया चैट खोलने पर आपको फिर से बताना पड़ता है कि आपका प्रोजेक्ट क्या है और आप किस स्टेज पर हैं।",
+        "Projects सुविधा इस काम को व्यवस्थित करने में मदद करती है। आप किसी खास काम के लिए अलग Workspace बनाकर उससे जुड़े निर्देश और फाइलें रख सकते हैं।",
+        "एक Project बिजनेस के लिए, दूसरा वीडियो प्रोडक्शन के लिए, और तीसरा सॉफ्टवेयर डेवलपमेंट के लिए — इससे अलग-अलग कामों का Context साफ रहता है।"
+      ]
+    },
+    {
+      "id": "scene-09",
+      "mode": "full",
+      "badge": "SCENE 09 • MEMORY",
+      "eyebrow": "CONTEXT LAYERS",
+      "title": "<span class='hl-violet'>Memory</span> और Project Context",
+      "layout": "grid-2",
+      "items": [
+        { "accent": "violet", "tag": "MEMORY", "title": "उपयोगी प्राथमिकताएँ", "body": "आगे की बातचीत में आपकी पसंद और काम का संदर्भ समझने में सहायक।" },
+        { "accent": "cyan", "tag": "PROJECT CONTEXT", "title": "स्पष्ट निर्देश & फाइलें", "body": "Memory और Project Instructions एक ही चीज नहीं हैं।" },
+        { "accent": "rose", "tag": "REALITY CHECK", "title": "हमेशा सब याद नहीं रहता", "body": "यह न मानें कि AI हर पुरानी बातचीत की हर बात हमेशा याद रखेगा।" },
+        { "accent": "green", "tag": "BEST PRACTICE", "title": "दस्तावेज़ व्यवस्थित रखें", "body": "महत्वपूर्ण निर्देश साफ लिखें और जरूरी फाइलें प्रोजेक्ट में रखें।" }
+      ],
+      "cues": [
+        "अब बात करते हैं Memory और Context की। आप किस तरह का काम कर रहे हैं और आपकी प्राथमिकताएँ क्या हैं, यह समझना AI के लिए जरूरी है।",
+        "कुछ AI सुविधाएँ उपलब्ध होने पर उपयोगी प्राथमिकताओं को आगे की बातचीत में इस्तेमाल कर सकती हैं। लेकिन Memory और Project Instructions एक ही चीज नहीं हैं।",
+        "इसलिए यह मत मानिए कि AI हर पुरानी बातचीत याद रखेगा। महत्वपूर्ण निर्देश स्पष्ट दें और प्रोजेक्ट के जरूरी दस्तावेज व्यवस्थित रखें।"
+      ]
+    },
+    {
+      "id": "scene-10",
+      "mode": "pip",
+      "badge": "SCENE 10 • CONNECTORS",
+      "eyebrow": "EXTERNAL SERVICES & SECURITY",
+      "title": "Connectors &amp; <span class='hl-rose'>Permissions Safety</span>",
+      "layout": "split-window",
+      "windowTitle": "Connectors & Integrations — Permission Check",
+      "leftTag": "🔌 INTEGRATIONS",
+      "leftTitle": "बाहरी ऐप्स से जुड़ाव",
+      "leftBody": "• फाइलें किसी दूसरे प्लेटफॉर्म पर?\n• डेटा किसी अन्य ऐप में?\n• जहाँ सपोर्ट हो, वहाँ Claude को जोड़ें\n• Workflows में सीधी मदद",
+      "rightTag": "🔒 SECURITY FIRST",
+      "rightTitle": "Permissions हमेशा जाँचें",
+      "rightBody": "• Read Access vs Write Access अलग देखें\n• कौन-सा डेटा पढ़ सकता है?\n• क्या कार्रवाई कर सकता है?\n• बिना जाँचे कभी access न दें!",
+      "cues": [
+        "अगर आपकी फाइलें या डेटा किसी दूसरे प्लेटफॉर्म पर हैं, तो Connectors और Integrations महत्वपूर्ण हो जाते हैं। जहाँ सपोर्ट हो, वहाँ Claude को बाहरी सेवाओं से जोड़ा जा सकता है।",
+        "लेकिन यहाँ Security बहुत महत्वपूर्ण है। किसी भी Connector को जोड़ने से पहले उसकी permissions देखिए — वह कौन-सा डेटा पढ़ सकता है और क्या कार्रवाई कर सकता है। सिर्फ इसलिए access मत दीजिए क्योंकि वह AI के साथ काम करता है।"
+      ]
+    },
+    {
+      "id": "scene-11",
+      "mode": "full",
+      "badge": "SCENE 11 • SKILLS",
+      "eyebrow": "REUSABLE WORKFLOWS",
+      "title": "<span class='hl-green'>Skills:</span> एक बार बनाओ, बार-बार चलाओ",
+      "layout": "cards-5",
+      "items": [
+        { "accent": "rose", "tag": "MANUAL", "title": "वही निर्देश", "body": "रोज़ बार-बार लिखना" },
+        { "accent": "cyan", "tag": "SKILL 1", "title": "रिपोर्ट", "body": "एक जैसा साफ फॉर्मेट" },
+        { "accent": "gold", "tag": "SKILL 2", "title": "कोड समीक्षा", "body": "चेकलिस्ट के साथ रिव्यू" },
+        { "accent": "violet", "tag": "SKILL 3", "title": "वीडियो स्क्रिप्ट", "body": "टोन और संरचना तय" },
+        { "accent": "green", "tag": "TIP", "title": "पहले समझें", "body": "निर्देश और व्यवहार जाँचें" }
+      ],
+      "cues": [
+        "अब सोचिए आप रोज एक जैसा काम करते हैं — वही निर्देश, वही फॉर्मेट, वही प्रक्रिया। ऐसे कामों के लिए Skills जैसी सुविधाएँ उपयोगी हैं।",
+        "एक Skill रिपोर्ट तैयार करने के लिए, एक कोड समीक्षा के लिए, और एक वीडियो की स्क्रिप्ट तैयार करने के लिए।",
+        "इससे बार-बार वही काम समझाने की जरूरत कम हो जाती है। हालांकि किसी Skill को इस्तेमाल करने से पहले उसके निर्देश और व्यवहार को समझना जरूरी है।"
+      ]
+    },
+    {
+      "id": "scene-12",
+      "mode": "full",
+      "badge": "SCENE 12 • VOICE",
+      "eyebrow": "NATURAL CONVERSATION",
+      "title": "Voice Mode: <span class='hl-cyan'>बोलकर काम करें</span>",
+      "layout": "voice-wave",
+      "items": [
+        { "accent": "cyan", "tag": "ON THE GO", "title": "चलते-फिरते आइडिया", "body": "टाइप करने के बजाय बोलकर चर्चा करें।" },
+        { "accent": "gold", "tag": "FLEXIBLE", "title": "लाइव निर्देश बदलें", "body": "बातचीत के दौरान सवाल पूछें और दिशा बदलें।" },
+        { "accent": "violet", "tag": "NOTE", "title": "उपलब्धता अलग हो सकती है", "body": "प्लेटफॉर्म और प्लान के अनुसार सीमाएँ भिन्न होती हैं।" }
+      ],
+      "cues": [
+        "अब AI से बातचीत केवल लिखकर ही नहीं करनी पड़ती। जहाँ Voice Mode उपलब्ध है, वहाँ आप बोलकर भी बातचीत कर सकते हैं।",
+        "आप अपने विचार बोल सकते हैं, सवाल पूछ सकते हैं और बातचीत के दौरान अपने निर्देश बदल सकते हैं। हालांकि Voice सुविधाओं की उपलब्धता और सीमाएँ प्लेटफॉर्म और प्लान के अनुसार अलग हो सकती हैं।"
+      ]
+    },
+    {
+      "id": "scene-13",
+      "mode": "full",
+      "badge": "SCENE 13 • DOCS & SLIDES",
+      "eyebrow": "PROFESSIONAL OUTPUTS",
+      "title": "Writing, Design, <span class='hl-gold'>Docs &amp; Slides</span>",
+      "layout": "grid-2",
+      "items": [
+        { "accent": "cyan", "tag": "USE CASES", "title": "प्रस्ताव, रिपोर्ट और लेख", "body": "क्लाइंट प्रपोजल, बिजनेस रिपोर्ट और लंबे लेखों को सरल भाषा में बदलना।" },
+        { "accent": "gold", "tag": "SMART PROMPT", "title": "Audience + उद्देश्य + Format", "body": "“10 स्लाइड की रूपरेखा: हर स्लाइड का संदेश, आंकड़े और बोलने के नोट्स।”" },
+        { "accent": "green", "tag": "OUTPUT", "title": "व्यवस्थित शुरुआती ड्राफ्ट", "body": "साफ़ Content, Structure और तेज तैयारी।" },
+        { "accent": "rose", "tag": "KEY LESSON", "title": "तथ्य और कहानी ज़रूरी", "body": "अच्छी प्रेजेंटेशन सिर्फ सुंदर शब्दों से नहीं, सही तथ्यों से बनती है।" }
+      ],
+      "cues": [
+        "बिजनेस प्रेजेंटेशन, क्लाइंट प्रस्ताव, रिपोर्ट या किसी लंबे लेख को सरल बनाना — Claude Content, Structure और Draft तैयार करने में मदद कर सकता है।",
+        "आप Audience, उद्देश्य और Format बताइए — जैसे 10 स्लाइड की प्रेजेंटेशन की रूपरेखा, हर स्लाइड का मुख्य संदेश, जरूरी आंकड़े और बोलने के नोट्स।",
+        "लेकिन याद रखिए, अच्छी प्रेजेंटेशन केवल सुंदर शब्दों से नहीं बनती — उसमें सही तथ्य, स्पष्ट कहानी और उपयोगी जानकारी भी जरूरी है।"
+      ]
+    },
+    {
+      "id": "scene-14",
+      "mode": "pip",
+      "badge": "SCENE 14 • CLAUDE CODE",
+      "eyebrow": "CODING & AUTOMATION",
+      "title": "<span class='hl-green'>Claude Code</span> और Automation",
+      "layout": "code-window",
+      "windowTitle": "Claude Code — Build, Debug & Verify Safely",
+      "codeText": "// Example Instructions:\n1. \"मेरे लिए एक साधारण बिजनेस वेबसाइट बनाओ।\"\n2. \"इस प्रोजेक्ट के कोड में Error खोजो।\"\n3. \"यह फीचर जोड़ो — मौजूदा Functionality खराब मत करना।\"\n4. \"पहले मौजूदा कोड समझो, फिर बदलाव की योजना बनाओ।\"\n\n// Safety Gates Before Production:\n[✓] Code Testing   [✓] Security Check   [✓] Backup & Git",
+      "cues": [
+        "अब हम पहुँच गए हैं सबसे शक्तिशाली हिस्से पर — Coding और Automation. Claude की Coding क्षमताएँ कोड समझने, लिखने, सुधारने और Debugging में सहायता कर सकती हैं।",
+        "आप कह सकते हैं: मेरे लिए साधारण वेबसाइट बनाओ। कोड में Error खोजो। पहले मौजूदा कोड समझो, फिर बदलाव की योजना बनाओ।",
+        "लेकिन AI से कोड लिखवाना और एक सुरक्षित Software बनाना दो अलग बातें हैं। कोड को टेस्ट करें, Security जांचें, और बदलाव से पहले Backup व Version Control रखें। बिना जांचे Production में मत भेजिए।"
+      ]
+    },
+    {
+      "id": "scene-15",
+      "mode": "full",
+      "badge": "SCENE 15 • SAFETY",
+      "eyebrow": "LIMITATIONS & SECURITY",
+      "title": "<span class='hl-rose'>AI CAN BE WRONG.</span> 3 नियम",
+      "layout": "grid-2",
+      "items": [
+        { "accent": "rose", "tag": "REALITY", "title": "Claude परफेक्ट नहीं है", "body": "गलत या पुरानी जानकारी, निर्देश गलत समझना या आत्मविश्वास के साथ त्रुटि।" },
+        { "accent": "gold", "tag": "RULE 1", "title": "तथ्यों को Verify करें", "body": "हर महत्वपूर्ण आंकड़े और जानकारी की स्वतंत्र पुष्टि करें।" },
+        { "accent": "cyan", "tag": "RULE 2", "title": "निजी डेटा सुरक्षित रखें", "body": "संवेदनशील जानकारी साझा करने से पहले सावधानी बरतें।" },
+        { "accent": "green", "tag": "RULE 3", "title": "परिणाम हमेशा जांचें", "body": "किसी भी बाहरी कार्रवाई, फाइल बदलाव या deployment से पहले जांच करें।" }
+      ],
+      "cues": [
+        "अब एक सच्चाई समझना बहुत जरूरी है। Claude कितना भी शक्तिशाली क्यों न हो, यह परफेक्ट नहीं है। यह गलत जवाब, पुरानी जानकारी या आत्मविश्वास के साथ गलत तथ्य दे सकता है।",
+        "इसलिए तीन नियम हमेशा याद रखिए: पहला, महत्वपूर्ण तथ्यों को Verify कीजिए। दूसरा, निजी और संवेदनशील डेटा साझा करने से पहले सावधानी बरतिए। तीसरा, किसी भी बाहरी कार्रवाई, फाइल बदलाव या deployment से पहले परिणाम जांचिए।",
+        "AI आपका काम आसान कर सकता है, लेकिन आपकी जिम्मेदारी खत्म नहीं करता।"
+      ]
+    },
+    {
+      "id": "scene-16",
+      "mode": "full",
+      "badge": "SCENE 16 • FINALE",
+      "eyebrow": "FINAL TAKEAWAY • SANSKAROOT",
+      "title": "<span class='hl-gold'>LEARN AI.</span> BUILD MORE. THINK BIG.",
+      "layout": "cards-5",
+      "items": [
+        { "accent": "cyan", "tag": "✓", "title": "Context", "body": "पूरी जानकारी दें" },
+        { "accent": "gold", "tag": "✓", "title": "Clear Prompt", "body": "साफ़ निर्देश लिखें" },
+        { "accent": "green", "tag": "✓", "title": "Verify", "body": "परिणाम जाँचें" },
+        { "accent": "violet", "tag": "✓", "title": "Iterate", "body": "लगातार सुधार करें" },
+        { "accent": "rose", "tag": "✓", "title": "Workflow", "body": "सिस्टम तैयार करें" }
+      ],
+      "cues": [
+        "तो आज हमने देखा कि Claude AI केवल एक Chatbot नहीं है। सही तरीके से इस्तेमाल करने पर यह Research, Writing, Document Analysis, Prototyping, Coding और Workflows में आपकी मदद कर सकता है।",
+        "लेकिन सबसे बड़ी बात आपका तरीका है। सामान्य सवाल पूछोगे तो सामान्य जवाब मिलेंगे। सही Context, स्पष्ट निर्देश, जांच और लगातार सुधार से आप कहीं बेहतर काम करवा सकते हैं।",
+        "भविष्य में सबसे ज्यादा फायदा उसे मिलेगा जो AI को सही तरीके से इस्तेमाल करना जानता है। आज ही Claude खोलिए, एक छोटा काम चुनिए और अपना AI Workflow बनाइए।",
+        "कमेंट में बताइए आप Claude का इस्तेमाल सबसे पहले किस काम के लिए करेंगे — Research, Business, Coding या Content Creation? मिलते हैं अगले वीडियो में। सीखते रहिए, बनाते रहिए!"
+      ]
+    }
+  ]
+}
