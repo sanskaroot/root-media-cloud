@@ -549,21 +549,32 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
    - **Best Free-Tier Indian Voices:** Default **`hi-IN-SwaraNeural`** (Hindi/Hinglish); optional `hi-IN-MadhurNeural`, `en-IN-NeerjaExpressiveNeural`, `en-IN-PrabhatNeural`.
    - **Auto-Fallback:** If `AZURE_SPEECH_KEY` / `AZURE_SPEECH_REGION` is missing or monthly safe cap is reached, fall back automatically to free `edge-tts` so builds never fail.
 0. **RULE #0 — MANDATORY: READ THE LATEST BENCHMARK BEFORE BUILDING ANY VIDEO.**
-   - Before writing ANY storyboard, HTML, script, or workflow YAML, **every human and AI agent MUST read `REGISTER.md` and the latest benchmark file (`register/MASTER_EXPLAINER_ENGINE_V4_2_RAPID_CUT_STANDARD.md`) completely.** Never build from memory or shortcuts.
-7. **Rapid-Cut Shot Cap (`≤ 5.0s` per Shot) & Continuous Camera Motion (`v4.2`):**
+   - Before writing ANY storyboard, HTML, script, or workflow YAML, **every human and AI agent MUST read `REGISTER.md` and the latest benchmark file (`register/MASTER_EXPLAINER_ENGINE_V4_3_STORY_FLOW_STANDARD.md`) completely.** Never build from memory or shortcuts.
+7. **Rapid-Cut Shot Cap (`≤ 5.0s` per Shot) & Continuous Camera Motion (`v4.2`/`v4.3`):**
    - **Never** leave one static layout on screen for 10s, 30s, or 60s. (Audit lesson from `claude-full-v4-1` Run `#52034341433`: 16 long 37–68s scenes whose entrances ended in ~2s became frozen slideshows.)
-   - Every **2.5–5.0 seconds** MUST deliver a real visual cut, new shot composition, or virtual camera angle change (`punch-in zoom 1.0→1.12`, `lateral pan`, `wide ↔ close-up ↔ split-screen`) + `light-sweep` + `whoosh` SFX + active foreground motion (counters, typing, cursor click, self-drawing SVG strokes).
-8. **Sentence-Level Audio-Driven Cuts (Zero Overlap + Single Consistent Speaker):**
-   - Generate one short Azure `hi-IN-SwaraNeural` MP3 per sentence/beat (exact `ffprobe` duration). If a sentence runs `> 5.0s`, split its **visuals** into 2+ rapid `2.5–4.0s` sub-shots under that single audio track.
-   - Maintain one steady, warm single-speaker tone (`general` style, subtle `±1–3%` prosody).
+   - Every **2.5–5.0 seconds** MUST deliver a real visual cut, new shot composition, or virtual camera angle change (`punch-in zoom 1.0→1.12`, `lateral pan`, `wide ↔ close-up ↔ split-screen`) + `light-sweep` + `whoosh` SFX + active foreground motion (counters, live character typing with blinking caret, cursor click, self-drawing SVG strokes).
+8. **Flowing Storyteller Audio + Zero Overlap (`v4.3`):**
+   - Synthesize cohesive documentary arcs in continuous Azure `hi-IN-SwaraNeural` SSML `storyteller` calls (avoid choppy per-sentence gaps). Keep consistent single-speaker tone under the `450k/mo` free-tier cap.
+   - Measure exact duration with `ffprobe` and map rapid `≤ 5.0s` visual sub-shots across the audio track.
 9. **Fail-Closed Anti-Static-Frame QC Gate (Mandatory in CI):**
    - Every production render workflow MUST check frame-to-frame motion via FFmpeg at `1 fps` and **fail closed** if any `> 4.0s` window is static. Never release a video that fails motion QC.
 
 
+## Master Explainer Engine Benchmark v4.3 — Story-Flow & Live-Typing Standard (CURRENT ACTIVE) — 2026-12-27
+
+- **Detailed Standard:** `register/MASTER_EXPLAINER_ENGINE_V4_3_STORY_FLOW_STANDARD.md`
+- **Verified Pilot:** `explainer-engine-v4/claude-v4-3-hook-60s/` (`build_hook_v4_3.py` + `azure_tts.py` `storyteller` preset)
+- **PR:** `#164` (`https://github.com/sanskaroot/root-media-cloud/pull/164`) — **MERGED**
+- **Run:** `#52130084738` (**SUCCESS** in `2m 56s`)
+- **Direct MP4:** `https://github.com/sanskaroot/root-media-cloud/releases/download/claude-v4-3-hook-60s/claude-v4-3-hook-60s.mp4` (`78.87s`, `32,920,556 bytes` / `31.4 MiB`, `1280×720 / 30 fps`)
+- **Upgrades Locked:** Single unbroken Azure SSML `storyteller` voice (`rate="-2%"`, `pitch="-1%"`, measured `122.3 WPM` / `10.23 chars/sec` — speed calibration pending), live character-by-character typing with blinking caret on every shot, topic-related floating parallax background glyphs + orbit rings + gliding data streams.
+- **Rule #9 QC Verified:** `frames=79`, `avg_diff=4.557` (+12.4% vs v4.2), `min_diff=1.285` (+28.2% vs v4.2), `max_diff=20.887`, **`max_consecutive_static_seconds=0`**.
+
+
 ## Audit Record — `claude-full-v4-1` (Run `#52034341433`) — 2026-12-27
 
-- **Status:** **SUPERSEDED / STATIC REGRESSION IDENTIFIED (FIXED IN `v4.2`)**
-- **Reference:** `register/MASTER_EXPLAINER_ENGINE_V4_2_RAPID_CUT_STANDARD.md`
+- **Status:** **SUPERSEDED / STATIC REGRESSION IDENTIFIED (FIXED IN `v4.2` & `v4.3`)**
+- **Reference:** `register/MASTER_EXPLAINER_ENGINE_V4_3_STORY_FLOW_STANDARD.md`
 - **Verified Evidence:** Azure F0 worked cleanly (`8,677 / 450,000 chars`, ~1.9%), MP4 built (`76,703,735 bytes`, `839.0s`). Rejected after user review because 16 long 37–68s scenes lacked rapid cuts and camera motion after initial 2s entrances.
 
 
