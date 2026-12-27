@@ -34,12 +34,10 @@
 ### A. Unbroken Documentary Storyteller Voice (`azure_tts.py`)
 - Synthesize **each cohesive narrative arc / hook in ONE continuous Azure F0 SSML request** using `emotion="storyteller"` (avoid splitting into separate per-sentence HTTP calls with artificial `0.22s` silence gaps).
 - **Voice:** `hi-IN-SwaraNeural` (region `centralindia`), strict F0 free-tier guard **`450,000 chars/month`** with auto-fallback to `edge-tts`.
-- **Current `v4.3` measured speed (pending user-selected speedup calibration):**
-  - SSML preset: `style="general"`, `rate="-2%"`, `pitch="-1%"`
-  - Inline `<break>` marks: `...` → `220ms`, `—` → `160ms`, `।` → `180ms`, `!` / `?` → `260ms`
-  - Hook script: **159 words / 798 characters**
-  - Measured voice duration: **`78.02s`** (total video with `0.18s` lead + padding: `78.87s`)
-  - Effective pace: **`122.3 WPM`** (`10.23 chars/sec`)
+- **Locked `storyteller` voice speed (confirmed by user 2026-12-27):**
+  - SSML preset: `style="general"`, **`rate="+10%"`**, `pitch="+0%"` (~**`137.2 WPM`**, `~69.5s` on the 798-char hook)
+  - Inline `<break>` marks: `...` → `170ms`, `—` → `140ms`, `।` → `150ms`, `!` / `?` → `200ms`
+  - (`v4.3` baseline `#52130084738` was measured at `rate="-2%"` = `78.02s` / `122.3 WPM`; `+10%` is now locked for `v4.3+` and `v5.0`.)
 - **Speed calibration table (for next iteration once user confirms):**
   - `rate="0%"` → ~`76.5s` (`124.8 WPM`)
   - `rate="+5%"` → ~`72.8s` (`131.0 WPM`)
