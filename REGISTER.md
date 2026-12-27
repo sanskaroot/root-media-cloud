@@ -549,18 +549,29 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
    - **Best Free-Tier Indian Voices:** Default **`hi-IN-SwaraNeural`** (Hindi/Hinglish); optional `hi-IN-MadhurNeural`, `en-IN-NeerjaExpressiveNeural`, `en-IN-PrabhatNeural`.
    - **Auto-Fallback:** If `AZURE_SPEECH_KEY` / `AZURE_SPEECH_REGION` is missing or monthly safe cap is reached, fall back automatically to free `edge-tts` so builds never fail.
 0. **RULE #0 — MANDATORY: READ THE LATEST BENCHMARK BEFORE BUILDING ANY VIDEO.**
-   - Before writing ANY storyboard, HTML, script, or workflow YAML, **every human and AI agent MUST read `REGISTER.md` and the latest benchmark file (`register/MASTER_EXPLAINER_ENGINE_V4_3_STORY_FLOW_STANDARD.md`) completely.** Never build from memory or shortcuts.
-7. **Rapid-Cut Shot Cap (`≤ 5.0s` per Shot) & Continuous Camera Motion (`v4.2`/`v4.3`):**
+   - Before writing ANY storyboard, HTML, script, or workflow YAML, **every human and AI agent MUST read `REGISTER.md` and the latest benchmark file (`register/MASTER_EXPLAINER_ENGINE_V5_BENCHMARK.md`) completely.** Never build from memory or shortcuts.
+7. **Rapid-Cut Shot Cap (`≤ 5.0s` per Shot) & Continuous Dual-Layer Motion (`v4.2`–`v5.0`):**
    - **Never** leave one static layout on screen for 10s, 30s, or 60s. (Audit lesson from `claude-full-v4-1` Run `#52034341433`: 16 long 37–68s scenes whose entrances ended in ~2s became frozen slideshows.)
-   - Every **2.5–5.0 seconds** MUST deliver a real visual cut, new shot composition, or virtual camera angle change (`punch-in zoom 1.0→1.12`, `lateral pan`, `wide ↔ close-up ↔ split-screen`) + `light-sweep` + `whoosh` SFX + active foreground motion (counters, live character typing with blinking caret, cursor click, self-drawing SVG strokes).
-8. **Flowing Storyteller Audio + Zero Overlap (`v4.3`):**
-   - Synthesize cohesive documentary arcs in continuous Azure `hi-IN-SwaraNeural` SSML `storyteller` calls (avoid choppy per-sentence gaps). Keep consistent single-speaker tone under the `450k/mo` free-tier cap.
-   - Measure exact duration with `ffprobe` and map rapid `≤ 5.0s` visual sub-shots across the audio track.
+   - Every **1.5–4.5 seconds** MUST deliver a real visual cut, camera angle move, or concrete internal UI/matrix interaction (unit grid fill, browser cursor click, live typing, Figma highlight box, waveform cut, laser scan) + `light-sweep` + crisp SFX.
+8. **Flowing Storyteller Audio (`+10%` Locked) + Word-Synced Pill Captions + Ducked BGM (`v5.0`):**
+   - Synthesize cohesive documentary arcs in continuous Azure `hi-IN-SwaraNeural` SSML `storyteller` calls locked at **`rate="+10%"` (`~137.2 WPM`)** under the `450k/mo` F0 free-tier cap (`azure_tts.py`).
+   - Drive **Word-Synced Highlight Pill Captions** via `WordBoundary` / `faster-whisper` timestamps, and mix continuous subtle BGM via FFmpeg `sidechaincompress` + SFX to **`-14.0 LUFS`** (zero dead air).
 9. **Fail-Closed Anti-Static-Frame QC Gate (Mandatory in CI):**
    - Every production render workflow MUST check frame-to-frame motion via FFmpeg at `1 fps` and **fail closed** if any `> 4.0s` window is static. Never release a video that fails motion QC.
 
 
-## Master Explainer Engine Benchmark v4.3 — Story-Flow & Live-Typing Standard (CURRENT ACTIVE) — 2026-12-27
+## Master Explainer Engine Benchmark v5.0 — Reverse-Engineered Production Standard (CURRENT ACTIVE) — 2026-12-27
+
+- **Detailed Standard:** `register/MASTER_EXPLAINER_ENGINE_V5_BENCHMARK.md`
+- **Source References Analyzed (Release `v5-style-references`):**
+  1. `I1.mp4` (`@buildwithkodo`, `720×1280`, `30 fps`, `45.44s`, `-14.08 LUFS`, `motion_avg=9.51`): Editorial cream graph-paper (`#F6F4EC`), segmented top step bar, animated 96-VRAM block grid, Chrome Colab cursor walkthrough, 5-pose bottom-left cartoon mascot, white pill word-highlighted captions, 5-bar waveform footer, continuous ducked BGM (`p10=-19.8 dBFS`).
+  2. `I2.mp4` (`@srtech.ai`, `720×1280`, `30 fps`, `71.74s`, `-14.14 LUFS`, `motion_avg=17.15`, `min=3.08`, `max=112.04`): High-energy white/magenta radial studio (`#EC4899`) + climax dark flip (`#0B0820`), Figma selection-handle headline boxes, scrolling feature cards with live GitHub/code/app previews, pink hand-drawn highlight boxes, FFmpeg scissors waveform cut animation, pink word-synced pill captions.
+  3. `I3.mp4` (`Boring Traders`, `720×1280`, `30 fps`, `87.88s`, `-14.20 LUFS`, `motion_avg=4.45`): Archival cream ledger (`#F7F4EA`) + olive gold (`#9A7B1C`), persistent 4-step top pill rail, 1,238 green / 1 red day matrix counter, live order-book spread + X-ray volume footprint candlestick zoom, bottom question card, gold italic keyword captions.
+  4. `Y1.mp4` (`@nexoratechai1` / `J_4teVm6rUs`, `720×1280`, `30 fps`, `73.90s`, `-14.18 LUFS`, `motion_avg=7.33`): Dark obsidian cyber studio (`#050907`) + neon emerald (`#22C55E`), 4-node connected stepper, macOS drag-drop & terminal UI mockups, laser-scanner style extraction (`✔ TRANSITIONS / ANIMATIONS / SOUND DESIGN`), live interactive preview toggles, neon green pill captions.
+- **Core v5.0 Formula:** HyperFrames `0.10.72` + GSAP `3.14.2` + Azure `hi-IN-SwaraNeural` (`+10%` locked) + `WordBoundary`/`faster-whisper` word-synced pill captions + dual themes (`v5-Editorial-Light` & `v5-Cyber-Dark`) + continuous ducked BGM (`-14 LUFS`) + Rule #9 fail-closed motion QC.
+
+
+## Master Explainer Engine Benchmark v4.3 — Story-Flow & Live-Typing Standard (SUPERSEDED BY v5.0) — 2026-12-27
 
 - **Detailed Standard:** `register/MASTER_EXPLAINER_ENGINE_V4_3_STORY_FLOW_STANDARD.md`
 - **Verified Pilot:** `explainer-engine-v4/claude-v4-3-hook-60s/` (`build_hook_v4_3.py` + `azure_tts.py` `storyteller` preset)
