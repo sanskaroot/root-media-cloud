@@ -168,3 +168,57 @@ def synthesize(
         "monthly_cap": AZURE_MONTHLY_SAFE_CAP,
         "boundaries": boundaries,
     }
+
+
+def align_word_timings(
+    text: str,
+    target_dur: float,
+    voice: str = DEFAULT_VOICE,
+    rate: str = "+10%",
+    existing_boundaries: list[dict] | None = None,
+) -> list[dict]:
+    """Returns word-level {word, start, end} list aligned to `target_dur` seconds.
+
+    Uses `existing_boundaries` if present; otherwise queries free `edge-tts` WordBoundary
+    (same SwaraNeural acoustic model, zero Azure char quota) and linearly scales to `target_dur`,
+    falling back to weighted character-length distribution if offline.
+    """
+    import tempfile
+
+    boundaries = list(existing_boundaries or [])
+    if not boundaries:
+        try:
+            with tempfile.NamedTemporaryFile(suffix=".mp3", delete=True) as tmp:
+                boundaries = asyncio.run(_edge_fallback(text, voice, Path(tmp.name), rate=rate))
+        except Exception as exc:
+            print(f"[WORD-SYNC] edge-tts boundary fetch skipped ({exc}); using weighted fallback.")
+            boundaries = []
+
+    if boundaries:
+        last_end = max(b["offset_s"] + max(b["duration_s"], 0.12) for b in boundaries)
+        scale = (target_dur / last_end) if last_end > 0 else 1.0
+        aligned = []
+        for idx, b in enumerate(boundaries):
+            st = round(b["offset_s"] * scale, 3)
+            en = round((b["offset_s"] + max(b["duration_s"], 0.14)) * scale, 3)
+            if idx + 1 < len(boundaries):
+                nxt = round(boundaries[idx + 1]["offset_s"] * scale, 3)
+                en = max(en, nxt)
+            aligned.append({"word": b["text"], "start": st, "end": min(round(target_dur, 3), en)})
+        if aligned:
+            aligned[-1]["end"] = round(target_dur, 3)
+            return aligned
+
+    words = [w for w in text.split() if w.strip()]
+    weights = [max(2, len(w.strip(".,!?।—…"))) for w in words]
+    total_w = sum(weights) or 1
+    cur = 0.0
+    aligned = []
+    for w, wt in zip(words, weights):
+        d = (wt / total_w) * target_dur
+        aligned.append({"word": w, "start": round(cur, 3), "end": round(cur + d, 3)})
+        cur += d
+    if aligned:
+        aligned[-1]["end"] = round(target_dur, 3)
+    return aligned
+

@@ -1,0 +1,8 @@
+{
+  "name": "claude-v5-pilot-60s",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "gsap": "3.14.2"
+  }
+}
