@@ -1,0 +1,9 @@
+{
+  "name": "claude-pilot-v4-1",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Claude AI Masterclass v4.1 Pilot — 7 distinct kinetic beats (~38s), Azure SSML Emotions TTS (hi-IN-SwaraNeural, F0 free-tier guarded), synthesized SFX (whoosh/pop/chime), and direct GitHub Release MP4.",
+  "dependencies": {
+    "gsap": "3.14.2"
+  }
+}

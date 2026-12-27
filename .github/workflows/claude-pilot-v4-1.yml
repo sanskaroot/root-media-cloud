@@ -1,0 +1,69 @@
+name: Claude AI Masterclass v4.1 Pilot (38s Azure Emotions + Direct MP4)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: claude-pilot-v4-1
+  cancel-in-progress: false
+jobs:
+  render-claude-pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Set up Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.19.0'
+      - name: Set up Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install FFmpeg and edge-tts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          pip install --no-cache-dir edge-tts
+      - name: Install Node dependencies
+        run: npm install --prefix explainer-engine-v4/claude-pilot-v4-1
+      - name: Generate Azure Free-Tier SSML Emotion Voice & SFX Mix
+        env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ vars.AZURE_SPEECH_REGION }}
+        run: |
+          cd explainer-engine-v4/claude-pilot-v4-1
+          python3 mix_audio.py
+      - name: Lint and render 38s 30fps pilot
+        env:
+          HYPERFRAMES_NO_UPDATE_CHECK: '1'
+          HYPERFRAMES_SKIP_SKILLS: '1'
+          DO_NOT_TRACK: '1'
+        run: |
+          mkdir -p renders
+          cd explainer-engine-v4/claude-pilot-v4-1
+          npx --yes hyperframes@0.10.72 lint index.html
+          npx --yes hyperframes@0.10.72 render . \
+            --output ../../renders/claude-pilot-silent.mp4 \
+            --fps 30 --quality high --workers 1
+          ffmpeg -y -i ../../renders/claude-pilot-silent.mp4 \
+            -i assets/audio/pilot-mixed-38s.m4a \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a copy -shortest \
+            ../../renders/claude-ai-masterclass-v4-1-pilot.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,codec_type,width,height,r_frame_rate -of json ../../renders/claude-ai-masterclass-v4-1-pilot.mp4 | tee ../../renders/claude-pilot-ffprobe.json
+      - name: Publish direct MP4 to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="claude-pilot-v4-1"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Claude AI Masterclass v4.1 — 38s Oscar-Grade Pilot" --notes "Direct MP4 download: 7 distinct kinetic beats (38s), Azure AI Speech F0 Free-Tier SSML emotions (hi-IN-SwaraNeural, centralindia), synthesized whoosh/pop/chime SFX, 1280x720 30fps, -14 LUFS."
+          gh release upload "$TAG" renders/claude-ai-masterclass-v4-1-pilot.mp4 --clobber
+      - name: Upload TTS meta log & ffprobe QC artifact
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: claude-pilot-v4-1-qc
+          path: |
+            renders/claude-pilot-ffprobe.json
+            explainer-engine-v4/claude-pilot-v4-1/assets/audio/tts_meta_log.json
+          retention-days: 3

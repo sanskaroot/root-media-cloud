@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280,height=720,initial-scale=1">
+<title>CLAUDE AI MASTERCLASS — v4.1 Oscar-Grade Pilot (38s)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@600;700;800;900&family=Poppins:wght@700;800;900&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #07122B;
+    color: #FFFFFF;
+    font-family: "Poppins", "Noto Sans Devanagari", system-ui, sans-serif;
+  }
+
+  #stage {
+    position: relative;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 50% 44%, rgba(47, 128, 255, 0.28) 0%, rgba(47, 128, 255, 0.06) 44%, transparent 72%),
+      linear-gradient(155deg, #07122B 0%, #0A1C42 52%, #050C1F 100%);
+  }
+
+  .grid-floor {
+    position: absolute;
+    inset: -90px;
+    z-index: 0;
+    background-image:
+      linear-gradient(rgba(27, 58, 107, 0.65) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(27, 58, 107, 0.65) 1px, transparent 1px);
+    background-size: 54px 54px;
+    transform: perspective(650px) rotateX(22deg);
+    transform-origin: 50% 66%;
+    opacity: 0.56;
+  }
+
+  #particles {
+    position: absolute;
+    inset: 0;
+    width: 1280px;
+    height: 720px;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .light-sweep {
+    position: absolute;
+    top: -120px;
+    left: -420px;
+    width: 340px;
+    height: 980px;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+    transform: rotate(22deg);
+  }
+
+  .brand-bug {
+    position: absolute;
+    left: 34px;
+    top: 24px;
+    z-index: 25;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: rgba(255, 255, 255, 0.66);
+  }
+  .brand-bug span { color: #FFC83D; }
+
+  .beat-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 64px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* BEAT 1: Timer Hook */
+  .b1-kicker { font-size: 28px; font-weight: 800; color: #93C5FD; margin-bottom: 18px; letter-spacing: 0.6px; }
+  .digital-clock {
+    font-size: 124px; font-weight: 900; letter-spacing: 4px; line-height: 1;
+    color: #FFFFFF; padding: 20px 46px; border-radius: 26px;
+    background: rgba(11, 27, 63, 0.78);
+    border: 2px solid rgba(47, 128, 255, 0.58);
+    text-shadow: 0 0 36px rgba(47, 128, 255, 0.85);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 0 32px rgba(47, 128, 255, 0.18);
+  }
+  .b1-sub { margin-top: 24px; font-size: 30px; font-weight: 800; color: #FFC83D; }
+
+  /* BEAT 2: ASK LESS. CREATE MORE. */
+  .hero-stack { text-align: center; }
+  .hero-line1 { font-size: 92px; font-weight: 900; line-height: 1.05; color: #FFFFFF; letter-spacing: -1px; }
+  .hero-line2 {
+    font-size: 102px; font-weight: 900; line-height: 1.05; color: #FFC83D; letter-spacing: -1px;
+    text-shadow: 0 0 44px rgba(255, 200, 61, 0.6);
+  }
+  .hero-sub { margin-top: 22px; font-size: 30px; font-weight: 700; color: #93C5FD; }
+
+  /* BEAT 3: 5 Rapid Role Cards */
+  .roles-title { font-size: 40px; font-weight: 900; margin-bottom: 30px; color: #FFFFFF; }
+  .roles-title span { color: #FFC83D; }
+  .roles-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; width: 1120px; }
+  .role-card {
+    padding: 26px 14px; border-radius: 20px; text-align: center;
+    background: rgba(11, 27, 63, 0.86);
+    border: 2px solid rgba(47, 128, 255, 0.45);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  }
+  .role-icon { font-size: 42px; margin-bottom: 10px; }
+  .role-name { font-size: 21px; font-weight: 900; color: #FFFFFF; }
+  .role-hi { font-size: 15px; font-weight: 700; color: #FFC83D; margin-top: 4px; }
+
+  /* BEAT 4: ZERO -> PRO */
+  .zp-badge {
+    padding: 8px 22px; border-radius: 999px; margin-bottom: 22px;
+    font-size: 16px; font-weight: 800; letter-spacing: 3px;
+    color: #07122B; background: #FFC83D;
+  }
+  .zp-row { display: flex; align-items: center; gap: 36px; }
+  .zp-word { font-size: 122px; font-weight: 900; line-height: 1; letter-spacing: -2px; }
+  .zp-zero { color: #FF5C5C; text-shadow: 0 0 38px rgba(255, 92, 92, 0.55); }
+  .zp-pro  { color: #FFC83D; text-shadow: 0 0 44px rgba(255, 200, 61, 0.65); }
+  .zp-sub  { margin-top: 24px; font-size: 34px; font-weight: 800; color: #FFFFFF; }
+
+  /* BEAT 5: Split Comparison != */
+  .cmp-wrap { display: flex; align-items: center; gap: 28px; width: 1080px; }
+  .cmp-card {
+    flex: 1; padding: 34px 30px; border-radius: 22px;
+    background: rgba(11, 27, 63, 0.88);
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.5);
+  }
+  .cmp-bad  { border: 2.5px solid #FF5C5C; }
+  .cmp-good { border: 2.5px solid #22C55E; box-shadow: 0 22px 48px rgba(0, 0, 0, 0.5), 0 0 32px rgba(34, 197, 94, 0.22); }
+  .cmp-tag  { font-size: 16px; font-weight: 900; letter-spacing: 2px; margin-bottom: 12px; }
+  .cmp-h    { font-size: 34px; font-weight: 900; margin-bottom: 12px; }
+  .cmp-p    { font-size: 20px; font-weight: 600; color: #CBD5E1; line-height: 1.45; }
+  .neq-mid  { font-size: 96px; font-weight: 900; color: #FFC83D; text-shadow: 0 0 36px rgba(255, 200, 61, 0.65); }
+
+  /* BEAT 6: 3 Power Pillars */
+  .out-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; width: 1040px; }
+  .out-card {
+    padding: 32px 24px; border-radius: 22px; text-align: center;
+    background: rgba(11, 27, 63, 0.86);
+    border: 2px solid rgba(47, 128, 255, 0.45);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+  }
+  .check-circle { width: 66px; height: 66px; margin: 0 auto 14px; }
+  .out-title { font-size: 26px; font-weight: 900; color: #FFFFFF; }
+  .out-desc  { font-size: 17px; font-weight: 600; color: #93C5FD; margin-top: 8px; line-height: 1.35; }
+  .b6-head   { font-size: 42px; font-weight: 900; color: #FFC83D; margin-bottom: 28px; }
+
+  /* BEAT 7: Interactive claude.ai UI Window */
+  .ui-window {
+    width: 980px; border-radius: 22px; overflow: hidden;
+    background: rgba(10, 22, 48, 0.94);
+    border: 2px solid rgba(47, 128, 255, 0.56);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.62), 0 0 46px rgba(47, 128, 255, 0.24);
+    position: relative;
+  }
+  .ui-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 20px; background: rgba(20, 38, 76, 0.96);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 14px; font-weight: 700; color: #93C5FD;
+  }
+  .dots { display: flex; gap: 8px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot.r { background: #FF5C5C; } .dot.y { background: #FFC83D; } .dot.g { background: #22C55E; }
+  .ui-body { padding: 30px 36px 34px; }
+  .prompt-label { font-size: 14px; font-weight: 800; letter-spacing: 2px; color: #FFC83D; margin-bottom: 10px; }
+  .prompt-box {
+    min-height: 104px; padding: 18px 22px; border-radius: 16px;
+    background: #061024; border: 2px solid rgba(255, 200, 61, 0.55);
+    font-size: 25px; font-weight: 700; color: #FFFFFF; line-height: 1.4;
+  }
+  .caret { display: inline-block; width: 4px; height: 28px; background: #FFC83D; vertical-align: middle; margin-left: 4px; }
+  .ui-footer { margin-top: 22px; display: flex; align-items: center; justify-content: space-between; }
+  .chip-row { display: flex; gap: 10px; }
+  .ui-chip {
+    padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 800;
+    background: rgba(47, 128, 255, 0.18); border: 1.5px solid rgba(47, 128, 255, 0.5); color: #BAE6FD;
+  }
+  .ui-chip.gold { background: rgba(255, 200, 61, 0.18); border-color: #FFC83D; color: #FFC83D; }
+  .gen-btn {
+    padding: 14px 32px; border-radius: 14px;
+    background: linear-gradient(90deg, #2F80FF, #FFC83D);
+    color: #07122B; font-size: 19px; font-weight: 900; letter-spacing: 1px;
+  }
+  .mouse-cursor {
+    position: absolute; left: 260px; top: 205px; width: 34px; height: 34px; z-index: 15;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
+  }
+
+  .progress-track { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: rgba(255,255,255,0.1); z-index: 30; }
+  .progress-fill  { height: 100%; width: 0%; background: linear-gradient(90deg, #2F80FF, #FFC83D); }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="root" data-width="1280" data-height="720" data-start="0" data-duration="38">
+  <div class="grid-floor" id="gridFloor"></div>
+  <canvas id="particles" width="1280" height="720"></canvas>
+  <div class="light-sweep" id="sweep"></div>
+  <div class="brand-bug"><span>SANSKAROOT</span> • CLAUDE AI MASTERCLASS V4.1</div>
+
+  <!-- BEAT 1 (0.0 – 5.2s): Digital Timer Hook -->
+  <section class="beat-layer" id="beat1">
+    <div class="b1-kicker" id="b1-k">न वेबसाइट… न डेवलपर… न बड़ी टीम…</div>
+    <div class="digital-clock" id="clock">03:00:00</div>
+    <div class="b1-sub" id="b1-s">अब वही काम — कुछ ही सेकंड में!</div>
+  </section>
+
+  <!-- BEAT 2 (5.2 – 10.0s): Hero Statement -->
+  <section class="beat-layer" id="beat2">
+    <div class="hero-stack">
+      <div class="hero-line1" id="h-l1">ASK LESS.</div>
+      <div class="hero-line2" id="h-l2">CREATE MORE.</div>
+      <div class="hero-sub" id="h-sub">वेबसाइट • बिजनेस प्लान • प्रेजेंटेशन • तैयार कोड</div>
+    </div>
+  </section>
+
+  <!-- BEAT 3 (10.0 – 15.6s): 5 Rapid Role Flashes -->
+  <section class="beat-layer" id="beat3">
+    <div class="roles-title" id="r-title">एक AI — <span>पाँच ताकतें</span></div>
+    <div class="roles-row">
+      <div class="role-card" id="rc1"><div class="role-icon">🔍</div><div class="role-name">Researcher</div><div class="role-hi">तथ्य और खोज</div></div>
+      <div class="role-card" id="rc2"><div class="role-icon">✍️</div><div class="role-name">Writer</div><div class="role-hi">स्क्रिप्ट & रिपोर्ट</div></div>
+      <div class="role-card" id="rc3"><div class="role-icon">💻</div><div class="role-name">Programmer</div><div class="role-hi">वेबसाइट & कोड</div></div>
+      <div class="role-card" id="rc4"><div class="role-icon">🎨</div><div class="role-name">Designer</div><div class="role-hi">UI & स्लाइड्स</div></div>
+      <div class="role-card" id="rc5"><div class="role-icon">⚡</div><div class="role-name">Assistant</div><div class="role-hi">रोज़ के काम</div></div>
+    </div>
+  </section>
+
+  <!-- BEAT 4 (15.6 – 20.8s): ZERO -> PRO -->
+  <section class="beat-layer" id="beat4">
+    <div class="zp-badge" id="zp-badge">CLAUDE AI MASTERCLASS</div>
+    <div class="zp-row">
+      <div class="zp-word zp-zero" id="zp-zero">ZERO</div>
+      <svg width="160" height="70" viewBox="0 0 160 70" fill="none">
+        <path id="zp-arrow" d="M8 35 H140 M112 12 L144 35 L112 58" stroke="#FFC83D" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="260" stroke-dashoffset="260"/>
+      </svg>
+      <div class="zp-word zp-pro" id="zp-pro">PRO</div>
+    </div>
+    <div class="zp-sub" id="zp-sub">सिर्फ़ बातचीत नहीं — असली काम करवाना सीखें!</div>
+  </section>
+
+  <!-- BEAT 5 (20.8 – 26.4s): Split Comparison -->
+  <section class="beat-layer" id="beat5">
+    <div class="cmp-wrap">
+      <div class="cmp-card cmp-bad" id="c-bad">
+        <div class="cmp-tag" style="color:#FF5C5C;">❌ सामान्य CHATBOT</div>
+        <div class="cmp-h">सिर्फ़ सवाल–जवाब</div>
+        <div class="cmp-p">अधूरे संदर्भ, छोटे सामान्य उत्तर, और हर बार शुरुआत से समझाना।</div>
+      </div>
+      <div class="neq-mid" id="c-neq">≠</div>
+      <div class="cmp-card cmp-good" id="c-good">
+        <div class="cmp-tag" style="color:#22C55E;">✅ CLAUDE AI (ANTHROPIC)</div>
+        <div class="cmp-h">असली AI Assistant</div>
+        <div class="cmp-p">गहरी समझ, लंबे डॉक्यूमेंट्स, मजबूत कोडिंग और पूरा वर्कफ़्लो तैयार!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEAT 6 (26.4 – 31.8s): 3 Power Pillars -->
+  <section class="beat-layer" id="beat6">
+    <div class="b6-head" id="b6-h">Claude की 3 सबसे बड़ी ताकतें</div>
+    <div class="out-grid">
+      <div class="out-card" id="p1">
+        <svg class="check-circle" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="28" stroke="#22C55E" stroke-width="4" fill="rgba(34,197,94,0.14)"/>
+          <path class="chk" d="M20 33 L28 41 L45 23" stroke="#22C55E" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="48" stroke-dashoffset="48"/>
+        </svg>
+        <div class="out-title">लंबे डॉक्यूमेंट्स</div>
+        <div class="out-desc">100+ पन्नों की फाइल का सटीक विश्लेषण</div>
+      </div>
+      <div class="out-card" id="p2">
+        <svg class="check-circle" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="28" stroke="#FFC83D" stroke-width="4" fill="rgba(255,200,61,0.14)"/>
+          <path class="chk" d="M20 33 L28 41 L45 23" stroke="#FFC83D" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="48" stroke-dashoffset="48"/>
+        </svg>
+        <div class="out-title">लेखन &amp; कोडिंग</div>
+        <div class="out-desc">साफ़ रिपोर्ट, स्क्रिप्ट और पूरा प्रोजेक्ट कोड</div>
+      </div>
+      <div class="out-card" id="p3">
+        <svg class="check-circle" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="28" stroke="#2F80FF" stroke-width="4" fill="rgba(47,128,255,0.16)"/>
+          <path class="chk" d="M20 33 L28 41 L45 23" stroke="#2F80FF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="48" stroke-dashoffset="48"/>
+        </svg>
+        <div class="out-title">जटिल निर्देश</div>
+        <div class="out-desc">कदम-दर-कदम सोचकर काम पूरा करना</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEAT 7 (31.8 – 38.0s): Live UI Window + Cursor Click -->
+  <section class="beat-layer" id="beat7">
+    <div class="ui-window" id="uiWin">
+      <div class="ui-bar">
+        <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+        <div>claude.ai • LIVE MODEL &amp; PROMPT DEMO</div>
+      </div>
+      <div class="ui-body">
+        <div class="prompt-label">STRONG PROMPT DEMO</div>
+        <div class="prompt-box"><span id="typed"></span><span class="caret" id="caret"></span></div>
+        <div class="ui-footer">
+          <div class="chip-row">
+            <div class="ui-chip">FREE • पहले समझें</div>
+            <div class="ui-chip gold">MODEL • काम के हिसाब से चुनें</div>
+          </div>
+          <div class="gen-btn" id="genBtn">START NOW ⚡</div>
+        </div>
+      </div>
+      <svg class="mouse-cursor" id="cursor" viewBox="0 0 32 32" fill="none">
+        <path d="M5 3L27 14L17 18L13 28L5 3Z" fill="#FFFFFF" stroke="#07122B" stroke-width="2.4" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <div class="progress-track"><div class="progress-fill" id="pFill"></div></div>
+</div>
+
+<script src="./node_modules/gsap/dist/gsap.min.js"></script>
+<script>
+function seeded(i) {
+  const x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
+  return x - Math.floor(x);
+}
+const pCanvas = document.getElementById("particles");
+const ctx = pCanvas.getContext("2d");
+const pts = Array.from({ length: 54 }, (_, i) => ({
+  x: seeded(i * 2) * 1280,
+  y: seeded(i * 2 + 1) * 720,
+  r: 1.5 + seeded(i * 3) * 2.8,
+  speed: 14 + seeded(i * 5) * 30,
+  gold: i % 4 === 0
+}));
+
+function drawParticles(t) {
+  ctx.clearRect(0, 0, 1280, 720);
+  for (let i = 0; i < pts.length; i++) {
+    const p = pts[i];
+    const px = (p.x + t * p.speed * 0.55) % 1280;
+    const py = (p.y - t * p.speed + 14400) % 720;
+    const alpha = 0.24 + 0.36 * Math.abs(Math.sin(t * 1.4 + i));
+    ctx.beginPath();
+    ctx.arc(px, py, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = p.gold
+      ? `rgba(255, 200, 61, ${alpha.toFixed(2)})`
+      : `rgba(47, 128, 255, ${alpha.toFixed(2)})`;
+    ctx.fill();
+  }
+}
+
+const PROMPT_TEXT = "बिहार में कम बजट से शुरू होने वाले 3 बिजनेस आइडिया और 30 दिन का एक्शन प्लान दो…";
+const typedEl = document.getElementById("typed");
+const clockEl = document.getElementById("clock");
+const caretEl = document.getElementById("caret");
+
+function syncState(t) {
+  drawParticles(t);
+  if (t <= 5.2) {
+    const p = Math.min(1, Math.max(0, t / 4.2));
+    const secs = Math.max(10, Math.round(10800 * (1 - p * 0.999)));
+    const h = String(Math.floor(secs / 3600)).padStart(2, "0");
+    const m = String(Math.floor((secs % 3600) / 60)).padStart(2, "0");
+    const s = String(secs % 60).padStart(2, "0");
+    clockEl.textContent = `${h}:${m}:${s}`;
+  }
+  const chars = Math.floor(Math.max(0, Math.min(1, (t - 32.1) / 3.2)) * PROMPT_TEXT.length);
+  typedEl.textContent = PROMPT_TEXT.slice(0, chars);
+  caretEl.style.opacity = Math.floor(t * 4) % 2 === 0 ? "1" : "0.15";
+}
+
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true, onUpdate: () => syncState(tl.time()) });
+
+tl.to("#pFill", { width: "100%", duration: 38, ease: "none" }, 0);
+tl.to("#gridFloor", { y: 42, duration: 38, ease: "none" }, 0);
+
+// Light sweeps on every beat cut
+[5.0, 9.8, 15.4, 20.6, 26.2, 31.6].forEach((at, i) => {
+  tl.fromTo("#sweep", { x: 0 }, { x: 2080, duration: 0.72, ease: "power2.inOut", immediateRender: i === 0 }, at);
+});
+
+// BEAT 1 (0.0 – 5.2s)
+tl.set("#beat1", { opacity: 1 }, 0);
+tl.from("#b1-k", { y: -24, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.1);
+tl.from("#clock", { scale: 0.82, opacity: 0, duration: 0.5, ease: "back.out(1.6)" }, 0.25);
+tl.from("#b1-s", { y: 24, opacity: 0, duration: 0.4, ease: "power3.out" }, 1.6);
+tl.to("#clock", { scale: 1.12, duration: 0.4, ease: "power2.inOut" }, 3.8);
+tl.to("#beat1", { opacity: 0, scale: 1.12, duration: 0.28, ease: "power2.in" }, 4.92);
+
+// BEAT 2 (5.2 – 10.0s)
+tl.set("#beat2", { opacity: 1 }, 5.15);
+tl.from("#h-l1", { x: -80, opacity: 0, duration: 0.42, ease: "power3.out" }, 5.25);
+tl.from("#h-l2", { x: 80, scale: 0.88, opacity: 0, duration: 0.48, ease: "back.out(1.6)" }, 5.85);
+tl.from("#h-sub", { y: 24, opacity: 0, duration: 0.4, ease: "power2.out" }, 6.7);
+tl.to("#h-l2", { scale: 1.09, duration: 0.35, ease: "sine.inOut" }, 8.4);
+tl.to("#beat2", { opacity: 0, scale: 0.92, duration: 0.28, ease: "power2.in" }, 9.72);
+
+// BEAT 3 (10.0 – 15.6s)
+tl.set("#beat3", { opacity: 1 }, 9.95);
+tl.from("#r-title", { y: -22, opacity: 0, duration: 0.4, ease: "power3.out" }, 10.05);
+tl.from(["#rc1","#rc2","#rc3","#rc4","#rc5"], { y: 40, scale: 0.85, opacity: 0, duration: 0.42, stagger: 0.32, ease: "back.out(1.5)" }, 10.45);
+tl.to("#beat3", { opacity: 0, scale: 1.06, duration: 0.28, ease: "power2.in" }, 15.32);
+
+// BEAT 4 (15.6 – 20.8s)
+tl.set("#beat4", { opacity: 1 }, 15.55);
+tl.from("#zp-badge", { y: -20, opacity: 0, duration: 0.38, ease: "back.out(1.6)" }, 15.65);
+tl.from("#zp-zero", { x: -75, opacity: 0, duration: 0.42, ease: "back.out(1.5)" }, 16.0);
+tl.to("#zp-arrow", { strokeDashoffset: 0, duration: 0.6, ease: "power2.out" }, 16.4);
+tl.from("#zp-pro", { x: 75, opacity: 0, duration: 0.45, ease: "back.out(1.8)" }, 16.9);
+tl.from("#zp-sub", { y: 26, opacity: 0, duration: 0.4, ease: "power3.out" }, 17.5);
+tl.to("#zp-pro", { scale: 1.12, duration: 0.35, ease: "power2.out" }, 19.2);
+tl.to("#beat4", { opacity: 0, scale: 0.92, duration: 0.28, ease: "power2.in" }, 20.52);
+
+// BEAT 5 (20.8 – 26.4s)
+tl.set("#beat5", { opacity: 1 }, 20.75);
+tl.from("#c-bad", { x: -70, opacity: 0, duration: 0.48, ease: "power3.out" }, 20.9);
+tl.from("#c-neq", { scale: 0.3, opacity: 0, duration: 0.4, ease: "back.out(2.0)" }, 21.8);
+tl.from("#c-good", { x: 70, opacity: 0, duration: 0.48, ease: "power3.out" }, 22.3);
+tl.to("#c-good", { scale: 1.05, duration: 0.35, ease: "sine.inOut" }, 24.4);
+tl.to("#beat5", { opacity: 0, scale: 1.06, duration: 0.28, ease: "power2.in" }, 26.12);
+
+// BEAT 6 (26.4 – 31.8s)
+tl.set("#beat6", { opacity: 1 }, 26.35);
+tl.from("#b6-h", { y: -22, opacity: 0, duration: 0.4, ease: "power3.out" }, 26.45);
+tl.from(["#p1","#p2","#p3"], { y: 40, scale: 0.88, opacity: 0, duration: 0.45, stagger: 0.35, ease: "back.out(1.5)" }, 26.85);
+tl.to(".chk", { strokeDashoffset: 0, duration: 0.5, stagger: 0.32, ease: "power2.out" }, 27.35);
+tl.to("#beat6", { opacity: 0, scale: 0.94, duration: 0.28, ease: "power2.in" }, 31.52);
+
+// BEAT 7 (31.8 – 38.0s)
+tl.set("#beat7", { opacity: 1 }, 31.75);
+tl.from("#uiWin", { scale: 0.88, y: 40, opacity: 0, duration: 0.45, ease: "power3.out" }, 31.85);
+tl.to("#cursor", { x: 560, y: 38, duration: 0.8, ease: "power2.inOut" }, 35.4);
+tl.to("#genBtn", { scale: 0.92, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.inOut" }, 36.25);
+
+syncState(0);
+window.__timelines.root = tl;
+</script>
+</body>
+</html>
