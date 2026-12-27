@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "historyId": "8148e44c-0346-497a-8c3d-5b43e2ae8367",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "__pycache__/mix_audio.cpython-312.pyc": {
+      "hash": "e744077eedfc2bcda57cd7c83e897d58941a16ae9b3ec79694256b1ca3002630",
+      "content": "/home/antigravity/.cache/hyperframes/history/8148e44c-0346-497a-8c3d-5b43e2ae8367/blobs/e7/e744077eedfc2bcda57cd7c83e897d58941a16ae9b3ec79694256b1ca3002630"
+    },
+    "index.html": {
+      "hash": "9a535e99f8b5de99d748d61c97180d08d1ad7c6489090ef5fc2e5cff8d0ad88a",
+      "content": "/home/antigravity/.cache/hyperframes/history/8148e44c-0346-497a-8c3d-5b43e2ae8367/blobs/9a/9a535e99f8b5de99d748d61c97180d08d1ad7c6489090ef5fc2e5cff8d0ad88a"
+    },
+    "mix_audio.py": {
+      "hash": "922f9e8a2d33925779a57f607bf26117514a234acd87f0b21c1e3871ca5a9952",
+      "content": "/home/antigravity/.cache/hyperframes/history/8148e44c-0346-497a-8c3d-5b43e2ae8367/blobs/92/922f9e8a2d33925779a57f607bf26117514a234acd87f0b21c1e3871ca5a9952"
+    },
+    "package-lock.json": {
+      "hash": "9c7d42f15c3b076d208731e467a5e011c206055d679e9d6992c97c57763ba9e9",
+      "content": "/home/antigravity/.cache/hyperframes/history/8148e44c-0346-497a-8c3d-5b43e2ae8367/blobs/9c/9c7d42f15c3b076d208731e467a5e011c206055d679e9d6992c97c57763ba9e9"
+    },
+    "package.json": {
+      "hash": "8abe63b31b09b0a211d3bc3459ca3544af38170537b19b962a3a79550b868bc3",
+      "content": "/home/antigravity/.cache/hyperframes/history/8148e44c-0346-497a-8c3d-5b43e2ae8367/blobs/8a/8abe63b31b09b0a211d3bc3459ca3544af38170537b19b962a3a79550b868bc3"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "e9ff03c7-a238-4652-be5a-84c0abdc5565-7"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "e9ff03c7-a238-4652-be5a-84c0abdc5565-0",
+        "image": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/ab63e3cf-3751-4074-8ba0-7a8a6895b095/scratch/claude-pilot-snap/frame-00-at-3s.png",
+        "time": 3,
+        "metadata": {
+          "width": 1280,
+          "height": 720,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798332076690,
+        "contentHash": "6f9e8f2797a5ed6a5c202d2f2e581340c9b441dbeab215487f322fa2fc2ff0c6",
+        "revision": null,
+        "inputFingerprint": "7511d7e50121b7cc3a662d36f04c2759c6d784b79d644f9e6c92cb11342c29e1",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "e9ff03c7-a238-4652-be5a-84c0abdc5565-1",
+        "image": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/ab63e3cf-3751-4074-8ba0-7a8a6895b095/scratch/claude-pilot-snap/frame-01-at-7.6s.png",
+        "time": 7.6,
+        "metadata": {
+          "width": 1280,
+          "height": 720,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798332076690,
+        "contentHash": "f24bd49f1e4e933fa72498adb2e9bdc66c294a63d4edb74a20de4f59c0a4c81e",
+        "revision": null,
+        "inputFingerprint": "7511d7e50121b7cc3a662d36f04c2759c6d784b79d644f9e6c92cb11342c29e1",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "e9ff03c7-a238-4652-be5a-84c0abdc5565-2",
+        "image": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/ab63e3cf-3751-4074-8ba0-7a8a6895b095/scratch/claude-pilot-snap/frame-02-at-13.5s.png",
+        "time": 13.5,
+        "metadata": {
+          "width": 1280,
+          "height": 720,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798332076690,
+        "contentHash": "d85445944e3345771bf8d4f3dea9f9f474c9e91afa1e80314575ec6d6ce219c6",
+        "revision": null,
+        "inputFingerprint": "7511d7e50121b7cc3a662d36f04c2759c6d784b79d644f9e6c92cb11342c29e1",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "e9ff03c7-a238-4652-be5a-84c0abdc5565-3",
+        "image": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/ab63e3cf-3751-4074-8ba0-7a8a6895b095/scratch/claude-pilot-snap/frame-03-at-18.2s.png",
+        "time": 18.2,
+        "metadata": {
+          "width": 1280,
+          "height": 720,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798332076690,
+        "contentHash": "b0e6bf541a40e85cc1c63c22e079f006ad0e5bc3f52b88801eee27d69d127225",
+        "revision": null,
+        "inputFingerprint": "7511d7e50121b7cc3a662d36f04c2759c6d784b79d644f9e6c92cb11342c29e1",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "e9ff03c7-a238-4652-be5a-84c0abdc5565-4",
+        "image": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/ab63e3cf-3751-4074-8ba0-7a8a6895b095/scratch/claude-pilot-snap/frame-04-at-23.6s.png",
+        "time": 23.6,
+        "metadata": {
+          "width": 1280,
+          "height": 720,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798332076690,
+        "contentHash": "b8455907052e20979265b5fac920dc9561de8ac7932bb24bf8f10049eb93f71e",
+        "revision": null,
+        "inputFingerprint": "7511d7e50121b7cc3a662d36f04c2759c6d784b79d644f9e6c92cb11342c29e1",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "e9ff03c7-a238-4652-be5a-84c0abdc5565-5",
+        "image": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/ab63e3cf-3751-4074-8ba0-7a8a6895b095/scratch/claude-pilot-snap/frame-05-at-29.2s.png",
+        "time": 29.2,
+        "metadata": {
+          "width": 1280,
+          "height": 720,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798332076690,
+        "contentHash": "2dda3c06bc995d0a539339e5224eef19d81a30d94136b7413cf71ec656d41f36",
+        "revision": null,
+        "inputFingerprint": "7511d7e50121b7cc3a662d36f04c2759c6d784b79d644f9e6c92cb11342c29e1",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "e9ff03c7-a238-4652-be5a-84c0abdc5565-6",
+        "image": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/ab63e3cf-3751-4074-8ba0-7a8a6895b095/scratch/claude-pilot-snap/frame-06-at-35.8s.png",
+        "time": 35.8,
+        "metadata": {
+          "width": 1280,
+          "height": 720,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798332076690,
+        "contentHash": "7d4597bb72744c6050f638059a05b66be1e2d9e0a6158c07f626e015a8fc99a5",
+        "revision": null,
+        "inputFingerprint": "7511d7e50121b7cc3a662d36f04c2759c6d784b79d644f9e6c92cb11342c29e1",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "e9ff03c7-a238-4652-be5a-84c0abdc5565-7",
+        "image": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/ab63e3cf-3751-4074-8ba0-7a8a6895b095/scratch/claude-pilot-snap/frame-07-at-37.75s.png",
+        "time": 37.75,
+        "metadata": {
+          "width": 1280,
+          "height": 720,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798332076690,
+        "contentHash": "34e8aa94d109e60549976b14a9eb41921371e31e37ec6b84655146d633b66a5c",
+        "revision": null,
+        "inputFingerprint": "7511d7e50121b7cc3a662d36f04c2759c6d784b79d644f9e6c92cb11342c29e1",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  }
+}
