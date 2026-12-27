@@ -1,0 +1,9 @@
+{
+  "name": "claude-full-v4-1",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full 16-scene Claude AI Masterclass v4.1 — Zero audio overlap, consistent Azure hi-IN-SwaraNeural voice, unique kinetic layout per scene, synthesized SFX, and direct GitHub Release MP4.",
+  "dependencies": {
+    "gsap": "3.14.2"
+  }
+}
