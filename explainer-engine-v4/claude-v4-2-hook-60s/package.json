@@ -1,0 +1,9 @@
+{
+  "name": "claude-v4-2-hook-60s",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Claude AI Masterclass v4.2 — 60s Rapid-Cut Hook Pilot (every shot <= 4.5s, virtual camera rig, zero overlap Azure hi-IN-SwaraNeural voice, SFX & Anti-Static QC).",
+  "dependencies": {
+    "gsap": "3.14.2"
+  }
+}
