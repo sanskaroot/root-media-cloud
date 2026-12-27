@@ -63,8 +63,10 @@ def make_chime(path: Path, dur: float = 0.48):
     write_wav(path, samples)
 
 
-async def make_hindi_voice_and_boundaries():
-    import edge_tts
+def make_hindi_voice_and_boundaries():
+    import sys
+    sys.path.insert(0, str(ROOT.parent / "shared"))
+    import azure_tts
 
     text = (
         "जो काम घंटों लेता था, अब सिर्फ़ कुछ सेकंड में! "
@@ -72,20 +74,21 @@ async def make_hindi_voice_and_boundaries():
         "एक प्रॉम्प्ट टाइप करो, और पाओ रिसर्च, डिज़ाइन और कोड!"
     )
     voice_path = ASSETS / "voice.mp3"
-    boundaries = []
-    communicate = edge_tts.Communicate(text, "hi-IN-SwaraNeural", rate="+6%")
-    with open(voice_path, "wb") as f:
-        async for chunk in communicate.stream():
-            if chunk["type"] == "audio":
-                f.write(chunk["data"])
-            elif chunk["type"] == "WordBoundary":
-                boundaries.append({
-                    "offset_s": round(chunk["offset"] / 10_000_000, 3),
-                    "duration_s": round(chunk["duration"] / 10_000_000, 3),
-                    "text": chunk["text"],
-                })
-    (ASSETS / "word_boundaries.json").write_text(json.dumps(boundaries, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[TTS] Saved {voice_path} with {len(boundaries)} WordBoundary events.")
+    result = azure_tts.synthesize(
+        text=text,
+        out_mp3=voice_path,
+        voice="hi-IN-SwaraNeural",
+        emotion="hook",
+        lang="hi-IN",
+    )
+    (ASSETS / "word_boundaries.json").write_text(
+        json.dumps(result["boundaries"], ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    (ASSETS / "tts_meta.json").write_text(
+        json.dumps({k: v for k, v in result.items() if k != "boundaries"}, indent=2),
+        encoding="utf-8",
+    )
 
 
 def main():
@@ -95,7 +98,7 @@ def main():
     make_whoosh(whoosh)
     make_pop(pop)
     make_chime(chime)
-    asyncio.run(make_hindi_voice_and_boundaries())
+    make_hindi_voice_and_boundaries()
 
     voice_mp3 = ASSETS / "voice.mp3"
     mixed_m4a = ASSETS / "mixed-10s.m4a"

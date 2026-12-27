@@ -47,4 +47,6 @@ For full 12–16 minute videos built in blocks (`Block01 0–3m`, `Block02 3–6
 3. **Actions Artifacts = Temporary (`retention-days: 3` or `7`):** Free accounts share a `500 MB` Actions + Packages pool — clean up old artifacts after release verification.
 4. **Raw Footage & Backups → External Cloud:** Use Google Drive / Cloudflare R2 / YouTube Unlisted (avoid Git LFS for heavy video — only 1 GB free).
 5. **Cleanup Discipline:** Never delete text, source code, or Git history; always audit exact IDs/bytes before deleting Releases or Artifacts.
+6. **Azure AI Speech — STRICT Free-Tier & Expressive Emotions (`explainer-engine-v4/shared/azure_tts.py`):** Stay strictly inside Azure F0 Free Tier (`500,000 chars/month`) with a hard `450,000 chars/month` safety cap. Use **SSML emotions** (`hook/excited`, `teach/cheerful`, `calm`, `warning/serious`, `secret/whispering`, `finale`) + `<break>` pauses with best Indian voices (`hi-IN-SwaraNeural` default, `hi-IN-MadhurNeural`, `en-IN-NeerjaExpressiveNeural`). Auto-fallback to free `edge-tts` if key/region is absent or cap is reached.
+
 
