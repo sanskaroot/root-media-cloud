@@ -19,15 +19,15 @@ from xml.sax.saxutils import escape
 AZURE_MONTHLY_SAFE_CAP = 450_000  # Below Azure F0 500,000 char/month free tier
 DEFAULT_VOICE = "hi-IN-SwaraNeural"
 
-# Emotion presets mapped to natural SSML prosody + mstts:express-as styles
+# Consistent single-speaker presets: subtle natural pace/pitch cues without jarring voice shifts
 EMOTION_PRESETS = {
-    "hook":     {"style": "excited",    "degree": "1.35", "rate": "+5%",  "pitch": "+4%"},
-    "teach":    {"style": "cheerful",   "degree": "1.10", "rate": "+0%",  "pitch": "+1%"},
-    "calm":     {"style": "calm",       "degree": "1.15", "rate": "-4%",  "pitch": "-1%"},
-    "warning":  {"style": "serious",    "degree": "1.30", "rate": "-2%",  "pitch": "-2%"},
-    "secret":   {"style": "whispering", "degree": "1.10", "rate": "-6%",  "pitch": "-3%"},
-    "finale":   {"style": "cheerful",   "degree": "1.40", "rate": "+3%",  "pitch": "+3%"},
-    "default":  {"style": "cheerful",   "degree": "1.15", "rate": "+2%",  "pitch": "+1%"},
+    "hook":     {"style": "general",  "degree": "1.0", "rate": "+3%", "pitch": "+1%"},
+    "teach":    {"style": "general",  "degree": "1.0", "rate": "+0%", "pitch": "+0%"},
+    "calm":     {"style": "general",  "degree": "1.0", "rate": "-2%", "pitch": "+0%"},
+    "warning":  {"style": "general",  "degree": "1.0", "rate": "-1%", "pitch": "-1%"},
+    "secret":   {"style": "general",  "degree": "1.0", "rate": "-3%", "pitch": "-1%"},
+    "finale":   {"style": "general",  "degree": "1.0", "rate": "+2%", "pitch": "+1%"},
+    "default":  {"style": "general",  "degree": "1.0", "rate": "+0%", "pitch": "+0%"},
 }
 
 
