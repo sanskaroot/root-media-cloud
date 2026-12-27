@@ -26,16 +26,27 @@ EMOTION_PRESETS = {
     "calm":     {"style": "general",  "degree": "1.0", "rate": "-2%", "pitch": "+0%"},
     "warning":  {"style": "general",  "degree": "1.0", "rate": "-1%", "pitch": "-1%"},
     "secret":   {"style": "general",  "degree": "1.0", "rate": "-3%", "pitch": "-1%"},
-    "finale":   {"style": "general",  "degree": "1.0", "rate": "+2%", "pitch": "+1%"},
-    "default":  {"style": "general",  "degree": "1.0", "rate": "+0%", "pitch": "+0%"},
+    "finale":      {"style": "general",  "degree": "1.0", "rate": "+2%", "pitch": "+1%"},
+    "storyteller": {"style": "general",  "degree": "1.0", "rate": "-2%", "pitch": "-1%"},
+    "default":     {"style": "general",  "degree": "1.0", "rate": "+0%", "pitch": "+0%"},
 }
 
 
 def build_ssml(text: str, voice: str = DEFAULT_VOICE, emotion: str = "default", lang: str = "hi-IN") -> str:
     p = EMOTION_PRESETS.get(emotion, EMOTION_PRESETS["default"])
     safe_text = escape(text)
-    # Add natural micro-breaks after sentence-ending punctuation
-    safe_text = safe_text.replace("!", '! <break time="220ms"/>').replace("।", '। <break time="240ms"/>')
+    if emotion == "storyteller":
+        # Flowing documentary cadence: lighter breath marks so sentences connect smoothly
+        safe_text = (
+            safe_text.replace("...", ' <break time="220ms"/>')
+            .replace("—", ' <break time="160ms"/>')
+            .replace("!", '! <break time="260ms"/>')
+            .replace("?", '? <break time="260ms"/>')
+            .replace("।", '। <break time="180ms"/>')
+        )
+    else:
+        # Add natural micro-breaks after sentence-ending punctuation
+        safe_text = safe_text.replace("!", '! <break time="220ms"/>').replace("।", '। <break time="240ms"/>')
     return (
         f'<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" '
         f'xmlns:mstts="https://www.w3.org/2001/mstts" xml:lang="{lang}">'

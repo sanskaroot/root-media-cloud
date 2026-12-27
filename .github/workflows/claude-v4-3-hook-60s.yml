@@ -1,0 +1,134 @@
+name: Claude AI Masterclass v4.3 Hook (Story-Flow + Live Typing)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: claude-v4-3-hook-60s
+  cancel-in-progress: false
+jobs:
+  render-claude-v4-3-hook:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Set up Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.19.0'
+      - name: Set up Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install FFmpeg and edge-tts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          pip install --no-cache-dir edge-tts
+      - name: Install Node dependencies
+        run: npm install --prefix explainer-engine-v4/claude-v4-3-hook-60s
+      - name: Generate Single-Arc Storyteller Azure F0 Voice + Live-Typing HTML
+        env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ vars.AZURE_SPEECH_REGION }}
+        run: |
+          cd explainer-engine-v4/claude-v4-3-hook-60s
+          python3 build_hook_v4_3.py --generate-tts
+      - name: Lint, render 30fps v4.3 hook, and mux audio
+        env:
+          HYPERFRAMES_NO_UPDATE_CHECK: '1'
+          HYPERFRAMES_SKIP_SKILLS: '1'
+          DO_NOT_TRACK: '1'
+        run: |
+          mkdir -p renders
+          cd explainer-engine-v4/claude-v4-3-hook-60s
+          npx --yes hyperframes@0.10.72 lint index.html
+          npx --yes hyperframes@0.10.72 render . \
+            --output ../../renders/hook-v4-3-silent.mp4 \
+            --fps 30 --quality high --workers 1
+          ffmpeg -y -i ../../renders/hook-v4-3-silent.mp4 \
+            -i assets/audio/hook-v4-3-mixed.m4a \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a copy -shortest \
+            ../../renders/claude-v4-3-hook-60s.mp4
+          ffprobe -v error \
+            -show_entries format=duration,size \
+            -show_entries stream=codec_name,codec_type,width,height,r_frame_rate \
+            -of json ../../renders/claude-v4-3-hook-60s.mp4 \
+            | tee ../../renders/claude-v4-3-hook-ffprobe.json
+      - name: Rule #9 Fail-Closed Anti-Static-Frame QC Gate
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, sys
+
+          video_path = "renders/claude-v4-3-hook-60s.mp4"
+          w, h = 48, 27
+          frame_size = w * h
+          cmd = [
+              "ffmpeg", "-v", "error", "-i", video_path,
+              "-vf", f"fps=1,scale={w}:{h},format=gray",
+              "-f", "rawvideo", "-"
+          ]
+          raw = subprocess.check_output(cmd)
+          num_frames = len(raw) // frame_size
+          if num_frames < 5:
+              print(f"[QC FAIL] Too few frames sampled: {num_frames}")
+              sys.exit(1)
+
+          diffs = []
+          for i in range(1, num_frames):
+              prev_f = raw[(i - 1) * frame_size : i * frame_size]
+              curr_f = raw[i * frame_size : (i + 1) * frame_size]
+              mad = sum(abs(a - b) for a, b in zip(prev_f, curr_f)) / frame_size
+              diffs.append(round(mad, 3))
+
+          low_threshold = 0.8
+          max_static_run = 0
+          cur_run = 0
+          worst_window = None
+          for idx, d in enumerate(diffs):
+              if d < low_threshold:
+                  cur_run += 1
+                  if cur_run > max_static_run:
+                      max_static_run = cur_run
+                      worst_window = (idx - cur_run + 1, idx + 1)
+              else:
+                  cur_run = 0
+
+          report = {
+              "frames_sampled_1fps": num_frames,
+              "mean_abs_diff_avg": round(sum(diffs) / len(diffs), 3),
+              "mean_abs_diff_min": min(diffs),
+              "mean_abs_diff_max": max(diffs),
+              "low_motion_threshold": low_threshold,
+              "max_consecutive_static_seconds": max_static_run,
+              "worst_window_seconds": worst_window,
+              "diffs_per_second": diffs,
+          }
+          with open("renders/motion_qc.json", "w") as f:
+              json.dump(report, f, indent=2)
+
+          print(json.dumps({k: v for k, v in report.items() if k != "diffs_per_second"}, indent=2))
+          if max_static_run > 4:
+              print(f"[QC FAIL] Detected {max_static_run}s consecutive static window at {worst_window} (> 4.0s limit).")
+              sys.exit(1)
+          print("[QC PASS] Anti-Static-Frame motion gate passed.")
+          PY
+      - name: Publish direct MP4 to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="claude-v4-3-hook-60s"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" \
+            --title "Claude AI Masterclass v4.3 — Story-Flow & Live-Typing Hook Pilot" \
+            --notes "v4.3 upgrades: single unbroken Azure SSML storyteller narration (zero choppy inter-sentence pauses), live character-by-character typing with blinking cursor on every shot, floating topic-related parallax background glyphs + orbit rings + data streams, 18 rapid cuts (<= 5.0s cap), Rule #9 Anti-Static-Frame QC passed."
+          gh release upload "$TAG" renders/claude-v4-3-hook-60s.mp4 --clobber
+      - name: Upload QC report artifact
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: claude-v4-3-hook-60s-qc
+          path: |
+            renders/claude-v4-3-hook-ffprobe.json
+            renders/motion_qc.json
+            explainer-engine-v4/claude-v4-3-hook-60s/build/shots_manifest.json
+          retention-days: 3
