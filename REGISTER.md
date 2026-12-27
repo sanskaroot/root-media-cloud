@@ -548,6 +548,24 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
      - `hook` (`excited`, +5% rate, +4% pitch) • `teach` (`cheerful`) • `calm` (`calm`) • `warning` (`serious`) • `secret` (`whispering`) • `finale` (`cheerful`, degree 1.40)
    - **Best Free-Tier Indian Voices:** Default **`hi-IN-SwaraNeural`** (Hindi/Hinglish); optional `hi-IN-MadhurNeural`, `en-IN-NeerjaExpressiveNeural`, `en-IN-PrabhatNeural`.
    - **Auto-Fallback:** If `AZURE_SPEECH_KEY` / `AZURE_SPEECH_REGION` is missing or monthly safe cap is reached, fall back automatically to free `edge-tts` so builds never fail.
+0. **RULE #0 — MANDATORY: READ THE LATEST BENCHMARK BEFORE BUILDING ANY VIDEO.**
+   - Before writing ANY storyboard, HTML, script, or workflow YAML, **every human and AI agent MUST read `REGISTER.md` and the latest benchmark file (`register/MASTER_EXPLAINER_ENGINE_V4_2_RAPID_CUT_STANDARD.md`) completely.** Never build from memory or shortcuts.
+7. **Rapid-Cut Shot Cap (`≤ 5.0s` per Shot) & Continuous Camera Motion (`v4.2`):**
+   - **Never** leave one static layout on screen for 10s, 30s, or 60s. (Audit lesson from `claude-full-v4-1` Run `#52034341433`: 16 long 37–68s scenes whose entrances ended in ~2s became frozen slideshows.)
+   - Every **2.5–5.0 seconds** MUST deliver a real visual cut, new shot composition, or virtual camera angle change (`punch-in zoom 1.0→1.12`, `lateral pan`, `wide ↔ close-up ↔ split-screen`) + `light-sweep` + `whoosh` SFX + active foreground motion (counters, typing, cursor click, self-drawing SVG strokes).
+8. **Sentence-Level Audio-Driven Cuts (Zero Overlap + Single Consistent Speaker):**
+   - Generate one short Azure `hi-IN-SwaraNeural` MP3 per sentence/beat (exact `ffprobe` duration). If a sentence runs `> 5.0s`, split its **visuals** into 2+ rapid `2.5–4.0s` sub-shots under that single audio track.
+   - Maintain one steady, warm single-speaker tone (`general` style, subtle `±1–3%` prosody).
+9. **Fail-Closed Anti-Static-Frame QC Gate (Mandatory in CI):**
+   - Every production render workflow MUST check frame-to-frame motion via FFmpeg at `1 fps` and **fail closed** if any `> 4.0s` window is static. Never release a video that fails motion QC.
+
+
+## Audit Record — `claude-full-v4-1` (Run `#52034341433`) — 2026-12-27
+
+- **Status:** **SUPERSEDED / STATIC REGRESSION IDENTIFIED (FIXED IN `v4.2`)**
+- **Reference:** `register/MASTER_EXPLAINER_ENGINE_V4_2_RAPID_CUT_STANDARD.md`
+- **Verified Evidence:** Azure F0 worked cleanly (`8,677 / 450,000 chars`, ~1.9%), MP4 built (`76,703,735 bytes`, `839.0s`). Rejected after user review because 16 long 37–68s scenes lacked rapid cuts and camera motion after initial 2s entrances.
+
 
 
 
