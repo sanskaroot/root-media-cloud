@@ -1,6 +1,11 @@
 name: Explainer Engine v4.1 — 10s HyperFrames Sample + Direct MP4 Release
 on:
   workflow_dispatch:
+    inputs:
+      azure_region:
+        description: Azure Speech Region (e.g. centralindia, eastus) — leave blank to use repo variable AZURE_SPEECH_REGION or edge-tts fallback
+        required: false
+        default: ''
 permissions:
   contents: write
 concurrency:
@@ -28,7 +33,10 @@ jobs:
           pip install --no-cache-dir edge-tts
       - name: Install Node dependencies
         run: npm install --prefix explainer-engine-v4/sample-10s
-      - name: Generate Hindi TTS (WordBoundary) and synthesized SFX
+      - name: Generate Hindi TTS (Azure Free-Tier SSML with edge-tts fallback) and synthesized SFX
+        env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ github.event.inputs.azure_region || vars.AZURE_SPEECH_REGION }}
         run: |
           cd explainer-engine-v4/sample-10s
           python3 mix_audio.py

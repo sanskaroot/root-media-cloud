@@ -541,6 +541,14 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 5. **Cleanup Safety Rule:**
    - Never delete source code, text, register files, or Git history during storage cleanup.
    - Always list exact targets, IDs, and byte sizes and get confirmation before deleting Releases/Artifacts.
+6. **Azure AI Speech — STRICT Free-Tier & Expressive Emotion Policy (`explainer-engine-v4/shared/azure_tts.py`):**
+   - **Never exceed Azure F0 Free Tier (`500,000 chars/month`).** Hard safety cap enforced in code at **`450,000 chars/month`** (`10%` buffer) with monthly usage logging (`azure_usage_log.json`).
+   - **Never enable pay-as-you-go overage** without explicit user approval.
+   - **Rich SSML Emotions Mandatory:** Always match emotion preset to scene role using `<mstts:express-as>`, `<prosody rate/pitch>`, and `<break>` pauses:
+     - `hook` (`excited`, +5% rate, +4% pitch) • `teach` (`cheerful`) • `calm` (`calm`) • `warning` (`serious`) • `secret` (`whispering`) • `finale` (`cheerful`, degree 1.40)
+   - **Best Free-Tier Indian Voices:** Default **`hi-IN-SwaraNeural`** (Hindi/Hinglish); optional `hi-IN-MadhurNeural`, `en-IN-NeerjaExpressiveNeural`, `en-IN-PrabhatNeural`.
+   - **Auto-Fallback:** If `AZURE_SPEECH_KEY` / `AZURE_SPEECH_REGION` is missing or monthly safe cap is reached, fall back automatically to free `edge-tts` so builds never fail.
+
 
 
 
