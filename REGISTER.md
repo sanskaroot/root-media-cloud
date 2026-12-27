@@ -567,7 +567,7 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 - **PR:** `#164` (`https://github.com/sanskaroot/root-media-cloud/pull/164`) — **MERGED**
 - **Run:** `#52130084738` (**SUCCESS** in `2m 56s`)
 - **Direct MP4:** `https://github.com/sanskaroot/root-media-cloud/releases/download/claude-v4-3-hook-60s/claude-v4-3-hook-60s.mp4` (`78.87s`, `32,920,556 bytes` / `31.4 MiB`, `1280×720 / 30 fps`)
-- **Upgrades Locked:** Single unbroken Azure SSML `storyteller` voice (`rate="-2%"`, `pitch="-1%"`, measured `122.3 WPM` / `10.23 chars/sec` — speed calibration pending), live character-by-character typing with blinking caret on every shot, topic-related floating parallax background glyphs + orbit rings + gliding data streams.
+- **Upgrades Locked:** Single unbroken Azure SSML `storyteller` voice (**locked at `rate="+10%"` / `~137.2 WPM`** after initial `rate="-2%"` baseline test), live character-by-character typing with blinking caret on every shot, topic-related floating parallax background glyphs + orbit rings + gliding data streams.
 - **Rule #9 QC Verified:** `frames=79`, `avg_diff=4.557` (+12.4% vs v4.2), `min_diff=1.285` (+28.2% vs v4.2), `max_diff=20.887`, **`max_consecutive_static_seconds=0`**.
 
 

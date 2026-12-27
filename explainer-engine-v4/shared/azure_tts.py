@@ -26,9 +26,9 @@ EMOTION_PRESETS = {
     "calm":     {"style": "general",  "degree": "1.0", "rate": "-2%", "pitch": "+0%"},
     "warning":  {"style": "general",  "degree": "1.0", "rate": "-1%", "pitch": "-1%"},
     "secret":   {"style": "general",  "degree": "1.0", "rate": "-3%", "pitch": "-1%"},
-    "finale":      {"style": "general",  "degree": "1.0", "rate": "+2%", "pitch": "+1%"},
-    "storyteller": {"style": "general",  "degree": "1.0", "rate": "-2%", "pitch": "-1%"},
-    "default":     {"style": "general",  "degree": "1.0", "rate": "+0%", "pitch": "+0%"},
+    "finale":      {"style": "general",  "degree": "1.0", "rate": "+10%", "pitch": "+1%"},
+    "storyteller": {"style": "general",  "degree": "1.0", "rate": "+10%", "pitch": "+0%"},
+    "default":     {"style": "general",  "degree": "1.0", "rate": "+10%", "pitch": "+0%"},
 }
 
 
@@ -36,17 +36,17 @@ def build_ssml(text: str, voice: str = DEFAULT_VOICE, emotion: str = "default", 
     p = EMOTION_PRESETS.get(emotion, EMOTION_PRESETS["default"])
     safe_text = escape(text)
     if emotion == "storyteller":
-        # Flowing documentary cadence: lighter breath marks so sentences connect smoothly
+        # Flowing documentary cadence locked at +10% speed (~137 WPM) with crisp pauses
         safe_text = (
-            safe_text.replace("...", ' <break time="220ms"/>')
-            .replace("—", ' <break time="160ms"/>')
-            .replace("!", '! <break time="260ms"/>')
-            .replace("?", '? <break time="260ms"/>')
-            .replace("।", '। <break time="180ms"/>')
+            safe_text.replace("...", ' <break time="170ms"/>')
+            .replace("—", ' <break time="140ms"/>')
+            .replace("!", '! <break time="200ms"/>')
+            .replace("?", '? <break time="200ms"/>')
+            .replace("।", '। <break time="150ms"/>')
         )
     else:
         # Add natural micro-breaks after sentence-ending punctuation
-        safe_text = safe_text.replace("!", '! <break time="220ms"/>').replace("।", '। <break time="240ms"/>')
+        safe_text = safe_text.replace("!", '! <break time="200ms"/>').replace("।", '। <break time="180ms"/>')
     return (
         f'<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" '
         f'xmlns:mstts="https://www.w3.org/2001/mstts" xml:lang="{lang}">'
@@ -84,7 +84,7 @@ def _save_monthly_usage(month_key: str, total: int) -> None:
     f.write_text(json.dumps(data, indent=2), encoding="utf-8")
 
 
-async def _edge_fallback(text: str, voice: str, out_mp3: Path, rate: str = "+4%") -> list[dict]:
+async def _edge_fallback(text: str, voice: str, out_mp3: Path, rate: str = "+10%") -> list[dict]:
     import edge_tts
 
     boundaries = []
