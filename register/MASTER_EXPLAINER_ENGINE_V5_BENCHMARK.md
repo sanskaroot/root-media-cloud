@@ -129,3 +129,41 @@ To match and surpass all four references at world-class level (for **both** `16:
 5. Mix audio: `+10%` Narration + Continuous ducked BGM (`sidechaincompress`, floor ~`-22 dBFS`) + cut/click/pop/chime SFX → **`-14.0 LUFS`**.
 6. Verify locally: `py_compile`, dry-run build, `hyperframes lint` (**0 errors, 0 warnings**), `hyperframes snapshot` contact-sheet visual review.
 7. Run CI with **Rule #9 fail-closed Anti-Static-Frame QC gate** and publish direct `.mp4` via `gh release upload`.
+
+---
+
+## 5. Locked Verified Production Proof (`claude-v5-pilot-60s`) — `2026-12-28`
+
+This exact production is locked as the **official `v5.0` line-by-line reference implementation**:
+
+- **Reference Code & Workflow:**
+  - Builder: `explainer-engine-v5/claude-v5-pilot-60s/build_v5_pilot.py`
+  - Shared TTS & Word Sync: `explainer-engine-v4/shared/azure_tts.py` (`storyteller` preset locked at `rate="+10%"` + `align_word_timings()`)
+  - CI Workflow: `.github/workflows/claude-v5-pilot-60s.yml`
+  - PR: `#168` (`https://github.com/sanskaroot/root-media-cloud/pull/168`) — **MERGED**
+- **Verified CI Output (`Run #52209674899` — `1m 51s` SUCCESS):**
+  - Release Tag: `claude-v5-pilot-60s`
+  - Direct MP4: `https://github.com/sanskaroot/root-media-cloud/releases/download/claude-v5-pilot-60s/claude-v5-pilot-60s.mp4`
+  - Format: `61.83s` | `1280×720` | `30 fps` | `H.264 + AAC` | `14,631,632 bytes` (`14.0 MiB`)
+  - Shot Pacing: `20` unique shots (`avg = 3.00s`, `max = 3.00s`) across Dual Modes (`Editorial Light ↔ Cyber Dark Climax ↔ Editorial Light`)
+  - **Rule #9 Anti-Static-Frame QC (`motion_qc.json`):** `frames = 62`, **`mean_abs_diff_avg = 11.901`** (+161% vs `v4.3`!), `min = 1.186`, `max = 208.506`, **`max_consecutive_static_seconds = 0`**
+
+### Exact Line-by-Line Reproduction Recipe (For Any Human or AI Agent)
+1. **Dependencies:** `Node 22.19.0` (`gsap: 3.14.2`), `Python 3.12`, `ffmpeg`, `edge-tts`, `hyperframes@0.10.72` (`npx --yes hyperframes@0.10.72`).
+2. **TTS + Word Timestamps:**
+   - Call `azure_tts.synthesize(text=..., emotion="storyteller", voice="hi-IN-SwaraNeural", lang="hi-IN")` (uses `AZURE_SPEECH_KEY` + `AZURE_SPEECH_REGION=centralindia`, `rate="+10%"`, strict `450,000 chars/month` F0 cap).
+   - Measure `v_dur = ffprobe_dur(voice_mp3)` and align words via `azure_tts.align_word_timings(text, v_dur, rate="+10%")`, grouping into `3–5` word chunks (`group_captions()`, never leaving a 1-word trailing orphan).
+3. **BGM + Sidechain Ducking + SFX Mix (`-14 LUFS`):**
+   - Generate `118 BPM` ambient pad WAV (`make_bgm`) + synthesized `whoosh`, `pop`, `chime`, `click`, `laser` WAVs (`make_sfx`).
+   - Filtergraph:
+     - `[0:a]adelay=160|160,apad=whole_dur=TD,atrim=0:TD,asplit=2[vmain][vsc]`
+     - `[1:a]volume=0.85,apad=whole_dur=TD,atrim=0:TD[bgm]`
+     - `[bgm][vsc]sidechaincompress=threshold=0.025:ratio=6:attack=25:release=260[bgm_ducked]`
+     - Mix `[vmain][bgm_ducked]` + delayed per-shot SFX via `amix`, then master with `loudnorm=I=-14:TP=-1.5:LRA=11`.
+4. **HTML + GSAP Rules (Zero Lint Errors/Warnings):**
+   - Put `index.html` at the project root (never pass a file path to `hyperframes render`, always `render .`).
+   - Drive particle canvas, 5-bar waveform, 100-block matrix fill, typing carets, mascot breathing, step pills, dark/light `stage.classList.toggle("dark-mode", ...)`, and word-pill highlights deterministically inside `syncAll(t)`.
+   - Use `immediateRender: false` on repeated `#sweep` / `.pop-el` / camera-rig tweens after shot `0`.
+5. **Local Pre-PR Gate:** `python3 -m py_compile ...` → `npx hyperframes@0.10.72 lint index.html` (`0 errors, 0 warnings`) → `hyperframes snapshot` contact-sheet inspection.
+6. **CI Render + Rule #9 Fail-Closed Gate + Release Upload:** Render at `--fps 30 --quality high --workers 1`, mux `.m4a` with `-c:v copy -c:a copy -shortest`, run 1-fps `48×27` grayscale MAD check (fail if `> 4` consecutive seconds `< 0.8`), then `gh release upload <TAG> <MP4> --clobber`.
+
