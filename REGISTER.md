@@ -571,6 +571,7 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
   4. **Interactive Prop Micro-Animations** (live `OFF -> ON` toggle + LED bars, split-flap digit flips, green checklist ticks, sliding cards).
   5. **Floating Coral Starburst (`#E0533C`) + Tilted Stamped Red/Cream Stickers** (`"SIRF CHAT?"`, `"KAISE?"`, `"READY TO PASTE"`).
   6. **Word-Synced Mini Pill Captions with Active Coral Highlight** (2–4 word compact clusters synced via `faster-whisper` / `WordBoundary` with active spoken word highlighted in `#E0533C`).
+- **Cumulative `v1 → v7` Heritage Locked:** Preserves legible contrast & full script fidelity (`v1–v3`) + HyperFrames/GSAP/SFX/ducked `-14 LUFS` (`v4.1`) + `≤5s` & Rule #9 QC (`v4.2`) + live typing/story flow (`v4.3`) + word-synced pills & UI mockups (`v5.0`) + Hybrid Blender Cycles & Nano plates (`v6.0`) + `Y7` film-burn light-leaks, horizon glow, iMac NLE timeline, 72/24 split, crosshair HUD (`v6.2`) + Walnut desk diorama & Modal Cloned User Voice (`v7.0`).
 
 
 ## Master Explainer Engine Benchmark v6.2 — Y7-Style 16:9 Master Editing Standard (LOCKED EDITING BENCHMARK) — 2026-12-28

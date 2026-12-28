@@ -65,3 +65,21 @@
    - `npx --yes hyperframes@0.10.72 lint index.html` -> **0 errors, 0 warnings**.
    - `hyperframes snapshot` mid-cut AND mid-whip-pan -> inspect `contact-sheet.jpg` via `view_file` to verify prop alignment, live micro-overlays, and coral pill positioning.
 5. **Cloud Render & Rule #9 QC:** Commit ONLY source + compressed `.jpg` plates + workflow YAML -> PR -> Merge -> GitHub Actions render -> verify `motion_qc.json` (`mean_abs_diff_avg ≥ 25.0`, `max_consecutive_static_seconds == 0`) -> publish direct `.mp4` Release URL.
+
+---
+
+## 4. Cumulative `v1 → v7` Quality Heritage (Never Lose Past Gains!)
+
+Benchmark `v7.0` explicitly preserves and stacks **every single verified winning element** from `v1` through `v7`:
+
+| Version | Preserved Winning Quality Carried Into `v7.0` |
+|---|---|
+| **`v1.0–v3.0`** | High-contrast legible typography, crisp nature/organic warmth, complete script coverage (no skipped lines), recurring Educator character presence |
+| **`v4.1`** | **HyperFrames `0.10.72` + GSAP `3.14.2`**, deterministic seeded particles/dust motes, synthesized real SFX (`whoosh`, `pop`, `chime`, `zap`, `spark`), `sidechaincompress` BGM ducking, **`-14.0 LUFS`** mastering, GitHub Release `.mp4` publishing |
+| **`v4.2`** | Strictly **`≤ 5.0s` per shot** (`1.8s–3.5s` ideal) + **Rule #9 fail-closed 1 fps anti-static QC gate** |
+| **`v4.3`** | Unbroken flowing **storyteller audio cadence** + live character-by-character typing with blinking caret |
+| **`v5.0`** | **Word-synced highlight pill captions**, dual Light/Dark palettes, interactive UI/browser mockups, Figma highlight boxes, 5-bar waveform |
+| **`v6.0`** | **Hybrid Blender 4.0 Cycles** (real raytraced glass/copper/hardware) + **Nano photorealistic plates** (zero boxy low-poly plastics), soft window sunbeams, Canvas2D crackling arcs & flow chevrons |
+| **`v6.2`** | **`Y7` 16:9 Master Editing Grammar** — warm amber optical **film burn light-leak transitions**, deep horizon canvas, **iMac NLE timeline builder**, **72%/24% split-screen**, and blueprint **crosshair grid HUD** |
+| **`v7.0`** | **Tactile Walnut-Wood Desk Diorama** (`videoplayback.1.mp4`) — physical analog metaphor props, continuous 3D camera whip-pans with directional motion blur, live prop micro-animations (`OFF→ON`, split-flap, ticks), Coral (`#E0533C`) mini word pills, and **User's Modal Cloned Voice** |
+

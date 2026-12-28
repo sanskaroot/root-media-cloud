@@ -45,9 +45,8 @@ with image.imports():
     import torch
     import torchaudio as ta
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS
-    from fastapi import Header, HTTPException
+    from fastapi import HTTPException, Request
     from fastapi.responses import Response
-    from pydantic import BaseModel, Field
 
 
 def split_hindi_sentences(text: str, max_chars: int = 210) -> List[str]:
@@ -153,15 +152,13 @@ class VoiceCloner:
         return buf.read()
 
     @modal.fastapi_endpoint(method="POST", docs=True)
-    def generate(
-        self,
-        payload: dict,
-        x_api_key: str | None = Header(default=None, alias="X-API-Key"),
-    ):
+    async def generate(self, request: "Request"):
         expected = os.environ.get("VOICE_CLONE_API_KEY", "")
+        x_api_key = request.headers.get("x-api-key")
         if not expected or x_api_key != expected:
             raise HTTPException(status_code=401, detail="Invalid or missing X-API-Key")
 
+        payload = await request.json()
         text = (payload.get("text") or "").strip()
         if not text:
             raise HTTPException(status_code=400, detail="'text' is required")
