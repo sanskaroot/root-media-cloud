@@ -549,15 +549,29 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
    - **Best Free-Tier Indian Voices:** Default **`hi-IN-SwaraNeural`** (Hindi/Hinglish); optional `hi-IN-MadhurNeural`, `en-IN-NeerjaExpressiveNeural`, `en-IN-PrabhatNeural`.
    - **Auto-Fallback:** If `AZURE_SPEECH_KEY` / `AZURE_SPEECH_REGION` is missing or monthly safe cap is reached, fall back automatically to free `edge-tts` so builds never fail.
 0. **RULE #0 — MANDATORY: READ THE LATEST BENCHMARK BEFORE BUILDING ANY VIDEO.**
-   - Before writing ANY storyboard, HTML, script, or workflow YAML, **every human and AI agent MUST read `REGISTER.md` and the matching active benchmark (`register/MASTER_EXPLAINER_ENGINE_V7_TACTILE_DESK_DIORAMA_BENCHMARK.md` for `9:16` tactile desk diorama reels, `register/MASTER_EXPLAINER_ENGINE_V6_2_Y7_EDITING_BENCHMARK.md` for `16:9` master editing, `register/MASTER_EXPLAINER_ENGINE_V6_Y6_HYBRID_BENCHMARK.md` for `9:16` photorealistic science/safety 2.5D reels, and `register/MASTER_EXPLAINER_ENGINE_V5_BENCHMARK.md` for UI/code explainers) completely.** Never build from memory or shortcuts.
-7. **Rapid-Cut Shot Cap (`≤ 5.0s` per Shot) & Continuous Dual-Layer Motion (`v4.2`–`v7.0`):**
+   - Before writing ANY storyboard, HTML, script, or workflow YAML, **every human and AI agent MUST read `REGISTER.md` and the matching active benchmark (`register/MASTER_EXPLAINER_ENGINE_V7_1_GOLD_DOCUMENTARY_REEL_BENCHMARK.md` for `9:16` gold depth-typography documentary reels, `register/MASTER_EXPLAINER_ENGINE_V7_TACTILE_DESK_DIORAMA_BENCHMARK.md` for `9:16` tactile desk diorama reels, `register/MASTER_EXPLAINER_ENGINE_V6_2_Y7_EDITING_BENCHMARK.md` for `16:9` master editing, `register/MASTER_EXPLAINER_ENGINE_V6_Y6_HYBRID_BENCHMARK.md` for `9:16` photorealistic science/safety 2.5D reels, and `register/MASTER_EXPLAINER_ENGINE_V5_BENCHMARK.md` for UI/code explainers) completely.** Never build from memory or shortcuts.
+7. **Rapid-Cut Shot Cap (`≤ 5.0s` per Shot) & Continuous Dual-Layer Motion (`v4.2`–`v7.1`):**
    - **Never** leave one static layout on screen for 10s, 30s, or 60s. (Audit lesson from `claude-full-v4-1` Run `#52034341433`: 16 long 37–68s scenes whose entrances ended in ~2s became frozen slideshows.)
-   - Every **1.5–4.5 seconds** MUST deliver a real visual cut, camera whip-pan flythrough, or concrete internal UI/prop interaction (split-flap flip, switch toggle, checklist tick, cursor click, live typing, laser scan) + `light-sweep` / `film-burn` + crisp SFX.
-8. **Flowing Storyteller Audio (`+10%` Locked) + Modal Cloned User Voice + Ducked BGM (`v5.0`–`v7.0`):**
+   - Every **1.5–4.5 seconds** (`1.2s–2.8s` for `v7.1` reels) MUST deliver a real visual cut, camera whip-pan flythrough, or concrete internal UI/prop interaction + `light-sweep` / `film-burn` / `anamorphic-flare` + crisp SFX.
+8. **Flowing Storyteller Audio (`+10%` Locked) + Modal Cloned User Voice + Ducked BGM (`v5.0`–`v7.1`):**
    - Primary voice for upcoming productions: **User's Modal Cloned Voice** (`explainer-engine-v6/voice-clone-modal/` — `ChatterboxMultilingualTTS` on T4 GPU + Broadcast EQ `-14.0 LUFS`); fallback: Azure SSML `hi-IN-MadhurNeural` (`pitch="-6%"`, `rate="+10%"`) / `hi-IN-SwaraNeural` under the `450k/mo` F0 free-tier cap (`azure_tts.py`).
-   - Drive **Word-Synced Highlight Pill Captions** (including `v7.0` dark/cream mini pills with active Coral `#E0533C` highlight) via `faster-whisper` timestamps, and mix continuous subtle BGM via FFmpeg `sidechaincompress` + SFX to **`-14.0 LUFS`** (zero dead air).
+   - Drive **Word-Synced Highlight Captions** (`v7.1` dual-color gold/white drop-shadow captions, `v7.0` coral mini pills) via `faster-whisper` timestamps, and mix continuous subtle BGM via FFmpeg `sidechaincompress` + SFX to **`-14.0 LUFS`** (zero dead air).
 9. **Fail-Closed Anti-Static-Frame QC Gate (Mandatory in CI):**
    - Every production render workflow MUST check frame-to-frame motion via FFmpeg at `1 fps` and **fail closed** if any `> 4.0s` window is static. Never release a video that fails motion QC.
+
+
+## Master Explainer Engine Benchmark v7.1 — Epic Gold Depth-Typography & Dusty Silhouette Documentary Reel (`DhcZXB9TsGY`) — 2026-12-28
+
+- **Detailed Standard:** `register/MASTER_EXPLAINER_ENGINE_V7_1_GOLD_DOCUMENTARY_REEL_BENCHMARK.md`
+- **Source Reference Reverse-Engineered (`DhcZXB9TsGY`):** `42.56s`, `9:16` (`1080×1920`, `30 fps`, `11.2 MB`), **`27` cuts (`avg = 1.58s`)**, `1fps motion_diff avg = 42.57`, **`min = 8.51`**, `max = 89.60`, `0` silences, `-13.2 to -14.9 LUFS`.
+- **The 7 Mandatory `v7.1` Documentary Reel Signatures:**
+  1. **Giant Metallic Gold Condensed Headlines + Foreground Depth Masking** (`#FDE68A → #F59E0B → #B45309` tall titles layered behind riders/pyramids/presenter cutout).
+  2. **Dusty Backlit Silhouette Atmosphere** (warm sepia/gold fog `#120D08`, backlit sun haze, floating dust particles — zero plastic CGI).
+  3. **Anamorphic Golden Lens Flare Transitions** (`0.25s–0.35s` horizontal amber flare bloom across major cuts).
+  4. **35mm Filmstrip + Dark-Gold `SCENE 01/02/03` & Terminal Render Cards** (`🎞️` header + code-to-film progress bars).
+  5. **Social Proof Screenshots + Yellow Hand-Drawn Oval Highlights** + YouTube/IG `SAVE` popups.
+  6. **Depth-Layered Presenter Cutout + Top-Right Gold-Ring PiP**.
+  7. **Clean Dual-Color Drop-Shadow Subtitles** (`#FACC15` Gold highlights + `#E7E5E4` off-white text, no heavy pill boxes).
 
 
 ## Master Explainer Engine Benchmark v7.0 — Tactile 3D Desk Diorama 9:16 Reel Standard (`videoplayback.1.mp4`) — 2026-12-28
