@@ -549,15 +549,29 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
    - **Best Free-Tier Indian Voices:** Default **`hi-IN-SwaraNeural`** (Hindi/Hinglish); optional `hi-IN-MadhurNeural`, `en-IN-NeerjaExpressiveNeural`, `en-IN-PrabhatNeural`.
    - **Auto-Fallback:** If `AZURE_SPEECH_KEY` / `AZURE_SPEECH_REGION` is missing or monthly safe cap is reached, fall back automatically to free `edge-tts` so builds never fail.
 0. **RULE #0 — MANDATORY: READ THE LATEST BENCHMARK BEFORE BUILDING ANY VIDEO.**
-   - Before writing ANY storyboard, HTML, script, or workflow YAML, **every human and AI agent MUST read `REGISTER.md` and the active benchmark (`register/MASTER_EXPLAINER_ENGINE_V5_BENCHMARK.md` for 16:9/UI explainers, or `register/MASTER_EXPLAINER_ENGINE_V6_Y6_HYBRID_BENCHMARK.md` for 9:16 photorealistic Blender+Nano reels) completely.** Never build from memory or shortcuts.
-7. **Rapid-Cut Shot Cap (`≤ 5.0s` per Shot) & Continuous Dual-Layer Motion (`v4.2`–`v6.0`):**
+   - Before writing ANY storyboard, HTML, script, or workflow YAML, **every human and AI agent MUST read `REGISTER.md` and the active benchmark (`register/MASTER_EXPLAINER_ENGINE_V6_2_Y7_EDITING_BENCHMARK.md` for 16:9 master editing, `register/MASTER_EXPLAINER_ENGINE_V6_Y6_HYBRID_BENCHMARK.md` for 9:16 photorealistic Blender+Nano reels, and `register/MASTER_EXPLAINER_ENGINE_V5_BENCHMARK.md` for SaaS/UI explainers) completely.** Never build from memory or shortcuts.
+7. **Rapid-Cut Shot Cap (`≤ 5.0s` per Shot) & Continuous Dual-Layer Motion (`v4.2`–`v6.2`):**
    - **Never** leave one static layout on screen for 10s, 30s, or 60s. (Audit lesson from `claude-full-v4-1` Run `#52034341433`: 16 long 37–68s scenes whose entrances ended in ~2s became frozen slideshows.)
-   - Every **1.5–4.5 seconds** MUST deliver a real visual cut, camera angle move, or concrete internal UI/matrix interaction (unit grid fill, browser cursor click, live typing, Figma highlight box, waveform cut, laser scan) + `light-sweep` + crisp SFX.
-8. **Flowing Storyteller Audio (`+10%` Locked) + Word-Synced Pill Captions + Ducked BGM (`v5.0`–`v6.0`):**
-   - Synthesize cohesive documentary arcs in continuous Azure SSML `storyteller` calls locked at **`rate="+10%"` (`~137.2 WPM`)** under the `450k/mo` F0 free-tier cap (`azure_tts.py`). *(Next upgrade `v6.1`: Male narrator `hi-IN-MadhurNeural` / `hi-IN-AaravNeural` at `pitch="-6%"` + broadcast EQ chain to match `Y6.mp4`'s `122.1 Hz` deep male tone.)*
-   - Drive **Word-Synced Highlight Pill Captions** via `WordBoundary` / `faster-whisper` timestamps (or clean minimal HUD callouts for `Y6` reels), and mix continuous subtle BGM via FFmpeg `sidechaincompress` + SFX to **`-14.0 LUFS`** (zero dead air).
+   - Every **1.5–4.5 seconds** MUST deliver a real visual cut, camera angle move, or concrete internal UI/matrix interaction (unit grid fill, browser cursor click, live typing, Figma highlight box, waveform cut, laser scan) + `light-sweep` / `film-burn` + crisp SFX.
+8. **Flowing Storyteller Audio (`+10%` Locked) + Modal Cloned User Voice + Ducked BGM (`v5.0`–`v6.2`):**
+   - Primary voice for upcoming productions: **User's Modal Cloned Voice** (`explainer-engine-v6/voice-clone-modal/` — `ChatterboxMultilingualTTS` on T4 GPU + Broadcast EQ `-14.0 LUFS`); fallback: Azure SSML `hi-IN-MadhurNeural` (`pitch="-6%"`, `rate="+10%"`) / `hi-IN-SwaraNeural` under the `450k/mo` F0 free-tier cap (`azure_tts.py`).
+   - Drive **Word-Synced Highlight Pill Captions** / live typing via `faster-whisper` timestamps, and mix continuous subtle BGM via FFmpeg `sidechaincompress` + SFX to **`-14.0 LUFS`** (zero dead air).
 9. **Fail-Closed Anti-Static-Frame QC Gate (Mandatory in CI):**
    - Every production render workflow MUST check frame-to-frame motion via FFmpeg at `1 fps` and **fail closed** if any `> 4.0s` window is static. Never release a video that fails motion QC.
+
+
+## Master Explainer Engine Benchmark v6.2 — Y7-Style 16:9 Master Editing Standard (LOCKED EDITING BENCHMARK) — 2026-12-28
+
+- **Detailed Standard:** `register/MASTER_EXPLAINER_ENGINE_V6_2_Y7_EDITING_BENCHMARK.md`
+- **Source Reference Reverse-Engineered (`Y7.mp4`):** `719.69s` (~12 min), `16:9` (`29.97 fps`, video-only sample `7,228,015 bytes`), **`107` scene cuts (`avg = 6.73s` macro; micro beat `1–3s`)**, `1fps motion_diff avg = 20.03` (`max = 197.62`, only `5` static secs across `719s`).
+- **The 6 Mandatory `Y7` Editing Signatures:**
+  1. **Warm Golden-Orange Optical Film Burn / Light-Leak Transitions** (`0.40s–0.55s` `screen`-blended amber flare bridging major cuts + deep whoosh SFX).
+  2. **Deep Space Indigo/Violet Horizon Canvas** (`#060918` → `#120D2D` + glowing bottom curved blue horizon arc + frosted white live-typing prompt pill + `"Thinking..."` + bouncing mascot / 3 blue folders `Raw`, `References`, `Export`).
+  3. **iMac Monitor Multi-Track NLE Timeline Builder** (white monitor bezel with preview playback + bottom staggered `Cuts / Motion Graphics / Captions` timeline track clips).
+  4. **72% / 24% Split-Screen Layout** (left 72% dark-bordered UI/browser demo with cursor zoom over violet bokeh; right 24% **rounded-rectangle** presenter/educator card).
+  5. **Cinematic B-Roll + Faint Blueprint Crosshair Grid HUD** (Nano `16:9` + Blender Cycles B-Roll with slow dolly zoom + thin `1px` grid & `+` crosshair intersections).
+  6. **Full Presenter Stage + Floating Sticker Callouts & Dual 9:16 Phone Comparison Cards** (warm lamp bokeh backdrop + floating icons/badges beside hands; dual side-by-side reel comparison).
+- **Target Combo:** Fuse `v6.2` (`Y7` editing) + `v6.0` (Hybrid Blender Cycles + Nano photorealistic B-Roll) + User's Modal Cloned Voice (`explainer-engine-v6/voice-clone-modal/`).
 
 
 ## Master Explainer Engine Benchmark v6.0 — Y6-Style Hybrid Blender Cycles + Nano 2.5D Reel (CURRENT ACTIVE FOR 9:16 REELS) — 2026-12-28
