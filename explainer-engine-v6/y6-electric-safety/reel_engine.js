@@ -152,8 +152,8 @@ window.createY6Engine = function (CUTS, TOTAL) {
       ctx.fillRect(200, 320, 320, 300);
     } else if (ci === 5) {
       const leak = u > 0.52;
-      drawChevrons(292, -1, "#FED7AA", t);
-      drawChevrons(400, 1, leak ? "#FCA5A5" : "#BAE6FD", t);
+      drawChevrons(262, -1, "#FED7AA", t);
+      drawChevrons(430, 1, leak ? "#FCA5A5" : "#BAE6FD", t);
     } else if (ci === 6) {
       // Bright pulsing plasma arc at copper switch gap
       const frame = Math.floor(t * 28);

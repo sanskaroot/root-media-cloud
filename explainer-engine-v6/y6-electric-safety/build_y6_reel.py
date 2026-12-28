@@ -149,7 +149,7 @@ def build_html(cuts: list[dict], total_dur: float) -> str:
 
   .sph-labels{{position:absolute;inset:0;z-index:10;opacity:0;pointer-events:none}} .sph-labels.on{{opacity:1}}
   .sph-p{{position:absolute;padding:10px 22px;border-radius:999px;font-size:26px;font-weight:900;box-shadow:0 10px 24px rgba(0,0,0,0.6)}}
-  .sph-p.c20{{left:66px;top:635px;background:rgba(14,165,233,0.92);color:#FFF;border:2px solid #BAE6FD}}
+  .sph-p.c20{{left:44px;top:825px;background:rgba(14,165,233,0.92);color:#FFF;border:2px solid #BAE6FD}}
   .sph-p.c100{{right:46px;top:215px;background:rgba(220,38,38,0.94);color:#FFF;border:2px solid #FCA5A5}}
 
   .rccb-halo{{position:absolute;left:65.8%;top:44.5%;width:120px;height:120px;border-radius:50%;border:6px solid #FBBF24;box-shadow:0 0 36px 8px rgba(251,191,36,0.85);z-index:10;opacity:0}}
