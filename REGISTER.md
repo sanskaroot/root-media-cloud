@@ -569,6 +569,12 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
   3. `I3.mp4` (`Boring Traders`, `720×1280`, `30 fps`, `87.88s`, `-14.20 LUFS`, `motion_avg=4.45`): Archival cream ledger (`#F7F4EA`) + olive gold (`#9A7B1C`), persistent 4-step top pill rail, 1,238 green / 1 red day matrix counter, live order-book spread + X-ray volume footprint candlestick zoom, bottom question card, gold italic keyword captions.
   4. `Y1.mp4` (`@nexoratechai1` / `J_4teVm6rUs`, `720×1280`, `30 fps`, `73.90s`, `-14.18 LUFS`, `motion_avg=7.33`): Dark obsidian cyber studio (`#050907`) + neon emerald (`#22C55E`), 4-node connected stepper, macOS drag-drop & terminal UI mockups, laser-scanner style extraction (`✔ TRANSITIONS / ANIMATIONS / SOUND DESIGN`), live interactive preview toggles, neon green pill captions.
 - **Core v5.0 Formula:** HyperFrames `0.10.72` + GSAP `3.14.2` + Azure `hi-IN-SwaraNeural` (`+10%` locked) + `WordBoundary`/`faster-whisper` word-synced pill captions + dual themes (`v5-Editorial-Light` & `v5-Cyber-Dark`) + continuous ducked BGM (`-14 LUFS`) + Rule #9 fail-closed motion QC.
+- **Verified Production Pilot (`claude-v5-pilot-60s` — LOCKED BENCHMARK PROOF):**
+  - **Builder & Workflow:** `explainer-engine-v5/claude-v5-pilot-60s/build_v5_pilot.py` + `.github/workflows/claude-v5-pilot-60s.yml`
+  - **PR:** `#168` (`https://github.com/sanskaroot/root-media-cloud/pull/168`) — **MERGED** (`2026-12-28T02:26:31Z`)
+  - **Run:** `#52209674899` (**SUCCESS** in `1m 51s`)
+  - **Direct MP4:** `https://github.com/sanskaroot/root-media-cloud/releases/download/claude-v5-pilot-60s/claude-v5-pilot-60s.mp4` (`61.83s`, `14,631,632 bytes` / `14.0 MiB`, `1280×720 / 30 fps`)
+  - **Rule #9 QC Verified:** `frames=62`, **`avg_diff=11.901`** (+161% vs `v4.3`), `min_diff=1.186`, `max_diff=208.506`, **`max_consecutive_static_seconds=0`**.
 
 
 ## Master Explainer Engine Benchmark v4.3 — Story-Flow & Live-Typing Standard (SUPERSEDED BY v5.0) — 2026-12-27
