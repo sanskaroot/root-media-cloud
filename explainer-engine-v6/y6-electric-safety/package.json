@@ -1,0 +1,8 @@
+{
+  "name": "y6-electric-safety",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "gsap": "3.14.2"
+  }
+}

@@ -1,0 +1,7 @@
+node_modules/
+renders/
+build/
+assets/audio/
+index.html
+.hyperframes/
+__pycache__/
