@@ -1,0 +1,9 @@
+{
+  "name": "y5-style-3d-sample",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "gsap": "3.14.2",
+    "three": "0.160.0"
+  }
+}
