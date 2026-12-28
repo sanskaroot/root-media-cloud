@@ -549,15 +549,29 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
    - **Best Free-Tier Indian Voices:** Default **`hi-IN-SwaraNeural`** (Hindi/Hinglish); optional `hi-IN-MadhurNeural`, `en-IN-NeerjaExpressiveNeural`, `en-IN-PrabhatNeural`.
    - **Auto-Fallback:** If `AZURE_SPEECH_KEY` / `AZURE_SPEECH_REGION` is missing or monthly safe cap is reached, fall back automatically to free `edge-tts` so builds never fail.
 0. **RULE #0 — MANDATORY: READ THE LATEST BENCHMARK BEFORE BUILDING ANY VIDEO.**
-   - Before writing ANY storyboard, HTML, script, or workflow YAML, **every human and AI agent MUST read `REGISTER.md` and the active benchmark (`register/MASTER_EXPLAINER_ENGINE_V6_2_Y7_EDITING_BENCHMARK.md` for 16:9 master editing, `register/MASTER_EXPLAINER_ENGINE_V6_Y6_HYBRID_BENCHMARK.md` for 9:16 photorealistic Blender+Nano reels, and `register/MASTER_EXPLAINER_ENGINE_V5_BENCHMARK.md` for SaaS/UI explainers) completely.** Never build from memory or shortcuts.
-7. **Rapid-Cut Shot Cap (`≤ 5.0s` per Shot) & Continuous Dual-Layer Motion (`v4.2`–`v6.2`):**
+   - Before writing ANY storyboard, HTML, script, or workflow YAML, **every human and AI agent MUST read `REGISTER.md` and the matching active benchmark (`register/MASTER_EXPLAINER_ENGINE_V7_TACTILE_DESK_DIORAMA_BENCHMARK.md` for `9:16` tactile desk diorama reels, `register/MASTER_EXPLAINER_ENGINE_V6_2_Y7_EDITING_BENCHMARK.md` for `16:9` master editing, `register/MASTER_EXPLAINER_ENGINE_V6_Y6_HYBRID_BENCHMARK.md` for `9:16` photorealistic science/safety 2.5D reels, and `register/MASTER_EXPLAINER_ENGINE_V5_BENCHMARK.md` for UI/code explainers) completely.** Never build from memory or shortcuts.
+7. **Rapid-Cut Shot Cap (`≤ 5.0s` per Shot) & Continuous Dual-Layer Motion (`v4.2`–`v7.0`):**
    - **Never** leave one static layout on screen for 10s, 30s, or 60s. (Audit lesson from `claude-full-v4-1` Run `#52034341433`: 16 long 37–68s scenes whose entrances ended in ~2s became frozen slideshows.)
-   - Every **1.5–4.5 seconds** MUST deliver a real visual cut, camera angle move, or concrete internal UI/matrix interaction (unit grid fill, browser cursor click, live typing, Figma highlight box, waveform cut, laser scan) + `light-sweep` / `film-burn` + crisp SFX.
-8. **Flowing Storyteller Audio (`+10%` Locked) + Modal Cloned User Voice + Ducked BGM (`v5.0`–`v6.2`):**
+   - Every **1.5–4.5 seconds** MUST deliver a real visual cut, camera whip-pan flythrough, or concrete internal UI/prop interaction (split-flap flip, switch toggle, checklist tick, cursor click, live typing, laser scan) + `light-sweep` / `film-burn` + crisp SFX.
+8. **Flowing Storyteller Audio (`+10%` Locked) + Modal Cloned User Voice + Ducked BGM (`v5.0`–`v7.0`):**
    - Primary voice for upcoming productions: **User's Modal Cloned Voice** (`explainer-engine-v6/voice-clone-modal/` — `ChatterboxMultilingualTTS` on T4 GPU + Broadcast EQ `-14.0 LUFS`); fallback: Azure SSML `hi-IN-MadhurNeural` (`pitch="-6%"`, `rate="+10%"`) / `hi-IN-SwaraNeural` under the `450k/mo` F0 free-tier cap (`azure_tts.py`).
-   - Drive **Word-Synced Highlight Pill Captions** / live typing via `faster-whisper` timestamps, and mix continuous subtle BGM via FFmpeg `sidechaincompress` + SFX to **`-14.0 LUFS`** (zero dead air).
+   - Drive **Word-Synced Highlight Pill Captions** (including `v7.0` dark/cream mini pills with active Coral `#E0533C` highlight) via `faster-whisper` timestamps, and mix continuous subtle BGM via FFmpeg `sidechaincompress` + SFX to **`-14.0 LUFS`** (zero dead air).
 9. **Fail-Closed Anti-Static-Frame QC Gate (Mandatory in CI):**
    - Every production render workflow MUST check frame-to-frame motion via FFmpeg at `1 fps` and **fail closed** if any `> 4.0s` window is static. Never release a video that fails motion QC.
+
+
+## Master Explainer Engine Benchmark v7.0 — Tactile 3D Desk Diorama 9:16 Reel Standard (`videoplayback.1.mp4`) — 2026-12-28
+
+- **Detailed Standard:** `register/MASTER_EXPLAINER_ENGINE_V7_TACTILE_DESK_DIORAMA_BENCHMARK.md`
+- **Source Reference Reverse-Engineered (`videoplayback.1.mp4`):** `34.37s`, `9:16` (`480×854`, `30 fps`, video-only `4,417,883 bytes`), **`13` cuts (`avg = 2.64s`)**, `1fps motion_diff avg = 56.09`, **`min = 26.22`**, `max = 91.05`, **`static_secs = 0`**.
+- **The 6 Mandatory `v7.0` Tactile Diorama Signatures:**
+  1. **Continuous Walnut-Wood Desk World (`#6E4526` + Olive-Teal `#0C1816` + Warm Lamp `#F59E0B`)** — zero disconnected void cuts; every scene sits physically on one shared desk.
+  2. **Analog Tactile Metaphor Props** (Vintage calculator + receipt `"PAISE KAISE?"`, silver desk laptop, printed cards, 4-laptop network, LED toggle box `OFF -> ON`, filing cabinet `"CHATS"`, 3D `"THE MONEY MAP"` paper maze, spiral checklist book, split-flap `"100+ PROMPTS"` airport board).
+  3. **Seamless 2.5D/3D Desk Camera Flythrough + Directional Motion Blur** (Nano + Blender Cycles desk props arranged on a giant `4800×4800` `CSS 3D` walnut desk world with continuous GSAP drift + `0.25s` SVG `feGaussianBlur` whip-pans across the wood grain).
+  4. **Interactive Prop Micro-Animations** (live `OFF -> ON` toggle + LED bars, split-flap digit flips, green checklist ticks, sliding cards).
+  5. **Floating Coral Starburst (`#E0533C`) + Tilted Stamped Red/Cream Stickers** (`"SIRF CHAT?"`, `"KAISE?"`, `"READY TO PASTE"`).
+  6. **Word-Synced Mini Pill Captions with Active Coral Highlight** (2–4 word compact clusters synced via `faster-whisper` / `WordBoundary` with active spoken word highlighted in `#E0533C`).
+- **Cumulative `v1 → v7` Heritage Locked:** Preserves legible contrast & full script fidelity (`v1–v3`) + HyperFrames/GSAP/SFX/ducked `-14 LUFS` (`v4.1`) + `≤5s` & Rule #9 QC (`v4.2`) + live typing/story flow (`v4.3`) + word-synced pills & UI mockups (`v5.0`) + Hybrid Blender Cycles & Nano plates (`v6.0`) + `Y7` film-burn light-leaks, horizon glow, iMac NLE timeline, 72/24 split, crosshair HUD (`v6.2`) + Walnut desk diorama & Modal Cloned User Voice (`v7.0`).
 
 
 ## Master Explainer Engine Benchmark v6.2 — Y7-Style 16:9 Master Editing Standard (LOCKED EDITING BENCHMARK) — 2026-12-28
