@@ -549,18 +549,47 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
    - **Best Free-Tier Indian Voices:** Default **`hi-IN-SwaraNeural`** (Hindi/Hinglish); optional `hi-IN-MadhurNeural`, `en-IN-NeerjaExpressiveNeural`, `en-IN-PrabhatNeural`.
    - **Auto-Fallback:** If `AZURE_SPEECH_KEY` / `AZURE_SPEECH_REGION` is missing or monthly safe cap is reached, fall back automatically to free `edge-tts` so builds never fail.
 0. **RULE #0 — MANDATORY: READ THE LATEST BENCHMARK BEFORE BUILDING ANY VIDEO.**
-   - Before writing ANY storyboard, HTML, script, or workflow YAML, **every human and AI agent MUST read `REGISTER.md` and the latest benchmark file (`register/MASTER_EXPLAINER_ENGINE_V5_BENCHMARK.md`) completely.** Never build from memory or shortcuts.
-7. **Rapid-Cut Shot Cap (`≤ 5.0s` per Shot) & Continuous Dual-Layer Motion (`v4.2`–`v5.0`):**
+   - Before writing ANY storyboard, HTML, script, or workflow YAML, **every human and AI agent MUST read `REGISTER.md` and the active benchmark (`register/MASTER_EXPLAINER_ENGINE_V6_2_Y7_EDITING_BENCHMARK.md` for 16:9 master editing, `register/MASTER_EXPLAINER_ENGINE_V6_Y6_HYBRID_BENCHMARK.md` for 9:16 photorealistic Blender+Nano reels, and `register/MASTER_EXPLAINER_ENGINE_V5_BENCHMARK.md` for SaaS/UI explainers) completely.** Never build from memory or shortcuts.
+7. **Rapid-Cut Shot Cap (`≤ 5.0s` per Shot) & Continuous Dual-Layer Motion (`v4.2`–`v6.2`):**
    - **Never** leave one static layout on screen for 10s, 30s, or 60s. (Audit lesson from `claude-full-v4-1` Run `#52034341433`: 16 long 37–68s scenes whose entrances ended in ~2s became frozen slideshows.)
-   - Every **1.5–4.5 seconds** MUST deliver a real visual cut, camera angle move, or concrete internal UI/matrix interaction (unit grid fill, browser cursor click, live typing, Figma highlight box, waveform cut, laser scan) + `light-sweep` + crisp SFX.
-8. **Flowing Storyteller Audio (`+10%` Locked) + Word-Synced Pill Captions + Ducked BGM (`v5.0`):**
-   - Synthesize cohesive documentary arcs in continuous Azure `hi-IN-SwaraNeural` SSML `storyteller` calls locked at **`rate="+10%"` (`~137.2 WPM`)** under the `450k/mo` F0 free-tier cap (`azure_tts.py`).
-   - Drive **Word-Synced Highlight Pill Captions** via `WordBoundary` / `faster-whisper` timestamps, and mix continuous subtle BGM via FFmpeg `sidechaincompress` + SFX to **`-14.0 LUFS`** (zero dead air).
+   - Every **1.5–4.5 seconds** MUST deliver a real visual cut, camera angle move, or concrete internal UI/matrix interaction (unit grid fill, browser cursor click, live typing, Figma highlight box, waveform cut, laser scan) + `light-sweep` / `film-burn` + crisp SFX.
+8. **Flowing Storyteller Audio (`+10%` Locked) + Modal Cloned User Voice + Ducked BGM (`v5.0`–`v6.2`):**
+   - Primary voice for upcoming productions: **User's Modal Cloned Voice** (`explainer-engine-v6/voice-clone-modal/` — `ChatterboxMultilingualTTS` on T4 GPU + Broadcast EQ `-14.0 LUFS`); fallback: Azure SSML `hi-IN-MadhurNeural` (`pitch="-6%"`, `rate="+10%"`) / `hi-IN-SwaraNeural` under the `450k/mo` F0 free-tier cap (`azure_tts.py`).
+   - Drive **Word-Synced Highlight Pill Captions** / live typing via `faster-whisper` timestamps, and mix continuous subtle BGM via FFmpeg `sidechaincompress` + SFX to **`-14.0 LUFS`** (zero dead air).
 9. **Fail-Closed Anti-Static-Frame QC Gate (Mandatory in CI):**
    - Every production render workflow MUST check frame-to-frame motion via FFmpeg at `1 fps` and **fail closed** if any `> 4.0s` window is static. Never release a video that fails motion QC.
 
 
-## Master Explainer Engine Benchmark v5.0 — Reverse-Engineered Production Standard (CURRENT ACTIVE) — 2026-12-27
+## Master Explainer Engine Benchmark v6.2 — Y7-Style 16:9 Master Editing Standard (LOCKED EDITING BENCHMARK) — 2026-12-28
+
+- **Detailed Standard:** `register/MASTER_EXPLAINER_ENGINE_V6_2_Y7_EDITING_BENCHMARK.md`
+- **Source Reference Reverse-Engineered (`Y7.mp4`):** `719.69s` (~12 min), `16:9` (`29.97 fps`, video-only sample `7,228,015 bytes`), **`107` scene cuts (`avg = 6.73s` macro; micro beat `1–3s`)**, `1fps motion_diff avg = 20.03` (`max = 197.62`, only `5` static secs across `719s`).
+- **The 6 Mandatory `Y7` Editing Signatures:**
+  1. **Warm Golden-Orange Optical Film Burn / Light-Leak Transitions** (`0.40s–0.55s` `screen`-blended amber flare bridging major cuts + deep whoosh SFX).
+  2. **Deep Space Indigo/Violet Horizon Canvas** (`#060918` → `#120D2D` + glowing bottom curved blue horizon arc + frosted white live-typing prompt pill + `"Thinking..."` + bouncing mascot / 3 blue folders `Raw`, `References`, `Export`).
+  3. **iMac Monitor Multi-Track NLE Timeline Builder** (white monitor bezel with preview playback + bottom staggered `Cuts / Motion Graphics / Captions` timeline track clips).
+  4. **72% / 24% Split-Screen Layout** (left 72% dark-bordered UI/browser demo with cursor zoom over violet bokeh; right 24% **rounded-rectangle** presenter/educator card).
+  5. **Cinematic B-Roll + Faint Blueprint Crosshair Grid HUD** (Nano `16:9` + Blender Cycles B-Roll with slow dolly zoom + thin `1px` grid & `+` crosshair intersections).
+  6. **Full Presenter Stage + Floating Sticker Callouts & Dual 9:16 Phone Comparison Cards** (warm lamp bokeh backdrop + floating icons/badges beside hands; dual side-by-side reel comparison).
+- **Target Combo:** Fuse `v6.2` (`Y7` editing) + `v6.0` (Hybrid Blender Cycles + Nano photorealistic B-Roll) + User's Modal Cloned Voice (`explainer-engine-v6/voice-clone-modal/`).
+
+
+## Master Explainer Engine Benchmark v6.0 — Y6-Style Hybrid Blender Cycles + Nano 2.5D Reel (CURRENT ACTIVE FOR 9:16 REELS) — 2026-12-28
+
+- **Detailed Standard:** `register/MASTER_EXPLAINER_ENGINE_V6_Y6_HYBRID_BENCHMARK.md`
+- **Source Reference Analyzed:** `Y6.mp4` (`@MeanwhileDivy`, `6Mb6OBiJc0k`, `82.90s`, `360×640`, `30 fps`, `-16.15 LUFS`, `0` silence gaps, `19` cuts `avg=4.27s`, `motion_diff_avg=50.36`, `median_f0=122.1 Hz` Indian Male narrator).
+- **Hybrid Visual Rule (Proven via `Y5` vs `Y6`):**
+  - **Blender 4.0 Cycles (`blender_plates.py`, `samples=72`, `AgX`):** Used for raytraced 3D glass/crystal physics (`plate_04_spheres.jpg` with `LayerWeight` soft glow + `Volume Absorption`) and precision 84-turn copper toroid coils (`plate_06_coil.jpg` with `tangent.to_track_quat` + non-clipping curved PVC wires).
+  - **Nano (`generate_image`, `9:16` cropped to `720×1280`):** Used for human hands, dry wood, X-ray anatomy, embossed DIN RCCB boxes, rusted copper spring mechanisms, and living-room portraits (`plates 01, 02, 03, 05, 07, 08`).
+- **2.5D Motion & FX Layer (`reel_engine.js` + `build_y6_reel.py`):** GSAP continuous camera movement + 0.22s whip-pan streak transitions + Canvas2D crackling lightning bolts, X-ray laser beam scan, pulsing RCCB halo, aligned CT coil flow chevrons (`x=262` / `x=430`), soft window sunbeams, and 44 seeded dust motes.
+- **Verified Production Proof (`y6-electric-safety`):**
+  - **PRs:** `#171` + `#172` (**MERGED** into `main`)
+  - **Workflow & Run:** `.github/workflows/y6-electric-safety.yml` — Run `#52291234570` (**SUCCESS** in `2m 36s`)
+  - **Direct MP4:** `https://github.com/sanskaroot/root-media-cloud/releases/download/y6-electric-safety/y6-electric-safety.mp4` (`32.53s`, `28,736,878 bytes` / `27.4 MiB`, `720×1280 / 30 fps`)
+  - **Rule #9 QC Verified:** `frames=33`, **`mean_abs_diff_avg=20.705`**, `min=3.412`, `max=79.752`, **`max_consecutive_static_seconds=0`**.
+
+
+## Master Explainer Engine Benchmark v5.0 — Reverse-Engineered Production Standard (CURRENT ACTIVE FOR 16:9 EXPLAINERS) — 2026-12-27
 
 - **Detailed Standard:** `register/MASTER_EXPLAINER_ENGINE_V5_BENCHMARK.md`
 - **Source References Analyzed (Release `v5-style-references`):**
