@@ -549,15 +549,28 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
    - **Best Free-Tier Indian Voices:** Default **`hi-IN-SwaraNeural`** (Hindi/Hinglish); optional `hi-IN-MadhurNeural`, `en-IN-NeerjaExpressiveNeural`, `en-IN-PrabhatNeural`.
    - **Auto-Fallback:** If `AZURE_SPEECH_KEY` / `AZURE_SPEECH_REGION` is missing or monthly safe cap is reached, fall back automatically to free `edge-tts` so builds never fail.
 0. **RULE #0 — MANDATORY: READ THE LATEST BENCHMARK BEFORE BUILDING ANY VIDEO.**
-   - Before writing ANY storyboard, HTML, script, or workflow YAML, **every human and AI agent MUST read `REGISTER.md` and the matching active benchmark (`register/MASTER_EXPLAINER_ENGINE_V7_1_GOLD_DOCUMENTARY_REEL_BENCHMARK.md` for `9:16` gold depth-typography documentary reels, `register/MASTER_EXPLAINER_ENGINE_V7_TACTILE_DESK_DIORAMA_BENCHMARK.md` for `9:16` tactile desk diorama reels, `register/MASTER_EXPLAINER_ENGINE_V6_2_Y7_EDITING_BENCHMARK.md` for `16:9` master editing, `register/MASTER_EXPLAINER_ENGINE_V6_Y6_HYBRID_BENCHMARK.md` for `9:16` photorealistic science/safety 2.5D reels, and `register/MASTER_EXPLAINER_ENGINE_V5_BENCHMARK.md` for UI/code explainers) completely.** Never build from memory or shortcuts.
-7. **Rapid-Cut Shot Cap (`≤ 5.0s` per Shot) & Continuous Dual-Layer Motion (`v4.2`–`v7.1`):**
+   - Before writing ANY storyboard, HTML, script, or workflow YAML, **every human and AI agent MUST read `REGISTER.md` and the matching active benchmark (`register/MASTER_EXPLAINER_ENGINE_V7_3_FROST_GLASS_MINIMAL_BENCHMARK.md` for light `9:16` frost-glass Apple-UI reels, `register/MASTER_EXPLAINER_ENGINE_V7_1_GOLD_DOCUMENTARY_REEL_BENCHMARK.md` for `9:16` gold depth-typography documentary reels, `register/MASTER_EXPLAINER_ENGINE_V7_TACTILE_DESK_DIORAMA_BENCHMARK.md` for `9:16` tactile desk diorama reels, `register/MASTER_EXPLAINER_ENGINE_V6_2_Y7_EDITING_BENCHMARK.md` for `16:9` master editing, `register/MASTER_EXPLAINER_ENGINE_V6_Y6_HYBRID_BENCHMARK.md` for `9:16` photorealistic science/safety 2.5D reels, and `register/MASTER_EXPLAINER_ENGINE_V5_BENCHMARK.md` for UI/code explainers) completely.** Never build from memory or shortcuts.
+7. **Rapid-Cut Shot Cap (`≤ 5.0s` per Shot) & Continuous Dual-Layer Motion (`v4.2`–`v7.3`):**
    - **Never** leave one static layout on screen for 10s, 30s, or 60s. (Audit lesson from `claude-full-v4-1` Run `#52034341433`: 16 long 37–68s scenes whose entrances ended in ~2s became frozen slideshows.)
-   - Every **1.5–4.5 seconds** (`1.2s–2.8s` for `v7.1` reels) MUST deliver a real visual cut, camera whip-pan flythrough, or concrete internal UI/prop interaction + `light-sweep` / `film-burn` / `anamorphic-flare` + crisp SFX.
-8. **Flowing Storyteller Audio (`+10%` Locked) + Modal Cloned User Voice + Ducked BGM (`v5.0`–`v7.1`):**
+   - Every **1.5–4.5 seconds** (`1.2s–2.8s` for `v7.1` reels; smooth spring card morphs & 3D flips for `v7.3`) MUST deliver a real visual cut, camera whip-pan flythrough, or concrete internal UI/prop interaction + `light-sweep` / `film-burn` / `anamorphic-flare` + crisp SFX.
+8. **Flowing Storyteller Audio (`+10%` Locked) + Modal Cloned User Voice + Ducked BGM (`v5.0`–`v7.3`):**
    - Primary voice for upcoming productions: **User's Modal Cloned Voice** (`explainer-engine-v6/voice-clone-modal/` — `ChatterboxMultilingualTTS` on T4 GPU + Broadcast EQ `-14.0 LUFS`); fallback: Azure SSML `hi-IN-MadhurNeural` (`pitch="-6%"`, `rate="+10%"`) / `hi-IN-SwaraNeural` under the `450k/mo` F0 free-tier cap (`azure_tts.py`).
-   - Drive **Word-Synced Highlight Captions** (`v7.1` dual-color gold/white drop-shadow captions, `v7.0` coral mini pills) via `faster-whisper` timestamps, and mix continuous subtle BGM via FFmpeg `sidechaincompress` + SFX to **`-14.0 LUFS`** (zero dead air).
+   - Drive **Word-Synced Highlight Captions** (`v7.3` blur-to-sharp Royal Blue `#2563EB` captions on light canvas, `v7.1` dual-color gold/white drop-shadow captions, `v7.0` coral mini pills) via `faster-whisper` timestamps, and mix continuous subtle BGM via FFmpeg `sidechaincompress` + SFX to **`-14.0 LUFS`** (zero dead air).
 9. **Fail-Closed Anti-Static-Frame QC Gate (Mandatory in CI):**
    - Every production render workflow MUST check frame-to-frame motion via FFmpeg at `1 fps` and **fail closed** if any `> 4.0s` window is static. Never release a video that fails motion QC.
+
+
+## Master Explainer Engine Benchmark v7.3 — Ice-Blue Frost-Glass & Tactile Apple-UI Minimal Reel (`DhfwQrlzeDC`) — 2026-12-28
+
+- **Detailed Standard:** `register/MASTER_EXPLAINER_ENGINE_V7_3_FROST_GLASS_MINIMAL_BENCHMARK.md`
+- **Source Reference Reverse-Engineered (`DhfwQrlzeDC`):** `43.00s`, `9:16` (`1080×1920`, `30 fps`, `4.29 MB`), **`Scene cuts (>0.22) = 0`** (unbroken spring morphs & 3D flips every `1.8s–3.5s`), `1fps motion_diff avg = 10.48`, `min = 1.05`, `max = 47.99`, `0` silences, `-13.4 to -15.0 LUFS`.
+- **The 6 Mandatory `v7.3` Frost-Glass Minimal Signatures:**
+  1. **Ice-Blue Frost-Glass Light Studio (`#EDF4FB → #DCEAFB`)** with drifting semi-transparent white/blue 3D frosted bubbles (maximum dark/blue text readability).
+  2. **Dieter-Rams Tactile White Hardware Widgets** (rolling split-flap credit counter `0480 → 0140 → 0000`, `-160` red badge, `100%` warning meter, MacBook with green `∞` `ON-DEVICE/PRIVATE` tags).
+  3. **Square White Morphing App Cards (`580×580px`)** cycling smoothly from live title typing (`Voicebo|`) → red circular record ring (`0:00 → 0:10 ✔`) → `(A)—(B)—(C)` stepper & `Generate +` waveform.
+  4. **3D `rotateY` Card Flip → Isometric Colored Mood/Orb Grid** (50+ glossy orbs zooming onto hero `Narrator` sphere).
+  5. **Red Strikethrough Hook + Blur-to-Sharp Royal Blue Subtitles** (no heavy caption boxes; `#0F172A` text with `#2563EB` Royal Blue highlights).
+  6. **100% Pure Code Architecture** (HyperFrames + GSAP + CSS 3D + SVG/Canvas2D — renders in `< 90s` on CPU with zero external media dependencies).
 
 
 ## Master Explainer Engine Benchmark v7.1 — Epic Gold Depth-Typography & Dusty Silhouette Documentary Reel (`DhcZXB9TsGY`) — 2026-12-28
