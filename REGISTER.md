@@ -1145,3 +1145,34 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 - Preserve the existing hard cap of 50, sequential 1.5-second delay, finite timeout/retries, metadata-only extraction, and manual-only trigger.
 - Source artifact retention expires 2027-01-12; complete the eight slices before expiry or stop and register a fresh immutable snapshot.
 - **Amendment status:** REGISTERED before workflow modification.
+
+
+## SURAJ SINGH YouTube Growth Intelligence Engine — Batch 04 Results (2026-12-29)
+
+### IMPLEMENTED / INTEGRATED
+- Added `tools/youtube_audit/enrich_public_metadata.py`; final blob SHA `338405081bbbe14c012f5862c027fc13105ab343`.
+- Added `tests/test_youtube_metadata_enrichment.py`; final blob SHA `8bc311dc055d67559ca13cb8188a500eddc01fb9`.
+- Added manual-only workflow `.github/workflows/suraj-singh-metadata-enrichment.yml`; final blob SHA `7f378fc10e976a5aba5cf3d9d55def6afb8aa4c1`; GitHub workflow ID `473118995`, state `active`.
+- Added report `reports/youtube/suraj-singh/analysis/BATCH_04_BOUNDED_METADATA_ENRICHMENT.md`; commit `0b414fc0493daa4ce99e3bf1af23ef793165701d`.
+- Pinned every slice to immutable Batch 01 artifact `18151847536` from run `52538484529`; registration amendment commit `05646bf14260ee1d96371e468bda305daafdeff1`. This avoids offset drift across runs.
+- Workflow permissions are `contents: read` + `actions: read` only; actions read is solely for downloading that exact registered artifact.
+
+### TEST EVIDENCE
+- Isolated local harness passed 2/2 tests for slice boundaries, hard cap, sequential delay, metadata-only invocation and per-ID failure preservation.
+- Committed workflow includes Python compile and both existing/new unit-test commands.
+- GitHub API workflow lookup confirms the workflow is active and recognized.
+- **Remote runtime not yet executed:** no workflow dispatch is exposed by the connected GitHub tool. No remote compile/test or actual enrichment result is claimed.
+
+### SECURITY & EXECUTION-BOUNDARY
+- Manual-only, one 50-ID slice maximum, sequential requests, 1.5-second delay, 20-second socket timeout, finite retries, 45-minute job timeout.
+- yt-dlp called with `download=False`, `skip_download=true`, `simulate=true`; no media, subtitle, thumbnail, comment or transcript downloads.
+- Public metadata only. No cookies, login, OAuth, API secrets, private Studio data, credential access, paid service, or billing.
+- No channel upload/publish/schedule/edit/delete/comment/subscribe/settings action.
+
+### BLOCKERS / USER ACTION
+- Run eight manual slices with offsets `0, 50, 100, 150, 200, 250, 300, 350`, each with limit `50`, from the workflow page. Source artifact expires 2027-01-12.
+- Collect all eight run artifacts before combining; final slice should contain remaining 44 IDs if source count remains 394.
+- After artifact collection, merge by video ID and report upload-date/timestamp coverage, failures, chronology and cadence. Do not infer missing dates.
+
+### STATUS
+**PARTIAL** — implementation committed/read back; workflow active; isolated logic tests passed; remote execution and all 394 metadata results pending. No channel changes performed.
