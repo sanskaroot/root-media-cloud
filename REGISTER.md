@@ -702,3 +702,21 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 - Replace only the selected workflow input defaults.
 - Re-fetch both this register and the workflow from `main`; confirm the GPT-Ada values and ensure no stale UPI defaults remain in the uploader inputs.
 - Report commit SHA and exact blockers. No YouTube upload or publication occurs during this configuration update.
+
+## YouTube scheduled uploads — Y6 Electric Safety + Claude AI Masterclass v5 Full — 2026-12-29
+
+**REGISTER FIRST — authorized scope**
+- Preserve the already configured GPT-Ada v7.3 scheduled upload (2026-12-29 20:00 IST); do not alter or rerun it.
+- Prepare two separate manual workflow_dispatch uploader entry points, reusing the existing secure uploader, OAuth secrets, exact-release-asset validation, idempotency ledger, and scheduled-private publication behavior.
+- Y6 Electric Safety: Release y6-electric-safety, asset y6-electric-safety.mp4; schedule public for 2026-12-30 06:00 IST (2026-12-30T00:30:00Z).
+- Claude AI Masterclass v5 Full: Release claude-ai-masterclass-v5-full, asset claude-ai-masterclass-v5-full.mp4; schedule public for 2026-12-30 20:00 IST (2026-12-30T14:30:00Z).
+- Prepare distinct Hindi-first YouTube titles, descriptions with relevant hashtags, and comma-separated discovery tags. Metadata should be compelling and accurate; do not promise virality or misrepresent video contents.
+- Both workflows remain manual-only; do not dispatch, upload, or publish. User will run each workflow.
+- Scheduled uploads must be created as private with future publishAt and explicit APPROVE_PUBLIC_PUBLISH; never immediately publish public.
+- Unique request IDs: Y6-ELECTRIC-SAFETY-20261230-0600 and CLAUDE-V5-FULL-20261230-2000.
+
+**Acceptance checks**
+- Confirm both exact release tags/assets exist.
+- Create separate workflow files with correct metadata, schedule timestamps, and unique request IDs.
+- Re-fetch each workflow and the register from main; verify inputs and UTC↔IST schedule conversion.
+- No upload or YouTube publication occurs until the user manually runs each workflow.
