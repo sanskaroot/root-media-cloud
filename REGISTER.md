@@ -1136,3 +1136,12 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 6. Register is updated after implementation with exact file/blob/commit evidence. Channel itself remains unchanged.
 
 **Status at authorization:** REGISTERED / IMPLEMENTATION NOT STARTED. Metadata audit only; no channel changes authorized.
+
+
+### Batch 04 source-snapshot stability amendment — 2026-12-29
+- Use the exact immutable Batch 01 artifact from workflow run `52538484529`, artifact `18151847536`, named `suraj-singh-public-inventory`, instead of re-extracting the playlist for every 50-ID slice.
+- This prevents playlist shifts between eight manual slice runs from causing duplicate or skipped IDs.
+- Add only `actions: read` alongside `contents: read`, solely to download that exact prior-run artifact by run ID and artifact name. No write permission, artifact deletion, or other Actions mutation.
+- Preserve the existing hard cap of 50, sequential 1.5-second delay, finite timeout/retries, metadata-only extraction, and manual-only trigger.
+- Source artifact retention expires 2027-01-12; complete the eight slices before expiry or stop and register a fresh immutable snapshot.
+- **Amendment status:** REGISTERED before workflow modification.
