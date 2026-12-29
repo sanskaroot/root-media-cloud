@@ -363,19 +363,41 @@
       actBadge.textContent = actNames[curSeg.act] || ("ACT 0" + curSeg.act);
     }
 
-    // Crisp spring-like 3D flip / scale transition during first 0.45s of each segment
-    if (localT < 0.45) {
-      var k = localT / 0.45;
+    // Subdivide every segment into ~2.2s visual beats with v7.3 3D rotateY flips
+    var numBeats = Math.max(2, Math.round(curSeg.duration / 2.2));
+    var beatDur = curSeg.duration / numBeats;
+    var beatIdx = Math.min(numBeats - 1, Math.floor(localT / beatDur));
+    var beatLocalT = Math.max(0, localT - beatIdx * beatDur);
+
+    if (beatLocalT < 0.38) {
+      var k = beatLocalT / 0.38;
       var ease = 1 - Math.pow(1 - k, 3);
-      var flipDeg = (1 - ease) * 16;
-      var sc = 0.94 + 0.06 * ease;
+      var dir = beatIdx % 2 === 0 ? 1 : -1;
+      var flipDeg = (1 - ease) * 24 * dir;
+      var sc = 0.91 + 0.09 * ease;
       mainCard.style.transform = "rotateY(" + flipDeg.toFixed(2) + "deg) scale(" + sc.toFixed(3) + ")";
     } else {
-      var breathe = 1 + 0.012 * Math.sin(localT * 2.1);
-      mainCard.style.transform = "rotateY(0deg) scale(" + breathe.toFixed(4) + ")";
+      var breathe = 1 + 0.015 * Math.sin(beatLocalT * 2.6);
+      var tilt = Math.sin(beatLocalT * 1.4) * 1.6;
+      mainCard.style.transform = "rotateY(" + tilt.toFixed(2) + "deg) scale(" + breathe.toFixed(4) + ")";
     }
 
     renderVisual(curSeg, localT);
+
+    // Highlight active pill & subtle visual stage zoom per ~2.2s beat
+    var pills = cardPills.querySelectorAll(".tag-pill");
+    if (pills.length > 0) {
+      for (var pi = 0; pi < pills.length; pi++) {
+        if (pi === beatIdx % pills.length) {
+          pills[pi].classList.add("active");
+        } else {
+          pills[pi].classList.remove("active");
+        }
+      }
+    }
+    var stageZoom = beatIdx % 2 === 1 ? 1.04 : 1.0;
+    visualStage.style.transform = "scale(" + stageZoom + ")";
+
     renderCaptions(t);
   }
 
