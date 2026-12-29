@@ -173,6 +173,23 @@ class VoiceCloner:
         return Response(content=wav_bytes, media_type="audio/wav")
 
 
+@app.function(volumes={VOICES_DIR: voices_vol}, scaledown_window=15)
+@modal.fastapi_endpoint(method="GET")
+def download_benchmark():
+    from pathlib import Path
+    from fastapi import HTTPException
+    from fastapi.responses import Response
+
+    mp3_path = Path(VOICES_DIR) / "benchmark" / "cloned_test_mastered.mp3"
+    if not mp3_path.exists():
+        raise HTTPException(status_code=404, detail="Benchmark MP3 not found")
+    return Response(
+        content=mp3_path.read_bytes(),
+        media_type="audio/mpeg",
+        headers={"Content-Disposition": 'attachment; filename="cloned_test_mastered.mp3"'},
+    )
+
+
 @app.local_entrypoint()
 def main(
     voice_file: str = "my_voice.wav",
