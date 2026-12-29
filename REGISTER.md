@@ -1007,3 +1007,23 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 ### Batch 01 status
 - **GREEN** — implementation, CI runtime, extraction completeness, tests, and artifact upload verified for this run.
 - Remaining audit work is separate: analyze the exported inventory, enrich metadata/transcripts where publicly available, validate competitors, and access private Studio analytics only through an appropriately authorized read-only path.
+
+
+## SURAJ SINGH YouTube Growth Intelligence Engine — Batch 02 Authorization (2026-12-29)
+
+### Scope — public inventory analysis
+- Input: Batch 01 artifact `suraj-singh-public-inventory` from workflow run `52538484529`, artifact ID `18151847536`.
+- Analyze the 394-row public uploads inventory without downloading or viewing media.
+- Produce reproducible aggregate reports: upload chronology/cadence, duration and format distribution, title/topic keyword clusters, public view-count distribution and outlier candidates, missing-field/metadata-quality checks, and inventory reconciliation.
+- Preserve video IDs and source URLs; deduplicate by video ID; separate measured facts from title-based hypotheses.
+- No per-video enhanced API calls in bulk, no private Studio access, no transcript claims, no competitor rankings without validated evidence.
+- No publishing, upload, edit, delete, comments, subscriptions, credentials, billing, or external paid services.
+- Reports to be committed under `reports/youtube/suraj-singh/analysis/`; scripts/tests under `tools/youtube_audit/` and `tests/` only if needed.
+- Register-first gate: this authorization precedes implementation. Update this register again with exact outputs, tests, artifact provenance, and commit SHA after verification.
+
+### Acceptance criteria
+1. Artifact ZIP is retrieved and its three expected files are inspected.
+2. Analysis output includes row count, unique IDs, missingness, date coverage, durations, views and title-cluster summaries.
+3. Every topic classification is explicitly labeled heuristic unless transcript/content evidence exists.
+4. Reproducible local/unit test passes; no source media is downloaded.
+5. Status GREEN only if the artifact is complete and outputs/tests are verified; otherwise PARTIAL with blockers.
