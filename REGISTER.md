@@ -1027,3 +1027,30 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 3. Every topic classification is explicitly labeled heuristic unless transcript/content evidence exists.
 4. Reproducible local/unit test passes; no source media is downloaded.
 5. Status GREEN only if the artifact is complete and outputs/tests are verified; otherwise PARTIAL with blockers.
+
+
+## SURAJ SINGH YouTube Growth Intelligence Engine — Batch 02 Results (2026-12-29)
+
+### Implemented
+- Added reproducible public-inventory analyzer: `tools/youtube_audit/analyze_public_inventory.py`.
+- Added test: `tests/test_analyze_public_inventory.py`; package markers added for import/discovery.
+- Added report: `reports/youtube/suraj-singh/analysis/PUBLIC_INVENTORY_ANALYSIS.md`.
+- Source artifact: workflow run `52538484529`, artifact `18151847536`; downloaded and inspected ZIP contains JSON, CSV and manifest.
+
+### Evidence
+- Manifest: `complete=true`; 394 rows; 394 unique IDs; 0 duplicates; 0 extraction errors.
+- Duration known for 393/394. Median duration 65 sec.
+- Duration bands: <=60 sec 188; 61–180 sec 103; 181–600 sec 74; 601–1800 sec 25; >1800 sec 3.
+- View-count median 64; P90 1,100; P95 1,835. Extractor view values are not guaranteed exact.
+- Upload dates/timestamps: 0/394; likes/comments: 0/394. Cadence and recency-normalized performance cannot be inferred.
+- A major long-form lullaby outlier dominates mean views; do not assume same audience or repeatability.
+- Title inventory shows broad topic spread (public services, education/civics, current affairs, technology/science, entertainment/sports/travel, kids/lullaby). These are descriptive title-level observations, not content-level classifications.
+- Local analyzer compile check passed; unit test `test_counts_missing_fields_and_deduplicates` passed (1/1). The GitHub-committed analyzer was fetched back and its corrected regex/newline lines verified; a GitHub Actions runtime run for Batch 02 has not yet been performed.
+
+### Limits / security
+- Public metadata only; no media downloads, no channel edits, no upload/publishing, no secrets read, no billing.
+- The 393 profile count vs 394 upload-playlist IDs remains unresolved.
+- Full audit remains PARTIAL pending publish-date enrichment, content review, competitor validation, and (if authorized) private Studio analytics.
+
+### Batch 02 status
+- **PARTIAL** — inventory analysis/report implemented; local checks passed; remote CI runtime pending because no Batch 02 workflow run has been dispatched.
