@@ -850,3 +850,57 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 - Private Studio analytics: NOT ACCESSED.
 - Production/Publishing: NOT STARTED; no channel changes, uploads, comments, paid spend or secret access.
 - Current status: **PARTIAL / AUDIT IN PROGRESS**. Continue by investigating the missing 229 video records, obtaining enhanced stats for representative and top-performing videos, transcript coverage, and validated competitor channels.
+
+
+### Follow-up public audit — outlier verification, playlists and competitor discovery — 2026-12-29
+
+**Register-first evidence update**
+- Existing register read from `main`; current blob SHA before this update: `addc9d48097491381d20cb6a79777283700c64e6`.
+- This addendum records read-only audit findings only. No channel mutation, upload, publishing, comment, paid spend, credential access or engine code change.
+
+**Enhanced verification: high-view lullaby outlier**
+- Video ID: `y8oDx3IGVFc`.
+- Exact title returned: `Lori geet for baby Lori Lori Lori song #lullaby #sleepmusic #lori #baby #kids #sleepLori Lori Lori s`.
+- Channel object matches verified channel ID `UCqQ9lHQfMtObMX8jbLmRV7w` and handle `@surajsingh_1`.
+- Published: 2025-09-28; duration: 20:17.
+- Public counts at retrieval: 1,772,933 views; 6,155 likes; 0 comments.
+- Description is largely repeated lullaby keywords; no structured keywords returned.
+- Enhanced metadata and a separate transcript retrieval both returned no transcript text. Content/rights/production originality therefore remain unverified; do not assume this is original audio or recommend cloning it.
+- This is a verified public-view outlier, not proof of subscriber conversion, watch time, audience overlap or revenue. Those require YouTube Studio analytics and/or channel-owner records.
+
+**Playlist inventory**
+- Three public playlists returned; pagination exhausted (no continuation token):
+  - Current Affairs — 35 videos.
+  - All video — 30 videos.
+  - Ncert class 6 — 1 video.
+- Playlist totals are playlist counts, not unique channel inventory; do not add them to video/Shorts totals without de-duplication.
+
+**Representative sample video verification**
+- User-supplied Short `_g8-NTc7QII`: 2026-12-25, 02:30, 8 views, 2 likes, 0 comments at retrieval; same verified channel ID; transcript unavailable.
+- The 1.77M-view lullaby has substantially more lifetime views than the recent Short, but the publication-age and format differences make direct raw-view comparison invalid.
+
+**Competitor discovery — preliminary, not yet a final benchmark**
+- UPI/cyber-safety query surfaced relevant topic comparators including UPSC Wallah (recent banking/cyber-attack explainer, 366,006 views in the search snapshot), Mind of a Hacker (UPI bypass explainer, 15,483 views), Deepak TechTimes (UPI Autopay explainer, 4,656 views), and several smaller specialist channels. Search results are discovery leads only; verify channel identity, recent cadence and comparable video details before ranking.
+- Hindi kids-story query surfaced large category incumbents including Infobells - Hindi, Kiana Kids TV, MiniKoVerse, Shristi_Toons, Heera Ki Kahaniya and AB Toon Tv. This is a crowded, professionally scaled category; the results do not prove direct audience equivalence with this channel.
+- Broad Hindi AI search was noisy and mixed unrelated results; Abhi and Niyu appeared for current-affairs/explainer topics (BRICS and Starlink explainers). Need more precise query and topic overlap before finalizing AI/technology competitors.
+- Competitor search snapshots are time-sensitive; record the retrieval date and do not treat a single popularity-ranked result as a channel-level benchmark.
+
+**Updated audit diagnosis (still provisional)**
+- Verified high-view lullaby outlier is an audience-fit and content-rights investigation, not an automatic growth template.
+- Public playlist structure confirms an established Current Affairs grouping and an NCERT Class 6 item, while the channel About description remains generic. This supports the need to validate a coherent audience promise.
+- Transcript coverage is currently a blocker for content-quality review: both sampled videos returned empty transcripts.
+- Competitor leads exist for UPI/cyber safety and children's stories; a defensible benchmark still requires channel-level verification, representative recent videos, comparable time windows and per-video enhanced metrics.
+- Do not decide the final channel niche or split/continue kids content until broader inventory and authorized Studio audience/subscriber-conversion evidence are reviewed.
+
+**Status after this pass**
+- Channel identity/profile: VERIFIED.
+- Channel-wide public counters: RETRIEVED in earlier audit snapshot.
+- Long-form/video inventory: PARTIAL (164 rows versus 393 channel-wide video count).
+- Shorts inventory: 225 listing rows; individual metrics not yet normalized.
+- Playlists: 3 returned; pagination exhausted.
+- Enhanced outlier metrics: VERIFIED.
+- Transcript/content review: PARTIAL / transcript unavailable for both sampled videos.
+- Competitor discovery: PRELIMINARY; not yet a validated benchmark.
+- Private Studio analytics: NOT ACCESSED.
+- Engine implementation: NOT STARTED.
+- Status: **PARTIAL / AUDIT IN PROGRESS**.
