@@ -549,15 +549,30 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
    - **Best Free-Tier Indian Voices:** Default **`hi-IN-SwaraNeural`** (Hindi/Hinglish); optional `hi-IN-MadhurNeural`, `en-IN-NeerjaExpressiveNeural`, `en-IN-PrabhatNeural`.
    - **Auto-Fallback:** If `AZURE_SPEECH_KEY` / `AZURE_SPEECH_REGION` is missing or monthly safe cap is reached, fall back automatically to free `edge-tts` so builds never fail.
 0. **RULE #0 — MANDATORY: READ THE LATEST BENCHMARK BEFORE BUILDING ANY VIDEO.**
-   - Before writing ANY storyboard, HTML, script, or workflow YAML, **every human and AI agent MUST read `REGISTER.md` and the matching active benchmark (`register/MASTER_EXPLAINER_ENGINE_V7_3_FROST_GLASS_MINIMAL_BENCHMARK.md` for light `9:16` frost-glass Apple-UI reels, `register/MASTER_EXPLAINER_ENGINE_V7_1_GOLD_DOCUMENTARY_REEL_BENCHMARK.md` for `9:16` gold depth-typography documentary reels, `register/MASTER_EXPLAINER_ENGINE_V7_TACTILE_DESK_DIORAMA_BENCHMARK.md` for `9:16` tactile desk diorama reels, `register/MASTER_EXPLAINER_ENGINE_V6_2_Y7_EDITING_BENCHMARK.md` for `16:9` master editing, `register/MASTER_EXPLAINER_ENGINE_V6_Y6_HYBRID_BENCHMARK.md` for `9:16` photorealistic science/safety 2.5D reels, and `register/MASTER_EXPLAINER_ENGINE_V5_BENCHMARK.md` for UI/code explainers) completely.** Never build from memory or shortcuts.
+   - Before writing ANY storyboard, HTML, script, or workflow YAML, **every human and AI agent MUST read `REGISTER.md`, `register/MASTER_VOICE_CLONE_BENCHMARK_V1.md` (locked default TTS), and the matching active visual benchmark (`register/MASTER_EXPLAINER_ENGINE_V7_3_FROST_GLASS_MINIMAL_BENCHMARK.md` for light `9:16` frost-glass Apple-UI reels, `register/MASTER_EXPLAINER_ENGINE_V7_1_GOLD_DOCUMENTARY_REEL_BENCHMARK.md` for `9:16` gold depth-typography documentary reels, `register/MASTER_EXPLAINER_ENGINE_V7_TACTILE_DESK_DIORAMA_BENCHMARK.md` for `9:16` tactile desk diorama reels, `register/MASTER_EXPLAINER_ENGINE_V6_2_Y7_EDITING_BENCHMARK.md` for `16:9` master editing, `register/MASTER_EXPLAINER_ENGINE_V6_Y6_HYBRID_BENCHMARK.md` for `9:16` photorealistic science/safety 2.5D reels, and `register/MASTER_EXPLAINER_ENGINE_V5_BENCHMARK.md` for UI/code explainers) completely.** Never build from memory or shortcuts.
 7. **Rapid-Cut Shot Cap (`≤ 5.0s` per Shot) & Continuous Dual-Layer Motion (`v4.2`–`v7.3`):**
    - **Never** leave one static layout on screen for 10s, 30s, or 60s. (Audit lesson from `claude-full-v4-1` Run `#52034341433`: 16 long 37–68s scenes whose entrances ended in ~2s became frozen slideshows.)
    - Every **1.5–4.5 seconds** (`1.2s–2.8s` for `v7.1` reels; smooth spring card morphs & 3D flips for `v7.3`) MUST deliver a real visual cut, camera whip-pan flythrough, or concrete internal UI/prop interaction + `light-sweep` / `film-burn` / `anamorphic-flare` + crisp SFX.
-8. **Flowing Storyteller Audio (`+10%` Locked) + Modal Cloned User Voice + Ducked BGM (`v5.0`–`v7.3`):**
-   - Primary voice for upcoming productions: **User's Modal Cloned Voice** (`explainer-engine-v6/voice-clone-modal/` — `ChatterboxMultilingualTTS` on T4 GPU + Broadcast EQ `-14.0 LUFS`); fallback: Azure SSML `hi-IN-MadhurNeural` (`pitch="-6%"`, `rate="+10%"`) / `hi-IN-SwaraNeural` under the `450k/mo` F0 free-tier cap (`azure_tts.py`).
+8. **LOCKED Default TTS (`sanskaroot-voice-v1` Modal Cloned User Voice) + Storyteller Audio + Ducked BGM (`v5.0`–`v7.3`):**
+   - **MANDATORY Primary Voice for ALL upcoming productions:** User's Modal Cloned Voice (`register/MASTER_VOICE_CLONE_BENCHMARK_V1.md`, `explainer-engine-v6/voice-clone-modal/` — `ChatterboxMultilingualTTS` on T4 GPU using `sanskaroot-voices:/default.wav` + Broadcast EQ `-14.0 LUFS`), called via GitHub Secrets `MODAL_VOICE_URL` + `MODAL_VOICE_API_KEY`.
+   - **Modal Zero-Bill Guardrails:** Starter `$30/mo` credits with `Spend Limit = $0` and `Usage Limit = $25`. Never call Modal token-billed `Model APIs`; split long scripts into `<= 220 char` chunks before cloning.
+   - **Fallback Only:** Azure SSML `hi-IN-MadhurNeural` (`pitch="-6%"`, `rate="+10%"`) / `hi-IN-SwaraNeural` under the `450k/mo` F0 free-tier cap (`azure_tts.py`) → `edge-tts`.
    - Drive **Word-Synced Highlight Captions** (`v7.3` blur-to-sharp Royal Blue `#2563EB` captions on light canvas, `v7.1` dual-color gold/white drop-shadow captions, `v7.0` coral mini pills) via `faster-whisper` timestamps, and mix continuous subtle BGM via FFmpeg `sidechaincompress` + SFX to **`-14.0 LUFS`** (zero dead air).
 9. **Fail-Closed Anti-Static-Frame QC Gate (Mandatory in CI):**
    - Every production render workflow MUST check frame-to-frame motion via FFmpeg at `1 fps` and **fail closed** if any `> 4.0s` window is static. Never release a video that fails motion QC.
+
+
+## Master Voice Clone Benchmark v1.0 — Locked Sanskaroot Default TTS (`sanskaroot-voice-v1`) — 2026-12-29
+
+- **Detailed Standard & Setup Guide:** `register/MASTER_VOICE_CLONE_BENCHMARK_V1.md`
+- **Status:** **LOCKED & MANDATORY FOR ALL FUTURE VIDEOS** (User-approved `2026-12-29`)
+- **Voiceprint & Endpoint:**
+  - Cleaned master voiceprint: `35.43s` `24 kHz mono WAV` (`Track-9.m4a` trimmed `2.42s–37.85s`, `highpass=75`, `afftdn=-28`, `-16.0 LUFS`) stored on Modal Volume `sanskaroot-voices:/default.wav`.
+  - Deployed Modal App: `sanskaroot-voice-cloner` (`explainer-engine-v6/voice-clone-modal/modal_voice_clone.py`, `Nvidia T4`, `ChatterboxMultilingualTTS`, `language_id="hi"`, `exaggeration=0.55`, `cfg_weight=0.45`).
+  - Live Endpoint & GitHub Secrets: `MODAL_VOICE_URL` (`https://srjsings--sanskaroot-voice-cloner-voicecloner-generate.us-east.modal.run`) + `MODAL_VOICE_API_KEY` synced to repository secrets.
+- **Verified Benchmark Audio (`cloned_test_mastered.mp3`):**
+  - `7.32s` raw (`24 kHz`, `-17.4 LUFS`, `LRA 5.5 LU`, synthesized in `~5s` on T4) → Broadcast-mastered to `7.37s` (`173 KB`, `192 kbps MP3`, `-14.0 LUFS`, `highpass=75`, `300 Hz -2dB`, `3200 Hz +2dB`).
+- **Mandatory Usage Rule:** Split scripts into `1–2 sentence` chunks (`<= 220 chars`), synthesize via `explainer-engine-v6/voice-clone-modal/clone_client.py`, concatenate with `120–180 ms` pauses, master to `-14.0 LUFS`, and extract word timestamps via `faster-whisper`.
 
 
 ## Master Explainer Engine Benchmark v7.3 — Ice-Blue Frost-Glass & Tactile Apple-UI Minimal Reel (`DhfwQrlzeDC`) — 2026-12-28
