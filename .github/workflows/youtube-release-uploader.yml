@@ -11,32 +11,38 @@ on:
       release_tag:
         description: Exact GitHub Release tag containing the MP4
         required: true
-        default: "Suraj-asset"
+        default: "gpt-ada-v7-3"
         type: string
       asset_name:
         description: Exact MP4 asset filename (no wildcard)
         required: true
-        default: "UPI-SMS-Cinematic-Final.mp4"
+        default: "gpt-ada-v7-3.mp4"
         type: string
       request_id:
         description: Unique idempotency key (letters, digits, hyphens; 8-64 chars)
         required: true
-        default: "UPI-SMS-PRIVATE-20261223"
+        default: "GPT-ADA-V73-SCHEDULE-20261229"
         type: string
       title:
         description: YouTube title (max 100 characters)
         required: true
-        default: "UPI SMS का सच: Payment Message को कैसे समझें? | Sanskaroot"
+        default: "AI ने खुद बनाया कंप्यूटर का दिमाग! 😱 अब मशीनें मशीनें बनाएँगी | GPT-Ada"
         type: string
       description:
         description: YouTube description
         required: true
-        default: "UPI SMS और payment messages को सही तरीके से समझें। इस वीडियो में UPI transaction message की जानकारी और सावधानियों को आसान भाषा में समझाया गया है. #UPI #UPISafety #DigitalPayments #Sanskaroot"
+        default: >-
+          क्या AI अब इंसानों की तरह कंप्यूटर चिप डिजाइन करना भी सीख रहा है? 🤯
+          OpenAI के GPT-Ada की कहानी आपको हैरान कर देगी!
+          इस वीडियो में जानिए: AI कैसे GPU की कार्यक्षमता बेहतर बना सकता है, एक बेंचमार्क में संभावित हार्डवेयर लागत 72% तक कम दिखाई गई, AI ने 64-बिट प्रोसेसर का डिजाइन तैयार किया, और सिमुलेशन में उस डिजाइन ने Linux बूट किया।
+          इंसान ने मशीन बनाई, मशीन ने AI बनाया और अब AI बेहतर मशीन बनाने में इंसान की मदद कर रहा है। क्या हम तकनीक के एक नए युग की शुरुआत देख रहे हैं?
+          वीडियो पसंद आए तो LIKE, SHARE और SUBSCRIBE करें। Root Media Cloud के साथ ऐसी ही शानदार टेक्नोलॉजी और AI की कहानियों के लिए जुड़े रहिए।
+          #OpenAI #GPTAda #ArtificialIntelligence #AI #FutureTechnology #TechnologyHindi #ComputerChip #TechShorts #RootMediaCloud
         type: string
       tags:
         description: Comma-separated tags
         required: false
-        default: "UPI, UPI SMS, UPI safety, digital payments, payment message, online payment, Sanskaroot"
+        default: "OpenAI, GPT Ada, GPT-Ada AI, Artificial Intelligence, AI Technology, AI Hindi, AI Future, Future Technology, AI Chip Design, Processor Design, Computer Processor, 64 Bit Processor, RISC V, GPU Optimization, GPU Computing, AI Agents, Machine Learning, Deep Learning, Linux, Technology Explained Hindi, Science Hindi, Tech Shorts, Hindi Tech Video, Root Media Cloud, Sanskaroot"
         type: string
       category_id:
         description: YouTube category ID (27 = Education)
@@ -60,10 +66,12 @@ on:
       publish_at:
         description: Optional future publish time in RFC3339 UTC
         required: false
+        default: "2026-12-29T14:30:00Z"
         type: string
       public_confirmation:
         description: Required for public or scheduled-public release; enter APPROVE_PUBLIC_PUBLISH
         required: false
+        default: "APPROVE_PUBLIC_PUBLISH"
         type: string
 
 permissions:
