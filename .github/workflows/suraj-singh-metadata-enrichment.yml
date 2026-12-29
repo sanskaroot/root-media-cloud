@@ -16,6 +16,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: suraj-singh-metadata-enrichment
@@ -42,8 +43,14 @@ jobs:
           python -m py_compile tools/youtube_audit/export_public_inventory.py tools/youtube_audit/enrich_public_metadata.py
           python -m unittest tests/test_youtube_inventory.py tests/test_youtube_metadata_enrichment.py -v
 
-      - name: Export public uploads playlist (metadata only)
-        run: python tools/youtube_audit/export_public_inventory.py --output-dir reports/youtube/suraj-singh/inventory
+      - name: Download immutable Batch 01 public inventory snapshot
+        uses: actions/download-artifact@v4
+        with:
+          name: suraj-singh-public-inventory
+          run-id: 52538484529
+          repository: sanskaroot/root-media-cloud
+          github-token: ${{ github.token }}
+          path: reports/youtube/suraj-singh/inventory
 
       - name: Enrich one bounded playlist slice
         env:
