@@ -1,9 +1,12 @@
 import unittest
+import tempfile
+from pathlib import Path
 from unittest.mock import patch
 
 from tools.youtube_audit.enrich_public_metadata import (
     MAX_LIMIT,
     enrich_rows,
+    find_inventory_json,
     select_slice,
 )
 
@@ -30,6 +33,18 @@ class FakeYDL:
 
 
 class MetadataEnrichmentTests(unittest.TestCase):
+    def test_inventory_discovery_excludes_companion_manifest(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            primary = root / "public-uploads-20261229T141231Z.json"
+            manifest = root / "public-uploads-20261229T141231Z.manifest.json"
+            primary.write_text("{}", encoding="utf-8")
+            manifest.write_text("{}", encoding="utf-8")
+            self.assertEqual(find_inventory_json(root), primary)
+            (root / "public-uploads-extra.json").write_text("{}", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "found 2"):
+                find_inventory_json(root)
+
     def test_slice_and_hard_cap(self):
         rows = [{"video_id": str(i)} for i in range(100)]
         self.assertEqual(len(select_slice(rows, 10, 50)), 50)
