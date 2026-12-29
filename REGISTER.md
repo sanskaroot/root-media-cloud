@@ -1197,3 +1197,28 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 - No channel changes, publishing, media downloads, paid services, credential access, or destructive actions.
 
 **Status at registration:** FAILURE ROOT CAUSE VERIFIED; FIX REGISTERED / NOT YET IMPLEMENTED.
+
+
+### Batch 04 manifest-selection fix — implementation and verification — 2026-12-29
+
+**IMPLEMENTED / INTEGRATED**
+- Updated tools/youtube_audit/enrich_public_metadata.py: added find_inventory_json(), which excludes the companion *.manifest.json and fails closed unless exactly one primary inventory JSON remains. Commit: 19f720161d4ca0c0d02250226cfb4d166ed6077e; final blob SHA: 403a890a6b720ec29c29bd0a4004f01acf1c1091.
+- Updated tests/test_youtube_metadata_enrichment.py: regression test creates the primary inventory JSON and companion manifest, verifies the primary is selected, then verifies two primary JSON files are rejected. Commit: 8784859212f963767aea597c08f32932acf01b10; final blob SHA: 692a6e330659a3ce7c3cd0a9f1a976bae2fa3be6.
+- Updated .github/workflows/suraj-singh-metadata-enrichment.yml: preflight imports the tested discovery helper; shell selection also explicitly excludes *.manifest.json. Commit: ed2883edcd1340a09194c614bd68a4a316dc6d09; final blob SHA: cbc4abdda9c0b646c1690c9ad799ca4047301010.
+- Read back all three files from GitHub main and verified the final blob SHAs and manifest exclusion are present.
+
+**TEST EVIDENCE**
+- Regression logic executed in an isolated local Python check: PASS — companion manifest excluded; two primary JSON files rejected.
+- Previous failing run already proved compile and the original 2 unit tests passed; the new committed unit test has not yet run on GitHub Actions.
+- No new remote workflow dispatch was initiated. Remote compile + all 4 unit tests and a real 50-ID metadata slice remain pending manual user dispatch.
+
+**SECURITY & EXECUTION-BOUNDARY**
+- No permission changes; still contents:read + actions:read. Manual workflow_dispatch only.
+- 50-ID hard cap, sequential delay, metadata-only yt-dlp, immutable source artifact pin and no-media/no-transcript policy unchanged.
+- No channel mutations, publishing, paid services, billing, secret access, or destructive operations.
+
+**BLOCKER / NEXT STEP**
+- User may now manually rerun the workflow with any registered offset and limit 50. First run should verify the fix; only after a successful run should remaining offsets be dispatched. Do not rerun every previous failed slice unnecessarily.
+- Workflow: https://github.com/sanskaroot/root-media-cloud/actions/workflows/suraj-singh-metadata-enrichment.yml
+
+**STATUS:** PARTIAL — root cause fixed and source readback verified; remote regression test and metadata extraction runtime pending.
