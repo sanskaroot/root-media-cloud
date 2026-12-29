@@ -720,3 +720,95 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 - Create separate workflow files with correct metadata, schedule timestamps, and unique request IDs.
 - Re-fetch each workflow and the register from main; verify inputs and UTC↔IST schedule conversion.
 - No upload or YouTube publication occurs until the user manually runs each workflow.
+
+## SURAJ SINGH YouTube Growth Intelligence Engine — 2026-12-29
+
+**Mission / operating model**
+- Root Media Cloud is the production, research, intelligence and publishing factory.
+- Public YouTube channel `SURAJ SINGH` (`@surajsingh_1`) is the public distribution desk and growth dashboard.
+- Channel ID verified from the exact public Short supplied by the user: `UCqQ9lHQfMtObMX8jbLmRV7w`.
+- Channel URL: https://www.youtube.com/@surajsingh_1
+- User's sample Short: https://www.youtube.com/shorts/_g8-NTc7QII
+- Long-term ambition: 5K → 50K → 500K → 5M+ subscribers; one-year world-leading channel ambition is a stretch goal, not a guaranteed outcome. Report measured progress honestly.
+
+**Register-first authorization and scope**
+- User authorized full public-channel research, competitive research, audit, strategy design, and registering this as a Root Media Cloud processing engine.
+- This registration authorizes read-only public research and planning. It does NOT authorize publishing, changing channel settings, deleting videos, replying to comments, paid spend, new billing, or creating/rotating credentials.
+- Existing GitHub Actions YouTube API secrets may be reused by workflows only when already configured; never read, reveal, print, copy into files, or request their values. Public channel audit does not require API credentials.
+- Free-first: prefer public YouTube pages, TubeAlfred connected public-data retrieval, RSS/available public metadata, and existing GitHub Actions. No new paid services or billing.
+- Keep user-facing chat text-only; do not embed photos/video previews.
+
+**Verified channel identity and sample-video evidence**
+- Exact handle `@surajsingh_1` resolved through the connected public YouTube retrieval tool.
+- Channel title: `SURAJ SINGH`.
+- Channel ID: `UCqQ9lHQfMtObMX8jbLmRV7w`.
+- Sample video ID: `_g8-NTc7QII`; title: `खरगोश और कछुआ की कहानी 🐢🐇 | Hindi Moral Story for Kids #Shorts`.
+- Sample published: 2026-12-25; duration reported 02:30; public retrieval at audit time reported 8 views, 2 likes, 0 comments.
+- Sample description and keywords retrieved; transcript was empty/not available through that call.
+- Important reconciliation: earlier third-party/public-index channel figures and earlier guessed channel ID were inaccurate. Do not reuse them. The authoritative identity anchor is the channel ID returned inside the sample video's own channel object and exact handle.
+- A prior channel-videos retrieval returned 30 long-form/video entries with continuation available; examples included a 1.7M-view lullaby (20:17, 1 year ago), an action-movie science explainer (89 views, 1 year ago), economy and current-affairs explainers. A Shorts retrieval returned multiple Shorts including kids story, UPI SMS alerts, phone-sleeping safety, government/education, technology, startup stories and current affairs. The Shorts endpoint's displayed view counts were zero placeholders in that listing; do not treat those as real performance numbers. Fetch each video's enhanced details for reliable per-video counts.
+- Channel-wide subscriber / total-video / total-view figures are NOT yet verified from a reliable live source. Do not repeat earlier incorrect figures. Obtain fresh channel statistics before stating them.
+
+**Public-channel audit methodology**
+1. Identity gate: resolve exact handle, confirm returned channel ID against at least one user-provided video URL's video details/channel object.
+2. Inventory: retrieve Videos, Shorts, Live streams and playlists separately; paginate using returned continuation tokens until exhausted; record retrieval timestamp, pagination completeness and any endpoint limits.
+3. Metadata: for every video collect ID, title, description, publish timestamp, duration, views, likes, comments, category, keywords/tags where available, captions/transcript availability, format (Short/long/live), URL and source.
+4. Content review: inspect available transcripts and individual video details; where transcript is absent, mark content review as unavailable rather than guessing. Do not claim visual/audio viewing unless actually obtained.
+5. Performance normalization: compare views by age since publication, format, duration and topic; use views/hour or views/day where timestamps support it. Separate lifetime views from recent velocity. Do not compare Shorts and long-form raw views without context.
+6. Topic taxonomy: classify into stable pillars, experiments and off-topic/outlier content. Track consistency, audience promise and topic overlap.
+7. Quality review: opening hook, pacing, clarity, evidence/fact-checking, story structure, payoff, CTA, title/thumbnail promise alignment, originality and copyright/reuse risks.
+8. Audience/analytics: public metrics only in public audit. Private CTR, impressions, retention curves, returning viewers, traffic sources and watch time require user-authorized YouTube Studio/Analytics access. Never infer these from public view counts.
+9. Competitor benchmark: identify direct competitors from actual topic overlap and target audience, not subscriber count alone. Compare recent 30/90-day uploads, format mix, publishing cadence, topic clusters, packaging, view velocity and standout outliers. Record sources and retrieval dates. Do not copy scripts or protected creative work.
+10. Strategy: recommend a clear channel promise, 3–4 content pillars, repeatable series, Shorts-to-long-form pathways, cadence, packaging standards, and a controlled experiment backlog.
+11. Production: research brief → verified sources → storyboard/script → hook and title options → production asset plan → RME render → QA → metadata → human review → upload/schedule. Keep existing uploader's private/scheduled-public safeguards and idempotency.
+12. Measurement: weekly scorecard and monthly audit. Track subscribers gained, views, returning viewers, watch time, audience retention/CTR when authorized, upload consistency, topic/format performance and conversion from Shorts to long-form.
+13. Learning loop: change one or two variables per experiment; preserve control examples; log hypothesis, sample size, outcome and decision. No unsupported "viral" guarantees.
+
+**Initial content hypotheses (NOT final strategy until full inventory and competitor research)**
+- Useful everyday knowledge: UPI/payment safety, digital scams, government services/rules, practical explainers.
+- AI, technology and future-of-work explainers.
+- Indian people, innovation, business/startup and inspiring real stories.
+- Kids moral stories currently appear as a separate experiment; evaluate audience fit before deciding whether to continue on this channel or separate it.
+- Current affairs can be tested only with strong sourcing, freshness and a distinctive explanatory angle; avoid low-value headline rewrites.
+- Establish one primary audience promise before scaling output. Avoid mixing unrelated audience intents without evidence.
+
+**Growth targets and governance**
+- Milestone ladder: 5K → 10K → 25K → 50K → 100K → 500K → 1M → 5M. Targets are milestones, not forecasts.
+- First 30 days: establish baseline, complete inventory, select audience promise, run a limited set of format/topic experiments, and publish consistently at a quality level the production team can sustain.
+- First 90 days: double down only on repeatable winners supported by retention and subscriber conversion data.
+- One-year "world number one" ambition is a stretch vision. Define measurable leading indicators and review monthly; never promise global #1 status.
+- No fake engagement, purchased subscribers/views, misleading titles, misinformation, copied content, mass-produced repetitive low-value uploads, or policy evasion.
+- For children-directed content, accurately set audience/made-for-kids status and follow applicable YouTube requirements; do not mislabel to gain reach.
+
+**Planned Root Media Cloud engine modules**
+- `channel_identity`: handle/channel-ID verification.
+- `public_inventory`: paginated videos/shorts/live/playlists collection.
+- `video_metadata`: per-video enhanced metadata and source provenance.
+- `transcript_intelligence`: transcript retrieval and content analysis when available.
+- `topic_classifier`: taxonomy and content-pillar assignment.
+- `performance_analytics`: age-normalized public metrics; private metrics only with authorized Analytics access.
+- `competitor_intelligence`: comparable-channel discovery and benchmark snapshots.
+- `strategy_planner`: 30/90/365-day strategy and experiment backlog.
+- `production_orchestrator`: research-to-storyboard-to-RME render handoff.
+- `publishing_bridge`: reuse existing YouTube uploader; no automatic publishing without separate approval.
+- `weekly_growth_report`: KPI scorecard, learnings, next actions.
+- Suggested reports/data: `reports/youtube/suraj-singh/channel-audit.md`, `inventory/videos.json`, `inventory/shorts.json`, `inventory/all-videos.csv`, `analytics/public-performance.csv`, `competitors/benchmark.md`, `strategy/30-day-plan.md`, `strategy/90-day-roadmap.md`, `scorecards/weekly.md`.
+- These are planned paths only; do not claim files/workflows exist until implemented and verified.
+
+**Security and execution boundary**
+- Public research is read-only.
+- No new secrets, credentials, billing, external paid services or channel mutations.
+- Existing secret values must never be read or exposed. Use GitHub Actions secret references only in workflow runtime.
+- Do not upload, schedule, edit, delete, comment, subscribe, or change settings without separate explicit approval.
+- Store public data snapshots with retrieval timestamps and source URLs; minimize personal data.
+
+**Acceptance gates / status**
+- Gate 1: register-first entry committed before engine implementation.
+- Gate 2: verify channel identity and retrieve complete paginated public inventory.
+- Gate 3: verify channel-wide public statistics and per-video details; explicitly mark missing fields.
+- Gate 4: complete transcript/content audit where accessible.
+- Gate 5: competitor set and benchmark with source evidence.
+- Gate 6: finalize 30-day and 90-day strategy.
+- Gate 7: implement reusable engine modules/workflows only after architecture and free-tier feasibility review; validate security, quota, pagination, retries, caching and provenance.
+- Gate 8: commit implementation and report exact changed paths, tests, commit SHA, blockers.
+- Current status at registration: **REGISTERED / AUDIT IN PROGRESS**. Identity verified; sample video verified; initial public listings retrieved. Full inventory, channel-wide stats, transcripts, competitor benchmark and growth plan remain pending. No production or publishing action performed.
