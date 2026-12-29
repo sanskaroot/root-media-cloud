@@ -1111,3 +1111,28 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 
 ### STATUS
 **PARTIAL** — Batch 03 audience/adjacent-competitor report committed; data enrichment and full competitor/content review blocked or pending. No channel changes authorized or performed.
+
+
+## SURAJ SINGH YouTube Growth Intelligence Engine — Batch 04 Authorization (2026-12-29)
+
+### Scope — bounded public publication-date enrichment
+- Register-first authorization for a new manual-only GitHub Actions workflow on `main`.
+- Reuse the existing public uploads playlist exporter and its 394-ID inventory as the source. The workflow may re-extract the public flat playlist at runtime; it must not use cookies, login, OAuth, API secrets, or private endpoints.
+- Add a bounded enrichment script that requests full public metadata for a manually selected playlist slice. Hard maximum: 50 video IDs per workflow run; default 50; offset is a non-negative integer. Process sequentially with at least 1.5 seconds between requests, finite per-video timeout, finite retries/backoff, and continue/report per-ID failures without silently dropping rows.
+- Request metadata only via yt-dlp `extract_info(..., download=False)`; do not invoke media download, subtitle download, thumbnail download, comments, or transcript extraction. Do not request video files or stream URLs in outputs.
+- Persist the original inventory row plus only needed public metadata fields: `upload_date`, `timestamp`, `duration_seconds`, `view_count`, `like_count`, `comment_count`, `availability`, `extractor`, `enrichment_status`, `error_type`. Include retrieval timestamp, source playlist ID, offset, requested count, completed count, and coverage summary.
+- Preserve all 394 inventory IDs, playlist order, and the unresolved profile count 393 vs playlist count 394. Never replace missing values with inferred dates. Record failures as explicit statuses.
+- Each manual run enriches one slice. To cover all IDs, run offsets 0, 50, 100, 150, 200, 250, 300, 350. No automatic matrix/fan-out and no unbounded 394-request run.
+- Artifact output retention 14 days. No repository commits of user data or channel analytics.
+- Add unit tests for hard cap, offset slicing, missing ID/error preservation, sequential bounded processing, and ensuring no media download options are enabled.
+- No publishing, upload, schedule, edit, delete, comments, subscriptions, channel settings, credential reads/creation, billing, paid services, or secret-value access.
+
+### Acceptance criteria
+1. Workflow is manual-only and repository permissions are contents:read.
+2. Input validation rejects limit > 50 and negative offset; no arbitrary playlist/channel URL input.
+3. Network work is strictly limited to the selected slice and sequential with a delay, finite timeout and finite retries.
+4. No media or transcript downloads; metadata-only results include retrieval provenance and explicit missing/error counts.
+5. Python compile and unit tests pass locally; remote runtime is claimed only after an observed run.
+6. Register is updated after implementation with exact file/blob/commit evidence. Channel itself remains unchanged.
+
+**Status at authorization:** REGISTERED / IMPLEMENTATION NOT STARTED. Metadata audit only; no channel changes authorized.
