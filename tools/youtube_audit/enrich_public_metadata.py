@@ -116,6 +116,17 @@ def main() -> int:
     if not isinstance(videos, list):
         print("ERROR: inventory videos must be a list", file=sys.stderr)
         return 2
+    ids = [str(row.get("video_id") or "") for row in videos if isinstance(row, dict)]
+    if len(ids) != len(videos) or len(set(ids)) != len(ids):
+        print("ERROR: inventory contains malformed rows or duplicate video IDs", file=sys.stderr)
+        return 2
+    if payload.get("complete") is not True or payload.get("errors"):
+        print("ERROR: source inventory is not marked complete or contains extraction errors", file=sys.stderr)
+        return 2
+    expected_count = payload.get("expected_playlist_count")
+    if expected_count is not None and int(expected_count) != len(videos):
+        print("ERROR: source inventory count does not match expected playlist count", file=sys.stderr)
+        return 2
     selected = select_slice(videos, args.offset, args.limit)
     if not selected:
         print("ERROR: selected slice is empty; check offset", file=sys.stderr)
