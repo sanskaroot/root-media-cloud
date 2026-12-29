@@ -25,38 +25,47 @@
 
   // Deterministic seeded frosted-glass bubbles
   var bubbles = [];
-  for (var i = 0; i < 18; i++) {
+  for (var i = 0; i < 20; i++) {
     var seed = (i * 9301 + 49297) % 233280;
     var r1 = seed / 233280;
     var r2 = ((seed * 7 + 13) % 233280) / 233280;
     bubbles.push({
-      x: 80 + r1 * 920,
-      y: 120 + r2 * 1680,
-      rad: 36 + (i % 5) * 28,
-      speedY: 18 + (i % 4) * 11,
-      phase: i * 0.65,
-      blueTint: i % 3 === 0,
+      x: 60 + r1 * 960,
+      y: 100 + r2 * 1720,
+      rad: 62 + (i % 5) * 32,
+      speedY: 68 + (i % 4) * 24,
+      phase: i * 0.75,
+      blueTint: i % 2 === 0,
     });
   }
 
   function drawBubbles(t) {
     ctx.clearRect(0, 0, 1080, 1920);
+    // Moving frost light-sweep band across canvas
+    var sweepY = ((t * 160) % 2400) - 300;
+    var sweepGrad = ctx.createLinearGradient(0, sweepY - 260, 1080, sweepY + 260);
+    sweepGrad.addColorStop(0, "rgba(255, 255, 255, 0)");
+    sweepGrad.addColorStop(0.5, "rgba(255, 255, 255, 0.42)");
+    sweepGrad.addColorStop(1, "rgba(255, 255, 255, 0)");
+    ctx.fillStyle = sweepGrad;
+    ctx.fillRect(0, 0, 1080, 1920);
+
     // Subtle blueprint dot grid
-    ctx.fillStyle = "rgba(37, 99, 235, 0.08)";
-    var offsetY = (t * 14) % 72;
+    ctx.fillStyle = "rgba(37, 99, 235, 0.11)";
+    var offsetY = (t * 42) % 72;
     for (var gx = 36; gx < 1080; gx += 72) {
       for (var gy = offsetY; gy < 1920; gy += 72) {
         ctx.beginPath();
-        ctx.arc(gx, gy, 2.2, 0, Math.PI * 2);
+        ctx.arc(gx, gy, 2.6, 0, Math.PI * 2);
         ctx.fill();
       }
     }
 
     for (var j = 0; j < bubbles.length; j++) {
       var b = bubbles[j];
-      var y = (b.y - t * b.speedY) % 2100;
-      if (y < -120) y += 2100;
-      var x = b.x + Math.sin(t * 0.7 + b.phase) * 26;
+      var y = (b.y - t * b.speedY) % 2200;
+      if (y < -180) y += 2200;
+      var x = b.x + Math.sin(t * 1.15 + b.phase) * 52;
       var grad = ctx.createRadialGradient(
         x - b.rad * 0.3,
         y - b.rad * 0.3,
@@ -369,17 +378,35 @@
     var beatIdx = Math.min(numBeats - 1, Math.floor(localT / beatDur));
     var beatLocalT = Math.max(0, localT - beatIdx * beatDur);
 
-    if (beatLocalT < 0.38) {
-      var k = beatLocalT / 0.38;
+    if (beatLocalT < 0.42) {
+      var k = beatLocalT / 0.42;
       var ease = 1 - Math.pow(1 - k, 3);
       var dir = beatIdx % 2 === 0 ? 1 : -1;
-      var flipDeg = (1 - ease) * 24 * dir;
-      var sc = 0.91 + 0.09 * ease;
-      mainCard.style.transform = "rotateY(" + flipDeg.toFixed(2) + "deg) scale(" + sc.toFixed(3) + ")";
+      var flipDeg = (1 - ease) * 42 * dir;
+      var sc = 0.88 + 0.12 * ease;
+      var tx = (1 - ease) * 34 * dir;
+      mainCard.style.transform =
+        "translateX(" + tx.toFixed(1) + "px) rotateY(" + flipDeg.toFixed(2) + "deg) scale(" + sc.toFixed(3) + ")";
     } else {
-      var breathe = 1 + 0.015 * Math.sin(beatLocalT * 2.6);
-      var tilt = Math.sin(beatLocalT * 1.4) * 1.6;
-      mainCard.style.transform = "rotateY(" + tilt.toFixed(2) + "deg) scale(" + breathe.toFixed(4) + ")";
+      var breathe = 1 + 0.022 * Math.sin(beatLocalT * 2.8);
+      var tilt = Math.sin(beatLocalT * 1.9) * 3.5;
+      var panY = Math.cos(beatLocalT * 2.1) * 10;
+      mainCard.style.transform =
+        "translateY(" + panY.toFixed(1) + "px) rotateY(" + tilt.toFixed(2) + "deg) scale(" + breathe.toFixed(4) + ")";
+    }
+
+    // Alternate sleek Dieter-Rams dark hardware card on odd beats of tech/cost acts
+    var darkBeat = (curSeg.act === 3 || curSeg.act === 5) && beatIdx % 2 === 1;
+    if (darkBeat) {
+      mainCard.style.background = "rgba(15, 23, 42, 0.96)";
+      mainCard.style.borderColor = "rgba(59, 130, 246, 0.45)";
+      cardTitle.style.color = "#F8FAFC";
+      cardSub.style.color = "#94A3B8";
+    } else {
+      mainCard.style.background = "rgba(255, 255, 255, 0.95)";
+      mainCard.style.borderColor = "rgba(255, 255, 255, 0.92)";
+      cardTitle.style.color = "#0F172A";
+      cardSub.style.color = "#475569";
     }
 
     renderVisual(curSeg, localT);
