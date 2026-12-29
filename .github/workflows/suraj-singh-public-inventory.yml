@@ -1,0 +1,44 @@
+name: SURAJ SINGH — Public YouTube Inventory (Read Only)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: suraj-singh-public-inventory
+  cancel-in-progress: false
+
+jobs:
+  export-public-inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install public metadata extractor
+        run: python -m pip install --disable-pip-version-check "yt-dlp>=2025.1.15"
+
+      - name: Compile and unit tests
+        run: |
+          python -m py_compile tools/youtube_audit/export_public_inventory.py
+          python -m unittest tests/test_youtube_inventory.py -v
+
+      - name: Extract public uploads inventory (no login, no cookies, no media download)
+        run: python tools/youtube_audit/export_public_inventory.py
+
+      - name: Upload audit data artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: suraj-singh-public-inventory
+          path: reports/youtube/suraj-singh/inventory/
+          if-no-files-found: warn
+          retention-days: 14
