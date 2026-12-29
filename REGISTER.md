@@ -963,3 +963,27 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 5. Commit and workflow execution evidence recorded before declaring GREEN.
 
 **Status:** REGISTERED / IMPLEMENTATION NOT YET STARTED.
+
+
+### Batch 01 implementation evidence — public inventory exporter — 2026-12-29
+
+**Implemented files**
+- `tools/youtube_audit/export_public_inventory.py` — read-only public uploads playlist extraction; JSON, CSV and manifest output; ID de-duplication; completeness/error reporting; no media downloads.
+- `tests/test_youtube_inventory.py` — synthetic normalization/de-duplication test.
+- `.github/workflows/suraj-singh-public-inventory.yml` — manual `workflow_dispatch`, GitHub `contents: read` only, installs yt-dlp, compile-checks, runs unit tests, exports public metadata and uploads a 14-day artifact.
+
+**Repository verification**
+- All three files were fetched back from `main` after creation and content presence confirmed.
+- Script blob SHA: `fe875adebd4e57a70f6e9c92d519eba39c35a88e`.
+- Test blob SHA: `1404deffc1934b4a99b7c0d0c16a21be6594c0ac`.
+- Workflow blob SHA: `26ffc3bc42469940db5a17dee8cbe19087979940`.
+- Creation commits returned: script `be847cb32974bb7d563db2fc1efb2391e763a60f`; test `c12778ecb48f2f45573dbf6a807bf7240f4e532d`; workflow `fdf8cf2e6bd285e24d8d469035248155111cc8f8`.
+
+**Execution/test boundary**
+- Files were read back from GitHub successfully.
+- Python compile/unit tests and live workflow run have **not** yet been executed; no claim of runtime pass.
+- The workflow is intentionally manual; no upload or channel mutation is possible in this workflow.
+- The public extractor may be rate-limited or return partial public metadata. It exits PARTIAL when playlist count and extracted unique IDs disagree or extraction errors are returned.
+- No YouTube credentials, cookies, secrets, paid services or API write scopes are used.
+
+**Batch 01 status:** PARTIAL — code and workflow committed; runtime verification pending. Overall channel audit remains PARTIAL.
