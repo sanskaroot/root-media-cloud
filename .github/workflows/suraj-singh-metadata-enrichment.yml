@@ -60,9 +60,9 @@ jobs:
           limit = int(os.environ["LIMIT"])
           if offset < 0 or not 1 <= limit <= 50:
               raise SystemExit("Invalid inputs: offset must be >= 0 and limit must be 1..50")
-          with open(os.environ.get("GITHUB_ENV", "/dev/null"), "a", encoding="utf-8") as env:
-              env.write(f"INVENTORY_JSON={files[0]}\n")
           PY
+          INVENTORY_JSON="$(find reports/youtube/suraj-singh/inventory -maxdepth 1 -type f -name 'public-uploads-*.json' -print -quit)"
+          test -n "$INVENTORY_JSON"
           python tools/youtube_audit/enrich_public_metadata.py --inventory "$INVENTORY_JSON" --offset "$OFFSET" --limit "$LIMIT"
 
       - name: Upload inventory and enrichment evidence
