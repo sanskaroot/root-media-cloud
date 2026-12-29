@@ -904,3 +904,40 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 - Private Studio analytics: NOT ACCESSED.
 - Engine implementation: NOT STARTED.
 - Status: **PARTIAL / AUDIT IN PROGRESS**.
+
+
+### Complete uploads-feed pagination recovery — 2026-12-29
+
+**Discovery and retrieval**
+- The earlier channel-videos endpoint stopped after 164 rows despite channel profile reporting 393 videos.
+- Resolved the channel's public uploads playlist ID from its verified channel ID: `UUqQ9lHQfMtObMX8jbLmRV7w`.
+- Retrieved the uploads playlist through TubeAlfred in four sequential pages (100 + 100 + 100 + 94 rows); the final page returned no continuation token.
+- Total rows: 394. Unique video IDs after de-duplication: **394**. Pagination exhausted: YES.
+- First/current upload in this snapshot: `_g8-NTc7QII` (kids moral story), followed by UPI SMS, phone-sleep safety and current December 2026 uploads.
+- Oldest sampled entries include older news/technology uploads such as eclipse livestream, ISRO and Delhi Metro topics.
+- The public channel profile snapshot earlier reported 393 videos. The uploads feed now yields 394 unique IDs. This one-item discrepancy is unresolved and must be recorded, not silently adjusted. Possible reasons include retrieval timing, platform counter semantics or an edge-case item; no assumption is made.
+
+**Playlist ownership / interpretation check**
+- The public `All video` playlist contains 30 items, including older educational uploads (economics, constitution, public administration and class-6 civics).
+- The public `Current Affairs` playlist contains 35 items but includes videos from other creators (e.g. Dhruv Rathee and StudyIQ IAS) and unrelated curated items. It is a curated playlist, not a reliable list of channel-owned uploads.
+- One item from `All video` playlist (`mH3kwhNgn5c`) was enhanced-checked and its channel object matched the verified SURAJ SINGH channel ID; 96 views and published 2020-09-18 at retrieval.
+- The channel's uploads playlist, not public curated playlists, is the canonical source for the owned-video inventory.
+
+**Updated completeness**
+- Owned public uploads inventory: **394 unique IDs; pagination exhausted**.
+- The prior 164-row channel-videos result is superseded as the completeness source.
+- The 225 Shorts listing remains a separate endpoint and overlaps the uploads inventory; do not add it to 394. De-duplicate by video ID when merging.
+- Full per-video enhanced metrics, transcript availability and topic/format classification are not yet populated for all 394 records. The inventory count is complete, but the metadata/content audit is not.
+- TubeAlfred credits were low during retrieval; do not run large per-video enhanced batches without a clear sampling plan. Prefer the free public/API route for repeatable engine ingestion after verifying existing credentials by secret-name references only.
+
+**Status**
+- Channel identity: VERIFIED.
+- Owned public uploads inventory: COMPLETE (394 unique IDs; one-count discrepancy vs profile's 393 noted).
+- Shorts inventory: 225 listing rows; overlapping format subset, metrics not normalized.
+- Playlist inventory: 3 playlists; Current Affairs is curated/mixed-owner.
+- Enhanced outlier: VERIFIED.
+- Transcript review: PARTIAL.
+- Competitor benchmark: PRELIMINARY.
+- Private Studio analytics: NOT ACCESSED.
+- Engine implementation: NOT STARTED.
+- Overall: **PARTIAL / AUDIT IN PROGRESS**.
