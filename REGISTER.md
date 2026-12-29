@@ -941,3 +941,25 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 - Private Studio analytics: NOT ACCESSED.
 - Engine implementation: NOT STARTED.
 - Overall: **PARTIAL / AUDIT IN PROGRESS**.
+
+
+### Batch 01 — Public channel inventory exporter (register-first authorization) — 2026-12-29
+
+**Implementation gate**
+- Existing YouTube uploader workflow uses OAuth scope `youtube.upload` only. Do not silently reuse that refresh token for read-only analytics; its consent scope is insufficiently evidenced for inventory reads.
+- No YouTube Data API key or read-only OAuth scope is confirmed in repository workflow configuration. Do not inspect secret values or create new credentials.
+- Approved approach for this batch: free, read-only public uploads-playlist extraction with `yt-dlp` in GitHub Actions, no YouTube login/cookies/secrets, manual workflow dispatch only.
+- Target public uploads playlist: `UUqQ9lHQfMtObMX8jbLmRV7w`.
+- Output: timestamped JSON + CSV artifacts, with ID de-duplication, per-item title/date/duration/view-count fields where publicly exposed, pagination/partial-failure reporting, and a provenance manifest.
+- The exporter must not upload, edit, delete, schedule, comment, subscribe, or change channel settings.
+- This batch is isolated from existing media-render and upload workflows; no changes to existing workflow triggers.
+- If public extraction is blocked/rate-limited, fail closed and report partial data; never fall back to cookies or credentials.
+
+**Acceptance**
+1. Python script compile-checks and unit tests pass on synthetic fixture data.
+2. Manual workflow has read-only permissions (`contents: read`) and no secrets.
+3. Inventory output includes retrieval timestamp, channel ID/handle, source playlist, row count, unique ID count, duplicate count, and completeness/error status.
+4. No upload or channel mutation API calls exist in the new batch.
+5. Commit and workflow execution evidence recorded before declaring GREEN.
+
+**Status:** REGISTERED / IMPLEMENTATION NOT YET STARTED.
