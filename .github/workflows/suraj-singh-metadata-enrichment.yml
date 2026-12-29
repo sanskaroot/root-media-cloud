@@ -60,15 +60,17 @@ jobs:
           python - <<'PY'
           import os
           from pathlib import Path
-          files = sorted(Path("reports/youtube/suraj-singh/inventory").glob("public-uploads-*.json"))
-          if len(files) != 1:
-              raise SystemExit(f"Expected exactly one inventory JSON, found {len(files)}")
+          from tools.youtube_audit.enrich_public_metadata import find_inventory_json
+          try:
+              inventory = find_inventory_json(Path("reports/youtube/suraj-singh/inventory"))
+          except ValueError as exc:
+              raise SystemExit(str(exc)) from exc
           offset = int(os.environ["OFFSET"])
           limit = int(os.environ["LIMIT"])
           if offset < 0 or not 1 <= limit <= 50:
               raise SystemExit("Invalid inputs: offset must be >= 0 and limit must be 1..50")
           PY
-          INVENTORY_JSON="$(find reports/youtube/suraj-singh/inventory -maxdepth 1 -type f -name 'public-uploads-*.json' -print -quit)"
+          INVENTORY_JSON="$(find reports/youtube/suraj-singh/inventory -maxdepth 1 -type f -name 'public-uploads-*.json' ! -name '*.manifest.json' -print -quit)"
           test -n "$INVENTORY_JSON"
           python tools/youtube_audit/enrich_public_metadata.py --inventory "$INVENTORY_JSON" --offset "$OFFSET" --limit "$LIMIT"
 
