@@ -987,3 +987,23 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 - No YouTube credentials, cookies, secrets, paid services or API write scopes are used.
 
 **Batch 01 status:** PARTIAL — code and workflow committed; runtime verification pending. Overall channel audit remains PARTIAL.
+
+
+## SURAJ SINGH YouTube Growth Intelligence Engine — Batch 01 Runtime Verification (2026-12-29)
+
+### Runtime evidence
+- Workflow: `.github/workflows/suraj-singh-public-inventory.yml`
+- Run ID: `52538484529`; run #1; event: `workflow_dispatch`; status/conclusion: `completed / success`.
+- Run URL: https://github.com/sanskaroot/root-media-cloud/actions/runs/52538484529
+- Job `export-public-inventory`: success.
+- Python 3.12 compile check: passed.
+- Unit test: `test_deduplicates_and_preserves_public_fields` — 1 test passed.
+- Public uploads extraction: `COMPLETE`; 394 rows, 394 unique video IDs, 0 duplicates; expected playlist count 394.
+- Exported JSON, CSV, and manifest under `reports/youtube/suraj-singh/inventory/` in the workflow artifact.
+- Artifact: `suraj-singh-public-inventory`; ID `18151847536`; 59,824 bytes; SHA-256 `7cadf058cd3562475c97ecdcd5f133dbff345294864e19deeff94e4ae82c55a9`; expires 2027-01-12.
+- Execution boundary: public metadata only; no login/cookies; no media download; read-only repository permission. No YouTube upload or channel modification.
+- Note: workflow emitted upstream GitHub action Node.js 20 deprecation warnings; they did not fail this run. Review action runtime compatibility in a separate maintenance batch.
+
+### Batch 01 status
+- **GREEN** — implementation, CI runtime, extraction completeness, tests, and artifact upload verified for this run.
+- Remaining audit work is separate: analyze the exported inventory, enrich metadata/transcripts where publicly available, validate competitors, and access private Studio analytics only through an appropriately authorized read-only path.
