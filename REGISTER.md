@@ -1054,3 +1054,29 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 
 ### Batch 02 status
 - **PARTIAL** — inventory analysis/report implemented; local checks passed; remote CI runtime pending because no Batch 02 workflow run has been dispatched.
+
+
+## SURAJ SINGH YouTube Growth Intelligence Engine — Batch 03 Authorization (2026-12-29)
+
+### Scope — publication chronology, content evidence, and audience-fit validation
+- Register-first authorization for the next read-only audit batch on `main`; no channel mutation.
+- Input: complete Batch 01 public uploads artifact (run `52538484529`, artifact `18151847536`; 394 unique upload IDs) and Batch 02 analyzer/report.
+- Enrich publication dates and available public metadata for the 394 video IDs using a bounded, rate-conscious public-only method. Do not run 394 unbounded enhanced-video calls. Record exact coverage, retrieval timestamp, source, missingness and any API/rate limits; preserve the unresolved 393-profile-count versus 394-upload-ID discrepancy.
+- Reconcile a representative sample of public views against an independent public source where available; record retrieval time and precision. Do not imply exactness where providers round counts.
+- Build a reproducible review set: top-view candidates and the newest uploads where chronology is available. Review titles/descriptions/metadata and transcripts only when returned; mark unavailable content as NOT REVIEWED. Do not claim visual/audio review without actually inspecting media.
+- Validate competitor candidates only after confirming channel identity and comparable recent uploads; benchmark topic overlap, cadence and packaging with evidence. Do not rank channels from noisy search snippets.
+- Incorporate the already-authorized read-only YouTube Studio analytics snapshot (2026-11-29 through 2026-12-26; Windsor.ai Free 30-day history): 33,864 views, 297,415 estimated watch minutes, +102 gained / -15 lost / +87 net subscribers; lullaby video `y8oDx3IGVFc` accounts for 33,628 views and +95 / -1 video-attributed subscribers in the same report window. Keep attribution/reporting caveats explicit. Do not request a 90-day range on the Free plan.
+- Use these analytics only to test audience-fit hypotheses; do not infer every subscriber's interest or assume the lullaby audience converts to finance/education.
+- No publishing, upload, schedule, edit, delete, comments, subscriptions, channel settings, credential reads/creation, billing, paid services, or secret-value access.
+- Store outputs under `reports/youtube/suraj-singh/analysis/`; scripts/tests under `tools/youtube_audit/` and `tests/` only where needed. Update this register after implementation with exact evidence and commit SHAs.
+
+### Acceptance criteria
+1. Batch 01 inventory and Batch 02 report are treated as source inputs; no source media downloads.
+2. Date enrichment is bounded and reports per-field coverage, failures and retrieval provenance.
+3. Sample verification distinguishes rounded public counts from exact Studio metrics and reports retrieval timestamps.
+4. Content review explicitly separates reviewed metadata/transcripts from unavailable/unreviewed video/audio.
+5. Competitor benchmark includes verified channel identity, recent comparable videos and evidence; otherwise remain preliminary.
+6. Unit tests and local validation pass; remote CI is only claimed if a workflow run is observed.
+7. Final strategy states what the evidence supports, what remains unknown, and keeps all channel changes behind separate explicit approval.
+
+**Status at authorization:** REGISTERED / IMPLEMENTATION NOT STARTED. Audit only; no channel changes authorized.
