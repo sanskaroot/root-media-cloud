@@ -1,0 +1,117 @@
+name: GPT-Ada v7.3 Frost-Glass Reel (User Cloned Voice, 720p 9:16)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: gpt-ada-v7-3
+  cancel-in-progress: false
+jobs:
+  render-gpt-ada-v7-3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Set up Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.19.0'
+      - name: Set up Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install FFmpeg, Noto Devanagari fonts, faster-whisper & edge-tts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra
+          pip install --no-cache-dir faster-whisper edge-tts
+      - name: Install Node dependencies
+        run: npm install --prefix explainer-engine-v7/gpt-ada-v7-3
+      - name: Generate User Cloned Voice (Modal), Whisper Captions & BGM/SFX
+        env:
+          MODAL_VOICE_URL: ${{ secrets.MODAL_VOICE_URL }}
+          MODAL_VOICE_API_KEY: ${{ secrets.MODAL_VOICE_API_KEY }}
+        run: |
+          cd explainer-engine-v7/gpt-ada-v7-3
+          python3 build_gpt_ada.py --generate-tts
+      - name: Lint, render 720p 9:16 30fps reel, and mux audio
+        env:
+          HYPERFRAMES_NO_UPDATE_CHECK: '1'
+          HYPERFRAMES_SKIP_SKILLS: '1'
+          DO_NOT_TRACK: '1'
+        run: |
+          mkdir -p renders
+          cd explainer-engine-v7/gpt-ada-v7-3
+          npx --yes hyperframes@0.10.72 lint index.html
+          npx --yes hyperframes@0.10.72 render . \
+            --output ../../renders/gpt-ada-silent.mp4 \
+            --fps 30 --quality high --workers 1
+          ffmpeg -y -i ../../renders/gpt-ada-silent.mp4 \
+            -i assets/audio/gpt-ada-mixed.m4a \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a copy -shortest \
+            ../../renders/gpt-ada-v7-3.mp4
+          ffprobe -v error \
+            -show_entries format=duration,size \
+            -show_entries stream=codec_name,codec_type,width,height,r_frame_rate \
+            -of json ../../renders/gpt-ada-v7-3.mp4 \
+            | tee ../../renders/gpt-ada-ffprobe.json
+      - name: Rule #9 Fail-Closed Anti-Static-Frame QC Gate
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, sys
+
+          video_path = "renders/gpt-ada-v7-3.mp4"
+          w, h = 27, 48
+          frame_size = w * h
+          cmd = [
+              "ffmpeg", "-v", "error", "-i", video_path,
+              "-vf", f"fps=1,scale={w}:{h},format=gray",
+              "-f", "rawvideo", "-"
+          ]
+          raw = subprocess.check_output(cmd)
+          num_frames = len(raw) // frame_size
+          if num_frames < 10:
+              print(f"[QC FAIL] Too few frames sampled: {num_frames}")
+              sys.exit(1)
+
+          diffs = []
+          for i in range(1, num_frames):
+              prev_f = raw[(i - 1) * frame_size : i * frame_size]
+              curr_f = raw[i * frame_size : (i + 1) * frame_size]
+              mad = sum(abs(a - b) for a, b in zip(prev_f, curr_f)) / frame_size
+              diffs.append(round(mad, 3))
+
+          low_threshold = 0.8
+          max_static_run = 0
+          cur_run = 0
+          for d in diffs:
+              if d < low_threshold:
+                  cur_run += 1
+                  max_static_run = max(max_static_run, cur_run)
+              else:
+                  cur_run = 0
+
+          report = {
+              "frames_sampled_1fps": num_frames,
+              "mean_abs_diff_avg": round(sum(diffs) / len(diffs), 3),
+              "mean_abs_diff_min": min(diffs),
+              "mean_abs_diff_max": max(diffs),
+              "max_consecutive_static_seconds": max_static_run,
+          }
+          print(json.dumps(report, indent=2))
+          with open("renders/motion_qc.json", "w") as f:
+              json.dump(report, f, indent=2)
+
+          if max_static_run > 4 or report["mean_abs_diff_avg"] < 5.0:
+              print("[QC FAIL] Video failed Rule #9 anti-static-frame gate!")
+              sys.exit(1)
+          PY
+      - name: Publish MP4 directly to GitHub Release gpt-ada-v7-3
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view gpt-ada-v7-3 >/dev/null 2>&1; then
+            gh release create gpt-ada-v7-3 --title "GPT-Ada v7.3 Frost-Glass Reel (User Cloned Voice)" --notes "720x1280 30fps v7.3 Frost-Glass Minimal Reel with User's Modal Cloned Voice & Whisper Captions."
+          fi
+          gh release upload gpt-ada-v7-3 renders/gpt-ada-v7-3.mp4 renders/gpt-ada-ffprobe.json renders/motion_qc.json --clobber
