@@ -19,6 +19,19 @@ REQUEST_DELAY_SECONDS = 1.5
 SOCKET_TIMEOUT_SECONDS = 20
 
 
+def find_inventory_json(inventory_dir: Path) -> Path:
+    """Return the sole primary inventory JSON, excluding its companion manifest."""
+    candidates = sorted(
+        path for path in inventory_dir.glob("public-uploads-*.json")
+        if not path.name.endswith(".manifest.json")
+    )
+    if len(candidates) != 1:
+        raise ValueError(
+            f"Expected exactly one primary inventory JSON, found {len(candidates)}"
+        )
+    return candidates[0]
+
+
 def select_slice(videos: list[dict[str, Any]], offset: int, limit: int) -> list[dict[str, Any]]:
     if offset < 0:
         raise ValueError("offset must be >= 0")
