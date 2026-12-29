@@ -1176,3 +1176,24 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 
 ### STATUS
 **PARTIAL** — implementation committed/read back; workflow active; isolated logic tests passed; remote execution and all 394 metadata results pending. No channel changes performed.
+
+
+## Batch 04 runtime failure diagnosis and correction authorization — 2026-12-29
+
+### Observed failure evidence
+- User reported that Batch 04 metadata enrichment workflow failed.
+- Latest observed dispatches include run 52548488464 (offset 350, limit 50) and run 52548458839; both failed in step Enrich one bounded playlist slice.
+- Run 52548488464 job ID 162584471007: checkout, Python setup, yt-dlp install, compile, all 3 unit tests, and immutable Batch 01 artifact download succeeded.
+- Exact runtime error: Expected exactly one inventory JSON, found 2.
+- Cause: source artifact contains both the primary public-uploads-*.json and its .manifest.json; workflow preflight glob matched both because it did not exclude the manifest.
+- Failure is deterministic and independent of requested offset. The enrichment script itself was not reached.
+- Failed run still uploaded an evidence artifact; it contains source inventory files only, not metadata enrichment output.
+
+### Authorized corrective scope
+- Correct workflow source-file selection to identify the one primary inventory JSON by explicitly excluding *.manifest.json, and fail closed if zero or multiple primary JSON files remain.
+- Add a regression test for an inventory directory containing primary JSON plus manifest JSON; verify the manifest is excluded and ambiguity still fails closed.
+- Keep the metadata script, source artifact pin, 50-ID hard cap, sequential delay, metadata-only extraction, permissions, manual trigger and all security boundaries unchanged.
+- Re-run compile/tests locally and verify committed workflow source. Do not automatically dispatch or rerun failed jobs; user retains manual execution control.
+- No channel changes, publishing, media downloads, paid services, credential access, or destructive actions.
+
+**Status at registration:** FAILURE ROOT CAUSE VERIFIED; FIX REGISTERED / NOT YET IMPLEMENTED.
