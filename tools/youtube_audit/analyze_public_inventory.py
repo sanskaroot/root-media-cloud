@@ -2,7 +2,7 @@
 """Analyze a public YouTube uploads inventory JSON without downloading media."""
 import argparse, collections, json, math, re
 from pathlib import Path
-HASHTAG_RE = re.compile(r"(?<!\\w)#([\\w]+)", re.UNICODE)
+HASHTAG_RE = re.compile(r"#([A-Za-z0-9_]+)", re.UNICODE)
 
 def analyze(payload):
     videos = payload.get("videos", [])
@@ -52,6 +52,6 @@ def main():
     a=p.parse_args()
     result=analyze(json.loads(a.input_json.read_text(encoding="utf-8")))
     a.output.parent.mkdir(parents=True,exist_ok=True)
-    a.output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    a.output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({k:result[k] for k in ("row_count","unique_video_ids","duplicate_ids","upload_dates_present","duration_present","view_median","view_p90","inventory_complete")},ensure_ascii=False))
 if __name__=="__main__": main()
