@@ -683,3 +683,22 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 
 
 
+
+
+## YouTube uploader defaults refresh — GPT-Ada v7.3 scheduled Short — 2026-12-29
+
+**REGISTER FIRST — authorized scope**
+- Update only the manual YouTube uploader form defaults in `.github/workflows/youtube-release-uploader.yml` so opening the workflow no longer pre-fills the retired UPI SMS job.
+- Target Release: `gpt-ada-v7-3`; exact asset: `gpt-ada-v7-3.mp4`.
+- Metadata: GPT-Ada v7.3 title/description/tags; category `27`; `made_for_kids=false`.
+- Scheduled public intent: YouTube API upload is technically created as `private` with `publishAt=2026-12-29T14:30:00Z` (20:00 IST). Require `APPROVE_PUBLIC_PUBLISH`; do not make it immediately public.
+- Keep manual `workflow_dispatch`, OAuth secrets, uploader implementation, idempotency logic, and all other workflows unchanged. Do not dispatch or upload as part of this defaults-only change.
+
+**Pre-change evidence**
+- Read `main` workflow blob SHA: `d9e276dc4c43e6f5c603a9322b6b68834d0b700e`.
+- Existing defaults were stale UPI SMS values (`Suraj-asset`, `UPI-SMS-Cinematic-Final.mp4`, UPI title/tags), which caused the form to show the previous job.
+
+**Acceptance checks**
+- Replace only the selected workflow input defaults.
+- Re-fetch both this register and the workflow from `main`; confirm the GPT-Ada values and ensure no stale UPI defaults remain in the uploader inputs.
+- Report commit SHA and exact blockers. No YouTube upload or publication occurs during this configuration update.
