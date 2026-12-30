@@ -1331,3 +1331,13 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 - No deletion of old videos. ChatGPT old upload remains until replacement is verified.
 
 **Status at amendment registration:** REGISTERED / IMPLEMENTATION PENDING.
+
+
+### Correction implementation evidence — 2026-12-30
+- Updated only `.github/workflows/chatgpt-god-v7-4-unlisted-upload.yml` request ID to `CHATGPT-GOD-V74-REUPLOAD-20261230`; commit `20d115f8ad7ee248aed22a42880b8b9bcb7eeccf`; final blob SHA `5e6ac71ade0b42dd84a08c8f49320739db6f097d`.
+- GitHub read-back confirms the new unique request ID is present.
+- Meta Muse replacement upload is confirmed successful: run `52735550831`, video ID `PjinDgIqBtc`, URL https://www.youtube.com/watch?v=PjinDgIqBtc.
+- ChatGPT run `52735591477` was green at job level but was an idempotent skip to the previous video ID `BnVWFF3WuME`; it did not create a replacement. User must run the corrected ChatGPT workflow once.
+- No old upload was deleted.
+
+**STATUS: PARTIAL** — Meta Muse replacement uploaded; ChatGPT replacement pending corrected manual dispatch.
