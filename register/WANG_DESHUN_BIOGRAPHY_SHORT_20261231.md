@@ -199,3 +199,13 @@ Create an original Hindi motivational biography Short based on the user-provided
 - SCRIPT AUDIT: script.md has the full narration; film.json has the 21 scene text blocks consumed by the builder. Preview mode intentionally selects 10 scenes. Full-run text reconciliation and the mismatched कंडक्टर highlight in scene 04 remain integrity checks.
 - BOUNDARY: No secret values read/changed, no new credentials, no Modal deployment, no Edge fallback, no Release changes or public upload. Retest required.
 - STATUS: ROOT CAUSE IDENTIFIED; implementation pending.
+
+
+### Voice v3 endpoint contract correction — implementation + static verification — 2026-12-31
+- IMPLEMENTED: build_wang_deshun.py now passes voice_name=default to select the documented /voices/default.wav reference sample. The Modal server independently loads the suraj_v1 LoRA adapter from /voices/lora/suraj_v1; the speaker identity is therefore preserved. All v3 generation parameters and master_broadcast_voice speed 1.08 remain unchanged.
+- IMPLEMENTED: Corrected scene s04_early_work by removing the unspoken highlight कंडक्टर and aligning its motion description to the actual narration.
+- TEST EVIDENCE: Re-read from GitHub: builder blob 6a49a140ebc6d336bf5477afcfa0d56043444abd; film.json blob b602ec5728e5e323df19ce90b57ba25d36aee457. Static integrity check: script.md narration and concatenated 21 film.json scene texts match exactly after whitespace normalization (996 characters each); all 21 scenes have non-empty text; builder reference selector is default; mismatched highlight is absent.
+- COMMITS: builder 68ce2b6267781ea44bbaa8404676465658d3d207; film scene correction d510fbdc89c11cfd68c2428c25443244d0d6a235. Register-first commits: master ce1ee37dc96d657579dd66d0c6efeec7455ed32a; production 609de197b109e98e4b14f5253714ab71ea790cf1.
+- SECURITY & EXECUTION-BOUNDARY: No secret values read/changed; no new credentials; no Modal deployment; no Edge fallback; no Release mutation, public upload or automatic workflow dispatch.
+- BLOCKER: A new GitHub Actions run is required to prove that /voices/default.wav exists in the deployed Modal Volume and that endpoint synthesis now succeeds. The connected GitHub tools do not expose workflow dispatch. Render and final QC remain unverified.
+- STATUS: PARTIAL — source-level root cause corrected and read-back/static checks passed; live Modal retest pending.
