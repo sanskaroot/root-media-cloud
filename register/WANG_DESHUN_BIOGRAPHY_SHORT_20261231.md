@@ -187,3 +187,6 @@ Create an original Hindi motivational biography Short based on the user-provided
 - **READ-BACK:** Main workflow blob SHA `76b0060237c431bfcf48693be324b0f6f04a80f0`; builder blob SHA `ec01d74a6e8aff9f727c2170ad8f2d0f750728e2`. Main workflow commit `d3d377ba9a4743a3409fdacbe583526f2cda2870`; voice identity commit `a0818302bdd3322862234fc68b9dd18b84f90e60`.
 - **TEST EVIDENCE:** GitHub Release metadata proves the six uploaded files exist. Workflow and builder source read-back confirms reuse and voice identity. Runtime download, ffprobe, Modal synthesis, render and final QC remain unexecuted.
 - **STATUS: PARTIAL** — wrong Release dependency corrected; runtime remains pending.
+
+
+- **FOLLOW-UP FIX:** Corrected the inline inventory writer to append a real JSON newline (not a literal backslash-n). Main workflow commit `1bc55d51a60da662122c422bfdd79835906d6da1`.
