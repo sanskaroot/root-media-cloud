@@ -35,6 +35,10 @@ jobs:
           mkdir -p /tmp/wang-deshun-assets
           gh release download wang-deshun-assets --pattern wang-deshun-assets.zip --dir /tmp/wang-deshun-assets
           unzip -o /tmp/wang-deshun-assets/wang-deshun-assets.zip -d .
+          mkdir -p videos/wang-deshun-biography/assets/raw
+          gh release download wang-deshun-complete-assets --pattern videoplayback.2.mp4 --dir videos/wang-deshun-biography/assets/raw
+          python videos/wang-deshun-biography/prepare_raw_footage.py
+          test "$(find videos/wang-deshun-biography/assets/raw/cuts -maxdepth 1 -name '*.mp4' -type f | wc -l)" -eq 21
           test -s videos/wang-deshun-biography/assets/asset_inventory.json
           test "$(find videos/wang-deshun-biography/assets/stock -maxdepth 1 -name '*.mp4' -type f | wc -l)" -eq 6
       - name: Install pinned motion dependency
