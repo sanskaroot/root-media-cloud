@@ -24,7 +24,12 @@
       "scene_type": "kinetic_text",
       "visual": "A giant clock face fractures; the phrase 'बहुत देर?' stretches across the portrait frame.",
       "motion": "Spoken words reveal one-by-one; clock hands race then freeze; camera punch-in on 'देर'.",
-      "word_sync": "derive_from_final_mastered_audio"
+      "word_sync": "derive_from_final_mastered_audio",
+      "highlights": [
+        "देर",
+        "बहुत देर",
+        "चुकी"
+      ]
     },
     {
       "id": "s02_meet_wang",
@@ -33,7 +38,12 @@
       "scene_type": "motion_graphic",
       "visual": "Portrait reveal reserved for rights-cleared authentic Wang Deshun photo; preview uses an abstract silhouette clearly marked as an illustrative stand-in.",
       "motion": "Silhouette resolves from particles; name types in; word 'सीमा' gets a ring wipe.",
-      "word_sync": "derive_from_final_mastered_audio"
+      "word_sync": "derive_from_final_mastered_audio",
+      "highlights": [
+        "वांग देशुन",
+        "उम्र",
+        "सीमा"
+      ]
     },
     {
       "id": "s03_birth",
@@ -42,7 +52,12 @@
       "scene_type": "svg_diagram",
       "visual": "China map zooms to Liaoning and Shenyang; animated 1936 timeline marker.",
       "motion": "Map path draws with the words 'चीन' and '1936'; date counter snaps into place.",
-      "word_sync": "derive_from_final_mastered_audio"
+      "word_sync": "derive_from_final_mastered_audio",
+      "highlights": [
+        "1936",
+        "चीन",
+        "शेनयांग"
+      ]
     },
     {
       "id": "s04_early_work",
@@ -51,7 +66,12 @@
       "scene_type": "motion_graphic",
       "visual": "Vintage bus interior, ticket punch and route strip; contextual reenactment, not claimed archival footage.",
       "motion": "Ticket punches on 'टिकट'; route line travels as 'कंडक्टर' is spoken.",
-      "word_sync": "derive_from_final_mastered_audio"
+      "word_sync": "derive_from_final_mastered_audio",
+      "highlights": [
+        "कम उम्र",
+        "टिकट",
+        "कंडक्टर"
+      ]
     },
     {
       "id": "s05_english_44",
@@ -60,7 +80,13 @@
       "scene_type": "kinetic_text",
       "visual": "A bold 44 forms from floating alphabet tiles; notebook and English vocabulary orbit it.",
       "motion": "'44' counts up; ENGLISH letters assemble in sync with 'अंग्रेज़ी'.",
-      "word_sync": "derive_from_final_mastered_audio"
+      "word_sync": "derive_from_final_mastered_audio",
+      "highlights": [
+        "44",
+        "अंग्रेज़ी",
+        "सीखना"
+      ],
+      "asset": "assets/stock/study.mp4"
     },
     {
       "id": "s06_fitness_50",
@@ -69,7 +95,13 @@
       "scene_type": "motion_graphic",
       "visual": "Senior athlete lifting a dumbbell in gym; free stock footage, illustrative only.",
       "motion": "Rep counter rises to 50; word 'FITNESS' tracks the barbell movement.",
-      "word_sync": "derive_from_final_mastered_audio"
+      "word_sync": "derive_from_final_mastered_audio",
+      "highlights": [
+        "50",
+        "जिम",
+        "फिटनेस"
+      ],
+      "asset": "assets/stock/gym.mp4"
     },
     {
       "id": "s07_horse_65",
@@ -78,7 +110,12 @@
       "scene_type": "motion_graphic",
       "visual": "Horse and rider crossing a dusty training arena; illustrative stock shot, not Wang.",
       "motion": "Age marker '65' gallops in; hoofbeat cuts on 'घुड़सवारी'.",
-      "word_sync": "derive_from_final_mastered_audio"
+      "word_sync": "derive_from_final_mastered_audio",
+      "highlights": [
+        "65",
+        "घुड़सवारी"
+      ],
+      "asset": "assets/stock/horse.mp4"
     },
     {
       "id": "s08_motorcycle_78",
@@ -87,7 +124,12 @@
       "scene_type": "motion_graphic",
       "visual": "Motorcycle wheel close-up, road tracking shot; illustrative stock shot, not Wang.",
       "motion": "Wheel spin drives a radial wipe; '78' locks to speedometer.",
-      "word_sync": "derive_from_final_mastered_audio"
+      "word_sync": "derive_from_final_mastered_audio",
+      "highlights": [
+        "78",
+        "मोटरसाइकिल"
+      ],
+      "asset": "assets/stock/motorcycle.mp4"
     },
     {
       "id": "s09_runway_79",
@@ -96,7 +138,13 @@
       "scene_type": "motion_graphic",
       "visual": "Fashion runway with spotlights and a confident senior model; illustrative unless authentic licensed Wang footage is cleared.",
       "motion": "Runway vanishing lines extend on 'रनवे'; '79' flashes as the model reaches mark.",
-      "word_sync": "derive_from_final_mastered_audio"
+      "word_sync": "derive_from_final_mastered_audio",
+      "highlights": [
+        "79",
+        "फैशन",
+        "रनवे"
+      ],
+      "asset": "assets/stock/runway.mp4"
     },
     {
       "id": "s10_world_watch",
@@ -105,7 +153,11 @@
       "scene_type": "kinetic_text",
       "visual": "Camera flashes and global press-map pulse around a central runway silhouette.",
       "motion": "Flash bursts sync to 'दुनिया'; map points illuminate in a ripple.",
-      "word_sync": "derive_from_final_mastered_audio"
+      "word_sync": "derive_from_final_mastered_audio",
+      "highlights": [
+        "दुनिया",
+        "ध्यान"
+      ]
     },
     {
       "id": "s11_flying_dream",
@@ -114,7 +166,11 @@
       "scene_type": "motion_graphic",
       "visual": "Aircraft cockpit canopy opens to a wide sky; a flight path arcs upward.",
       "motion": "Sky expands on 'आसमान'; flight path draws with the sentence.",
-      "word_sync": "derive_from_final_mastered_audio"
+      "word_sync": "derive_from_final_mastered_audio",
+      "highlights": [
+        "सपना",
+        "आसमान"
+      ]
     },
     {
       "id": "s12_pilot_training",
@@ -123,7 +179,12 @@
       "scene_type": "motion_graphic",
       "visual": "Training cockpit instruments and a pilot checklist; generic cockpit footage, illustrative only.",
       "motion": "Checklist ticks on key spoken words; age '85' rises like an altimeter.",
-      "word_sync": "derive_from_final_mastered_audio"
+      "word_sync": "derive_from_final_mastered_audio",
+      "highlights": [
+        "85",
+        "फ्लाइंग",
+        "ट्रेनिंग"
+      ]
     },
     {
       "id": "s13_license",
@@ -132,7 +193,12 @@
       "scene_type": "kinetic_text",
       "visual": "Pilot licence document silhouette, date stamp 2021 and an aircraft outline; no fake official document.",
       "motion": "'2021' stamp lands; 'PILOT LICENSE' reveals word-by-word.",
-      "word_sync": "derive_from_final_mastered_audio"
+      "word_sync": "derive_from_final_mastered_audio",
+      "highlights": [
+        "2021",
+        "85",
+        "पायलट लाइसेंस"
+      ]
     },
     {
       "id": "s14_real_plane",
@@ -141,7 +207,12 @@
       "scene_type": "motion_graphic",
       "visual": "Small aircraft takes off and climbs into open sky; stock footage, not represented as Wang's actual flight.",
       "motion": "Camera tracks takeoff; horizon tilts upward on 'उड़ाकर'.",
-      "word_sync": "derive_from_final_mastered_audio"
+      "word_sync": "derive_from_final_mastered_audio",
+      "highlights": [
+        "विमान",
+        "सपना"
+      ],
+      "asset": "assets/stock/plane_takeoff.mp4"
     },
     {
       "id": "s15_people_give_up",
@@ -150,7 +221,11 @@
       "scene_type": "kinetic_text",
       "visual": "A calendar page marked 30 folds shut; a shadowed figure pauses at a crossroads.",
       "motion": "'30' grows then cracks; sentence trails into a short visual pause.",
-      "word_sync": "derive_from_final_mastered_audio"
+      "word_sync": "derive_from_final_mastered_audio",
+      "highlights": [
+        "30",
+        "हार"
+      ]
     },
     {
       "id": "s16_age_excuse",
@@ -159,7 +234,11 @@
       "scene_type": "svg_diagram",
       "visual": "A timeline opens beyond age markers; a barrier labelled 'बहाना' dissolves.",
       "motion": "Timeline extends as 'उम्र' is spoken; barrier dissolves on 'बहाना'.",
-      "word_sync": "derive_from_final_mastered_audio"
+      "word_sync": "derive_from_final_mastered_audio",
+      "highlights": [
+        "उम्र",
+        "बहाना"
+      ]
     },
     {
       "id": "s17_start_anytime",
@@ -168,7 +247,13 @@
       "scene_type": "motion_graphic",
       "visual": "Three-panel kinetic timeline: book / gym / skill practice, each with 44 and 50 markers.",
       "motion": "Each key word lights its own panel; numbers count exactly on their spoken beat.",
-      "word_sync": "derive_from_final_mastered_audio"
+      "word_sync": "derive_from_final_mastered_audio",
+      "highlights": [
+        "44",
+        "भाषा",
+        "50",
+        "मजबूत"
+      ]
     },
     {
       "id": "s18_new_skills",
@@ -177,7 +262,13 @@
       "scene_type": "motion_graphic",
       "visual": "A moving age timeline with horse, motorcycle and runway icons; each icon becomes a distinct micro-scene.",
       "motion": "Icons enter sequentially at spoken ages; timeline never becomes a static card.",
-      "word_sync": "derive_from_final_mastered_audio"
+      "word_sync": "derive_from_final_mastered_audio",
+      "highlights": [
+        "65",
+        "78",
+        "79",
+        "करियर"
+      ]
     },
     {
       "id": "s19_sky",
@@ -186,7 +277,12 @@
       "scene_type": "motion_graphic",
       "visual": "Aircraft rises through clouds; portrait silhouette transitions into a wide sky.",
       "motion": "'85' scales upward; cloud layers parallax on 'आसमान'.",
-      "word_sync": "derive_from_final_mastered_audio"
+      "word_sync": "derive_from_final_mastered_audio",
+      "highlights": [
+        "85",
+        "आसमान"
+      ],
+      "asset": "assets/stock/plane_takeoff.mp4"
     },
     {
       "id": "s20_message",
@@ -195,7 +291,12 @@
       "scene_type": "kinetic_text",
       "visual": "A sunrise horizon appears behind the words 'शुरुआत अभी भी संभव है'.",
       "motion": "Word-by-word reveal; warm light expands with 'मौका'.",
-      "word_sync": "derive_from_final_mastered_audio"
+      "word_sync": "derive_from_final_mastered_audio",
+      "highlights": [
+        "ज़िंदा",
+        "शुरुआत",
+        "मौका"
+      ]
     },
     {
       "id": "s21_cta",
@@ -204,7 +305,11 @@
       "scene_type": "kinetic_text",
       "visual": "Share arrow travels from one phone to another; final clean end-card with Suraj Singh branding.",
       "motion": "'शेयर' pulses once; CTA appears in sync; subtle moving particles remain.",
-      "word_sync": "derive_from_final_mastered_audio"
+      "word_sync": "derive_from_final_mastered_audio",
+      "highlights": [
+        "शेयर",
+        "उम्र"
+      ]
     }
   ]
 }
