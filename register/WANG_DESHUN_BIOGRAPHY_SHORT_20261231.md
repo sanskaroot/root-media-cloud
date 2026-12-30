@@ -62,3 +62,12 @@ Create an original Hindi motivational biography Short based on the user-provided
 - Publish the verified asset bundle and inventory directly to the dedicated GitHub Release `wang-deshun-assets`; do not use Actions artifacts.
 - Keep render workflow blocked from starting until this asset-first workflow succeeds. No paid service, new credential, or authentic Wang Deshun footage is introduced.
 - **Current gate:** registration only. No assets downloaded yet. Asset download and ffprobe evidence must come from an actual workflow run.
+
+
+### Asset-first phase implementation — 2026-12-31
+- **IMPLEMENTED:** `.github/workflows/wang-deshun-assets.yml` is a separate manual-only job that downloads the six manifest-listed Pexels clips, retries transient failures, validates each MP4 with ffprobe, and records byte counts/probe metadata in `assets/asset_inventory.json`.
+- **INTEGRATED:** Verified asset bundle is published directly to GitHub Release tag `wang-deshun-assets` as a ZIP, with standalone inventory and SHA-256. No Actions artifact upload step is used.
+- **INTEGRATED:** Preview workflow now retrieves that release ZIP and checks for six MP4 files before narration generation; asset downloading is no longer coupled to the Modal voice stage.
+- **TEST EVIDENCE:** GitHub read-back confirms both workflow definitions and downloader source. No workflow was dispatched; no MP4 asset is yet proven downloaded. Runtime download/ffprobe remains pending.
+- **BLOCKER:** Manual start of the asset workflow is required because this connector cannot dispatch Actions. If Pexels denies or changes a URL, the job fails with the exact asset ID and downloader log; no paid fallback is configured.
+- **STATUS:** PARTIAL — implementation committed, runtime asset download pending.
