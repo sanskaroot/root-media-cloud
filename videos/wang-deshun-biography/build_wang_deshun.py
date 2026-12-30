@@ -28,7 +28,7 @@ def clean_word(s):
 def synthesize(preview=False):
     AUDIO.mkdir(parents=True, exist_ok=True)
     SEGDIR.mkdir(parents=True, exist_ok=True)
-    selected = FILM["scenes"][:6] if preview else FILM["scenes"]
+    selected = FILM["scenes"][:10] if preview else FILM["scenes"]
     wavs, timed, cursor = [], [], 0.20
     for i, scene in enumerate(selected):
         mp3 = SEGDIR / f"{i:02d}_{scene['id']}.mp3"
@@ -144,7 +144,7 @@ def write_html():
 
 def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument("--preview",action="store_true",help="Render first six scenes only")
+    ap.add_argument("--preview",action="store_true",help="Render first ten scenes only")
     args=ap.parse_args()
     synthesize(preview=args.preview)
     write_html()
