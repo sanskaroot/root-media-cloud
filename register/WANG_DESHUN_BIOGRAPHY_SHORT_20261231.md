@@ -71,3 +71,13 @@ Create an original Hindi motivational biography Short based on the user-provided
 - **TEST EVIDENCE:** GitHub read-back confirms both workflow definitions and downloader source. No workflow was dispatched; no MP4 asset is yet proven downloaded. Runtime download/ffprobe remains pending.
 - **BLOCKER:** Manual start of the asset workflow is required because this connector cannot dispatch Actions. If Pexels denies or changes a URL, the job fails with the exact asset ID and downloader log; no paid fallback is configured.
 - **STATUS:** PARTIAL — implementation committed, runtime asset download pending.
+
+
+### Root-cause correction — asset workflow visibility — 2026-12-31
+- **ROOT CAUSE:** The asset workflow file was present on the production feature branch but absent from the repository default branch. GitHub Actions only exposes manually dispatchable workflows that exist on the default branch, so the Actions page returned “workflow not exist.” Earlier assistant guidance incorrectly treated the feature-branch file as dispatchable.
+- **FIX IMPLEMENTED:** Added the manual-only asset workflow to `.github/workflows/wang-deshun-assets.yml` on `main`; it checks out `feat/wang-deshun-short-20261231` for production sources, installs free yt-dlp/FFmpeg/zip, downloads and ffprobes all six manifest assets, validates the six-entry inventory, and publishes the ZIP + inventory + SHA-256 directly to GitHub Release `wang-deshun-assets`. It does not upload Actions artifacts or call Modal.
+- **SECOND ROOT CAUSE FIX:** Corrected downloader inventory newline escaping so `asset_inventory.json` ends with a valid JSON newline rather than literal backslash-n characters.
+- **COMMITS:** default-branch workflow `115ae90d5068bfcceae300f84624812bc11f171c`; downloader fix on feature branch `543ef97c0f9d06e4a1bbcbfe58116095ad4ea0d6`.
+- **TEST EVIDENCE:** GitHub write responses confirm both commits. Workflow read-back, Actions API workflow recognition, and a real asset download/ffprobe run are still pending; no assets are claimed downloaded.
+- **SECURITY & EXECUTION-BOUNDARY:** workflow_dispatch only; no secrets, paid services, Modal requests, public uploads, destructive actions, or Actions artifact uploads.
+- **STATUS: PARTIAL** — root cause fixed in source; GitHub Actions recognition and runtime download remain to be verified.
