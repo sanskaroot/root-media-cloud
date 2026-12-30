@@ -1398,3 +1398,13 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 - **SECURITY:** Free dependency only; no credentials/secrets, Modal, paid proxy, external API key, release deletion, or public upload.
 - **STATUS:** PARTIAL — targeted source correction committed; manual runtime verification pending.
 - **DETAIL:** `register/WANG_DESHUN_BIOGRAPHY_SHORT_20261231.md`, evidence commit `0c2a58575a459096ca87bc67b8339e97a0f87479`.
+
+
+## Primary raw-footage source correction — 2026-12-31
+- User identified the already-published GitHub Release Wang sung (wang-deshun-complete-assets) as the authoritative delivery location and instructed production to use its uploaded videoplayback.2.mp4 as the primary raw footage source.
+- Release URL: https://github.com/sanskaroot/root-media-cloud/releases/tag/wang-deshun-complete-assets
+- Source asset: videoplayback.2.mp4, 19,850,495 bytes, SHA-256 1be1e8782ad2d33af67b617a8af132627cf0d50a378e366a8e85ed9d91e00856 (GitHub Release metadata).
+- Implementation intent: download this exact release asset in the production workflow; inspect/probe it; select and cut relevant raw-footage intervals for the sentence-led Wang Deshun story. Preserve original source; do not alter or replace the Release asset. Use the six Pexels clips only where primary raw footage has no relevant visual coverage, and keep them labelled illustrative.
+- Edit policy: source-footage cuts should be content-led, not arbitrary; preserve source aspect ratio through a deliberate 720x1280 crop/reframe; no speed-up unless needed for pacing and visually checked. User phrase playback 2 is interpreted as the exact file name videoplayback.2.mp4, not a request to double playback speed.
+- Register-first gate: inspect current build engine and workflows, update scene-to-source mapping, then verify source download, ffprobe metadata, selected time ranges, full decode, output profile and final QC. Do not invoke Modal/LoRA or render a preview until separately authorized under the existing preview gate.
+- Status: source asset existence and SHA are verified from Release metadata; binary download, content inspection, cut selection, rendering and decode are NOT yet verified.
