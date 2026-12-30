@@ -89,3 +89,11 @@ Create an original Hindi motivational biography Short based on the user-provided
 - **VERIFIED:** Preview workflow still reads the `wang-deshun-assets` Release ZIP and checks for six MP4s before voice generation.
 - **NOT VERIFIED:** GitHub Actions workflow API activation and actual download/ffprobe run have not been observed. No assets or Release files are claimed to exist yet.
 - **STATUS: PARTIAL** — the visibility and JSON source defects are corrected; runtime asset download remains the next gate.
+
+
+### Asset download Cloudflare 403 root-cause — registered before fix — 2026-12-31
+- **OBSERVED FAILURE:** GitHub Actions run 52850041832 (attempt 1; run 2) failed in step "Download and ffprobe six registered assets" on the first asset, `study`. yt-dlp received HTTP 403 from Cloudflare anti-bot challenge while opening the Pexels page URL. The earlier run 52849693052 also concluded failure; no successful asset inventory or Release publication is evidenced.
+- **SCOPE:** Fix only the Pexels downloader transport/impersonation configuration and its free dependency installation. Keep the six approved manifest URLs, filenames, creator/license metadata, ffprobe validation, direct GitHub Release publication, no-Actions-artifact rule, and no-Modal/no-secret boundary unchanged.
+- **IMPLEMENTATION PLAN:** Install yt-dlp with its supported curl-cffi impersonation extra and invoke its generic extractor with browser impersonation; retain bounded retries/timeouts. Add a clear actionable failure message if Cloudflare still blocks. Verify syntax and inspect exact committed source. Do not dispatch or rerun Actions automatically.
+- **SECURITY & EXECUTION-BOUNDARY:** Free open-source dependency only; no paid proxy, no credentials, no secret access, no external API key, no Modal request, no release deletion, no publishing, no automatic rerun.
+- **STATUS:** ROOT CAUSE VERIFIED / FIX REGISTERED — implementation pending.
