@@ -229,3 +229,9 @@ Create an original Hindi motivational biography Short based on the user-provided
 - **SECURITY & EXECUTION-BOUNDARY:** No secret values read/changed; no credentials, Modal deployment, paid service, Release deletion or YouTube upload. Workflow remains manual-dispatch only.
 - **BLOCKER:** The GitHub connection exposes failed-job rerun but not workflow dispatch. Rerunning run `52859920446` would reuse its original main commit/workflow definition and therefore would not reliably consume this corrected workflow. Start a fresh manual run from Actions → Wang Deshun Biography Short — Preview → Run workflow to test the corrected main workflow. Do not rerun the old attempt.
 - **STATUS: PARTIAL** — dependency fix committed and read-back verified; fresh hosted transcription, render, QC and preview publication remain pending manual workflow dispatch.
+
+
+## Wang Deshun end-to-end production history & mistake-prevention log — REGISTER FIRST — 2026-12-31
+- **PURPOSE:** Preserve the complete known history from initial brief through current dependency fix, including incorrect assumptions, failed runs, evidence, fixes, constraints and mandatory gates. The canonical detailed log will be `register/WANG_DESHUN_PROCESS_HISTORY_AND_GUARDRAILS_20261231.md` on the production branch and linked from this master register.
+- **RULE:** Never repeat a workflow, claim an asset exists, assume a voice reference, or rerun a failed job until the exact source, tag, dependency resolution, branch/commit and logs have been read back. Mark facts as verified/inferred/pending; do not upgrade a static check into runtime evidence.
+- **STATUS AT REGISTRATION:** Retrospective log creation registered before writing the canonical history file.
