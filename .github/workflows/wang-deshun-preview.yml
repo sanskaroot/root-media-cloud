@@ -1,0 +1,95 @@
+name: Wang Deshun Biography Short — Preview
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/wang-deshun-preview.yml'
+permissions:
+  contents: write
+concurrency:
+  group: wang-deshun-short-preview
+  cancel-in-progress: false
+jobs:
+  render-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout registered production branch
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: feat/wang-deshun-short-20261231
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.19.0"
+      - name: Install free system tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra
+          python -m pip install --no-cache-dir edge-tts faster-whisper yt-dlp
+      - name: Download license-listed Pexels b-roll
+        run: python videos/wang-deshun-biography/download_assets.py
+      - name: Install pinned motion dependency
+        run: npm install --prefix videos/wang-deshun-biography
+      - name: Generate free Hindi narration and true word timestamps
+        run: |
+          cd videos/wang-deshun-biography
+          python build_wang_deshun.py --preview
+      - name: HyperFrames lint and render preview
+        env:
+          HYPERFRAMES_NO_UPDATE_CHECK: "1"
+          HYPERFRAMES_SKIP_SKILLS: "1"
+          DO_NOT_TRACK: "1"
+        run: |
+          npx --yes hyperframes@0.10.72 lint videos/wang-deshun-biography/index.html
+          mkdir -p renders
+          npx --yes hyperframes@0.10.72 render videos/wang-deshun-biography \
+            --output renders/wang-deshun-preview-silent.mp4 \
+            --fps 30 --quality high --workers 1
+          ffmpeg -y -v error -i renders/wang-deshun-preview-silent.mp4 \
+            -i videos/wang-deshun-biography/assets/audio/wang-deshun-mixed.m4a \
+            -map 0:v:0 -map 1:a:0 -c:v libx264 -preset medium -crf 18 \
+            -pix_fmt yuv420p -r 30 -c:a aac -b:a 192k -shortest \
+            renders/wang-deshun-preview.mp4
+      - name: Strict decode, profile and motion QC
+        run: |
+          python - <<'PY'
+          import json, subprocess, sys
+          p="renders/wang-deshun-preview.mp4"
+          probe=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",p]))
+          v=next(s for s in probe["streams"] if s["codec_type"]=="video")
+          a=next(s for s in probe["streams"] if s["codec_type"]=="audio")
+          dur=float(probe["format"]["duration"])
+          checks={"duration_20_to_30s":20<=dur<=30,"portrait_720x1280":v["width"]==720 and v["height"]==1280,
+            "30fps":v["r_frame_rate"]=="30/1","h264":v["codec_name"]=="h264","yuv420p":v["pix_fmt"]=="yuv420p","aac_audio":a["codec_name"]=="aac"}
+          subprocess.run(["ffmpeg","-v","error","-i",p,"-f","null","-"],check=True)
+          raw=subprocess.check_output(["ffmpeg","-v","error","-i",p,"-vf","fps=1,scale=27:48,format=gray","-f","rawvideo","-"])
+          n=len(raw)//1296;diffs=[]
+          for i in range(1,n):
+            x,y=raw[(i-1)*1296:i*1296],raw[i*1296:(i+1)*1296]
+            diffs.append(sum(abs(a-b) for a,b in zip(x,y))/1296)
+          mean=sum(diffs)/max(1,len(diffs));static=0;run=0
+          for d in diffs:
+            run=run+1 if d<0.8 else 0;static=max(static,run)
+          checks["motion_mean_abs_diff_ge_5"]=mean>=5
+          checks["no_static_run_over_4s"]=static<=4
+          report={"duration":dur,"mean_abs_diff_avg":round(mean,3),"max_static_seconds":static,"checks":checks}
+          open("renders/wang-deshun-qc.json","w").write(json.dumps(report,indent=2))
+          print(json.dumps(report,indent=2))
+          if not all(checks.values()):sys.exit(1)
+          PY
+          sha256sum renders/wang-deshun-preview.mp4 | tee renders/wang-deshun-preview.sha256
+      - name: Publish preview to GitHub Release
+        env:
+          GH_TOKEN: \${{ github.token }}
+        run: |
+          if ! gh release view wang-deshun-preview >/dev/null 2>&1; then
+            gh release create wang-deshun-preview --title "Wang Deshun Short — Preview" --notes "20–30 second preview only. Contextual Pexels b-roll is illustrative, not Wang Deshun archival footage. Full render waits for user approval."
+          fi
+          gh release upload wang-deshun-preview renders/wang-deshun-preview.mp4 renders/wang-deshun-qc.json renders/wang-deshun-preview.sha256 --clobber
