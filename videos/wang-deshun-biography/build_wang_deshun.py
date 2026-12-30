@@ -18,19 +18,13 @@ def duration(path):
     ], text=True).strip())
 
 def make_tts(text):
-    """Generate one scene with the existing self-hosted Suraj LoRA endpoint."""
-    url = os.environ.get("MODAL_VOICE_URL", "").strip()
-    api_key = os.environ.get("MODAL_VOICE_API_KEY", "").strip()
-    if not url or not api_key:
-        raise RuntimeError("Missing MODAL_VOICE_URL or MODAL_VOICE_API_KEY; refusing to fall back to another voice.")
-    client_dir = ROOT.parents[1] / "explainer-engine-v6" / "voice-clone-modal"
-    sys.path.insert(0, str(client_dir))
-    from clone_client import call_modal_clone
-    return call_modal_clone(
-        url=url, api_key=api_key, text=text, voice_name="default",
-        language_id="hi", exaggeration=0.45, cfg_weight=0.55,
-        temperature=0.65, seed=42,
-    )
+    """Generate free Hindi narration with Edge TTS; no Modal or credentials."""
+    target = SEGDIR / "edge_tts_temp.mp3"
+    run(["edge-tts", "--voice", "hi-IN-MadhurNeural", "--rate", "+5%",
+         "--text", text, "--write-media", str(target)])
+    payload = target.read_bytes()
+    target.unlink(missing_ok=True)
+    return payload
 
 def clean_word(s):
     return re.sub(r"^[\W_]+|[\W_]+$", "", s, flags=re.UNICODE).casefold()
@@ -68,10 +62,8 @@ def synthesize(preview=False):
     raw=AUDIO/"voice_raw.wav"
     run(["ffmpeg","-y","-v","error","-f","concat","-safe","0","-i",str(concat),"-c","copy",str(raw)])
     voice=AUDIO/"voice_mastered.wav"
-    client_dir = ROOT.parents[1] / "explainer-engine-v6" / "voice-clone-modal"
-    sys.path.insert(0, str(client_dir))
-    from clone_client import master_broadcast_voice
-    master_broadcast_voice(raw, voice, speed=1.08)
+    run(["ffmpeg","-y","-v","error","-i",str(raw),"-af","atempo=1.08,loudnorm=I=-16:LRA=5:TP=-2",
+         "-ar","24000","-ac","1","-c:a","pcm_s16le",str(voice)])
     total=duration(voice)
     # Original, low-level ambient pad; generated locally, not a third-party music file.
     bgm=AUDIO/"original_ambient.wav"
