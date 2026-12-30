@@ -53,3 +53,12 @@ Create an original Hindi motivational biography Short based on the user-provided
 - `build_wang_deshun.py` now calls the existing `clone_client.call_modal_clone` per narration scene and applies the locked broadcast mastering helper to the stitched voice track.
 - Preview workflow references only GitHub Actions secrets `MODAL_VOICE_URL` and `MODAL_VOICE_API_KEY`; missing secrets cause a fail-closed error. No secret values were read or changed.
 - No endpoint call or render has been run in this update. Endpoint reachability, secret presence, generated audio quality, word alignment, and final video QC remain unverified.
+
+
+## Asset-first download phase — 2026-12-31
+- User requested that all approved free contextual stock assets be downloaded and verified before starting narration generation/render, because the combined workflow repeatedly gets stuck at the asset stage.
+- Split asset acquisition into its own manual GitHub Actions workflow, independent of Modal/LoRA secrets and voice generation.
+- Download the six Pexels assets listed in `asset_manifest.json` with retry/timeout settings; validate non-empty MP4s with ffprobe; write a deterministic asset inventory with byte sizes, probe metadata, source URL, creator, and license label.
+- Publish the verified asset bundle and inventory directly to the dedicated GitHub Release `wang-deshun-assets`; do not use Actions artifacts.
+- Keep render workflow blocked from starting until this asset-first workflow succeeds. No paid service, new credential, or authentic Wang Deshun footage is introduced.
+- **Current gate:** registration only. No assets downloaded yet. Asset download and ffprobe evidence must come from an actual workflow run.
