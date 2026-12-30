@@ -39,7 +39,7 @@ Create an original Hindi motivational biography Short based on the user-provided
 
 ## Safety and execution boundary
 - No paid API call, secret read/write, public YouTube upload, release deletion, or destructive action is authorized by this registration.
-- A manually scoped preview workflow may be dispatched only after its source and workflow are committed; full render requires approval of the preview.
+- A manually scoped preview workflow may be dispatched only after its source and workflow are committed. Because this GitHub connection cannot dispatch Actions, a push-triggered preview run is authorized only on `feat/wang-deshun-short-20261231` and only for `videos/wang-deshun-biography/**` or its own workflow file; full render requires approval of the preview.
 - Existing credentials may be referenced by secret name only; never expose values.
 - No claim of completion until the final MP4 is rendered, decoded and QC evidence is available.
 
