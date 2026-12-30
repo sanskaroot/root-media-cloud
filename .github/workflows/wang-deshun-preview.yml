@@ -28,8 +28,15 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra
           python -m pip install --no-cache-dir faster-whisper yt-dlp
-      - name: Download license-listed Pexels b-roll
-        run: python videos/wang-deshun-biography/download_assets.py
+      - name: Retrieve previously verified asset bundle from GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/wang-deshun-assets
+          gh release download wang-deshun-assets --pattern wang-deshun-assets.zip --dir /tmp/wang-deshun-assets
+          unzip -o /tmp/wang-deshun-assets/wang-deshun-assets.zip -d .
+          test -s videos/wang-deshun-biography/assets/asset_inventory.json
+          test "$(find videos/wang-deshun-biography/assets/stock -maxdepth 1 -name '*.mp4' -type f | wc -l)" -eq 6
       - name: Install pinned motion dependency
         run: npm install --prefix videos/wang-deshun-biography
       - name: Generate Suraj LoRA Hindi narration and true word timestamps
