@@ -1415,3 +1415,11 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 - **TEST EVIDENCE:** GitHub write responses confirm both commits. Workflow read-back, Actions API workflow recognition, and a real asset download/ffprobe run are still pending; no assets are claimed downloaded.
 - **SECURITY & EXECUTION-BOUNDARY:** workflow_dispatch only; no secrets, paid services, Modal requests, public uploads, destructive actions, or Actions artifact uploads.
 - **STATUS: PARTIAL** — root cause fixed in source; GitHub Actions recognition and runtime download remain to be verified.
+
+
+### Post-fix source read-back — 2026-12-31
+- **VERIFIED:** Default-branch `.github/workflows/wang-deshun-assets.yml` was re-fetched from `main` (blob SHA `11114027f31adc2a2a0dffe883f6bbcd53f21d2e`); `workflow_dispatch`, six-file count gate, Release upload and absence of `actions/upload-artifact` confirmed.
+- **VERIFIED:** Feature-branch downloader re-fetched (blob SHA `22bb4c0192595d6e8217eded2d4522854b624ae1`); inventory writer now appends a real newline, preserving valid JSON.
+- **VERIFIED:** Preview workflow still reads the `wang-deshun-assets` Release ZIP and checks for six MP4s before voice generation.
+- **NOT VERIFIED:** GitHub Actions workflow API activation and actual download/ffprobe run have not been observed. No assets or Release files are claimed to exist yet.
+- **STATUS: PARTIAL** — the visibility and JSON source defects are corrected; runtime asset download remains the next gate.
