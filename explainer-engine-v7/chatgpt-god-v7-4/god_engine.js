@@ -97,6 +97,58 @@
       );
     }
 
+    if (s === "chatgpt_reply_card") {
+      return (
+        '<div style="width:880px;background:rgba(15,23,42,0.88);border:2px solid #60A5FA;border-radius:34px;padding:42px;color:#fff;">' +
+        '<div style="font-size:24px;font-weight:800;color:#60A5FA;">💬 CHATGPT RESPONSE</div>' +
+        '<div style="font-size:44px;font-weight:800;margin-top:16px;color:#F8FAFC;">“यह सवाल बहुत गहरा है...”</div>' +
+        '<div style="margin-top:22px;display:flex;gap:14px;">' +
+        '<span style="background:#1E293B;padding:12px 22px;border-radius:999px;font-size:22px;color:#93C5FD;">न कोई शास्त्र</span>' +
+        '<span style="background:#2563EB;padding:12px 22px;border-radius:999px;font-size:22px;font-weight:800;color:#fff;">सिर्फ़ शुद्ध लॉजिक ✔</span></div></div>'
+      );
+    }
+
+    if (s === "kitchen_analogy") {
+      return (
+        '<div style="width:880px;text-align:center;color:#fff;">' +
+        '<div style="background:rgba(15,23,42,0.82);border:2px solid #FBBF24;border-radius:34px;padding:40px;">' +
+        '<div style="font-size:24px;font-weight:800;color:#FDE047;">🍲 ANALOGY • रसोई का उदाहरण</div>' +
+        '<div style="display:flex;justify-content:center;align-items:center;gap:20px;margin-top:24px;font-size:34px;font-weight:800;">' +
+        '<div style="background:#1E293B;padding:22px 30px;border-radius:22px;">खाना</div><span>←</span>' +
+        '<div style="background:#1E293B;padding:22px 30px;border-radius:22px;">रसोई</div><span>←</span>' +
+        '<div style="background:#F59E0B;color:#0F172A;padding:22px 30px;border-radius:22px;">मूल स्रोत?</div></div></div></div>'
+      );
+    }
+
+    if (s === "forest_watch_find") {
+      return (
+        '<div style="width:860px;text-align:center;color:#fff;">' +
+        '<div style="background:rgba(15,23,42,0.72);border:2px solid #34D399;border-radius:34px;padding:40px;">' +
+        '<div style="font-size:24px;font-weight:800;color:#6EE7B7;">🌲 जंगल में मिली घड़ी</div>' +
+        '<div style="font-size:56px;font-weight:800;color:#FDE047;margin-top:14px;">⌚ बिल्कुल सटीक समय!</div>' +
+        '<div style="font-size:28px;color:#E2E8F0;margin-top:14px;">Precision Gears • Exact Timing</div></div></div>'
+      );
+    }
+
+    if (s === "watchmaker_question") {
+      return (
+        '<div style="width:860px;text-align:center;color:#fff;">' +
+        '<div style="background:rgba(15,23,42,0.82);border:2px solid #FBBF24;border-radius:34px;padding:42px;">' +
+        '<div style="font-size:54px;font-weight:800;color:#FDE047;">इसे बनाया किसने?</div>' +
+        '<div style="font-size:30px;color:#CBD5E1;margin-top:16px;">जब एक घड़ी अपने आप नहीं बनती — तो यह विशाल ब्रह्मांड?</div></div></div>'
+      );
+    }
+
+    if (s === "small_understanding") {
+      return (
+        '<div style="width:860px;text-align:center;color:#fff;">' +
+        '<div style="background:rgba(15,23,42,0.82);border:2px solid #38BDF8;border-radius:34px;padding:42px;">' +
+        '<div style="font-size:48px;font-weight:800;color:#38BDF8;">विशाल ब्रह्मांड</div>' +
+        '<div style="font-size:28px;color:#94A3B8;margin:14px 0;">बनाम</div>' +
+        '<div style="font-size:42px;font-weight:800;color:#FDE047;">हमारी छोटी समझ ✨</div></div></div>'
+      );
+    }
+
     if (s === "divine_mandala_question") {
       var rot = (p * 90).toFixed(1);
       return (
