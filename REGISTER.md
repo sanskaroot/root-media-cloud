@@ -1460,3 +1460,29 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 - **PREVENTION RULES:** register-first; exact branch/file/Release read-back; dependency pins; voice selector vs LoRA distinction; script/highlight parity; staged runtime evidence; no blind retry; fresh dispatch after main workflow changes; no unsupported GREEN claims; preserve failed-run lessons.
 - **TEST EVIDENCE:** File created and GitHub commit read-back verified; commit `366a8e5554a5da99978aa57eef3a70932deed6b2`. Detailed log clearly distinguishes static/source read-back from runtime proof and records run `52859920446` / attempt 2 / job `163642600786`.
 - **STATUS: PARTIAL** — retrospective and safeguards documented; fresh Actions run and final video still pending.
+
+
+### Wang Deshun — master-register consolidated mistake-prevention controls — 2026-12-31
+
+This is the mandatory top-level control record for the Wang Deshun Short. The complete chronological evidence and incident details remain in [WANG_DESHUN_PROCESS_HISTORY_AND_GUARDRAILS_20261231.md](register/WANG_DESHUN_PROCESS_HISTORY_AND_GUARDRAILS_20261231.md).
+
+**MANDATORY BEFORE ANY NEXT EXECUTION**
+1. **Register first:** add the intended change, exact branch/file, scope, acceptance gates and safety boundary to this master register and the production register before implementation.
+2. **Verify exact source:** read back the real repository, branch, workflow path, commit SHA, Release tag and exact asset names. Never rely on remembered or guessed filenames/tags. The authoritative asset Release is `wang-deshun-complete-assets` (“Wang sung”); primary footage is `videoplayback.2.mp4`; six Pexels clips are secondary illustrative B-roll.
+3. **Voice contract:** keep Voice Clone Benchmark v3 and the `suraj_v1` LoRA. The LoRA identity is not the WAV reference selector: builder uses `voice_name="default"`. Do not silently substitute Edge TTS/Piper or another voice. Confirm endpoint/reference-file availability through real runtime evidence, not source inference.
+4. **Narration/scene parity:** verify normalized `script.md` exactly matches the concatenated narration in all 21 `film.json` scenes. Every highlight must be spoken in its own scene; never leave unsupported words such as the removed `कंडक्टर` highlight.
+5. **Dependency compatibility:** pin `faster-whisper==1.2.1` with `av==18.1.1`. Do not allow an unbounded PyAV upgrade; PyAV 19 removed `metadata_errors`, causing the recorded Whisper crash.
+6. **Stage gates:** do not proceed to render until assets are downloaded/probed, raw cuts are decoded and editorially checked, voice synthesis/mastering succeeds, and real Whisper word timestamps exist. Then require HyperFrames lint/render, FFmpeg mux, ffprobe profile, full decode, motion QC, SHA-256 and Release publication.
+7. **Editorial integrity:** 21 sequential/equal-duration cuts are not automatically content-aware. Inspect footage and confirm each scene's selected interval actually supports the spoken sentence. Wang footage is primary; Pexels is illustrative only and must never be represented as Wang.
+8. **Retry discipline:** after changing the main workflow, start a fresh manual `workflow_dispatch` run from the updated workflow. Do not rerun the old failed run because it may reuse its original workflow definition. Inspect exact attempt/job logs before retrying.
+9. **Evidence discipline:** label each claim STATIC, SOURCE READ-BACK or RUNTIME. A successful commit/read-back is not a successful hosted render. Do not claim preview/full video, QC or publication until logs and actual output prove it.
+10. **Safety and delivery:** free-first; no paid API, new credentials, secret-value access, billing, public YouTube upload, destructive Release changes or deletion of source assets. Preserve original Release assets. Preview only first; full production requires the user's preview approval.
+
+**CURRENT VERIFIED STATE**
+- **IMPLEMENTED / SOURCE READ-BACK:** Voice selector correction (`default` with `suraj_v1` LoRA retained); spoken-highlight correction; compatible Whisper/PyAV pins on main and feature workflows; full chronological mistake-prevention history file.
+- **RUNTIME EVIDENCE:** Previous run `52859920446`, attempt 2 / job `163642600786`: Release downloads and 21 cuts succeeded; Voice Clone v3 synthesis succeeded (36.32s raw; 30.90s mastered); Whisper then failed on the PyAV 19 incompatibility before rendering.
+- **PENDING:** a fresh manual run using the corrected main workflow; successful word timestamps; HyperFrames render; FFmpeg mux; strict profile/full-decode/motion QC; SHA-256; preview Release publication.
+- **USER REVIEW GATE:** no full render until the preview is reviewed and approved.
+- **STATUS: PARTIAL.** No completed preview or final video is claimed.
+
+**CANONICAL HISTORY:** [Detailed end-to-end history and guardrails](register/WANG_DESHUN_PROCESS_HISTORY_AND_GUARDRAILS_20261231.md).
