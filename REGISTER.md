@@ -1271,3 +1271,14 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 
 ### STATUS
 **PARTIAL** — workflow committed and read back; user must run it manually. Upload remains pending.
+
+
+## ChatGPT God v7.4 — SYA uploader metadata refresh — 2026-12-30
+
+### REGISTERED SCOPE — before implementation
+- Update only the existing dedicated manual workflow `.github/workflows/chatgpt-god-v7-4-unlisted-upload.yml` metadata fields: high-intent Hindi title, searchable Hindi/English description, focused hashtags and comma-separated tags.
+- Keep exact release tag `chatgpt-god-v7-4`, asset `chatgpt-god-v7-4.mp4`, idempotency key, resumable uploader, existing OAuth secrets, FFprobe/full-decode QC, Education category 27, made_for_kids=false, unlisted visibility and empty publish_at unchanged.
+- Do not dispatch, upload, publish, schedule, alter channel settings, or touch video/release assets. User will manually press Run workflow.
+- No guarantees of virality; metadata is optimized for relevance, search intent and click-through without misleading claims.
+
+**Status at registration:** REGISTERED / IMPLEMENTATION NOT STARTED.
