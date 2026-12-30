@@ -52,19 +52,20 @@ def call_modal_clone(
 
 
 def master_broadcast_voice(raw_wav: Path, out_path: Path, speed: float = 1.08):
-    """Apply dry, zero-echo forward studio EQ (de-reverb gate, cut 350Hz muffle, boost 3.5k/6.8k) & -14 LUFS."""
+    """Apply dry, zero-echo studio EQ matched to Claude.m4a & King.mp3 (-14.5 LUFS, -7.0 dB presence, -9.7 dB air)."""
     tempo_filter = f"atempo={speed:.2f}," if abs(speed - 1.0) > 0.01 else ""
     af = (
         f"{tempo_filter}"
         "silenceremove=start_periods=1:start_duration=0.04:start_threshold=-46dB,"
-        "highpass=f=90,"
+        "highpass=f=95,"
         "afftdn=nf=-26,"
         "agate=threshold=-36dB:ratio=3.0:attack=5:release=85,"
-        "equalizer=f=350:t=q:w=1.1:g=-4.5,"
-        "equalizer=f=3500:t=q:w=1.5:g=3.2,"
-        "treble=g=4.5:f=6800:width_type=q:width=0.7,"
+        "equalizer=f=220:t=q:w=1.2:g=-1.2,"
+        "equalizer=f=380:t=q:w=1.1:g=-5.2,"
+        "equalizer=f=2800:t=q:w=1.2:g=4.2,"
+        "treble=g=1.8:f=6800:width_type=q:width=0.7,"
         "acompressor=threshold=-12dB:ratio=1.8:attack=10:release=110,"
-        "loudnorm=I=-14.0:LRA=7.0:TP=-1.5"
+        "loudnorm=I=-14.5:LRA=4.0:TP=-2.0"
     )
     out_path.parent.mkdir(parents=True, exist_ok=True)
     cmd = ["ffmpeg", "-y", "-i", str(raw_wav), "-af", af]
