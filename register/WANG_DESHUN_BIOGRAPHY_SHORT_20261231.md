@@ -235,3 +235,10 @@ Create an original Hindi motivational biography Short based on the user-provided
 - **PURPOSE:** Preserve the complete known history from initial brief through current dependency fix, including incorrect assumptions, failed runs, evidence, fixes, constraints and mandatory gates. The canonical detailed log will be `register/WANG_DESHUN_PROCESS_HISTORY_AND_GUARDRAILS_20261231.md` on the production branch and linked from this master register.
 - **RULE:** Never repeat a workflow, claim an asset exists, assume a voice reference, or rerun a failed job until the exact source, tag, dependency resolution, branch/commit and logs have been read back. Mark facts as verified/inferred/pending; do not upgrade a static check into runtime evidence.
 - **STATUS AT REGISTRATION:** Retrospective log creation registered before writing the canonical history file.
+
+
+### Canonical end-to-end history and mistake-prevention log — created — 2026-12-31
+- **CREATED:** `register/WANG_DESHUN_PROCESS_HISTORY_AND_GUARDRAILS_20261231.md` — complete known chronology from initial brief through asset-tag/workflow discovery errors, Release verification, voice selector HTTP 500 root cause, script/scene parity correction, failed Actions attempts, successful voice/mastering evidence, PyAV compatibility failure, dependency pin correction, current blocker and mandatory prevention gates.
+- **PREVENTION RULES:** register-first; exact branch/file/Release read-back; dependency pins; voice selector vs LoRA distinction; script/highlight parity; staged runtime evidence; no blind retry; fresh dispatch after main workflow changes; no unsupported GREEN claims; preserve failed-run lessons.
+- **TEST EVIDENCE:** File created and GitHub commit read-back verified; commit `366a8e5554a5da99978aa57eef3a70932deed6b2`. Detailed log clearly distinguishes static/source read-back from runtime proof and records run `52859920446` / attempt 2 / job `163642600786`.
+- **STATUS: PARTIAL** — retrospective and safeguards documented; fresh Actions run and final video still pending.
