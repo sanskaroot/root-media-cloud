@@ -1229,3 +1229,24 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 - Workflow: https://github.com/sanskaroot/root-media-cloud/actions/workflows/suraj-singh-metadata-enrichment.yml
 
 **STATUS:** PARTIAL — root cause fixed and source readback verified; remote regression test and metadata extraction runtime pending.
+
+
+## ChatGPT God v7.4 — Unlisted YouTube upload workflow — 2026-12-30
+
+### IMPLEMENTATION PLAN / REGISTER FIRST
+- Add a dedicated manual GitHub Actions workflow for the exact release tag `chatgpt-god-v7-4` and asset `chatgpt-god-v7-4.mp4`.
+- Pre-fill the reviewed Hindi title, description, hashtags and comma-separated tags; default visibility is **unlisted**, category Education (27), made_for_kids=false, and publish_at empty so the user can schedule later in YouTube Studio.
+- Reuse the existing resumable/idempotent uploader at `tools/youtube-uploader/upload.py` and existing YouTube OAuth repository secrets. Never print or expose credentials.
+- Workflow is manual-only; no automatic dispatch, no public upload, no scheduled-publication time, and no release mutation.
+- Validate the exact release tag/asset, run FFprobe requiring valid audio/video streams, compile-check uploader, install its declared dependencies, then upload unlisted.
+
+### SECURITY & EXECUTION-BOUNDARY
+- GitHub Actions workflow_dispatch only. User must press Run workflow.
+- Exact release tag and asset are pinned in defaults; no wildcard media selection.
+- Visibility is fixed to unlisted in this dedicated workflow; no public option. No publish_at is set.
+- Uses only existing repository secrets: YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN. No new credentials or paid services.
+- Idempotency key is fixed for this video to avoid duplicate upload attempts; inspect the existing ledger before any retry.
+- No changes to video asset, existing workflows, releases, or YouTube channel settings.
+
+### STATUS
+**REGISTERED / IMPLEMENTATION PENDING** — workflow file to be added and read back; no upload dispatched.
