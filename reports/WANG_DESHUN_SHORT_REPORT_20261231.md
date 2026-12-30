@@ -44,3 +44,34 @@
 ## Voice integration update — 2026-12-31
 - Replaced Edge TTS calls with the repository's existing Modal client and the locked `suraj_v1` LoRA benchmark parameters.
 - No workflow run, Modal request, audio generation, or MP4 render has occurred yet. This is integration evidence only, not runtime voice proof.
+
+
+## Asset-first download phase — 2026-12-31
+
+### IMPLEMENTED
+- Added manual-only `.github/workflows/wang-deshun-assets.yml` to download the six approved Pexels contextual clips separately from narration/render.
+- Hardened `download_assets.py` with network/extractor retries, a 45-second socket timeout, sequential fragment download, non-empty MP4 checks, ffprobe video-stream validation, and an asset inventory containing creator/source/license label, byte size and media probe details.
+- Asset workflow publishes `wang-deshun-assets.zip`, `asset_inventory.json` and its SHA-256 directly to GitHub Release `wang-deshun-assets`. It does not upload Actions artifacts.
+- Updated preview workflow to retrieve the already verified Release ZIP and assert that all six MP4s plus the inventory exist before it reaches the Modal voice step.
+
+### INTEGRATED / REUSED
+- Reuses the six Pexels Free License candidates already recorded in `asset_manifest.json`; no new paid service, API key, or credential.
+- The separate asset phase does not call Modal, so asset acquisition can be completed and diagnosed independently of LoRA voice generation.
+
+### TEST EVIDENCE
+- GitHub read-back verified the new asset workflow, hardened downloader, and preview workflow dependency on the asset Release.
+- **Not yet runtime-tested:** no Actions run was started; no assets have been confirmed downloaded; no ffprobe inventory or ZIP checksum exists yet.
+
+### SECURITY & EXECUTION-BOUNDARY
+- Manual dispatch only; repository contents write permission is used only to publish the Release assets. No Actions artifact upload, no YouTube upload, no secret access, no paid fallback.
+- Pexels clips remain clearly identified as illustrative stock, not Wang Deshun archival footage.
+
+### SHA
+- Downloader implementation commit: `64ea03d45cf88198bb0619736e2c9bf074d9c500`
+- Asset workflow commit: `5d5bb9657f69a5f5c487aca1748cd84b47d96e43`
+- Preview dependency commit: `a8d1841fee8410269a86c2a8dad1993d89740ddc`
+
+### BLOCKERS
+- Manually run the asset download workflow. This GitHub connection cannot dispatch Actions. If it succeeds, six verified clips will be in the `wang-deshun-assets` Release and the preview workflow can be run separately.
+
+**STATUS: PARTIAL** — code and release path implemented; actual asset downloads are pending workflow execution.
