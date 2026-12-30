@@ -23,7 +23,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg zip
-          python -m pip install --no-cache-dir 'yt-dlp[default,curl-cffi]'
+          python -m pip install --no-cache-dir 'curl-cffi>=0.17,<0.18'
       - name: Download and ffprobe six registered assets
         run: |
           python videos/wang-deshun-biography/download_assets.py
