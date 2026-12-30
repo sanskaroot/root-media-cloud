@@ -1250,3 +1250,24 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 
 ### STATUS
 **REGISTERED / IMPLEMENTATION PENDING** — workflow file to be added and read back; no upload dispatched.
+
+
+### IMPLEMENTED / INTEGRATED — 2026-12-30
+- Added `.github/workflows/chatgpt-god-v7-4-unlisted-upload.yml`; commit `fec6b29207a5cd51aad56fd3c1681c7c686d38d1`; final blob SHA `37eee0f42778ae99c431c4b3302ee7faeac06cb5`.
+- Workflow pins exact release `chatgpt-god-v7-4` and asset `chatgpt-god-v7-4.mp4`; preloads title, full Hindi description, hashtags and tags; fixed `unlisted` visibility; Education category 27; made_for_kids=false; empty publish_at for later scheduling in YouTube Studio.
+- Reuses existing `tools/youtube-uploader/upload.py`, requirements file and existing YouTube OAuth secrets. Manual workflow_dispatch only.
+- Register-first commit: `a8e5a6146850660b1d957c23a9312e659b53e037`.
+
+### TEST EVIDENCE
+- GitHub read-back verified workflow content, final blob SHA, Unlisted visibility, empty publish_at, and title metadata.
+- Workflow includes exact release/asset preflight, FFprobe stream/duration/size validation, full FFmpeg decode, Python compile-check, dependency installation and uploader invocation.
+- No workflow dispatch performed; no YouTube upload or remote runtime QC claimed. GitHub workflow recognition and execution remain pending the user's Run workflow action.
+
+### SECURITY & EXECUTION-BOUNDARY
+- No dispatch, upload, publish, scheduling or YouTube channel mutation initiated by this change.
+- Workflow is manual-only; visibility is fixed to unlisted; no public publish path and no publish_at schedule.
+- Existing secrets only; no new credentials, paid services, billing, destructive changes or release modifications.
+- Fixed request ID provides idempotency; inspect uploader ledger before retrying any failed/uncertain run.
+
+### STATUS
+**PARTIAL** — workflow committed and read back; user must run it manually. Upload remains pending.
