@@ -89,7 +89,7 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
           VIDEO_FILE: ${{ runner.temp }}/chatgpt-god/chatgpt-god-v7-4.mp4
-          REQUEST_ID: CHATGPT-GOD-V74-UNLISTED-20261230
+          REQUEST_ID: CHATGPT-GOD-V74-REUPLOAD-20261230
           RELEASE_TAG: chatgpt-god-v7-4
           ASSET_NAME: chatgpt-god-v7-4.mp4
           VIDEO_TITLE: "क्या भगवान सच में हैं? ChatGPT का जवाब चौंका देगा! 😳"
