@@ -1,6 +1,12 @@
 name: Wang Deshun Biography Short — Preview
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - feat/wang-deshun-short-20261231
+    paths:
+      - 'videos/wang-deshun-biography/**'
+      - '.github/workflows/wang-deshun-preview.yml'
 permissions:
   contents: write
 concurrency:
