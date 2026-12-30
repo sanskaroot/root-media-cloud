@@ -28,7 +28,7 @@ def make_tts(text):
     if not url or not api_key:
         raise RuntimeError("Voice Benchmark v3 requires MODAL_VOICE_URL and MODAL_VOICE_API_KEY; refusing fallback.")
     return call_modal_clone(
-        url=url, api_key=api_key, text=text, voice_name="default",
+        url=url, api_key=api_key, text=text, voice_name="suraj_v1",
         language_id="hi", exaggeration=0.45, cfg_weight=0.55,
         temperature=0.65, seed=42,
     )
