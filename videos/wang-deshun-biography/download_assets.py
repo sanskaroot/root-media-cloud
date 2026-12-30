@@ -36,6 +36,6 @@ for item in manifest["assets"]:
     print("[VERIFIED]", item["id"], target.stat().st_size, flush=True)
 
 (ROOT / "assets" / "asset_inventory.json").write_text(
-    json.dumps(inventory, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
+    json.dumps(inventory, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
 )
 print("[ASSETS] all six contextual b-roll files downloaded and ffprobed")
