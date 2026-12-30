@@ -192,14 +192,32 @@ class VoiceCloner:
         return Response(content=wav_bytes, media_type="audio/wav")
 
 
+@app.function(volumes={VOICES_DIR: voices_vol}, scaledown_window=15)
+@modal.fastapi_endpoint(method="GET")
+def download_benchmark():
+    from pathlib import Path
+    from fastapi import HTTPException
+    from fastapi.responses import Response
+
+    voices_vol.reload()
+    mp3_path = Path(VOICES_DIR) / "benchmark" / "cloned_test_mastered.mp3"
+    if not mp3_path.exists():
+        raise HTTPException(status_code=404, detail="Benchmark MP3 not found")
+    return Response(
+        content=mp3_path.read_bytes(),
+        media_type="audio/mpeg",
+        headers={"Content-Disposition": 'attachment; filename="cloned_v2_mastered.mp3"'},
+    )
+
+
 @app.local_entrypoint()
 def main(
     voice_file: str = "my_voice.wav",
     voice_name: str = "default",
     text: str = "मिक्सर छूते ही करंट लगा? पर सूखे डंडे से धक्का देना भी हमेशा काम नहीं आता!",
     language_id: str = "hi",
-    exaggeration: float = 0.55,
-    cfg_weight: float = 0.45,
+    exaggeration: float = 0.45,
+    cfg_weight: float = 0.55,
     out: str = "cloned_test.wav",
 ):
     """One-command test (uploads voice_file once if given, then synthesizes text on T4 GPU)."""
