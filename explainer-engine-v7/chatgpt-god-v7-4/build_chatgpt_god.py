@@ -251,7 +251,7 @@ def synthesize_segments(seg_dir: Path, use_modal: bool = True) -> list[dict]:
                 "-af",
                 "silenceremove=start_periods=1:start_duration=0.04:start_threshold=-46dB,"
                 "areverse,silenceremove=start_periods=1:start_duration=0.05:start_threshold=-46dB,areverse,"
-                "atempo=1.05",
+                "afftdn=nf=-28,afade=t=in:d=0.008,atempo=1.05",
                 "-ar", "24000", "-ac", "1", str(clean_wav),
             ],
             check=True,
