@@ -59,7 +59,7 @@ function renderCaptions(t){
  const w=words[wi];keyword.textContent=w.highlight?w.word.replace(/[।,.!?—-]/g,""):"";
 }
 function renderAt(t){
- let idx=segments.findIndex((s,i)=>t>=s.start&&(i===segments.length-1||t<segments[i+1].start));if(idx<0)idx=segments.length-1;
+ let idx=segments.findIndex((s,i)=>t>=s.start&&(i===segments.length-1||t<segments[i+1].start));if(idx<0)idx=0;
  const seg=segments[idx],p=Math.max(0,Math.min(1,(t-seg.start)/Math.max(.4,seg.duration)));
  drawBg(t,idx);progress.style.width=(Math.min(1,t/total)*100)+"%";
  if(seg.id!==currentId)setScene(seg,idx);
