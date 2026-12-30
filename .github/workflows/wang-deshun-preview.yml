@@ -27,7 +27,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra
-          python -m pip install --no-cache-dir faster-whisper yt-dlp
+          python -m pip install --no-cache-dir "faster-whisper==1.2.1" "av==18.1.1" yt-dlp
       - name: Retrieve previously verified asset bundle from GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
