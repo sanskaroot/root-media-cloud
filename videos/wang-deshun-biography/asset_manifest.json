@@ -1,0 +1,47 @@
+{
+  "license": "Pexels Free License (verify at download time; stock actors are not Wang Deshun)",
+  "assets": [
+    {
+      "id": "study",
+      "url": "https://www.pexels.com/video/an-elderly-man-reading-a-book-9568970/",
+      "creator": "Tima Miroshnichenko",
+      "file": "study.mp4",
+      "use": "Illustrative study b-roll; not Wang Deshun"
+    },
+    {
+      "id": "gym",
+      "url": "https://www.pexels.com/video/elderly-man-working-out-6023225/",
+      "creator": "Kampus Production",
+      "file": "gym.mp4",
+      "use": "Illustrative fitness b-roll; not Wang Deshun"
+    },
+    {
+      "id": "horse",
+      "url": "https://www.pexels.com/video/man-riding-a-horse-5087844/",
+      "creator": "Tima Miroshnichenko",
+      "file": "horse.mp4",
+      "use": "Illustrative horse-riding b-roll; not Wang Deshun"
+    },
+    {
+      "id": "motorcycle",
+      "url": "https://www.pexels.com/video/a-person-riding-a-motorcycle-on-the-road-28322546/",
+      "creator": "Ravi Kant",
+      "file": "motorcycle.mp4",
+      "use": "Illustrative motorcycle b-roll; not Wang Deshun"
+    },
+    {
+      "id": "runway",
+      "url": "https://www.pexels.com/video/models-doing-a-catwalk-9511841/",
+      "creator": "cottonbro studio",
+      "file": "runway.mp4",
+      "use": "Illustrative runway b-roll; not Wang Deshun"
+    },
+    {
+      "id": "plane_takeoff",
+      "url": "https://www.pexels.com/video/an-airplane-about-to-take-off-on-a-runway-9512139/",
+      "creator": "Alexandr Shorban",
+      "file": "plane_takeoff.mp4",
+      "use": "Illustrative aircraft b-roll; not Wang Deshun"
+    }
+  ]
+}
