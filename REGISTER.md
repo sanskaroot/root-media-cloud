@@ -1381,3 +1381,11 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 - Authentic Wang Deshun photo/video reuse rights remain unverified. Pexels assets are contextual substitutes, not subject footage.
 
 **STATUS: PARTIAL** — production plan and preview pipeline committed; media download, preview render, runtime QC and full render remain pending.
+
+
+## Wang Deshun asset downloader — Cloudflare 403 correction — 2026-12-31
+- **ROOT CAUSE VERIFIED:** GitHub Actions run 52850041832 (run 2) failed at the first Pexels asset, `study`, because yt-dlp's generic extractor received HTTP 403 from Pexels Cloudflare anti-bot challenge. The previous run 52849693052 also failed. Failure occurred before asset inventory, packaging, or Release publication.
+- **REGISTERED FIX SCOPE:** Adjust only yt-dlp's free transport/impersonation support (curl-cffi extra + generic extractor browser impersonation) in the downloader and workflow dependency installation. Preserve manifest URLs, six-file gate, ffprobe validation, Release-only delivery, and all no-Modal/no-secret/no-paid-service boundaries.
+- **PRODUCTION REGISTER:** `register/WANG_DESHUN_BIOGRAPHY_SHORT_20261231.md`, registration commit `3c7e11607795dba85c6156990b15dc2b5163d520`.
+- **EXECUTION BOUNDARY:** No paid proxy, credentials, secret access, Modal request, Release deletion, public upload, or automatic workflow rerun. Verify committed source before asking user to manually run the workflow again.
+- **STATUS:** ROOT CAUSE VERIFIED / FIX REGISTERED — implementation pending.
