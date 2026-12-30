@@ -1322,3 +1322,12 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 - Old YouTube uploads must remain until both replacement uploads are verified; removal requires user confirmation.
 
 **STATUS: PARTIAL** — both upload workflows prepared and active; user-triggered YouTube uploads pending.
+
+
+### ChatGPT v7.4 idempotency collision correction — 2026-12-30
+- Observed workflow run `52735591477` completed green but uploader emitted `IDEMPOTENT_SKIP` and returned existing video ID `BnVWFF3WuME`; this is the previously uploaded ChatGPT video, not a replacement upload.
+- Meta Muse run `52735550831` completed a real upload and emitted `UPLOAD_SUCCESS` with new video ID `PjinDgIqBtc`.
+- Authorized corrective scope: change only ChatGPT dedicated workflow's request ID to a new unique key `CHATGPT-GOD-V74-REUPLOAD-20261230`, preserving exact asset, title/description/tags, QC, unlisted visibility, OAuth boundary and all other settings. Then read back and verify workflow. Do not dispatch or retry automatically; user must run once. Inspect result before any further retry.
+- No deletion of old videos. ChatGPT old upload remains until replacement is verified.
+
+**Status at amendment registration:** REGISTERED / IMPLEMENTATION PENDING.
