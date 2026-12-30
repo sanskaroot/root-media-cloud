@@ -1283,3 +1283,19 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 - No guarantees of virality; metadata is optimized for relevance, search intent and click-through without misleading claims.
 
 **Status at registration:** REGISTERED / IMPLEMENTATION NOT STARTED.
+
+
+## Dual v7.4 YouTube re-upload workflows — 2026-12-30
+
+### REGISTERED SCOPE — before implementation
+- Prepare two separate manual-only GitHub Actions workflows for the completed v7.4 Release MP4s:
+  1. Meta Muse AI: tag `meta-muse-v7-4`, asset `meta-muse-v7-4.mp4`.
+  2. ChatGPT God: tag `chatgpt-god-v7-4`, asset `chatgpt-god-v7-4.mp4`.
+- Reuse `tools/youtube-uploader/upload.py`, declared requirements and existing YouTube OAuth repository secrets; no credential disclosure or new credentials.
+- Pre-fill distinct accurate Hindi/English titles, descriptions, focused hashtags and tags; category Education (27), made_for_kids=false, visibility unlisted, no publish_at.
+- Preserve exact-asset validation, FFprobe/full-decode QC, compile-check, resumable/idempotent uploader, manual workflow_dispatch and secret boundary.
+- Use unique per-video request IDs. Inspect ledger before any retry. No automatic dispatch.
+- Do not delete, overwrite or mutate old YouTube videos. Old uploads may be removed only after both new uploads are independently verified and user confirms the cleanup.
+- User will press Run workflow for each dedicated workflow; assistant prepares and verifies the links/defaults only.
+
+**Status at registration:** REGISTERED / IMPLEMENTATION NOT STARTED.
