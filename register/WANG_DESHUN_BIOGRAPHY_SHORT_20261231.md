@@ -176,3 +176,14 @@ Create an original Hindi motivational biography Short based on the user-provided
 - **SECURITY & EXECUTION-BOUNDARY:** No secret values read or changed; no new credentials, paid API, subscription, public upload, release deletion or automatic workflow dispatch. Modal remains the existing self-hosted voice endpoint. Pexels clips remain secondary illustrative b-roll with attribution; raw Wang footage remains primary.
 - **BLOCKER:** Read-only GitHub Release lookup returned 404 for tag `wang-deshun-assets` at verification time, so the six Pexels MP4s are not yet proven published. Run the asset-download workflow first; only after the Release exists can the preview workflow pass its six-file gate. Modal secret presence and endpoint availability are also not yet verified.
 - **STATUS: PARTIAL** — source and workflow integration committed and read back; asset Release publication and real voice/render runtime remain pending.
+
+
+
+### Correction — Pexels assets already present in Wang sung Release — 2026-12-31
+- **CORRECTED OBSERVATION:** Read-only GitHub API verification of Release tag `wang-deshun-complete-assets` (Release title `Wang sung`) confirms all six Pexels MP4s were already uploaded alongside the primary `videoplayback.2.mp4`. The previous 404 check targeted the separate, incorrect `wang-deshun-assets` tag and was not evidence that the user's assets were missing.
+- **VERIFIED RELEASE ASSETS:** `12361683_720_1280_30fps.mp4`, `5087844-sd_960_540_25fps.mp4`, `6023225-sd_640_360_25fps.mp4`, `9511841-sd_960_506_25fps.mp4`, `9512139-sd_960_540_25fps.mp4`, `9568970-sd_426_226_25fps.mp4`, plus `videoplayback.2.mp4`. Release URL: https://github.com/sanskaroot/root-media-cloud/releases/tag/wang-deshun-complete-assets
+- **IMPLEMENTED:** Preview workflow now downloads the six existing Pexels MP4s directly from `wang-deshun-complete-assets`, maps them to the registered semantic filenames (study/gym/horse/motorcycle/runway/plane_takeoff), ffprobes each, and writes the provenance inventory. It no longer requires a second Pexels Release or a fresh Pexels download.
+- **VOICE CORRECTION:** Builder explicitly selects `voice_name="suraj_v1"` with the locked Benchmark v3 parameters; full narration uses the existing `master_broadcast_voice` chain.
+- **READ-BACK:** Main workflow blob SHA `76b0060237c431bfcf48693be324b0f6f04a80f0`; builder blob SHA `ec01d74a6e8aff9f727c2170ad8f2d0f750728e2`. Main workflow commit `d3d377ba9a4743a3409fdacbe583526f2cda2870`; voice identity commit `a0818302bdd3322862234fc68b9dd18b84f90e60`.
+- **TEST EVIDENCE:** GitHub Release metadata proves the six uploaded files exist. Workflow and builder source read-back confirms reuse and voice identity. Runtime download, ffprobe, Modal synthesis, render and final QC remain unexecuted.
+- **STATUS: PARTIAL** — wrong Release dependency corrected; runtime remains pending.
