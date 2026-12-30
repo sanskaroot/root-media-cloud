@@ -1418,3 +1418,12 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 - **TEST EVIDENCE:** GitHub write actions returned successful commit SHAs. Source code and workflow runtime have not yet been executed; actual release download, duration, 21 cuts, decode, preview and output QA remain pending a manual Actions run.
 - **SECURITY & EXECUTION-BOUNDARY:** Source Release asset is read-only; original is not modified. No secret values read, no Modal/paid voice call, no YouTube upload or public publishing. The 21 cuts are sequential/equal-duration, not claimed to be content-aware; exact scene-level selection still requires viewing the source footage.
 - **STATUS: PARTIAL** — integration committed; runtime download and editorial verification pending.
+
+
+### Free preview path correction — 2026-12-31
+- **IMPLEMENTED:** Preview builder now uses Edge TTS `hi-IN-MadhurNeural` and FFmpeg mastering; it no longer calls the Modal/LoRA endpoint or reads Modal secrets. This matches the default-branch manual preview workflow's free-first dependency set.
+- **COMMIT:** builder `e03083180a9c5f18d5fcb73c0aeb44b1e796ac2d`.
+- **INTEGRATED:** Default-branch workflow commit `0b346557582114246d07cbf15c1ee237a6f30c18` downloads `videoplayback.2.mp4` from the Wang sung Release, invokes the 21-cut validator, and checks the exact cut count before rendering.
+- **TEST EVIDENCE:** GitHub read-back verified the default-branch workflow and feature-branch builder source. No workflow dispatch tool is available in this connection; no runtime download, TTS synthesis, render or QC is claimed.
+- **SECURITY:** No Modal request, no paid API, no secret read, no credential change, no YouTube upload.
+- **STATUS: PARTIAL** — committed and read-back verified; manual workflow execution remains required.
