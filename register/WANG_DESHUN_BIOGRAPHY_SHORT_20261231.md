@@ -106,3 +106,11 @@ Create an original Hindi motivational biography Short based on the user-provided
 - **SECURITY & EXECUTION-BOUNDARY:** Free open-source dependency only. No secrets read or changed, no Modal request, no paid proxy, no external API key, no release deletion, no public upload, and no automatic rerun.
 - **BLOCKER:** A manual Actions run is still required to prove Pexels accepts the impersonated request. If Cloudflare continues returning 403, use the next exact log to switch to a stable direct media URL/source rather than retrying blindly.
 - **STATUS: PARTIAL** — source fix committed and read back; runtime download verification pending.
+
+
+### Pexels download-endpoint transport correction — 2026-12-31 (REGISTER FIRST)
+- **OBSERVED FAILURE:** Asset workflow run 52850698259, job 163607326726, failed on `study`; exact yt-dlp log: `[generic] ... Downloading webpage` followed by `HTTP Error 403: Forbidden` for the Pexels HTML page. curl-cffi installation and generic impersonation did not bypass this block.
+- **ROOT CAUSE:** The downloader still asks yt-dlp's generic extractor to fetch the Cloudflare-protected Pexels HTML page. The previous transport change did not change that request path.
+- **REGISTERED SCOPE:** Replace page scraping with Pexels' official per-video download endpoint `https://www.pexels.com/download/video/{id}/`, using a browser-impersonated HTTP client to follow the official redirect to the video CDN. Require a final HTTPS media URL on the expected Pexels video CDN and an MP4 response before writing the file. Keep the six manifest entries, attribution, ffprobe checks, inventory, checksum and direct Release delivery unchanged.
+- **SECURITY & EXECUTION-BOUNDARY:** No API key, proxy, paid service, secret, Modal call, automatic Actions dispatch, Release deletion or YouTube upload. If Pexels blocks the official download endpoint too, fail with the exact HTTP status and final host; do not silently switch sources.
+- **STATUS:** REGISTERED / implementation pending; runtime success must be demonstrated by the next manual Actions run.
