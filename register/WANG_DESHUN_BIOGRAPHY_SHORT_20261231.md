@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-31  
 **Repository:** `sanskaroot/root-media-cloud`  
-**Status:** REGISTERED — implementation not started
+**Status:** REGISTERED — storyboard and asset research in progress
 
 ## User brief
 Create an original Hindi motivational biography Short based on the user-provided transcript about Wang Deshun. The source reference is YouTube Short `j1LEty8n1ng`. Recreate the story and emotional arc, not the source video's exact edit, footage, graphics, or narration.
@@ -13,7 +13,9 @@ Create an original Hindi motivational biography Short based on the user-provided
 - Use an original scene composition for every narration sentence/key beat; no repeated card template.
 - Hindi narration, energetic but credible motivational documentary tone.
 - Portrait Short, target 720x1280 at 30 fps, H.264/yuv420p, AAC; final duration determined by narration and pacing.
-- Keep captions word-synchronised where supported; use continuous visual motion and change the visual beat at least every 4 seconds.
+- Every spoken sentence gets a distinct bespoke scene; animate the exact spoken key words (not just sentence-level cards) using faster-whisper word timestamps. Hindi words must animate as whole tokens/phrases so matras never split.
+- Motion design must be sentence- and word-led: word reveals, kinetic emphasis, timeline counters, parallax on authentic stills, and meaningful scene transitions. Keep continuous background/foreground/text motion; change visual beat at least every 2–4 seconds and never allow a static frame run above 4 seconds.
+- Prioritize authentic Wang Deshun photos/video clips. Download only assets with a verifiable reuse license or written permission; record creator, original source URL, license, attribution and modifications in `credits.md`. Do not treat a news article's public availability or a YouTube fair-use disclaimer as a reuse license. If authentic clips cannot be cleared at zero cost, use clearly labelled contextual stock/illustrative visuals rather than misrepresenting them as Wang.
 - Avoid invented quotes, unsupported details, and unverified brand/company claims. Verify biographical milestones before final script lock; label uncertain claims or omit them.
 
 ## Mandatory standards
@@ -26,17 +28,20 @@ Create an original Hindi motivational biography Short based on the user-provided
 - No new credentials, paid services, public upload, or channel mutation.
 
 ## Register-first implementation plan
-1. Inspect existing v7.4 short-video workflows, scene builders, voice client, caption/QC tools and reusable assets.
-2. Verify the biographical claims from reliable public sources before locking the script.
-3. Prepare a sentence-to-scene storyboard and final Hindi script; keep the supplied transcript's central meaning while correcting obvious name/transliteration errors.
-4. Implement only the minimum reusable workflow/assets needed for this production.
-5. Run syntax, voice, audio, full-decode, caption and motion QC; report actual evidence only.
-6. Commit and publish a final Release asset only after the production passes QC.
+1. Inspect existing v7.4 short-video workflows, scene builders, voice client, caption/QC tools and reusable assets; follow `Agent.md` and `.claude/skills/root-video/SKILL.md`.
+2. Search for authentic subject photos/video with explicit free reuse terms; download only verified assets and preserve source/license metadata.
+3. Verify biographical claims from reliable public sources before locking the script.
+4. Prepare `script.md`, `storyboard.md`, `design.md`, `credits.md`, and `film.json` with sentence/word-level motion mapping.
+5. Implement only the minimum reusable workflow/assets needed for this production; use free Edge TTS fallback unless a zero-cost cloned voice endpoint is already proven.
+6. Render a 20–30 second preview first, inspect it and request user approval before full render.
+7. Run syntax, voice, audio, full-decode, caption and motion QC; report actual evidence only.
+8. Commit and publish a final Release asset only after the production passes QC.
 
 ## Safety and execution boundary
-- No workflow dispatch, paid API call, secret read/write, public YouTube upload, release deletion, or destructive action is authorized by this registration.
+- No paid API call, secret read/write, public YouTube upload, release deletion, or destructive action is authorized by this registration.
+- A manually scoped preview workflow may be dispatched only after its source and workflow are committed; full render requires approval of the preview.
 - Existing credentials may be referenced by secret name only; never expose values.
 - No claim of completion until the final MP4 is rendered, decoded and QC evidence is available.
 
 ## Initial status
-**REGISTERED.** No storyboard, script, workflow, media asset or production code has been changed yet.
+**REGISTERED.** Initial register committed. The user's follow-up requires sentence/word-synced motion graphics and authentic, rights-cleared Wang Deshun imagery/footage. No video render or public upload is yet complete.
