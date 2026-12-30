@@ -8,6 +8,9 @@
 ## Free stock candidates (contextual / illustrative only; verify download and keep this attribution)
 - Kampus Production, “Elderly Man Working Out” (Pexels video 6023225), Free Pexels License: https://www.pexels.com/video/elderly-man-working-out-6023225/ — gym scene; NOT Wang Deshun.
 - Tima Miroshnichenko, “An Elderly Man Reading a Book” (Pexels video 9568970), Free Pexels License: https://www.pexels.com/video/an-elderly-man-reading-a-book-9568970/ — study scene; NOT Wang Deshun.
+- Jonathan Ellis, “Horseback Riding in Rural Outdoor Arena” (Pexels video 38201571), Free Pexels License: https://www.pexels.com/video/horseback-riding-in-rural-outdoor-arena-38201571/ — horse-riding b-roll; NOT Wang Deshun.
+- Ravi Kant, “A person riding a motorcycle on the road” (Pexels video 28322546), Free Pexels License: https://www.pexels.com/video/a-person-riding-a-motorcycle-on-the-road-28322546/ — motorcycle b-roll; NOT Wang Deshun.
+- cottonbro studio, “Models Doing a Catwalk” (Pexels video 9511841), Free Pexels License: https://www.pexels.com/video/models-doing-a-catwalk-9511841/ — runway b-roll; NOT Wang Deshun.
 - Alexandr Shorban, “An Airplane About to Take Off on a Runway” (Pexels video 9512139), Free Pexels License: https://www.pexels.com/video/an-airplane-about-to-take-off-on-a-runway-9512139/ — aircraft b-roll; NOT Wang Deshun.
 - Giannis Brakopoulos, “A small airplane sitting on the runway” (Pexels video 28450831), Free Pexels License: https://www.pexels.com/video/a-small-airplane-sitting-on-the-runway-28450831/ — aircraft b-roll; NOT Wang Deshun.
 
@@ -17,5 +20,5 @@
 
 ## Download and usage status
 - Research links captured; no third-party media files have been downloaded or embedded yet.
-- Pexels candidates may be downloaded for contextual scenes in the preview after automated downloader compatibility is tested; preserve page URL, creator, and licence in this file.
+- Pexels candidates are declared in `asset_manifest.json`; the preview workflow will download and ffprobe them with `yt-dlp`. Download execution has not yet been triggered or verified.
 - Final credits must include every actual downloaded asset and its precise creator/source/licence.
