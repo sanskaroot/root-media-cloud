@@ -1389,3 +1389,12 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 - **PRODUCTION REGISTER:** `register/WANG_DESHUN_BIOGRAPHY_SHORT_20261231.md`, registration commit `3c7e11607795dba85c6156990b15dc2b5163d520`.
 - **EXECUTION BOUNDARY:** No paid proxy, credentials, secret access, Modal request, Release deletion, public upload, or automatic workflow rerun. Verify committed source before asking user to manually run the workflow again.
 - **STATUS:** ROOT CAUSE VERIFIED / FIX REGISTERED — implementation pending.
+
+
+### Wang Deshun Cloudflare 403 fix — implementation evidence — 2026-12-31
+- **IMPLEMENTED:** Downloader now enables yt-dlp generic browser impersonation and reports asset-specific failure context. Feature branch commit `ade065bff320004a2a2dd5ec40f2bd2a3be5174e`; blob `bb5d0b29ab0a4104a7265ce36c02a5bfbc5af9d6`.
+- **INTEGRATED:** Default-branch asset workflow installs `yt-dlp[default,curl-cffi]`. Main commit `ea5e4e344feac2d45a8a8d407af667e2c071a633`; blob `15e2edca0db5fe32c595c351d0b8110da762d0ad`.
+- **TEST EVIDENCE:** Python syntax compile PASS; GitHub read-back confirms both changes; workflow ID 474943174 remains active. Runtime Pexels download and Release publication not yet verified; no rerun was initiated.
+- **SECURITY:** Free dependency only; no credentials/secrets, Modal, paid proxy, external API key, release deletion, or public upload.
+- **STATUS:** PARTIAL — targeted source correction committed; manual runtime verification pending.
+- **DETAIL:** `register/WANG_DESHUN_BIOGRAPHY_SHORT_20261231.md`, evidence commit `0c2a58575a459096ca87bc67b8339e97a0f87479`.
