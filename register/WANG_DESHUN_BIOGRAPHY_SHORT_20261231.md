@@ -135,3 +135,13 @@ Create an original Hindi motivational biography Short based on the user-provided
 - Edit policy: source-footage cuts should be content-led, not arbitrary; preserve source aspect ratio through a deliberate 720x1280 crop/reframe; no speed-up unless needed for pacing and visually checked. User phrase playback 2 is interpreted as the exact file name videoplayback.2.mp4, not a request to double playback speed.
 - Register-first gate: inspect current build engine and workflows, update scene-to-source mapping, then verify source download, ffprobe metadata, selected time ranges, full decode, output profile and final QC. Do not invoke Modal/LoRA or render a preview until separately authorized under the existing preview gate.
 - Status: source asset existence and SHA are verified from Release metadata; binary download, content inspection, cut selection, rendering and decode are NOT yet verified.
+
+
+## Wang sung raw-footage integration — 2026-12-31
+- **IMPLEMENTED:** Preview workflow now downloads the exact `videoplayback.2.mp4` asset from Release tag `wang-deshun-complete-assets` into `videos/wang-deshun-biography/assets/raw/` before render.
+- **IMPLEMENTED:** `prepare_raw_footage.py` validates source presence, probes metadata, creates 21 sequential equal-duration H.264 portrait cuts, fully decodes each cut, and writes `raw_footage_manifest.json`. Original source is preserved unchanged.
+- **INTEGRATED:** `film.json` maps the selected biography scenes to their corresponding raw cuts; `wang_engine.js` displays these as primary source footage with sentence/keyword overlays. Pexels remains secondary illustrative footage for scenes without a raw mapping.
+- **COMMITS:** workflow feature `4379e71c35a7818c05f3bb617cc5d1d6f2958c65`; cutter `1cff8a4258914b9fd0b985c8dc794018098725cd`; scene map `e191fa9c54b41764d6251ae4cdf7532f94501936`; engine `ae68e431507318a8fc8803dfb4c57d9dfa8eb849`; default-branch workflow `62409e87ad4644f9ff704a6e022c1898d1dc4771`.
+- **TEST EVIDENCE:** GitHub write actions returned successful commit SHAs. Source code and workflow runtime have not yet been executed; actual release download, duration, 21 cuts, decode, preview and output QA remain pending a manual Actions run.
+- **SECURITY & EXECUTION-BOUNDARY:** Source Release asset is read-only; original is not modified. No secret values read, no Modal/paid voice call, no YouTube upload or public publishing. The 21 cuts are sequential/equal-duration, not claimed to be content-aware; exact scene-level selection still requires viewing the source footage.
+- **STATUS: PARTIAL** — integration committed; runtime download and editorial verification pending.
