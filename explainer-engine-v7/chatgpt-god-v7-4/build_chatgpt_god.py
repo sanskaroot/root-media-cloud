@@ -207,8 +207,8 @@ SEGMENTS = [
         "theme": "spiritual",
         "plate": "assets/plates/divine_cosmos.jpg",
         "scene": "final_cta_cosmos",
-        "highlights": ["परम", "चेतना", "सब्सक्राइब"],
-        "text": "आप क्या सोचते हैं? क्या इस सृष्टि के पीछे कोई परम चेतना है? कमेंट में बताइए और Root Media Cloud को सब्सक्राइब कीजिए!",
+        "highlights": ["परम", "चेतना", "Suraj"],
+        "text": "आप क्या सोचते हैं? क्या इस सृष्टि के पीछे कोई परम चेतना है? कमेंट में बताइए और Suraj Singh को सब्सक्राइब कीजिए!",
     },
 ]
 
@@ -275,7 +275,7 @@ def synthesize_segments(seg_dir: Path, use_modal: bool = True) -> list[dict]:
                 "-af",
                 "silenceremove=start_periods=1:start_duration=0.04:start_threshold=-46dB,"
                 "areverse,silenceremove=start_periods=1:start_duration=0.05:start_threshold=-46dB,areverse,"
-                "afftdn=nf=-28,afade=t=in:d=0.008,atempo=1.05",
+                "afftdn=nf=-28,afade=t=in:d=0.008,atempo=1.08",
                 "-ar", "24000", "-ac", "1", str(clean_wav),
             ],
             check=True,

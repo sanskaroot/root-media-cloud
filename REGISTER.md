@@ -553,8 +553,9 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 7. **Rapid-Cut Shot Cap (`≤ 5.0s` per Shot) & Continuous Dual-Layer Motion (`v4.2`–`v7.4`):**
    - **Never** leave one static layout on screen for 10s, 30s, or 60s. (Audit lesson from `claude-full-v4-1` Run `#52034341433`: 16 long 37–68s scenes whose entrances ended in ~2s became frozen slideshows.)
    - Every **1.5–4.5 seconds** (`1.2s–2.8s` for `v7.1` reels; unique bespoke sentence-to-scene transitions for `v7.4`) MUST deliver a real visual cut, camera whip-pan flythrough, or concrete internal UI/prop interaction + `light-sweep` / `film-burn` / `anamorphic-flare` + crisp SFX.
-8. **LOCKED Default TTS (`sanskaroot-voice-v1` Modal Cloned User Voice) + Storyteller Audio + Ducked BGM (`v5.0`–`v7.4`):**
-   - **MANDATORY Primary Voice for ALL upcoming productions:** User's Modal Cloned Voice (`register/MASTER_VOICE_CLONE_BENCHMARK_V1.md`, `explainer-engine-v6/voice-clone-modal/` — `ChatterboxMultilingualTTS` on T4 GPU using `sanskaroot-voices:/default.wav` + Broadcast EQ `-14.0 LUFS`), called via GitHub Secrets `MODAL_VOICE_URL` + `MODAL_VOICE_API_KEY`.
+8. **LOCKED Default TTS (`sanskaroot-voice-v1` Track-10 + Seed 42 + Crisp Studio EQ) + Suraj Singh CTA (`v5.0`–`v7.4`):**
+   - **MANDATORY Primary Voice for ALL upcoming productions:** User's Modal Cloned Voice (`register/MASTER_VOICE_CLONE_BENCHMARK_V1.md`, `explainer-engine-v6/voice-clone-modal/` — `ChatterboxMultilingualTTS` on T4 GPU using `sanskaroot-voices:/default.wav` (`Track-10.m4a` `13.44s`), `seed=42`, `exaggeration=0.45`, `cfg_weight=0.55`, `temperature=0.65` + **Professor-Of-How-Matched Crisp Studio EQ** `speed=1.08`, `-4.5 dB @ 350 Hz`, `+3.5 dB @ 3.5 kHz`, `+5.5 dB @ 6.8 kHz`, `-14.0 LUFS`), called via GitHub Secrets `MODAL_VOICE_URL` + `MODAL_VOICE_API_KEY`.
+   - **Channel CTA Lock:** Always brand end cards and spoken CTAs as **"Suraj Singh" / "सूरज सिंह"** (`"Suraj Singh को सब्सक्राइब कीजिए"` / `"🔔 SUBSCRIBE • Suraj Singh"`), never "Root Media Cloud".
    - **Modal Zero-Bill Guardrails:** Starter `$30/mo` credits with `Spend Limit = $0` and `Usage Limit = $25`. Never call Modal token-billed `Model APIs`; split long scripts into `<= 220 char` chunks before cloning.
    - **Fallback Only:** Azure SSML `hi-IN-MadhurNeural` (`pitch="-6%"`, `rate="+10%"`) / `hi-IN-SwaraNeural` under the `450k/mo` F0 free-tier cap (`azure_tts.py`) → `edge-tts`.
    - Drive **Word-Synced Highlight Captions** (`v7.3`/`v7.4` blur-to-sharp Royal Blue `#2563EB` / high-contrast captions, `v7.1` dual-color gold/white drop-shadow captions, `v7.0` coral mini pills) via `faster-whisper` timestamps, and mix continuous subtle BGM via FFmpeg `sidechaincompress` + SFX to **`-14.0 LUFS`** (zero dead air).
@@ -569,17 +570,17 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 - **First Flagship Production:** `explainer-engine-v7/meta-muse-v7-4/` (Meta Muse AI Hindi Explainer, `720×1280`, `30 FPS`, `sanskaroot-voice-v1`).
 
 
-## Master Voice Clone Benchmark v1.0 — Locked Sanskaroot Default TTS (`sanskaroot-voice-v1`) — 2026-12-29
+## Master Voice Clone Benchmark v1.0 — Locked Crisp Studio TTS (`sanskaroot-voice-v1` v2) — 2026-12-30
 
 - **Detailed Standard & Setup Guide:** `register/MASTER_VOICE_CLONE_BENCHMARK_V1.md`
-- **Status:** **LOCKED & MANDATORY FOR ALL FUTURE VIDEOS** (User-approved `2026-12-29`)
+- **Status:** **LOCKED & MANDATORY FOR ALL FUTURE VIDEOS** (User-approved `2026-12-30`)
 - **Voiceprint & Endpoint:**
-  - Cleaned master voiceprint: `35.43s` `24 kHz mono WAV` (`Track-9.m4a` trimmed `2.42s–37.85s`, `highpass=75`, `afftdn=-28`, `-16.0 LUFS`) stored on Modal Volume `sanskaroot-voices:/default.wav`.
-  - Deployed Modal App: `sanskaroot-voice-cloner` (`explainer-engine-v6/voice-clone-modal/modal_voice_clone.py`, `Nvidia T4`, `ChatterboxMultilingualTTS`, `language_id="hi"`, `exaggeration=0.55`, `cfg_weight=0.45`).
+  - Cleaned master voiceprint: `13.44s` `24 kHz mono WAV` (`Track-10.m4a` trimmed `1.18s–14.68s`, `highpass=75`, `afftdn=-28`, `-16.0 LUFS`) stored on Modal Volume `sanskaroot-voices:/default.wav`.
+  - Deployed Modal App: `sanskaroot-voice-cloner` (`explainer-engine-v6/voice-clone-modal/modal_voice_clone.py`, `Nvidia T4`, `ChatterboxMultilingualTTS`, `language_id="hi"`, `seed=42`, `exaggeration=0.45`, `cfg_weight=0.55`, `temperature=0.65`).
   - Live Endpoint & GitHub Secrets: `MODAL_VOICE_URL` (`https://srjsings--sanskaroot-voice-cloner-voicecloner-generate.us-east.modal.run`) + `MODAL_VOICE_API_KEY` synced to repository secrets.
-- **Verified Benchmark Audio (`cloned_test_mastered.mp3`):**
-  - `7.32s` raw (`24 kHz`, `-17.4 LUFS`, `LRA 5.5 LU`, synthesized in `~5s` on T4) → Broadcast-mastered to `7.37s` (`173 KB`, `192 kbps MP3`, `-14.0 LUFS`, `highpass=75`, `300 Hz -2dB`, `3200 Hz +2dB`).
-- **Mandatory Usage Rule:** Split scripts into `1–2 sentence` chunks (`<= 220 chars`), synthesize via `explainer-engine-v6/voice-clone-modal/clone_client.py`, concatenate with `120–180 ms` pauses, master to `-14.0 LUFS`, and extract word timestamps via `faster-whisper`.
+- **Crisp Studio Mastering (`clone_client.py`):**
+  - `atempo=1.08`, `highpass=f=85`, `equalizer=f=350:g=-4.5`, `equalizer=f=3500:g=3.5`, `treble=g=5.5:f=6800`, `acompressor=threshold=-12dB:ratio=1.8`, `loudnorm=-14.0 LUFS` (`+4.1 dB` air sparkle at `6–12 kHz`, matching Professor Of How reference clarity).
+- **Mandatory Usage Rule:** Split scripts into `1–2 sentence` chunks (`<= 220 chars`), synthesize via `explainer-engine-v6/voice-clone-modal/clone_client.py`, concatenate cleanly with zero per-sentence beeps, master with Crisp Studio EQ, extract word timestamps via `faster-whisper`, and end with **"Suraj Singh"** CTA.
 
 
 ## Master Explainer Engine Benchmark v7.3 — Ice-Blue Frost-Glass & Tactile Apple-UI Minimal Reel (`DhfwQrlzeDC`) — 2026-12-28

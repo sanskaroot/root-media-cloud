@@ -314,7 +314,7 @@
     return (
       '<div style="text-align:center;color:#fff;width:860px;">' +
       '<div style="font-size:48px;font-weight:800;color:#FDE047;margin-bottom:24px;">अपनी राय कमेंट में बताइए 💬</div>' +
-      '<div style="display:inline-block;padding:28px 54px;border-radius:999px;background:linear-gradient(135deg,#F59E0B,#D97706);color:#0F172A;font-size:36px;font-weight:800;box-shadow:0 20px 50px rgba(245,158,11,0.45);transform:scale(' + (1 + Math.sin(p * Math.PI * 2) * 0.05).toFixed(3) + ');">🔔 SUBSCRIBE • Root Media Cloud</div></div>'
+      '<div style="display:inline-block;padding:28px 50px;border-radius:999px;background:linear-gradient(135deg,#F59E0B,#D97706);color:#0F172A;font-size:34px;font-weight:800;box-shadow:0 20px 50px rgba(245,158,11,0.45);transform:scale(' + (1 + Math.sin(p * Math.PI * 2) * 0.05).toFixed(3) + ');">🔔 SUBSCRIBE • Suraj Singh</div></div>'
     );
   }
 

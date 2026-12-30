@@ -325,8 +325,8 @@
     return (
       '<div style="text-align:center;width:860px;">' +
       '<div style="font-size:28px;font-weight:800;color:#2563EB;margin-bottom:16px;">AVAILABLE IN INDIA ON iOS</div>' +
-      '<div style="font-size:62px;font-weight:800;color:#0F172A;">Root Media Cloud</div>' +
-      '<div style="margin-top:30px;display:inline-block;padding:28px 54px;border-radius:999px;background:#2563EB;color:#fff;font-size:36px;font-weight:800;box-shadow:0 24px 50px rgba(37,99,235,.35);transform:scale(' + (1 + Math.sin(p * Math.PI * 2) * 0.05).toFixed(3) + ');">🔔 SUBSCRIBE NOW</div></div>'
+      '<div style="font-size:66px;font-weight:800;color:#0F172A;">Suraj Singh</div>' +
+      '<div style="margin-top:30px;display:inline-block;padding:28px 54px;border-radius:999px;background:#2563EB;color:#fff;font-size:34px;font-weight:800;box-shadow:0 24px 50px rgba(37,99,235,.35);transform:scale(' + (1 + Math.sin(p * Math.PI * 2) * 0.05).toFixed(3) + ');">🔔 SUBSCRIBE TO SURAJ SINGH</div></div>'
     );
   }
 

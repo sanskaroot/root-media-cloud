@@ -149,8 +149,8 @@ SEGMENTS = [
         "id": "s18_cta",
         "mood": "frost",
         "scene": "end_card_subscribe",
-        "highlights": ["Root", "सब्सक्राइब", "iOS"],
-        "text": "भारत में Muse अभी iOS पर उपलब्ध है। ऐसी ही टेक कहानियों के लिए Root Media Cloud को सब्सक्राइब कीजिए!",
+        "highlights": ["Suraj", "सब्सक्राइब", "iOS"],
+        "text": "भारत में Muse अभी iOS पर उपलब्ध है। ऐसी ही टेक कहानियों के लिए Suraj Singh को सब्सक्राइब कीजिए!",
     },
 ]
 
@@ -222,7 +222,7 @@ def synthesize_segments(seg_dir: Path, use_modal: bool = True) -> list[dict]:
                 "-af",
                 "silenceremove=start_periods=1:start_duration=0.04:start_threshold=-46dB,"
                 "areverse,silenceremove=start_periods=1:start_duration=0.05:start_threshold=-46dB,areverse,"
-                "atempo=1.05",
+                "afftdn=nf=-28,afade=t=in:d=0.008,atempo=1.08",
                 "-ar", "24000", "-ac", "1", str(clean_wav),
             ],
             check=True,
@@ -324,30 +324,41 @@ def extract_word_timings(mastered_voice: Path, timeline_segs: list[dict]) -> lis
 
 
 def synthesize_bgm_and_sfx(total_dur: float, timeline_segs: list[dict], audio_dir: Path) -> tuple[Path, Path]:
+    import random
     sr = 48000
     n_samples = int((total_dur + 0.5) * sr)
     bgm_wav = audio_dir / "bgm_pad.wav"
-    freqs = [146.83, 220.00, 293.66, 369.99]  # D major/ambient electronic
+    freqs = [146.83, 220.00]
     buf = bytearray(n_samples * 2)
     for i in range(n_samples):
         t = i / sr
-        pulse = 0.68 + 0.32 * math.sin(2.0 * math.pi * 2.0 * t)
-        val = sum(math.sin(2.0 * math.pi * f * t + idx * 0.5) * (0.28 / (idx + 1)) for idx, f in enumerate(freqs))
+        pulse = 0.70 + 0.30 * math.sin(2.0 * math.pi * 1.4 * t)
+        val = sum(math.sin(2.0 * math.pi * f * t + idx * 0.5) * (0.30 / (idx + 1)) for idx, f in enumerate(freqs))
         env = min(1.0, t / 1.0) * min(1.0, max(0.0, (total_dur - t) / 1.0))
-        sample = max(-1.0, min(1.0, val * pulse * env * 0.22))
+        sample = max(-1.0, min(1.0, val * pulse * env * 0.18))
         struct.pack_into("<h", buf, i * 2, int(sample * 32767))
     with wave.open(str(bgm_wav), "wb") as wf:
         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr); wf.writeframes(buf)
 
     sfx_wav = audio_dir / "sfx_track.wav"
     sfx_buf = [0.0] * n_samples
+    rng = random.Random(42)
+    prev_mood = None
     for seg in timeline_segs:
-        idx0 = int(seg["start"] * sr)
-        for k in range(int(0.05 * sr)):
+        if seg["mood"] == prev_mood:
+            continue
+        prev_mood = seg["mood"]
+        if seg["start"] < 0.5:
+            continue
+        idx0 = int(max(0, (seg["start"] - 0.12)) * sr)
+        dur_s = int(0.18 * sr)
+        lp = 0.0
+        for k in range(dur_s):
             pos = idx0 + k
             if 0 <= pos < n_samples:
-                tk = k / sr
-                sfx_buf[pos] += math.sin(2.0 * math.pi * (820.0 - 480.0 * (tk / 0.05)) * tk) * math.exp(-tk * 80.0) * 0.30
+                tk = k / dur_s
+                lp = lp * 0.88 + rng.uniform(-1.0, 1.0) * 0.12
+                sfx_buf[pos] += lp * math.sin(math.pi * tk) * 0.14
     sfx_bytes = bytearray(n_samples * 2)
     for i, s in enumerate(sfx_buf):
         struct.pack_into("<h", sfx_bytes, i * 2, int(max(-1.0, min(1.0, s)) * 32767))
@@ -363,9 +374,9 @@ def mix_final_audio(voice_wav: Path, bgm_wav: Path, sfx_wav: Path, out_m4a: Path
             "-i", str(voice_wav), "-i", str(bgm_wav), "-i", str(sfx_wav),
             "-filter_complex",
             "[0:a]aresample=48000,asplit=2[v_main][v_sc];"
-            "[1:a]aresample=48000,volume=0.34[bgm];"
-            "[bgm][v_sc]sidechaincompress=threshold=0.02:ratio=6:attack=15:release=250[bgm_duck];"
-            "[2:a]aresample=48000,volume=0.45[sfx];"
+            "[1:a]aresample=48000,lowpass=f=500,volume=0.22[bgm];"
+            "[bgm][v_sc]sidechaincompress=threshold=0.015:ratio=8:attack=10:release=180[bgm_duck];"
+            "[2:a]aresample=48000,lowpass=f=1200,volume=0.28[sfx];"
             "[v_main][bgm_duck][sfx]amix=inputs=3:duration=longest:normalize=0,"
             "loudnorm=I=-14.0:LRA=7.0:TP=-1.5[out]",
             "-map", "[out]", "-c:a", "aac", "-b:a", "192k", str(out_m4a),
