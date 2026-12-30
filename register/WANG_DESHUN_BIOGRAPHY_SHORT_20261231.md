@@ -209,3 +209,12 @@ Create an original Hindi motivational biography Short based on the user-provided
 - SECURITY & EXECUTION-BOUNDARY: No secret values read/changed; no new credentials; no Modal deployment; no Edge fallback; no Release mutation, public upload or automatic workflow dispatch.
 - BLOCKER: A new GitHub Actions run is required to prove that /voices/default.wav exists in the deployed Modal Volume and that endpoint synthesis now succeeds. The connected GitHub tools do not expose workflow dispatch. Render and final QC remain unverified.
 - STATUS: PARTIAL — source-level root cause corrected and read-back/static checks passed; live Modal retest pending.
+
+
+### Whisper CI dependency compatibility — REGISTER FIRST — 2026-12-31
+- **OBSERVED FAILURE:** GitHub Actions run 52859920446, attempt 2, job 163642600786 completed Pexels/raw-footage retrieval and 21-cut preparation; Voice Clone v3 synthesis succeeded (36.32s raw; 30.90s mastered), then word-level Whisper decoding failed at `av.open(..., metadata_errors="ignore")` with `TypeError: open() got an unexpected keyword argument 'metadata_errors'`. HyperFrames render and QC did not start.
+- **ROOT CAUSE:** CI installs unpinned `faster-whisper`; PyPI faster-whisper 1.2.1 still passes `metadata_errors`, while PyAV 19 removed that argument. Upstream compatibility fix is merged but not yet in the PyPI release. Verified workaround: pin PyAV below 19; upstream/community reports confirm PyAV 18.1.x works with faster-whisper 1.2.1.
+- **REGISTERED FIX:** Pin `faster-whisper==1.2.1` and `av==18.1.1` in the preview workflow install command. Keep the existing Whisper model, Hindi word timestamps, VAD, voice identity, voice settings, assets and render/QC pipeline unchanged.
+- **VERIFICATION GATE:** Confirm workflow source read-back and dependency resolver/import smoke test; then run the existing preview workflow and verify real word timestamps, HyperFrames render, FFprobe profile, full decode, motion QC and Release publication from Actions logs.
+- **SECURITY & EXECUTION-BOUNDARY:** No secrets read/changed, no new credentials, no Modal deployment, no paid services, no asset deletion, no public YouTube upload. No blind retry before this registered dependency correction.
+- **STATUS AT REGISTRATION:** Root cause confirmed; implementation and workflow retest pending.
