@@ -97,6 +97,13 @@ class VoiceCloner:
     def load_model(self):
         self.model = ChatterboxMultilingualTTS.from_pretrained(device="cuda")
         cache_vol.commit()
+        voices_vol.reload()
+        lora_dir = pathlib.Path(VOICES_DIR) / "lora" / "suraj_v1"
+        if lora_dir.exists() and (lora_dir / "adapter_config.json").exists():
+            from peft import PeftModel
+            self.model.t3.tfmr = PeftModel.from_pretrained(self.model.t3.tfmr, str(lora_dir))
+            self.model.t3.tfmr.eval()
+            print(f"[VOICE-CLONER] Loaded LoRA adapter: {lora_dir}")
 
     def _resolve_voice(self, voice_name: str, voice_bytes: bytes | None = None) -> str:
         safe = re.sub(r"[^a-zA-Z0-9_-]", "", voice_name or "default") or "default"
@@ -158,6 +165,10 @@ class VoiceCloner:
             wav_cpu = wav.detach().cpu()
             if wav_cpu.dim() == 1:
                 wav_cpu = wav_cpu.unsqueeze(0)
+            fade_n = min(int(sr * 0.018), wav_cpu.shape[-1])
+            if fade_n > 0:
+                ramp = torch.linspace(1.0, 0.0, fade_n, dtype=wav_cpu.dtype)
+                wav_cpu[..., -fade_n:] *= ramp
             pieces.append(wav_cpu)
             if idx < len(chunks) - 1:
                 pieces.append(pause)
@@ -206,7 +217,7 @@ def download_benchmark():
     return Response(
         content=mp3_path.read_bytes(),
         media_type="audio/mpeg",
-        headers={"Content-Disposition": 'attachment; filename="cloned_v2_mastered.mp3"'},
+        headers={"Content-Disposition": 'attachment; filename="suraj_lora_v3_mastered.mp3"'},
     )
 
 
