@@ -43,7 +43,8 @@
         "वांग देशुन",
         "उम्र",
         "सीमा"
-      ]
+      ],
+      "asset": "assets/raw/cuts/raw_02.mp4"
     },
     {
       "id": "s03_birth",
@@ -86,7 +87,7 @@
         "अंग्रेज़ी",
         "सीखना"
       ],
-      "asset": "assets/stock/study.mp4"
+      "asset": "assets/raw/cuts/raw_05.mp4"
     },
     {
       "id": "s06_fitness_50",
@@ -101,7 +102,7 @@
         "जिम",
         "फिटनेस"
       ],
-      "asset": "assets/stock/gym.mp4"
+      "asset": "assets/raw/cuts/raw_06.mp4"
     },
     {
       "id": "s07_horse_65",
@@ -115,7 +116,7 @@
         "65",
         "घुड़सवारी"
       ],
-      "asset": "assets/stock/horse.mp4"
+      "asset": "assets/raw/cuts/raw_07.mp4"
     },
     {
       "id": "s08_motorcycle_78",
@@ -129,7 +130,7 @@
         "78",
         "मोटरसाइकिल"
       ],
-      "asset": "assets/stock/motorcycle.mp4"
+      "asset": "assets/raw/cuts/raw_08.mp4"
     },
     {
       "id": "s09_runway_79",
@@ -144,7 +145,7 @@
         "फैशन",
         "रनवे"
       ],
-      "asset": "assets/stock/runway.mp4"
+      "asset": "assets/raw/cuts/raw_09.mp4"
     },
     {
       "id": "s10_world_watch",
@@ -157,7 +158,8 @@
       "highlights": [
         "दुनिया",
         "ध्यान"
-      ]
+      ],
+      "asset": "assets/raw/cuts/raw_10.mp4"
     },
     {
       "id": "s11_flying_dream",
@@ -170,7 +172,8 @@
       "highlights": [
         "सपना",
         "आसमान"
-      ]
+      ],
+      "asset": "assets/raw/cuts/raw_11.mp4"
     },
     {
       "id": "s12_pilot_training",
@@ -184,7 +187,8 @@
         "85",
         "फ्लाइंग",
         "ट्रेनिंग"
-      ]
+      ],
+      "asset": "assets/raw/cuts/raw_12.mp4"
     },
     {
       "id": "s13_license",
@@ -198,7 +202,8 @@
         "2021",
         "85",
         "पायलट लाइसेंस"
-      ]
+      ],
+      "asset": "assets/raw/cuts/raw_13.mp4"
     },
     {
       "id": "s14_real_plane",
@@ -212,7 +217,7 @@
         "विमान",
         "सपना"
       ],
-      "asset": "assets/stock/plane_takeoff.mp4"
+      "asset": "assets/raw/cuts/raw_14.mp4"
     },
     {
       "id": "s15_people_give_up",
@@ -282,7 +287,7 @@
         "85",
         "आसमान"
       ],
-      "asset": "assets/stock/plane_takeoff.mp4"
+      "asset": "assets/raw/cuts/raw_19.mp4"
     },
     {
       "id": "s20_message",
