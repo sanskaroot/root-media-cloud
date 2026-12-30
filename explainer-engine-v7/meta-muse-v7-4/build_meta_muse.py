@@ -221,8 +221,8 @@ def synthesize_segments(seg_dir: Path, use_modal: bool = True) -> list[dict]:
                 "ffmpeg", "-y", "-v", "error", "-i", str(raw_wav),
                 "-af",
                 "silenceremove=start_periods=1:start_duration=0.04:start_threshold=-46dB,"
-                "areverse,silenceremove=start_periods=1:start_duration=0.05:start_threshold=-46dB,areverse,"
-                "afftdn=nf=-28,afade=t=in:d=0.008,atempo=1.08",
+                "areverse,silenceremove=start_periods=1:start_duration=0.06:start_threshold=-44dB,afade=t=in:d=0.018,areverse,"
+                "afade=t=in:d=0.012,atempo=1.08",
                 "-ar", "24000", "-ac", "1", str(clean_wav),
             ],
             check=True,
@@ -237,14 +237,14 @@ def build_master_voice(seg_results: list[dict], audio_dir: Path) -> tuple[Path, 
     pause_wav = audio_dir / "pause_150ms.wav"
     intro_wav = audio_dir / "intro_220ms.wav"
     outro_wav = audio_dir / "outro_550ms.wav"
-    for p, t_sec in [(pause_wav, "0.15"), (intro_wav, "0.22"), (outro_wav, "0.55")]:
+    for p, t_sec in [(pause_wav, "0.09"), (intro_wav, "0.20"), (outro_wav, "0.50")]:
         subprocess.run(
             ["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", t_sec, str(p)],
             check=True,
         )
 
     lines = [f"file '{intro_wav}'"]
-    cursor = 0.22
+    cursor = 0.20
     timeline_segs = []
     for i, seg in enumerate(seg_results):
         start = cursor
@@ -263,7 +263,7 @@ def build_master_voice(seg_results: list[dict], audio_dir: Path) -> tuple[Path, 
         cursor = end
         if i < len(seg_results) - 1:
             lines.append(f"file '{pause_wav}'")
-            cursor += 0.15
+            cursor += 0.09
     lines.append(f"file '{outro_wav}'")
 
     concat_list = audio_dir / "concat.txt"
@@ -341,29 +341,8 @@ def synthesize_bgm_and_sfx(total_dur: float, timeline_segs: list[dict], audio_di
         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr); wf.writeframes(buf)
 
     sfx_wav = audio_dir / "sfx_track.wav"
-    sfx_buf = [0.0] * n_samples
-    rng = random.Random(42)
-    prev_mood = None
-    for seg in timeline_segs:
-        if seg["mood"] == prev_mood:
-            continue
-        prev_mood = seg["mood"]
-        if seg["start"] < 0.5:
-            continue
-        idx0 = int(max(0, (seg["start"] - 0.12)) * sr)
-        dur_s = int(0.18 * sr)
-        lp = 0.0
-        for k in range(dur_s):
-            pos = idx0 + k
-            if 0 <= pos < n_samples:
-                tk = k / dur_s
-                lp = lp * 0.88 + rng.uniform(-1.0, 1.0) * 0.12
-                sfx_buf[pos] += lp * math.sin(math.pi * tk) * 0.14
-    sfx_bytes = bytearray(n_samples * 2)
-    for i, s in enumerate(sfx_buf):
-        struct.pack_into("<h", sfx_bytes, i * 2, int(max(-1.0, min(1.0, s)) * 32767))
     with wave.open(str(sfx_wav), "wb") as wf:
-        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr); wf.writeframes(sfx_bytes)
+        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr); wf.writeframes(bytes(n_samples * 2))
     return bgm_wav, sfx_wav
 
 
@@ -371,13 +350,12 @@ def mix_final_audio(voice_wav: Path, bgm_wav: Path, sfx_wav: Path, out_m4a: Path
     subprocess.run(
         [
             "ffmpeg", "-y", "-v", "error",
-            "-i", str(voice_wav), "-i", str(bgm_wav), "-i", str(sfx_wav),
+            "-i", str(voice_wav), "-i", str(bgm_wav),
             "-filter_complex",
             "[0:a]aresample=48000,asplit=2[v_main][v_sc];"
-            "[1:a]aresample=48000,lowpass=f=500,volume=0.22[bgm];"
-            "[bgm][v_sc]sidechaincompress=threshold=0.015:ratio=8:attack=10:release=180[bgm_duck];"
-            "[2:a]aresample=48000,lowpass=f=1200,volume=0.28[sfx];"
-            "[v_main][bgm_duck][sfx]amix=inputs=3:duration=longest:normalize=0,"
+            "[1:a]aresample=48000,lowpass=f=320,volume=0.08[bgm];"
+            "[bgm][v_sc]sidechaincompress=threshold=0.012:ratio=10:attack=8:release=160[bgm_duck];"
+            "[v_main][bgm_duck]amix=inputs=2:duration=longest:normalize=0,"
             "loudnorm=I=-14.0:LRA=7.0:TP=-1.5[out]",
             "-map", "[out]", "-c:a", "aac", "-b:a", "192k", str(out_m4a),
         ],

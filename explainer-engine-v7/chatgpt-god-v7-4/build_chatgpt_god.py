@@ -274,8 +274,8 @@ def synthesize_segments(seg_dir: Path, use_modal: bool = True) -> list[dict]:
                 "ffmpeg", "-y", "-v", "error", "-i", str(raw_wav),
                 "-af",
                 "silenceremove=start_periods=1:start_duration=0.04:start_threshold=-46dB,"
-                "areverse,silenceremove=start_periods=1:start_duration=0.05:start_threshold=-46dB,areverse,"
-                "afftdn=nf=-28,afade=t=in:d=0.008,atempo=1.08",
+                "areverse,silenceremove=start_periods=1:start_duration=0.06:start_threshold=-44dB,afade=t=in:d=0.018,areverse,"
+                "afade=t=in:d=0.012,atempo=1.08",
                 "-ar", "24000", "-ac", "1", str(clean_wav),
             ],
             check=True,
@@ -290,14 +290,14 @@ def build_master_voice(seg_results: list[dict], audio_dir: Path) -> tuple[Path, 
     pause_wav = audio_dir / "pause_160ms.wav"
     intro_wav = audio_dir / "intro_240ms.wav"
     outro_wav = audio_dir / "outro_600ms.wav"
-    for p, t_sec in [(pause_wav, "0.16"), (intro_wav, "0.24"), (outro_wav, "0.60")]:
+    for p, t_sec in [(pause_wav, "0.09"), (intro_wav, "0.20"), (outro_wav, "0.50")]:
         subprocess.run(
             ["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", t_sec, str(p)],
             check=True,
         )
 
     lines = [f"file '{intro_wav}'"]
-    cursor = 0.24
+    cursor = 0.20
     timeline_segs = []
     for i, seg in enumerate(seg_results):
         start = cursor
@@ -317,7 +317,7 @@ def build_master_voice(seg_results: list[dict], audio_dir: Path) -> tuple[Path, 
         cursor = end
         if i < len(seg_results) - 1:
             lines.append(f"file '{pause_wav}'")
-            cursor += 0.16
+            cursor += 0.09
     lines.append(f"file '{outro_wav}'")
 
     concat_list = audio_dir / "concat.txt"
@@ -381,39 +381,23 @@ def synthesize_bgm_and_sfx(total_dur: float, timeline_segs: list[dict], audio_di
     sr = 48000
     n_samples = int((total_dur + 0.5) * sr)
     bgm_wav = audio_dir / "bgm_celestial.wav"
-    # Warm spiritual-cinematic fifths + octave pad (A2-E3-A3-C#4)
-    freqs = [110.00, 164.81, 220.00, 277.18]
+    # Ultra-subtle warm sub-bass pad (zero upper harmonics = zero metallic echo)
+    freqs = [98.00, 146.83]
     buf = bytearray(n_samples * 2)
     for i in range(n_samples):
         t = i / sr
-        swell = 0.62 + 0.38 * math.sin(2.0 * math.pi * 0.45 * t)
-        val = sum(math.sin(2.0 * math.pi * f * t + idx * 0.6) * (0.28 / (idx + 1)) for idx, f in enumerate(freqs))
+        swell = 0.72 + 0.28 * math.sin(2.0 * math.pi * 0.30 * t)
+        val = sum(math.sin(2.0 * math.pi * f * t + idx * 0.5) * (0.35 / (idx + 1)) for idx, f in enumerate(freqs))
         env = min(1.0, t / 1.5) * min(1.0, max(0.0, (total_dur - t) / 1.5))
-        sample = max(-1.0, min(1.0, val * swell * env * 0.24))
+        sample = max(-1.0, min(1.0, val * swell * env * 0.14))
         struct.pack_into("<h", buf, i * 2, int(sample * 32767))
     with wave.open(str(bgm_wav), "wb") as wf:
         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr); wf.writeframes(buf)
 
+    # Silent SFX track (zero unwanted beeps or chirps between sentences)
     sfx_wav = audio_dir / "sfx_track.wav"
-    sfx_buf = [0.0] * n_samples
-    for seg in timeline_segs:
-        idx0 = int(seg["start"] * sr)
-        is_spiritual = seg["theme"] in ("spiritual", "consciousness")
-        for k in range(int(0.12 * sr)):
-            pos = idx0 + k
-            if 0 <= pos < n_samples:
-                tk = k / sr
-                if is_spiritual:
-                    # Gentle golden harmonic chime
-                    sfx_buf[pos] += math.sin(2.0 * math.pi * 660.0 * tk) * math.exp(-tk * 26.0) * 0.22
-                else:
-                    # Crisp tech pulse
-                    sfx_buf[pos] += math.sin(2.0 * math.pi * (780.0 - 420.0 * tk / 0.12) * tk) * math.exp(-tk * 45.0) * 0.24
-    sfx_bytes = bytearray(n_samples * 2)
-    for i, s in enumerate(sfx_buf):
-        struct.pack_into("<h", sfx_bytes, i * 2, int(max(-1.0, min(1.0, s)) * 32767))
     with wave.open(str(sfx_wav), "wb") as wf:
-        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr); wf.writeframes(sfx_bytes)
+        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr); wf.writeframes(bytes(n_samples * 2))
     return bgm_wav, sfx_wav
 
 
@@ -421,13 +405,12 @@ def mix_final_audio(voice_wav: Path, bgm_wav: Path, sfx_wav: Path, out_m4a: Path
     subprocess.run(
         [
             "ffmpeg", "-y", "-v", "error",
-            "-i", str(voice_wav), "-i", str(bgm_wav), "-i", str(sfx_wav),
+            "-i", str(voice_wav), "-i", str(bgm_wav),
             "-filter_complex",
             "[0:a]aresample=48000,asplit=2[v_main][v_sc];"
-            "[1:a]aresample=48000,volume=0.36[bgm];"
-            "[bgm][v_sc]sidechaincompress=threshold=0.02:ratio=6:attack=15:release=280[bgm_duck];"
-            "[2:a]aresample=48000,volume=0.45[sfx];"
-            "[v_main][bgm_duck][sfx]amix=inputs=3:duration=longest:normalize=0,"
+            "[1:a]aresample=48000,lowpass=f=320,volume=0.08[bgm];"
+            "[bgm][v_sc]sidechaincompress=threshold=0.012:ratio=10:attack=8:release=160[bgm_duck];"
+            "[v_main][bgm_duck]amix=inputs=2:duration=longest:normalize=0,"
             "loudnorm=I=-14.0:LRA=7.0:TP=-1.5[out]",
             "-map", "[out]", "-c:a", "aac", "-b:a", "192k", str(out_m4a),
         ],

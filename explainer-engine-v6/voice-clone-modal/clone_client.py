@@ -52,16 +52,18 @@ def call_modal_clone(
 
 
 def master_broadcast_voice(raw_wav: Path, out_path: Path, speed: float = 1.08):
-    """Apply crisp forward studio EQ (cut 350Hz muffle, boost 3.5k/6.8k air, natural LRA punch) & -14 LUFS."""
+    """Apply dry, zero-echo forward studio EQ (de-reverb gate, cut 350Hz muffle, boost 3.5k/6.8k) & -14 LUFS."""
     tempo_filter = f"atempo={speed:.2f}," if abs(speed - 1.0) > 0.01 else ""
     af = (
         f"{tempo_filter}"
         "silenceremove=start_periods=1:start_duration=0.04:start_threshold=-46dB,"
-        "highpass=f=85,"
+        "highpass=f=90,"
+        "afftdn=nf=-26,"
+        "agate=threshold=-36dB:ratio=3.0:attack=5:release=85,"
         "equalizer=f=350:t=q:w=1.1:g=-4.5,"
-        "equalizer=f=3500:t=q:w=1.5:g=3.5,"
-        "treble=g=5.5:f=6800:width_type=q:width=0.7,"
-        "acompressor=threshold=-12dB:ratio=1.8:attack=10:release=120,"
+        "equalizer=f=3500:t=q:w=1.5:g=3.2,"
+        "treble=g=4.5:f=6800:width_type=q:width=0.7,"
+        "acompressor=threshold=-12dB:ratio=1.8:attack=10:release=110,"
         "loudnorm=I=-14.0:LRA=7.0:TP=-1.5"
     )
     out_path.parent.mkdir(parents=True, exist_ok=True)

@@ -42,10 +42,12 @@
 
 1. **Default Voice for Every Production:**
    - Every new Hindi/Hinglish explainer, reel (`v7.0`–`v7.4`), or documentary MUST call `MODAL_VOICE_URL` (`voice="default"`, `language_id="hi"`, `exaggeration=0.45`, `cfg_weight=0.55`, `temperature=0.65`, `seed=42`) via `explainer-engine-v6/voice-clone-modal/clone_client.py` unless the user explicitly asks for another voice.
-2. **Professor-Of-How-Matched Crisp Studio EQ & Chunking (`clone_client.py`):**
+2. **Professor-Of-How-Matched Dry Crisp Studio EQ & Zero-Beep Flow (`clone_client.py`):**
    - Split multi-sentence scripts into natural **1–2 sentence chunks (`<= 220 chars`)** before calling `call_modal_clone()`.
-   - Concatenate chunks with `120–160 ms` natural pauses (zero per-sentence beeps), then run `master_broadcast_voice(..., speed=1.08)`:
-     - `highpass=f=85` → `equalizer=f=350:w=1.1:g=-4.5` (cuts muffle) → `equalizer=f=3500:w=1.5:g=3.5` (presence) → `treble=g=5.5:f=6800:width_type=q:width=0.7` (studio air sparkle) → `acompressor=threshold=-12dB:ratio=1.8` → `loudnorm=I=-14.0:LRA=7.0:TP=-1.5`.
+   - Trim every chunk's trailing EOS glitch (`silenceremove`) + apply **`12ms` fade-in & `18ms` fade-out** (`areverse,afade=t=in:d=0.018,areverse`) and join with **`90ms` natural pauses** (zero per-sentence SFX beeps!).
+   - Master via `master_broadcast_voice(..., speed=1.08)`:
+     - `highpass=f=90` → `afftdn=nf=-26` → `agate=threshold=-36dB:ratio=3.0:attack=5:release=85` (zero room echo) → `equalizer=f=350:w=1.1:g=-4.5` → `equalizer=f=3500:w=1.5:g=3.2` → `treble=g=4.5:f=6800` → `acompressor=threshold=-12dB:ratio=1.8` → `loudnorm=I=-14.0:LRA=7.0:TP=-1.5`.
+   - Keep BGM ultra-subtle (`lowpass=f=320,volume=0.08`, deep `sidechaincompress`) so voice remains 100% dry and echo-free.
 3. **Word-Level Caption Sync & Channel Branding:**
    - Always pass the final mastered voice file through `faster-whisper` to extract exact word-level timestamps for animated captions.
    - **Channel CTA Lock:** Always brand end cards and spoken CTAs as **"Suraj Singh" / "सूरज सिंह"** (`"Suraj Singh को सब्सक्राइब कीजिए"` / `"🔔 SUBSCRIBE • Suraj Singh"`), never "Root Media Cloud".
