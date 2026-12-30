@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-31  
 **Repository:** `sanskaroot/root-media-cloud`  
-**Status:** PARTIAL — storyboard, narration builder, motion engine and manual preview workflow committed; render pending
+**Status:** PARTIAL — storyboard, motion engine and manual preview workflow committed; narration now wired to the existing Suraj `suraj_v1` Modal LoRA endpoint; render pending
 
 ## User brief
 Create an original Hindi motivational biography Short based on the user-provided transcript about Wang Deshun. The source reference is YouTube Short `j1LEty8n1ng`. Recreate the story and emotional arc, not the source video's exact edit, footage, graphics, or narration.
@@ -20,8 +20,9 @@ Create an original Hindi motivational biography Short based on the user-provided
 
 ## Mandatory standards
 - Read `REGISTER.md`, `register/MASTER_VOICE_CLONE_BENCHMARK_V1.md`, and `register/MASTER_EXPLAINER_ENGINE_V7_4_SENTENCE_TO_SCENE_BENCHMARK.md` before implementation.
-- Apply voice benchmark v3.0 only if the self-hosted LoRA endpoint and required secrets are already available at zero additional cost. Never invoke paid Modal Model APIs or incur new billing.
-- If the existing clone endpoint is unavailable, use a free fallback already supported by the repository; do not claim cloned voice was used unless verified.
+- Use the existing self-hosted Chatterbox Multilingual TTS endpoint with the `suraj_v1` LoRA, through `explainer-engine-v6/voice-clone-modal/clone_client.py`; do not use Edge TTS or another voice fallback for this production.
+- GitHub Actions must read only `MODAL_VOICE_URL` and `MODAL_VOICE_API_KEY` from repository secrets; never print or expose secret values. If either is missing, fail closed before rendering.
+- Use locked voice settings: `voice_name=default`, `language_id=hi`, `exaggeration=0.45`, `cfg_weight=0.55`, `temperature=0.65`, `seed=42`, followed by `master_broadcast_voice(..., speed=1.08)`.
 - Follow v7.4 sentence-to-scene zero-repeat, motion cadence, caption and QC requirements, adapted to portrait format.
 - Prefer GitHub Actions rendering and existing repository tooling; do not render heavily on the user's low-resource laptop.
 - Use GitHub Releases for final media delivery; do not upload bulky render outputs as Actions artifacts.
@@ -32,7 +33,7 @@ Create an original Hindi motivational biography Short based on the user-provided
 2. Search for authentic subject photos/video with explicit free reuse terms; download only verified assets and preserve source/license metadata.
 3. Verify biographical claims from reliable public sources before locking the script.
 4. Prepare `script.md`, `storyboard.md`, `design.md`, `credits.md`, and `film.json` with sentence/word-level motion mapping.
-5. Implement only the minimum reusable workflow/assets needed for this production; use free Edge TTS fallback unless a zero-cost cloned voice endpoint is already proven.
+5. Reuse the existing Modal LoRA client and the established self-hosted `suraj_v1` endpoint; do not add a second TTS stack or a fallback voice.
 6. Render a 20–30 second preview first, inspect it and request user approval before full render.
 7. Run syntax, voice, audio, full-decode, caption and motion QC; report actual evidence only.
 8. Commit and publish a final Release asset only after the production passes QC.
@@ -45,3 +46,10 @@ Create an original Hindi motivational biography Short based on the user-provided
 
 ## Initial status
 **PARTIAL.** Sentence/word-sync production pipeline is implemented and committed. The preview workflow is active and manual-only; no render has been dispatched. Authentic Wang Deshun media remains blocked on reuse permission; the preview uses clearly labelled Pexels illustrative footage.
+
+
+## Voice pipeline correction — 2026-12-31
+- User explicitly confirmed use of the existing Suraj `suraj_v1` LoRA voice via the self-hosted Modal endpoint; Edge TTS is removed from this production workflow.
+- `build_wang_deshun.py` now calls the existing `clone_client.call_modal_clone` per narration scene and applies the locked broadcast mastering helper to the stitched voice track.
+- Preview workflow references only GitHub Actions secrets `MODAL_VOICE_URL` and `MODAL_VOICE_API_KEY`; missing secrets cause a fail-closed error. No secret values were read or changed.
+- No endpoint call or render has been run in this update. Endpoint reachability, secret presence, generated audio quality, word alignment, and final video QC remain unverified.
