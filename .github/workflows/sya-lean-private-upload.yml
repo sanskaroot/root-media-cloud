@@ -6,26 +6,54 @@ on:
       release_tag:
         description: Exact GitHub Release tag containing the finished MP4
         required: true
+        default: meta-muse-v7-4
         type: string
       asset_name:
         description: Exact MP4 asset filename
         required: true
+        default: meta-muse-v7-4.mp4
         type: string
       request_id:
         description: Unique idempotency key (8–64 letters/digits/hyphens)
         required: true
+        default: META-MUSE-V7-4-20261231
         type: string
       title:
         description: YouTube title (max 100 characters)
         required: true
+        default: "Meta Muse AI: अब AI आपके लिए खुद काम करेगा! 😱"
         type: string
       description:
         description: YouTube description
         required: false
+        default: |
+          क्या AI अब सिर्फ सवालों के जवाब नहीं, बल्कि आपके लिए पूरे काम भी करेगा?
+
+          Meta Muse AI डिजिटल दुनिया में AI Agents के भविष्य की एक नई तस्वीर दिखाता है।
+
+          इस वीडियो में जानिए:
+          • Meta Muse AI क्या है?
+          • AI आपके ईमेल और कैलेंडर कैसे मैनेज कर सकता है?
+          • Secure Virtual Machine क्या है?
+          • AI खुद वेबसाइट पर काम कैसे करता है?
+          • आपकी Privacy और Data कितने सुरक्षित हैं?
+          • क्या भविष्य में AI इंसानों के लिए काम करेगा?
+
+          तकनीक की दुनिया को आसान हिंदी में समझने के लिए चैनल को Subscribe करें।
+
+          अपनी राय कमेंट में बताएं: क्या आप अपने निजी काम AI को सौंपेंगे?
+
+          #MetaMuse #ArtificialIntelligence #AI #MetaAI #HindiTech #AITechnology #FutureOfAI
         type: string
       tags:
-        description: Comma-separated tags
+        description: Comma-separated YouTube tags
         required: false
+        default: "Meta Muse, Meta Muse AI, Meta AI, Muse Spark, AI Agent, Artificial Intelligence, AI in Hindi, Technology Hindi, Future of AI, AI Assistant, AI Automation, Hindi Tech, Digital Assistant, AI News"
+        type: string
+      publish_at:
+        description: Scheduled public release time (ISO-8601 with timezone)
+        required: true
+        default: "2026-12-30T23:30:00Z"
         type: string
       made_for_kids:
         description: Is this video made for kids?
@@ -35,7 +63,7 @@ on:
       dry_run:
         description: Validate only; do not call YouTube API
         required: true
-        default: true
+        default: false
         type: boolean
 
 permissions:
@@ -113,7 +141,7 @@ jobs:
       - name: Install uploader dependencies
         run: python -m pip install --disable-pip-version-check -r tools/youtube-uploader/requirements.txt
 
-      - name: Upload privately using existing idempotent uploader
+      - name: Upload privately and schedule publication
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
@@ -128,10 +156,10 @@ jobs:
           VIDEO_TITLE: ${{ inputs.title }}
           VIDEO_DESCRIPTION: ${{ inputs.description }}
           VIDEO_TAGS: ${{ inputs.tags }}
-          CATEGORY_ID: "27"
+          CATEGORY_ID: "28"
           MADE_FOR_KIDS: ${{ inputs.made_for_kids }}
           PRIVACY_STATUS: "private"
-          PUBLISH_AT: ""
-          PUBLIC_CONFIRMATION: ""
+          PUBLISH_AT: ${{ inputs.publish_at }}
+          PUBLIC_CONFIRMATION: "APPROVE_PUBLIC_PUBLISH"
           DRY_RUN: ${{ inputs.dry_run }}
         run: python tools/youtube-uploader/upload.py
