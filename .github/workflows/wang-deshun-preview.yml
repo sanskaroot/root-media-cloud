@@ -83,7 +83,7 @@ jobs:
           sha256sum renders/wang-deshun-preview.mp4 | tee renders/wang-deshun-preview.sha256
       - name: Publish preview to GitHub Release
         env:
-          GH_TOKEN: \${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           if ! gh release view wang-deshun-preview >/dev/null 2>&1; then
             gh release create wang-deshun-preview --title "Wang Deshun Short — Preview" --notes "20–30 second preview only. Contextual Pexels b-roll is illustrative, not Wang Deshun archival footage. Full render waits for user approval."
