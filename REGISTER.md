@@ -1394,3 +1394,14 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 - **SECURITY & EXECUTION-BOUNDARY:** Secret values were not read, printed, or changed. No endpoint request was made. Manual preview only; full render remains approval-gated.
 - **SHA:** Builder commit `66669a2f362da268218320d4d8163fe72c0e3fb8`; workflow commit `1ce7b306f3e7146a272431d5327a5b320aa037db`.
 - **BLOCKERS:** Confirm existing GitHub secrets are configured and start preview manually; authentic Wang Deshun media still needs reuse permission or licensed sources.
+
+
+## Wang Deshun Short — asset-first acquisition gate — 2026-12-31
+- **IMPLEMENTED:** Independent manual workflow `.github/workflows/wang-deshun-assets.yml` downloads and ffprobes the six registered Pexels b-roll clips before narration/render.
+- **INTEGRATED:** Asset ZIP + provenance inventory + SHA-256 publish directly to GitHub Release `wang-deshun-assets`; no Actions artifacts. Preview workflow now consumes this release and checks for six MP4s before LoRA narration starts.
+- **REUSED:** Existing Pexels manifest and free tools (yt-dlp, ffmpeg/ffprobe, zip); no new secrets, paid API or billing.
+- **TEST EVIDENCE:** GitHub source read-back passed. Runtime download has not run; no asset bytes or ffprobe output are claimed yet.
+- **SECURITY & EXECUTION-BOUNDARY:** Manual-only, no YouTube upload, no Modal call during asset phase, no fallback to paid sources.
+- **SHA:** downloader `64ea03d45cf88198bb0619736e2c9bf074d9c500`; asset workflow `5d5bb9657f69a5f5c487aca1748cd84b47d96e43`; preview dependency `a8d1841fee8410269a86c2a8dad1993d89740ddc`.
+- **BLOCKER:** User must manually start `wang-deshun-assets.yml` because connected GitHub actions cannot dispatch workflows. Asset download is not yet verified.
+- **STATUS: PARTIAL.**
