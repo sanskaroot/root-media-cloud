@@ -1,0 +1,124 @@
+name: ChatGPT God v7.4 — Unlisted YouTube Upload
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: youtube-upload-chatgpt-god-v7-4
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    name: Validate exact release asset and upload unlisted
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -n 1
+
+      - name: Download exact registered release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: chatgpt-god-v7-4
+          ASSET_NAME: chatgpt-god-v7-4.mp4
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release view "$RELEASE_TAG" --repo "$GH_REPO" --json tagName,assets > "$RUNNER_TEMP/release.json"
+          python - <<'PY'
+          import json, os, sys
+          p=os.path.join(os.environ["RUNNER_TEMP"], "release.json")
+          d=json.load(open(p, encoding="utf-8"))
+          names=[a["name"] for a in d.get("assets", [])]
+          if d.get("tagName") != os.environ["RELEASE_TAG"] or names.count(os.environ["ASSET_NAME"]) != 1:
+              sys.exit("FAIL: exact release tag and one exact MP4 asset are required")
+          print("PASS: exact release tag and MP4 asset verified")
+          PY
+          mkdir -p "$RUNNER_TEMP/chatgpt-god"
+          gh release download "$RELEASE_TAG" --repo "$GH_REPO" --pattern "$ASSET_NAME" --dir "$RUNNER_TEMP/chatgpt-god"
+          test -s "$RUNNER_TEMP/chatgpt-god/$ASSET_NAME"
+
+      - name: FFprobe and full decode QC
+        env:
+          VIDEO: ${{ runner.temp }}/chatgpt-god/chatgpt-god-v7-4.mp4
+        shell: bash
+        run: |
+          set -euo pipefail
+          ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,width,height,avg_frame_rate -of json "$VIDEO" > "$RUNNER_TEMP/chatgpt-god/probe.json"
+          ffmpeg -v error -i "$VIDEO" -f null -
+          python - "$RUNNER_TEMP/chatgpt-god/probe.json" <<'PY'
+          import json, sys
+          d=json.load(open(sys.argv[1], encoding="utf-8"))
+          streams=d.get("streams", [])
+          v=next((s for s in streams if s.get("codec_type")=="video"), None)
+          a=next((s for s in streams if s.get("codec_type")=="audio"), None)
+          duration=float(d.get("format", {}).get("duration", 0) or 0)
+          size=int(d.get("format", {}).get("size", 0) or 0)
+          if not v or not a or duration <= 0 or size <= 1_000_000:
+              raise SystemExit("QC FAIL: valid audio/video streams, duration and file size required")
+          print(json.dumps({"qc":"PASS","duration_seconds":duration,"size_bytes":size,"resolution":f'{v.get("width")}x{v.get("height")}',"video_codec":v.get("codec_name"),"audio_codec":a.get("codec_name")}, ensure_ascii=False))
+          PY
+
+      - name: Compile-check resumable uploader
+        run: python -m py_compile tools/youtube-uploader/upload.py
+
+      - name: Install uploader dependencies
+        run: python -m pip install --disable-pip-version-check -r tools/youtube-uploader/requirements.txt
+
+      - name: Upload unlisted to YouTube
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          VIDEO_FILE: ${{ runner.temp }}/chatgpt-god/chatgpt-god-v7-4.mp4
+          REQUEST_ID: CHATGPT-GOD-V74-UNLISTED-20261230
+          RELEASE_TAG: chatgpt-god-v7-4
+          ASSET_NAME: chatgpt-god-v7-4.mp4
+          VIDEO_TITLE: "भगवान हैं या नहीं? ChatGPT ने तर्क से दिया जवाब! 😳 | AI का जवाब"
+          VIDEO_DESCRIPTION: |
+            क्या भगवान सच में हैं? 🤔
+
+            अगर ChatGPT से कहा जाए कि वह धर्मग्रंथों, धार्मिक मान्यताओं और पहले से लिखी गई बातों को अलग रखकर सिर्फ अपने तर्क और समझ से इस सवाल का जवाब दे—तो उसका जवाब क्या होगा?
+
+            इस वीडियो में ChatGPT के सामने रखे गए चार बड़े सवालों को समझिए:
+
+            1. आखिर यह ब्रह्मांड अस्तित्व में क्यों है?
+            2. प्रकृति के नियम इतने सटीक और व्यवस्थित कैसे हैं?
+            3. निर्जीव परमाणुओं से चेतना, भावनाएँ और अनुभव कैसे पैदा होते हैं?
+            4. DNA और प्रकृति में दिखाई देने वाले अद्भुत पैटर्न के पीछे क्या रहस्य है?
+
+            क्या इन सबके पीछे कोई परम बुद्धिमत्ता या मूल चेतना हो सकती है?
+
+            यह वीडियो भगवान के अस्तित्व को वैज्ञानिक रूप से सिद्ध करने का दावा नहीं करता। यह विज्ञान, दर्शन और आध्यात्मिक चिंतन के बीच एक दिलचस्प सवाल उठाता है।
+
+            आपकी क्या राय है? क्या भगवान हैं? अपना जवाब कमेंट में जरूर बताइए।
+
+            वीडियो पसंद आए तो Like करें, Share करें और ऐसे ही रोचक विषयों के लिए चैनल Subscribe करें।
+
+            #भगवान #ChatGPT #GodExists #SanatanDharma #AI #ArtificialIntelligence #Consciousness #Upanishads #ScienceAndSpirituality #HindiShorts #RootMediaCloud
+          VIDEO_TAGS: "ChatGPT, भगवान हैं या नहीं, भगवान का अस्तित्व, God Exists, Does God Exist, ChatGPT Hindi, ChatGPT Answer, Sanatan Dharma, सनातन धर्म, Upanishads, उपनिषद, परम चेतना, Consciousness, Universe, ब्रह्मांड, Science and Spirituality, AI Hindi, Artificial Intelligence, Philosophy, God and Science, DNA, Nature, Hindi Shorts, Spirituality Hindi, Root Media Cloud, Sanskaroot"
+          CATEGORY_ID: "27"
+          MADE_FOR_KIDS: "false"
+          PRIVACY_STATUS: "unlisted"
+          PUBLISH_AT: ""
+          PUBLIC_CONFIRMATION: ""
+          DRY_RUN: "false"
+        run: python tools/youtube-uploader/upload.py
