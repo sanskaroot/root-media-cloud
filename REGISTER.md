@@ -1299,3 +1299,26 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 - User will press Run workflow for each dedicated workflow; assistant prepares and verifies the links/defaults only.
 
 **Status at registration:** REGISTERED / IMPLEMENTATION NOT STARTED.
+
+
+### IMPLEMENTED / INTEGRATED — 2026-12-30
+- Added dedicated Meta Muse uploader `.github/workflows/meta-muse-v7-4-unlisted-upload.yml`; commits `51dc92db2588eedd1327744dbc83e0de5e211fab` (initial) and `f29325d2d2a70856265ab229e44b15fdb8f9df3c` (YAML indentation correction).
+- Reused the existing ChatGPT dedicated uploader `.github/workflows/chatgpt-god-v7-4-unlisted-upload.yml` (original commit `fec6b29207a5cd51aad56fd3c1681c7c686d38d1`); its prefilled Hindi title, full description, hashtags and tags remain in place.
+- Both workflows pin their exact Release tag and MP4 filename, run FFprobe plus full FFmpeg decode QC, compile-check the shared uploader, install declared dependencies and use existing YouTube OAuth secrets.
+- Both uploads are fixed to `unlisted`, Education category 27, made_for_kids=false, no publish_at, manual workflow_dispatch only, with distinct idempotency request IDs.
+- GitHub Actions API read-back confirms both workflows are recognized and `active`: Meta Muse workflow ID `474224303`; ChatGPT workflow ID `473978766`.
+- Release read-back confirms both exact MP4 assets exist: Meta Muse `28,697,187` bytes; ChatGPT `112,579,583` bytes. Both corresponding render runs completed successfully with motion QC artifacts.
+- Register-first commit: `5bd7911370f1393509d84d100c5b4ff252341532`.
+
+### TEST EVIDENCE
+- GitHub API read-back confirms both dedicated workflow definitions are registered and active.
+- Exact Release tag/asset names and sizes verified from GitHub Release API.
+- Full runtime upload/QC has NOT been executed in these uploader workflows; no new YouTube video IDs are claimed.
+
+### SECURITY & EXECUTION-BOUNDARY
+- Manual-only; user presses Run workflow separately for each video. No upload was dispatched by the assistant.
+- Existing OAuth secrets only; secret values were not read or exposed. No new credentials, paid services, public publishing, schedule, or deletion.
+- Existing uploader performs idempotency checks; do not retry uncertain runs until ledger/run evidence is inspected.
+- Old YouTube uploads must remain until both replacement uploads are verified; removal requires user confirmation.
+
+**STATUS: PARTIAL** — both upload workflows prepared and active; user-triggered YouTube uploads pending.
