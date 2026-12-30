@@ -1442,3 +1442,12 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 - **SECURITY & EXECUTION-BOUNDARY:** No API key, new secret, proxy, paid service, Modal call, automatic Actions dispatch, release deletion or YouTube upload. Downloader fails closed if the official endpoint redirects outside the expected HTTPS video CDN or returns a non-video response.
 - **BLOCKER:** Manual GitHub Actions run required to prove the official download endpoint is accepted by the hosted runner.
 - **STATUS: PARTIAL** — source and workflow updated; runtime verification pending.
+
+
+## Wang Deshun — Voice Clone Benchmark v3.0 + Pexels Release reuse (2026-12-31)
+- **REGISTERED / IMPLEMENTED:** Wang Deshun production builder now uses the existing Suraj `suraj_v1` LoRA through `explainer-engine-v6/voice-clone-modal/clone_client.py`, locked v3 parameters (Hindi, seed 42, exaggeration 0.45, cfg 0.55, temperature 0.65), and the existing full-track broadcast mastering helper at speed 1.08. No Edge TTS fallback; missing existing endpoint credentials fail closed.
+- **INTEGRATED:** Main preview workflow retrieves the six Pexels clips and provenance inventory from Release `wang-deshun-assets`, verifies six MP4s, then fetches the primary raw source `videoplayback.2.mp4`. Modal secret references are wired only to the narration step.
+- **EVIDENCE:** Builder commit `bb057a03a65d5ced6664ec7bf2c429200d886152`; main workflow commit `9eea4a9e0cb287b007d160725de31a3731649aa3`; production register commit `80a40c9aae96cd28500e61eacf7e56d8b0a0f17c`. Read-back verified builder blob `9b0c3264f59e0a1b8590bd42f7d92cf5380a6d97` and main workflow blob `d75e82b0faf562230348358a5d58b01e41bc8e23`.
+- **BOUNDARY:** No secret values read or modified; no new credentials, paid API, public upload, Release mutation/deletion or automatic workflow dispatch. Pexels is illustrative B-roll only; raw Wang footage remains primary.
+- **BLOCKERS:** Release lookup for `wang-deshun-assets` returned 404 at verification time; run the Pexels asset workflow first. Modal secret presence, endpoint reachability, actual audio synthesis, render and QC remain unverified.
+- **STATUS: PARTIAL** — integration is committed; runtime evidence pending.
