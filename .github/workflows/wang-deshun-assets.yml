@@ -1,0 +1,41 @@
+name: Wang Deshun — Download & Verify Free Assets
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: wang-deshun-assets
+  cancel-in-progress: false
+jobs:
+  download-assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout registered production branch
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: feat/wang-deshun-short-20261231
+      - name: Install free download and media inspection tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg zip
+          python -m pip install --no-cache-dir yt-dlp
+      - name: Download and validate every manifest asset
+        run: python videos/wang-deshun-biography/download_assets.py
+      - name: Package verified assets
+        run: |
+          zip -r wang-deshun-assets.zip \
+            videos/wang-deshun-biography/assets/stock \
+            videos/wang-deshun-biography/assets/asset_inventory.json
+          sha256sum wang-deshun-assets.zip | tee wang-deshun-assets.sha256
+      - name: Publish verified asset bundle to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view wang-deshun-assets >/dev/null 2>&1; then
+            gh release create wang-deshun-assets --title "Wang Deshun Short — Verified Free Assets" \
+              --notes "Pexels Free License contextual b-roll only. Stock subjects are illustrative and are not Wang Deshun. See asset_inventory.json for provenance and ffprobe results."
+          fi
+          gh release upload wang-deshun-assets wang-deshun-assets.zip \
+            videos/wang-deshun-biography/assets/asset_inventory.json \
+            wang-deshun-assets.sha256 --clobber
