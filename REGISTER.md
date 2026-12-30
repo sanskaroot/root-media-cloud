@@ -1427,3 +1427,12 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 - **TEST EVIDENCE:** GitHub read-back verified the default-branch workflow and feature-branch builder source. No workflow dispatch tool is available in this connection; no runtime download, TTS synthesis, render or QC is claimed.
 - **SECURITY:** No Modal request, no paid API, no secret read, no credential change, no YouTube upload.
 - **STATUS: PARTIAL** — committed and read-back verified; manual workflow execution remains required.
+
+
+## Wang Deshun preview — Whisper/PyAV CI compatibility — REGISTER FIRST — 2026-12-31
+- **OBSERVED:** Run 52859920446 attempt 2 / job 163642600786: Release assets and 21 raw cuts succeeded; Voice Clone v3 succeeded (36.32s raw / 30.90s mastered); Whisper failed because faster-whisper passed `metadata_errors` to PyAV 19, which removed that parameter. Rendering did not begin.
+- **ROOT CAUSE:** The dispatchable workflow on `main` installs unpinned `faster-whisper`; the resolver selected the incompatible PyAV 19.x line. The upstream faster-whisper compatibility fix is merged but not yet in the PyPI release.
+- **REGISTERED CHANGE:** Pin `faster-whisper==1.2.1` with `av==18.1.1` (compatible PyAV 18 line) in the actual dispatchable workflow on `main`; leave all asset, voice, rendering and QC logic unchanged.
+- **GATES:** Read back both main and feature workflow definitions; verify dependency line; rerun the failed preview only after the main workflow is corrected; require real word timestamps, render, strict decode/profile/motion QC and Release publication evidence.
+- **BOUNDARY:** No secrets touched, no Modal deployment, no paid services, no destructive Release changes or YouTube upload.
+- **STATUS: PARTIAL** — cause confirmed; main workflow correction and runtime retest pending.
