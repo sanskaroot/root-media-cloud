@@ -1,11 +1,6 @@
 name: Wang Deshun Biography Short — Preview
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
-    paths:
-      - '.github/workflows/wang-deshun-preview.yml'
 permissions:
   contents: write
 concurrency:
@@ -47,16 +42,17 @@ jobs:
           HYPERFRAMES_SKIP_SKILLS: "1"
           DO_NOT_TRACK: "1"
         run: |
-          npx --yes hyperframes@0.10.72 lint videos/wang-deshun-biography/index.html
           mkdir -p renders
-          npx --yes hyperframes@0.10.72 render videos/wang-deshun-biography \
-            --output renders/wang-deshun-preview-silent.mp4 \
+          cd videos/wang-deshun-biography
+          npx --yes hyperframes@0.10.72 lint index.html
+          npx --yes hyperframes@0.10.72 render . \
+            --output ../../renders/wang-deshun-preview-silent.mp4 \
             --fps 30 --quality high --workers 1
-          ffmpeg -y -v error -i renders/wang-deshun-preview-silent.mp4 \
-            -i videos/wang-deshun-biography/assets/audio/wang-deshun-mixed.m4a \
+          ffmpeg -y -v error -i ../../renders/wang-deshun-preview-silent.mp4 \
+            -i assets/audio/wang-deshun-mixed.m4a \
             -map 0:v:0 -map 1:a:0 -c:v libx264 -preset medium -crf 18 \
             -pix_fmt yuv420p -r 30 -c:a aac -b:a 192k -shortest \
-            renders/wang-deshun-preview.mp4
+            ../../renders/wang-deshun-preview.mp4
       - name: Strict decode, profile and motion QC
         run: |
           python - <<'PY'
