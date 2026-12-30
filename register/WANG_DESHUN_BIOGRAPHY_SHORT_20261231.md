@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-31  
 **Repository:** `sanskaroot/root-media-cloud`  
-**Status:** REGISTERED — storyboard and asset research in progress
+**Status:** PARTIAL — storyboard, narration builder, motion engine and manual preview workflow committed; render pending
 
 ## User brief
 Create an original Hindi motivational biography Short based on the user-provided transcript about Wang Deshun. The source reference is YouTube Short `j1LEty8n1ng`. Recreate the story and emotional arc, not the source video's exact edit, footage, graphics, or narration.
@@ -44,4 +44,4 @@ Create an original Hindi motivational biography Short based on the user-provided
 - No claim of completion until the final MP4 is rendered, decoded and QC evidence is available.
 
 ## Initial status
-**REGISTERED.** Initial register committed. The user's follow-up requires sentence/word-synced motion graphics and authentic, rights-cleared Wang Deshun imagery/footage. No video render or public upload is yet complete.
+**PARTIAL.** Sentence/word-sync production pipeline is implemented and committed. The preview workflow is active and manual-only; no render has been dispatched. Authentic Wang Deshun media remains blocked on reuse permission; the preview uses clearly labelled Pexels illustrative footage.
