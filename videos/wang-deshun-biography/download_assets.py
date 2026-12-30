@@ -16,11 +16,18 @@ for item in manifest["assets"]:
             sys.executable, "-m", "yt_dlp", "--no-playlist", "--no-warnings",
             "--retries", "8", "--fragment-retries", "8", "--extractor-retries", "5",
             "--socket-timeout", "45", "--concurrent-fragments", "1",
+            "--extractor-args", "generic:impersonate",
             "--format", "best[ext=mp4][height<=1080]/best[height<=1080]/best",
             "--merge-output-format", "mp4", "--output", str(target), item["url"],
         ]
         print("[DOWNLOAD]", item["id"], flush=True)
-        subprocess.run(cmd, check=True)
+        try:
+            subprocess.run(cmd, check=True)
+        except subprocess.CalledProcessError as exc:
+            raise RuntimeError(
+                f"Download failed for {item['id']}. Pexels may still be blocking "
+                "the runner; inspect the yt-dlp error before changing source URLs."
+            ) from exc
     if not target.exists() or target.stat().st_size < 10000:
         raise RuntimeError("Download missing or too small: " + item["id"])
     probe = json.loads(subprocess.check_output([
