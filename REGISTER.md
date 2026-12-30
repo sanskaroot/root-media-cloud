@@ -1451,3 +1451,12 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 - **BOUNDARY:** No secret values read or modified; no new credentials, paid API, public upload, Release mutation/deletion or automatic workflow dispatch. Pexels is illustrative B-roll only; raw Wang footage remains primary.
 - **BLOCKERS:** Release lookup for `wang-deshun-assets` returned 404 at verification time; run the Pexels asset workflow first. Modal secret presence, endpoint reachability, actual audio synthesis, render and QC remain unverified.
 - **STATUS: PARTIAL** — integration is committed; runtime evidence pending.
+
+
+### Correction — use the existing Wang sung Release for all Pexels assets (2026-12-31)
+- **VERIFIED:** Release `wang-deshun-complete-assets` (title `Wang sung`) already contains all six Pexels MP4s plus primary `videoplayback.2.mp4`. The earlier 404 referred to an unnecessary separate tag and was an incorrect blocker.
+- **IMPLEMENTED:** Main preview workflow now downloads and reuses those six existing Pexels MP4s from `wang-deshun-complete-assets`, maps them to the six registered scene asset names, ffprobes them and writes the provenance inventory. No second Release and no fresh Pexels download required.
+- **VOICE:** Builder is locked to `voice_name="suraj_v1"`, Hindi, seed 42, exaggeration 0.45, cfg 0.55, temperature 0.65, and the existing full-track broadcast mastering chain.
+- **READ-BACK:** Main workflow commit `d3d377ba9a4743a3409fdacbe583526f2cda2870`; builder commit `a0818302bdd3322862234fc68b9dd18b84f90e60`; production register correction commit `d61082cd3af5df272958bbf5d399d785d32fe292`.
+- **BOUNDARY:** No secret values read, no new credentials, no paid API, no public upload, and no Release mutation/deletion.
+- **STATUS: PARTIAL** — Release contents verified and source corrected; hosted runtime download, Modal synthesis, render and QC still require workflow execution.
