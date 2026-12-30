@@ -97,3 +97,12 @@ Create an original Hindi motivational biography Short based on the user-provided
 - **IMPLEMENTATION PLAN:** Install yt-dlp with its supported curl-cffi impersonation extra and invoke its generic extractor with browser impersonation; retain bounded retries/timeouts. Add a clear actionable failure message if Cloudflare still blocks. Verify syntax and inspect exact committed source. Do not dispatch or rerun Actions automatically.
 - **SECURITY & EXECUTION-BOUNDARY:** Free open-source dependency only; no paid proxy, no credentials, no secret access, no external API key, no Modal request, no release deletion, no publishing, no automatic rerun.
 - **STATUS:** ROOT CAUSE VERIFIED / FIX REGISTERED — implementation pending.
+
+
+### Cloudflare 403 correction — implementation and source verification — 2026-12-31
+- **IMPLEMENTED:** Updated `download_assets.py` to pass yt-dlp's generic browser-impersonation extractor argument and emit an asset-specific actionable error if Pexels still blocks the runner. Commit `ade065bff320004a2a2dd5ec40f2bd2a3be5174e`; blob SHA `bb5d0b29ab0a4104a7265ce36c02a5bfbc5af9d6`.
+- **INTEGRATED:** Updated the default-branch asset workflow to install `yt-dlp[default,curl-cffi]`, supplying the supported curl-cffi transport needed for browser impersonation. Commit `ea5e4e344feac2d45a8a8d407af667e2c071a633`; blob SHA `15e2edca0db5fe32c595c351d0b8110da762d0ad`.
+- **TEST EVIDENCE:** Python compile check PASS. GitHub read-back confirms the downloader impersonation argument and workflow curl-cffi extra. GitHub Actions API confirms workflow ID `474943174` remains active. No new workflow run was dispatched; actual Cloudflare bypass, six downloads, ffprobe, checksum and Release publication remain unverified.
+- **SECURITY & EXECUTION-BOUNDARY:** Free open-source dependency only. No secrets read or changed, no Modal request, no paid proxy, no external API key, no release deletion, no public upload, and no automatic rerun.
+- **BLOCKER:** A manual Actions run is still required to prove Pexels accepts the impersonated request. If Cloudflare continues returning 403, use the next exact log to switch to a stable direct media URL/source rather than retrying blindly.
+- **STATUS: PARTIAL** — source fix committed and read back; runtime download verification pending.
