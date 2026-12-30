@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Free-first Wang Deshun Short builder. No paid voice API or credentials."""
-import argparse, asyncio, json, math, re, subprocess, wave, struct
+import argparse, json, math, os, re, subprocess, sys, wave, struct
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -17,10 +17,20 @@ def duration(path):
         "-of", "default=noprint_wrappers=1:nokey=1", str(path)
     ], text=True).strip())
 
-async def make_tts(text, target):
-    import edge_tts
-    voice = edge_tts.Communicate(text, voice="hi-IN-MadhurNeural", rate="+3%", pitch="-2Hz")
-    await voice.save(str(target))
+def make_tts(text):
+    """Generate one scene with the existing self-hosted Suraj LoRA endpoint."""
+    url = os.environ.get("MODAL_VOICE_URL", "").strip()
+    api_key = os.environ.get("MODAL_VOICE_API_KEY", "").strip()
+    if not url or not api_key:
+        raise RuntimeError("Missing MODAL_VOICE_URL or MODAL_VOICE_API_KEY; refusing to fall back to another voice.")
+    client_dir = ROOT.parents[1] / "explainer-engine-v6" / "voice-clone-modal"
+    sys.path.insert(0, str(client_dir))
+    from clone_client import call_modal_clone
+    return call_modal_clone(
+        url=url, api_key=api_key, text=text, voice_name="default",
+        language_id="hi", exaggeration=0.45, cfg_weight=0.55,
+        temperature=0.65, seed=42,
+    )
 
 def clean_word(s):
     return re.sub(r"^[\W_]+|[\W_]+$", "", s, flags=re.UNICODE).casefold()
@@ -31,12 +41,12 @@ def synthesize(preview=False):
     selected = FILM["scenes"][:10] if preview else FILM["scenes"]
     wavs, timed, cursor = [], [], 0.20
     for i, scene in enumerate(selected):
-        mp3 = SEGDIR / f"{i:02d}_{scene['id']}.mp3"
+        raw = SEGDIR / f"{i:02d}_{scene['id']}_raw.wav"
         wav = SEGDIR / f"{i:02d}_{scene['id']}.wav"
-        asyncio.run(make_tts(scene["text"], mp3))
-        run(["ffmpeg","-y","-v","error","-i",str(mp3),"-af",
+        raw.write_bytes(make_tts(scene["text"]))
+        run(["ffmpeg","-y","-v","error","-i",str(raw),"-af",
              "silenceremove=start_periods=1:start_duration=0.04:start_threshold=-46dB,"
-             "afade=t=in:d=0.012,afade=t=out:d=0.018,atempo=1.04",
+             "afade=t=in:d=0.012,afade=t=out:d=0.018",
              "-ar","24000","-ac","1","-c:a","pcm_s16le",str(wav)])
         d = duration(wav)
         timed.append({**scene,"start":round(cursor,3),"end":round(cursor+d,3),"duration":round(d,3)})
@@ -58,11 +68,10 @@ def synthesize(preview=False):
     raw=AUDIO/"voice_raw.wav"
     run(["ffmpeg","-y","-v","error","-f","concat","-safe","0","-i",str(concat),"-c","copy",str(raw)])
     voice=AUDIO/"voice_mastered.wav"
-    run(["ffmpeg","-y","-v","error","-i",str(raw),"-af",
-         "highpass=f=85,afftdn=nf=-26,agate=threshold=-42dB:ratio=2:attack=5:release=90,"
-         "acompressor=threshold=-14dB:ratio=1.7:attack=10:release=120,"
-         "loudnorm=I=-14.5:LRA=4.0:TP=-2.0",
-         "-ar","48000","-ac","2","-c:a","pcm_s16le",str(voice)])
+    client_dir = ROOT.parents[1] / "explainer-engine-v6" / "voice-clone-modal"
+    sys.path.insert(0, str(client_dir))
+    from clone_client import master_broadcast_voice
+    master_broadcast_voice(raw, voice, speed=1.08)
     total=duration(voice)
     # Original, low-level ambient pad; generated locally, not a third-party music file.
     bgm=AUDIO/"original_ambient.wav"
