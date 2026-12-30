@@ -1469,3 +1469,13 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 - SCRIPT / SCENE AUDIT: script.md contains the complete Hindi narration. film.json contains 21 scene narration strings and is the builder's current runtime source; it is not read directly from script.md. Preview --preview intentionally synthesizes only the first 10 scenes. Scene s04_early_work highlights कंडक्टर, which is absent from its narration; remove/correct this mismatched highlight as part of script/scene integrity review.
 - SAFETY: No Edge TTS fallback, no new paid service, no credential/secret-value access, no Modal deployment, no Release mutation, no public YouTube upload, and no automatic Actions dispatch. A subsequent run is required to verify the reference WAV exists and endpoint synthesis succeeds.
 - STATUS AT REGISTRATION: ROOT CAUSE IDENTIFIED FROM SOURCE CONTRACT; correction registered, implementation and runtime retest pending.
+
+
+### Wang Deshun Voice v3 HTTP 500 — correction implementation — 2026-12-31
+- **IMPLEMENTED:** Corrected the reference selector in build_wang_deshun.py from voice_name=suraj_v1 to voice_name=default. The deployed server loads the suraj_v1 LoRA independently and uses voice_name only to resolve the reference WAV; repository setup docs register /voices/default.wav. This fixes the client/server contract mismatch without changing voice identity or deploying Modal.
+- **IMPLEMENTED:** Removed the scene 04 highlight कंडक्टर because that word is not in its spoken narration.
+- **TEST EVIDENCE:** Exact normalized text parity verified between script.md and all 21 film.json scene texts: 996 characters each. All 21 scenes contain narration. Builder and film files re-read from GitHub; builder blob 6a49a140ebc6d336bf5477afcfa0d56043444abd; film blob b602ec5728e5e323df19ce90b57ba25d36aee457.
+- **COMMITS:** builder 68ce2b6267781ea44bbaa8404676465658d3d207; film correction d510fbdc89c11cfd68c2428c25443244d0d6a235; production register update follows.
+- **SECURITY & EXECUTION-BOUNDARY:** No secret values accessed or changed; no credentials, Modal deploy, paid fallback, Release mutation, public YouTube upload or auto dispatch.
+- **BLOCKER:** No workflow-dispatch capability is available in this GitHub connection. Endpoint runtime retest, audio synthesis, render, strict decode and output QC remain pending.
+- **STATUS: PARTIAL** — code correction and static parity checks verified; runtime pending.
