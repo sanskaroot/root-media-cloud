@@ -30,6 +30,14 @@ jobs:
           python -m pip install --no-cache-dir edge-tts faster-whisper yt-dlp
       - name: Download license-listed Pexels b-roll
         run: python videos/wang-deshun-biography/download_assets.py
+      - name: Retrieve Wang sung primary raw footage and cut scenes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p videos/wang-deshun-biography/assets/raw
+          gh release download wang-deshun-complete-assets --pattern videoplayback.2.mp4 --dir videos/wang-deshun-biography/assets/raw
+          python videos/wang-deshun-biography/prepare_raw_footage.py
+          test "$(find videos/wang-deshun-biography/assets/raw/cuts -maxdepth 1 -name '*.mp4' -type f | wc -l)" -eq 21
       - name: Install pinned motion dependency
         run: npm install --prefix videos/wang-deshun-biography
       - name: Generate free Hindi narration and true word timestamps
