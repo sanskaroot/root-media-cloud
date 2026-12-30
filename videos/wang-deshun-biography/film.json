@@ -1,0 +1,210 @@
+{
+  "project": "wang-deshun-biography",
+  "profile": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "video_codec": "h264",
+    "pixel_format": "yuv420p",
+    "audio_codec": "aac",
+    "audio_rate": 48000
+  },
+  "language": "hi-IN",
+  "narration": {
+    "voice_strategy": "free_edge_tts_first",
+    "voice_name": "hi-IN-MadhurNeural",
+    "word_alignment": "faster-whisper",
+    "status": "not_generated"
+  },
+  "scenes": [
+    {
+      "id": "s01_too_late",
+      "text": "क्या आपको भी लगता है कि अब बहुत देर हो चुकी है?",
+      "duration": 3.2,
+      "scene_type": "kinetic_text",
+      "visual": "A giant clock face fractures; the phrase 'बहुत देर?' stretches across the portrait frame.",
+      "motion": "Spoken words reveal one-by-one; clock hands race then freeze; camera punch-in on 'देर'.",
+      "word_sync": "derive_from_final_mastered_audio"
+    },
+    {
+      "id": "s02_meet_wang",
+      "text": "तो मिलिए वांग देशुन से—एक ऐसे इंसान, जिन्होंने उम्र को कभी अपनी सीमा नहीं बनने दिया।",
+      "duration": 3.2,
+      "scene_type": "motion_graphic",
+      "visual": "Portrait reveal reserved for rights-cleared authentic Wang Deshun photo; preview uses an abstract silhouette clearly marked as an illustrative stand-in.",
+      "motion": "Silhouette resolves from particles; name types in; word 'सीमा' gets a ring wipe.",
+      "word_sync": "derive_from_final_mastered_audio"
+    },
+    {
+      "id": "s03_birth",
+      "text": "उनका जन्म 1936 में चीन के शेनयांग शहर में हुआ।",
+      "duration": 2.7,
+      "scene_type": "svg_diagram",
+      "visual": "China map zooms to Liaoning and Shenyang; animated 1936 timeline marker.",
+      "motion": "Map path draws with the words 'चीन' and '1936'; date counter snaps into place.",
+      "word_sync": "derive_from_final_mastered_audio"
+    },
+    {
+      "id": "s04_early_work",
+      "text": "कम उम्र में उन्हें बस में टिकट बेचने और कंडक्टर का काम करना पड़ा।",
+      "duration": 2.7,
+      "scene_type": "motion_graphic",
+      "visual": "Vintage bus interior, ticket punch and route strip; contextual reenactment, not claimed archival footage.",
+      "motion": "Ticket punches on 'टिकट'; route line travels as 'कंडक्टर' is spoken.",
+      "word_sync": "derive_from_final_mastered_audio"
+    },
+    {
+      "id": "s05_english_44",
+      "text": "लेकिन 44 साल की उम्र में उन्होंने अंग्रेज़ी सीखना शुरू किया।",
+      "duration": 2.7,
+      "scene_type": "kinetic_text",
+      "visual": "A bold 44 forms from floating alphabet tiles; notebook and English vocabulary orbit it.",
+      "motion": "'44' counts up; ENGLISH letters assemble in sync with 'अंग्रेज़ी'.",
+      "word_sync": "derive_from_final_mastered_audio"
+    },
+    {
+      "id": "s06_fitness_50",
+      "text": "50 की उम्र में जिम जाना शुरू किया और अपनी फिटनेस पर काम किया।",
+      "duration": 2.7,
+      "scene_type": "motion_graphic",
+      "visual": "Senior athlete lifting a dumbbell in gym; free stock footage, illustrative only.",
+      "motion": "Rep counter rises to 50; word 'FITNESS' tracks the barbell movement.",
+      "word_sync": "derive_from_final_mastered_audio"
+    },
+    {
+      "id": "s07_horse_65",
+      "text": "65 साल की उम्र में घुड़सवारी सीखी।",
+      "duration": 2.7,
+      "scene_type": "motion_graphic",
+      "visual": "Horse and rider crossing a dusty training arena; illustrative stock shot, not Wang.",
+      "motion": "Age marker '65' gallops in; hoofbeat cuts on 'घुड़सवारी'.",
+      "word_sync": "derive_from_final_mastered_audio"
+    },
+    {
+      "id": "s08_motorcycle_78",
+      "text": "78 साल की उम्र में मोटरसाइकिल चलाना सीखा।",
+      "duration": 2.7,
+      "scene_type": "motion_graphic",
+      "visual": "Motorcycle wheel close-up, road tracking shot; illustrative stock shot, not Wang.",
+      "motion": "Wheel spin drives a radial wipe; '78' locks to speedometer.",
+      "word_sync": "derive_from_final_mastered_audio"
+    },
+    {
+      "id": "s09_runway_79",
+      "text": "और 79 साल की उम्र में पहली बार फैशन रनवे पर कदम रखा।",
+      "duration": 2.7,
+      "scene_type": "motion_graphic",
+      "visual": "Fashion runway with spotlights and a confident senior model; illustrative unless authentic licensed Wang footage is cleared.",
+      "motion": "Runway vanishing lines extend on 'रनवे'; '79' flashes as the model reaches mark.",
+      "word_sync": "derive_from_final_mastered_audio"
+    },
+    {
+      "id": "s10_world_watch",
+      "text": "उनकी इस एंट्री ने दुनिया का ध्यान खींच लिया।",
+      "duration": 2.7,
+      "scene_type": "kinetic_text",
+      "visual": "Camera flashes and global press-map pulse around a central runway silhouette.",
+      "motion": "Flash bursts sync to 'दुनिया'; map points illuminate in a ripple.",
+      "word_sync": "derive_from_final_mastered_audio"
+    },
+    {
+      "id": "s11_flying_dream",
+      "text": "लेकिन उनका सपना यहीं नहीं रुका—उन्हें आसमान में उड़ना था।",
+      "duration": 2.7,
+      "scene_type": "motion_graphic",
+      "visual": "Aircraft cockpit canopy opens to a wide sky; a flight path arcs upward.",
+      "motion": "Sky expands on 'आसमान'; flight path draws with the sentence.",
+      "word_sync": "derive_from_final_mastered_audio"
+    },
+    {
+      "id": "s12_pilot_training",
+      "text": "85 साल की उम्र में उन्होंने फ्लाइंग ट्रेनिंग पूरी करने की चुनौती ली।",
+      "duration": 2.7,
+      "scene_type": "motion_graphic",
+      "visual": "Training cockpit instruments and a pilot checklist; generic cockpit footage, illustrative only.",
+      "motion": "Checklist ticks on key spoken words; age '85' rises like an altimeter.",
+      "word_sync": "derive_from_final_mastered_audio"
+    },
+    {
+      "id": "s13_license",
+      "text": "2021 में, 85 साल की उम्र में, उन्होंने पायलट लाइसेंस हासिल किया।",
+      "duration": 2.7,
+      "scene_type": "kinetic_text",
+      "visual": "Pilot licence document silhouette, date stamp 2021 and an aircraft outline; no fake official document.",
+      "motion": "'2021' stamp lands; 'PILOT LICENSE' reveals word-by-word.",
+      "word_sync": "derive_from_final_mastered_audio"
+    },
+    {
+      "id": "s14_real_plane",
+      "text": "और उन्होंने हल्का विमान उड़ाकर अपना बचपन का सपना पूरा किया।",
+      "duration": 2.7,
+      "scene_type": "motion_graphic",
+      "visual": "Small aircraft takes off and climbs into open sky; stock footage, not represented as Wang's actual flight.",
+      "motion": "Camera tracks takeoff; horizon tilts upward on 'उड़ाकर'.",
+      "word_sync": "derive_from_final_mastered_audio"
+    },
+    {
+      "id": "s15_people_give_up",
+      "text": "सोचिए, जहाँ कुछ लोग 30 की उम्र में ही हार मान लेते हैं...",
+      "duration": 2.7,
+      "scene_type": "kinetic_text",
+      "visual": "A calendar page marked 30 folds shut; a shadowed figure pauses at a crossroads.",
+      "motion": "'30' grows then cracks; sentence trails into a short visual pause.",
+      "word_sync": "derive_from_final_mastered_audio"
+    },
+    {
+      "id": "s16_age_excuse",
+      "text": "वहीं उनकी कहानी बताती है कि उम्र अक्सर सिर्फ़ एक बहाना बन जाती है।",
+      "duration": 2.7,
+      "scene_type": "svg_diagram",
+      "visual": "A timeline opens beyond age markers; a barrier labelled 'बहाना' dissolves.",
+      "motion": "Timeline extends as 'उम्र' is spoken; barrier dissolves on 'बहाना'.",
+      "word_sync": "derive_from_final_mastered_audio"
+    },
+    {
+      "id": "s17_start_anytime",
+      "text": "आप 44 में नई भाषा सीख सकते हैं, 50 में शरीर मजबूत बना सकते हैं...",
+      "duration": 2.7,
+      "scene_type": "motion_graphic",
+      "visual": "Three-panel kinetic timeline: book / gym / skill practice, each with 44 and 50 markers.",
+      "motion": "Each key word lights its own panel; numbers count exactly on their spoken beat.",
+      "word_sync": "derive_from_final_mastered_audio"
+    },
+    {
+      "id": "s18_new_skills",
+      "text": "65 में घुड़सवारी, 78 में बाइक और 79 में नया करियर शुरू कर सकते हैं।",
+      "duration": 2.7,
+      "scene_type": "motion_graphic",
+      "visual": "A moving age timeline with horse, motorcycle and runway icons; each icon becomes a distinct micro-scene.",
+      "motion": "Icons enter sequentially at spoken ages; timeline never becomes a static card.",
+      "word_sync": "derive_from_final_mastered_audio"
+    },
+    {
+      "id": "s19_sky",
+      "text": "और 85 की उम्र में भी आसमान छूने का सपना पूरा कर सकते हैं।",
+      "duration": 2.7,
+      "scene_type": "motion_graphic",
+      "visual": "Aircraft rises through clouds; portrait silhouette transitions into a wide sky.",
+      "motion": "'85' scales upward; cloud layers parallax on 'आसमान'.",
+      "word_sync": "derive_from_final_mastered_audio"
+    },
+    {
+      "id": "s20_message",
+      "text": "क्योंकि जब तक आप ज़िंदा हैं, तब तक शुरुआत करने का मौका बाकी है।",
+      "duration": 2.7,
+      "scene_type": "kinetic_text",
+      "visual": "A sunrise horizon appears behind the words 'शुरुआत अभी भी संभव है'.",
+      "motion": "Word-by-word reveal; warm light expands with 'मौका'.",
+      "word_sync": "derive_from_final_mastered_audio"
+    },
+    {
+      "id": "s21_cta",
+      "text": "इस कहानी को उस इंसान के साथ शेयर कीजिए, जिसे लगता है कि उसकी उम्र निकल चुकी है।",
+      "duration": 2.7,
+      "scene_type": "kinetic_text",
+      "visual": "Share arrow travels from one phone to another; final clean end-card with Suraj Singh branding.",
+      "motion": "'शेयर' pulses once; CTA appears in sync; subtle moving particles remain.",
+      "word_sync": "derive_from_final_mastered_audio"
+    }
+  ]
+}
