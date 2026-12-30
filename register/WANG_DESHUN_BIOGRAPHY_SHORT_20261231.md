@@ -190,3 +190,12 @@ Create an original Hindi motivational biography Short based on the user-provided
 
 
 - **FOLLOW-UP FIX:** Corrected the inline inventory writer to append a real JSON newline (not a literal backslash-n). Main workflow commit `1bc55d51a60da662122c422bfdd79835906d6da1`.
+
+
+### Voice v3 endpoint 500 root-cause correction — 2026-12-31 (REGISTER FIRST)
+- RUN EVIDENCE: Actions run 52859920446, job 163638533983: six Pexels MP4s were reused and verified; primary videoplayback.2.mp4 was retrieved and 21 cuts were created. Narration failed with HTTP 500 from Modal before render/QC.
+- SOURCE CONTRACT: Server loads suraj_v1 LoRA from /voices/lora/suraj_v1, while API voice_name selects /voices/<voice_name>.wav. Setup docs register the reference sample at /voices/default.wav. Builder incorrectly passed suraj_v1 for both roles.
+- REGISTERED FIX: Pass voice_name=default for the reference WAV; the server still applies its already-loaded suraj_v1 LoRA. Preserve all locked v3 generation parameters and existing mastering chain.
+- SCRIPT AUDIT: script.md has the full narration; film.json has the 21 scene text blocks consumed by the builder. Preview mode intentionally selects 10 scenes. Full-run text reconciliation and the mismatched कंडक्टर highlight in scene 04 remain integrity checks.
+- BOUNDARY: No secret values read/changed, no new credentials, no Modal deployment, no Edge fallback, no Release changes or public upload. Retest required.
+- STATUS: ROOT CAUSE IDENTIFIED; implementation pending.
