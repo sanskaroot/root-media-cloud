@@ -22,13 +22,13 @@ def duration(path):
     ], text=True).strip())
 
 def make_tts(text):
-    """Generate one sentence with the registered Suraj suraj_v1 LoRA v3 voice."""
+    """Generate with the server-loaded suraj_v1 LoRA and its registered default.wav reference sample."""
     url = os.environ.get("MODAL_VOICE_URL", "").strip()
     api_key = os.environ.get("MODAL_VOICE_API_KEY", "").strip()
     if not url or not api_key:
         raise RuntimeError("Voice Benchmark v3 requires MODAL_VOICE_URL and MODAL_VOICE_API_KEY; refusing fallback.")
     return call_modal_clone(
-        url=url, api_key=api_key, text=text, voice_name="suraj_v1",
+        url=url, api_key=api_key, text=text, voice_name="default",
         language_id="hi", exaggeration=0.45, cfg_weight=0.55,
         temperature=0.65, seed=42,
     )
