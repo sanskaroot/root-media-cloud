@@ -1342,3 +1342,42 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 - No old upload was deleted.
 
 **STATUS: PARTIAL** — Meta Muse replacement uploaded; ChatGPT replacement pending corrected manual dispatch.
+
+
+## Wang Deshun Biography Short — 2026-12-31
+
+### REGISTERED SCOPE — before implementation
+- Create an original Hindi motivational biography Short from the user-supplied transcript, using the v7.4 sentence-to-scene benchmark and voice benchmark v3.0 requirements.
+- Every sentence gets a unique visual scene; spoken key words animate on actual faster-whisper word timestamps. Hindi matras stay attached to whole words. No repeated card shell or static slide sequence.
+- Portrait render target: 720x1280, 30 fps, H.264/yuv420p, AAC 192 kbps. Free-first; no paid Modal API, new credentials, public YouTube upload or channel mutation.
+- Prefer authentic Wang Deshun photos/video only when a verifiable reuse licence or written permission exists. Clearly label any stock footage as illustrative and never portray it as Wang.
+- Render a 20–30 second preview first. Full render requires user approval of that preview.
+
+### IMPLEMENTED / INTEGRATED
+- Added production registration register/WANG_DESHUN_BIOGRAPHY_SHORT_20261231.md and production folder videos/wang-deshun-biography/ with script.md, storyboard.md, design.md, credits.md, film.json, asset_manifest.json, build_wang_deshun.py, download_assets.py, wang_engine.js, and package.json.
+- Created 21 unique sentence-led scenes with per-scene visual/motion direction and spoken-keyword highlight lists. Corrected the unsupported “age 14 bus conductor” claim to “कम उम्र में टिकट बेचने और मेहनत-मजदूरी जैसे काम”; Reebok claim omitted pending verification.
+- Added free Edge TTS (hi-IN-MadhurNeural) narration builder; no Modal endpoint, API key, paid TTS or credentials are called. Added faster-whisper small-model word timestamps; build fails rather than inventing word timing if alignment yields too few words.
+- Added custom GSAP/Canvas scene engine with active-word captions, highlighted key-word overlay, distinct scene compositions, continuous animated backdrop and contextual stock video slots.
+- Added six Pexels Free-license contextual b-roll candidates in asset_manifest.json; workflow downloads and probes them with yt-dlp. These clips are explicitly illustrative, not Wang Deshun archival footage.
+- Added manual-only preview workflow .github/workflows/wang-deshun-preview.yml, active in GitHub Actions (workflow ID 474926655). It checks out the production feature branch, installs free tools, downloads stock b-roll, builds Edge TTS + word timings, lints/renders with HyperFrames, encodes 720x1280/30fps H.264/yuv420p + AAC, performs full decode/profile/motion QC, then uploads preview and evidence to GitHub Release wang-deshun-preview.
+
+### REUSED
+- Agent.md, .claude/skills/root-video/SKILL.md, v7.4 sentence-to-scene benchmark, voice benchmark v3.0 constraints, existing HyperFrames + GSAP + FFmpeg pattern, Edge TTS and faster-whisper.
+- No Remotion, no local laptop rendering, no paid voice/API calls.
+
+### TEST EVIDENCE
+- GitHub read-back verified the 21-scene film.json, unique scene IDs, builder preview selection (first 10 scenes), storyboard/script/design/credits files, workflow definition and workflow API state active.
+- Workflow has workflow_dispatch only. No Actions run was started from this connection; no preview MP4, downloaded asset file, ffprobe report, motion QC result or SHA-256 output is claimed yet.
+- No local render or runtime test performed. Runtime evidence is pending the user's manual Run workflow action.
+
+### SECURITY & EXECUTION-BOUNDARY
+- Free-first: Edge TTS and Pexels Free-license stock only; no paid Modal API, no secret reads/writes, no new credentials or billing.
+- No YouTube upload, public publishing, schedule, channel mutation, destructive cleanup or release deletion.
+- Authentic Wang Deshun photos on Beijing Daily/China News sources have no verified open reuse licence in this research pass; not downloaded or embedded. Obtain permission before using those authentic stills/clips.
+- Full render is blocked until the user reviews and approves the preview. No claim that video is complete.
+
+### BLOCKERS
+- Preview workflow must be manually run from GitHub Actions; this connector exposes workflow read-back but not workflow dispatch.
+- Authentic Wang Deshun photo/video reuse rights remain unverified. Pexels assets are contextual substitutes, not subject footage.
+
+**STATUS: PARTIAL** — production plan and preview pipeline committed; media download, preview render, runtime QC and full render remain pending.
