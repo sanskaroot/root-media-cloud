@@ -36,3 +36,15 @@ Status: REGISTERED → IMPLEMENTATION IN PROGRESS
 - Record commit SHA and provide the manual Run workflow link.
 - Actual upload/schedule success is only claimed after the user-run workflow reports success.
 
+
+## Implementation result — 2026-12-30
+
+- Updated `.github/workflows/sya-lean-private-upload.yml` on `main`.
+- Commit: `039d4ae6f62e447c0fae4eb34dc68b317b086378`.
+- Added prefilled manual dispatch inputs for exact Release tag and MP4, request ID, title, description, tags, category 28, made_for_kids=false, and publish time.
+- Set scheduled publication to `2026-12-30T23:30:00Z` (= 2026-12-31 05:00 IST).
+- Preserved FFprobe QC, exact Release asset matching, existing OAuth secrets, resumable uploader, and idempotency ledger.
+- Existing uploader contract verified from source: timezone-aware `PUBLISH_AT` is converted to YouTube `publishAt`; scheduled video privacy is forced to `private`; explicit public-scheduling confirmation is required and passed only because the user expressly requested the 05:00 public schedule.
+- `dry_run` defaults false for the user's requested real upload.
+- No secrets read or changed. No workflow dispatched. User must click Run workflow.
+- Status: IMPLEMENTED / READY FOR MANUAL RUN. Actual YouTube upload and schedule remain pending until workflow run completes successfully.
