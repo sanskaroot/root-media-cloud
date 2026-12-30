@@ -24,8 +24,10 @@ def call_modal_clone(
     text: str,
     voice_name: str = "default",
     language_id: str = "hi",
-    exaggeration: float = 0.55,
-    cfg_weight: float = 0.45,
+    exaggeration: float = 0.45,
+    cfg_weight: float = 0.55,
+    temperature: float = 0.65,
+    seed: int = 42,
 ) -> bytes:
     body = json.dumps({
         "text": text,
@@ -33,6 +35,8 @@ def call_modal_clone(
         "language_id": language_id,
         "exaggeration": exaggeration,
         "cfg_weight": cfg_weight,
+        "temperature": temperature,
+        "seed": seed,
     }).encode("utf-8")
     req = urllib.request.Request(
         url,

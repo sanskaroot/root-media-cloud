@@ -195,8 +195,10 @@ def synthesize_segments(seg_dir: Path, use_modal: bool = True) -> list[dict]:
                         text=seg["text"],
                         voice_name="default",
                         language_id="hi",
-                        exaggeration=0.58,
-                        cfg_weight=0.45,
+                        exaggeration=0.45,
+                        cfg_weight=0.55,
+                        temperature=0.65,
+                        seed=42,
                     )
                     raw_wav.write_bytes(wav_bytes)
                 else:

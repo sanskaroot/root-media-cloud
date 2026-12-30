@@ -120,24 +120,41 @@ class VoiceCloner:
         text: str,
         voice_name: str = "default",
         language_id: str = "hi",
-        exaggeration: float = 0.55,
-        cfg_weight: float = 0.45,
+        exaggeration: float = 0.45,
+        cfg_weight: float = 0.55,
+        temperature: float = 0.65,
+        seed: int = 42,
         voice_bytes: bytes | None = None,
     ) -> bytes:
+        import inspect
+        import random
+
         ref_path = self._resolve_voice(voice_name, voice_bytes=voice_bytes)
         chunks = split_hindi_sentences(text)
         sr = int(self.model.sr)
         pause = torch.zeros((1, int(sr * 0.05)), dtype=torch.float32)
 
+        gen_params = inspect.signature(self.model.generate).parameters
+        supports_temp = "temperature" in gen_params
+
         pieces = []
         for idx, chunk in enumerate(chunks):
-            wav = self.model.generate(
-                chunk,
+            if int(seed) >= 0:
+                random.seed(int(seed))
+                torch.manual_seed(int(seed))
+                if torch.cuda.is_available():
+                    torch.cuda.manual_seed_all(int(seed))
+
+            kwargs = dict(
                 language_id=language_id,
                 audio_prompt_path=ref_path,
                 exaggeration=float(exaggeration),
                 cfg_weight=float(cfg_weight),
             )
+            if supports_temp:
+                kwargs["temperature"] = float(temperature)
+
+            wav = self.model.generate(chunk, **kwargs)
             wav_cpu = wav.detach().cpu()
             if wav_cpu.dim() == 1:
                 wav_cpu = wav_cpu.unsqueeze(0)
@@ -167,8 +184,10 @@ class VoiceCloner:
             text=text,
             voice_name=payload.get("voice_name", "default"),
             language_id=payload.get("language_id", "hi"),
-            exaggeration=float(payload.get("exaggeration", 0.55)),
-            cfg_weight=float(payload.get("cfg_weight", 0.45)),
+            exaggeration=float(payload.get("exaggeration", 0.45)),
+            cfg_weight=float(payload.get("cfg_weight", 0.55)),
+            temperature=float(payload.get("temperature", 0.65)),
+            seed=int(payload.get("seed", 42)),
         )
         return Response(content=wav_bytes, media_type="audio/wav")
 
