@@ -1479,3 +1479,12 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 - **SECURITY & EXECUTION-BOUNDARY:** No secret values accessed or changed; no credentials, Modal deploy, paid fallback, Release mutation, public YouTube upload or auto dispatch.
 - **BLOCKER:** No workflow-dispatch capability is available in this GitHub connection. Endpoint runtime retest, audio synthesis, render, strict decode and output QC remain pending.
 - **STATUS: PARTIAL** — code correction and static parity checks verified; runtime pending.
+
+
+## Wang Deshun preview — Whisper/PyAV CI compatibility — REGISTER FIRST — 2026-12-31
+- **OBSERVED:** Run 52859920446 attempt 2 / job 163642600786: Release assets and 21 raw cuts succeeded; Voice Clone v3 succeeded (36.32s raw / 30.90s mastered); Whisper failed because faster-whisper passed `metadata_errors` to PyAV 19, which removed that parameter. Rendering did not begin.
+- **ROOT CAUSE:** Unpinned CI installation selected incompatible faster-whisper 1.2.1 + PyAV 19.x. Upstream fix is merged but not yet in the PyPI release.
+- **REGISTERED CHANGE:** Pin `faster-whisper==1.2.1` with `av==18.1.1` (compatible PyAV 18 line), leaving voice/asset/render logic unchanged.
+- **GATES:** Read back workflow; verify dependency resolution/import; rerun preview only after implementation; require real word timestamps, render, strict decode/profile/motion QC and Release publication evidence.
+- **BOUNDARY:** No secrets touched, no Modal deployment, no paid services, no destructive Release changes or YouTube upload.
+- **STATUS: PARTIAL** — cause confirmed; implementation/runtime retest pending.
