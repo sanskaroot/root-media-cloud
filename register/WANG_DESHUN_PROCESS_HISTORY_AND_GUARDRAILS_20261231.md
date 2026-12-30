@@ -1,0 +1,148 @@
+# Wang Deshun Hindi Short — End-to-End Process History & Mistake-Prevention Register
+
+**Project:** Root Media Cloud / Sanskaroot Kids  
+**Production branch:** `feat/wang-deshun-short-20261231`  
+**Dispatch workflow:** `.github/workflows/wang-deshun-preview.yml` on `main`  
+**Canonical asset Release:** [Wang sung / wang-deshun-complete-assets](https://github.com/sanskaroot/root-media-cloud/releases/tag/wang-deshun-complete-assets)  
+**Current state:** PARTIAL — source fixes and dependency pins committed/read back; fresh workflow execution, preview render, QC and publication still pending.
+
+This is the durable chronological record from the initial brief to the current state. It deliberately separates source-level/static evidence from actual runtime evidence. Do not rewrite history to make an unverified step appear successful.
+
+---
+
+## 1. User brief and locked requirements
+
+- Create a Hindi short biography of Wang Deshun.
+- Use the user's existing Hindi Voice Clone Benchmark v3 / Modal LoRA identity `suraj_v1`; do not substitute Edge TTS or another voice.
+- Motion graphics and on-screen emphasis must follow the spoken sentence/word, not generic unrelated overlays.
+- Use original Wang Deshun footage as primary coverage where available and legally usable. Pexels footage is secondary illustrative B-roll only and must not be represented as Wang.
+- Use only free-first existing infrastructure and already available assets. No new paid API, credits, subscriptions, credentials or surprise billing.
+- Keep voice and asset provenance; do not read or expose secret values.
+- Keep final video in GitHub Release, not Actions Artifact. Do not delete source Release assets. No public YouTube upload.
+- Preview is a review output; full production should follow only after preview quality approval.
+- Output profile in the current short workflow is portrait 720×1280, 30 fps, H.264, yuv420p, AAC; preview QC currently checks 20–30 seconds. Do not silently change this profile.
+
+## 2. Chronological history and lessons
+
+### A. Initial research and production registration
+- Initial research corrected key biography claims: runway debut was in 2015 at age 79; pilot licence was in 2021 at age 85. The Reebok claim was excluded while unverified.
+- The production was registered before implementation. Initial registration commit: `979a5c09edb912ecd8470658085459e9e37be46e`.
+- Storyboard/voice/render/MP4 were not yet made at that registration point.
+- **Lesson:** factual claims must be checked before script lock. Do not include viral claims merely because they are widely repeated.
+
+### B. Asset workflow and Release discovery correction
+- An earlier workflow/file name `wang-deshun-assets.yml` was referred to, but read-back showed that workflow did not exist. The prior claim/link was wrong. Do not rely on remembered filenames or assumed workflow existence.
+- The user explicitly required assets to be downloaded and verified before voice/render, and permanent video delivery through GitHub Release rather than Actions Artifacts.
+- A separate expected tag `wang-deshun-assets` returned 404. This was the wrong tag, not proof that assets were absent.
+- The correct existing Release is tag `wang-deshun-complete-assets`, title `Wang sung`. Read-only Release metadata confirmed these seven uploaded MP4s:
+  1. `12361683_720_1280_30fps.mp4`
+  2. `5087844-sd_960_540_25fps.mp4`
+  3. `6023225-sd_640_360_25fps.mp4`
+  4. `9511841-sd_960_506_25fps.mp4`
+  5. `9512139-sd_960_540_25fps.mp4`
+  6. `9568970-sd_426_226_25fps.mp4`
+  7. Primary Wang source: `videoplayback.2.mp4`
+- The preview workflow was corrected to download six Pexels clips from this exact Release, map them to semantic names (study/gym/horse/motorcycle/runway/plane_takeoff), ffprobe them, write provenance inventory, and separately retrieve the raw Wang source. No second upload is needed.
+- **Lesson:** before any download or render, verify exact Release tag, asset names, sizes, and provenance from GitHub API. Never infer a tag from a title or prior conversation. A 404 for one guessed tag must not be reported as missing assets until all known Release tags are checked.
+
+### C. Initial workflow and source integration
+- The preview workflow was made manual-dispatch on `main` and checks out the production feature branch. It reuses existing Release assets, creates 21 raw-footage cuts, installs motion dependencies, builds narration/alignment, renders with HyperFrames, muxes audio with FFmpeg, performs strict QC, and publishes MP4/QC/SHA to a GitHub Release.
+- The intended render route is existing 2D motion/HyperFrames + FFmpeg; do not replace with a slideshow or add a heavy local Blender render.
+- An inventory-writer newline issue was corrected (JSON file must end with a real newline, not literal backslash-n): main workflow commit `1bc55d51a60da662122c422bfdd79835906d6da1`.
+- **Lesson:** workflow source must be read back from the exact branch and exact file path after each write. Check generated JSON with a parser, not visual inspection alone.
+
+### D. Voice HTTP 500 — root cause and correction
+- First preview attempt reached the Modal endpoint but narration failed with HTTP 500. The Release footage was retrieved and 21 cuts were prepared before this failure.
+- Source contract inspection showed the server loads the `suraj_v1` LoRA separately from `/voices/lora/suraj_v1`; the API `voice_name` parameter selects a reference WAV under `/voices/<voice_name>.wav`. Setup documentation registers the reference at `/voices/default.wav`.
+- The builder had incorrectly used `voice_name="suraj_v1"`, conflating the LoRA identity with the reference WAV selector.
+- Corrected builder to use `voice_name="default"` while preserving the loaded `suraj_v1` LoRA identity and all Benchmark v3 parameters. This was a source-contract inference; existence of the deployed `/voices/default.wav` was not directly inspected. The subsequent Actions run later proved endpoint synthesis succeeded with this correction.
+- Removed the unspoken scene highlight `कंडक्टर` from `s04_early_work`.
+- Static integrity check: normalized `script.md` narration equals concatenated `film.json` narration across all 21 scenes; 996 characters on each side; all 21 scenes non-empty.
+- Builder commit `68ce2b6267781ea44bbaa8404676465658d3d207`; scene correction commit `d510fbdc89c11cfd68c2428c25443244d0d6a235`; builder blob `6a49a140ebc6d336bf5477afcfa0d56043444abd`; film blob `b602ec5728e5e323df19ce90b57ba25d36aee457`.
+- **Lesson:** keep the LoRA adapter identifier and reference WAV selector as distinct fields. Confirm both against the server implementation and deployment contract. Do not assume a successful source change means the referenced server file exists; require a live synthesis test. Narration, scene text, highlights and motion cues must reconcile word-for-word.
+
+### E. Preview workflow run #11 — first failure and retry
+- Workflow run ID: `52859920446`; URL: https://github.com/sanskaroot/root-media-cloud/actions/runs/52859920446
+- Run attempt 1 failed during Modal voice generation with HTTP 500.
+- Failed job was retried. Attempt 2 used the corrected builder and completed asset retrieval and voice synthesis.
+- Runtime evidence from attempt 2 / job `163642600786`:
+  - Six Pexels Release MP4s downloaded and cuts prepared.
+  - Primary `videoplayback.2.mp4` downloaded and 21 cuts created.
+  - Voice Clone v3 returned `voice_raw.wav` duration 36.32 seconds, 24 kHz mono.
+  - Existing mastering chain created `voice_mastered.wav`, duration 30.90 seconds.
+  - Whisper word-level timestamp extraction then failed before HyperFrames render.
+- Exact exception:
+  `TypeError: open() got an unexpected keyword argument 'metadata_errors'`
+  at faster-whisper calling `av.open(..., metadata_errors="ignore")`.
+- No HyperFrames render, mux, final MP4, strict decode or output QC occurred in this run.
+- **Lesson:** a retry is not a fix. Read complete logs, isolate the first failing stage, identify package versions/API contracts, patch the cause, and only then start a new run. Never report video rendering as started when failure occurred in alignment.
+
+### F. Whisper/PyAV compatibility correction — current fix
+- Root cause: CI used unpinned `faster-whisper`; resolver installed PyAV 19.x, which removed the `metadata_errors` argument still passed by faster-whisper 1.2.1.
+- Registered and implemented exact pins: `faster-whisper==1.2.1` and `av==18.1.1`.
+- Updated the real manual-dispatch workflow on `main` and the production feature branch workflow. Existing model, Hindi language, word timestamps, VAD, voice generation, asset flow, HyperFrames, FFmpeg and QC logic were not changed.
+- Main workflow commit: `c35a6670125e9b2a2de5e7218317f5a403b9eb05`; main workflow blob: `0863cb8b0deb944e89df57ed84bb390b7944f437`.
+- Feature workflow commit: `d3c23edfe183f1f6361c2665a48c23b456a4f045`; feature workflow blob: `6ddb494473e7e71a885ac954ed4a7c9c97766723`.
+- Both files were read back from GitHub and exact pins confirmed.
+- This is source-level verification only. No fresh hosted install/transcription run has yet confirmed the pin in Actions.
+- **Critical dispatch detail:** the existing failed run was created from an earlier main commit and its old workflow definition. Retrying it may reuse that old workflow revision. A fresh manual dispatch from the updated `main` workflow is required. The connected GitHub tool can rerun failed jobs but does not expose workflow dispatch. Do not rerun run `52859920446` as a substitute for fresh dispatch.
+
+## 3. Voice and narration lock
+
+- Use the existing Modal Voice Clone Benchmark v3 client and `suraj_v1` LoRA.
+- API reference selector: `voice_name="default"`; this is not the LoRA identity.
+- Locked generation settings: Hindi `language_id="hi"`, seed 42, exaggeration 0.45, cfg_weight 0.55, temperature 0.65, speed 1.08.
+- Use the exact `master_broadcast_voice` chain from `explainer-engine-v6/voice-clone-modal/clone_client.py`, target -14.5 LUFS, LRA 4, TP -2.
+- Existing secret names only: `MODAL_VOICE_URL`, `MODAL_VOICE_API_KEY`. Never print, read, copy or change secret values. No Edge TTS fallback.
+- Full script and all 21 scene texts must remain aligned. Preview mode intentionally synthesizes the first 10 scenes only; full run must not use `--preview`.
+
+## 4. Asset and render lock
+
+- Reuse the seven files already in Release tag `wang-deshun-complete-assets`; six Pexels clips are secondary illustrative B-roll; raw Wang source is primary.
+- Verify every expected file exists, has non-trivial size, and ffprobe reports a video stream before synthesis/render.
+- Keep provenance inventory and attribution. Never label stock footage as Wang Deshun.
+- Build 21 cuts from the raw source; scene-to-cut editorial suitability must be checked, not inferred solely from cut count.
+- Preview workflow uses portrait 720×1280, 30 fps, H.264, yuv420p and AAC 192 kbps; preview duration gate 20–30 seconds.
+- HyperFrames lint and render, FFmpeg audio mux, FFprobe profile checks, full FFmpeg decode, motion checks, SHA-256, then GitHub Release publication.
+- Publish only the preview MP4 plus QC JSON and SHA file to the preview Release. Do not use Actions Artifacts as the final delivery destination.
+
+## 5. Mandatory mistake-prevention checklist — before every future run
+
+1. **REGISTER FIRST:** add the intended change, exact file, reason, risk, and acceptance gate to both `REGISTER.md` and this production register before implementation.
+2. **Branch/commit gate:** read the workflow from `main`; read the builder/assets/film files from the exact production branch. Record their current blob SHAs. Confirm the workflow checks out the intended branch.
+3. **Release gate:** verify the exact Release tag `wang-deshun-complete-assets` and all seven exact MP4 asset names. Never create a duplicate Release or ask the user to upload the existing assets again.
+4. **Dependency gate:** no unpinned ML/media packages in CI. Pin mutually compatible versions. Record `pip freeze` or `pip show` versions in Actions logs before inference. Specifically retain faster-whisper 1.2.1 with PyAV 18.1.1 until a newer tested compatible pair is deliberately registered.
+5. **Voice contract gate:** verify API selector `default` vs LoRA identity `suraj_v1`; preserve locked v3 parameters and broadcast mastering. Do not access secret values.
+6. **Text integrity gate:** compare the full script with all scene narration; ensure every highlight word actually occurs in that scene's narration. Validate JSON with a parser.
+7. **Runtime stage gates:** log and verify, in order: assets downloaded/ffprobed → raw cuts prepared → Voice Clone raw audio → mastered audio → Whisper word timestamps → HyperFrames lint → HyperFrames render → FFmpeg mux → FFprobe profile → full decode → motion QC → SHA-256 → Release upload.
+8. **No blind retry:** after failure, inspect logs for the first failing stage and exact exception. A retry is permitted only after a relevant code/dependency/config fix has been committed and read back.
+9. **Fresh workflow rule:** if the workflow definition on `main` changed, use a fresh manual dispatch. Do not assume a rerun of an old workflow run consumes the latest workflow file.
+10. **Evidence rule:** label checks as STATIC / SOURCE READ-BACK / RUNTIME. Do not claim endpoint, audio, render, QC or publication passed without corresponding Actions logs or Release read-back.
+11. **No scope creep:** no new paid API, credits, subscription, credentials, Modal deployment, public YouTube upload or destructive Release mutation without explicit user approval.
+12. **After every stage:** update this log and `REGISTER.md` with exact commit, blob SHA, run/job ID, stage result and blocker. Preserve failures as lessons; never delete or silently overwrite them.
+
+## 6. Current status and next action
+
+- **IMPLEMENTED:** Voice reference selector correction; scene highlight correction; PyAV compatibility pins in main and feature workflow.
+- **INTEGRATED:** Existing Modal v3 voice, Release assets, raw source cuts, Whisper alignment, HyperFrames/FFmpeg render and QC workflow.
+- **REUSED:** Six Pexels clips and primary Wang source already present in the Wang sung Release.
+- **TEST EVIDENCE:** Attempt 2 proved Release downloads, 21 cuts, Voice Clone raw audio and mastering. It did not prove Whisper alignment or rendering. GitHub read-back proves exact dependency pins are in both workflow files.
+- **SECURITY & EXECUTION-BOUNDARY:** No secret values accessed/changed; no new credentials, paid service, Modal deployment, asset deletion or YouTube upload.
+- **BLOCKER:** Fresh manual dispatch of updated `main` workflow is needed. After user starts it, inspect all stages and continue fixing only the first evidenced failure.
+- **STATUS: PARTIAL** — not a finished video yet.
+
+## 7. Important commit trail
+
+- Initial production registration: `979a5c09edb912ecd8470658085459e9e37be46e`
+- Correct voice reference selector: `68ce2b6267781ea44bbaa8404676465658d3d207`
+- Scene 04 highlight correction: `d510fbdc89c11cfd68c2428c25443244d0d6a235`
+- Production register evidence update: `9d02e86ea80f4ef023b5c6c3ec17bbd93f7a2801`
+- Master register evidence update: `c4a86cc3f71cda24cf173b4180143c456390ab19`
+- Pexels inventory newline correction: `1bc55d51a60da662122c422bfdd79835906d6da1`
+- Main workflow PyAV pin: `c35a6670125e9b2a2de5e7218317f5a403b9eb05`
+- Feature workflow PyAV pin: `d3c23edfe183f1f6361c2665a48c23b456a4f045`
+- Main master register dependency record: `481371aeb8c81882a3e12c4122d219979dcaa627`
+- Feature master register dependency record: `df21922959a1c13b93aa9206f69a9b2822c85871`
+- Production register dependency record: `e19e33082ba3e2f60d17a50f35b249f29c06e889`
+
+**This document is the canonical retrospective and prevention checklist. Append new verified events; do not replace earlier failure history.**
