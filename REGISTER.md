@@ -1381,3 +1381,16 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 - Authentic Wang Deshun photo/video reuse rights remain unverified. Pexels assets are contextual substitutes, not subject footage.
 
 **STATUS: PARTIAL** — production plan and preview pipeline committed; media download, preview render, runtime QC and full render remain pending.
+
+
+## Wang Deshun Biography Short — Suraj LoRA voice integration — 2026-12-31
+
+**Status: PARTIAL** — Existing self-hosted Chatterbox `suraj_v1` LoRA integration committed to `feat/wang-deshun-short-20261231`; preview has not run.
+
+- **IMPLEMENTED:** Replaced Edge TTS in `videos/wang-deshun-biography/build_wang_deshun.py` with the existing `explainer-engine-v6/voice-clone-modal/clone_client.py` client. Each scene is synthesized using Hindi / default voice / exaggeration 0.45 / CFG 0.55 / temperature 0.65 / seed 42; the stitched voice uses the existing broadcast mastering helper at speed 1.08.
+- **INTEGRATED:** Preview workflow now passes `MODAL_VOICE_URL` and `MODAL_VOICE_API_KEY` from GitHub Actions secrets and no longer installs Edge TTS. Missing secrets fail closed; no fallback voice is permitted.
+- **REUSED:** Existing `suraj_v1` LoRA and voice client; no new model, endpoint, or credential created.
+- **TEST EVIDENCE:** GitHub write/read integration only. No Modal request, audio generation, word-timing run, workflow dispatch, MP4 render, decode, or QC was performed. Voice endpoint and secret availability remain unverified.
+- **SECURITY & EXECUTION-BOUNDARY:** Secret values were not read, printed, or changed. No endpoint request was made. Manual preview only; full render remains approval-gated.
+- **SHA:** Builder commit `66669a2f362da268218320d4d8163fe72c0e3fb8`; workflow commit `1ce7b306f3e7146a272431d5327a5b320aa037db`.
+- **BLOCKERS:** Confirm existing GitHub secrets are configured and start preview manually; authentic Wang Deshun media still needs reuse permission or licensed sources.
