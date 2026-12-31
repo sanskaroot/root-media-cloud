@@ -135,3 +135,22 @@ Create reusable collections: `BRIDGE_ENV`, `HANGER_SYSTEM`, `PROTECTIVE_HOODS`, 
 The repository already contains `.github/workflows/blender-3d-benchmark.yml` (blob SHA `4fd229980078932cbba455e2031721205e83bb73`). It uses an Ubuntu 24.04 GitHub-hosted runner, installs FFmpeg/Python, downloads pinned Blender 5.2.5, and allows up to 45 minutes. Its existing test output is a silent 10-second 1280×720, 24 fps MP4 benchmark (240 PNG frames).
 
 **Reuse decision:** reuse its pinned Blender acquisition / background-render pattern as the starting point for a dedicated Howrah visual-only job. Do not reuse its landscape dimensions, 24 fps target, Lion/Rabbit scene, or assume its benchmark proves production readiness. The current workflow does not establish WebP/GIF encoder availability or 1080×1920 performance. Those must be checked in the Howrah preflight. The existing workflow has not been dispatched as part of this plan lock.
+
+
+---
+
+## 7. User clarification — Blender is the actual production path
+
+The 22-clip Wan 2.2 / Explainer Engine v7.4 description supplied later was **reference material only**, not an instruction to change tools. It does not supersede the Blender production brief.
+
+**Execution decision:**
+- Blender remains the primary and actual renderer for this video.
+- Build genuine animated 3D scenes: bridge environment, structural steel and hanger assemblies, protective hoods, corrosion detail, fibreglass cover, medical 3D explanation, animated camera and environmental movement.
+- Render natural moving footage from Blender. Do not substitute still images, photo zooms, slideshow edits or overlay-only motion.
+- Keep the locked **Balanced + Hybrid** visual direction and the exact 11-scene narration map above.
+- Reuse the existing Maya2 voice Release and scene WAVs. Never regenerate TTS during visual retries.
+- FFmpeg may be used downstream for encoding, muxing and audio synchronization; it must not be treated as a substitute for genuine 3D scene animation.
+- Wan 2.2 generation, Modal H100 metered spend, user-generated 22-clip handoff and Explainer Engine v7.4 as primary renderer are **out of scope**. No Wan/Modal spend is required or authorized.
+- The 29 shot IDs in Sections 4–5 remain the Blender shot plan. Build reusable 3D assets and animate them across these shots; render in small validated batches.
+
+**Next execution gate:** manually run the already implemented Blender environment preflight workflow, review the actual runner report, then build and render a small Blender proof scene. No production render should be claimed until its output is actually present and decoded.
