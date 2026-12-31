@@ -40,7 +40,7 @@ def synthesize(preview=False):
     AUDIO.mkdir(parents=True, exist_ok=True)
     SEGDIR.mkdir(parents=True, exist_ok=True)
     selected = FILM["scenes"][:10] if preview else FILM["scenes"]
-    wavs, timed, cursor = [], [], 0.20
+    wavs, timed, cursor = [], [], 0.0
     for i, scene in enumerate(selected):
         raw = SEGDIR / f"{i:02d}_{scene['id']}_raw.wav"
         wav = SEGDIR / f"{i:02d}_{scene['id']}.wav"
