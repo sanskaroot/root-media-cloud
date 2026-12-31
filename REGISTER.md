@@ -1607,3 +1607,11 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 - **READ-BACK:** Workflow blob `480a6ff1102c4da3b74391cbf8b23d5bd9a381bb`; checks confirm no apt-get, Azure/Speech SDK, or alternate TTS provider; existing Modal Voice Clone v3 path remains configured.
 - **RUNTIME:** Fresh push run `52872332930` created at `2026-12-31T00:40:22Z`, currently pending behind previous run `52870460251`, which still holds the preview concurrency group. No new runtime success claimed.
 - **STATUS: PARTIAL** — workflow corrected and read back; hosted execution and preview remain pending.
+
+
+## Wang Deshun apt-free runner regression — root cause and corrective plan — 2026-12-31
+- **RUNTIME FAILURE:** Fresh run `52872332930` failed at `Verify runner tools and install pinned transcription dependencies`, exit code 1. Job log shows `command -v ffmpeg` exits immediately because FFmpeg is absent from hosted `ubuntu-26.04`; Python/Node setup succeeded. This failure was introduced by the apt-free workflow change `7db04c2`; the assumption that runner includes FFmpeg was false.
+- **POSITIVE RUNTIME EVIDENCE:** Previous run `52870460251` completed successfully, including all six Pexels assets, raw Wang source and 21 cuts, Modal Voice Clone v3 synthesis, Whisper alignment (92 aligned words), HyperFrames lint (0 errors, 0 warnings), 23.566s render, strict full decode and profile/motion QC, SHA-256 and Release publication. Preview Release API confirms `wang-deshun-preview.mp4` (7,053,455 bytes), `.sha256`, and QC JSON exist.
+- **CORRECTIVE PLAN REGISTERED:** Restore FFmpeg installation in runner setup using `sudo apt-get update -qq` and `sudo apt-get install -y --no-install-recommends ffmpeg`; do not install system Noto fonts because project-local Noto Sans Devanagari font is bundled and validated. Keep Whisper/PyAV pins and Modal LoRA voice route unchanged. The apt-free runner check is not valid for this GitHub image.
+- **AZURE DISTINCTION:** No Azure TTS/API/SDK is required or invoked by the narration workflow. The runner log's `Cloud: Azure` identifies GitHub's underlying hosted-runner infrastructure, not an Azure speech service. Do not conflate the two.
+- **STATUS:** PARTIAL — preview already published by prior successful run; new apt-free attempt failed; corrective workflow restoration pending.
