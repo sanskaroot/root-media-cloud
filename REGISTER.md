@@ -1595,3 +1595,13 @@ This is the mandatory top-level control record for the Wang Deshun Short. The co
 - No output release is claimed until the Actions run and release asset are verified.
 
 **Status at registration:** REGISTERED — implementation and execution pending.
+
+
+## SYA uploader correction — Maya2 revoice target — 2026-12-31
+- **ROOT CAUSE:** Previous SYA run 52925685287 used stale default Release wan22-doc-1min-voiced and old asset; the idempotency ledger returned IDEMPOTENT_SKIP and old YouTube ID WxABK83a_tA.
+- **CORRECTION:** Updated only the existing .github/workflows/sya-lean-private-upload.yml dispatch defaults to Release tag antigravity-maya2-revoice-final, asset antigravity-maya2-revoice-final.mp4, and fresh request ID MAYA2-REVOICE-20261231-B1.
+- **PRESERVED:** Existing SYA uploader script, resumable upload, ledger, FFprobe QC, OAuth secrets, category, metadata, and PRIVACY_STATUS=private. No new uploader or credentials.
+- **COMMIT:** f7ef2d4ecef7ab2b5c3104b853219834712bde29.
+- **DISPATCH LIMITATION:** Available GitHub connection supports repository file writes and Actions reads/reruns, but does not expose workflow_dispatch. No new upload has been started from this chat. User must open the existing workflow and press Run workflow once; corrected defaults are prefilled.
+- **VERIFY AFTER RUN:** Require exact new Release + asset, FFprobe QC PASS, UPLOAD_SUCCESS with new video ID, LEDGER_RECORDED, and YouTube privacy private. Do not accept IDEMPOTENT_SKIP as a new upload.
+- **STATUS:** PARTIAL — workflow defaults corrected and committed; actual YouTube upload pending manual dispatch.
