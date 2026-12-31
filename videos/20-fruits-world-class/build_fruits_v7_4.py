@@ -3,7 +3,7 @@
 import argparse, asyncio, json, os, re, subprocess, sys, time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
-REPO=ROOT.parents[2]
+REPO=ROOT.parents[1]
 VOICE=REPO/"explainer-engine-v6"/"voice-clone-modal"
 sys.path.insert(0,str(VOICE))
 from clone_client import call_modal_clone, master_broadcast_voice
