@@ -106,3 +106,12 @@ python3 explainer-engine-v6/voice-clone-modal/clone_client.py \
 - **QC:** Verify playable MP3, actual duration, stream format, non-silent audio, and SHA-256. Target narration is approximately 60 seconds; report actual measured duration rather than claiming exactly 60 seconds.
 - **Failure handling:** Preserve safe HTTP status and response-body diagnostics (never print API keys); fail if Modal returns non-audio or if output QC fails.
 - **Scope:** Generate TTS only. No video build, YouTube upload, voice re-registration, LoRA retraining, Azure, or paid Model API calls.
+
+
+## 5. Endpoint Routing Root Cause & Corrective Action (2026-12-31)
+
+- **Observed failure:** Plant Thoughts workflow returned HTTP 500 because `MODAL_VOICE_URL` routed the request to the archived `sanskaroot-voice-cloner` (Chatterbox LoRA `suraj_v1`) app. That app attempted to resolve `suraj_maya2.wav` in the legacy voice volume and raised `FileNotFoundError`.
+- **Routing evidence:** The legacy app logged the failed POST; `sanskaroot-maya2-cloner` had no corresponding request in the same time window. Maya2 startup log separately confirmed `suraj_maya2` registered from `/voices/maya2_ref/ref.wav`.
+- **Correct route:** Use the Maya2 Live POST Endpoint already specified in Section 3 directly in the Maya2-only workflow. Keep `MODAL_VOICE_API_KEY` as the existing GitHub secret. Do **not** add a new secret and do **not** change the shared `MODAL_VOICE_URL`, because archived Chatterbox workflows still depend on it.
+- **Scope:** Correct only `.github/workflows/maya2-plant-thoughts-tts.yml`; preserve the existing locked voice, client/mastering helper, release destination, and old workflows. No Azure, retraining, or new Modal deployment.
+- **Verification gate:** A successful run must show the Maya2 app receiving the POST, valid WAV response, mastered mono 48 kHz MP3, decode QC, measured duration, SHA-256, and Release upload. Do not report success without all evidence.
