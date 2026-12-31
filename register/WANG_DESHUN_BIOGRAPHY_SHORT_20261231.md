@@ -80,3 +80,13 @@ Create an original Hindi motivational biography Short based on the user-provided
 4. **Run `faster-whisper` on `48 kHz` WAV (`vad_filter=False` or `min_silence_duration_ms=400`):**
    - With `clone_client.py` outputting `-ar 48000`, `WhisperModel("small", device="cpu", compute_type="int8")` extracts full word timestamps cleanly.
 
+
+
+## Standalone Maya2 TTS audio — REGISTER FIRST — 2026-12-31
+- **USER REQUEST:** Generate and deliver the complete existing Wang Deshun Hindi narration as a standalone MP3 first. Do not begin video audio replacement until the MP3 has been generated and QC/read-back verified.
+- **SOURCE:** `videos/wang-deshun-biography/script.md` on `feat/wang-deshun-short-20261231`; use its exact UTF-8 script without rewriting or shortening.
+- **VOICE:** Existing Maya2 Native v4.0 endpoint; `voice_name=suraj_maya2`, `language_id=hi`, `exaggeration=0.45`, `cfg_weight=0.55`, `temperature=0.65`, `seed=42`; use existing `MODAL_VOICE_API_KEY` secret by name only and `clone_client.master_broadcast_voice(..., speed=1.0)`.
+- **OUTPUT:** MP3, 48 kHz mono, 192 kbps; write QC JSON including source script SHA-256, audio SHA-256, duration, byte size, stream metadata and full-decode result. Publish directly to dedicated Release tag `wang-deshun-maya2-tts`; no Actions artifacts.
+- **SEPARATION:** This phase only creates the MP3. Do not download, edit, mux, overwrite or replace audio in the Wang sung source video during this phase. Video replacement is a separate user-confirmed next stage.
+- **SECURITY:** No new secret, paid API, voice retraining, Azure/Edge TTS, public YouTube upload, Release deletion or source mutation.
+- **STATUS AT REGISTRATION:** REGISTERED; implementation and hosted synthesis pending.
