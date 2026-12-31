@@ -90,3 +90,11 @@ Create an original Hindi motivational biography Short based on the user-provided
 - **SEPARATION:** This phase only creates the MP3. Do not download, edit, mux, overwrite or replace audio in the Wang sung source video during this phase. Video replacement is a separate user-confirmed next stage.
 - **SECURITY:** No new secret, paid API, voice retraining, Azure/Edge TTS, public YouTube upload, Release deletion or source mutation.
 - **STATUS AT REGISTRATION:** REGISTERED; implementation and hosted synthesis pending.
+
+
+## Standalone TTS QC repair — REGISTER FIRST — 2026-12-31
+- **Observed failure:** Run `52927597984` completed Maya2 synthesis and MP3 mastering, then failed at the stream metadata gate because `ffprobe` JSON represents `sample_rate` as the string `"48000"`, while the workflow compared it to integer `48000`.
+- **Repair:** Normalize `sample_rate` and `channels` to integers before comparisons; preserve codec, duration, full-decode and exact script-hash gates. Keep the same Maya2 voice and synthesis parameters.
+- **Recovery boundary:** The failed run did not publish the MP3 to the dedicated Release. A corrected run may synthesize again using the same registered endpoint; no source video changes.
+- **Verification:** Require a successful new Actions run and confirm both MP3 and QC JSON assets in Release `wang-deshun-maya2-tts` before marking complete.
+- **Status:** REPAIR REGISTERED; implementation pending.
