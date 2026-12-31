@@ -1992,3 +1992,17 @@ Keep a high-quality, regenerable master and derive delivery formats from it. Do 
 **Priority lock:** Stage 1 video production takes precedence. JSON library work must not delay it. Earlier JSON architecture entries remain the Stage 2 target and are superseded only as to execution order.
 
 **Status:** SEQUENCING REGISTERED. No new visual asset, video, JSON catalog, search engine or resolver has been generated/implemented by this register update.
+
+
+## Howrah Bridge + Gutka — Balanced / Hybrid Blender production plan lock — 2026-12-31
+
+- **USER-LOCKED SETTINGS:** Render strategy BALANCED; visual style HYBRID (cinematic 3D + engineering cutaways + medical infographic + motion graphics).
+- **SOURCE VERIFIED:** Release `howrah-bridge-3d-voice-v1`; successful voice-only workflow run `52968232604`; Actions artifact `18331367399` (`howrah-bridge-voice-stage-evidence`). Artifact ZIP downloaded and inspected. Exact 11 scene narration strings, scene durations and boundaries read from `voice_manifest.json`.
+- **VOICE REUSE LOCK:** Maya2 Native v4.0 / `suraj_maya2`; existing `voice_mastered.mp3` SHA-256 `be1f692e4508a3d6d30951f864368d5b72bbdbf1918f5f575be77d5dd2b3eb93`; manifest SHA-256 `1d0264b4bf4a608fc2113c34248a29a45a1039b381c6ddb76b88bf461399d019`; 11 scenes / 107.416s / 48kHz mono / full decode PASS. No TTS regeneration on visual render or retries.
+- **SHOT PLAN:** 29 unique shots across 11 narration scenes, tied to exact manifest scene boundaries; within-scene edit points explicitly marked proposed, not word-level timestamps. Engineering factual guardrails: damage is to protective steel hoods, 6mm→3mm applies only to covers, no imminent-collapse claim. Quitline remains 1800-112-356.
+- **OUTPUT LOCK:** 9:16, 1080×1920, 30fps; Blender Eevee Balanced settings; animated WebP preferred for compact motion loops, GIF only for suitable short simple loops/previews, static WebP for stills; PNG masters only where transparency/compositing/revision needs them. Final film remains MP4 via existing FFmpeg/HyperFrames lane.
+- **DEFERRED:** JSON footage catalog/search/resolver remains Stage 2, after this video's visual assets and QC.
+- **PLAN FILE:** `register/HOWRAH_BRIDGE_GUTKA_BLENDER_PRODUCTION_PLAN.md` (created after this register-first entry).
+- **Execution boundary:** plan lock only. No Blender render, workflow dispatch, TTS call, paid service, credential change, deletion or media overwrite has been performed.
+- **Next gate:** verify Blender + FFmpeg + WebP/GIF encoders on selected cloud runner/host; run one small smoke test; only then render the 29 approved shot IDs.
+- **Status:** PLAN LOCKED / SOURCE MANIFEST VERIFIED / BLENDER PREFLIGHT PENDING.
