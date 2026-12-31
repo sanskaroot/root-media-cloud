@@ -108,3 +108,14 @@ IMPLEMENTED / INTEGRATED / REUSED / TEST EVIDENCE / SECURITY & EXECUTION-BOUNDAR
 7. **Register evidence.** Record cache location, asset count, manifest/hash verification, reuse-versus-new-generation counts, and the run/commit evidence in both the project production register and MASTER_REGISTER. Never claim durable caching until a subsequent run has actually retrieved and reused the cache successfully.
 
 **ABSOLUTE PROHIBITION:** Repeatedly paying to create the same voice/audio/visual asset is wasteful and forbidden. **GENERATE ONCE → SAVE DURABLY → VERIFY HASH → REUSE ON EVERY RETRY.** Any exception requires the user's explicit, informed approval before the generation call.
+
+
+## Voice-first split and durable cache implementation — 2026-12-31
+- **Recovery:** Checked run `52953945164` and `52955769937` artifact inventories; both empty. No matching 20-fruit Release exists in the repository's current Release inventory. Earlier 22 generated voice segments are not recoverable through the accessible GitHub storage.
+- **IMPLEMENTED:** `.github/workflows/20-fruits-world-class-v7-4.yml` is now voice-only. It runs Maya2 Native v4 for 22 segments, validates all WAVs, mastered voice, BGM and the 22-segment/20-fruit manifest, full-decodes the audio, and writes SHA-256 hashes.
+- **DURABLE SAVE:** Publishes all 22 individual WAVs, `voice_mastered.wav`, `bgm.m4a`, `reel_data.json`, `voice_manifest.json`, and `voice-sha256.txt` to Release `20-fruits-world-class-voice-v1`; also uploads a 90-day Actions artifact backup. Existing Release is immutable for this workflow: if present, generation stops instead of overwriting or regenerating.
+- **SEPARATION GATE:** Video rendering is not part of this workflow. A separate render-only workflow must download the exact Release assets, verify SHA-256, and use no Maya2/TTS command. It will only be enabled after Release readback passes.
+- **INTEGRATED/REUSED:** Existing Maya2 Native v4 client `clone_client.py`, existing Modal endpoint secrets and FFmpeg. No new credentials, voice provider, video model or renderer.
+- **TEST EVIDENCE:** Workflow commit `57c9fe3dfb1cb35f24646f760430d8b5722fe3b8`; workflow blob SHA `dca4e3f4ce6490674729f3ff1f66c870d88151c3`. Commit-run lookup returned no associated run at the time of this entry. No generation/Release upload is claimed.
+- **SECURITY & EXECUTION-BOUNDARY:** Existing GitHub secrets only; secret values never printed. User explicitly authorized one Maya2 regeneration if the previous audio could not be recovered.
+- **STATUS:** PARTIAL — voice-only workflow committed; actual 22-segment generation and Release verification pending. No video render started.
