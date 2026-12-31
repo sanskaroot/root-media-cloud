@@ -2006,3 +2006,15 @@ Keep a high-quality, regenerable master and derive delivery formats from it. Do 
 - **Execution boundary:** plan lock only. No Blender render, workflow dispatch, TTS call, paid service, credential change, deletion or media overwrite has been performed.
 - **Next gate:** verify Blender + FFmpeg + WebP/GIF encoders on selected cloud runner/host; run one small smoke test; only then render the 29 approved shot IDs.
 - **Status:** PLAN LOCKED / SOURCE MANIFEST VERIFIED / BLENDER PREFLIGHT PENDING.
+
+
+### Howrah Bridge + Gutka Blender plan file committed and verified — 2026-12-31
+
+- Detailed plan file: `register/HOWRAH_BRIDGE_GUTKA_BLENDER_PRODUCTION_PLAN.md`.
+- Plan commit: `e47fad052a716f9c622f931d6f9dce0ea161a2d3`.
+- Plan blob SHA (readback): `36ad758a555eaea9ba4dc4476af6e4d83a8fc994`.
+- Master register plan-lock commit: `78c558721db80a7bf992946b435c5028f9714dc7`; master blob SHA at plan lock: `42aec9ec534e5b0fdc9f69fef58e537adbc134b0`.
+- **Readback:** detailed plan fetched from `main`; 12,056 characters; final shot `S11-C` and total narration duration `107.416` verified. MASTER_REGISTER fetched again and plan-file reference verified.
+- **IMPLEMENTED:** planning/register artifacts only. No Blender scenes, GIFs, WebPs or MP4 have been rendered.
+- **Next gate:** cloud runner/host Blender + FFmpeg + encoders preflight and one low-resolution proof; execution remains pending.
+- **Status:** PLAN GREEN / RENDER PARTIAL (not started).
