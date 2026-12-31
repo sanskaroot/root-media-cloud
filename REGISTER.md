@@ -1505,3 +1505,12 @@ This is the mandatory top-level control record for the Wang Deshun Short. The co
 - **IMPLEMENTED:** Set the initial scene cursor to `0.0`; scene 1 now starts at the first audible sample after the mastering chain's leading-silence removal. The 90 ms inter-scene pauses remain in the timeline. This is source-level alignment logic; exact runtime offset must still be checked against Whisper timestamps.
 - **TEST EVIDENCE:** Builder read-back blob `e1ea11d3fb7f4bc3c9a61ca7be3a091cfc3c43c5` confirms cursor 0.0, reverse end fade, per-segment atempo 1.08 and master speed 1.0. Commit `8f1ee437d74b689c8dcfed85346dae2c36290b8d`.
 - **STATUS:** PARTIAL — source correction committed/read back; audio/Whisper runtime alignment not yet proven.
+
+
+## Wang Deshun preview remediation — implementation committed — 2026-12-31
+- Feature branch `feat/wang-deshun-short-20261231`, commit `0e355c433db8698dc22c202349a9c8c6d5b3c8f5`.
+- Bundled the official Noto Sans Devanagari font with SIL OFL 1.1 license; generated HTML declares local `@font-face`, and workflow checks the font file exists.
+- Preview builder now uses seven opening scenes and enforces a measured 20–30 second narration duration before continuing.
+- Source read-back confirms builder/workflow/storyboard/credits/font/license files. Python/font runtime validation, HyperFrames lint, hosted render, strict decode, motion QC and Release publication are still pending.
+- Existing Modal Voice Clone Benchmark v3 `suraj_v1`, source Release assets, and user approval gate for full render are preserved. No paid service, new credential, secret access, public upload or destructive Release action.
+- **STATUS: PARTIAL** — implementation committed; fresh hosted preview verification pending.
