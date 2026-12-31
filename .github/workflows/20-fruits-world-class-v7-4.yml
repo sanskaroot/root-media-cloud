@@ -30,6 +30,20 @@ jobs:
           sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra
           pip install --no-cache-dir faster-whisper
           npm install --prefix explainer-engine-v7/meta-muse-v7-4
+      - name: Preflight registered Maya2 endpoint configuration
+        env:
+          MODAL_VOICE_URL: ${{ secrets.MODAL_VOICE_URL }}
+          MODAL_VOICE_API_KEY: ${{ secrets.MODAL_VOICE_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os, urllib.parse
+          u=os.environ.get('MODAL_VOICE_URL','').strip()
+          k=os.environ.get('MODAL_VOICE_API_KEY','').strip()
+          p=urllib.parse.urlparse(u)
+          assert p.scheme == 'https' and p.netloc, 'MODAL_VOICE_URL must be a valid HTTPS URL'
+          assert k, 'MODAL_VOICE_API_KEY is missing'
+          print('MAYA2_ENDPOINT_PREFLIGHT_OK')
+          PY
       - name: Generate full Maya2 Native v4 narration and SVG scene data
         working-directory: videos/20-fruits-world-class
         env:
