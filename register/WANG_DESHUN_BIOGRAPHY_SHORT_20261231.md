@@ -286,3 +286,14 @@ Create an original Hindi motivational biography Short based on the user-provided
 - **ACCEPTANCE GATES:** Verify the font file is valid WOFF2 and contains Devanagari glyphs; compile Python; verify HTML generation includes the local font face and no undeclared Noto family; verify preview selects seven scenes and enforces 20–30 seconds; run fresh hosted preview; require lint PASS, render, strict full decode, 720x1280/30fps/H.264/yuv420p/AAC, motion QC, SHA-256 and Release read-back before user review.
 - **PRESERVE:** Existing Suraj Voice Clone Benchmark v3 + `suraj_v1` LoRA and locked voice settings, six Pexels assets, 21 raw cuts, word-level Whisper alignment, scene/motion mapping, original output profile, free-first boundary and no public YouTube upload. No paid font service, new credentials, secrets, destructive Release changes or source-asset deletion.
 - **STATUS AT REGISTRATION:** PARTIAL — root causes runtime-confirmed; font bundle and preview-duration guard implementation pending. No preview MP4 exists from run 52868191057.
+
+
+### Preview blocker remediation — local Devanagari font + 7-scene duration gate — implementation — 2026-12-31
+- **IMPLEMENTED:** Bundled the official Noto Sans Devanagari variable TTF in `videos/wang-deshun-biography/assets/fonts/NotoSansDevanagari.ttf`; bundled its SIL Open Font License 1.1 text alongside it. Font source is the Google Fonts repository pinned to commit `2fe1e8c6b137fb13041a7cfca6fdcd8a910ea4dc`.
+- **IMPLEMENTED:** Generated HTML now declares a project-local `@font-face` for Noto Sans Devanagari and references the checked-in font file; the workflow has a fail-fast `test -s` check before HyperFrames lint/render.
+- **IMPLEMENTED:** Preview now selects the first seven scenes rather than ten and the builder fails closed unless the measured mastered narration is within 20–30 seconds. Storyboard and credits record the seven-scene preview and font provenance/license.
+- **COMMIT:** `0e355c433db8698dc22c202349a9c8c6d5b3c8f5`.
+- **SOURCE READ-BACK:** Builder blob `f419c0a8f85d0ee1f5dd84ad1010b48016d02c4b`; workflow blob `be0f45ca301721608a10afa5c21d70c84228e07a`; storyboard blob `5fd7bc8d607f56d8e1b139331b9f04bb2836b1bf`; credits blob `6e2d56988bf362e3ddc9073467ae0e08fc807044`; font blob `163f04bddc5a96fc523e4080466cac5c588f6594`; OFL blob `cd2cc5c94b4151933eba6ee508e3975274d6fa07`.
+- **NOT YET TESTED:** Python compile, font parser/glyph coverage, HyperFrames lint, hosted narration duration for the first seven scenes, render, strict decode, motion QC and preview Release publication. Source read-back is not runtime proof.
+- **BOUNDARY:** No voice substitution; Modal `suraj_v1` settings, existing assets, source cuts, and full-render approval gate unchanged. No secrets accessed, paid font/API, public YouTube upload, or destructive Release changes.
+- **STATUS:** PARTIAL — remediation committed and source read-back verified; runtime validation pending.
