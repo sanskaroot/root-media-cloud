@@ -83,7 +83,7 @@ def main():
  for i,(txt,meta) in enumerate(lines):
   p=sd/f"{i:02d}.wav"
   print(f"[MAYA2_NATIVE_V4] segment {i+1}/{len(lines)}")
-  data=call_modal_clone(url=url,api_key=key,text=txt,voice_name="suraj_maya2",language_id="hi",exaggeration=0.45,cfg_weight=0.55,temperature=0.65,seed=42)
+  data=call_modal_clone(url=url,api_key=key,text=txt,voice_name="default",language_id="hi",exaggeration=0.45,cfg_weight=0.55,temperature=0.65,seed=42)
   p.write_bytes(data); wavs.append(p)
   time.sleep(.25)
  concat=ad/"voice_concat.txt"; concat.write_text("".join(f"file '{p.resolve()}'\n" for p in wavs),encoding="utf-8")
