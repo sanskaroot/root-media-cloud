@@ -1488,3 +1488,13 @@ This is the mandatory top-level control record for the Wang Deshun Short. The co
 - **STATUS: PARTIAL.** No completed preview or final video is claimed.
 
 **CANONICAL HISTORY:** [Detailed end-to-end history and guardrails](register/WANG_DESHUN_PROCESS_HISTORY_AND_GUARDRAILS_20261231.md).
+
+
+### Wang Deshun — audio fade + 1.08x scene-timing fix — implementation evidence — 2026-12-31
+- **IMPLEMENTED ON PRODUCTION BRANCH:** `feat/wang-deshun-short-20261231` builder now uses a reverse-based 18 ms end fade (no zero-origin fade-out), applies `atempo=1.08` per segment before measuring scene durations, and invokes `master_broadcast_voice(..., speed=1.0)` to avoid double speed-up. Feature-branch `clone_client.py` explicitly outputs at 48 kHz.
+- **SOURCE READ-BACK:** Builder blob `652f817a6cb6168602a2500252c805fb79ba99ad`; clone-client blob `38546112e82e509dfacb6fd3eeb1c7b63f78d8dd`. Builder source no longer contains `afade=t=out:d=0.018`; reverse fade, segment tempo and speed=1.0 mastering are present. Clone-client source contains `-ar 48000`.
+- **COMMITS:** Builder `c111e45ff3f914de91ace30d8a3f6076743b2e8b`; feature clone-client `47a5e8de8453e673748643163ce7da37e692f4ce`; feature production register `44bfdb5c0a8bc153752a2d51a29ca958f641750c`; feature master register `47d8da0643a57a292fdb923d0ae032e124b85e28`; canonical process history `9bb8218af00ae1778d953303f0a8fb45bcb86ab8`.
+- **TEST EVIDENCE:** Static source read-back only. Python compile/audio regression, hosted Modal synthesis, Whisper word timestamps, HyperFrames render, FFprobe/full decode, motion QC and preview Release publication remain unverified.
+- **SECURITY & EXECUTION-BOUNDARY:** Existing Voice Clone v3 and `suraj_v1` LoRA retained; no secret values accessed/changed, no credentials, paid API, Modal deployment, Release mutation/deletion, YouTube upload or workflow dispatch.
+- **BLOCKER:** A fresh manual preview run must be started to validate non-silent audio and downstream stages. Old failed runs are not proof of the corrected source.
+- **STATUS: PARTIAL** — registered, implemented, committed and source-read-back verified; runtime preview pending.
