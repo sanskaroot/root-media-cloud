@@ -46,3 +46,11 @@ The connected GitHub interface can write repository files and inspect Actions, b
 
 ## Completion report template
 IMPLEMENTED / INTEGRATED / REUSED / TEST EVIDENCE / SECURITY & EXECUTION-BOUNDARY / SHA / BLOCKERS.
+
+
+## Additional engine audit — 2026-12-31
+- Inspected `.github/workflows/wan22-doc-1min-voiced.yml` and `tools/wan22-modal/build_wan22_doc_voiced.py`.
+- This is not a valid renderer for the requested film: it consumes the fixed `wan22_doc_raw_352x640.mp4` input (the checked-in asset is 3,986,976 bytes), runs a fixed 12-line nature-science narration in 12 × 5-second slots, and outputs a 1-minute 9:16 video. It does not accept this project's 20-fruit script, storyboard, or 5:41 timeline.
+- The workflow's own release notes mention a Modal H100 generation cost of approximately US$0.29 for that separate 1-minute source. This is a paid path and is not authorized for this project; no paid call was made.
+- No GitHub workflow-dispatch action is exposed by the connected GitHub tools. A run was not triggered, and no MP4/QC result is claimed.
+- Next valid implementation must use the registered v7.4 engine with a dedicated 16:9 scene package and a verified asset-generation path, or obtain explicit approval for a priced generation route. Reusing the unrelated 1-minute Wan asset would be a false completion and is prohibited.
