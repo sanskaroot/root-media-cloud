@@ -29,7 +29,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra
           pip install --no-cache-dir faster-whisper
-          npm install --prefix explainer-engine-v7/meta-muse-v7-4
+          npm install --prefix explainer-engine-v7/meta-muse-v7-4\n          npm install --prefix videos/20-fruits-world-class @fontsource/noto-sans-devanagari\n          mkdir -p videos/20-fruits-world-class/assets/vendor videos/20-fruits-world-class/assets/fonts\n          cp explainer-engine-v7/meta-muse-v7-4/node_modules/gsap/dist/gsap.min.js videos/20-fruits-world-class/assets/vendor/gsap.min.js\n          cp videos/20-fruits-world-class/node_modules/@fontsource/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-400-normal.woff2 videos/20-fruits-world-class/assets/fonts/
       - name: Preflight registered Maya2 endpoint configuration
         env:
           MODAL_VOICE_URL: ${{ secrets.MODAL_VOICE_URL }}
