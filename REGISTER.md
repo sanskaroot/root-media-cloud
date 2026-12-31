@@ -1569,3 +1569,29 @@ This is the mandatory top-level control record for the Wang Deshun Short. The co
 - **CLEANUP:** All temporary Modal apps (`wan22-doc-downloads`, `wan22-doc-1min-360p`, `wan22-lightning-batch-test`) are `stopped`.
 - **STATUS:** **DONE / VERIFIED**.
 
+
+
+## Antigravity source video + Maya2 Native v4.0 voice replacement — 2026-12-31
+
+**User-requested outcome**
+- Take the existing 30.7 MB vertical source video from Release `wan22-doc-1min-voiced` (`wan22-doc-1min-voiced-1080x1920.mp4`; 30,741,323 bytes).
+- Replace/mute its entire existing audio track; do not mix the old narration back in.
+- Use the already-generated full-length Maya2 Native v4.0 Hindi narration from Release `plant-thoughts-maya2-tts` (`plant-thoughts-maya2-hindi-tts.mp3`; 1,660,076 bytes).
+- Never trim, speed up, or shorten the narration. Extend/loop the source video as needed to cover the full narration duration.
+- Publish the final MP4 to a new GitHub Release, not an Actions artifact.
+
+**Execution design**
+- GitHub Actions + FFmpeg only; no Azure, paid APIs, new credentials, or local laptop rendering.
+- Download exact source assets by release tag and exact asset filename.
+- Probe both inputs; fail closed if either stream is missing or audio duration is invalid.
+- Loop video frames as needed and map only source video + new Maya2 audio; discard original audio completely.
+- Encode final MP4 with H.264/AAC, retain source frame size, 30 fps, yuv420p; set output duration from the full narration duration.
+- Run ffprobe and full decode QC; publish final MP4 + QC JSON to release tag `antigravity-maya2-revoice-final`.
+- Workflow is triggered by its own first commit on main and also supports manual dispatch.
+
+**Acceptance / evidence**
+- Final duration must cover the full Maya2 narration; narration must remain at original speed and complete.
+- Final MP4 must have exactly one video stream and one new audio stream; original source audio must not be mapped.
+- No output release is claimed until the Actions run and release asset are verified.
+
+**Status at registration:** REGISTERED — implementation and execution pending.
