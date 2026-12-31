@@ -4,6 +4,7 @@ on:
     paths:
       - .github/workflows/howrah-bridge-maya2-voice.yml
       - videos/howrah-bridge-gutkha-3d/voice-script.txt
+      - videos/howrah-bridge-gutkha-3d/build_voice.py
   workflow_dispatch:
 permissions:
   contents: write
@@ -13,7 +14,7 @@ concurrency:
 jobs:
   voice:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - name: Checkout registered project
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -31,108 +32,56 @@ jobs:
           MODAL_VOICE_API_KEY: ${{ secrets.MODAL_VOICE_API_KEY }}
         run: |
           python3 - <<'PY'
-          import os, urllib.parse
-          url=os.environ.get("MODAL_VOICE_URL","").strip()
-          key=os.environ.get("MODAL_VOICE_API_KEY","").strip()
-          parsed=urllib.parse.urlparse(url)
-          assert parsed.scheme == "https" and parsed.netloc, "Existing MODAL_VOICE_URL secret is missing or invalid"
-          assert key, "Existing MODAL_VOICE_API_KEY secret is missing"
-          print("MAYA2_ENDPOINT_PREFLIGHT_OK; secret values not displayed")
+          import os,urllib.parse
+          u=os.environ.get("MODAL_VOICE_URL","").strip()
+          k=os.environ.get("MODAL_VOICE_API_KEY","").strip()
+          p=urllib.parse.urlparse(u)
+          assert p.scheme=="https" and p.netloc,"Existing MODAL_VOICE_URL secret missing/invalid"
+          assert k,"Existing MODAL_VOICE_API_KEY secret missing"
+          print("MAYA2_PREFLIGHT_OK; secret values hidden")
           PY
-      - name: Generate one canonical Hindi voice track with locked Suraj clone
+      - name: Generate scene-wise voice once; reuse completed local segments
         env:
           MODAL_VOICE_URL: ${{ secrets.MODAL_VOICE_URL }}
           MODAL_VOICE_API_KEY: ${{ secrets.MODAL_VOICE_API_KEY }}
+        run: python3 videos/howrah-bridge-gutkha-3d/build_voice.py
+      - name: Create and verify SHA-256 manifest
         run: |
           set -euo pipefail
-          python3 - <<'PY'
-          import os, sys, json, hashlib, subprocess
-          from pathlib import Path
-          sys.path.insert(0, "explainer-engine-v6/voice-clone-modal")
-          from clone_client import call_modal_clone, master_broadcast_voice
-
-          url=os.environ.get("MODAL_VOICE_URL","").strip()
-          key=os.environ.get("MODAL_VOICE_API_KEY","").strip()
-          script_path=Path("videos/howrah-bridge-gutkha-3d/voice-script.txt")
-          script=script_path.read_text(encoding="utf-8").strip()
-          if not url or not key or not script:
-              raise SystemExit("BLOCKED: missing endpoint, secret, or locked voice script")
-          print(f"[MAYA2] chars={len(script)} voice=suraj_maya2 language=hi seed=42")
-          wav=call_modal_clone(
-              url=url, api_key=key, text=script,
-              voice_name="suraj_maya2", language_id="hi",
-              exaggeration=0.45, cfg_weight=0.55,
-              temperature=0.65, seed=42
-          )
-          if len(wav) < 10000 or not wav.startswith(b"RIFF"):
-              raise SystemExit(f"BLOCKED: invalid WAV response ({len(wav)} bytes)")
-          raw=Path("renders/howrah-bridge-voice-raw.wav")
-          out=Path("renders/howrah-bridge-maya2-hindi.mp3")
-          raw.parent.mkdir(parents=True,exist_ok=True)
-          raw.write_bytes(wav)
-          master_broadcast_voice(raw,out,speed=1.0)
-          probe=subprocess.check_output([
-              "ffprobe","-v","error","-show_entries",
-              "format=duration,size:stream=codec_name,sample_rate,channels",
-              "-of","json",str(out)
-          ],text=True)
-          data=json.loads(probe)
-          stream=next(s for s in data["streams"] if s.get("codec_name")=="mp3")
-          duration=float(data["format"]["duration"])
-          assert 50 <= duration <= 180, f"unexpected voice duration: {duration}"
-          assert stream.get("sample_rate")=="48000" and stream.get("channels")==1, stream
-          dec=subprocess.run(["ffmpeg","-v","error","-i",str(out),"-f","null","-"],capture_output=True,text=True)
-          assert dec.returncode==0, dec.stderr[-1000:]
-          qc={
-            "engine":"Maya2 Native v4.0",
-            "voice_id":"suraj_maya2",
-            "language":"hi",
-            "exaggeration":0.45,
-            "cfg_weight":0.55,
-            "temperature":0.65,
-            "seed":42,
-            "mastering":"master_broadcast_voice(speed=1.0)",
-            "duration_seconds":round(duration,3),
-            "codec":stream["codec_name"],
-            "sample_rate":stream["sample_rate"],
-            "channels":stream["channels"],
-            "size_bytes":out.stat().st_size,
-            "sha256":hashlib.sha256(out.read_bytes()).hexdigest(),
-            "full_decode":"PASS"
-          }
-          Path("renders/howrah-bridge-voice-qc.json").write_text(json.dumps(qc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-          print("[VOICE_QC] "+json.dumps(qc,ensure_ascii=False))
-          raw.unlink()
-          PY
-      - name: Create SHA-256 manifest
-        run: |
-          set -euo pipefail
-          sha256sum videos/howrah-bridge-gutkha-3d/voice-script.txt renders/howrah-bridge-maya2-hindi.mp3 renders/howrah-bridge-voice-qc.json > renders/howrah-bridge-voice-sha256.txt
-          sha256sum -c renders/howrah-bridge-voice-sha256.txt
+          cd renders/howrah-bridge
+          sha256sum segments/*.wav voice_mastered.mp3 voice_manifest.json voice_qc.json ../../videos/howrah-bridge-gutkha-3d/voice-script.txt > voice-sha256.txt
+          sha256sum -c voice-sha256.txt
       - name: Publish immutable canonical voice Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
           TAG=howrah-bridge-3d-voice-v1
           if gh release view "$TAG" >/dev/null 2>&1; then
             echo "BLOCKED: canonical voice Release already exists; refusing overwrite"
             exit 1
           fi
           gh release create "$TAG" \
-            renders/howrah-bridge-maya2-hindi.mp3 \
-            renders/howrah-bridge-voice-qc.json \
-            renders/howrah-bridge-voice-sha256.txt \
+            renders/howrah-bridge/segments/*.wav \
+            renders/howrah-bridge/voice_mastered.mp3 \
+            renders/howrah-bridge/voice_manifest.json \
+            renders/howrah-bridge/voice_qc.json \
+            renders/howrah-bridge/voice-sha256.txt \
             videos/howrah-bridge-gutkha-3d/voice-script.txt \
             --title "Howrah Bridge — Canonical Suraj Maya2 Hindi Voice" \
-            --notes "One-time Maya2 Native v4 Hindi voice cache. Render retries must download and hash-verify this exact audio; never regenerate TTS during a video retry."
+            --notes "One-time 11-scene Maya2 Native v4 voice cache. All render retries must reuse and hash-verify this exact audio. No TTS in video workflows."
           gh release view "$TAG" --json assets --jq '.assets[].name'
-      - name: Upload independent voice evidence backup
+      - name: Preserve partial/completed voice segments as workflow evidence
+        if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: howrah-bridge-canonical-voice-cache
+          name: howrah-bridge-voice-stage-evidence
           retention-days: 90
+          if-no-files-found: warn
           path: |
-            renders/howrah-bridge-maya2-hindi.mp3
-            renders/howrah-bridge-voice-qc.json
-            renders/howrah-bridge-voice-sha256.txt
-            videos/howrah-bridge-gutkha-3d/voice-script.txt
+            renders/howrah-bridge/segments/*.wav
+            renders/howrah-bridge/voice_mastered.mp3
+            renders/howrah-bridge/voice_manifest.json
+            renders/howrah-bridge/voice_qc.json
+            renders/howrah-bridge/voice_failure.json
+            renders/howrah-bridge/voice-sha256.txt
