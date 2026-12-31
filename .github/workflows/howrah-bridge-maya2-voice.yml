@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - .github/workflows/howrah-bridge-maya2-voice.yml
+      - videos/howrah-bridge-gutkha-3d/voice-script.txt
   workflow_dispatch:
 permissions:
   contents: write
