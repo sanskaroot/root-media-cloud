@@ -220,3 +220,11 @@ This is the durable chronological record from the initial brief to the current s
 - **ACCEPTANCE:** Fresh workflow must reach asset retrieval (six Pexels + Wang raw source), 21 cuts, Modal LoRA narration, Whisper word timestamps, font validation, HyperFrames lint/render, strict decode/profile/motion QC, SHA-256 and preview Release read-back.
 - **SAFETY:** No Azure, paid voice, new credentials, secret-value reads, original Release mutation/deletion, public YouTube upload or full production without user preview approval.
 - **STATUS:** PARTIAL — registered before source modification; runtime pending.
+
+
+### Apt-free runner implementation — read-back verified — 2026-12-31
+- **IMPLEMENTED:** Workflow commit `7db04c24a42310edd3eea46b6bcdc06b03e328a4` replaces the stalled apt-get/system-font install with checks for runner-provided FFmpeg/ffprobe and pinned Python transcription dependencies only.
+- **SOURCE CHECKS:** Re-fetched workflow blob `480a6ff1102c4da3b74391cbf8b23d5bd9a381bb`; apt-get absent, Azure/Speech SDK absent, alternate TTS absent, Modal Voice Clone v3 preview invocation present, FFmpeg/ffprobe preflight present, Whisper/PyAV pins intact.
+- **FRESH RUN:** GitHub Actions run `52872332930` was created by the feature-branch workflow push; state `pending` because existing run `52870460251` still occupies `wang-deshun-short-preview` concurrency group. The old run is not cancelled by available GitHub actions in this connection.
+- **NEXT GATE:** Observe old run release/timeout, then prove fresh run advances through asset download, 21 cuts, Modal `suraj_v1` synthesis, Whisper timestamps, render, full decode/QC and Release read-back.
+- **STATUS:** PARTIAL — implementation/source checks verified; hosted runtime pending.
