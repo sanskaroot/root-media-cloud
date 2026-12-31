@@ -1946,3 +1946,26 @@ Keep a high-quality, regenerable master and derive delivery formats from it. Do 
 **Cost, rights and security boundaries:** Free-first; no paid DAM/storage/AI vision/stock subscription or new credentials without explicit approval. No unlicensed YouTube/social downloads or assumption that public availability means reuse rights. No public Release for restricted media. No destructive Release cleanup during initial inventory. Storage backend remains replaceable; no production auto-reuse until gates are implemented and tested.
 
 **Status:** REGISTERED / NOT IMPLEMENTED / NOT INTEGRATED. No footage has been ingested, downloaded, uploaded, moved or deleted; no search index or workflow has been built. The next gate is a small, user-approved theme pilot after the current script-specific planning gate and a verification of GitHub Release storage suitability.
+
+
+### Thematic Footage Library — Render-Time JSON Asset Resolver & Automatic Reuse — 2026-12-31
+
+**User decision / required production behavior:** Extend the registered thematic footage library so asset reuse is integrated directly into the render path. When a video is rendered, its storyboard/render manifest can point to a catalog file and stable footage `asset_id` (preferred), optionally with an approved range/timecodes. The resolver retrieves the exact registered asset, verifies it, stages it locally for the render job and passes the verified path to the existing renderer. This avoids manual re-download/re-generation and is intended to speed production.
+
+**Detailed design addendum:** `register/THEMATIC_FOOTAGE_LIBRARY_ASSET_CATALOG_AND_REUSE_SYSTEM.md`, Sections 14–15.
+
+**Registered architecture extension:**
+- Proposed JSONL catalog: `assets/catalog/footage.jsonl`; proposed JSON Schema, taxonomy and documentation. These paths are design proposals only; files have not yet been created.
+- Every asset record includes stable ID, descriptive filename, theme/tags, semantic description, provenance, rights/expiry, technical metadata, lifecycle/QC state, exact Release tag/asset name, file size, SHA-256, usable time ranges, lineage and usage history.
+- Render shot references use the pinned catalog revision + `asset_id` + optional approved `range_id` or in/out timecodes. A catalog path may be supplied, but the resolver must still validate the record. Stable IDs are preferred over hard-coded URLs or guessed filenames.
+- Preflight resolves every shot reference, checks APPROVED_REUSABLE + rights + expiry + QC + technical suitability, retrieves the exact Release asset, verifies repository/release/name/size/SHA-256, runs media probe/decode checks, then exposes only a job-local verified path to FFmpeg/HyperFrames/GSAP.
+- Download only selected assets. Download each unique asset once per render job; reuse the checksum-verified staged copy for multiple shots. Optional cross-run cache is not authoritative and must be checksum-verified.
+- Render report maps storyboard shot → asset ID → exact source/range → output derivative, with catalog revision, SHA-256, cache/download metrics and QC result. Successful usage is recorded in the asset ledger.
+- Missing, restricted, expired, unapproved, corrupt, mismatched or unsafe references fail closed. No fuzzy “latest” selection, arbitrary URL fetch, silent substitute or paid generation fallback. A genuine documented search miss may route to the approved new-footage creation lane.
+- New assets still enter RAW/QC_PENDING and cannot be reused until rights, QC and checksum gates pass.
+
+**Acceptance gates:** schema + validator; read-only Release audit and storage suitability test; deterministic search CLI; resolver with exact retrieval/checksum/path safety; render-manifest integration; one-theme render-only pilot; tests for cache deduplication, bad hashes, rights failures, invalid timecodes and missing assets; benchmark preparation/download time and generation steps avoided. Only after evidence and separate approval may this be integrated into production render workflows.
+
+**Implementation status / evidence:** REGISTERED DESIGN ONLY. No JSON catalog/schema, search engine, resolver, cache, workflow or render integration has been implemented. No media downloaded/uploaded/deleted; no workflow dispatched; no TTS or footage generated. Existing production workflows remain unchanged.
+
+**Status:** REGISTERED / NOT IMPLEMENTED / NOT INTEGRATED. Next gate: finalize schema and audit existing Releases read-only, then approve a small one-theme resolver + render-only pilot.
