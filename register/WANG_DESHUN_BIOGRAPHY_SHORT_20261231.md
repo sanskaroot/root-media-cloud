@@ -136,3 +136,17 @@ Create an original Hindi motivational biography Short based on the user-provided
 - **Release:** https://github.com/sanskaroot/root-media-cloud/releases/tag/wang-deshun-maya2-revoiced — MP4, QC JSON and SHA-256 assets verified uploaded.
 - **Security/execution boundary:** GitHub Actions + FFmpeg only; no new secrets, paid APIs, Azure, local rendering, YouTube upload, or source Release mutation.
 - **Status:** GREEN — replacement MP4 and QC verified. YouTube upload remains separate and was not performed.
+
+## YouTube upload — SYA Lean — REGISTER FIRST — 2026-12-31
+- **USER APPROVAL:** User explicitly requests uploading the finished re-voiced Wang Deshun video to YouTube with title, description, hashtags and tags, using the same existing SYA uploader.
+- **UPLOADER REUSE:** Use existing `.github/workflows/sya-lean-private-upload.yml` contract and the same `tools/youtube-uploader/upload.py` implementation. Do not use a different uploader, direct YouTube API from ChatGPT, or add credentials.
+- **EXACT INPUT:** Release tag `wang-deshun-maya2-revoiced`; asset `wang-deshun-maya2-revoiced.mp4`; SHA-256 `e17f4014a213e3e94c5265ea1fed3289669b58cc83bc78677752158e39381198`.
+- **TITLE:** `85 साल की उम्र में पायलट बने! वांग देशुन की कहानी आपको जगा देगी 🔥 #Shorts`
+- **DESCRIPTION:** `क्या सफलता की कोई उम्र होती है? वांग देशुन की जिंदगी इस सवाल का दमदार जवाब है! 🔥\n\n44 साल की उम्र में अंग्रेज़ी सीखी, 50 की उम्र में फिटनेस शुरू की, 79 साल की उम्र में पहली बार रैंप पर उतरे और 85 साल की उम्र में उड़ान का सपना पूरा करने की दिशा में कदम बढ़ाए।\n\nयह कहानी सिर्फ एक मॉडल या अभिनेता की नहीं—यह हिम्मत, अनुशासन और कभी हार न मानने की सोच की कहानी है।\n\nआपकी उम्र चाहे जो हो, शुरुआत आज भी हो सकती है।\n\nऐसी ही प्रेरक कहानियों के लिए Sanskaroot को Subscribe करें।\n\n#WangDeshun #वांगदेशुन #AgeIsJustANumber #NeverGiveUp #MotivationHindi #HindiShorts #Sanskaroot #Shorts`
+- **TAGS:** `Wang Deshun, Wang Deshun motivation, Wang Deshun story, 85 year old model, 85 year old pilot, never give up, age is just a number, success at any age, inspirational story, motivational story hindi, hindi motivation, life motivation, fitness after 50, runway model, Chinese model, वांग देशुन, वांग देशुन की कहानी, उम्र कोई बाधा नहीं, कभी हार मत मानो, प्रेरणादायक कहानी, Hindi Shorts, motivational shorts, Sanskaroot`
+- **VISIBILITY:** Private upload using the existing SYA Lean private-upload workflow. No scheduled/public release; no made-for-kids declaration.
+- **IDEMPOTENCY:** Request ID `WANG-DESHUN-MAYA2-20261231`; check existing ledger before upload. Never retry a completed/recorded upload.
+- **TRIGGER PLAN:** Because the GitHub connector has no workflow-dispatch action, add a one-purpose push-triggered workflow that calls the exact same uploader script, using existing YouTube secrets. Trigger only on its own workflow file commit.
+- **QC:** Exact Release tag and asset, minimum MP4 size, MP4 signature, ffprobe video/audio and duration, uploader py_compile and dependencies, YouTube response video ID, ledger commit. Verify run logs and ledger before reporting success.
+- **SECURITY:** No new secrets, no paid services, no public visibility, no alternate uploader, no source Release mutation.
+- **STATUS:** REGISTERED — uploader implementation and execution pending.
