@@ -1,5 +1,4 @@
 name: Wang Deshun Biography Short — Preview
-# Feature-branch push events are admitted by the matching default-branch workflow path filter.
 on:
   push:
     branches:
@@ -18,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
-      - name: Checkout
+      - name: Checkout registered production branch
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: feat/wang-deshun-short-20261231
@@ -34,23 +33,61 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra
-          python -m pip install --no-cache-dir "faster-whisper==1.2.1" "av==18.1.1" yt-dlp
-      - name: Retrieve previously verified asset bundle from GitHub Release
+          python -m pip install --no-cache-dir "faster-whisper==1.2.1" "av==18.1.1"
+      - name: Reuse the six Pexels videos already uploaded in Wang sung Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p /tmp/wang-deshun-assets
-          gh release download wang-deshun-assets --pattern wang-deshun-assets.zip --dir /tmp/wang-deshun-assets
-          unzip -o /tmp/wang-deshun-assets/wang-deshun-assets.zip -d .
+          mkdir -p videos/wang-deshun-biography/assets/stock /tmp/wang-sung-pexels
+          gh release download wang-deshun-complete-assets --pattern '*.mp4' --dir /tmp/wang-sung-pexels
+          python - <<'PY'
+          import json, shutil
+          from pathlib import Path
+          root=Path("videos/wang-deshun-biography")
+          source=Path("/tmp/wang-sung-pexels")
+          # Original uploaded Pexels filenames -> the six registered semantic names.
+          mapping={
+            "9568970-sd_426_226_25fps.mp4":"study.mp4",
+            "6023225-sd_640_360_25fps.mp4":"gym.mp4",
+            "5087844-sd_960_540_25fps.mp4":"horse.mp4",
+            "12361683_720_1280_30fps.mp4":"motorcycle.mp4",
+            "9511841-sd_960_506_25fps.mp4":"runway.mp4",
+            "9512139-sd_960_540_25fps.mp4":"plane_takeoff.mp4",
+          }
+          out=root/"assets"/"stock"
+          out.mkdir(parents=True,exist_ok=True)
+          manifest=json.loads((root/"asset_manifest.json").read_text(encoding="utf-8"))
+          inventory={"license":manifest["license"],"assets":[]}
+          for src_name,dst_name in mapping.items():
+            src=source/src_name
+            if not src.is_file() or src.stat().st_size<=10000:
+              raise SystemExit(f"Missing/short Pexels Release asset: {src_name}")
+            dst=out/dst_name
+            shutil.copy2(src,dst)
+            item=next(x for x in manifest["assets"] if x["file"]==dst_name)
+            import subprocess
+            probe=json.loads(subprocess.check_output([
+              "ffprobe","-v","error","-show_entries","format=duration,size:stream=codec_type,codec_name,width,height",
+              "-of","json",str(dst)],text=True))
+            if not any(s.get("codec_type")=="video" for s in probe.get("streams",[])):
+              raise SystemExit(f"No video stream: {dst_name}")
+            inventory["assets"].append({**item,"bytes":dst.stat().st_size,"probe":probe,"release_source":src_name})
+          (root/"assets"/"asset_inventory.json").write_text(json.dumps(inventory,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print("[VERIFIED] Reused all six Pexels MP4s from Wang sung Release")
+          PY
+          test "$(find videos/wang-deshun-biography/assets/stock -maxdepth 1 -type f -name '*.mp4' | wc -l)" -eq 6
+          test -s videos/wang-deshun-biography/assets/asset_inventory.json
+      - name: Retrieve Wang sung primary raw footage and cut scenes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
           mkdir -p videos/wang-deshun-biography/assets/raw
           gh release download wang-deshun-complete-assets --pattern videoplayback.2.mp4 --dir videos/wang-deshun-biography/assets/raw
           python videos/wang-deshun-biography/prepare_raw_footage.py
           test "$(find videos/wang-deshun-biography/assets/raw/cuts -maxdepth 1 -name '*.mp4' -type f | wc -l)" -eq 21
-          test -s videos/wang-deshun-biography/assets/asset_inventory.json
-          test "$(find videos/wang-deshun-biography/assets/stock -maxdepth 1 -name '*.mp4' -type f | wc -l)" -eq 6
       - name: Install pinned motion dependency
         run: npm install --prefix videos/wang-deshun-biography
-      - name: Generate Suraj LoRA Hindi narration and true word timestamps
+      - name: Generate Suraj LoRA v3 narration and true word timestamps
         env:
           MODAL_VOICE_URL: ${{ secrets.MODAL_VOICE_URL }}
           MODAL_VOICE_API_KEY: ${{ secrets.MODAL_VOICE_API_KEY }}
