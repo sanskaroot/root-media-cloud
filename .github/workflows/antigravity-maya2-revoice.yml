@@ -1,0 +1,129 @@
+name: Antigravity Source — Replace Audio with Full Maya2 v4 Hindi TTS
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/antigravity-maya2-revoice.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: antigravity-maya2-revoice-final
+  cancel-in-progress: false
+
+jobs:
+  revoice-and-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Install FFmpeg and GitHub CLI
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          gh --version
+          ffmpeg -version | head -n 1
+
+      - name: Download exact registered source video and Maya2 narration
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p input output
+          gh release download wan22-doc-1min-voiced \
+            --repo "${GITHUB_REPOSITORY}" \
+            --pattern "wan22-doc-1min-voiced-1080x1920.mp4" \
+            --dir input
+          gh release download plant-thoughts-maya2-tts \
+            --repo "${GITHUB_REPOSITORY}" \
+            --pattern "plant-thoughts-maya2-hindi-tts.mp3" \
+            --dir input
+          test -s input/wan22-doc-1min-voiced-1080x1920.mp4
+          test -s input/plant-thoughts-maya2-hindi-tts.mp3
+          stat -c '%n %s bytes' input/*
+
+      - name: Replace original audio and extend visuals to full narration
+        shell: bash
+        run: |
+          set -euo pipefail
+          VIDEO="input/wan22-doc-1min-voiced-1080x1920.mp4"
+          VOICE="input/plant-thoughts-maya2-hindi-tts.mp3"
+          OUT="output/antigravity-maya2-revoice-final.mp4"
+
+          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate -of json "$VIDEO" > output/source-video-probe.json
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$VOICE" > output/voice-duration.txt
+          VOICE_DURATION="$(cat output/voice-duration.txt)"
+          python3 - "$VOICE_DURATION" <<'PY'
+          import sys
+          d=float(sys.argv[1])
+          if not 10 <= d <= 300:
+              raise SystemExit(f"BLOCKED: narration duration outside safe expected range: {d:.3f}s")
+          print(f"[INPUT] Full Maya2 narration duration: {d:.3f}s")
+          PY
+
+          # Loop only the silent visual source. Map no source audio stream.
+          ffmpeg -hide_banner -y \
+            -stream_loop -1 -i "$VIDEO" \
+            -i "$VOICE" \
+            -map 0:v:0 -map 1:a:0 \
+            -t "$VOICE_DURATION" \
+            -c:v libx264 -preset medium -crf 18 \
+            -pix_fmt yuv420p -r 30 -fps_mode cfr \
+            -c:a aac -b:a 192k -ar 48000 \
+            -movflags +faststart \
+            "$OUT"
+
+          ffprobe -v error -show_entries format=duration,size:stream=index,codec_type,codec_name,width,height,r_frame_rate,sample_rate,channels -of json "$OUT" > output/final-ffprobe.json
+          ffmpeg -v error -i "$OUT" -f null -
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path("output/final-ffprobe.json").read_text())
+          streams=p["streams"]
+          video=[s for s in streams if s.get("codec_type")=="video"]
+          audio=[s for s in streams if s.get("codec_type")=="audio"]
+          if len(video)!=1 or len(audio)!=1:
+              raise SystemExit(f"BLOCKED: expected exactly one video and one audio stream: {streams}")
+          voice=float(Path("output/voice-duration.txt").read_text().strip())
+          final=float(p["format"]["duration"])
+          if abs(final-voice)>1.2:
+              raise SystemExit(f"BLOCKED: final duration {final:.3f}s differs from full narration {voice:.3f}s")
+          if video[0].get("codec_name")!="h264" or audio[0].get("codec_name")!="aac":
+              raise SystemExit("BLOCKED: unexpected final codecs")
+          if video[0].get("pix_fmt") not in (None,"yuv420p"):
+              raise SystemExit("BLOCKED: unexpected pixel format")
+          qc={
+            "status":"PASS",
+            "source_video":"wan22-doc-1min-voiced-1080x1920.mp4",
+            "source_video_audio":"discarded_not_mapped",
+            "replacement_audio":"plant-thoughts-maya2-hindi-tts.mp3",
+            "narration_trimmed":False,
+            "narration_speed_changed":False,
+            "visual_extension":"looped_source_video_to_full_narration_duration",
+            "narration_duration_seconds":round(voice,3),
+            "final_duration_seconds":round(final,3),
+            "streams":streams,
+            "output_size_bytes":int(p["format"]["size"])
+          }
+          Path("output/antigravity-maya2-revoice-qc.json").write_text(json.dumps(qc,ensure_ascii=False,indent=2)+"\n")
+          print(json.dumps(qc,ensure_ascii=False))
+          PY
+
+      - name: Publish final video to a new GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="antigravity-maya2-revoice-final"
+          if ! gh release view "$TAG" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+            gh release create "$TAG" --repo "${GITHUB_REPOSITORY}" \
+              --title "Antigravity Original Video — Maya2 Native v4 Hindi Voice" \
+              --notes "Original visual track retained; previous audio fully discarded and replaced with the complete Maya2 Native v4.0 Hindi narration. Visuals extended to cover the narration without shortening or speeding up the voice."
+          fi
+          gh release upload "$TAG" \
+            output/antigravity-maya2-revoice-final.mp4 \
+            output/antigravity-maya2-revoice-qc.json \
+            --repo "${GITHUB_REPOSITORY}" --clobber
