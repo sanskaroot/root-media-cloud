@@ -119,3 +119,12 @@ IMPLEMENTED / INTEGRATED / REUSED / TEST EVIDENCE / SECURITY & EXECUTION-BOUNDAR
 - **TEST EVIDENCE:** Workflow commit `57c9fe3dfb1cb35f24646f760430d8b5722fe3b8`; workflow blob SHA `dca4e3f4ce6490674729f3ff1f66c870d88151c3`. Commit-run lookup returned no associated run at the time of this entry. No generation/Release upload is claimed.
 - **SECURITY & EXECUTION-BOUNDARY:** Existing GitHub secrets only; secret values never printed. User explicitly authorized one Maya2 regeneration if the previous audio could not be recovered.
 - **STATUS:** PARTIAL — voice-only workflow committed; actual 22-segment generation and Release verification pending. No video render started.
+
+
+## Voice cache verification + render-only stage — 2026-12-31
+- **VOICE GREEN:** Run `52957028429`, job `163960426808`, completed successfully. Steps passed: Maya2 Native v4 22-segment generation; validation and SHA-256 manifest; durable Release publishing; independent workflow backup artifact.
+- **Canonical Release:** `20-fruits-world-class-voice-v1`; readback confirms 27 assets (22 WAV segments + mastered voice + BGM + reel data + voice manifest + SHA-256 file). Release URL: https://github.com/sanskaroot/root-media-cloud/releases/tag/20-fruits-world-class-voice-v1
+- **Measured duration:** 156.652 seconds. This is shorter than the prior approximate 05:41 target. Preserve voice speed and natural duration; do not stretch narration or add empty padding. Render and QC to actual narration duration.
+- **Render stage contract:** separate workflow downloads the canonical Release, reconstructs the original project paths, validates all SHA-256 entries, then uses the registered Explainer Engine v7.4 / Meta Muse + HyperFrames + GSAP and FFmpeg. It must not contain or call Maya2, TTS, or voice fallback and must not require Modal secrets.
+- **Fail closed:** missing assets, unexpected count, malformed manifest, or hash mismatch stops the workflow before renderer setup. All retries are render-only and reuse the exact canonical cache.
+- **Current status:** voice cache GREEN; render-only implementation and MP4 QC pending. No final MP4 is yet claimed.
