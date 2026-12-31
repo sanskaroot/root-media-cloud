@@ -264,3 +264,9 @@ Create an original Hindi motivational biography Short based on the user-provided
 - **SECURITY & EXECUTION-BOUNDARY:** No secret values accessed or changed; no new credentials, paid API, Modal deployment, Release mutation/deletion or YouTube upload. No workflow dispatched.
 - **BLOCKER:** Fresh preview workflow run is still required to prove the corrected audio is non-silent, Whisper yields real word timestamps, and downstream render/QC succeeds. The connected GitHub toolset still has no workflow-dispatch action.
 - **STATUS: PARTIAL** — source fixes committed and read-back verified; runtime validation and preview remain pending.
+
+
+### Timing review addendum — leading silence removed by mastering chain — REGISTER FIRST — 2026-12-31
+- **REVIEW FINDING:** The existing benchmark mastering chain includes `silenceremove=start_periods=1`; it removes the 0.20-second silent intro from the concatenated WAV. Therefore the builder's old initial `cursor=0.20` would leave a residual 0.20-second scene offset even after per-segment 1.08x timing was corrected.
+- **REGISTERED FIX:** Set the scene timeline cursor to `0.0` because the first audible segment begins at t=0 in the mastered output. Keep the 90 ms inter-scene pauses, which are not removed by the start-only silence remover. Verify this assumption from a fresh runtime audio/word-alignment log before treating sync as passed.
+- **STATUS AT REGISTRATION:** Source read-back identified a remaining 0.20-second initial offset; implementation pending.
