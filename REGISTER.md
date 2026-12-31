@@ -1540,3 +1540,14 @@ This is the mandatory top-level control record for the Wang Deshun Short. The co
 - **RUNTIME:** Run `52870163780` failed on the obsolete tag before synthesis. Run `52870331393` was created from the prior workflow revision and is diagnostic only; a corrected fresh push run `52870460251` is queued behind the concurrency group. Do not count either earlier run as validation of the synchronized workflow.
 - **PENDING:** Corrected run must prove six asset copies/ffprobe, raw source/21 cuts, seven-scene Voice Clone v3 synthesis, 20–30s duration, Whisper alignment, font validation, HyperFrames lint/render, strict decode, motion QC and Release read-back.
 - **STATUS:** PARTIAL — workflow correction committed and source read-back verified; corrected hosted run pending.
+
+
+## Wang Deshun — SYA YouTube upload preparation — REGISTER FIRST — 2026-12-31
+- **VERIFIED SOURCE:** Full 21-scene MP4 exists in GitHub Release `wang-deshun-full`, asset `wang-deshun-full.mp4` (23,532,417 bytes; SHA-256 `f1dfa8edeee6bba4c8211cdeeff2a8de7a62e37181251e9875a66aeff31b0a71`). This is the full render, not the 23-second preview.
+- **INTENT:** Prepare the existing SYA Lean GitHub Actions uploader only; do not substitute Windsor/other uploaders. User manually starts the workflow via GitHub Actions.
+- **REGISTERED METADATA:** Hindi title/description/hashtags/SEO tags for Wang Deshun biography; category Education (27); made_for_kids=false. Preserve the existing resumable uploader, idempotency ledger, FFprobe QC and OAuth secrets without reading or changing secrets.
+- **VISIBILITY SAFETY:** Upload as PRIVATE only. Leave publish_at empty so the workflow does not schedule public release; no public publication is authorized by this preparation.
+- **INPUTS:** release_tag=`wang-deshun-full`; asset_name=`wang-deshun-full.mp4`; request_id=`WANG-DESHUN-20261231-A1`; dry_run=false.
+- **IMPLEMENTATION PLAN:** Update only default inputs and category ID in `.github/workflows/sya-lean-private-upload.yml`; make publish_at optional and empty by default. Keep upload logic, credentials, QC, privacy=private, and ledger unchanged.
+- **TEST EVIDENCE REQUIRED:** Read back the workflow; user-triggered Actions run must show Release asset retrieval, FFprobe QC PASS, uploader compile/dependencies, YouTube upload success, video ID/URL and idempotency ledger commit.
+- **STATUS:** PARTIAL — Release asset verified; register-first plan recorded; workflow update and user-triggered upload pending.
