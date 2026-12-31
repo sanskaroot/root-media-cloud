@@ -1834,3 +1834,83 @@ This is the mandatory top-level control record for the Wang Deshun Short. The co
 - **Canonical Release:** `howrah-bridge-3d-voice-v1` — https://github.com/sanskaroot/root-media-cloud/releases/tag/howrah-bridge-3d-voice-v1 ; readback confirms 15 assets (11 WAV segments, voice-script, manifest, QC, SHA-256 manifest, mastered MP3).
 - **No-waste invariant:** canonical voice cache is immutable; every render retry downloads and hash-verifies these exact assets. No video workflow may call Maya2.
 - **Current status:** SCRIPT GREEN; VOICE GREEN; VIDEO NOT STARTED. The next visual-generation stage is gated on the user's explicit approval of metered Modal H100 compute if using Wan 2.2 for photorealistic natural-motion shots. Free Blender/Three.js remains available for true 3D animation but cannot be represented as equivalent to photorealistic AI footage.
+
+
+## Blender Micro-Scene Engine v7.5 — Script-Strategic Multi-Format 3D Asset R&D — 2026-12-31
+
+**User decision / authorization:** Register the previously discussed Blender Micro-Scene approach and the agreed multi-format animation outputs before any implementation. The user reaffirmed: **Register first → Work second → Result third**. This authorizes registration and planning only; it does not authorize implementation, workflow dispatch, paid compute, new credentials, or production adoption.
+
+**Goal:** Establish a reusable, free-first, script-led 3D production lane. Blender creates reusable animated micro-scenes and genuinely distinct camera-angle renders; the established HyperFrames/GSAP + FFmpeg pipeline assembles, times, transitions, muxes and QC-checks them against approved narration. This is an R&D proposal, not a claim that v7.5 is implemented or that v7.4 already produces arbitrary photorealistic live-action footage.
+
+### 1. Script-first creative strategy
+- The approved script and measured narration timeline are authoritative. Before rendering, break the script into story beats, sentences, semantic visual ideas and key nouns/verbs.
+- Do not create one asset for every spoken word. Use a distinct visual when a word or phrase carries a meaningful visual concept; function words must not trigger unnecessary renders.
+- Map each beat to its communication purpose: hook, context, mechanism, evidence, consequence, contrast, solution or closing.
+- Each shot record must define: narration cue/time range, viewer takeaway, visual metaphor or factual subject, asset IDs, camera/framing, movement, duration, transition, on-screen text, sound cue and factual/rights source where relevant.
+- Preserve v7.4's sentence-to-scene / zero-repeat intent at composition level. Do not reuse the same layout for consecutive ideas. Reuse an underlying 3D asset only when a new camera, lighting, staging, animation or meaningful editorial purpose makes the shot distinct.
+- Storyboard is the production authority. Do not render from a script alone or invent visuals that misrepresent factual claims.
+
+### 2. Blender Micro-Scene and camera system
+- Create compact reusable 3D subjects/environments (infrastructure, science, medicine, finance, technology, nature and documentary props) with deterministic scene setup and recorded provenance.
+- One approved 3D scene may produce several genuinely different camera renders: wide, medium, macro, top-down, low-angle, orbit or detail views. Prefer actual Blender camera changes over pretending that a crop/zoom of one flat clip is a new camera angle.
+- Render short motion beats suitable for editorial reuse. Extend a shot with intentional camera movement, parallax or a newly rendered angle only when visually and narratively coherent; do not stretch a short loop into a long frozen shot.
+- Blender output is photorealistic CGI when achieved by the render; it must not be described as real-world camera footage. Report any realism, motion, anatomy, engineering or physical-accuracy gap.
+- Blender is an optional shot/asset lane, not a mandate to render every frame or replace HyperFrames/FFmpeg.
+
+### 3. Multi-format asset strategy
+Keep a high-quality, regenerable master and derive delivery formats from it. Do not make GIF the canonical source.
+
+| Format | Registered role | Notes / gate |
+|---|---|---|
+| PNG sequence | **Master frame source** | Lossless frame-by-frame source; preserve alpha where required. Can be large; keep outside Git history and store only in an approved Release/cache with hashes. |
+| MP4 (H.264) | Primary clip/intermediate | Broad playback/editing compatibility; use for opaque cinematic clips and final assembly. |
+| Animated WebP | Primary compact loop/animation option | Better colour/alpha capability than legacy GIF in many workflows; test actual pipeline playback/editing compatibility. |
+| WebM | Optional video/alpha lane | Codec and alpha support vary; test exact encoder/player/editor combination. |
+| APNG | Optional lossless animation | Useful for short transparent or crisp graphics; may be substantially larger than video codecs. |
+| AVIF sequence/animation | Experimental compact lane | Compatibility and encoder/runtime support must be proven before production use. |
+| GIF | Compatibility/preview fallback only | Palette-limited; not the quality master or default cinematic intermediate. |
+
+- Export only formats that add practical value to the target editor/renderer. Do not create every format for every asset by default.
+- Derive multiple formats from the same verified render where technically possible; avoid rerendering Blender just to change container/codec.
+- Record per-format dimensions, fps, duration, codec, alpha behaviour, bytes, encode time, decoder/editor compatibility and SHA-256.
+- Test transparent overlays end-to-end; a container extension alone does not guarantee alpha support.
+
+### 4. Voice, timeline and assembly
+- Reuse the existing registered voice-first / immutable voice-cache SOP. Voice generation and visual rendering remain separate workflows.
+- Use approved narration and word/phrase timing evidence to align scene boundaries. Do not regenerate TTS during visual retries.
+- Render visual clips without narration; verify each source clip, then assemble through the existing HyperFrames/GSAP + FFmpeg backbone. Use FFmpeg for trim, concat/xfade, scale/crop, editorial camera moves where suitable, audio mux and final encoding.
+- Narration timeline is authoritative unless the user approves a script/audio edit. Never time-stretch speech to fit arbitrary visuals.
+- Reuse verified assets through an Asset Ledger: asset ID, subject, project, camera, source/master path, formats, licence/provenance, version, dimensions, fps, duration, alpha, checksum, creation tool/version and reuse history.
+
+### 5. R&D pilot — proposed acceptance test
+- Select one original, non-sensitive, technically verifiable 3D subject (initial candidate: a steel bridge structural micro-scene; confirm subject at task start).
+- Build one reusable scene and render at least three genuinely different camera framings, each as a short motion clip.
+- Keep PNG sequence as master and produce only relevant MP4 + Animated WebP variants initially; test WebM/APNG/AVIF only if a demonstrated need exists.
+- Assemble a short script-led sample against already generated/approved narration or synthetic test audio. Do not call paid TTS.
+- Measure Blender render time, runner/compute constraints, peak memory if available, master and encoded sizes, visual fidelity, temporal smoothness, camera distinction, alpha correctness, compatibility, voice sync, FFmpeg assembly time, reuse cost and SHA-256.
+- Run full decode/ffprobe and motion/static-frame QC; manually inspect visual correctness and listen for sync. A green workflow alone is not creative acceptance.
+- Compare measured cost/quality/time against an existing HyperFrames/FFmpeg-only route. Adopt Blender only where it provides a meaningful 3D advantage.
+
+### 6. Resource, security and cost boundaries
+- Free-first; no paid render farm, H100/Wan generation, commercial API, new subscription, billing, external storage or new credential without separate explicit approval.
+- No heavy rendering on the user's laptop. First verify actual GitHub-hosted runner feasibility and job limits; do not assume a standard runner can handle a heavy Blender scene.
+- Manual workflow dispatch only for initial experiments; least-privilege permissions; pin tool versions; keep large media out of Git history.
+- Use original, licensed or explicitly authorized assets, fonts, models, textures, sounds and scripts. Record source and commercial/redistribution conditions.
+- No automatic publishing. No changes to accepted benchmarks or production workflows during isolated R&D.
+- Failure must stop the stage and preserve diagnostics; never silently substitute old clips, still images or unverified assets.
+
+### 7. Work sequence and acceptance gates
+1. **Register:** commit this plan in REGISTER.md and create a detailed task register before implementation.
+2. **Audit:** read Agent.md, production blueprint, v7.4 benchmark, relevant Blender/HyperFrames/FFmpeg workflows and existing asset/voice registers; inspect branch/base SHA and avoid duplicate work.
+3. **Design:** lock one script/storyboard beat map, asset schema, camera plan, output-format matrix and resource budget.
+4. **Pilot:** implement only on a dedicated feature branch and only after the task-specific register is committed.
+5. **Verify:** test render, exports, decode, compatibility, motion, sync, hashes, costs and visual/audio quality.
+6. **Decide:** record ADOPT / REVISE / REJECT for the Blender lane and each optional format independently. Do not promote this R&D to a flagship version based on a concept or mock.
+7. **Integrate:** only after pilot acceptance and separate user approval, register a focused integration into the production pipeline.
+8. **Report:** use IMPLEMENTED / INTEGRATED / REUSED / TEST EVIDENCE / SECURITY & EXECUTION-BOUNDARY / SHA / BLOCKERS and GREEN / PARTIAL / BLOCKED with evidence.
+
+**Non-goals:** one GIF per word; GIF-only master assets; fake camera-angle changes made solely by zooming a flat image; replacing the v7.4 flagship before evidence; claiming CGI is real footage; regenerating narration on render retries; paid photorealistic video generation without approval.
+
+**Status at registration:** **REGISTERED / R&D NOT IMPLEMENTED / NOT INTEGRATED.** No code, workflow, media asset, dependency, release or production benchmark is changed by this registration. Runtime feasibility, quality, compatibility, compute and format choices remain pending pilot evidence.
+
+**Next step:** after this registration is committed, create the detailed R&D task register; then pause at the script-specific strategic planning gate before any render implementation.
