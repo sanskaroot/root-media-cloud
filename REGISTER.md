@@ -1553,3 +1553,19 @@ This is the mandatory top-level control record for the Wang Deshun Short. The co
 - **IMPLEMENTATION PLAN:** Update only default inputs and category ID in `.github/workflows/sya-lean-private-upload.yml`; make publish_at optional and empty by default. Keep upload logic, credentials, QC, privacy=private, and ledger unchanged.
 - **TEST EVIDENCE REQUIRED:** Read back the workflow; user-triggered Actions run must show Release asset retrieval, FFprobe QC PASS, uploader compile/dependencies, YouTube upload success, video ID/URL and idempotency ledger commit.
 - **STATUS:** PARTIAL — Release asset verified; register-first plan recorded; workflow update and user-triggered upload pending.
+
+
+## Wan 2.2 Modal H100 + Maya2 Voice + GitHub Actions Pipeline — VERIFIED — 2026-12-31
+- **DETAIL REGISTER:** `register/WAN22_MODAL_PRODUCTION_REGISTER.md`
+- **MODEL CACHE:** Persistent Modal Volume `wan22-models` (~72 GB: `Wan-AI/Wan2.2-T2V-A14B-Diffusers` + `lightx2v/Wan2.2-Lightning` 4-step high+low LoRAs). Storage FREE up to 1 TiB/mo. Always use `--skip-download` & `--detach`.
+- **VERIFIED BENCHMARKS (H100 SXM5 @ `$0.001192/sec`):**
+  - `mini_3clips_360p` (`ap-kBHrnvwNeo9rD8vL6UaJNq`): 3×5s `352×640`, avg `11.09s/clip`, total `137.41s` = **`$0.1638`** (~₹15.4).
+  - `doc_1min_360p_to_1080p` (`ap-cjxlThdioExc1zXeZPXGJT`): 12×5s `352×640` → `1080×1920@30fps`, avg **`9.19s/clip`** (`~$0.0108`), total `242.32s` = **`$0.2888`** (~₹27), peak VRAM `73.2 GB`.
+- **TRANSFER & AUDIO WORKFLOW (No Persistent Server):**
+  - Wan 2.2 outputs silent video only. Compact raw `wan22_doc_raw_352x640.mp4` (`3.9 MB`) was pulled via `modal volume get`, pushed to `main` (`1710ab1`), voiced with Maya2 (`MODAL_VOICE_URL`, 12 Hindi lines) + ambient drone bed (`-14 LUFS`, `AAC 192k`), upscaled to `1080×1920@30fps`, and published via GitHub Actions.
+- **ACTIONS RUN:** `52898534532` (`success`).
+- **GITHUB RELEASE:** `https://github.com/sanskaroot/root-media-cloud/releases/tag/wan22-doc-1min-voiced`
+  - Direct MP4: `wan22-doc-1min-voiced-1080x1920.mp4` (`30,741,323 bytes`).
+- **CLEANUP:** All temporary Modal apps (`wan22-doc-downloads`, `wan22-doc-1min-360p`, `wan22-lightning-batch-test`) are `stopped`.
+- **STATUS:** **DONE / VERIFIED**.
+
