@@ -160,3 +160,7 @@ Create an original Hindi motivational biography Short based on the user-provided
 - **Root cause:** The dedicated one-purpose workflow did not install FFmpeg before running `ffprobe`/`ffmpeg`; the runner returned `ffprobe: command not found`. No Python uploader step ran and no YouTube API request was made.
 - **Repair:** Add the same FFmpeg installation step used by the existing SYA Lean workflow before technical QC. Do not change the title, description, tags, request ID, input Release, uploader script or private visibility.
 - **Status:** REPAIR REGISTERED; implementation pending.
+
+- **Repair implementation:** Added FFmpeg installation before `ffprobe` QC in workflow commit `06ee542cbaf5480a6086d4ba157824d2fc1a30b8`.
+- **Trigger observation:** The workflow run triggered by the earlier no-op commit `56df2f5` still used the prior workflow revision and failed at missing FFmpeg. Register a second no-behavior-change trigger retry to execute the corrected workflow revision.
+- **Status:** FFmpeg repair committed; corrected run pending.
