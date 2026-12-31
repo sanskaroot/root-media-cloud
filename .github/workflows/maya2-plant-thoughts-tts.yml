@@ -28,7 +28,7 @@ jobs:
 
       - name: Generate and master with registered Maya2 v4.0 voice
         env:
-          MODAL_VOICE_URL: ${{ secrets.MODAL_VOICE_URL }}
+          MODAL_VOICE_URL: https://srjsings--sanskaroot-maya2-cloner-maya2cloner-generate.us-east.modal.run
           MODAL_VOICE_API_KEY: ${{ secrets.MODAL_VOICE_API_KEY }}
         run: |
           cat > plant-thoughts-script.txt <<'SCRIPT'
