@@ -158,3 +158,11 @@ jobs:
             gh release create wang-deshun-preview --title "Wang Deshun Short — Preview" --notes "20–30 second preview only. Contextual Pexels b-roll is illustrative, not Wang Deshun archival footage. Full render waits for user approval."
           fi
           gh release upload wang-deshun-preview renders/wang-deshun-preview.mp4 renders/wang-deshun-qc.json renders/wang-deshun-preview.sha256 --clobber
+
+
+## FFmpeg runner dependency restored — 2026-12-31
+- **IMPLEMENTED:** After run `52872332930` proved FFmpeg absent on `ubuntu-26.04`, restored only `sudo apt-get update -qq` and `sudo apt-get install -y --no-install-recommends ffmpeg`; removed unnecessary system Noto font package installation. Project-local Noto font remains bundled/licensed/validated.
+- **COMMIT:** `39d3d3ea0349c7b084da7306e621320c97c46a2b`; workflow blob `987297f2c8ddd4b507a9c9776080555537f79e43`.
+- **RUNTIME:** Fresh run `52873211966` created by the workflow push, state `queued`. This run is the validation candidate; do not claim completion before it passes.
+- **VOICE BOUNDARY:** Preserve Modal Voice Clone v3 / `suraj_v1` LoRA path and Whisper pins. No Azure TTS/API/SDK or alternate TTS dependency is added. The earlier GitHub runner's `Cloud: Azure` is hosting infrastructure metadata only.
+- **STATUS:** PARTIAL — runner dependency corrected and run queued; runtime verification pending.
