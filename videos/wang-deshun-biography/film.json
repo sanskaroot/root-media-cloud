@@ -11,10 +11,11 @@
   },
   "language": "hi-IN",
   "narration": {
-    "voice_strategy": "free_edge_tts_first",
-    "voice_name": "hi-IN-MadhurNeural",
+    "voice_strategy": "maya2_native_v4_locked_voice",
+    "voice_name": "suraj_maya2",
+    "engine": "maya-research/maya2-native-v4.0",
     "word_alignment": "faster-whisper",
-    "status": "not_generated"
+    "status": "maya2_native_v4_pending_render"
   },
   "scenes": [
     {
