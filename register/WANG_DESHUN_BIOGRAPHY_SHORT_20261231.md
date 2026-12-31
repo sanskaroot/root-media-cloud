@@ -304,3 +304,12 @@ Create an original Hindi motivational biography Short based on the user-provided
 - **REGISTERED FIX:** Correct the assertion source to Python's single-escaped byte literal `b'\x00\x01\x00\x00'` in both default-branch and feature-branch workflow copies. Keep the header check, minimum-size check, font source and rendering behavior unchanged.
 - **GATE:** Re-read both workflow files and verify the exact literal before relying on a new Actions run. This is a workflow-source correction; no render result is claimed.
 - **STATUS:** PARTIAL — defect found in preflight review before the new render stage; correction pending.
+
+
+### Feature workflow Release-tag mismatch — REGISTER FIRST — 2026-12-31
+- **OBSERVED RUNTIME:** Run `52870163780` failed at asset retrieval with exact output `release not found`; the feature-branch workflow requested the nonexistent tag `wang-deshun-assets`. Voice synthesis and font validation were not reached. A second push run `52870212164` was cancelled by the shared preview concurrency group while the first run was active.
+- **VERIFIED RELEASE:** GitHub API confirms the correct Release is tag `wang-deshun-complete-assets`, title `Wang sung`, containing the six original Pexels files and primary `videoplayback.2.mp4`. The incorrect tag returns 404.
+- **ROOT CAUSE:** The feature-branch workflow had drifted from the default-branch workflow: it retained an obsolete ZIP-download step and nonexistent Release tag. The default-branch workflow already contains the correct direct download/mapping for all six original Pexels assets and raw Wang source.
+- **REGISTERED FIX:** Replace the feature workflow with the verified default-branch workflow definition, retaining feature-only push paths and manual dispatch, pinned free dependencies, local font validation, and the checkout of `feat/wang-deshun-short-20261231`. Reuse exact files from `wang-deshun-complete-assets`; do not create another asset ZIP or ask the user to upload anything.
+- **GATES:** Read back both workflow copies; ensure exact Release tag and six-file mapping; fresh run must prove all six Pexels files + raw source + 21 cuts before voice synthesis; then verify 7-scene 20–30s narration, font lint, render, strict decode, motion QC and preview Release read-back.
+- **STATUS AT REGISTRATION:** PARTIAL — mismatch and correct Release inventory verified; workflow synchronization pending. Run `52870163780` is a failed asset-retrieval run, not a render/font test.
