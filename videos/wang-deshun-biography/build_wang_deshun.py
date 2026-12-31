@@ -39,7 +39,7 @@ def clean_word(s):
 def synthesize(preview=False):
     AUDIO.mkdir(parents=True, exist_ok=True)
     SEGDIR.mkdir(parents=True, exist_ok=True)
-    selected = FILM["scenes"][:10] if preview else FILM["scenes"]
+    selected = FILM["scenes"][:7] if preview else FILM["scenes"]
     wavs, timed, cursor = [], [], 0.0
     for i, scene in enumerate(selected):
         raw = SEGDIR / f"{i:02d}_{scene['id']}_raw.wav"
@@ -74,6 +74,8 @@ def synthesize(preview=False):
     # Apply the remaining Benchmark v3.0 broadcast chain without a second tempo shift.
     master_broadcast_voice(raw, voice, speed=1.0)
     total=duration(voice)
+    if preview and not 20.0 <= total <= 30.0:
+        raise RuntimeError(f"Preview narration duration {total:.2f}s is outside the required 20–30s window for {len(selected)} scenes.")
     # Original, low-level ambient pad; generated locally, not a third-party music file.
     bgm=AUDIO/"original_ambient.wav"
     sr=48000; n=int((total+0.5)*sr)
@@ -125,6 +127,7 @@ def write_html():
 <html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=720, initial-scale=1">
 <title>Wang Deshun — Age Is No Limit</title>
 <style>
+@font-face{{font-family:"Noto Sans Devanagari";font-style:normal;font-weight:100 900;font-display:block;src:url("assets/fonts/NotoSansDevanagari.ttf") format("truetype")}}
 *{{box-sizing:border-box;margin:0;padding:0}}html,body{{width:720px;height:1280px;overflow:hidden;background:#07111f;font-family:"Noto Sans Devanagari","Noto Sans",sans-serif}}
 #stage{{position:relative;width:720px;height:1280px;overflow:hidden;background:#07111f}}
 #bg{{position:absolute;inset:0;width:720px;height:1280px;z-index:0}}

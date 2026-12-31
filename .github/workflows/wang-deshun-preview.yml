@@ -58,6 +58,7 @@ jobs:
         run: |
           mkdir -p renders
           cd videos/wang-deshun-biography
+          test -s assets/fonts/NotoSansDevanagari.ttf
           npx --yes hyperframes@0.10.72 lint index.html
           npx --yes hyperframes@0.10.72 render . \
             --output ../../renders/wang-deshun-preview-silent.mp4 \

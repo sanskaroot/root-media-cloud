@@ -30,7 +30,7 @@
 | 21 · s21_cta | इस कहानी को उस इंसान के साथ शेयर कीजिए, जिसे लगता है कि उसकी उम्र निकल चुकी है। | Share arrow travels from one phone to another; final clean end-card with Suraj Singh branding. | 'शेयर' pulses once; CTA appears in sync; subtle moving particles remain. |
 
 ## Preview gate
-Render only the opening 20–30 seconds first. Review the actual MP4, captions, word alignment, visual rhythm, safe margins and audio. Ask the user to approve the preview before full render.
+Render the opening seven scenes first; the builder hard-fails unless the measured narration is 20–30 seconds. Review the actual MP4, captions, word alignment, visual rhythm, safe margins and audio. Ask the user to approve the preview before full render.
 
 ## Factual correction lock
 - Use “कम उम्र में टिकट बेचने/कंडक्टर का काम” rather than claiming he became a conductor at 14; the age 14 detail is not confirmed by the stronger sources reviewed.

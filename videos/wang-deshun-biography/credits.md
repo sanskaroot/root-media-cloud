@@ -22,3 +22,9 @@
 - Research links captured; no third-party media files have been downloaded or embedded yet.
 - Pexels candidates are declared in `asset_manifest.json`; the preview workflow will download and ffprobe them with `yt-dlp`. Download execution has not yet been triggered or verified.
 - Final credits must include every actual downloaded asset and its precise creator/source/licence.
+
+
+## Typography asset
+- Noto Sans Devanagari variable font, bundled locally for deterministic cloud rendering.
+- Source: https://github.com/google/fonts/tree/2fe1e8c6b137fb13041a7cfca6fdcd8a910ea4dc/ofl/notosansdevanagari
+- Copyright: The Noto Project Authors. License: SIL Open Font License 1.1; full text is in `assets/fonts/OFL.txt`.
