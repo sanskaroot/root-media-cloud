@@ -64,3 +64,14 @@ IMPLEMENTED / INTEGRATED / REUSED / TEST EVIDENCE / SECURITY & EXECUTION-BOUNDAR
 - **Execution boundary:** Modal voice call may be made only from the GitHub Actions workflow using the existing repository secrets. No secret values may enter source, logs, artifacts, or chat. No new secret or paid visual API.
 - **Acceptance:** final MP4 must exist, full-decode, pass duration/codec/resolution/audio checks and motion QC. Do not claim completion before evidence.
 - **Status:** APPROVED FOR IMPLEMENTATION. Render still pending.
+
+
+## v7.4 implementation and cloud run — 2026-12-31
+- **IMPLEMENTED:** `build_fruits_v7_4.py` creates 22 Maya2 Native v4 voice segments (opening + 20 fruit lessons + closing), masters the combined voice with the registered `master_broadcast_voice` chain, writes actual duration metadata, and generates 20 distinct inline SVG fruit illustrations.
+- **IMPLEMENTED:** `fruit_engine.js` registers the project timeline as `meta-muse-v7-4` and animates the original SVG fruit scenes using the existing v7.4 GSAP/HyperFrames timeline convention.
+- **IMPLEMENTED:** `.github/workflows/20-fruits-world-class-v7-4.yml` installs the existing renderer, invokes only the registered Maya2 endpoint through GitHub secrets, renders 1920×1080 at 30fps, muxes audio, performs full-decode + codec + motion QC, and publishes the MP4 and evidence to a dedicated Release.
+- **INTEGRATED:** Existing Maya2 client `explainer-engine-v6/voice-clone-modal/clone_client.py`; existing Meta Muse v7.4 GSAP/HyperFrames engine; FFmpeg. No alternate video model or renderer.
+- **Commit SHAs:** builder `d2d9ed67c166a432edf748fc2ddb7ed9922e1a04`; SVG/GSAP engine `deb5730e9c03ca86f991b8a10b6c609318da396e`; workflow `7037e2159bf2b4089675ed2a9cfc41055a1d6438`.
+- **TEST EVIDENCE:** GitHub recognized workflow ID `475535654`. Push-triggered run `52951477538` was observed and entered `in_progress`; its render job ID is `163941939590`. At this register update the job was still running; no final MP4, QC pass, Release asset or SHA-256 is yet claimed.
+- **SECURITY & EXECUTION-BOUNDARY:** Only pre-existing `MODAL_VOICE_URL` and `MODAL_VOICE_API_KEY` GitHub secrets are passed to the workflow. No secrets printed or committed. Paid voice generation was explicitly approved by the user; no paid visual API is used.
+- **Status:** PARTIAL — implementation committed and cloud run in progress; final render/QC/Release verification pending.
