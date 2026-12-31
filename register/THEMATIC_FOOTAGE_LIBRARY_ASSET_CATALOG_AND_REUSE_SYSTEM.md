@@ -369,3 +369,55 @@ Before production integration, demonstrate:
 - **SECURITY & EXECUTION-BOUNDARY:** no Release asset downloaded/uploaded/deleted; no credentials or paid services; no workflow dispatched; no path or URL trusted without validation; rights and checksum checks are mandatory design gates.
 - **STATUS:** REGISTERED / NOT IMPLEMENTED / NOT INTEGRATED.
 - **BLOCKERS / NEXT GATE:** finalize the schema and audit current Releases read-only; verify Release storage suitability; then seek approval for a small one-theme resolver + render-only pilot. Do not begin production integration until the pilot passes.
+
+
+## 16. Revised execution priority — produce the current video first; build JSON library second
+
+**User sequencing decision (2026-12-31):** The JSON catalog, semantic search engine and render-time asset resolver are explicitly deferred to the SECOND stage. Do not start JSON/library implementation now. The immediate priority is to produce the current video using the registered sentence-to-scene visual production approach. Only after the video-specific visual assets have been generated, rendered and QC-approved will we use those actual assets to seed and design the reusable thematic library and its JSON catalog.
+
+### 16.1 Stage 1 — current video: sentence-to-visual asset production
+
+- Treat the approved narration/script and its sentence/semantic-beat breakdown as the source of truth. Do not generate arbitrary images unrelated to the narration.
+- For each sentence or meaningful semantic beat, plan a distinct, relevant visual scene/shot. A sentence may require one visual or multiple shots when the meaning changes; avoid creating one image for every spoken word.
+- Prepare a shot/asset manifest before generation: scene ID, sentence/narration cue, viewer takeaway, subject, action, environment, composition, camera/framing, visual style, target aspect ratio, expected duration, transition and output format.
+- Generate/render the visual asset in the fastest suitable approved lane. Prefer lightweight 2D/2.5D, SVG/CSS/Canvas or other efficient scene methods when they meet the visual brief; use Blender only where a genuine 3D scene or camera view adds value. Do not make every sentence a heavy 3D render.
+- Choose output format per asset requirement:
+  - **PNG** as a lossless still/master where quality, transparency, compositing or downstream editing requires it.
+  - **WebP** for compact still-image delivery/previews where supported and visually sufficient.
+  - Animated WebP or a video clip only when actual motion is needed and the render/edit pipeline supports it reliably.
+  - Keep source/project files where practical so an asset can be revised without regenerating unrelated assets.
+- Do not blindly create PNG and WebP duplicates for every shot. Generate the minimum formats needed for the scene and pipeline; derive optimized variants from the approved master when appropriate.
+- Maintain consistent visual continuity across the video: subject identity, scene geography, lighting, palette, scale and style. Reuse a visual within the same video only when the storyboard calls for continuity, not as a shortcut that creates repetitive scenes.
+- Assemble stills/scene assets into moving shots using the existing approved render lane (FFmpeg, HyperFrames/GSAP and other registered components). Use camera moves, parallax, transitions and other motion only where they support the narration; do not present a static slideshow as a finished cinematic video.
+- Keep voice/TTS generation separate from visual render. Reuse any already approved/cached voice; a visual render retry must not regenerate TTS.
+- Run per-asset and final-video QC: file integrity, dimensions, aspect ratio, format decode, visual defects, sentence-to-scene relevance, continuity, timing/sync and final playback review.
+
+### 16.2 Stage 1 deliverables and evidence
+
+- Approved script/storyboard and sentence/semantic-beat shot manifest.
+- Generated/rendered image or scene assets with descriptive filenames and scene IDs.
+- Format decision recorded per asset (PNG/WebP/other) with reason.
+- Source/master and derivative relationships preserved where applicable.
+- Final assembled video and QC report.
+- Inventory of the actual assets produced, including filenames, dimensions, format, size, checksum, scene association and reuse/rights provenance.
+- No JSON catalog or search engine is required to complete Stage 1.
+
+### 16.3 Stage 2 — after Stage 1: create the reusable thematic library
+
+- Start only after Stage 1 assets exist and have passed QC; do not block current video production on library engineering.
+- Review the actual generated assets and classify only suitable reusable masters/derivatives into themes and subthemes.
+- Use the produced assets to validate the catalog schema against real files rather than designing an overlarge abstract schema first.
+- Then implement the JSON/JSONL catalog, schema validator, deterministic search engine and stable asset IDs.
+- Record actual file metadata, SHA-256, scene descriptions, tags, formats, source/rights, QC, storage location and lineage.
+- Build the render-time resolver in the subsequent integration stage: a future render manifest points to catalog path + asset ID + optional approved range; resolver fetches the exact asset, verifies it and passes the local verified path to the renderer.
+- Run the one-theme pilot and acceptance tests before integrating the resolver into production render workflows.
+- Do not assume every generated image automatically qualifies as a reusable library asset; rights, quality, provenance and general reuse suitability must be checked.
+
+### 16.4 Priority and scope lock
+
+- **NOW:** current video script/storyboard → sentence/semantic-beat visual planning → fast suitable PNG/WebP/scene generation → motion assembly → QC.
+- **LATER / SECOND STAGE:** thematic asset inventory → JSON/JSONL library → search engine → asset resolver → render integration.
+- No JSON implementation, library migration, search CLI or resolver work should interrupt or delay the current video unless the user changes this priority.
+- Existing register sections describing JSON architecture remain the target Stage 2 design, but this sequencing addendum takes precedence wherever earlier wording could be read as requiring JSON implementation before current-video production.
+
+**Updated status:** SEQUENCING REGISTERED. Stage 1 visual production is the immediate priority; Stage 2 JSON library is deferred. This registration itself does not claim that any new image, scene, video, catalog or workflow has been generated or implemented.
