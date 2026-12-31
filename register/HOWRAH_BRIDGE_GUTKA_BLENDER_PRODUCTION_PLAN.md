@@ -127,3 +127,10 @@ Create reusable collections: `BRIDGE_ENV`, `HANGER_SYSTEM`, `PROTECTIVE_HOODS`, 
 - **SOURCE SHA:** manifest `1d0264b4bf4a608fc2113c34248a29a45a1039b381c6ddb76b88bf461399d019`; MP3 `be1f692e4508a3d6d30951f864368d5b72bbdbf1918f5f575be77d5dd2b3eb93`.
 - **BLOCKER:** Blender execution host/runner and smoke test are not yet verified. No GIF/WebP assets are claimed to exist.
 - **STATUS:** GREEN — plan locked and source verified; PARTIAL — execution preflight pending.
+
+
+## 5A. Existing Blender runner precedent (read-only audit)
+
+The repository already contains `.github/workflows/blender-3d-benchmark.yml` (blob SHA `4fd229980078932cbba455e2031721205e83bb73`). It uses an Ubuntu 24.04 GitHub-hosted runner, installs FFmpeg/Python, downloads pinned Blender 5.2.5, and allows up to 45 minutes. Its existing test output is a silent 10-second 1280×720, 24 fps MP4 benchmark (240 PNG frames).
+
+**Reuse decision:** reuse its pinned Blender acquisition / background-render pattern as the starting point for a dedicated Howrah visual-only job. Do not reuse its landscape dimensions, 24 fps target, Lion/Rabbit scene, or assume its benchmark proves production readiness. The current workflow does not establish WebP/GIF encoder availability or 1080×1920 performance. Those must be checked in the Howrah preflight. The existing workflow has not been dispatched as part of this plan lock.
