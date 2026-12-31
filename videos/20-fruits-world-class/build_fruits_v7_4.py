@@ -111,6 +111,7 @@ def main():
 #demo{position:absolute;right:150px;bottom:170px;padding:18px 30px;border-radius:30px;background:#fff5d6;color:#8a4b00;font-size:26px;font-weight:800}
 #count{font-family:Arial;color:#64748b}
 </style></head><body><div id="stage"><div id="top"><span>SANSKAROOT • LITTLE LEARNERS</span><span id="count">20 FRUITS • ENGLISH + हिंदी</span></div><section id="board"><div style="font-size:25px;color:#64748b;font-weight:800">LET’S LEARN A NEW FRUIT</div><div id="name"></div><div id="spell"></div><div id="hindi"></div></section><div id="art"></div><div id="demo">LOOK • SAY • REMEMBER</div><div id="caption"></div></div><script src="../../explainer-engine-v7/meta-muse-v7-4/node_modules/gsap/dist/gsap.min.js"></script><script src="fruit_engine.js"></script></body></html>'''
+ html=html.replace('<div id="stage">', f'<div id="stage" class="clip" data-composition-id="meta-muse-v7-4" data-width="1920" data-height="1080" data-duration="{total:.3f}">')
  (ROOT/"index.html").write_text(html,encoding="utf-8")
  print(f"[VOICE] Maya2 Native v4 ready: {total:.2f}s; scenes=22")
 if __name__=="__main__": main()
