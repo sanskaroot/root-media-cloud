@@ -164,3 +164,16 @@ Create an original Hindi motivational biography Short based on the user-provided
 - **Repair implementation:** Added FFmpeg installation before `ffprobe` QC in workflow commit `06ee542cbaf5480a6086d4ba157824d2fc1a30b8`.
 - **Trigger observation:** The workflow run triggered by the earlier no-op commit `56df2f5` still used the prior workflow revision and failed at missing FFmpeg. Register a second no-behavior-change trigger retry to execute the corrected workflow revision.
 - **Status:** FFmpeg repair committed; corrected run pending.
+
+
+## YouTube upload — VERIFIED GREEN — 2026-12-31
+- **Uploader reused:** Existing SYA Lean Python uploader `tools/youtube-uploader/upload.py`; no alternate upload client and no new credentials.
+- **Successful run:** `52931006964` — completed / success. https://github.com/sanskaroot/root-media-cloud/actions/runs/52931006964
+- **Input:** Release `wang-deshun-maya2-revoiced`, asset `wang-deshun-maya2-revoiced.mp4`; SHA-256 verified before upload as `e17f4014a213e3e94c5265ea1fed3289669b58cc83bc78677752158e39381198`.
+- **Metadata:** Title and description with hashtags and tags as registered in this section; category 27 Education; made_for_kids false.
+- **YouTube result:** `UPLOAD_SUCCESS` — https://www.youtube.com/watch?v=9mQWcxSbbzU
+- **Visibility:** Private. No public or scheduled publication requested or performed.
+- **Idempotency ledger:** `upload-ledger/youtube/WANG-DESHUN-MAYA2-20261231.json` committed and read back; video ID `9mQWcxSbbzU`; privacy `private`; release and asset match the registered inputs.
+- **Earlier failures:** `52930940000` failed because FFmpeg was missing; `52930972117` used the same pre-repair revision. Registered and repaired by installing FFmpeg before technical QC. No YouTube upload call occurred in those failed runs.
+- **Duplicate guard:** A second queued trigger exists from the retry commit, but the same request ID is enforced by the uploader ledger; after the first successful upload it must take the `IDEMPOTENT_SKIP` path rather than create another video.
+- **Status:** GREEN — YouTube video uploaded privately; video ID and ledger verified. Public release not performed.
