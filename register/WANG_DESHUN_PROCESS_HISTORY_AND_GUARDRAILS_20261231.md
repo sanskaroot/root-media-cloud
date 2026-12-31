@@ -185,3 +185,10 @@ This is the durable chronological record from the initial brief to the current s
 - **PENDING:** Local/CI Python compile, font parsing/glyph verification, fresh hosted voice synthesis for 7 scenes, 20–30s measured duration, HyperFrames lint/render, strict decode/profile/motion QC and preview Release read-back.
 - **BOUNDARY:** Existing `suraj_v1` LoRA and all locked settings retained; no secrets read, paid API, new credentials, public YouTube upload, or destructive Release action. Old run `52868191057` remains diagnostic only.
 - **STATUS:** PARTIAL — source committed and read back; runtime proof pending.
+
+
+### Font validation preflight correction — REGISTER FIRST — 2026-12-31
+- **REVIEW FINDING:** A post-commit inspection of the new workflow's Python font-header assertion found the byte escape was double-escaped in YAML (`b'\\x00...'`), which would compare literal backslash characters instead of the TrueType magic bytes and falsely reject the valid font.
+- **REGISTERED FIX:** Correct the assertion source to Python's single-escaped byte literal `b'\x00\x01\x00\x00'` in both default-branch and feature-branch workflow copies. Keep the header check, minimum-size check, font source and rendering behavior unchanged.
+- **GATE:** Re-read both workflow files and verify the exact literal before relying on a new Actions run. This is a workflow-source correction; no render result is claimed.
+- **STATUS:** PARTIAL — defect found in preflight review before the new render stage; correction pending.
