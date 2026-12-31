@@ -150,3 +150,6 @@ Create an original Hindi motivational biography Short based on the user-provided
 - **QC:** Exact Release tag and asset, minimum MP4 size, MP4 signature, ffprobe video/audio and duration, uploader py_compile and dependencies, YouTube response video ID, ledger commit. Verify run logs and ledger before reporting success.
 - **SECURITY:** No new secrets, no paid services, no public visibility, no alternate uploader, no source Release mutation.
 - **STATUS:** REGISTERED — uploader implementation and execution pending.
+
+- **Trigger observation:** The dedicated workflow is active, but its initial file-creation push did not create a run. Register a no-behavior-change trigger retry commit; the next push to the workflow path should invoke the exact same uploader. No YouTube API call has occurred yet.
+- **Trigger retry status:** REGISTERED.
