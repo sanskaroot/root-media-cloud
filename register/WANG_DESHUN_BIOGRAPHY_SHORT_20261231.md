@@ -45,3 +45,38 @@ Create an original Hindi motivational biography Short based on the user-provided
 
 ## Initial status
 **REGISTERED.** Initial register committed. The user's follow-up requires sentence/word-synced motion graphics and authentic, rights-cleared Wang Deshun imagery/footage. No video render or public upload is yet complete.
+
+---
+
+## Root-Cause Mistake Log & Mandatory Correct Method (Audited 2026-12-31)
+
+### Mistakes Found in Repeated Failed Runs (`52866385211`, `52863391692`, `52859920446`, `52851867571`)
+1. **CRITICAL BUG — `afade=t=out:d=0.018` without `st=` muted 100% of audio (`Too few aligned words (0)` in Run `52866385211`):**
+   - In `build_wang_deshun.py` on `feat/wang-deshun-short-20261231`, the per-segment FFmpeg command used:
+     `"silenceremove=...,afade=t=in:d=0.012,afade=t=out:d=0.018"`
+   - In FFmpeg, `afade=t=out:d=0.018` **without `st=<start_time>`** defaults `st=0.0`, fading the entire clip to **0% volume (complete silence) after 18 milliseconds**!
+   - As a result, `voice_mastered.wav` was 30.90s of pure silence, and `faster-whisper` (`vad_filter=True`) exited in `0.06s` with **`0` words** (`RuntimeError: Too few aligned words (0)`).
+2. **Timing Drift Bug (`1.00x` scene timings vs `1.08x` mastered audio):**
+   - `build_wang_deshun.py` recorded `timed` (`start`, `end`, `duration`) from `duration(wav)` at `1.00x` BEFORE `master_broadcast_voice(raw, voice, speed=1.08)` sped the audio up by `1.08x` (`36.32s -> 30.90s`), causing an 8% timing mismatch between scenes and Whisper words.
+3. **192 kHz Upsample from `loudnorm`:**
+   - `master_broadcast_voice()` lacked `-ar 48000` for `.wav` output, causing `loudnorm` to output `192,000 Hz` WAVs (now fixed in `clone_client.py`).
+4. **Earlier Mistakes (Already Recorded):**
+   - Passing `voice_name="suraj_v1"` instead of `voice_name="default"` (`suraj_v1` is auto-loaded by Modal server; `/default.wav` is the reference WAV).
+   - Unpinned `faster-whisper` pulling `av>=19` (fixed by `faster-whisper==1.2.1 av==18.1.1`).
+   - Using `with requests.get(...)` on a `curl_cffi` `Response` in `download_assets.py`.
+
+### Mandatory Correct Method (Copy-Paste Ready)
+1. **Per-Segment End Fade-Out (NEVER use `afade=t=out` without `st=`):**
+   ```python
+   run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-af",
+        "silenceremove=start_periods=1:start_duration=0.04:start_threshold=-46dB,"
+        "afade=t=in:d=0.012,areverse,afade=t=in:d=0.018,areverse",
+        "-ar", "24000", "-ac", "1", "-c:a", "pcm_s16le", str(wav)])
+   ```
+2. **Keep `timed` Scene Timestamps Synchronized with `speed=1.08`:**
+   - Either apply `atempo=1.08` per segment before measuring `duration(wav)` (and call `master_broadcast_voice(raw, voice, speed=1.0)`), **OR** scale every `timed` `start`/`end` offset by the exact `master_duration / raw_duration` ratio after `master_broadcast_voice(..., speed=1.08)`.
+3. **Audio Non-Silence Gate Before Whisper:**
+   - Verify `voice_mastered.wav` has real speech loudness (`I > -30.0 LUFS` via `ffmpeg -af ebur128`) before running `faster-whisper`.
+4. **Run `faster-whisper` on `48 kHz` WAV (`vad_filter=False` or `min_silence_duration_ms=400`):**
+   - With `clone_client.py` outputting `-ar 48000`, `WhisperModel("small", device="cpu", compute_type="int8")` extracts full word timestamps cleanly.
+
