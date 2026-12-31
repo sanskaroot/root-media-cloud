@@ -97,3 +97,15 @@ Actual scene timing must be aligned to measured voice timestamps. 10 seconds is 
 - **Hash verification:** all files in canonical manifest passed SHA-256 check before Release publication.
 - **Next stage:** create a separate render-only workflow that downloads the Release, verifies every hash, and never invokes TTS. 11 visual blocks should align to the actual scene audio durations; use two Wan 2.2 5.06-second clips per ~10-second block only after the user approves estimated H100 spend. Do not silently incur paid compute. Free Blender/Three.js can produce true 3D animation but is not a substitute for photorealistic natural video.
 - **Current status:** SCRIPT GREEN; VOICE GREEN; VIDEO PENDING COST AUTHORIZATION / RENDER WORKFLOW.
+
+
+## Clarification — Blender remains primary renderer (2026-12-31)
+
+The Wan 2.2 / 22-clip / Modal / Explainer Engine v7.4 text supplied by the user was reference material only. It is not the production instruction for this project.
+
+- Primary renderer: **Blender**, locked Balanced + Hybrid.
+- Build genuinely animated 3D scenes and render moving footage; no slideshow or photo zoom.
+- Use the existing 11-scene script and existing Maya2 voice assets. No TTS regeneration.
+- Wan 2.2, Modal metered spend, 22-clip user handoff and v7.4 as primary renderer are not in scope.
+- Existing Blender preflight workflow is the next gate; after its report, make a small proof render before the 29-shot production batch.
+- Status: plan corrected and read back; actual Blender runtime preflight and render remain pending.
