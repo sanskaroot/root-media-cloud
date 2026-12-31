@@ -101,3 +101,14 @@ Create an original Hindi motivational biography Short based on the user-provided
 
 - **Implementation committed:** QC now integer-normalizes `ffprobe` `sample_rate` and `channels` for validation and records integer values in QC JSON. Workflow commit: `254d2b6ec02b1bc46ac7e446d43747ef4312ad61`.
 - **Current verification:** New push-triggered run pending discovery; do not mark audio complete until Release asset read-back and QC evidence pass.
+
+
+## Video audio replacement — REGISTER FIRST — 2026-12-31
+- **USER APPROVAL:** User explicitly approved replacing the audio in the existing 85-year-old Wang Deshun video with the newly generated Maya2 Native v4.0 narration.
+- **SOURCE VIDEO:** Release tag `wang-deshun-maya2-final`; asset `wang-deshun-maya2-final.mp4` (26,662,770 bytes; asset SHA-256 `5e13b656cf2146f22c8cb9a35bcaa5a6b52be12544bdb0ccb5405f9f4e56675b`). Preserve its visual stream; do not map its existing audio.
+- **REPLACEMENT AUDIO:** Release tag `wang-deshun-maya2-tts`; asset `wang-deshun-maya2-hindi-tts.mp3` (2,540,780 bytes; asset SHA-256 `e87826716a00a3a2ed8dfcf1a19446b8b4918840b1168b7252c29766f5c9ac69`). QC JSON asset `wang-deshun-maya2-tts-qc.json` also published.
+- **IMPLEMENTATION:** Reuse the proven FFmpeg re-voice pattern from `.github/workflows/antigravity-maya2-revoice.yml`, but bind only the exact Wang Deshun source/audio assets. Map source video stream plus new MP3 audio stream; discard source audio. Preserve full narration at speed 1.0 with no trimming; loop the visual stream only if required to cover narration. H.264/AAC, 1080x1920, 30fps, yuv420p, 48kHz audio.
+- **QC GATES:** Verify input hashes, MP3 decode, exactly one video and one audio stream, output duration within 1.2s of narration, H.264/AAC metadata, full MP4 decode, output SHA-256 and QC JSON.
+- **DELIVERY:** Publish to a new dedicated Release tag `wang-deshun-maya2-revoiced`; do not overwrite/delete the existing source Release or standalone TTS Release.
+- **SECURITY / EXECUTION BOUNDARY:** GitHub Actions + FFmpeg only; no new secrets, paid APIs, Azure, local heavy rendering, YouTube upload, or source-release mutation. YouTube upload remains a separate SYA uploader task.
+- **STATUS:** REGISTERED — implementation not yet started. Register-first gate satisfied before workflow creation.
