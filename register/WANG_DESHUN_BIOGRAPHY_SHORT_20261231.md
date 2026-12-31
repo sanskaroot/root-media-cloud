@@ -124,3 +124,15 @@ Create an original Hindi motivational biography Short based on the user-provided
 - **Repair:** Compare output width/height against the probed source video dimensions in `output/source-video-probe.json`; preserve source dimensions rather than assuming 1080x1920. Keep all other checks unchanged.
 - **Boundary:** No Release was published by failed run. Re-run after the registered QC repair; do not alter either source release or standalone audio release.
 - **Status:** REPAIR REGISTERED; implementation pending.
+
+
+## Video audio replacement — VERIFIED GREEN — 2026-12-31
+- **Workflow run:** `52930095670` — completed / success. https://github.com/sanskaroot/root-media-cloud/actions/runs/52930095670
+- **Root cause fixed:** First run `52929850156` correctly downloaded inputs and rendered, but a hard-coded 1080x1920 QC check rejected the actual 720x1280 source. Registered and fixed QC to compare output dimensions with probed source dimensions.
+- **Exact inputs:** Source MP4 SHA-256 `5e13b656cf2146f22c8cb9a35bcaa5a6b52be12544bdb0ccb5405f9f4e56675b`; replacement MP3 SHA-256 `e87826716a00a3a2ed8dfcf1a19446b8b4918840b1168b7252c29766f5c9ac69`. Both input hash checks passed.
+- **Audio replacement:** Source video audio was not mapped; fresh Maya2 MP3 was the only audio input. Narration was not trimmed or sped up. Source visuals looped to cover full narration.
+- **QC PASS:** narration `105.814s`; final `105.833s` (difference `0.019s`); H.264 720x1280 at 30fps; AAC 48kHz mono; exactly one video and one audio stream; full FFmpeg decode PASS.
+- **Output:** `wang-deshun-maya2-revoiced.mp4`, 29,333,362 bytes; SHA-256 `e17f4014a213e3e94c5265ea1fed3289669b58cc83bc78677752158e39381198`.
+- **Release:** https://github.com/sanskaroot/root-media-cloud/releases/tag/wang-deshun-maya2-revoiced — MP4, QC JSON and SHA-256 assets verified uploaded.
+- **Security/execution boundary:** GitHub Actions + FFmpeg only; no new secrets, paid APIs, Azure, local rendering, YouTube upload, or source Release mutation.
+- **Status:** GREEN — replacement MP4 and QC verified. YouTube upload remains separate and was not performed.
