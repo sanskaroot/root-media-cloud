@@ -28,7 +28,7 @@ jobs:
           sudo apt-get install -y ffmpeg
       - name: Preflight existing Maya2 endpoint and secret
         env:
-          MODAL_VOICE_URL: ${{ secrets.MODAL_VOICE_URL }}
+          MODAL_VOICE_URL: https://srjsings--sanskaroot-maya2-cloner-maya2cloner-generate.us-east.modal.run
           MODAL_VOICE_API_KEY: ${{ secrets.MODAL_VOICE_API_KEY }}
         run: |
           python3 - <<'PY'
@@ -36,13 +36,14 @@ jobs:
           u=os.environ.get("MODAL_VOICE_URL","").strip()
           k=os.environ.get("MODAL_VOICE_API_KEY","").strip()
           p=urllib.parse.urlparse(u)
-          assert p.scheme=="https" and p.netloc,"Existing MODAL_VOICE_URL secret missing/invalid"
+          assert u=="https://srjsings--sanskaroot-maya2-cloner-maya2cloner-generate.us-east.modal.run","Unexpected Maya2 endpoint"
+          assert p.scheme=="https" and p.netloc,"Known-good Maya2 endpoint invalid"
           assert k,"Existing MODAL_VOICE_API_KEY secret missing"
           print("MAYA2_PREFLIGHT_OK; secret values hidden")
           PY
       - name: Generate scene-wise voice once; reuse completed local segments
         env:
-          MODAL_VOICE_URL: ${{ secrets.MODAL_VOICE_URL }}
+          MODAL_VOICE_URL: https://srjsings--sanskaroot-maya2-cloner-maya2cloner-generate.us-east.modal.run
           MODAL_VOICE_API_KEY: ${{ secrets.MODAL_VOICE_API_KEY }}
         run: python3 videos/howrah-bridge-gutkha-3d/build_voice.py
       - name: Create and verify SHA-256 manifest
