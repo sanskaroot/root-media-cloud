@@ -118,3 +118,5 @@ jobs:
         run: python tools/youtube-uploader/upload.py
 
 # Trigger retry: no upload settings or uploader behavior changed.
+
+# Second trigger retry: execute the FFmpeg-preflight repair already committed above.
