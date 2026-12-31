@@ -2037,3 +2037,15 @@ Keep a high-quality, regenerable master and derive delivery formats from it. Do 
 - These differ by up to 104 ms. No voice regeneration or stretching will be used. Final mux uses the existing mastered MP3 and its actual 107.448 s duration; final visual shot trims to 107.448 s (72 ms before the final WAV segment boundary).
 - Detailed plan updated and read back: commit `78a2c355139f09e095a1c44a176ca6878a9670d2`; blob SHA `e2b579bbba88de455215b6fd2d3bdc6f8ae9e9e3`.
 - This is an explicit timing QC note for final assembly, not a blocker to Blender scene planning.
+
+
+## Howrah Bridge + Gutka — manual Blender environment preflight workflow — 2026-12-31
+
+- **Purpose:** prepare a safe cloud-only preflight for the locked 29-shot plan. Verify pinned Blender, FFmpeg, GIF/WebP encode/decode capability, runner space and a minimal Blender background startup; no production rendering.
+- **Trigger:** manual `workflow_dispatch` only. No schedule, push, PR or automatic execution.
+- **Runner:** Ubuntu 24.04; reuse the existing official Blender 5.2.5 download pattern from `.github/workflows/blender-3d-benchmark.yml`.
+- **Permissions:** `contents: read` only; no secrets, external paid services, publishing, Release writes or repository mutations.
+- **Outputs:** environment report + logs as a short-retention Actions artifact. No media assets or TTS outputs.
+- **Safety:** does not alter the existing voice Release or any source media; does not invoke TTS; does not run the 29-shot render. If Blender/FFmpeg/encoders are unavailable, fail with evidence rather than silently substituting.
+- **Implementation target:** `.github/workflows/howrah-bridge-gutka-blender-preflight.yml`.
+- **Status at registration:** REGISTERED; implementation/readback pending; no workflow dispatch authorized/performed by this entry.
