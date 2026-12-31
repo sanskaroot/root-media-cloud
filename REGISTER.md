@@ -2018,3 +2018,13 @@ Keep a high-quality, regenerable master and derive delivery formats from it. Do 
 - **IMPLEMENTED:** planning/register artifacts only. No Blender scenes, GIFs, WebPs or MP4 have been rendered.
 - **Next gate:** cloud runner/host Blender + FFmpeg + encoders preflight and one low-resolution proof; execution remains pending.
 - **Status:** PLAN GREEN / RENDER PARTIAL (not started).
+
+
+### Blender cloud-runner precedent audited — 2026-12-31
+
+- Existing workflow `.github/workflows/blender-3d-benchmark.yml` read-only inspected; blob SHA `4fd229980078932cbba455e2031721205e83bb73`.
+- It pins Blender 5.2.5 on Ubuntu 24.04, installs FFmpeg/Python, uses a 45-minute job, and tests a silent 10-second 1280×720 / 24fps MP4.
+- **REUSE:** its pinned Blender download and background-render pattern are a useful starting point.
+- **LIMIT:** it does not prove 1080×1920 / 30fps production performance or WebP/GIF encoder availability. Do not dispatch it as if it were the Howrah production job.
+- Detailed plan updated: commit `84fe9b692e3f9d2d80aa6a49d233cd64c01e76de`; blob SHA readback `c54798fdfb2dc77a40e1dffa6b9b0794ca000882`.
+- **Status:** runner precedent found; Howrah-specific preflight and smoke render still pending.
