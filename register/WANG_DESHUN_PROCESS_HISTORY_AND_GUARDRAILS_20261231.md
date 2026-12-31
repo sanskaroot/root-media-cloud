@@ -211,3 +211,12 @@ This is the durable chronological record from the initial brief to the current s
 - **RUNTIME:** Run `52870163780` failed on the obsolete tag before synthesis. Run `52870331393` was created from the prior workflow revision and is diagnostic only; a corrected fresh push run `52870460251` is queued behind the concurrency group. Do not count either earlier run as validation of the synchronized workflow.
 - **PENDING:** Corrected run must prove six asset copies/ffprobe, raw source/21 cuts, seven-scene Voice Clone v3 synthesis, 20–30s duration, Whisper alignment, font validation, HyperFrames lint/render, strict decode, motion QC and Release read-back.
 - **STATUS:** PARTIAL — workflow correction committed and source read-back verified; corrected hosted run pending.
+
+
+## Wang Deshun — remove unnecessary system package installation — REGISTER FIRST — 2026-12-31
+- **OBSERVED:** Run `52870460251` remains in workflow step `Install free system tools`. Exact source step invokes `sudo apt-get update` and installs `ffmpeg fonts-noto-core fonts-noto-extra`, then installs pinned Python packages. The repository already packages a licensed local Devanagari TTF and checks it in the render step; `ubuntu-latest` provides FFmpeg/ffprobe. This makes apt repository refresh and system font installation unnecessary overhead and a likely source of the stall.
+- **REGISTERED CHANGE:** Replace apt-get/update/install with `command -v ffmpeg`, `command -v ffprobe`, version output, and pinned `faster-whisper==1.2.1` + `av==18.1.1` installation. Preserve the existing Modal Voice Clone Benchmark v3 `suraj_v1` LoRA call. Workflow source currently contains no Azure TTS/API/SDK or alternate speech provider; explicitly verify this remains true.
+- **RUN CONTROL:** No cancel-workflow action is exposed by the connected GitHub toolset. The old run may hold the `wang-deshun-short-preview` concurrency group; a new push run may queue until the old run ends. Do not report a new run until its ID/status is observed.
+- **ACCEPTANCE:** Fresh workflow must reach asset retrieval (six Pexels + Wang raw source), 21 cuts, Modal LoRA narration, Whisper word timestamps, font validation, HyperFrames lint/render, strict decode/profile/motion QC, SHA-256 and preview Release read-back.
+- **SAFETY:** No Azure, paid voice, new credentials, secret-value reads, original Release mutation/deletion, public YouTube upload or full production without user preview approval.
+- **STATUS:** PARTIAL — registered before source modification; runtime pending.
