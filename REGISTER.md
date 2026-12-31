@@ -2049,3 +2049,15 @@ Keep a high-quality, regenerable master and derive delivery formats from it. Do 
 - **Safety:** does not alter the existing voice Release or any source media; does not invoke TTS; does not run the 29-shot render. If Blender/FFmpeg/encoders are unavailable, fail with evidence rather than silently substituting.
 - **Implementation target:** `.github/workflows/howrah-bridge-gutka-blender-preflight.yml`.
 - **Status at registration:** REGISTERED; implementation/readback pending; no workflow dispatch authorized/performed by this entry.
+
+
+### Howrah Blender preflight workflow implemented and read back — 2026-12-31
+
+- **IMPLEMENTED:** `.github/workflows/howrah-bridge-gutka-blender-preflight.yml`.
+- Initial workflow commit: `1b35dde983bd2bdc7810ca7a3d8480561dbb3121`; encoder-detection correction commit: `eddc6427c754ffa707f2043f26cc242ad9cdc76b`.
+- Final workflow blob SHA (readback): `5ebc45239a82ef2f565e2dae450bafbb4329ff27`.
+- **INTEGRATED:** manual `workflow_dispatch` only; Ubuntu 24.04; pinned Blender 5.2.5; FFmpeg/Python install; Blender background startup and format inventory; GIF/WebP encoder/muxer checks; short-retention preflight evidence artifact.
+- **SECURITY:** `contents: read` only; no secrets, paid service, TTS, release writes, publishing or production render. It does not render the 29-shot film.
+- **TEST EVIDENCE:** workflow file re-fetched from `main`; trigger, least-privilege permission, Blender pin and corrected encoder-detection expressions verified by source readback. Runtime result is pending because no workflow dispatch was performed.
+- **BLOCKER / USER ACTION:** connected GitHub capability is read-only for Actions dispatch. Manually run `https://github.com/sanskaroot/root-media-cloud/actions/workflows/howrah-bridge-gutka-blender-preflight.yml` to collect actual runner evidence. Review the report before authorizing production rendering.
+- **Status:** workflow IMPLEMENTED / source readback GREEN / runtime preflight PENDING.
