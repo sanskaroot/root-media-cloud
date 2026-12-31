@@ -94,3 +94,15 @@ python3 explainer-engine-v6/voice-clone-modal/clone_client.py \
 3. **Zero Timing Drift:** Call `master_broadcast_voice(..., speed=1.0)` on the **complete stitched track** so scene durations and `faster-whisper` timestamps match 1:1. Always verify `ebur128` loudness `I > -30.0 LUFS` before running Whisper (`faster-whisper==1.2.1`, `av==18.1.1`).
 4. **Channel CTA Lock:** Always brand end cards and spoken CTAs as **"Suraj Singh" / "सूरज सिंह"**, never "Root Media Cloud".
 5. **Fallback Chain:** `Maya2 Native v4.0 (suraj_maya2)` → `Azure SSML (hi-IN-MadhurNeural, rate +10%, pitch -3%)` under `450k/mo` F0 cap → `edge-tts`.
+
+---
+
+## 4. Execution Record — Plant Thoughts 1-Minute Hindi TTS (2026-12-31)
+
+- **Required engine:** Maya2 Native v4.0, locked voice ID `suraj_maya2`; do not use archived Chatterbox LoRA `suraj_v1`, Azure, or edge-tts for the primary attempt.
+- **Required API request:** POST to the Live POST Endpoint above with `X-API-Key`, JSON fields `text`, `voice_name: "suraj_maya2"`, `language_id: "hi"`, `normalize: true`, `pause_ms: 120`.
+- **Required client/mastering:** Reuse `explainer-engine-v6/voice-clone-modal/clone_client.py` and `master_broadcast_voice(..., speed=1.0)`. Do not substitute an unrelated EQ chain or apply speed-up that changes timing.
+- **Output:** `plant-thoughts-maya2-hindi-tts.mp3`, mono 48 kHz, 192 kbps; publish to GitHub Release `plant-thoughts-maya2-tts`, not Actions artifacts.
+- **QC:** Verify playable MP3, actual duration, stream format, non-silent audio, and SHA-256. Target narration is approximately 60 seconds; report actual measured duration rather than claiming exactly 60 seconds.
+- **Failure handling:** Preserve safe HTTP status and response-body diagnostics (never print API keys); fail if Modal returns non-audio or if output QC fails.
+- **Scope:** Generate TTS only. No video build, YouTube upload, voice re-registration, LoRA retraining, Azure, or paid Model API calls.
