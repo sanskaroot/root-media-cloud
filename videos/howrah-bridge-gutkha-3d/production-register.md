@@ -81,3 +81,19 @@ Actual scene timing must be aligned to measured voice timestamps. 10 seconds is 
 - **REGISTERED:** production scope and safety gates recorded in `REGISTER.md` before implementation.
 - **PENDING:** original script, storyboard, design, credits, TTS, 3D scene production, render, QC and Release.
 - No TTS or video render has been run yet.
+
+
+## Voice stage completed — 2026-12-31
+
+- **Voice workflow:** `.github/workflows/howrah-bridge-maya2-voice.yml`; commit `903b890019959c45b677c03959d599990414b4a4`.
+- **Builder:** `build_voice.py`; commit `ee47a489a316d4512e66dc31f20f2144218e88cc`.
+- **Successful run:** `52968232604`; job `163997534219`; all steps succeeded.
+- **Root cause and correction:** `MODAL_VOICE_URL` secret endpoint returned HTTP 500 for both long and short requests. The already-proven endpoint from successful run `52906412423` was pinned in the workflow; existing API key secret retained, no new credentials. Failed runs `52967760839`, `52967780720`, `52968074734` created no audio and no Release.
+- **Voice:** Maya2 Native v4.0; `suraj_maya2`; Hindi; parameters 0.45 / 0.55 / 0.65 / seed 42; speed 1.0.
+- **Canonical Release:** https://github.com/sanskaroot/root-media-cloud/releases/tag/howrah-bridge-3d-voice-v1
+- **Release readback:** 15 assets: `scene_01.wav` … `scene_11.wav`, `voice-script.txt`, `voice_manifest.json`, `voice_mastered.mp3`, `voice_qc.json`, `voice-sha256.txt`.
+- **Measured narration:** 107.416 seconds; 11 scene segments; MP3 48 kHz mono; 2,579,372 bytes; full decode PASS.
+- **MP3 SHA-256:** `be1f692e4508a3d6d30951f864368d5b72bbdbf1918f5f575be77d5dd2b3eb93`.
+- **Hash verification:** all files in canonical manifest passed SHA-256 check before Release publication.
+- **Next stage:** create a separate render-only workflow that downloads the Release, verifies every hash, and never invokes TTS. 11 visual blocks should align to the actual scene audio durations; use two Wan 2.2 5.06-second clips per ~10-second block only after the user approves estimated H100 spend. Do not silently incur paid compute. Free Blender/Three.js can produce true 3D animation but is not a substitute for photorealistic natural video.
+- **Current status:** SCRIPT GREEN; VOICE GREEN; VIDEO PENDING COST AUTHORIZATION / RENDER WORKFLOW.
