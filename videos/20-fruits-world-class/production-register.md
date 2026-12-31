@@ -54,3 +54,13 @@ IMPLEMENTED / INTEGRATED / REUSED / TEST EVIDENCE / SECURITY & EXECUTION-BOUNDAR
 - The workflow's own release notes mention a Modal H100 generation cost of approximately US$0.29 for that separate 1-minute source. This is a paid path and is not authorized for this project; no paid call was made.
 - No GitHub workflow-dispatch action is exposed by the connected GitHub tools. A run was not triggered, and no MP4/QC result is claimed.
 - Next valid implementation must use the registered v7.4 engine with a dedicated 16:9 scene package and a verified asset-generation path, or obtain explicit approval for a priced generation route. Reusing the unrelated 1-minute Wan asset would be a false completion and is prohibited.
+
+
+## User-approved production execution — 2026-12-31
+- **User approval:** Use the existing registered Maya2 Native v4 / Modal voice route for this film, accepting its minimal generation cost. Do not switch voice identity or provider.
+- **Visual direction approved:** Create original fruit figures and whiteboard illustrations as SVG; no paid video-generation model is required for the fruit figures.
+- **Engine lock:** Explainer Engine v7.4 only. Reuse the registered v7.4 Meta Muse / HyperFrames + GSAP architecture and FFmpeg finishing/QC. Do not route through Wan 2.2, another renderer, or an unrelated old MP4.
+- **Scope:** Original 16:9 bilingual learning film; 20 distinct fruit scenes; English spelling + Hindi name; paired whiteboard and fruit demonstration visual treatments; full narration from the existing project script.
+- **Execution boundary:** Modal voice call may be made only from the GitHub Actions workflow using the existing repository secrets. No secret values may enter source, logs, artifacts, or chat. No new secret or paid visual API.
+- **Acceptance:** final MP4 must exist, full-decode, pass duration/codec/resolution/audio checks and motion QC. Do not claim completion before evidence.
+- **Status:** APPROVED FOR IMPLEMENTATION. Render still pending.
