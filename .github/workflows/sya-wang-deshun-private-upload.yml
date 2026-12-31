@@ -49,6 +49,12 @@ jobs:
           test -s "$RUNNER_TEMP/sya/$ASSET_NAME"
           echo "e17f4014a213e3e94c5265ea1fed3289669b58cc83bc78677752158e39381198  $RUNNER_TEMP/sya/$ASSET_NAME" | sha256sum --check -
 
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -n 1
+
       - name: FFprobe technical QC
         env:
           VIDEO: ${{ runner.temp }}/sya/wang-deshun-maya2-revoiced.mp4
