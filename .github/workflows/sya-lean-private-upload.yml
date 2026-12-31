@@ -6,17 +6,17 @@ on:
       release_tag:
         description: Exact GitHub Release tag containing the finished MP4
         required: true
-        default: wan22-doc-1min-voiced
+        default: antigravity-maya2-revoice-final
         type: string
       asset_name:
         description: Exact MP4 asset filename
         required: true
-        default: wan22-doc-1min-voiced-1080x1920.mp4
+        default: antigravity-maya2-revoice-final.mp4
         type: string
       request_id:
         description: Unique idempotency key (8–64 letters/digits/hyphens)
         required: true
-        default: WAN22-NATURE-20261231-A1
+        default: MAYA2-REVOICE-20261231-B1
         type: string
       title:
         description: YouTube title (max 100 characters)
