@@ -2028,3 +2028,12 @@ Keep a high-quality, regenerable master and derive delivery formats from it. Do 
 - **LIMIT:** it does not prove 1080×1920 / 30fps production performance or WebP/GIF encoder availability. Do not dispatch it as if it were the Howrah production job.
 - Detailed plan updated: commit `84fe9b692e3f9d2d80aa6a49d233cd64c01e76de`; blob SHA readback `c54798fdfb2dc77a40e1dffa6b9b0794ca000882`.
 - **Status:** runner precedent found; Howrah-specific preflight and smoke render still pending.
+
+
+### Howrah voice timing reconciliation — 2026-12-31
+
+- Local ffprobe on the downloaded voice-stage artifact confirms mastered MP3 duration **107.448 s**.
+- The manifest declares total duration **107.416 s**; its cumulative scene boundaries and the sum of 11 WAV segment durations equal **107.520 s**.
+- These differ by up to 104 ms. No voice regeneration or stretching will be used. Final mux uses the existing mastered MP3 and its actual 107.448 s duration; final visual shot trims to 107.448 s (72 ms before the final WAV segment boundary).
+- Detailed plan updated and read back: commit `78a2c355139f09e095a1c44a176ca6878a9670d2`; blob SHA `e2b579bbba88de455215b6fd2d3bdc6f8ae9e9e3`.
+- This is an explicit timing QC note for final assembly, not a blocker to Blender scene planning.
