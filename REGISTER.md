@@ -1664,3 +1664,12 @@ This is the mandatory top-level control record for the Wang Deshun Short. The co
 **Known execution boundary:** The connected GitHub interface can read and write repository files and inspect Actions runs, but does not provide workflow dispatch. Do not claim a workflow was started unless an actual run appears. If the production workflow cannot auto-run from a registered safe trigger, provide the exact owner Run workflow step and report that as the blocker.
 
 **Status at registration:** REGISTERED — production implementation, cloud render and final MP4 QC pending.
+
+
+**Production package created — 2026-12-31**
+- Project folder: `videos/20-fruits-world-class/`.
+- Files committed: `script.md` (original bilingual script + spelling locks), `storyboard.md` (20 paired board/farm lessons), `design.md` (visual/audio/typography direction), `credits.md` (asset provenance and licensing rules), `production-register.md` (execution gates).
+- File commits: script `3beafdc9a60cad6cce1c8fe04308afe864708178`; design `530447638c683cc5a8cb950605c62219b6e0ebb1`; storyboard `c9cebdab5b3cc5946c9c4814c82ed1a9fe2c0436`; credits `aef4e6e5320a7e2b253fd59bfd83268386a42504`; production register `196e5ff0ba8b10a2fe8495a094f9c23bce6f8c7d`.
+- No visual assets generated, no render workflow created or dispatched, and no final MP4 exists yet. Do not report video production as complete.
+- The current v7.4 workflow inspected is vertical 720×1280 and project-specific; the final 16:9 target and reuse path must be resolved from engine code and source aspect-ratio evidence before production.
+- **Status:** PARTIAL — MASTER_REGISTER and production package committed; actual engine integration, original visual asset production, cloud render, QC and final MP4 pending.
