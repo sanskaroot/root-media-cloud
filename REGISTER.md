@@ -1498,3 +1498,10 @@ This is the mandatory top-level control record for the Wang Deshun Short. The co
 - **SECURITY & EXECUTION-BOUNDARY:** Existing Voice Clone v3 and `suraj_v1` LoRA retained; no secret values accessed/changed, no credentials, paid API, Modal deployment, Release mutation/deletion, YouTube upload or workflow dispatch.
 - **BLOCKER:** A fresh manual preview run must be started to validate non-silent audio and downstream stages. Old failed runs are not proof of the corrected source.
 - **STATUS: PARTIAL** — registered, implemented, committed and source-read-back verified; runtime preview pending.
+
+
+### Wang Deshun timing review — leading-silence offset correction — 2026-12-31
+- **REVIEW FINDING:** The benchmark mastering chain removes leading silence with `silenceremove=start_periods=1`, including the builder's 0.20-second silent intro. Keeping scene cursor at 0.20 would leave a residual offset after the earlier speed correction.
+- **IMPLEMENTED:** Set the initial scene cursor to `0.0`; scene 1 now starts at the first audible sample after the mastering chain's leading-silence removal. The 90 ms inter-scene pauses remain in the timeline. This is source-level alignment logic; exact runtime offset must still be checked against Whisper timestamps.
+- **TEST EVIDENCE:** Builder read-back blob `e1ea11d3fb7f4bc3c9a61ca7be3a091cfc3c43c5` confirms cursor 0.0, reverse end fade, per-segment atempo 1.08 and master speed 1.0. Commit `8f1ee437d74b689c8dcfed85346dae2c36290b8d`.
+- **STATUS:** PARTIAL — source correction committed/read back; audio/Whisper runtime alignment not yet proven.
