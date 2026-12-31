@@ -98,3 +98,6 @@ Create an original Hindi motivational biography Short based on the user-provided
 - **Recovery boundary:** The failed run did not publish the MP3 to the dedicated Release. A corrected run may synthesize again using the same registered endpoint; no source video changes.
 - **Verification:** Require a successful new Actions run and confirm both MP3 and QC JSON assets in Release `wang-deshun-maya2-tts` before marking complete.
 - **Status:** REPAIR REGISTERED; implementation pending.
+
+- **Implementation committed:** QC now integer-normalizes `ffprobe` `sample_rate` and `channels` for validation and records integer values in QC JSON. Workflow commit: `254d2b6ec02b1bc46ac7e446d43747ef4312ad61`.
+- **Current verification:** New push-triggered run pending discovery; do not mark audio complete until Release asset read-back and QC evidence pass.
