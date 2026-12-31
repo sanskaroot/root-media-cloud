@@ -1547,3 +1547,12 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 - **IMPLEMENTED:** Set the initial scene cursor to `0.0`; scene 1 now starts at the first audible sample after the mastering chain's leading-silence removal. The 90 ms inter-scene pauses remain in the timeline. This is source-level alignment logic; exact runtime offset must still be checked against Whisper timestamps.
 - **TEST EVIDENCE:** Builder read-back blob `e1ea11d3fb7f4bc3c9a61ca7be3a091cfc3c43c5` confirms cursor 0.0, reverse end fade, per-segment atempo 1.08 and master speed 1.0. Commit `8f1ee437d74b689c8dcfed85346dae2c36290b8d`.
 - **STATUS:** PARTIAL — source correction committed/read back; audio/Whisper runtime alignment not yet proven.
+
+
+## Wang Deshun preview render blockers — font packaging + preview duration — 2026-12-31
+- **RUNTIME EVIDENCE:** Run `52868191057` / job `163666657482`: six Pexels assets and 21 raw cuts retrieved; Suraj Voice Clone v3 completed; Whisper produced 43 word timestamps; HyperFrames lint failed because Noto Sans Devanagari had no project-local `@font-face`/bundled font. Render, QC and preview Release upload were skipped.
+- **SECOND BLOCKER:** Builder `--preview` selected 10 scenes and generated 33.54 seconds of narration, outside the workflow's 20–30 second QC gate.
+- **REGISTERED REMEDIATION:** Bundle a licensed/open Devanagari WOFF2 locally and declare it through `@font-face`; change preview to a seven-scene opening sample and add a builder-side 20–30 second duration guard. Do not rely on system fonts or Google Fonts network imports in cloud rendering.
+- **ACCEPTANCE:** Font-file/glyph validation, Python compile, generated-HTML inspection, fresh hosted lint/render, strict decode, profile and motion QC, SHA-256, and Release read-back. No user approval is bypassed; full production still waits for preview approval.
+- **BOUNDARY:** Free-first; existing `suraj_v1` voice and registered assets only; no secret reads, new credentials, paid services, public YouTube upload, Release deletion or blind rerun.
+- **STATUS:** PARTIAL — root causes verified from run logs; remediation registered before source changes.
