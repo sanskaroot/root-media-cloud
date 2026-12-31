@@ -1,0 +1,112 @@
+name: SYA — Wang Deshun Maya2 Private YouTube Upload
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/sya-wang-deshun-private-upload.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sya-youtube-WANG-DESHUN-MAYA2-20261231
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate and download exact re-voiced Release MP4
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: wang-deshun-maya2-revoiced
+          ASSET_NAME: wang-deshun-maya2-revoiced.mp4
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release view "$RELEASE_TAG" --repo "$GH_REPO" --json tagName,assets > "$RUNNER_TEMP/release.json"
+          python - <<'PY'
+          import json, os, sys
+          d=json.load(open(os.environ["RUNNER_TEMP"]+"/release.json",encoding="utf-8"))
+          names=[a["name"] for a in d.get("assets",[])]
+          if d.get("tagName") != os.environ["RELEASE_TAG"] or names.count(os.environ["ASSET_NAME"]) != 1:
+              sys.exit("Exact registered Release tag/MP4 asset not found")
+          PY
+          mkdir -p "$RUNNER_TEMP/sya"
+          gh release download "$RELEASE_TAG" --repo "$GH_REPO" --pattern "$ASSET_NAME" --dir "$RUNNER_TEMP/sya"
+          test -s "$RUNNER_TEMP/sya/$ASSET_NAME"
+          echo "e17f4014a213e3e94c5265ea1fed3289669b58cc83bc78677752158e39381198  $RUNNER_TEMP/sya/$ASSET_NAME" | sha256sum --check -
+
+      - name: FFprobe technical QC
+        env:
+          VIDEO: ${{ runner.temp }}/sya/wang-deshun-maya2-revoiced.mp4
+        shell: bash
+        run: |
+          set -euo pipefail
+          ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,width,height,avg_frame_rate,sample_rate,channels -of json "$VIDEO" > "$RUNNER_TEMP/sya/probe.json"
+          python - "$RUNNER_TEMP/sya/probe.json" <<'PY'
+          import json,sys
+          d=json.load(open(sys.argv[1]))
+          streams=d.get("streams",[])
+          v=[x for x in streams if x.get("codec_type")=="video"]
+          a=[x for x in streams if x.get("codec_type")=="audio"]
+          duration=float(d.get("format",{}).get("duration",0) or 0)
+          if len(v)!=1 or len(a)!=1 or duration<=0: raise SystemExit("QC FAIL: expected exactly one video and one audio stream")
+          if v[0].get("codec_name")!="h264" or a[0].get("codec_name")!="aac": raise SystemExit("QC FAIL: codecs differ from registered output")
+          if int(v[0].get("width",0))!=720 or int(v[0].get("height",0))!=1280: raise SystemExit("QC FAIL: dimensions differ from registered output")
+          if int(a[0].get("sample_rate",0))!=48000 or int(a[0].get("channels",0))!=1: raise SystemExit("QC FAIL: audio metadata mismatch")
+          if duration<100 or duration>112: raise SystemExit("QC FAIL: duration outside registered narration range")
+          print(json.dumps({"qc":"PASS","duration_sec":duration,"resolution":"720x1280","video_codec":"h264","audio_codec":"aac","audio_sample_rate":48000,"audio_channels":1}))
+          PY
+          ffmpeg -v error -i "$VIDEO" -f null -
+
+      - name: Compile-check and install existing SYA uploader
+        run: |
+          python -m py_compile tools/youtube-uploader/upload.py
+          python -m pip install --disable-pip-version-check -r tools/youtube-uploader/requirements.txt
+
+      - name: Upload privately using the existing SYA uploader
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          VIDEO_FILE: ${{ runner.temp }}/sya/wang-deshun-maya2-revoiced.mp4
+          REQUEST_ID: WANG-DESHUN-MAYA2-20261231
+          RELEASE_TAG: wang-deshun-maya2-revoiced
+          ASSET_NAME: wang-deshun-maya2-revoiced.mp4
+          VIDEO_TITLE: "85 साल की उम्र में पायलट बने! वांग देशुन की कहानी आपको जगा देगी 🔥 #Shorts"
+          VIDEO_DESCRIPTION: |
+            क्या सफलता की कोई उम्र होती है? वांग देशुन की जिंदगी इस सवाल का दमदार जवाब है! 🔥
+
+            44 साल की उम्र में अंग्रेज़ी सीखी, 50 की उम्र में फिटनेस शुरू की, 79 साल की उम्र में पहली बार रैंप पर उतरे और 85 साल की उम्र में उड़ान का सपना पूरा करने की दिशा में कदम बढ़ाए।
+
+            यह कहानी सिर्फ एक मॉडल या अभिनेता की नहीं—यह हिम्मत, अनुशासन और कभी हार न मानने की सोच की कहानी है।
+
+            आपकी उम्र चाहे जो हो, शुरुआत आज भी हो सकती है।
+
+            ऐसी ही प्रेरक कहानियों के लिए Sanskaroot को Subscribe करें।
+
+            #WangDeshun #वांगदेशुन #AgeIsJustANumber #NeverGiveUp #MotivationHindi #HindiShorts #Sanskaroot #Shorts
+          VIDEO_TAGS: "Wang Deshun, Wang Deshun motivation, Wang Deshun story, 85 year old model, 85 year old pilot, never give up, age is just a number, success at any age, inspirational story, motivational story hindi, hindi motivation, life motivation, fitness after 50, runway model, Chinese model, वांग देशुन, वांग देशुन की कहानी, उम्र कोई बाधा नहीं, कभी हार मत मानो, प्रेरणादायक कहानी, Hindi Shorts, motivational shorts, Sanskaroot"
+          CATEGORY_ID: "27"
+          MADE_FOR_KIDS: "false"
+          PRIVACY_STATUS: "private"
+          PUBLISH_AT: ""
+          PUBLIC_CONFIRMATION: "APPROVE_PUBLIC_PUBLISH"
+          DRY_RUN: "false"
+        run: python tools/youtube-uploader/upload.py
