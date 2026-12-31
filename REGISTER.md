@@ -553,13 +553,14 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 7. **Rapid-Cut Shot Cap (`≤ 5.0s` per Shot) & Continuous Dual-Layer Motion (`v4.2`–`v7.4`):**
    - **Never** leave one static layout on screen for 10s, 30s, or 60s. (Audit lesson from `claude-full-v4-1` Run `#52034341433`: 16 long 37–68s scenes whose entrances ended in ~2s became frozen slideshows.)
    - Every **1.5–4.5 seconds** (`1.2s–2.8s` for `v7.1` reels; unique bespoke sentence-to-scene transitions for `v7.4`) MUST deliver a real visual cut, camera whip-pan flythrough, or concrete internal UI/prop interaction + `light-sweep` / `film-burn` / `anamorphic-flare` + crisp SFX.
-8. **LOCKED Default TTS (`LoRA v3.0 suraj_v1` + Track-12 + Claude/King Matched EQ) + Suraj Singh CTA (`v5.0`–`v7.4`):**
-   - **MANDATORY Primary Voice for ALL upcoming productions:** User's trained **PEFT LoRA Voice Model (`suraj_v1`)** (`register/MASTER_VOICE_CLONE_BENCHMARK_V1.md`, `explainer-engine-v6/voice-clone-modal/` — `ChatterboxMultilingualTTS` + `/voices/lora/suraj_v1` trained on `124` bilingual `hi+en` clips from `Track-12.m4a` + `/default.wav` `14s` dry ref, `seed=42`, `exaggeration=0.45`, `cfg_weight=0.55`, `temperature=0.65` + **Claude/King-Matched Studio EQ**: `speed=1.08`, `highpass=95`, `agate=-36dB`, `-1.2 dB @ 220 Hz`, `-5.2 dB @ 380 Hz`, `+4.2 dB @ 2.8 kHz`, `+1.8 dB @ 6.8 kHz`, `loudnorm=-14.5 LUFS`), called via `clone_client.py` (`MODAL_VOICE_URL` + `MODAL_VOICE_API_KEY`).
-   - **Long-Video Zero-Beep / Zero-Drift / Zero-Echo Rule:** Always split long scripts into `<= 210 char` sentence chunks with `seed=42` locked per chunk (`18ms` fade-out at chunk ends, `90ms` inter-sentence pause, zero per-sentence beep SFX), and master the full track via `master_broadcast_voice()` so 1-min and 15-min videos sound identical.
+8. **LOCKED Default TTS (`Maya2 Native v4.0 suraj_maya2` + Track-12 + Claude/King Matched EQ) + Suraj Singh CTA (`v5.0`–`v7.4`):**
+   - **MANDATORY Primary Voice for ALL upcoming productions:** **Maya2 Native (`maya-research/maya2-native`, Apache-2.0, 2.5B)** served on Modal A10G via `explainer-engine-v6/voice-clone-modal/maya2_voice_server.py` (`sanskaroot-maya2-cloner`, endpoint `https://srjsings--sanskaroot-maya2-cloner-maya2cloner-generate.us-east.modal.run`, auth `X-API-Key: MODAL_VOICE_API_KEY`). Registers locked `suraj_maya2` (`icl_spk` mode from `/voices/maya2_ref/ref.wav` `7.41s` Track-12 + exact verified Hindi `/voices/maya2_ref/ref.txt`) **once at startup** so 30s Shorts and 15+ min videos keep the exact same voice.
+   - **Claude & King Matched Studio EQ (`clone_client.py`, `speed=1.0`, `-ar 48000`):** `highpass=130`, `afftdn=-26`, `agate=-38dB`, `185Hz:-3.8dB`, `420Hz:-0.8dB`, `2800Hz:+7.2dB`, `4300Hz:+2.8dB`, `treble=8200Hz:+0.5dB`, `acompressor=-14dB:2.0`, `loudnorm=-13.8 LUFS` (`Air -9.7 dB` = `0.0 dB` exact match to `Claude.m4a`; `Mud -7.6 dB` vs `-7.4 dB`; `Pres -7.9 dB`).
+   - **Long-Video Zero-Beep / Zero-Drift / Zero-Echo Rule:** Server splits scripts into `<= 210 char` chunks with `15ms` end fade-out + `120ms` clean pause (zero per-sentence beep SFX). Never use bare `afade=t=out` without `st=`; always use `areverse,afade=t=in:d=0.025,areverse`. Verify `I > -30 LUFS` before `faster-whisper==1.2.1` + `av==18.1.1`.
    - **Channel CTA Lock:** Always brand end cards and spoken CTAs as **"Suraj Singh" / "सूरज सिंह"** (`"Suraj Singh को सब्सक्राइब कीजिए"` / `"🔔 SUBSCRIBE • Suraj Singh"`), never "Root Media Cloud".
-   - **Modal Zero-Bill Guardrails:** Starter `$30/mo` credits with `Spend Limit = $0` and `Usage Limit = $25`. Never call Modal token-billed `Model APIs`; use only self-hosted `sanskaroot-voice-cloner`.
-   - **Fallback Only:** Azure SSML `hi-IN-MadhurNeural` (`pitch="-6%"`, `rate="+10%"`) / `hi-IN-SwaraNeural` under the `450k/mo` F0 free-tier cap (`azure_tts.py`) → `edge-tts`.
-   - Drive **Word-Synced Highlight Captions** (`v7.3`/`v7.4` blur-to-sharp Royal Blue `#2563EB` / high-contrast captions, `v7.1` dual-color gold/white drop-shadow captions, `v7.0` coral mini pills) via `faster-whisper` timestamps, and mix continuous subtle BGM (`lowpass=f=320,volume=0.08`) via FFmpeg `sidechaincompress` + SFX to **`-14.5 LUFS`** (zero dead air).
+   - **Modal Zero-Bill Guardrails:** Starter `$30/mo` credits with `Spend Limit = $0` and `Usage Limit = $25`. Never call Modal token-billed `Model APIs`; use only self-hosted `sanskaroot-maya2-cloner`.
+   - **Fallback Only:** Azure SSML `hi-IN-MadhurNeural` (`pitch="-3%"`, `rate="+10%"`) under the `450k/mo` F0 free-tier cap → `edge-tts`.
+   - Drive **Word-Synced Highlight Captions** (`v7.3`/`v7.4` blur-to-sharp Royal Blue `#2563EB` / high-contrast captions, `v7.1` dual-color gold/white drop-shadow captions, `v7.0` coral mini pills) via `faster-whisper` timestamps, and mix continuous subtle BGM (`lowpass=f=320,volume=0.08`) via FFmpeg `sidechaincompress` + SFX to **`-14.0 LUFS`** (zero dead air).
 9. **Fail-Closed Anti-Static-Frame QC Gate (Mandatory in CI):**
    - Every production render workflow MUST check frame-to-frame motion via FFmpeg at `1 fps` and **fail closed** if any `> 4.0s` window is static. Never release a video that fails motion QC.
 
@@ -571,17 +572,18 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 - **First Flagship Production:** `explainer-engine-v7/meta-muse-v7-4/` (Meta Muse AI Hindi Explainer, `720×1280`, `30 FPS`, `sanskaroot-voice-v1`).
 
 
-## Master Voice Clone Benchmark v3.0 — Trained LoRA (`suraj_v1`) + Claude/King Matched Studio EQ — 2026-12-30
+## Master Voice Clone Benchmark v4.0 — Maya2 Native (`suraj_maya2`) + Claude/King Matched Studio EQ — 2026-12-31
 
 - **Detailed Standard & Setup Guide:** `register/MASTER_VOICE_CLONE_BENCHMARK_V1.md`
-- **Status:** **LOCKED & MANDATORY FOR ALL FUTURE VIDEOS** (User-approved `2026-12-30`)
-- **LoRA Model & Endpoint:**
-  - Trained LoRA Adapter: `/voices/lora/suraj_v1` (`PEFT LoRA r=16, alpha=32` on `ChatterboxMultilingualTTS`, `12` epochs on `124` bilingual `hi+en` clips / `10.26 min` from `Track-12.m4a`, loss `4.4181 → 1.4653`), auto-loaded by `modal_voice_clone.py`.
-  - Reference voiceprint: `14.0s` `24 kHz mono WAV` (`Track-12` cleaned) at `sanskaroot-voices:/default.wav`.
-  - Live Endpoint & Sample: `MODAL_VOICE_URL` (`https://srjsings--sanskaroot-voice-cloner-voicecloner-generate.us-east.modal.run`) + benchmark MP3 (`https://srjsings--sanskaroot-voice-cloner-download-benchmark.us-east.modal.run`).
+- **Status:** **LOCKED & MANDATORY FOR ALL FUTURE VIDEOS** (User-approved `2026-12-31`; supersedes Chatterbox LoRA `v3.0`)
+- **Model & Endpoint:**
+  - `maya-research/maya2-native` (2.5B, Apache-2.0, 12 languages, `2.05%` Hindi CER) served on Modal `A10G` (`scaledown_window=30`) via `explainer-engine-v6/voice-clone-modal/maya2_voice_server.py`.
+  - Voiceprint: `/voices/maya2_ref/ref.wav` (`7.41s` Track-12 clip) + verified Hindi `/voices/maya2_ref/ref.txt`, registered **once at startup** in `icl_spk` mode (`suraj_maya2`) for identical voice across 30s Shorts & 15+ min videos.
+  - Live POST Endpoint: `https://srjsings--sanskaroot-maya2-cloner-maya2cloner-generate.us-east.modal.run` (`X-API-Key: MODAL_VOICE_API_KEY`).
+  - Live Sample MP3: `https://srjsings--sanskaroot-maya2-cloner-download-benchmark.us-east.modal.run`.
 - **Claude & King Matched Mastering (`clone_client.py`):**
-  - `atempo=1.08`, `highpass=f=95`, `afftdn=-26`, `agate=-36dB` (zero echo), `equalizer=220Hz:-1.2dB`, `equalizer=380Hz:-5.2dB`, `equalizer=2800Hz:+4.2dB`, `treble=6800Hz:+1.8dB`, `acompressor=-12dB:1.8`, `loudnorm=-14.5 LUFS` (matches `Claude.m4a` presence `-7.0 dB` within `0.1 dB`).
-- **Mandatory Long-Video Rule:** Split scripts into `1–2 sentence` chunks (`<= 210 chars`), synthesize with `seed=42` via `explainer-engine-v6/voice-clone-modal/clone_client.py` (`18ms` chunk fade-out, `90ms` pause, zero per-sentence beeps), master with `master_broadcast_voice()`, extract word timestamps via `faster-whisper`, and end with **"Suraj Singh"** CTA.
+  - `highpass=130`, `afftdn=-26`, `agate=-38dB`, `185Hz:-3.8dB`, `420Hz:-0.8dB`, `2800Hz:+7.2dB`, `4300Hz:+2.8dB`, `treble=8200Hz:+0.5dB`, `acompressor=-14dB:2.0`, `loudnorm=-13.8 LUFS`, `-ar 48000` (`Air -9.7 dB` exact match to `Claude.m4a`).
+- **Mandatory Long-Video Rule:** Split into `<= 210 char` chunks (`15ms` end fade-out, `120ms` pause, zero per-sentence beeps), master via `master_broadcast_voice(..., speed=1.0)`, extract word timestamps via `faster-whisper==1.2.1` + `av==18.1.1`, and end with **"Suraj Singh"** CTA.
 
 
 ## Master Explainer Engine Benchmark v7.3 — Ice-Blue Frost-Glass & Tactile Apple-UI Minimal Reel (`DhfwQrlzeDC`) — 2026-12-28

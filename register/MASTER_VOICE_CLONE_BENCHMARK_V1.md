@@ -1,87 +1,96 @@
-# Master Voice Clone Benchmark v3.0 — Suraj Singh LoRA (`suraj_v1` + Track-12 + Claude/King Matched EQ)
+# Master Voice Clone Benchmark v4.0 — Maya2 Native (`sanskaroot-maya2-cloner` + Track-12 + Claude/King Matched EQ)
 
-**Status:** **LOCKED & MANDATORY FOR ALL VIDEOS (Updated: 2026-12-30)**  
-**Primary Engine:** `explainer-engine-v6/voice-clone-modal/modal_voice_clone.py` (`sanskaroot-voice-cloner`)  
-**LoRA Trainer:** `explainer-engine-v6/voice-clone-modal/lora_train_modal.py` (`suraj_v1` on Modal A10G)  
-**Client & Mastering Helper:** `explainer-engine-v6/voice-clone-modal/clone_client.py`  
-**Bilingual Training Script:** `explainer-engine-v6/voice-clone-modal/lora_training_script.md` (`75 lines`, 12-min Hindi+English)  
-**Live Benchmark Sample MP3:** `https://srjsings--sanskaroot-voice-cloner-download-benchmark.us-east.modal.run` (`346 KB`, `GET 200`)
+**Status:** **LOCKED & MANDATORY FOR ALL VIDEOS (Approved by User: 2026-12-31)**  
+**Primary Engine:** `explainer-engine-v6/voice-clone-modal/maya2_voice_server.py` (`sanskaroot-maya2-cloner`, Apache-2.0)  
+**Client & Mastering Helper:** `explainer-engine-v6/voice-clone-modal/clone_client.py` (`master_broadcast_voice`)  
+**Quick Test Script:** `explainer-engine-v6/voice-clone-modal/maya2_voice_test.py`  
+**Live POST Endpoint:** `https://srjsings--sanskaroot-maya2-cloner-maya2cloner-generate.us-east.modal.run` (`X-API-Key` required)  
+**Live Benchmark Sample MP3:** `https://srjsings--sanskaroot-maya2-cloner-download-benchmark.us-east.modal.run` (`suraj_maya2_v4_matched.mp3`, 48 kHz mono, 192 kbps)
 
----
-
-## 1. Benchmark Model & Voiceprint Specification (LoRA v3.0)
-
-- **Trained PEFT LoRA Adapter (`sanskaroot-voices:/lora/suraj_v1`):**
-  - Base model: `ChatterboxMultilingualTTS` (`T3 LLaMA` attention projections `q_proj, k_proj, v_proj, o_proj`, `r=16`, `lora_alpha=32`, `3.93M` trainable params = `0.78%`).
-  - Training dataset: `Track-12.m4a` (`12m 48.5s`, trimmed `3.80s–765.10s`, cleaned `24 kHz mono`) sliced on Modal A10G via `faster-whisper` into **`124` bilingual clips** (`96` Hindi/Hinglish + `28` Pure English = `10.26 min` pure speech).
-  - Training run: `12` epochs × `124/124` steps on Modal A10G; loss converged smoothly **`4.4181 → 1.4653`**.
-  - **Auto-loaded at startup:** `VoiceCloner.load_model()` automatically attaches `/voices/lora/suraj_v1` whenever present.
-- **Cleaned Master Reference Voiceprint (`sanskaroot-voices:/default.wav`):**
-  - `14.0s` dry `24 kHz mono PCM WAV` extracted from cleaned `Track-12` (`/default_v3_track12.wav`; previous `Track-10` and `Track-9` archived on Volume).
-- **Locked Anti-Drift Parameters (Same Quality on 30s Shorts & 15-Min Long Videos):**
-  - `seed=42` (re-seeded before **every** sentence chunk via `random.seed`, `torch.manual_seed`, `cuda.manual_seed_all`).
-  - `exaggeration=0.45`, `cfg_weight=0.55`, `temperature=0.65`.
-  - `language_id="hi"` for Hindi/Hinglish sentences; `language_id="en"` for pure English sentences.
+> **Previous Engines (Archived / Fallback Only):** `sanskaroot-voice-cloner` (Chatterbox LoRA `suraj_v1`) is kept archived on Modal only for backward compatibility. **All new videos MUST use Maya2 Native v4.0.**
 
 ---
 
-## 2. Claude & King Matched Zero-Echo, Zero-Beep Mastering Chain (`clone_client.py`)
+## 1. Benchmark Model & Voiceprint Specification (Maya2 Native v4.0)
 
-Measured 5-band acoustic match against `Claude.m4a` and `King.mp3` (Professor of How):
+- **Model:** `maya-research/maya2-native` (**2.5B parameters**, **Apache-2.0**, 11 Indic languages + English, `2.05%` Hindi CER, `1.74%` English CER, native `24 kHz` mono output, bundled number/date/currency normalizer).
+- **GPU & Cost Guardrail:** Modal `A10G` (24 GB VRAM), `scaledown_window=30` (zero idle cost). Starter Plan `$30/mo` credits, `Spend Limit = $0`, `Usage Limit = $25`. **Never** call Modal token-billed `Model APIs`.
+- **Locked Reference Voiceprint (`icl_spk` mode — in-context audio + ECAPA speaker embedding):**
+  - Audio file: `sanskaroot-voices:/maya2_ref/ref.wav` (`7.41s` clean dry clip `clips/clip_0007.wav` from `Track-12.m4a`).
+  - Exact verified Hindi transcript: `sanskaroot-voices:/maya2_ref/ref.txt`:
+    > `तकनीक हर रोज बदल रही है, जो आज इसे सीख लेगा वही कल की डिजिटल अर्थव्यवस्था का असली मालिक बनेगा।`
+  - **Zero-Drift Guarantee for Long Videos (10s to 20+ min):** `Maya2Cloner.load_model()` registers `"suraj_maya2"` **ONCE** at container startup using the exact same `ref.wav` + `ref.txt`. Every sentence chunk uses that identical locked speaker identity — the voice does **not** change over long videos!
+
+---
+
+## 2. Claude & King Matched Studio EQ (`clone_client.py`)
+
+Measured 5-band acoustic balance against `Claude.m4a` and `King.mp3` (Professor of How):
 
 | Track | Sub (`<100Hz`) | Body (`100–300Hz`) | Mud (`300–600Hz`) | Presence (`1.5–5kHz`) | Air (`5–12kHz`) |
 |---|---|---|---|---|---|
-| `Claude.m4a` | `-12.8 dB` | `-4.6 dB` | `-7.4 dB` | **`-7.0 dB`** | `-9.7 dB` |
+| `Claude.m4a` | `-12.8 dB` | `-4.6 dB` | `-7.4 dB` | `-7.0 dB` | `-9.7 dB` |
 | `King.mp3 (PoH)` | `-10.4 dB` | `-4.6 dB` | `-5.9 dB` | `-9.9 dB` | `-9.8 dB` |
-| **`Suraj LoRA v3.0`** | **`-12.9 dB`** | **`-4.0 dB`** | **`-7.1 dB`** | **`-7.1 dB`** | **`-7.9 dB`** |
+| **`Maya2 v4.0 FINAL`** | **`-10.7 dB`** | **`-4.1 dB`** | **`-7.6 dB`** | **`-7.9 dB`** | **`-9.7 dB`** |
 
-**Exact FFmpeg Filter Chain (`master_broadcast_voice(..., speed=1.08)`):**
+- **Air (`5–12 kHz`):** Exact **`0.0 dB` match** to `Claude.m4a` (`-9.7 dB`) and `0.1 dB` from `King.mp3` (`-9.8 dB`).
+- **Mud (`300–600 Hz`):** Within `0.2 dB` of `Claude.m4a` (`-7.4 dB`).
+- **Body (`100–300 Hz`):** Within `0.5 dB` of both `Claude.m4a` & `King.mp3` (`-4.6 dB`).
+- **Presence (`1.5–5 kHz`):** Dead-center punch (`-7.9 dB`) between `Claude.m4a` (`-7.0 dB`) and `King.mp3` (`-9.9 dB`).
+
+**Exact FFmpeg Mastering Filter Chain (`master_broadcast_voice(raw_wav, out_path, speed=1.0)`):**
 ```text
-atempo=1.08,
 silenceremove=start_periods=1:start_duration=0.04:start_threshold=-46dB,
-highpass=f=95,
+highpass=f=130,
 afftdn=nf=-26,
-agate=threshold=-36dB:ratio=3.0:attack=5:release=85,
-equalizer=f=220:t=q:w=1.2:g=-1.2,
-equalizer=f=380:t=q:w=1.1:g=-5.2,
-equalizer=f=2800:t=q:w=1.2:g=4.2,
-treble=g=1.8:f=6800:width_type=q:width=0.7,
-acompressor=threshold=-12dB:ratio=1.8:attack=10:release=110,
-loudnorm=I=-14.5:LRA=4.0:TP=-2.0
+agate=threshold=-38dB:ratio=2.8:attack=5:release=90,
+equalizer=f=185:t=q:w=1.0:g=-3.8,
+equalizer=f=420:t=q:w=1.2:g=-0.8,
+equalizer=f=2800:t=q:w=1.0:g=7.2,
+equalizer=f=4300:t=q:w=1.3:g=2.8,
+treble=g=0.5:f=8200:width_type=q:width=0.7,
+acompressor=threshold=-14dB:ratio=2.0:attack=8:release=110,
+loudnorm=I=-13.8:LRA=3.5:TP=-1.2,
+areverse,afade=t=in:d=0.025,areverse
 ```
+Always pass **`-ar 48000 -ac 1`** on output so `loudnorm` never upsamples `.wav` files to `192 kHz`.
 
 ---
 
-## 3. How Any Agent Should Use Modal for Long & Short Videos (Zero Beep / Zero Echo / Zero Drift)
+## 3. How Any Agent Must Use Maya2 Native v4.0 (Short & Long Videos)
 
-1. **Calling via GitHub Actions / Python (`MODAL_VOICE_URL` + `MODAL_VOICE_API_KEY`):**
-   ```bash
-   python3 explainer-engine-v6/voice-clone-modal/clone_client.py \
-     --script-file script.txt \
-     --out voice_mastered.mp3 \
-     --voice-name default \
-     --language-id hi \
-     --exaggeration 0.45 \
-     --cfg-weight 0.55 \
-     --speed 1.08
-   ```
-   Or import `call_modal_clone` + `master_broadcast_voice` directly from `explainer-engine-v6/voice-clone-modal/clone_client.py`.
-2. **Calling via Modal CLI (from devbox):**
-   ```bash
-   modal run explainer-engine-v6/voice-clone-modal/modal_voice_clone.py \
-     --voice-file none --voice-name default --language-id hi \
-     --text "आपकी स्क्रिप्ट यहाँ..." --out raw.wav
-   ```
-   Then run `master_broadcast_voice(Path("raw.wav"), Path("out.mp3"), speed=1.08)` so the exact Claude/King EQ is applied.
-3. **Long-Video Rule (1 min to 15+ min without quality change or beeps):**
-   - **Chunking:** Split scripts into `1–2 sentence` chunks (`<= 210 chars`) so Chatterbox T3 never drifts or clips.
-   - **Zero-Beep Stitching:** `modal_voice_clone.py` automatically applies an **`18ms` end-of-chunk fade-out** + `50ms` silence. In multi-scene video builders (`build_*.py`), trim trailing silence (`silenceremove`), apply `12ms` fade-in + `18ms` fade-out on each scene audio, join with `90ms` clean silence, and **NEVER insert per-sentence beep/ping SFX**.
-   - **Consistent Mastering:** Apply `master_broadcast_voice()` to the **complete stitched voice track** (or apply the identical EQ chain per scene + one final `loudnorm=I=-14.5:LRA=4.0:TP=-2.0` on the merged track) so every minute of a long video has identical loudness and timbre.
-   - **Subtle BGM:** Mix BGM with `lowpass=f=320,volume=0.08` + `sidechaincompress` so the dry voice stays 100% crisp and echo-free.
-4. **Modal Safety & Cost Rules:**
-   - Starter Plan (`$30/mo` credits), `Spend Limit = $0`, `Usage Limit = $25`.
-   - Never call Modal's token-billed `Model APIs`; use only self-hosted `sanskaroot-voice-cloner`.
-5. **Channel Branding & Captions:**
-   - Extract word-level timestamps with `faster-whisper` from the final mastered audio.
-   - **Channel CTA Lock:** Always use **"Suraj Singh" / "सूरज सिंह"**, never "Root Media Cloud".
-6. **Fallback Chain:** `Modal LoRA Voice (suraj_v1)` → `Azure SSML (hi-IN-MadhurNeural / hi-IN-SwaraNeural)` under `450k/mo` cap → `edge-tts`.
+### A. HTTP API (Recommended for GitHub Actions & All Builders)
+- **URL:** `https://srjsings--sanskaroot-maya2-cloner-maya2cloner-generate.us-east.modal.run`
+- **Secret Header:** `X-API-Key: ${{ secrets.MODAL_VOICE_API_KEY }}` (same `sanskaroot-voice-secret` already configured on GitHub).
+- **JSON Payload:**
+  ```json
+  {
+    "text": "आपकी पूरी हिंदी या Hinglish स्क्रिप्ट...",
+    "voice_name": "suraj_maya2",
+    "language_id": "hi",
+    "normalize": true,
+    "pause_ms": 120
+  }
+  ```
+  - Use `"language_id": "hi"` for Hindi/Hinglish, `"en"` for pure English.
+  - `"voice_name": "default"` and `"suraj_maya2"` both map to the locked user clone. Optional built-in Maya2 voices (`"Siddhant"`, `"Anirban"`, `"Vasant"`, `"Ahana"`) also work.
+
+### B. Python / CLI One-Liner (`clone_client.py`)
+```bash
+python3 explainer-engine-v6/voice-clone-modal/clone_client.py \
+  --url "https://srjsings--sanskaroot-maya2-cloner-maya2cloner-generate.us-east.modal.run" \
+  --api-key "$MODAL_VOICE_API_KEY" \
+  --script-file script.txt \
+  --out voice_mastered.mp3 \
+  --voice-name suraj_maya2 \
+  --language-id hi \
+  --speed 1.0
+```
+*(Or in Python: call `call_modal_clone(...)` then `master_broadcast_voice(raw_wav, out_path, speed=1.0)`.)*
+
+### C. Long-Video Stability, Zero-Beep & Zero-Echo Rules
+1. **Natural Sentence Chunking:** `maya2_voice_server.py` automatically splits long scripts on `।`, `.`, `!`, `?` into `<= 210 char` chunks, keeping the **same locked `suraj_maya2` voice** from start to finish.
+2. **Zero Clicks / Zero Beeps:** Server applies a **`15ms` end fade-out** + `120ms` clean silence between sentences. **NEVER** use bare `afade=t=out:d=...` without `st=` — always use `areverse,afade=t=in:d=0.025,areverse` (otherwise FFmpeg mutes everything after `18ms`).
+3. **Zero Timing Drift:** Call `master_broadcast_voice(..., speed=1.0)` on the **complete stitched track** so scene durations and `faster-whisper` timestamps match 1:1. Always verify `ebur128` loudness `I > -30.0 LUFS` before running Whisper (`faster-whisper==1.2.1`, `av==18.1.1`).
+4. **Channel CTA Lock:** Always brand end cards and spoken CTAs as **"Suraj Singh" / "सूरज सिंह"**, never "Root Media Cloud".
+5. **Fallback Chain:** `Maya2 Native v4.0 (suraj_maya2)` → `Azure SSML (hi-IN-MadhurNeural, rate +10%, pitch -3%)` under `450k/mo` F0 cap → `edge-tts`.

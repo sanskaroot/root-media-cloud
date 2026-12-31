@@ -51,24 +51,26 @@ def call_modal_clone(
         return resp.read()
 
 
-def master_broadcast_voice(raw_wav: Path, out_path: Path, speed: float = 1.08):
-    """Apply dry, zero-echo studio EQ matched to Claude.m4a & King.mp3 (-14.5 LUFS, -7.0 dB presence, -9.7 dB air)."""
+def master_broadcast_voice(raw_wav: Path, out_path: Path, speed: float = 1.0):
+    """Apply locked Maya2 Native v4.0 Studio EQ matched to Claude.m4a & King.mp3 (zero-echo, zero-beep, 48 kHz)."""
     tempo_filter = f"atempo={speed:.2f}," if abs(speed - 1.0) > 0.01 else ""
     af = (
         f"{tempo_filter}"
         "silenceremove=start_periods=1:start_duration=0.04:start_threshold=-46dB,"
-        "highpass=f=95,"
+        "highpass=f=130,"
         "afftdn=nf=-26,"
-        "agate=threshold=-36dB:ratio=3.0:attack=5:release=85,"
-        "equalizer=f=220:t=q:w=1.2:g=-1.2,"
-        "equalizer=f=380:t=q:w=1.1:g=-5.2,"
-        "equalizer=f=2800:t=q:w=1.2:g=4.2,"
-        "treble=g=1.8:f=6800:width_type=q:width=0.7,"
-        "acompressor=threshold=-12dB:ratio=1.8:attack=10:release=110,"
-        "loudnorm=I=-14.5:LRA=4.0:TP=-2.0"
+        "agate=threshold=-38dB:ratio=2.8:attack=5:release=90,"
+        "equalizer=f=185:t=q:w=1.0:g=-3.8,"
+        "equalizer=f=420:t=q:w=1.2:g=-0.8,"
+        "equalizer=f=2800:t=q:w=1.0:g=7.2,"
+        "equalizer=f=4300:t=q:w=1.3:g=2.8,"
+        "treble=g=0.5:f=8200:width_type=q:width=0.7,"
+        "acompressor=threshold=-14dB:ratio=2.0:attack=8:release=110,"
+        "loudnorm=I=-13.8:LRA=3.5:TP=-1.2,"
+        "areverse,afade=t=in:d=0.025,areverse"
     )
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    cmd = ["ffmpeg", "-y", "-i", str(raw_wav), "-af", af, "-ar", "48000"]
+    cmd = ["ffmpeg", "-y", "-i", str(raw_wav), "-af", af, "-ar", "48000", "-ac", "1"]
     if out_path.suffix.lower() == ".mp3":
         cmd += ["-c:a", "libmp3lame", "-b:a", "192k"]
     cmd.append(str(out_path))
