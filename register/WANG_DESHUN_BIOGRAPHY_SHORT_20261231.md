@@ -270,3 +270,10 @@ Create an original Hindi motivational biography Short based on the user-provided
 - **REVIEW FINDING:** The existing benchmark mastering chain includes `silenceremove=start_periods=1`; it removes the 0.20-second silent intro from the concatenated WAV. Therefore the builder's old initial `cursor=0.20` would leave a residual 0.20-second scene offset even after per-segment 1.08x timing was corrected.
 - **REGISTERED FIX:** Set the scene timeline cursor to `0.0` because the first audible segment begins at t=0 in the mastered output. Keep the 90 ms inter-scene pauses, which are not removed by the start-only silence remover. Verify this assumption from a fresh runtime audio/word-alignment log before treating sync as passed.
 - **STATUS AT REGISTRATION:** Source read-back identified a remaining 0.20-second initial offset; implementation pending.
+
+
+### Wang Deshun timing review — leading-silence offset correction — 2026-12-31
+- **REVIEW FINDING:** The benchmark mastering chain removes leading silence with `silenceremove=start_periods=1`, including the builder's 0.20-second silent intro. Keeping scene cursor at 0.20 would leave a residual offset after the earlier speed correction.
+- **IMPLEMENTED:** Set the initial scene cursor to `0.0`; scene 1 now starts at the first audible sample after the mastering chain's leading-silence removal. The 90 ms inter-scene pauses remain in the timeline. This is source-level alignment logic; exact runtime offset must still be checked against Whisper timestamps.
+- **TEST EVIDENCE:** Builder read-back blob `e1ea11d3fb7f4bc3c9a61ca7be3a091cfc3c43c5` confirms cursor 0.0, reverse end fade, per-segment atempo 1.08 and master speed 1.0. Commit `8f1ee437d74b689c8dcfed85346dae2c36290b8d`.
+- **STATUS:** PARTIAL — source correction committed/read back; audio/Whisper runtime alignment not yet proven.
