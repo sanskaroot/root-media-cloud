@@ -1556,3 +1556,12 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 - **ACCEPTANCE:** Font-file/glyph validation, Python compile, generated-HTML inspection, fresh hosted lint/render, strict decode, profile and motion QC, SHA-256, and Release read-back. No user approval is bypassed; full production still waits for preview approval.
 - **BOUNDARY:** Free-first; existing `suraj_v1` voice and registered assets only; no secret reads, new credentials, paid services, public YouTube upload, Release deletion or blind rerun.
 - **STATUS:** PARTIAL — root causes verified from run logs; remediation registered before source changes.
+
+
+## Wang Deshun preview remediation — implementation committed — 2026-12-31
+- Feature branch `feat/wang-deshun-short-20261231`, commit `0e355c433db8698dc22c202349a9c8c6d5b3c8f5`.
+- Bundled the official Noto Sans Devanagari font with SIL OFL 1.1 license; generated HTML declares local `@font-face`, and workflow checks the font file exists.
+- Preview builder now uses seven opening scenes and enforces a measured 20–30 second narration duration before continuing.
+- Source read-back confirms builder/workflow/storyboard/credits/font/license files. Python/font runtime validation, HyperFrames lint, hosted render, strict decode, motion QC and Release publication are still pending.
+- Existing Modal Voice Clone Benchmark v3 `suraj_v1`, source Release assets, and user approval gate for full render are preserved. No paid service, new credential, secret access, public upload or destructive Release action.
+- **STATUS: PARTIAL** — implementation committed; fresh hosted preview verification pending.
