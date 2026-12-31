@@ -1,0 +1,156 @@
+name: Wang Deshun Biography Short — Full
+on:
+  push:
+    branches:
+      - feat/wang-deshun-short-20261231
+    paths:
+      - 'videos/wang-deshun-biography/**'
+      - '.github/workflows/wang-deshun-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: wang-deshun-short-full
+  cancel-in-progress: false
+jobs:
+  render-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout registered production branch
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: feat/wang-deshun-short-20261231
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.19.0"
+      - name: Install free system tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra
+          python -m pip install --no-cache-dir "faster-whisper==1.2.1" "av==18.1.1"
+      - name: Reuse the six Pexels videos already uploaded in Wang sung Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p videos/wang-deshun-biography/assets/stock /tmp/wang-sung-pexels
+          gh release download wang-deshun-complete-assets --pattern '*.mp4' --dir /tmp/wang-sung-pexels
+          python - <<'PY'
+          import json, shutil
+          from pathlib import Path
+          root=Path("videos/wang-deshun-biography")
+          source=Path("/tmp/wang-sung-pexels")
+          # Original uploaded Pexels filenames -> the six registered semantic names.
+          mapping={
+            "9568970-sd_426_226_25fps.mp4":"study.mp4",
+            "6023225-sd_640_360_25fps.mp4":"gym.mp4",
+            "5087844-sd_960_540_25fps.mp4":"horse.mp4",
+            "12361683_720_1280_30fps.mp4":"motorcycle.mp4",
+            "9511841-sd_960_506_25fps.mp4":"runway.mp4",
+            "9512139-sd_960_540_25fps.mp4":"plane_takeoff.mp4",
+          }
+          out=root/"assets"/"stock"
+          out.mkdir(parents=True,exist_ok=True)
+          manifest=json.loads((root/"asset_manifest.json").read_text(encoding="utf-8"))
+          inventory={"license":manifest["license"],"assets":[]}
+          for src_name,dst_name in mapping.items():
+            src=source/src_name
+            if not src.is_file() or src.stat().st_size<=10000:
+              raise SystemExit(f"Missing/short Pexels Release asset: {src_name}")
+            dst=out/dst_name
+            shutil.copy2(src,dst)
+            item=next(x for x in manifest["assets"] if x["file"]==dst_name)
+            import subprocess
+            probe=json.loads(subprocess.check_output([
+              "ffprobe","-v","error","-show_entries","format=duration,size:stream=codec_type,codec_name,width,height",
+              "-of","json",str(dst)],text=True))
+            if not any(s.get("codec_type")=="video" for s in probe.get("streams",[])):
+              raise SystemExit(f"No video stream: {dst_name}")
+            inventory["assets"].append({**item,"bytes":dst.stat().st_size,"probe":probe,"release_source":src_name})
+          (root/"assets"/"asset_inventory.json").write_text(json.dumps(inventory,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print("[VERIFIED] Reused all six Pexels MP4s from Wang sung Release")
+          PY
+          test "$(find videos/wang-deshun-biography/assets/stock -maxdepth 1 -type f -name '*.mp4' | wc -l)" -eq 6
+          test -s videos/wang-deshun-biography/assets/asset_inventory.json
+      - name: Retrieve Wang sung primary raw footage and cut scenes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p videos/wang-deshun-biography/assets/raw
+          gh release download wang-deshun-complete-assets --pattern videoplayback.2.mp4 --dir videos/wang-deshun-biography/assets/raw
+          python videos/wang-deshun-biography/prepare_raw_footage.py
+          test "$(find videos/wang-deshun-biography/assets/raw/cuts -maxdepth 1 -name '*.mp4' -type f | wc -l)" -eq 21
+      - name: Install pinned motion dependency
+        run: npm install --prefix videos/wang-deshun-biography
+      - name: Generate Suraj LoRA v3 narration and true word timestamps
+        env:
+          MODAL_VOICE_URL: ${{ secrets.MODAL_VOICE_URL }}
+          MODAL_VOICE_API_KEY: ${{ secrets.MODAL_VOICE_API_KEY }}
+        run: |
+          cd videos/wang-deshun-biography
+          python build_wang_deshun.py
+      - name: HyperFrames lint and render preview
+        env:
+          HYPERFRAMES_NO_UPDATE_CHECK: "1"
+          HYPERFRAMES_SKIP_SKILLS: "1"
+          DO_NOT_TRACK: "1"
+        run: |
+          mkdir -p renders
+          cd videos/wang-deshun-biography
+          python - <<'PY'
+          from pathlib import Path
+          font = Path('assets/fonts/NotoSansDevanagari.ttf').read_bytes()
+          assert font[:4] == b'\x00\x01\x00\x00', 'Invalid TrueType font header'
+          assert len(font) > 500_000, f'Unexpectedly small font file: {len(font)} bytes'
+          print(f'Bundled Devanagari font validated: {len(font)} bytes')
+          PY
+          npx --yes hyperframes@0.10.72 lint index.html
+          npx --yes hyperframes@0.10.72 render . \
+            --output ../../renders/wang-deshun-full-silent.mp4 \
+            --fps 30 --quality high --workers 1
+          ffmpeg -y -v error -i ../../renders/wang-deshun-full-silent.mp4 \
+            -i assets/audio/wang-deshun-mixed.m4a \
+            -map 0:v:0 -map 1:a:0 -c:v libx264 -preset medium -crf 18 \
+            -pix_fmt yuv420p -r 30 -c:a aac -b:a 192k -shortest \
+            ../../renders/wang-deshun-full.mp4
+      - name: Strict decode, profile and motion QC
+        run: |
+          python - <<'PY'
+          import json, subprocess, sys
+          p="renders/wang-deshun-full.mp4"
+          probe=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",p]))
+          v=next(s for s in probe["streams"] if s["codec_type"]=="video")
+          a=next(s for s in probe["streams"] if s["codec_type"]=="audio")
+          dur=float(probe["format"]["duration"])
+          checks={"duration_45_to_120s":45<=dur<=120,"portrait_720x1280":v["width"]==720 and v["height"]==1280,
+            "30fps":v["r_frame_rate"]=="30/1","h264":v["codec_name"]=="h264","yuv420p":v["pix_fmt"]=="yuv420p","aac_audio":a["codec_name"]=="aac"}
+          subprocess.run(["ffmpeg","-v","error","-i",p,"-f","null","-"],check=True)
+          raw=subprocess.check_output(["ffmpeg","-v","error","-i",p,"-vf","fps=1,scale=27:48,format=gray","-f","rawvideo","-"])
+          n=len(raw)//1296;diffs=[]
+          for i in range(1,n):
+            x,y=raw[(i-1)*1296:i*1296],raw[i*1296:(i+1)*1296]
+            diffs.append(sum(abs(a-b) for a,b in zip(x,y))/1296)
+          mean=sum(diffs)/max(1,len(diffs));static=0;run=0
+          for d in diffs:
+            run=run+1 if d<0.8 else 0;static=max(static,run)
+          checks["motion_mean_abs_diff_ge_5"]=mean>=5
+          checks["no_static_run_over_4s"]=static<=4
+          report={"duration":dur,"mean_abs_diff_avg":round(mean,3),"max_static_seconds":static,"checks":checks}
+          open("renders/wang-deshun-full-qc.json","w").write(json.dumps(report,indent=2))
+          print(json.dumps(report,indent=2))
+          if not all(checks.values()):sys.exit(1)
+          PY
+          sha256sum renders/wang-deshun-full.mp4 | tee renders/wang-deshun-full.sha256
+      - name: Publish preview to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view wang-deshun-full >/dev/null 2>&1; then
+            gh release create wang-deshun-full --title "Wang Deshun Biography Short — Full (v7.4 + Suraj LoRA v3.0)" --notes "Full 21-scene Wang Deshun Biography Short (720x1280, 30 FPS, v7.4 Sentence-to-Scene, Suraj LoRA v3.0 voice, Suraj Singh branding)."
+          fi
+          gh release upload wang-deshun-full renders/wang-deshun-full.mp4 renders/wang-deshun-full-qc.json renders/wang-deshun-full.sha256 --clobber
