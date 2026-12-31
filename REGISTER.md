@@ -1600,3 +1600,10 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 - **GATES:** Read back the edited workflow; verify absence of `apt-get`, Azure references and alternate TTS providers; prove the fresh run reaches Release retrieval, 21 raw cuts, Modal LoRA narration, Whisper timestamps, render, strict decode/QC and preview Release publication.
 - **BOUNDARY:** Keep original Release assets untouched, no new credentials, no paid services, no public YouTube upload, and no full production before preview approval.
 - **STATUS:** PARTIAL — remediation registered before workflow edit; runtime verification pending.
+
+
+### Wang preview apt-free runner preflight — implemented — 2026-12-31
+- **IMPLEMENTED:** Preview workflow commit `7db04c24a42310edd3eea46b6bcdc06b03e328a4` removes `sudo apt-get update` and apt installation of FFmpeg/system fonts. It now verifies runner-provided `ffmpeg` and `ffprobe` and prints versions, then installs only pinned `faster-whisper==1.2.1` + `av==18.1.1`.
+- **READ-BACK:** Workflow blob `480a6ff1102c4da3b74391cbf8b23d5bd9a381bb`; checks confirm no apt-get, Azure/Speech SDK, or alternate TTS provider; existing Modal Voice Clone v3 path remains configured.
+- **RUNTIME:** Fresh push run `52872332930` created at `2026-12-31T00:40:22Z`, currently pending behind previous run `52870460251`, which still holds the preview concurrency group. No new runtime success claimed.
+- **STATUS: PARTIAL** — workflow corrected and read back; hosted execution and preview remain pending.
