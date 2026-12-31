@@ -2061,3 +2061,29 @@ Keep a high-quality, regenerable master and derive delivery formats from it. Do 
 - **TEST EVIDENCE:** workflow file re-fetched from `main`; trigger, least-privilege permission, Blender pin and corrected encoder-detection expressions verified by source readback. Runtime result is pending because no workflow dispatch was performed.
 - **BLOCKER / USER ACTION:** connected GitHub capability is read-only for Actions dispatch. Manually run `https://github.com/sanskaroot/root-media-cloud/actions/workflows/howrah-bridge-gutka-blender-preflight.yml` to collect actual runner evidence. Review the report before authorizing production rendering.
 - **Status:** workflow IMPLEMENTED / source readback GREEN / runtime preflight PENDING.
+
+
+## Howrah Bridge + Gutka — authoritative 22-clip natural-motion footage plan correction — 2026-12-31
+
+**User clarification:** The production details supplied in the latest message are the authoritative requirements for THIS video. They supersede the earlier Blender-only 29-shot asset proposal as the primary motion-footage plan.
+
+### Locked production architecture
+- **Primary natural-motion footage:** 22 separately generated Wan 2.2 video clips, each approximately 5–6 seconds; expected raw coverage 110–132 seconds.
+- **Structure:** 11 narration scenes / visual blocks; plan for two moving clips per block, then cut to the actual spoken timing. The 10-second block is a planning unit, not permission to stretch speech or add dead air.
+- **Video quality target:** vertical 9:16, 1080×1920, 24 or 30 fps as supported consistently by the selected generator and v7.4 ingest. No text, subtitles, watermark or logo baked into generated footage.
+- **Natural-motion rule:** every clip must contain real subject/environment/camera motion. No still-photo zoom, slideshow or HyperFrames-only simulation passed off as natural 3D footage.
+- **Specialist 3D:** Blender / Three.js may create genuine technical 3D assets or cutaways (bridge structure, hangers, protective hood, 6mm/3mm cover comparison, fibreglass cover, medical illustration) where generated footage cannot preserve technical accuracy. They are supporting shots, not a replacement for the 22 natural-motion clips.
+- **Assembly:** Explainer Engine v7.4 owns timeline, scene composition, captions, transitions, sound design and final MP4. HyperFrames/GSAP is an assembly/overlay tool, not the source of the photorealistic moving footage.
+- **Audio:** reuse only the existing howrah-bridge-3d-voice-v1 Release and hash-verified Maya2 suraj_maya2 voice. No TTS call or voice regeneration in render retries.
+- **Footage handoff:** user generates the 22 MP4 clips and uploads them to GitHub Release tag howrah-bridge-3d-footage-v1 with exact names clip_01.mp4 … clip_22.mp4. Assistant must download/read back and verify every clip's presence, decode, duration, resolution, fps, codec and checksum before v7.4 assembly. Never assume assets exist from a planned list.
+- **Factual guardrails:** 6mm → ~3mm applies only to protective steel covers in historical reporting; do not imply primary bridge steel was halved or that the bridge was about to collapse. No real-person spitting, brand/product promotion, or graphic medical imagery. Quitline digits must remain 1800-112-356.
+
+### Cost and execution boundary
+- The prior estimate of approximately US$0.53 for 22 Wan 2.2 clips using existing Modal H100 compute is an estimate only, not an approved spend.
+- No Modal/Wan generation, metered compute, new subscription, paid fallback or workflow dispatch is authorized by this clarification alone. Explicit cost approval is still required before any paid generation initiated by the assistant.
+- User-generated footage uploaded to the named Release can be processed after verification; no additional AI footage generation is needed or permitted unless separately approved.
+- The earlier .github/workflows/howrah-bridge-gutka-blender-preflight.yml remains a manual environment-check utility only. It is not the primary production render path and has not been dispatched.
+- The previous 29-shot Blender-only plan is SUPERSEDED for primary natural-motion footage. Retain it only as optional technical 3D supplement guidance; do not run its full render sequence.
+- No footage Release is currently confirmed by this registration; do not claim the 22 clips have been created or uploaded.
+
+**Status:** ARCHITECTURE LOCKED / EXISTING VOICE REUSE LOCKED / 22 USER-GENERATED CLIPS PENDING / V7.4 ASSEMBLY PENDING / PAID GENERATION NOT APPROVED.
