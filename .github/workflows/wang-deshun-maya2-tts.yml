@@ -1,0 +1,115 @@
+name: Wang Deshun — Maya2 Native v4 Standalone Hindi TTS
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/wang-deshun-maya2-tts.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wang-deshun-maya2-tts
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout registered Wang Deshun production branch
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: feat/wang-deshun-short-20261231
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
+
+      - name: Generate exact script with Maya2 Native v4.0 and master MP3
+        env:
+          MODAL_VOICE_URL: https://srjsings--sanskaroot-maya2-cloner-maya2cloner-generate.us-east.modal.run
+          MODAL_VOICE_API_KEY: ${{ secrets.MODAL_VOICE_API_KEY }}
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, subprocess, sys
+          from pathlib import Path
+
+          sys.path.insert(0, "explainer-engine-v6/voice-clone-modal")
+          from clone_client import call_modal_clone, master_broadcast_voice
+
+          script_path = Path("videos/wang-deshun-biography/script.md")
+          script = script_path.read_text(encoding="utf-8").strip()
+          if not script or len(script) < 500:
+              raise SystemExit("BLOCKED: source script is empty or unexpectedly short.")
+          key = os.environ.get("MODAL_VOICE_API_KEY", "").strip()
+          url = os.environ.get("MODAL_VOICE_URL", "").strip()
+          if not key or not url:
+              raise SystemExit("BLOCKED: Maya2 endpoint credentials are unavailable; no fallback will be used.")
+
+          print(f"[SOURCE] chars={len(script)} sha256={hashlib.sha256(script_path.read_bytes()).hexdigest()}")
+          print("[VOICE] Maya2 Native v4.0 | suraj_maya2 | Hindi")
+          wav = call_modal_clone(
+              url=url, api_key=key, text=script,
+              voice_name="suraj_maya2", language_id="hi",
+              exaggeration=0.45, cfg_weight=0.55,
+              temperature=0.65, seed=42
+          )
+          if len(wav) < 10000 or not wav.startswith(b"RIFF"):
+              raise SystemExit(f"BLOCKED: endpoint did not return a valid WAV ({len(wav)} bytes).")
+
+          raw = Path("/tmp/wang-deshun-maya2-raw.wav")
+          raw.write_bytes(wav)
+          out = Path("renders/wang-deshun-maya2-hindi-tts.mp3")
+          out.parent.mkdir(parents=True, exist_ok=True)
+          master_broadcast_voice(raw, out, speed=1.0)
+
+          probe = json.loads(subprocess.check_output([
+              "ffprobe", "-v", "error", "-show_entries",
+              "format=duration,size:stream=codec_name,sample_rate,channels,bit_rate",
+              "-of", "json", str(out)
+          ], text=True))
+          stream = probe["streams"][0]
+          duration = float(probe["format"]["duration"])
+          if stream.get("codec_name") != "mp3" or stream.get("sample_rate") != 48000 or stream.get("channels") != 1:
+              raise SystemExit(f"BLOCKED: unexpected MP3 stream metadata: {stream}")
+          if duration < 30:
+              raise SystemExit(f"BLOCKED: implausibly short narration ({duration:.2f}s).")
+          decode = subprocess.run(["ffmpeg", "-v", "error", "-i", str(out), "-f", "null", "-"], capture_output=True, text=True)
+          if decode.returncode:
+              raise SystemExit("BLOCKED: full MP3 decode failed: " + decode.stderr[-1500:])
+
+          qc = {
+              "source_script": str(script_path),
+              "source_script_sha256": hashlib.sha256(script_path.read_bytes()).hexdigest(),
+              "engine": "Maya2 Native v4.0",
+              "voice_id": "suraj_maya2",
+              "language": "hi",
+              "settings": {"exaggeration": 0.45, "cfg_weight": 0.55, "temperature": 0.65, "seed": 42},
+              "mastering": "clone_client.master_broadcast_voice(speed=1.0)",
+              "duration_seconds": round(duration, 3),
+              "codec": stream.get("codec_name"),
+              "sample_rate": stream.get("sample_rate"),
+              "channels": stream.get("channels"),
+              "bit_rate": stream.get("bit_rate"),
+              "size_bytes": out.stat().st_size,
+              "audio_sha256": hashlib.sha256(out.read_bytes()).hexdigest(),
+              "full_decode_qc": "PASS"
+          }
+          Path("renders/wang-deshun-maya2-tts-qc.json").write_text(json.dumps(qc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print("[QC] " + json.dumps(qc, ensure_ascii=False))
+          PY
+
+      - name: Publish MP3 and QC to dedicated GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="wang-deshun-maya2-tts"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "Wang Deshun — Maya2 Native v4 Hindi TTS" --notes "Standalone narration MP3 generated from the exact registered Hindi script with the locked Maya2 Native v4.0 suraj_maya2 voice. Audio QC JSON included. This release is audio-only; video replacement is a separate step."
+          fi
+          gh release upload "$TAG" renders/wang-deshun-maya2-hindi-tts.mp3 renders/wang-deshun-maya2-tts-qc.json --clobber
