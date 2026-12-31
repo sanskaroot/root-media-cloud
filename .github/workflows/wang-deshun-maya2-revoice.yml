@@ -1,0 +1,134 @@
+name: Wang Deshun — Replace Video Audio with Fresh Maya2 v4
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/wang-deshun-maya2-revoice.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wang-deshun-maya2-revoice
+  cancel-in-progress: false
+
+jobs:
+  revoice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Install FFmpeg and GitHub CLI
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          ffmpeg -version | head -n 1
+          gh --version
+
+      - name: Download exact registered Wang Deshun source and fresh Maya2 audio
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p input output
+          gh release download wang-deshun-maya2-final --repo "${GITHUB_REPOSITORY}" \
+            --pattern "wang-deshun-maya2-final.mp4" --dir input
+          gh release download wang-deshun-maya2-tts --repo "${GITHUB_REPOSITORY}" \
+            --pattern "wang-deshun-maya2-hindi-tts.mp3" --dir input
+          VIDEO="input/wang-deshun-maya2-final.mp4"
+          VOICE="input/wang-deshun-maya2-hindi-tts.mp3"
+          test -s "$VIDEO" && test -s "$VOICE"
+          echo "5e13b656cf2146f22c8cb9a35bcaa5a6b52be12544bdb0ccb5405f9f4e56675b  $VIDEO" | sha256sum -c -
+          echo "e87826716a00a3a2ed8dfcf1a19446b8b4918840b1168b7252c29766f5c9ac69  $VOICE" | sha256sum -c -
+          ffmpeg -v error -i "$VOICE" -f null -
+          stat -c '%n %s bytes' "$VIDEO" "$VOICE"
+
+      - name: Replace old narration and QC the complete video
+        shell: bash
+        run: |
+          set -euo pipefail
+          VIDEO="input/wang-deshun-maya2-final.mp4"
+          VOICE="input/wang-deshun-maya2-hindi-tts.mp3"
+          OUT="output/wang-deshun-maya2-revoiced.mp4"
+          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate -of json "$VIDEO" > output/source-video-probe.json
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$VOICE" > output/voice-duration.txt
+          VOICE_DURATION="$(cat output/voice-duration.txt)"
+          python3 - "$VOICE_DURATION" <<'PY'
+          import sys
+          d=float(sys.argv[1])
+          if not 10 <= d <= 300:
+              raise SystemExit(f"BLOCKED: narration duration outside expected range: {d:.3f}s")
+          print(f"[INPUT] Fresh Maya2 narration duration: {d:.3f}s")
+          PY
+          # Keep all original visuals, discard the source audio, and loop visuals only if needed.
+          ffmpeg -hide_banner -y -stream_loop -1 -i "$VIDEO" -i "$VOICE" \
+            -map 0:v:0 -map 1:a:0 -t "$VOICE_DURATION" \
+            -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -r 30 -fps_mode cfr \
+            -c:a aac -b:a 192k -ar 48000 -movflags +faststart "$OUT"
+          ffprobe -v error -show_entries format=duration,size:stream=index,codec_type,codec_name,width,height,r_frame_rate,sample_rate,channels -of json "$OUT" > output/final-ffprobe.json
+          ffmpeg -v error -i "$OUT" -f null -
+          sha256sum "$OUT" > output/wang-deshun-maya2-revoiced.sha256
+          python3 - <<'PY'
+          import json, hashlib
+          from pathlib import Path
+          p=json.loads(Path("output/final-ffprobe.json").read_text())
+          streams=p["streams"]
+          video=[s for s in streams if s.get("codec_type")=="video"]
+          audio=[s for s in streams if s.get("codec_type")=="audio"]
+          if len(video)!=1 or len(audio)!=1:
+              raise SystemExit(f"BLOCKED: expected exactly one video and one audio stream: {streams}")
+          voice=float(Path("output/voice-duration.txt").read_text().strip())
+          final=float(p["format"]["duration"])
+          if abs(final-voice)>1.2:
+              raise SystemExit(f"BLOCKED: final duration {final:.3f}s differs from narration {voice:.3f}s")
+          if video[0].get("codec_name")!="h264" or audio[0].get("codec_name")!="aac":
+              raise SystemExit("BLOCKED: unexpected final codecs")
+          if (int(audio[0].get("sample_rate",0))!=48000 or int(audio[0].get("channels",0))!=1):
+              raise SystemExit("BLOCKED: expected 48kHz mono audio")
+          if video[0].get("width")!=1080 or video[0].get("height")!=1920:
+              raise SystemExit("BLOCKED: source dimensions changed unexpectedly")
+          out=Path("output/wang-deshun-maya2-revoiced.mp4")
+          digest=hashlib.sha256(out.read_bytes()).hexdigest()
+          qc={
+            "status":"PASS",
+            "source_video_release":"wang-deshun-maya2-final",
+            "source_video":"wang-deshun-maya2-final.mp4",
+            "source_video_sha256":"5e13b656cf2146f22c8cb9a35bcaa5a6b52be12544bdb0ccb5405f9f4e56675b",
+            "source_audio":"discarded_not_mapped",
+            "replacement_audio_release":"wang-deshun-maya2-tts",
+            "replacement_audio":"wang-deshun-maya2-hindi-tts.mp3",
+            "replacement_audio_sha256":"e87826716a00a3a2ed8dfcf1a19446b8b4918840b1168b7252c29766f5c9ac69",
+            "narration_trimmed":False,
+            "narration_speed_changed":False,
+            "visual_extension":"looped_source_video_to_full_narration_duration",
+            "narration_duration_seconds":round(voice,3),
+            "final_duration_seconds":round(final,3),
+            "streams":streams,
+            "output_size_bytes":out.stat().st_size,
+            "output_sha256":digest,
+            "full_decode":"PASS"
+          }
+          Path("output/wang-deshun-maya2-revoiced-qc.json").write_text(json.dumps(qc,ensure_ascii=False,indent=2)+"\n")
+          print(json.dumps(qc,ensure_ascii=False))
+          PY
+
+      - name: Publish re-voiced MP4 and QC to dedicated Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="wang-deshun-maya2-revoiced"
+          if ! gh release view "$TAG" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+            gh release create "$TAG" --repo "${GITHUB_REPOSITORY}" \
+              --title "Wang Deshun — Fresh Maya2 Native v4 Hindi Voice" \
+              --notes "Original Wang Deshun visuals retained. Previous audio discarded and replaced with the freshly generated Maya2 Native v4 Hindi narration. Full narration preserved; visual track extended only if needed."
+          fi
+          gh release upload "$TAG" \
+            output/wang-deshun-maya2-revoiced.mp4 \
+            output/wang-deshun-maya2-revoiced-qc.json \
+            output/wang-deshun-maya2-revoiced.sha256 \
+            --repo "${GITHUB_REPOSITORY}" --clobber
