@@ -115,3 +115,16 @@ python3 explainer-engine-v6/voice-clone-modal/clone_client.py \
 - **Correct route:** Use the Maya2 Live POST Endpoint already specified in Section 3 directly in the Maya2-only workflow. Keep `MODAL_VOICE_API_KEY` as the existing GitHub secret. Do **not** add a new secret and do **not** change the shared `MODAL_VOICE_URL`, because archived Chatterbox workflows still depend on it.
 - **Scope:** Correct only `.github/workflows/maya2-plant-thoughts-tts.yml`; preserve the existing locked voice, client/mastering helper, release destination, and old workflows. No Azure, retraining, or new Modal deployment.
 - **Verification gate:** A successful run must show the Maya2 app receiving the POST, valid WAV response, mastered mono 48 kHz MP3, decode QC, measured duration, SHA-256, and Release upload. Do not report success without all evidence.
+
+
+## 6. Canonical Maya2 Native v4.0 TTS Runbook
+
+The complete start-to-finish process, root cause, failure patterns, correct endpoint routing, locked voice handling, mastering, QC gates, Release publication, and verified Plant Thoughts run are documented in:
+
+- `register/MAYA2_NATIVE_V4_TTS_BENCHMARK_RUNBOOK_20261231.md`
+- Verified run: [GitHub Actions #52906412423](https://github.com/sanskaroot/root-media-cloud/actions/runs/52906412423)
+- Published output: [plant-thoughts-maya2-tts Release](https://github.com/sanskaroot/root-media-cloud/releases/tag/plant-thoughts-maya2-tts)
+
+**Verified output:** 69.105s MP3, 48 kHz mono, 1,660,076 bytes, FFmpeg decode PASS, SHA-256 `e13a4782f27e32e08871882ee9843bc1b59ffc121659fba6863f3e0697a27ef6`.
+
+**Mandatory:** Read the runbook before every new Maya2 TTS implementation. Preserve the locked `suraj_maya2` identity and use the dedicated Maya2 endpoint. Do not add another URL secret, do not alter the shared legacy `MODAL_VOICE_URL`, and do not route Maya2 requests to Chatterbox.
