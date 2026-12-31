@@ -1681,3 +1681,13 @@ This is the mandatory top-level control record for the Wang Deshun Short. The co
 - Its workflow notes state approximately US$0.29 Modal H100 cost for that separate one-minute source. No paid call was made; user has not approved a paid generation budget.
 - Connected GitHub tools do not expose workflow dispatch. No Actions run was started and no final MP4 exists.
 - Production register updated with this evidence at commit `1e6ca76fb56f87dd191fdc5e99c2ba1e4eb65420`. **Status remains PARTIAL/BLOCKED at rendering gate** until a compatible registered v7.4 pipeline and original assets can be run, with paid spend separately approved if needed.
+
+
+## 20 Fruits World-Class — Explainer Engine v7.4 production — 2026-12-31
+- User approved use of the existing Maya2 Native v4 voice endpoint at minimal generation cost and requested original SVG fruit figures; engine is locked to Explainer Engine v7.4.
+- **IMPLEMENTED:** Project-specific 16:9 adapter in `videos/20-fruits-world-class/build_fruits_v7_4.py`, 20 original SVG fruit illustrations and GSAP timeline adapter in `fruit_engine.js`, plus `.github/workflows/20-fruits-world-class-v7-4.yml`.
+- **INTEGRATED:** Registered Maya2 Native v4 client, existing Meta Muse v7.4 GSAP/HyperFrames architecture and FFmpeg.
+- **Commits:** builder `d2d9ed67c166a432edf748fc2ddb7ed9922e1a04`; scene engine `deb5730e9c03ca86f991b8a10b6c609318da396e`; workflow `7037e2159bf2b4089675ed2a9cfc41055a1d6438`.
+- **TEST EVIDENCE:** Workflow ID `475535654`; push run `52951477538`; render job `163941939590` observed in progress. Final MP4 and QC are not yet verified.
+- **SECURITY:** Existing repository secrets only; no secret values committed/logged; no paid visual API.
+- **Status:** PARTIAL — cloud render pending. Do not mark complete until the MP4, full-decode, codec/resolution, motion QC, Release asset and SHA-256 are verified.
