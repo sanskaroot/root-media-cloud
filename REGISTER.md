@@ -1969,3 +1969,26 @@ Keep a high-quality, regenerable master and derive delivery formats from it. Do 
 **Implementation status / evidence:** REGISTERED DESIGN ONLY. No JSON catalog/schema, search engine, resolver, cache, workflow or render integration has been implemented. No media downloaded/uploaded/deleted; no workflow dispatched; no TTS or footage generated. Existing production workflows remain unchanged.
 
 **Status:** REGISTERED / NOT IMPLEMENTED / NOT INTEGRATED. Next gate: finalize schema and audit existing Releases read-only, then approve a small one-theme resolver + render-only pilot.
+
+
+### Execution priority clarification — Current Video Visuals FIRST, JSON Footage Library SECOND — 2026-12-31
+
+**User sequencing decision:** Do not begin JSON catalog/search-engine/resolver implementation yet. First produce the current video using sentence/semantic-beat-driven bespoke visuals. After the video assets have been generated, assembled and QC-approved, use the actual output assets to seed and validate the thematic library and JSON catalog.
+
+**Stage 1 — current video production (NOW):**
+- Script/narration is authoritative. Break it into sentences or meaningful semantic beats and plan a relevant, distinct visual scene for each beat; do not create an image per spoken word.
+- Prepare a shot/asset manifest with narration cue, meaning, subject/action/environment, composition/camera, visual style, aspect ratio, duration and transition.
+- Choose the fastest suitable visual lane. Use efficient 2D/2.5D or lightweight scene methods by default; Blender only when real 3D adds value.
+- Select format per asset: PNG lossless master for quality/transparency/compositing; WebP for compact stills/previews where supported; animated WebP/video only when actual motion is required and compatibility is proven. Do not create unnecessary duplicate formats.
+- Assemble moving shots with approved FFmpeg + HyperFrames/GSAP workflow; preserve narration/TTS cache and never regenerate voice on visual render retry.
+- Deliver and QC the actual video and its visual assets. Capture filenames, dimensions, format, sizes, checksums, scene associations and provenance for later cataloging.
+
+**Stage 2 — after video assets exist (LATER):**
+- Inspect the actual QC-approved assets, classify reusable ones by theme and subtheme, then finalize the JSON/JSONL schema using real metadata.
+- Build catalog validator and search engine, assign stable asset IDs, record SHA-256/rights/QC/lineage, and test a small theme pilot.
+- Subsequently build the render-time resolver so a future render manifest can point to catalog path + asset ID + approved time range; resolver verifies and stages the exact asset for the renderer.
+- Integrate into production only after pilot and security/rights acceptance tests.
+
+**Priority lock:** Stage 1 video production takes precedence. JSON library work must not delay it. Earlier JSON architecture entries remain the Stage 2 target and are superseded only as to execution order.
+
+**Status:** SEQUENCING REGISTERED. No new visual asset, video, JSON catalog, search engine or resolver has been generated/implemented by this register update.
