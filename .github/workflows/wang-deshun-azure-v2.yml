@@ -1,0 +1,86 @@
+name: Wang Deshun Biography Short — Azure v2 (Per-Sentence Chunked)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: wang-deshun-azure-v2
+  cancel-in-progress: false
+jobs:
+  render-azure-v2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra
+          python -m pip install --no-cache-dir edge-tts
+      - name: Download Wang Deshun Release assets and cut raw footage
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p videos/wang-deshun-azure-v2/assets/stock videos/wang-deshun-azure-v2/assets/raw/cuts /tmp/wang-pexels
+          gh release download wang-deshun-complete-assets --pattern '*.mp4' --dir /tmp/wang-pexels
+          python - <<'PY'
+          import shutil, subprocess
+          from pathlib import Path
+          src_dir = Path("/tmp/wang-pexels")
+          stock = Path("videos/wang-deshun-azure-v2/assets/stock")
+          mapping = {
+            "9568970-sd_426_226_25fps.mp4": "study.mp4",
+            "6023225-sd_640_360_25fps.mp4": "gym.mp4",
+            "5087844-sd_960_540_25fps.mp4": "horse.mp4",
+            "12361683_720_1280_30fps.mp4": "motorcycle.mp4",
+            "9511841-sd_960_506_25fps.mp4": "runway.mp4",
+            "9512139-sd_960_540_25fps.mp4": "plane_takeoff.mp4",
+          }
+          for k, v in mapping.items():
+            p = src_dir / k
+            if p.is_file():
+              shutil.copy2(p, stock / v)
+          raw = src_dir / "videoplayback.2.mp4"
+          cuts = Path("videos/wang-deshun-azure-v2/assets/raw/cuts")
+          dur = float(subprocess.check_output([
+            "ffprobe", "-v", "error", "-show_entries", "format=duration",
+            "-of", "default=noprint_wrappers=1:nokey=1", str(raw)
+          ], text=True).strip())
+          step = dur / 21.0
+          for i in range(21):
+            start = max(0.0, i * step)
+            subprocess.run([
+              "ffmpeg", "-y", "-v", "error", "-ss", f"{start:.2f}", "-t", f"{min(6.0, step):.2f}",
+              "-i", str(raw), "-c:v", "libx264", "-preset", "ultrafast", "-crf", "22", "-an",
+              str(cuts / f"cut_{i:02d}.mp4")
+            ], check=True)
+          print(f"[ASSETS] Ready: {len(list(stock.glob('*.mp4')))} stock + {len(list(cuts.glob('*.mp4')))} raw cuts")
+          PY
+      - name: Build 21 individual sentence clips and stitch
+        env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: centralindia
+        run: |
+          python videos/wang-deshun-azure-v2/build_azure_chunks.py
+      - name: Verify final video
+        run: |
+          p="videos/wang-deshun-azure-v2/renders/wang-deshun-azure-v2.mp4"
+          ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 "$p"
+          ffmpeg -v error -i "$p" -f null -
+          sha256sum "$p" | tee "${p}.sha256"
+      - name: Publish to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          p="videos/wang-deshun-azure-v2/renders/wang-deshun-azure-v2.mp4"
+          if ! gh release view wang-deshun-azure-v2 >/dev/null 2>&1; then
+            gh release create wang-deshun-azure-v2 --title "Wang Deshun Biography Short — Azure v2 (Chunked HD)" --notes "21 individual sentence-by-sentence clips stitched cleanly. Azure hi-IN-MadhurNeural male voice with louder Claude/King matched EQ (-13.0 LUFS, zero echo/beep) & Suraj Singh branding."
+          fi
+          gh release upload wang-deshun-azure-v2 "$p" "${p}.sha256" --clobber
