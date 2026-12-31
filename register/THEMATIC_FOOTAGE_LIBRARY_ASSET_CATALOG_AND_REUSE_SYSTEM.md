@@ -178,3 +178,194 @@ Do not optimize for raw library size. A smaller, searchable, high-quality, right
 - **SECURITY & EXECUTION-BOUNDARY:** no asset uploaded/downloaded, no Release changed, no licence inferred, no workflow dispatched, no paid service used, no existing asset deleted.
 - **STATUS:** REGISTERED / NOT IMPLEMENTED.
 - **BLOCKERS / NEXT GATE:** after the current v7.5 R&D and script-specific planning gates, approve a small theme pilot and verify GitHub Release storage suitability before implementation.
+
+
+## 14. Render-time asset resolver — catalog path / asset ID to automatic footage retrieval
+
+**User-requested design decision (2026-12-31):** The library must not be a separate manual browsing step that slows production. During a render request, the production manifest/storyboard will identify the required library asset (preferably by stable `asset_id`, with an optional catalog/manifest path). The render workflow will resolve that reference, retrieve the exact approved footage from its registered storage location, verify it, stage it for the renderer and use it at the specified shot/time range. This is intended to reduce repeated generation and shorten render preparation.
+
+### 14.1 Authoritative catalog and proposed repository layout
+
+- Proposed catalog path: `assets/catalog/footage.jsonl` (one JSON object per line) or a versioned JSON file if a single-file schema is more practical.
+- Proposed supporting files:
+  - `assets/catalog/schema/footage-asset.schema.json` — machine validation schema.
+  - `assets/catalog/taxonomy.json` — approved theme, subtheme, shot-type and lifecycle vocabularies.
+  - `assets/catalog/README.md` — contributor and maintenance rules.
+  - `tools/footage-library/search.py` — deterministic metadata search.
+  - `tools/footage-library/resolve.py` — asset reference resolver and verified download/staging.
+  - `tools/footage-library/validate.py` — manifest, metadata and media validation.
+  - `assets/catalog/usage/…` — project/shot usage records, subject to a later schema decision.
+- These are proposed paths, not claims that files or tools already exist. Do not create them until the implementation gate is approved.
+- GitHub Releases remain a proposed binary store only until size, per-file limits, retention, download reliability, rate limits and repository suitability are tested. Keep the resolver storage-provider-neutral.
+
+### 14.2 JSON catalog record contract
+
+Every record must have a stable ID and enough data to locate, authenticate, authorize and use the master. Minimum machine-readable shape (illustrative; final schema must be versioned and validated):
+
+```json
+{
+  "schema_version": "1.0",
+  "asset_id": "RME-FOOTAGE-INFRA-BRIDGE-000001",
+  "canonical_title": "Howrah Bridge wide establishing shot",
+  "filename": "INFRA_BRIDGE_HOWRAH_WIDE_AERIAL_20261231_v001.mp4",
+  "theme": "infrastructure_engineering",
+  "subthemes": ["bridges", "transport"],
+  "tags": ["howrah bridge", "steel bridge", "river", "kolkata"],
+  "visual_description": "Wide moving aerial-style CGI establishing shot of a steel bridge over a river",
+  "source": {
+    "type": "original_cgi",
+    "project_id": "RME-PROJECT-EXAMPLE",
+    "creator": "Sanskaroot",
+    "source_url": null
+  },
+  "rights": {
+    "status": "original_owned",
+    "commercial_use": true,
+    "modification_allowed": true,
+    "attribution_required": false,
+    "evidence_ref": "project-source-record",
+    "expires_at": null
+  },
+  "technical": {
+    "duration_seconds": 15.0,
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "codec": "h264",
+    "container": "mp4",
+    "audio_present": false,
+    "alpha": false
+  },
+  "storage": {
+    "provider": "github_release",
+    "release_tag": "thematic-footage-infra-v001",
+    "asset_name": "INFRA_BRIDGE_HOWRAH_WIDE_AERIAL_20261231_v001.mp4",
+    "download_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/thematic-footage-infra-v001/INFRA_BRIDGE_HOWRAH_WIDE_AERIAL_20261231_v001.mp4",
+    "size_bytes": 12345678,
+    "sha256": "REPLACE_WITH_VERIFIED_64_HEX_SHA256"
+  },
+  "qc": {
+    "lifecycle_status": "APPROVED_REUSABLE",
+    "decode_pass": true,
+    "visual_review": "approved",
+    "rights_review": "approved",
+    "reviewed_at": "2026-12-31"
+  },
+  "usable_ranges": [
+    {
+      "range_id": "RANGE-001",
+      "in_seconds": 1.0,
+      "out_seconds": 8.5,
+      "description": "Bridge wide establishing movement"
+    }
+  ],
+  "lineage": {
+    "parent_asset_id": null,
+    "derivative_type": "master"
+  },
+  "usage": {
+    "project_ids": [],
+    "reuse_count": 0
+  }
+}
+```
+
+- Placeholder values in this example are not real asset evidence. A record cannot enter `APPROVED_REUSABLE` until real file size, SHA-256, technical data, rights evidence and QC results are verified.
+- JSON Schema must reject missing identity, storage, checksum, rights or QC fields; invalid enum values; malformed hashes; negative durations; invalid time ranges; and inconsistent in/out points.
+- Keep credentials and private tokens out of catalog records. A public download URL is permitted only for a public, rights-cleared Release asset.
+
+### 14.3 Render request / storyboard shot reference contract
+
+- Each storyboard shot may specify `asset_id` plus an optional approved `range_id` or in/out timecodes. Stable ID is preferred over hard-coded URL or filename.
+- A human may supply a catalog path or a direct asset reference in the render request. The resolver must still look up the record and enforce the same status, rights, checksum and technical gates.
+- Example shot reference:
+
+```json
+{
+  "shot_id": "SCENE-03-SHOT-02",
+  "asset_ref": {
+    "catalog": "assets/catalog/footage.jsonl",
+    "asset_id": "RME-FOOTAGE-INFRA-BRIDGE-000001",
+    "range_id": "RANGE-001"
+  },
+  "fit_mode": "contain_or_crop_after_review",
+  "fallback": "search_library_then_generate"
+}
+```
+
+- Do not treat a user-supplied filesystem path as trusted merely because it exists. Resolve paths inside the checked-out workspace or an explicitly allowed staging directory; reject traversal, symlinks escaping the workspace, unknown hosts and arbitrary shell/URL input.
+- If no asset ID is supplied, the pre-render planner can run catalog search from the storyboard brief and propose candidates. The production manifest must record the selected asset ID and exact range before render begins.
+
+### 14.4 Render-time resolution sequence
+
+1. Read and validate the production manifest and the exact catalog version/commit it references.
+2. For each shot, resolve `asset_id` to exactly one catalog record; reject ambiguous or missing IDs.
+3. Confirm lifecycle is `APPROVED_REUSABLE`; confirm rights, intended platform/commercial use, territory, attribution and expiry.
+4. Confirm requested range exists and is within the media duration; validate aspect ratio, resolution, frame rate, codec and audio expectations against the shot.
+5. Retrieve the exact Release asset (or configured storage-provider object) using a least-privilege, read-only mechanism. Never download by fuzzy filename or “latest release” guess.
+6. Stage the file in a job-scoped temporary directory, not Git history or a public artifact by default.
+7. Verify byte size and SHA-256 against the catalog before use; run ffprobe and a decode check. Fail closed on mismatch, unavailable asset, invalid rights, expired licence or corrupt media.
+8. Expose only the verified staged path to the renderer (for example, a job-local resolved path recorded in a generated resolution manifest). The renderer consumes that path and the approved in/out range.
+9. Use FFmpeg/HyperFrames/GSAP or the approved rendering lane to trim, conform, composite and assemble the shot. Preserve the source master; all generated trims/encodes remain derivatives.
+10. Write a render report mapping each storyboard shot to asset ID, catalog version, Release tag/name, SHA-256, in/out points, output derivative and QC status.
+11. Append usage history only after a successful render and verify that the usage record is committed without changing the immutable master.
+12. If resolution fails, stop that shot or the full job according to an explicit failure policy. Do not silently substitute a similar clip or call a paid generation service. A documented search miss may route to the already-approved new-footage lane.
+
+### 14.5 Performance and caching rules
+
+- Download only assets selected for the current production; never pull the entire library into every render job.
+- Resolve all shot references in a preflight stage and download unique assets once per job, even if several shots reuse the same source.
+- Use a job-local cache keyed by `asset_id + sha256`; reuse the staged file within that job. Cache hits must still validate the expected checksum.
+- Cross-run persistent caching is optional and must be evaluated against GitHub Actions cache limits, eviction behavior and security. It must never become the source of truth; catalog + SHA-256 remain authoritative.
+- Prefer small proxy/preview files for human selection and preserve high-quality masters for final render. Do not download a master merely to show a preview.
+- Parallel downloads may be added only with bounded concurrency, retry/backoff and API rate-limit handling. Avoid repeated downloads on workflow retries where a verified cache is available.
+- Record download time, cache hit/miss, bytes transferred and asset-resolution time to prove whether the system actually speeds production.
+- If the same approved asset is already staged and verified in the job, later shots should reference the staged copy rather than download it again.
+
+### 14.6 Failure policy and security boundaries
+
+- Missing catalog record, duplicate ID, unapproved/restricted/expired asset, missing rights evidence, checksum mismatch, unsafe path, unsupported media or out-of-bounds timecode = hard failure for that asset; no silent bypass.
+- No arbitrary URL fetch, shell interpolation, path traversal or untrusted redirect. Allow only the configured storage provider and validated Release asset identifiers.
+- Prefer GitHub's release metadata/API to resolve exact asset IDs and names. Do not rely on an unverified URL copied into a manifest; compare repository, release tag, asset name, size and checksum.
+- Use read-only GitHub permissions for retrieval. Never expose tokens in command lines, logs, workflow summaries or render reports.
+- Private Releases require a secure authenticated download path; never make them public to simplify retrieval.
+- Rights status and QC are independent gates: a technically good clip with unknown rights is not reusable; a licensed clip with failed QC is not reusable.
+- New footage created because of a search miss remains RAW/QC_PENDING until validated; it must not be automatically reused in the same or later production before approval.
+- Never silently replace a referenced asset version. A changed master receives a new version/asset record and checksum.
+
+### 14.7 Acceptance tests for the resolver and renderer integration
+
+Before production integration, demonstrate:
+1. A known approved asset resolves by stable ID from the pinned catalog version.
+2. A storyboard shot resolves a valid range and produces the expected local staged path.
+3. Two shots referencing the same asset download it once per job and reuse the verified staged copy.
+4. SHA-256 and file-size match; deliberate checksum mismatch fails closed.
+5. Unknown ID, duplicate ID, expired/restricted rights, missing rights evidence and QC_PENDING status all fail closed.
+6. Unsafe path, arbitrary URL, wrong repository/release, missing asset and HTTP/API error fail closed.
+7. Invalid/negative/out-of-bounds timecodes are rejected.
+8. A valid resolved asset is consumed by a render-only test without invoking TTS or any new footage-generation step.
+9. Render report maps shot → asset ID → exact source/range → derivative and records cache/download metrics.
+10. A documented search miss is distinguishable from a download or rights failure; only a genuine no-match may route to approved new-footage creation.
+11. Re-running a render job does not regenerate footage or TTS and does not re-download an already verified job-local asset.
+12. End-to-end benchmark compares the same storyboard with and without reuse, reporting render-preparation time, download time, generation steps avoided, bytes transferred and final QC.
+
+### 14.8 Implementation phases and gates
+
+- **Phase A — Catalog foundation:** finalize schema, taxonomy and validator; audit existing Releases read-only; confirm storage limits and exact asset inventory.
+- **Phase B — Search CLI:** deterministic search by theme, tags, description, technical filters and bilingual synonyms; output machine-readable JSON with candidate IDs and reasons.
+- **Phase C — Resolver CLI:** resolve one approved ID, retrieve exact binary, verify SHA-256/size/rights/QC and produce a local resolution manifest.
+- **Phase D — Render-manifest integration:** allow shot-level asset references and pinned catalog revision; preflight all assets; expose verified local paths to existing render workflows.
+- **Phase E — Reuse pilot:** use a small approved theme collection and one real storyboard; prove reuse, one-download-per-job caching, render-only operation and fail-closed cases.
+- **Phase F — Production integration:** only after test evidence and separate approval, integrate search/resolver into Root Media Cloud render workflows. Preserve existing TTS cache and never regenerate voice/footage on render retry.
+- Register-first remains mandatory for each phase. No phase is implied to be authorized merely because this design is registered.
+
+## 15. Updated result record — design extension only
+
+- **REGISTERED:** render-time JSON catalog contract; stable asset-ID references in storyboard/render manifests; catalog-path resolution; exact Release asset retrieval; SHA-256/size verification; job-local staging and deduplicated caching; shot-level in/out range support; render report and usage lineage; fail-closed security and rights gates; acceptance tests and phased integration.
+- **IMPLEMENTED:** none. No JSON catalog, JSON Schema, search CLI, resolver, workflow, render integration or cache has been created by this update.
+- **INTEGRATED:** none. Existing render workflows remain unchanged.
+- **REUSED:** none. No footage was retrieved or rendered.
+- **TEST EVIDENCE:** GitHub register text update/readback only; no runtime, download, cache, render or benchmark test.
+- **SECURITY & EXECUTION-BOUNDARY:** no Release asset downloaded/uploaded/deleted; no credentials or paid services; no workflow dispatched; no path or URL trusted without validation; rights and checksum checks are mandatory design gates.
+- **STATUS:** REGISTERED / NOT IMPLEMENTED / NOT INTEGRATED.
+- **BLOCKERS / NEXT GATE:** finalize the schema and audit current Releases read-only; verify Release storage suitability; then seek approval for a small one-theme resolver + render-only pilot. Do not begin production integration until the pilot passes.
