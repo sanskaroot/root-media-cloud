@@ -75,3 +75,13 @@ IMPLEMENTED / INTEGRATED / REUSED / TEST EVIDENCE / SECURITY & EXECUTION-BOUNDAR
 - **TEST EVIDENCE:** GitHub recognized workflow ID `475535654`. Push-triggered run `52951477538` was observed and entered `in_progress`; its render job ID is `163941939590`. At this register update the job was still running; no final MP4, QC pass, Release asset or SHA-256 is yet claimed.
 - **SECURITY & EXECUTION-BOUNDARY:** Only pre-existing `MODAL_VOICE_URL` and `MODAL_VOICE_API_KEY` GitHub secrets are passed to the workflow. No secrets printed or committed. Paid voice generation was explicitly approved by the user; no paid visual API is used.
 - **Status:** PARTIAL — implementation committed and cloud run in progress; final render/QC/Release verification pending.
+
+
+## Failure root cause and corrective patch — 2026-12-31
+- **Observed failure:** GitHub Actions run `52951477538`, job `163941939590`. Dependency installation passed; Maya2 voice step failed on segment 1 before rendering.
+- **Root cause 1 (confirmed):** The workflow stored GitHub expressions with a literal leading backslash (`\${{ secrets.MODAL_VOICE_URL }}` and API key). The runner therefore passed a URL beginning with `\\https`, and Python failed with `URLError: unknown url type: \\https`. This was a workflow-template escaping error, not a Maya2 service outage.
+- **Root cause 2 (corrected):** The new builder used an unverified voice alias `suraj_maya2`; the previous successful v7.4 production builder uses the registered client with `voice_name="default"`. Updated the fruit builder to reuse that proven setting.
+- **CORRECTIONS COMMITTED:** workflow expression fix `8070ae62e4b35789106c42494cd91e67b16557ea`; proven Maya2 voice profile `9b73d6a0f993ae8143a0f56ee44264cba85ee090`; endpoint HTTPS/key preflight and retrigger commit `a669d10bcc85373f7a17f353be087dfa6e584474`.
+- **Regression prevention:** A new preflight now validates HTTPS URL shape and presence of API key without printing either secret. Maya2 endpoint remains the only voice provider.
+- **TEST EVIDENCE:** Previous run failed at Maya2 segment 1 with the URL scheme error. The corrected commit has been pushed; its new workflow run is not yet visible in the commit-run listing at time of update. Do not claim retry success until the new run reaches voice/render/QC.
+- **Status:** PARTIAL — root cause fixed in source; corrected rerun pending verification.
