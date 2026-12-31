@@ -338,3 +338,13 @@ Create an original Hindi motivational biography Short based on the user-provided
 - **READ-BACK:** Commit `7db04c24a42310edd3eea46b6bcdc06b03e328a4`; workflow blob `480a6ff1102c4da3b74391cbf8b23d5bd9a381bb`. Static checks: aptGet=false, azure=false, alternateTTS=false, modalLoRA=true, ffmpegPreflight=true, pinnedWhisper=true.
 - **RUN:** New run `52872332930` exists and is pending behind old in-progress run `52870460251`; no render or publication is claimed yet.
 - **STATUS:** PARTIAL — code correction and source read-back complete; hosted preview pending.
+
+
+## Runtime review — preview succeeded; apt-free follow-up failed — 2026-12-31
+- **RUN 52872332930:** Failed in runner preflight because `ffmpeg` and `ffprobe` were not present in GitHub `ubuntu-26.04`; `command -v ffmpeg` exited 1. This regression followed the apt-free workflow edit. Python and Node setup were successful.
+- **RUN 52870460251:** All workflow steps completed successfully. Six Pexels videos and primary Wang raw footage were retrieved; 21 cuts created; Modal voice synthesis completed; Whisper produced 92 word-level alignments; narration build reported 23.55s and 7 scenes; local Devanagari font validated (641,944 bytes); HyperFrames lint 0 errors/0 warnings; render completed; strict FFmpeg decode and QC passed.
+- **QC:** final MP4 duration 23.566016s; 720x1280; 30fps; H.264; yuv420p; AAC; motion mean absolute difference 10.158; max static run 0s; all eight QC checks true.
+- **PUBLICATION:** GitHub Release `wang-deshun-preview` read back with `wang-deshun-preview.mp4` (7,053,455 bytes), `wang-deshun-preview.sha256`, and `wang-deshun-qc.json`. MP4 SHA-256 `79e1acfbabdbffac2dc5dcbff6f7ba1b0a6120415b616cf1635b33339cec8f05`.
+- **VOICE:** workflow used configured `MODAL_VOICE_URL` and `MODAL_VOICE_API_KEY` environment bindings and invoked the repository's existing `build_wang_deshun.py --preview`; do not print or inspect secret values. Preserve this existing Modal LoRA pipeline. GitHub runner cloud label Azure is infrastructure only, not Azure TTS.
+- **CORRECTIVE CHANGE REGISTERED:** Restore FFmpeg installation only (`apt-get update -qq`, `apt-get install -y --no-install-recommends ffmpeg`), remove unnecessary Noto system-font packages because local licensed font is bundled, retain pinned Whisper/PyAV. No Azure speech service or alternate TTS.
+- **STATUS:** PARTIAL — valid preview delivered in Release; apt-free follow-up failed; restore FFmpeg runner dependency before any future rerun.
