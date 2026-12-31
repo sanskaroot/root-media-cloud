@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-31  
 **Repository:** `sanskaroot/root-media-cloud`  
-**Status:** PARTIAL — existing Wang Deshun visual composition retained; narration switched to Maya2 Native v4.0 `suraj_maya2`; full final render is running/pending QC
+**Status:** GREEN — full Wang Deshun video rendered with Maya2 Native v4.0 `suraj_maya2`, passed QC and published to GitHub Release
 
 ## User brief
 Create an original Hindi motivational biography Short based on the user-provided transcript about Wang Deshun. The source reference is YouTube Short `j1LEty8n1ng`. Recreate the story and emotional arc, not the source video's exact edit, footage, graphics, or narration.
@@ -366,3 +366,12 @@ Create an original Hindi motivational biography Short based on the user-provided
 - **RUNTIME:** Full render workflow run `52910602522` was created by the feature-branch push; current state at registration update: `queued`. No final MP4 or QC pass is claimed until the run completes and Release assets are read back.
 - **SECURITY & EXECUTION-BOUNDARY:** Existing API key is referenced by secret name only; no secret value read/logged. No source Release deletion, Actions artifact publication, public YouTube upload, paid API or new credential.
 - **STATUS:** PARTIAL — code and workflow committed/read-back verified; hosted full render and Release verification pending.
+
+
+## Final Maya2 video — GREEN — 2026-12-31
+- Run `52910602522`: completed/success.
+- Maya2 Native v4.0 `suraj_maya2`: 21 scenes, 232 Whisper word timestamps, 93.36s narration.
+- Full 2,801-frame HyperFrames render, 720×1280, 30fps, H.264/yuv420p, AAC. FFmpeg decode PASS; motion mean 10.833; max static run 0s; all QC checks PASS.
+- Final MP4: 26,662,770 bytes. SHA-256: `5e13b656cf2146f22c8cb9a35bcaa5a6b52be12544bdb0ccb5405f9f4e56675b`.
+- Release: https://github.com/sanskaroot/root-media-cloud/releases/tag/wang-deshun-maya2-final
+- Published MP4, QC JSON and SHA file directly to Release; no Actions artifact or YouTube upload.
