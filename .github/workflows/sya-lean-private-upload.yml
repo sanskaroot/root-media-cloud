@@ -6,54 +6,55 @@ on:
       release_tag:
         description: Exact GitHub Release tag containing the finished MP4
         required: true
-        default: meta-muse-v7-4
+        default: wang-deshun-full
         type: string
       asset_name:
         description: Exact MP4 asset filename
         required: true
-        default: meta-muse-v7-4.mp4
+        default: wang-deshun-full.mp4
         type: string
       request_id:
         description: Unique idempotency key (8–64 letters/digits/hyphens)
         required: true
-        default: META-MUSE-V7-4-20261231
+        default: WANG-DESHUN-20261231-A1
         type: string
       title:
         description: YouTube title (max 100 characters)
         required: true
-        default: "Meta Muse AI: अब AI आपके लिए खुद काम करेगा! 😱"
+        default: "85 की उम्र में बने पायलट! Wang Deshun की प्रेरणादायक कहानी 🔥"
         type: string
       description:
         description: YouTube description
         required: false
         default: |
-          क्या AI अब सिर्फ सवालों के जवाब नहीं, बल्कि आपके लिए पूरे काम भी करेगा?
+          क्या सच में सपनों की कोई उम्र होती है? वांग देशुन (Wang Deshun) की कहानी इसका जवाब है।
 
-          Meta Muse AI डिजिटल दुनिया में AI Agents के भविष्य की एक नई तस्वीर दिखाता है।
+          1936 में चीन के शेनयांग में जन्मे वांग देशुन ने 44 की उम्र में अंग्रेज़ी सीखना शुरू किया, 50 में फिटनेस पर काम किया, 65 में घुड़सवारी सीखी, 78 में मोटरसाइकिल चलाना सीखा और 79 की उम्र में फैशन रनवे पर दुनिया का ध्यान खींचा।
 
-          इस वीडियो में जानिए:
-          • Meta Muse AI क्या है?
-          • AI आपके ईमेल और कैलेंडर कैसे मैनेज कर सकता है?
-          • Secure Virtual Machine क्या है?
-          • AI खुद वेबसाइट पर काम कैसे करता है?
-          • आपकी Privacy और Data कितने सुरक्षित हैं?
-          • क्या भविष्य में AI इंसानों के लिए काम करेगा?
+          लेकिन उनकी सबसे प्रेरक उपलब्धि अभी बाकी थी। 85 साल की उम्र में, 2021 में, उन्होंने पायलट लाइसेंस हासिल किया और हल्का विमान उड़ाकर अपना सपना पूरा किया।
 
-          तकनीक की दुनिया को आसान हिंदी में समझने के लिए चैनल को Subscribe करें।
+          इस Hindi motivational biography में जानिए:
+          • Wang Deshun कौन हैं?
+          • 44 की उम्र में उन्होंने क्या नया शुरू किया?
+          • 79 साल की उम्र में रनवे पर कैसे पहुंचे?
+          • 85 साल की उम्र में पायलट कैसे बने?
+          • उनकी कहानी हमें उम्र और नए सपनों के बारे में क्या सिखाती है?
 
-          अपनी राय कमेंट में बताएं: क्या आप अपने निजी काम AI को सौंपेंगे?
+          सीख: जब तक आप ज़िंदा हैं, नई शुरुआत का मौका बाकी है।
 
-          #MetaMuse #ArtificialIntelligence #AI #MetaAI #HindiTech #AITechnology #FutureOfAI
+          ऐसी प्रेरणादायक सच्ची कहानियों के लिए Sanskaroot को Subscribe करें। आपको किस उम्र में नई शुरुआत करनी है? Comment में बताइए।
+
+          #WangDeshun #WangDeshunBiography #Motivation #HindiMotivation #InspirationalStory #NeverTooLate #AgeIsJustANumber #SuccessStory #HindiShorts #Sanskaroot
         type: string
       tags:
         description: Comma-separated YouTube tags
         required: false
-        default: "Meta Muse, Meta Muse AI, Meta AI, Muse Spark, AI Agent, Artificial Intelligence, AI in Hindi, Technology Hindi, Future of AI, AI Assistant, AI Automation, Hindi Tech, Digital Assistant, AI News"
+        default: "Wang Deshun, Wang Deshun biography, Wang Deshun pilot, Wang Deshun runway, Wang Deshun motivation, Chinese bodybuilder, oldest pilot, 85 year old pilot, inspirational story, motivational story Hindi, Hindi motivation, never too late, age is just a number, success story, life lessons, Hindi Shorts, Sanskaroot"
         type: string
       publish_at:
-        description: Scheduled public release time (ISO-8601 with timezone)
-        required: true
-        default: "2026-12-30T23:30:00Z"
+        description: Optional scheduled public release time; leave blank to upload privately only
+        required: false
+        default: ""
         type: string
       made_for_kids:
         description: Is this video made for kids?
@@ -156,7 +157,7 @@ jobs:
           VIDEO_TITLE: ${{ inputs.title }}
           VIDEO_DESCRIPTION: ${{ inputs.description }}
           VIDEO_TAGS: ${{ inputs.tags }}
-          CATEGORY_ID: "28"
+          CATEGORY_ID: "27"
           MADE_FOR_KIDS: ${{ inputs.made_for_kids }}
           PRIVACY_STATUS: "private"
           PUBLISH_AT: ${{ inputs.publish_at }}
