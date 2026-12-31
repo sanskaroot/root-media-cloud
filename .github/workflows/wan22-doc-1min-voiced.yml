@@ -1,0 +1,51 @@
+name: Wan 2.2 1-Min Documentary (With Maya2 Voice + Sound)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wan22-doc-1min-voiced
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Generate Maya2 Voice, Mix Sound & Upscale to 1080x1920@30fps
+        env:
+          MODAL_VOICE_URL: ${{ secrets.MODAL_VOICE_URL }}
+          MODAL_VOICE_API_KEY: ${{ secrets.MODAL_VOICE_API_KEY }}
+        run: |
+          python3 tools/wan22-modal/build_wan22_doc_voiced.py
+
+      - name: Publish final MP4 directly to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="wan22-doc-1min-voiced"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" \
+              --title "Wan 2.2 1-Min Documentary (With Maya2 Hindi Voice)" \
+              --notes "1080x1920 30fps MP4 generated from Wan 2.2 352x640 clips on Modal H100 (~$0.29) + Maya2 Hindi Cloned Voice & ambient sound bed mastered to -14 LUFS on GitHub Actions."
+          fi
+          gh release upload "$TAG" \
+            renders/wan22-doc-1min-voiced-1080x1920.mp4 \
+            renders/wan22-doc-1min-voiced-ffprobe.json \
+            --clobber

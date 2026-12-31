@@ -1,0 +1,105 @@
+{
+  "run_id": "doc_1min_360p_to_1080p",
+  "native_resolution": "352x640",
+  "master_resolution": "1080x1920",
+  "native_fps": 16,
+  "master_fps": 30,
+  "num_clips": 12,
+  "steps": 4,
+  "load_and_encode_seconds": 111.22,
+  "encode_seconds": 10.15,
+  "avg_render_seconds_per_clip": 9.19,
+  "total_gpu_seconds": 242.32,
+  "total_gpu_cost_usd": 0.2888,
+  "raw_file": "wan22_doc_raw_352x640.mp4",
+  "raw_size_mb": 3.8,
+  "master_file": "wan22_doc_master_1080x1920_30fps.mp4",
+  "master_size_mb": 28.01,
+  "peak_vram_gb": 73.2,
+  "clips": [
+    {
+      "clip": 1,
+      "file": "clip_01.mp4",
+      "seconds": 10.65,
+      "cost_usd": 0.0127,
+      "size_mb": 0.18
+    },
+    {
+      "clip": 2,
+      "file": "clip_02.mp4",
+      "seconds": 8.99,
+      "cost_usd": 0.0107,
+      "size_mb": 0.18
+    },
+    {
+      "clip": 3,
+      "file": "clip_03.mp4",
+      "seconds": 9.04,
+      "cost_usd": 0.0108,
+      "size_mb": 0.25
+    },
+    {
+      "clip": 4,
+      "file": "clip_04.mp4",
+      "seconds": 9.04,
+      "cost_usd": 0.0108,
+      "size_mb": 0.15
+    },
+    {
+      "clip": 5,
+      "file": "clip_05.mp4",
+      "seconds": 9.03,
+      "cost_usd": 0.0108,
+      "size_mb": 0.12
+    },
+    {
+      "clip": 6,
+      "file": "clip_06.mp4",
+      "seconds": 9.03,
+      "cost_usd": 0.0108,
+      "size_mb": 0.12
+    },
+    {
+      "clip": 7,
+      "file": "clip_07.mp4",
+      "seconds": 9.07,
+      "cost_usd": 0.0108,
+      "size_mb": 0.38
+    },
+    {
+      "clip": 8,
+      "file": "clip_08.mp4",
+      "seconds": 9.04,
+      "cost_usd": 0.0108,
+      "size_mb": 0.11
+    },
+    {
+      "clip": 9,
+      "file": "clip_09.mp4",
+      "seconds": 9.08,
+      "cost_usd": 0.0108,
+      "size_mb": 0.17
+    },
+    {
+      "clip": 10,
+      "file": "clip_10.mp4",
+      "seconds": 9.09,
+      "cost_usd": 0.0108,
+      "size_mb": 0.26
+    },
+    {
+      "clip": 11,
+      "file": "clip_11.mp4",
+      "seconds": 9.09,
+      "cost_usd": 0.0108,
+      "size_mb": 0.21
+    },
+    {
+      "clip": 12,
+      "file": "clip_12.mp4",
+      "seconds": 9.11,
+      "cost_usd": 0.0109,
+      "size_mb": 0.26
+    }
+  ]
+}
