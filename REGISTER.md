@@ -1673,3 +1673,11 @@ This is the mandatory top-level control record for the Wang Deshun Short. The co
 - No visual assets generated, no render workflow created or dispatched, and no final MP4 exists yet. Do not report video production as complete.
 - The current v7.4 workflow inspected is vertical 720×1280 and project-specific; the final 16:9 target and reuse path must be resolved from engine code and source aspect-ratio evidence before production.
 - **Status:** PARTIAL — MASTER_REGISTER and production package committed; actual engine integration, original visual asset production, cloud render, QC and final MP4 pending.
+
+
+**Wan 2.2 route audit — 2026-12-31**
+- Inspected `.github/workflows/wan22-doc-1min-voiced.yml`, `tools/wan22-modal/build_wan22_doc_voiced.py`, and its checked-in raw input.
+- Confirmed this workflow is incompatible with the requested 5:41 / 20-fruit film: it consumes a fixed 1-minute 352×640 raw clip and a fixed 12-line nature-science narration, then outputs 1080×1920. It cannot render the current fruit storyboard as-is.
+- Its workflow notes state approximately US$0.29 Modal H100 cost for that separate one-minute source. No paid call was made; user has not approved a paid generation budget.
+- Connected GitHub tools do not expose workflow dispatch. No Actions run was started and no final MP4 exists.
+- Production register updated with this evidence at commit `1e6ca76fb56f87dd191fdc5e99c2ba1e4eb65420`. **Status remains PARTIAL/BLOCKED at rendering gate** until a compatible registered v7.4 pipeline and original assets can be run, with paid spend separately approved if needed.
