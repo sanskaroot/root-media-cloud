@@ -112,3 +112,6 @@ Create an original Hindi motivational biography Short based on the user-provided
 - **DELIVERY:** Publish to a new dedicated Release tag `wang-deshun-maya2-revoiced`; do not overwrite/delete the existing source Release or standalone TTS Release.
 - **SECURITY / EXECUTION BOUNDARY:** GitHub Actions + FFmpeg only; no new secrets, paid APIs, Azure, local heavy rendering, YouTube upload, or source-release mutation. YouTube upload remains a separate SYA uploader task.
 - **STATUS:** REGISTERED — implementation not yet started. Register-first gate satisfied before workflow creation.
+
+- **Trigger observation:** Workflow file commit `7d7f96987f5275e4f656d77e773b7408efc893e6` was accepted and workflow is active, but GitHub Actions returned zero runs for that head SHA. Before changing implementation, record a trigger-only retry: make a no-behavior-change workflow comment commit to cause a fresh push event; verify the resulting run before claiming execution.
+- **Trigger retry status:** REGISTERED; no media processing has run yet.
