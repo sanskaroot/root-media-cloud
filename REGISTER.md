@@ -1784,3 +1784,39 @@ This is the mandatory top-level control record for the Wang Deshun Short. The co
 - **STATUS: GREEN —** voice generation, durable Release, separate render, mux, automated QC and final Release all succeeded.
 - **Remaining:** human content/visual/listening review is not evidenced by automated CI and remains distinct from technical QC.
 - **Register rule:** This SOP is mandatory for every future video production in Root Media Cloud, not only this 20-fruit project.
+
+
+## Howrah Bridge — 3D documentary Shorts production — 2026-12-31
+
+**User request:** Use reference YouTube Short `https://youtube.com/shorts/K5PDMwlRCdc` to extract its subject/story, create a stronger original Hindi adaptation, generate narration with the owner's existing Maya2 voice, and produce a cinematic 3D documentary Short in 10-second visual chunks using the registered Explainer Engine v7.4 workflow.
+
+**Reference identification / transcript evidence**
+- Video ID: `K5PDMwlRCdc`; title: “How we Damaged Howrah Bridge? (3D)” by Professor Of How; duration 91 seconds; original caption language Hindi.
+- Transcript retrieval succeeded through the connected YouTube transcriber (one credit used; 27 credits remained after submission). Original full transcript is retained as research evidence in the current production context, not copied into this repository.
+- Copyright boundary: do not reproduce the reference narration verbatim. Produce a genuinely original script, preserving only the underlying factual subject and independently verified facts. Do not copy the reference's brand/product promotion or distinctive phrasing.
+
+**Fact-check and editorial guardrails**
+- 2010–2013 news reports citing Kolkata Port Trust officials describe corrosion of protective steel hoods/covers at the bases of Howrah Bridge hangers, reportedly from 6 mm to about 3 mm, with paan/gutkha-laced spit identified as a contributing cause. Attribute the historical measurement to those reports; do not state it as a current inspection result.
+- The bridge has 78 hangers (39 on each side); protective covers were later replaced/protected with fibreglass. Avoid claiming the whole bridge was about to collapse or that the hanger structure itself was proven to have lost half its thickness.
+- Areca nut and smokeless tobacco are carcinogenic hazards; oral submucous fibrosis is a recognised potentially malignant oral condition. Do not imply every user develops it.
+- No brand endorsement, product placement, or unsupported 2 mg/3–4 month cessation promise. Give the Indian National Tobacco Quitline number 1800-112-356 and advise clinical guidance for nicotine-replacement therapy.
+- Research references: Indian Express (2013), Telegraph India (2010), Business Standard (2023), IARC/NCBI IARC Handbook (2023), MoHFW National Tobacco Control Programme, and WHO FCTC smokeless-tobacco FAQ. Source links are in the project credits file.
+
+**Locked production approach**
+- Repository: `sanskaroot/root-media-cloud`; default branch `main`.
+- Engine: Explainer Engine v7.4 / HyperFrames + GSAP + FFmpeg finishing; use actual 3D scene assets (Blender/Three.js) for bridge structure, hanger assemblies, corrosion macro, and anatomical/health explainer scenes.
+- Shorts: 9:16, 30 fps; 10-second visual scene blocks, one distinct scene per narration sentence/idea; final duration follows measured narration, not a guessed runtime.
+- Voice: existing Maya2 Native v4 profile `suraj_maya2`, Hindi, seed 42, exaggeration 0.45, cfg_weight 0.55, temperature 0.65; existing broadcast mastering at speed 1.0. Do not retrain, re-register, change provider, or regenerate voice during render retries.
+- Mandatory voice-first separation: register/script lock → voice-only TTS → validate and publish canonical voice Release + SHA manifest → separate render-only workflow downloads and hash-verifies cache → 3D scene production in 10-second chunks → v7.4 edit/captions → mux cached voice → full QC → final Release.
+- Do not use Wan2.2 H100 generation or any other metered video generation without explicit approval of the estimated spend. Keep the current implementation free-first and reuse existing repository assets/tools; no new credentials, secrets, providers, subscriptions, or billing.
+- Never present a still-image zoom/pan slideshow as a 3D video. If the free 3D route cannot meet natural-motion quality, report the gap honestly and seek approval before paid photorealistic video generation.
+
+**Status at registration:** REGISTERED / SCRIPT + VOICE + 3D PRODUCTION PENDING. No TTS generation or video render has yet been claimed.
+
+**Acceptance gates**
+1. Read `Agent.md`, this register, Maya2 TTS master register, v7.4 engine files, and the existing Blender/Wan benchmarks.
+2. Save original adapted script, storyboard, design, credits, and project production register before generation.
+3. Generate Maya2 voice once; verify codec, 48 kHz mono, duration, full decode, and SHA-256; publish canonical voice Release.
+4. Build/render 10-second 3D visual chunks separately from TTS; do not call the voice endpoint in render jobs.
+5. Verify scene geometry, camera motion, no static/frozen shots, no malformed Hindi text, and voice/scene alignment; run full MP4 decode and audio QC.
+6. Record workflow/run IDs, commits, Release assets, exact hashes, measured duration, QC, and any human-review caveat in both registers.
