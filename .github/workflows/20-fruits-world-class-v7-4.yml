@@ -33,8 +33,8 @@ jobs:
       - name: Generate full Maya2 Native v4 narration and SVG scene data
         working-directory: videos/20-fruits-world-class
         env:
-          MODAL_VOICE_URL: \${{ secrets.MODAL_VOICE_URL }}
-          MODAL_VOICE_API_KEY: \${{ secrets.MODAL_VOICE_API_KEY }}
+          MODAL_VOICE_URL: ${{ secrets.MODAL_VOICE_URL }}
+          MODAL_VOICE_API_KEY: ${{ secrets.MODAL_VOICE_API_KEY }}
         run: |
           python3 build_fruits_v7_4.py --generate-tts
           test -s reel_data.json
@@ -100,7 +100,7 @@ jobs:
           sha256sum renders/20-fruits-world-class.mp4 | tee renders/20-fruits-sha256.txt
       - name: Publish verified MP4 and QC evidence to dedicated Release
         env:
-          GH_TOKEN: \${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           if ! gh release view 20-fruits-world-class-v7-4 >/dev/null 2>&1; then
             gh release create 20-fruits-world-class-v7-4 \
