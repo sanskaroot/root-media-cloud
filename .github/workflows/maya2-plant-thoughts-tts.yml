@@ -1,9 +1,10 @@
-name: Maya2 Plant Thoughts — 1 Minute Hindi TTS
+name: Maya2 Native v4.0 — Plant Thoughts 1-Minute Hindi TTS
 
 on:
   push:
     paths:
       - ".github/workflows/maya2-plant-thoughts-tts.yml"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -15,7 +16,7 @@ concurrency:
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -25,65 +26,97 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg
 
-      - name: Generate full Hindi narration with locked Maya2 voice
+      - name: Generate and master with registered Maya2 v4.0 voice
         env:
           MODAL_VOICE_URL: ${{ secrets.MODAL_VOICE_URL }}
           MODAL_VOICE_API_KEY: ${{ secrets.MODAL_VOICE_API_KEY }}
         run: |
+          cat > plant-thoughts-script.txt <<'SCRIPT'
+          कल्पना कीजिए, अगर हमारे विचारों का असर सिर्फ हमारे व्यवहार पर नहीं, बल्कि हमारे आसपास की दुनिया पर भी पड़ता हो, तो? क्या प्रकृति हमारी भावनाओं या इरादों को महसूस कर सकती है?
+
+          साल 1966 में, अमेरिका के पूर्व पॉलीग्राफ विशेषज्ञ क्लेव बैक्स्टर ने एक ऐसा प्रयोग किया, जिसने लोगों की जिज्ञासा बढ़ा दी। उन्होंने एक पौधे की पत्तियों को पॉलीग्राफ मशीन से जोड़ा। पानी देने के दौरान मशीन की रीडिंग में बदलाव दिखाई दिया।
+
+          बैक्स्टर ने बाद में दावा किया कि जब उन्होंने पौधे को नुकसान पहुँचाने का विचार मन में लाया, तब भी मशीन की सुई में अचानक हलचल हुई। उन्होंने इसे पौधे की किसी तरह की प्रतिक्रिया माना।
+
+          लेकिन क्या यह सचमुच पौधे द्वारा इंसानी विचारों को महसूस करना था? इस प्रयोग को दोहराने की कोशिशों में लगातार और भरोसेमंद नतीजे नहीं मिले। इसलिए विज्ञान आज तक इस दावे को प्रमाणित तथ्य नहीं मानता।
+
+          फिर भी यह कहानी एक दिलचस्प सवाल छोड़ती है। प्रकृति के साथ हमारा रिश्ता कितना गहरा है? और क्या हम उसे समझने के लिए अभी बहुत कुछ सीखना बाकी है?
+          SCRIPT
+
           python3 - <<'PY'
-          import json, os, urllib.request, pathlib, subprocess
-          url = os.environ["MODAL_VOICE_URL"].strip()
-          key = os.environ["MODAL_VOICE_API_KEY"].strip()
+          import os, sys, json, hashlib, subprocess, tempfile
+          from pathlib import Path
+          from urllib.error import HTTPError, URLError
+
+          sys.path.insert(0, "explainer-engine-v6/voice-clone-modal")
+          from clone_client import call_modal_clone, master_broadcast_voice
+
+          url = os.environ.get("MODAL_VOICE_URL", "").strip()
+          key = os.environ.get("MODAL_VOICE_API_KEY", "").strip()
           if not url or not key:
-              raise SystemExit("Modal voice secrets are missing.")
-          narration = """कल्पना कीजिए... क्या आपके विचारों का असर सिर्फ इंसानों पर होता है, या प्रकृति भी उन्हें महसूस कर सकती है?
+              raise SystemExit("BLOCKED: required Modal secrets are missing.")
+          script = Path("plant-thoughts-script.txt").read_text(encoding="utf-8").strip()
+          print(f"[MAYA2] Script chars={len(script)}; voice=suraj_maya2; language=hi")
+          try:
+              wav = call_modal_clone(
+                  url=url, api_key=key, text=script,
+                  voice_name="suraj_maya2", language_id="hi",
+                  exaggeration=0.45, cfg_weight=0.55,
+                  temperature=0.65, seed=42
+              )
+          except HTTPError as exc:
+              detail = exc.read().decode("utf-8", "replace")[:2000]
+              print(f"[MAYA2] HTTP {exc.code}; response={detail}")
+              raise SystemExit("BLOCKED: Maya2 endpoint rejected synthesis request.")
+          except URLError as exc:
+              print(f"[MAYA2] Connection error: {exc.reason}")
+              raise SystemExit("BLOCKED: Maya2 endpoint could not be reached.")
+          if len(wav) < 10000 or not wav.startswith(b"RIFF"):
+              raise SystemExit(f"BLOCKED: endpoint did not return a valid WAV ({len(wav)} bytes).")
 
-          1966 में, CIA के पूर्व पूछताछ विशेषज्ञ क्लेव बैक्स्टर ने एक अनोखा प्रयोग किया।
+          Path("plant-thoughts-maya2-raw.wav").write_bytes(wav)
+          out = Path("renders/plant-thoughts-maya2-hindi-tts.mp3")
+          master_broadcast_voice(Path("plant-thoughts-maya2-raw.wav"), out, speed=1.0)
 
-          उन्होंने एक पौधे को पॉलीग्राफ मशीन से जोड़ा। पानी देने पर मशीन की रीडिंग बदली।
-
-          लेकिन असली हैरानी तब हुई, जब उन्होंने बिना पौधे को छुए, उसे नुकसान पहुँचाने के बारे में सिर्फ सोचा।
-
-          उन्होंने दावा किया कि मशीन की रीडिंग में एक असामान्य बदलाव दिखाई दिया।
-
-          क्या पौधा सचमुच उनके विचारों को महसूस कर रहा था?
-
-          इस प्रयोग के निष्कर्ष आज भी वैज्ञानिक रूप से प्रमाणित नहीं हैं।
-
-          लेकिन एक सवाल जरूर छोड़ जाते हैं...
-
-          क्या प्रकृति को समझने के लिए हमें अपनी सोच से भी आगे जाना होगा?"""
-          payload = json.dumps({
-              "text": narration,
-              "voice_name": "suraj_maya2",
-              "language_id": "hi",
-              "normalize": True,
-              "pause_ms": 160
-          }, ensure_ascii=False).encode("utf-8")
-          req = urllib.request.Request(url, data=payload, headers={
-              "Content-Type": "application/json",
-              "X-API-Key": key
-          }, method="POST")
-          with urllib.request.urlopen(req, timeout=600) as response:
-              data = response.read()
-              if response.status != 200 or len(data) < 10000:
-                  raise SystemExit(f"Modal returned invalid audio (HTTP {response.status}, {len(data)} bytes)")
-          pathlib.Path("plant-thoughts-maya2-raw.wav").write_bytes(data)
+          probe = subprocess.check_output([
+              "ffprobe", "-v", "error", "-show_entries",
+              "format=duration,size:stream=codec_name,sample_rate,channels",
+              "-of", "json", str(out)
+          ], text=True)
+          info = json.loads(probe)
+          duration = float(info["format"]["duration"])
+          stream = info["streams"][0]
+          if not 50.0 <= duration <= 80.0:
+              raise SystemExit(f"BLOCKED: duration {duration:.2f}s outside 50–80s target.")
+          if stream.get("codec_name") != "mp3" or stream.get("sample_rate") != "48000" or stream.get("channels") != 1:
+              raise SystemExit(f"BLOCKED: unexpected audio stream: {stream}")
+          decode = subprocess.run(["ffmpeg", "-v", "error", "-i", str(out), "-f", "null", "-"], capture_output=True, text=True)
+          if decode.returncode:
+              raise SystemExit("BLOCKED: MP3 decode QC failed: " + decode.stderr[-1500:])
+          digest = hashlib.sha256(out.read_bytes()).hexdigest()
+          qc = {
+              "engine": "Maya2 Native v4.0",
+              "voice_id": "suraj_maya2",
+              "language": "hi",
+              "duration_seconds": round(duration, 3),
+              "codec": stream.get("codec_name"),
+              "sample_rate": stream.get("sample_rate"),
+              "channels": stream.get("channels"),
+              "size_bytes": out.stat().st_size,
+              "sha256": digest,
+              "decode_qc": "PASS",
+              "mastering": "clone_client.master_broadcast_voice(speed=1.0)"
+          }
+          Path("renders/plant-thoughts-maya2-qc.json").write_text(json.dumps(qc, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
+          print("[QC] " + json.dumps(qc, ensure_ascii=False))
           PY
 
-      - name: Master and verify voice audio
-        run: |
-          mkdir -p renders
-          ffmpeg -y -i plant-thoughts-maya2-raw.wav -af "highpass=f=130,afftdn=nf=-25,agate=threshold=0.012:ratio=2:attack=10:release=180,equalizer=f=180:t=q:w=1:g=1.2,equalizer=f=3200:t=q:w=1:g=1.5,acompressor=threshold=-18dB:ratio=2.5:attack=12:release=120,loudnorm=I=-13.8:TP=-1.2:LRA=7,afade=t=out:st=55:d=1.5" -ar 48000 -ac 1 -b:a 192k renders/plant-thoughts-maya2-hindi-tts.mp3
-          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,sample_rate,channels -of json renders/plant-thoughts-maya2-hindi-tts.mp3 | tee renders/plant-thoughts-maya2-qc.json
-          test "$(ffprobe -v error -show_entries format=duration -of csv=p=0 renders/plant-thoughts-maya2-hindi-tts.mp3 | cut -d. -f1)" -ge 35
-
-      - name: Publish MP3 to GitHub Release
+      - name: Publish verified MP3 to GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="plant-thoughts-maya2-tts"
           if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" --title "Plant Thoughts — Maya2 Hindi Voiceover" --notes "One-minute Hindi narration generated with the existing locked Maya2 Native v4.0 suraj_maya2 voice. No retraining and no Azure."
+            gh release create "$TAG" --title "Plant Thoughts — Maya2 Native v4.0 Hindi TTS" --notes "Verified one-minute Hindi narration using the locked suraj_maya2 voice. No retraining, Azure, or paid Model API."
           fi
           gh release upload "$TAG" renders/plant-thoughts-maya2-hindi-tts.mp3 renders/plant-thoughts-maya2-qc.json --clobber
