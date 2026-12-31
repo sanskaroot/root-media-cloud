@@ -105,7 +105,7 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           font = Path('assets/fonts/NotoSansDevanagari.ttf').read_bytes()
-          assert font[:4] == b'\\x00\\x01\\x00\\x00', 'Invalid TrueType font header'
+          assert font[:4] == b'\x00\x01\x00\x00', 'Invalid TrueType font header'
           assert len(font) > 500_000, f'Unexpectedly small font file: {len(font)} bytes'
           print(f'Bundled Devanagari font validated: {len(font)} bytes')
           PY
