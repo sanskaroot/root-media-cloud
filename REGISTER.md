@@ -1627,3 +1627,14 @@ This is the mandatory top-level control record for the Wang Deshun Short. The co
 - **KNOWN CORRECTION:** Do not use generic CLI defaults; they differ from proven production profile. Use exact suraj_maya2/Hindi parameters and speed=1.0. Do not shorten/speed narration to fit visuals; extend visuals instead.
 - **COMMITS:** TTS master register 585e9e4861416dd3d29132059398e0ba5be58da5; re-voice register 6cff65c8642ee16a39ef9be26618bfe084a8d3f8.
 - **STATUS:** Both generation and re-voice workflows independently inspected via job logs; both completed successfully. Register updates complete.
+
+## Maya2 Native v4.0 TTS benchmark + Release video re-voice — consolidated handoff — 2026-12-31
+- **READ FIRST (TTS):** `register/MAYA2_NATIVE_V4_TTS_MASTER_REGISTER.md` — locked Modal endpoint, `suraj_maya2`, Hindi, synthesis parameters, broadcast mastering speed=1.0, validation and Release publication.
+- **READ SECOND (RE-VOICE):** `register/ANTIGRAVITY_VIDEO_MAYA2_REVOICE_20261231.md` — exact Release input pair, remove old audio, preserve complete TTS, loop visuals, FFmpeg render, QC and Release publication.
+- **TTS VERIFIED:** run `52906412423`; Release `plant-thoughts-maya2-tts`; asset `plant-thoughts-maya2-hindi-tts.mp3`; 69.105s; 48 kHz mono; 1,660,076 bytes; SHA-256 `e13a4782f27e32e08871882ee9843bc1b59ffc121659fba6863f3e0697a27ef6`; full decode PASS.
+- **RE-VOICE VERIFIED:** run `52924995759`; implementation commit `cac765865cbc7f5c4d5fba428a8b72621d814ded`; Release `antigravity-maya2-revoice-final`; asset `antigravity-maya2-revoice-final.mp4`; 69.133s; H.264 1080x1920 30fps + AAC 48kHz mono; 35,816,344 bytes; full decode PASS; old audio not mapped; narration untrimmed and speed unchanged.
+- **AGENT RULE:** exact Release tag + exact asset; read both detailed registers; reuse the same Modal endpoint/client and voice profile; don't use generic CLI defaults; don't trim or speed narration; never map original audio; loop/extend visuals; publish final MP4 and QC JSON to Release; read back assets and update registers.
+- **KNOWN ERRORS:** generic CLI defaults can change voice; old Release/default selection can pick stale video; reusing request IDs causes `IDEMPOTENT_SKIP`; workflow green alone is not upload proof. Each correction is documented in the detailed registers and YouTube master register.
+- **YOUTUBE HANDOFF:** `register/YOUTUBE_MASTER_RELEASE_TO_SYA_UPLOAD.md`; upload is separate from video Release. Require exact source, fresh request ID, owner Run workflow when dispatch is unavailable, `UPLOAD_SUCCESS`, new video ID and `LEDGER_RECORDED`.
+- **REGISTER COMMITS:** TTS detail `907c99a49eff73da841ff95779c12b1f32bb9af1`; re-voice detail `89ab01a110c11e1737a2fb5d9eb2d20d324ec8cd`.
+- **STATUS:** GREEN — TTS and re-voice evidence/registers cross-linked. YouTube upload remains separately gated and is not claimed complete.
