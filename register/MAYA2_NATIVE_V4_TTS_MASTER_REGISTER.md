@@ -66,3 +66,12 @@ Report GREEN/PARTIAL/BLOCKED with script identity, workflow run URL/ID, voice pr
 
 ## 9. Invariant
 Approved script → existing Modal Maya2 endpoint → locked suraj_maya2 profile → existing broadcast mastering at speed 1.0 → FFprobe + full decode QC → GitHub Release → read-back verification → register update.
+
+## Cross-workflow benchmark and re-use confirmation — 2026-12-31
+- **TTS implementation commit:** workflow `.github/workflows/maya2-plant-thoughts-tts.yml` was used for run `52906412423`; locked voice call is `call_modal_clone(... voice_name="suraj_maya2", language_id="hi", exaggeration=0.45, cfg_weight=0.55, temperature=0.65, seed=42)`.
+- **Mastering contract:** `master_broadcast_voice(raw_wav, mp3_path, speed=1.0)`; preserve full narration, do not time-stretch or trim.
+- **Output provenance:** Release `plant-thoughts-maya2-tts`, asset `plant-thoughts-maya2-hindi-tts.mp3`, 69.105 seconds, 48 kHz mono, 1,660,076 bytes, SHA-256 `e13a4782f27e32e08871882ee9843bc1b59ffc121659fba6863f3e0697a27ef6`, full decode PASS.
+- **Downstream integration:** this exact MP3 was consumed by `.github/workflows/antigravity-maya2-revoice.yml` run `52924995759`; it was not regenerated or substituted during re-voice.
+- **Downstream register:** `register/ANTIGRAVITY_VIDEO_MAYA2_REVOICE_20261231.md`.
+- **Agent guardrail:** when repeating this task with a new script, change only script content and intentional metadata. Keep endpoint, voice identity, language, synthesis parameters, mastering chain and QC unless owner approves a benchmark change.
+- **Status:** GREEN — prior successful TTS benchmark and exact downstream consumption independently recorded.
