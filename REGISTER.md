@@ -1638,3 +1638,29 @@ This is the mandatory top-level control record for the Wang Deshun Short. The co
 - **YOUTUBE HANDOFF:** `register/YOUTUBE_MASTER_RELEASE_TO_SYA_UPLOAD.md`; upload is separate from video Release. Require exact source, fresh request ID, owner Run workflow when dispatch is unavailable, `UPLOAD_SUCCESS`, new video ID and `LEDGER_RECORDED`.
 - **REGISTER COMMITS:** TTS detail `907c99a49eff73da841ff95779c12b1f32bb9af1`; re-voice detail `89ab01a110c11e1737a2fb5d9eb2d20d324ec8cd`.
 - **STATUS:** GREEN — TTS and re-voice evidence/registers cross-linked. YouTube upload remains separately gated and is not claimed complete.
+
+
+## 20 Fruits — world-class educational film / Explainer Engine v7.4 — 2026-12-31
+
+**Owner request:** Produce an original, world-class Hindi-English educational film based on the structural and visual analysis of https://youtu.be/0YS0J3e-7vo. User explicitly asks ChatGPT to make the video, not merely provide a prompt.
+
+**Canonical repository:** `sanskaroot/root-media-cloud`, branch `main`.
+**Registered engine candidates inspected:** `explainer-engine-v7/chatgpt-god-v7-4` and `explainer-engine-v7/meta-muse-v7-4`.
+**Master operating instructions:** `Agent.md` (read before production).
+**Reference duration:** 341 seconds; 20 fruit lessons; alternating whiteboard spelling/translation and real-world presenter demonstration.
+
+**Creative direction:** Preserve the learning structure, not source footage or presenter identities. Produce original fruit illustrations, original presenter footage/characters, accurate English spelling and Hindi translations, warm child-friendly narration, lively but restrained transitions, orchard/farm demonstrations, and professional sound mix. Do not make a slideshow. Target landscape 16:9 to match the reference unless engine evidence proves a technical limitation; 1920x1080 at 30fps preferred. If a registered v7.4 engine has a verified limitation, report it before changing the target.
+
+**Fruit sequence:** Strawberry/स्ट्रॉबेरी; Cherry/चेरी; Lychee/लीची; Kiwi/कीवी; Mango/आम; Guava/अमरूद; Apple/सेब; Banana/केला; Pineapple/अनानास; Papaya/पपीता; Pomegranate/अनार; Pear/नाशपाती; Coconut/नारियल; Peach/आड़ू; Java Plum/जामुन; Custard Apple/सीताफल; Orange/संतरा; Grapes/अंगूर; Watermelon/तरबूज; Muskmelon/खरबूजा.
+
+**Voice reuse:** Read `register/MAYA2_NATIVE_V4_TTS_MASTER_REGISTER.md` and reuse the existing Maya2 Native v4.0 voice profile only if appropriate for this children's educational delivery. Locked baseline is `suraj_maya2`, Hindi, existing Modal endpoint, parameters documented in that register, and mastering speed=1.0. Do not invent a child voice or change the locked voice profile silently. If a distinct presenter voice is required, use a registered existing free route or document the limitation; no new credentials or paid services without approval.
+
+**YouTube upload:** Separate from video production. If requested later, follow `register/YOUTUBE_MASTER_RELEASE_TO_SYA_UPLOAD.md`; exact Release + asset selection and owner dispatch gate apply.
+
+**Execution order:** Read `Agent.md`, relevant v7.4 builder/engine files and successful workflow evidence; create `videos/20-fruits-world-class/` with `script.md`, `storyboard.md`, `design.md`, `credits.md`, asset manifest and production builder; reuse the registered engine rather than creating a parallel renderer; run cloud production, inspect scene snapshots, render and full QC; publish final MP4 + QC to a dedicated GitHub Release; update this register with actual run, asset, size, duration, SHA-256 and QC evidence.
+
+**Cost/security boundary:** Free-first. Existing GitHub Actions, FFmpeg, registered assets and already-configured credentials only. Do not incur paid generation charges, add credentials, expose secrets, or make paid model calls without an explicit priced approval. Do not claim a finished video until the final MP4 is produced and decoded successfully.
+
+**Known execution boundary:** The connected GitHub interface can read and write repository files and inspect Actions runs, but does not provide workflow dispatch. Do not claim a workflow was started unless an actual run appears. If the production workflow cannot auto-run from a registered safe trigger, provide the exact owner Run workflow step and report that as the blocker.
+
+**Status at registration:** REGISTERED — production implementation, cloud render and final MP4 QC pending.
