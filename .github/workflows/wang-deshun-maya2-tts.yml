@@ -75,7 +75,7 @@ jobs:
           ], text=True))
           stream = probe["streams"][0]
           duration = float(probe["format"]["duration"])
-          if stream.get("codec_name") != "mp3" or stream.get("sample_rate") != 48000 or stream.get("channels") != 1:
+          if stream.get("codec_name") != "mp3" or int(stream.get("sample_rate", 0)) != 48000 or int(stream.get("channels", 0)) != 1:
               raise SystemExit(f"BLOCKED: unexpected MP3 stream metadata: {stream}")
           if duration < 30:
               raise SystemExit(f"BLOCKED: implausibly short narration ({duration:.2f}s).")
@@ -93,8 +93,8 @@ jobs:
               "mastering": "clone_client.master_broadcast_voice(speed=1.0)",
               "duration_seconds": round(duration, 3),
               "codec": stream.get("codec_name"),
-              "sample_rate": stream.get("sample_rate"),
-              "channels": stream.get("channels"),
+              "sample_rate": int(stream.get("sample_rate", 0)),
+              "channels": int(stream.get("channels", 0)),
               "bit_rate": stream.get("bit_rate"),
               "size_bytes": out.stat().st_size,
               "audio_sha256": hashlib.sha256(out.read_bytes()).hexdigest(),
