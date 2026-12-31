@@ -1,4 +1,5 @@
 name: Wang Deshun Biography Short — Preview
+# Feature-branch push events are admitted by the matching default-branch workflow path filter.
 on:
   push:
     branches:
