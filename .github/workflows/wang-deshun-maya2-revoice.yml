@@ -90,8 +90,9 @@ jobs:
               raise SystemExit("BLOCKED: unexpected final codecs")
           if (int(audio[0].get("sample_rate",0))!=48000 or int(audio[0].get("channels",0))!=1):
               raise SystemExit("BLOCKED: expected 48kHz mono audio")
-          if video[0].get("width")!=1080 or video[0].get("height")!=1920:
-              raise SystemExit("BLOCKED: source dimensions changed unexpectedly")
+          src=json.loads(Path("output/source-video-probe.json").read_text())["streams"][0]
+          if video[0].get("width")!=src.get("width") or video[0].get("height")!=src.get("height"):
+              raise SystemExit("BLOCKED: output dimensions differ from registered source dimensions")
           out=Path("output/wang-deshun-maya2-revoiced.mp4")
           digest=hashlib.sha256(out.read_bytes()).hexdigest()
           qc={
