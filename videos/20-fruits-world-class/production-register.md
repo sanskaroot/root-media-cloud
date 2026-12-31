@@ -128,3 +128,46 @@ IMPLEMENTED / INTEGRATED / REUSED / TEST EVIDENCE / SECURITY & EXECUTION-BOUNDAR
 - **Render stage contract:** separate workflow downloads the canonical Release, reconstructs the original project paths, validates all SHA-256 entries, then uses the registered Explainer Engine v7.4 / Meta Muse + HyperFrames + GSAP and FFmpeg. It must not contain or call Maya2, TTS, or voice fallback and must not require Modal secrets.
 - **Fail closed:** missing assets, unexpected count, malformed manifest, or hash mismatch stops the workflow before renderer setup. All retries are render-only and reuse the exact canonical cache.
 - **Current status:** voice cache GREEN; render-only implementation and MP4 QC pending. No final MP4 is yet claimed.
+
+
+## 20 Fruits — end-to-end voice-first production completed + reusable SOP — 2026-12-31
+
+### Execution evidence
+- **Voice-only workflow:** run `52957028429`, job `163960426808` succeeded. Maya2 Native v4 `default` profile; 22 individual WAV segments; mastered narration; BGM; reel data and voice manifest; full audio decode; SHA-256 file.
+- **Canonical voice Release:** `20-fruits-world-class-voice-v1`; 27 assets. This Release is the sole canonical voice input for video render and retry.
+- **Separate render-only workflow:** `.github/workflows/20-fruits-render-from-cache.yml`; run `52959629359`, job `163969026692` succeeded. It downloaded the exact voice Release, checked 27 assets and all SHA-256 hashes, validated 22 segments/20 fruits and provider/duration metadata, installed local GSAP + Devanagari font, prepared composition, passed HyperFrames lint (0 errors, 0 warnings), rendered silent video, muxed voice/BGM with FFmpeg, full-decoded, ran motion QC, published final MP4/QC Release and uploaded Actions evidence.
+- **Final Release:** `20-fruits-world-class-v7-4` — https://github.com/sanskaroot/root-media-cloud/releases/tag/20-fruits-world-class-v7-4
+- **MP4:** `20-fruits-world-class.mp4`, 12,498,545 bytes. SHA-256: `72fd5c2e1656c8f427f5c32f48505e7bd7d44029b683859c080b5d3dbf8b729b`.
+- **Technical QC:** 1920×1080, 30 fps, H.264 + AAC, 156.667 sec final duration vs 156.652 sec narration (15 ms delta), full decode PASS; 157 one-fps samples; mean absolute frame difference 1.593, threshold >1.0 passed; HyperFrames lint 0 errors / 0 warnings.
+- **Evidence artifact:** `20-fruits-world-class-render-evidence`, artifact ID `18326738810`, contains MP4 and ffprobe/motion/hash reports.
+- **Human review caveat:** CI motion QC is a coarse numerical movement check only. It does not validate all fruit images, spellings, Hindi labels, pronunciation, scene sequencing or educational clarity. Human visual and listening review remains pending/not claimed.
+- **Duration:** actual narration 156.652 sec; final muxed video 156.667 sec. Previous 05:41 target was not supported by generated narration. Do not stretch voice or pad with silence to force stale target. Reconcile storyboard timings against measured voice before future generation.
+
+### Mandatory repeatable process for every narrated film
+1. Register-first: read both registers plus script/storyboard/design/credits and previous successful workflows; define exact scope, asset inventory, versions, cost boundary and QC gates.
+2. Lock script, pronunciation, language, segment count, scene mapping, captions, aspect ratio and version hash. Check expected runtime against measured/estimated speech duration.
+3. Run a **voice-only workflow**. No video rendering or renderer setup in this job. Use the approved provider and known profile only.
+4. Validate all individual voice segments, segment order/count, durations, audio decode, mastering and BGM. Save every segment plus master, BGM, voice manifest, scene/reel manifest, provider/profile, duration and SHA-256.
+5. Publish to a dedicated immutable/versioned voice Release and upload an independent Actions artifact backup. Read back assets; verify count, sizes, manifest and every hash.
+6. Voice Release gate must pass before a separate render workflow can start. If any asset is missing or corrupt, stop and recover; do not silently regenerate.
+7. Render-only workflow downloads the canonical Release and verifies all hashes and metadata before renderer setup. No Maya2, Modal secrets, TTS function, voice fallback or voice-builder path is allowed in render workflow.
+8. Prepare visuals from storyboard and scene manifest. Use registered Explainer Engine v7.4 / Meta Muse + HyperFrames + GSAP; bundle GSAP locally and declare the exact Devanagari font-face. Run lint before render.
+9. Render silent video independently. Then mux the already verified voice and BGM with FFmpeg. Voice is the authoritative timeline; no speech time-stretch or filler silence.
+10. QC: lint; 1920×1080/30fps; H.264/AAC; duration and audio sync; full decode; motion sampling; scene/content count; file size and SHA-256. Human review remains separate.
+11. Publish MP4 and QC/hash evidence to a distinct video Release and a backup Actions artifact. Read back Release and verify asset metadata.
+12. Update MASTER_REGISTER and this production register with all exact run/job/commit IDs, tags, hashes, metrics, failures and fixes. Final report only evidence-backed status.
+13. Retry only the failed stage. Never call paid voice generation after a downstream failure. Reuse the canonical hash-verified voice cache. Ask explicit user approval for any missing paid segment; never overwrite a valid Release.
+
+### Failure log / permanent prevention
+- Earlier Maya2 failure: leading backslash before GitHub secret expression caused malformed `\\https` URL. Keep `${{ secrets.MODAL_VOICE_URL }}` and API key expressions unescaped in workflow YAML; validate shape without printing secrets.
+- Earlier voice failure: guessed voice alias. Reuse registered and previously proven `default` profile only.
+- Earlier HyperFrames lint: GSAP parent-traversal path; use project-local `assets/vendor/gsap.min.js`.
+- Earlier HyperFrames lint: Noto Sans Devanagari lacked matching @font-face; bundle WOFF2 and declare @font-face.
+- Earlier npm ENOENT: npm was run inside `assets/vendor` without package.json; install in an explicit temporary prefix and copy required assets.
+- Earlier combined workflow lost access to already generated TTS assets after downstream failure. Permanent fix: voice-only Release first, render-only workflow second.
+- Timeline mismatch: measured 156.652 sec, not 05:41. Never silently stretch speech or invent padding.
+- **Hard rule:** GENERATE VOICE ONCE → SAVE DURABLY → VERIFY HASH → RENDER SEPARATELY → MUX → QC → PUBLISH. Downstream retries must not regenerate voice.
+
+### Status
+- **GREEN:** voice stage, canonical voice cache, cache download/hash verification, separate video render, mux, automated QC, final MP4 Release and evidence artifact all succeeded.
+- **PARTIAL for editorial review only:** no human visual/listening review is evidenced in CI; technical pass is not a claim that every visual or pronunciation is perfect.
