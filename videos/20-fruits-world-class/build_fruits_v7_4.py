@@ -98,7 +98,7 @@ def main():
   d=dur(wavs[i]); segments.append({"id":f"fruit_{i:02d}","text":txt,"start":round(cursor,3),"end":round(cursor+d,3),"duration":round(d,3),"fruit":i-1 if 1<=i<=20 else None}); cursor+=d
  data={"total_duration":round(total,3),"segments":segments,"fruits":[{"name":n,"hindi":h,"spelling":s,"color":c,"kind":k,"svg":svgfruit(i,k,c)} for i,(n,h,s,c,k) in enumerate(FRUITS)]}
  (ROOT/"reel_data.json").write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding="utf-8")
- (ROOT/"voice_manifest.json").write_text(json.dumps({"provider":"Maya2 Native v4","voice":"suraj_maya2","segments":len(wavs),"duration_seconds":round(total,3)},indent=2),encoding="utf-8")
+ (ROOT/"voice_manifest.json").write_text(json.dumps({"provider":"Maya2 Native v4","voice":"default","segments":len(wavs),"duration_seconds":round(total,3)},indent=2),encoding="utf-8")
  # HTML composition is 1920x1080; scene rendering is driven by the v7.4 GSAP master timeline.
  html='''<!doctype html><html lang="hi"><head><meta charset="utf-8"><title>20 Fruits — Explainer Engine v7.4</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden;font-family:"Noto Sans Devanagari","Arial",sans-serif;background:#fff}
