@@ -297,3 +297,10 @@ Create an original Hindi motivational biography Short based on the user-provided
 - **NOT YET TESTED:** Python compile, font parser/glyph coverage, HyperFrames lint, hosted narration duration for the first seven scenes, render, strict decode, motion QC and preview Release publication. Source read-back is not runtime proof.
 - **BOUNDARY:** No voice substitution; Modal `suraj_v1` settings, existing assets, source cuts, and full-render approval gate unchanged. No secrets accessed, paid font/API, public YouTube upload, or destructive Release changes.
 - **STATUS:** PARTIAL — remediation committed and source read-back verified; runtime validation pending.
+
+
+### Font validation preflight correction — REGISTER FIRST — 2026-12-31
+- **REVIEW FINDING:** A post-commit inspection of the new workflow's Python font-header assertion found the byte escape was double-escaped in YAML (`b'\\x00...'`), which would compare literal backslash characters instead of the TrueType magic bytes and falsely reject the valid font.
+- **REGISTERED FIX:** Correct the assertion source to Python's single-escaped byte literal `b'\x00\x01\x00\x00'` in both default-branch and feature-branch workflow copies. Keep the header check, minimum-size check, font source and rendering behavior unchanged.
+- **GATE:** Re-read both workflow files and verify the exact literal before relying on a new Actions run. This is a workflow-source correction; no render result is claimed.
+- **STATUS:** PARTIAL — defect found in preflight review before the new render stage; correction pending.
