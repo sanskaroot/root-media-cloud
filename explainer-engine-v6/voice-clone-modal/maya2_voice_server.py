@@ -45,6 +45,10 @@ voices_vol = modal.Volume.from_name(VOICE_VOL_NAME, create_if_missing=True)
 cache_vol = modal.Volume.from_name(CACHE_VOL_NAME, create_if_missing=True)
 app = modal.App(APP_NAME, image=maya_image)
 
+with maya_image.imports():
+    from fastapi import HTTPException, Request
+    from fastapi.responses import Response
+
 
 def split_sentences(text: str, max_chars: int = 210) -> List[str]:
     """Split long Hindi/English scripts on natural punctuation boundaries."""
@@ -144,10 +148,7 @@ class Maya2Cloner:
         return buf.getvalue()
 
     @modal.fastapi_endpoint(method="POST", docs=True)
-    async def generate(self, request: "fastapi.Request"):  # type: ignore[name-defined]
-        from fastapi import HTTPException
-        from fastapi.responses import Response
-
+    async def generate(self, request: "Request"):
         expected = os.environ.get("VOICE_CLONE_API_KEY", "")
         x_api_key = request.headers.get("x-api-key")
         if not expected or x_api_key != expected:
