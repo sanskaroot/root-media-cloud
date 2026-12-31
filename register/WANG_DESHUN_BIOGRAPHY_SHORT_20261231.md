@@ -115,3 +115,12 @@ Create an original Hindi motivational biography Short based on the user-provided
 
 - **Trigger observation:** Workflow file commit `7d7f96987f5275e4f656d77e773b7408efc893e6` was accepted and workflow is active, but GitHub Actions returned zero runs for that head SHA. Before changing implementation, record a trigger-only retry: make a no-behavior-change workflow comment commit to cause a fresh push event; verify the resulting run before claiming execution.
 - **Trigger retry status:** REGISTERED; no media processing has run yet.
+
+
+## Re-voice QC repair — REGISTER FIRST — 2026-12-31
+- **Failed run:** `52929850156` (`https://github.com/sanskaroot/root-media-cloud/actions/runs/52929850156`), job `163869705854`.
+- **Verified progress:** Both exact registered inputs downloaded and SHA-256 checks passed. Maya2 MP3 fully decoded. FFmpeg rendered the complete 105.814s narration with the source audio excluded; final decode stage was reached.
+- **Root cause:** QC incorrectly hard-coded 1080x1920, but the actual registered `wang-deshun-maya2-final.mp4` is 720x1280 at 30fps. The render correctly retained 720x1280; the QC assertion was wrong and blocked Release publication.
+- **Repair:** Compare output width/height against the probed source video dimensions in `output/source-video-probe.json`; preserve source dimensions rather than assuming 1080x1920. Keep all other checks unchanged.
+- **Boundary:** No Release was published by failed run. Re-run after the registered QC repair; do not alter either source release or standalone audio release.
+- **Status:** REPAIR REGISTERED; implementation pending.
