@@ -237,3 +237,4 @@ This is the durable chronological record from the initial brief to the current s
 - **RELEASE:** `wang-deshun-preview` contains MP4 (7,053,455 bytes), QC JSON and SHA file. SHA-256 `79e1acfbabdbffac2dc5dcbff6f7ba1b0a6120415b616cf1635b33339cec8f05`.
 - **FIX REGISTERED:** Reintroduce only FFmpeg installation with quiet apt update and `--no-install-recommends`; do not install Noto system font packages. Preserve Modal Voice Clone v3 and Whisper pins. Azure runner infrastructure label is not Azure TTS.
 - **STATUS:** PARTIAL — preview successfully published; later apt-free regression diagnosed; runner correction pending.
+undefined
