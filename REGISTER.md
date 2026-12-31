@@ -1721,3 +1721,15 @@ This is the mandatory top-level control record for the Wang Deshun Short. The co
 7. **Register evidence.** Record cache location, asset count, manifest/hash verification, reuse-versus-new-generation counts, and the run/commit evidence in both the project production register and MASTER_REGISTER. Never claim durable caching until a subsequent run has actually retrieved and reused the cache successfully.
 
 **ABSOLUTE PROHIBITION:** Repeatedly paying to create the same voice/audio/visual asset is wasteful and forbidden. **GENERATE ONCE → SAVE DURABLY → VERIFY HASH → REUSE ON EVERY RETRY.** Any exception requires the user's explicit, informed approval before the generation call.
+
+
+## 20 Fruits — split voice-first production and durable Release cache — 2026-12-31
+- **USER-DIRECTED EXECUTION ORDER:** Voice generation must complete and be durably published before any video render workflow starts. Never run voice and render together.
+- **RECOVERY ATTEMPT:** Queried GitHub Actions artifacts for prior successful-voice run `52953945164` and subsequent failed run `52955769937`; both returned zero artifacts. Repository Release inventory contained no matching 20-fruit Release. The 22 segments from the earlier successful TTS step therefore could not be recovered from currently accessible GitHub storage.
+- **IMPLEMENTED:** Replaced `.github/workflows/20-fruits-world-class-v7-4.yml` with a voice-only workflow. It runs the registered Maya2 Native v4 client, checks 22 individual WAV segments + mastered narration + music + scene manifest, fully decodes all audio, writes SHA-256 evidence, and publishes the canonical cache to dedicated Release `20-fruits-world-class-voice-v1`.
+- **DURABILITY:** Release is the canonical source; workflow also uploads an independent 90-day Actions artifact. The voice workflow refuses to overwrite an existing canonical Release, preventing accidental duplicate generation.
+- **RENDER GATE:** No render workflow is started by this change. A separate render-only workflow will be committed/triggered only after the voice Release and all assets/hashes are read back and verified. Render retries must download this Release and must not call Maya2.
+- **INTEGRATED/REUSED:** Existing `build_fruits_v7_4.py`, `clone_client.py`, Maya2 Native v4 endpoint/secrets, FFmpeg and GitHub Release. No new provider, renderer, secret or billing service.
+- **TEST EVIDENCE:** Workflow file committed at `57c9fe3dfb1cb35f24646f760430d8b5722fe3b8`; blob SHA `dca4e3f4ce6490674729f3ff1f66c870d88151c3`. Commit-associated workflow run query currently returned no run; no voice call, Release or rendering is claimed yet.
+- **SECURITY & EXECUTION-BOUNDARY:** Endpoint URL/API key remain GitHub Secrets only; preflight checks shape/presence without printing values. No TTS is run by render in this phase. User explicitly authorized one regeneration only if recovery failed.
+- **STATUS:** PARTIAL — voice-only workflow implemented; waiting for actual run, 22-file generation, Release upload and readback verification. Rendering is intentionally not started.
