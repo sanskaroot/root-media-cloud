@@ -153,3 +153,10 @@ Create an original Hindi motivational biography Short based on the user-provided
 
 - **Trigger observation:** The dedicated workflow is active, but its initial file-creation push did not create a run. Register a no-behavior-change trigger retry commit; the next push to the workflow path should invoke the exact same uploader. No YouTube API call has occurred yet.
 - **Trigger retry status:** REGISTERED.
+
+
+## SYA upload workflow repair — REGISTER FIRST — 2026-12-31
+- **Failed run:** `52930940000`; exact Release MP4 download and SHA-256 verification passed.
+- **Root cause:** The dedicated one-purpose workflow did not install FFmpeg before running `ffprobe`/`ffmpeg`; the runner returned `ffprobe: command not found`. No Python uploader step ran and no YouTube API request was made.
+- **Repair:** Add the same FFmpeg installation step used by the existing SYA Lean workflow before technical QC. Do not change the title, description, tags, request ID, input Release, uploader script or private visibility.
+- **Status:** REPAIR REGISTERED; implementation pending.
