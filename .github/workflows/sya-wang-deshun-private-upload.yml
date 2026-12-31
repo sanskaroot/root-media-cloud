@@ -110,3 +110,5 @@ jobs:
           PUBLIC_CONFIRMATION: "APPROVE_PUBLIC_PUBLISH"
           DRY_RUN: "false"
         run: python tools/youtube-uploader/upload.py
+
+# Trigger retry: no upload settings or uploader behavior changed.
