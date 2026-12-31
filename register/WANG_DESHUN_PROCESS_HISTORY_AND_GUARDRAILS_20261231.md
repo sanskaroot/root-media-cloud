@@ -228,3 +228,12 @@ This is the durable chronological record from the initial brief to the current s
 - **FRESH RUN:** GitHub Actions run `52872332930` was created by the feature-branch workflow push; state `pending` because existing run `52870460251` still occupies `wang-deshun-short-preview` concurrency group. The old run is not cancelled by available GitHub actions in this connection.
 - **NEXT GATE:** Observe old run release/timeout, then prove fresh run advances through asset download, 21 cuts, Modal `suraj_v1` synthesis, Whisper timestamps, render, full decode/QC and Release read-back.
 - **STATUS:** PARTIAL — implementation/source checks verified; hosted runtime pending.
+
+
+## Runtime evidence and apt-free regression — 2026-12-31
+- **FAILURE RUN:** `52872332930` failed because FFmpeg is absent on the GitHub `ubuntu-26.04` hosted runner; the first `command -v ffmpeg` exited 1. The failure was caused by our assumption that FFmpeg was preinstalled after removing apt-get. The previous apt-enabled run proves it must be installed.
+- **SUCCESS RUN:** `52870460251` completed all steps and published the preview. Evidence: six Pexels videos retrieved; primary raw Wang footage retrieved; 21 cuts generated; Modal voice route invoked via `MODAL_VOICE_URL`/`MODAL_VOICE_API_KEY` without reading secret values; Whisper word alignment produced 92 words; build duration 23.55s / 7 scenes; bundled Noto font 641,944 bytes validated; HyperFrames lint 0 errors/0 warnings; render completed.
+- **QC:** 23.566016s, 720x1280 portrait, 30fps, H.264, yuv420p, AAC, full FFmpeg decode passed, mean frame difference 10.158, max static run 0s, all checks true.
+- **RELEASE:** `wang-deshun-preview` contains MP4 (7,053,455 bytes), QC JSON and SHA file. SHA-256 `79e1acfbabdbffac2dc5dcbff6f7ba1b0a6120415b616cf1635b33339cec8f05`.
+- **FIX REGISTERED:** Reintroduce only FFmpeg installation with quiet apt update and `--no-install-recommends`; do not install Noto system font packages. Preserve Modal Voice Clone v3 and Whisper pins. Azure runner infrastructure label is not Azure TTS.
+- **STATUS:** PARTIAL — preview successfully published; later apt-free regression diagnosed; runner correction pending.
