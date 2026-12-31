@@ -165,3 +165,13 @@ This is the durable chronological record from the initial brief to the current s
 - **IMPLEMENTED:** Set the initial scene cursor to `0.0`; scene 1 now starts at the first audible sample after the mastering chain's leading-silence removal. The 90 ms inter-scene pauses remain in the timeline. This is source-level alignment logic; exact runtime offset must still be checked against Whisper timestamps.
 - **TEST EVIDENCE:** Builder read-back blob `e1ea11d3fb7f4bc3c9a61ca7be3a091cfc3c43c5` confirms cursor 0.0, reverse end fade, per-segment atempo 1.08 and master speed 1.0. Commit `8f1ee437d74b689c8dcfed85346dae2c36290b8d`.
 - **STATUS:** PARTIAL — source correction committed/read back; audio/Whisper runtime alignment not yet proven.
+
+
+## Preview run 52868191057 — font lint failure and overlong preview — 2026-12-31
+- **RUN/JOB:** GitHub Actions run `52868191057`, job `163666657482`, branch `feat/wang-deshun-short-20261231`.
+- **PASSED STAGES:** Source Release assets retrieved; 21 raw cuts prepared; Voice Clone v3 completed; benchmark mastering produced a 33.54-second preview track; Whisper produced 43 real word timestamps.
+- **FAILURE:** HyperFrames 0.10.72 lint stopped at `index.html:5:115`: `font_family_without_font_face` for `Noto Sans Devanagari`. Cloud render cannot rely on an OS-installed font. No MP4 render, QC or preview Release upload occurred.
+- **INDEPENDENT WORKFLOW DEFECT:** `build_wang_deshun.py --preview` selected 10 scenes, and runtime log measured 33.54 seconds, while the existing QC gate requires 20–30 seconds. The workflow would fail duration QC even after lint was fixed.
+- **REGISTERED PREVENTION:** Bundle a local, valid Devanagari WOFF2 font and use an explicit project-local `@font-face`; do not use Google Fonts imports or system-font assumptions. Set preview sample to seven opening scenes, then enforce 20–30 seconds in the builder before Whisper/render. Verify actual measured duration rather than relying only on scene-count estimates.
+- **NO REGRESSION:** Keep Suraj Voice Clone Benchmark v3 + server-loaded `suraj_v1` LoRA, current asset Release/tag, source footage, exact word timestamps, motion pipeline, output profile and no-public-upload boundary unchanged.
+- **CURRENT STATUS:** PARTIAL. Root causes are runtime-verified; implementation, compile/font checks and a fresh hosted run remain pending. Old run 52868191057 is diagnostic evidence only and must not be rerun as proof.
