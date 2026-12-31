@@ -1914,3 +1914,11 @@ Keep a high-quality, regenerable master and derive delivery formats from it. Do 
 **Status at registration:** **REGISTERED / R&D NOT IMPLEMENTED / NOT INTEGRATED.** No code, workflow, media asset, dependency, release or production benchmark is changed by this registration. Runtime feasibility, quality, compatibility, compute and format choices remain pending pilot evidence.
 
 **Next step:** after this registration is committed, create the detailed R&D task register; then pause at the script-specific strategic planning gate before any render implementation.
+
+
+### v7.5 detailed R&D register created — 2026-12-31
+- Detailed task plan: register/BLENDER_MICRO_SCENE_ENGINE_V7_5_MULTI_FORMAT_RND.md
+- Detailed-register commit: bb2a9734bb4240446b08771c0949fd09bf8cea80.
+- Both master and detailed register were read back from main successfully.
+- **Current status remains PARTIAL / REGISTERED ONLY:** no code, workflow, Blender scene, media asset, dependency, Release, or production integration has been created.
+- Next gate is script-specific strategic planning: approve the target script, derive its narrative/semantic beat map and storyboard, and only then register any pilot implementation.
