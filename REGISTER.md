@@ -1605,3 +1605,14 @@ This is the mandatory top-level control record for the Wang Deshun Short. The co
 - **DISPATCH LIMITATION:** Available GitHub connection supports repository file writes and Actions reads/reruns, but does not expose workflow_dispatch. No new upload has been started from this chat. User must open the existing workflow and press Run workflow once; corrected defaults are prefilled.
 - **VERIFY AFTER RUN:** Require exact new Release + asset, FFprobe QC PASS, UPLOAD_SUCCESS with new video ID, LEDGER_RECORDED, and YouTube privacy private. Do not accept IDEMPOTENT_SKIP as a new upload.
 - **STATUS:** PARTIAL — workflow defaults corrected and committed; actual YouTube upload pending manual dispatch.
+
+
+## YouTube Master Upload Register — 2026-12-31
+- **MASTER PROCEDURE:** `register/YOUTUBE_MASTER_RELEASE_TO_SYA_UPLOAD.md` — canonical line-by-line agent instructions for GitHub Release → existing SYA uploader → YouTube, including exact asset selection, metadata, request IDs/idempotency, owner dispatch, QC, verification, security boundaries, and reporting.
+- **REGISTER-FIRST RULE:** Read the master procedure and the video's production register before every upload. Exact Release tag + exact MP4 asset filename are mandatory; never select “latest” or trust stale defaults.
+- **REUSED PATH:** `.github/workflows/sya-lean-private-upload.yml` + `tools/youtube-uploader/upload.py`; resumable upload, FFprobe QC and durable default-branch ledger are reused. No alternate uploader.
+- **VISIBILITY/SCHEDULING FACT CHECK:** Client supports private/unlisted/public; public requires exact `APPROVE_PUBLIC_PUBLISH`. It supports future timezone-aware `publish_at`, uploaded privately with YouTube `publishAt`. However, current workflow YAML hardcodes `PRIVACY_STATUS=private` and does not yet expose a visibility input. Three-mode workflow UI is explicitly pending; do not claim it is ready until existing workflow is updated and read back.
+- **KNOWN FAILURE/CORRECTION:** Run `52925685287` selected stale Release `wan22-doc-1min-voiced` and old MP4, then returned `IDEMPOTENT_SKIP` with old video ID `WxABK83a_tA`. Corrected source selection is exact Release `antigravity-maya2-revoice-final` + asset `antigravity-maya2-revoice-final.mp4` and fresh request ID `MAYA2-REVOICE-20261231-B1`; do not reuse prior request IDs or accept IDEMPOTENT_SKIP as a new upload.
+- **OWNER GATE:** Agent prepares/prefills inputs; owner presses Run workflow if agent lacks dispatch permission. Verify exact run logs, FFprobe QC, `UPLOAD_SUCCESS`, new video ID, `LEDGER_RECORDED`, and actual privacy/schedule state. A configured workflow or green run alone is not upload proof.
+- **DETAIL REGISTER COMMIT:** `1f4ff6b73548f9ae3bb9843dfa45847014f84889`.
+- **STATUS:** Master procedure registered. Existing script/workflow baseline inspected. Three-mode workflow input remains a clearly recorded enhancement; current Maya2 upload still requires owner dispatch and success-log verification.
