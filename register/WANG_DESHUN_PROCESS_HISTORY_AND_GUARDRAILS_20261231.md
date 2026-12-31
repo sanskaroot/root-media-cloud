@@ -175,3 +175,13 @@ This is the durable chronological record from the initial brief to the current s
 - **REGISTERED PREVENTION:** Bundle a local, valid Devanagari WOFF2 font and use an explicit project-local `@font-face`; do not use Google Fonts imports or system-font assumptions. Set preview sample to seven opening scenes, then enforce 20–30 seconds in the builder before Whisper/render. Verify actual measured duration rather than relying only on scene-count estimates.
 - **NO REGRESSION:** Keep Suraj Voice Clone Benchmark v3 + server-loaded `suraj_v1` LoRA, current asset Release/tag, source footage, exact word timestamps, motion pipeline, output profile and no-public-upload boundary unchanged.
 - **CURRENT STATUS:** PARTIAL. Root causes are runtime-verified; implementation, compile/font checks and a fresh hosted run remain pending. Old run 52868191057 is diagnostic evidence only and must not be rerun as proof.
+
+
+### Font + preview-duration remediation committed — 2026-12-31
+- **COMMIT:** `0e355c433db8698dc22c202349a9c8c6d5b3c8f5` on `feat/wang-deshun-short-20261231`.
+- **FONT:** Added official Google Fonts Noto Sans Devanagari variable TTF plus SIL OFL 1.1 license at `videos/wang-deshun-biography/assets/fonts/`; generated HTML uses project-local `@font-face`; workflow fails early if the file is absent.
+- **PREVIEW:** Reduced opening sample from 10 scenes to 7; builder enforces the measured mastered voice duration to be 20–30 seconds before word alignment and render.
+- **SOURCE READ-BACK:** Builder `f419c0a8f85d0ee1f5dd84ad1010b48016d02c4b`, workflow `be0f45ca301721608a10afa5c21d70c84228e07a`, font `163f04bddc5a96fc523e4080466cac5c588f6594`, OFL `cd2cc5c94b4151933eba6ee508e3975274d6fa07`; storyboard and credits also re-read successfully.
+- **PENDING:** Local/CI Python compile, font parsing/glyph verification, fresh hosted voice synthesis for 7 scenes, 20–30s measured duration, HyperFrames lint/render, strict decode/profile/motion QC and preview Release read-back.
+- **BOUNDARY:** Existing `suraj_v1` LoRA and all locked settings retained; no secrets read, paid API, new credentials, public YouTube upload, or destructive Release action. Old run `52868191057` remains diagnostic only.
+- **STATUS:** PARTIAL — source committed and read back; runtime proof pending.
