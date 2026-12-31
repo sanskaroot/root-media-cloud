@@ -1615,3 +1615,11 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 - **CORRECTIVE PLAN REGISTERED:** Restore FFmpeg installation in runner setup using `sudo apt-get update -qq` and `sudo apt-get install -y --no-install-recommends ffmpeg`; do not install system Noto fonts because project-local Noto Sans Devanagari font is bundled and validated. Keep Whisper/PyAV pins and Modal LoRA voice route unchanged. The apt-free runner check is not valid for this GitHub image.
 - **AZURE DISTINCTION:** No Azure TTS/API/SDK is required or invoked by the narration workflow. The runner log's `Cloud: Azure` identifies GitHub's underlying hosted-runner infrastructure, not an Azure speech service. Do not conflate the two.
 - **STATUS:** PARTIAL — preview already published by prior successful run; new apt-free attempt failed; corrective workflow restoration pending.
+
+
+## FFmpeg restore and new validation run — 2026-12-31
+- **IMPLEMENTED:** Restored required FFmpeg installation using quiet apt update and `--no-install-recommends`; only FFmpeg is installed. Removed system Noto font package installs; project-local licensed Noto Sans Devanagari remains in use.
+- **COMMIT:** `39d3d3ea0349c7b084da7306e621320c97c46a2b`; workflow blob `987297f2c8ddd4b507a9c9776080555537f79e43`.
+- **RUN:** `52873211966` is queued from the corrected feature-branch workflow.
+- **VOICE:** Existing Modal Voice Clone v3 / `suraj_v1` route and Whisper pins unchanged. No Azure speech service or alternative TTS provider.
+- **STATUS:** PARTIAL — awaiting hosted validation.
