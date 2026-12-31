@@ -29,11 +29,13 @@ jobs:
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "22.19.0"
-      - name: Install free system tools
+      - name: Verify runner tools and install pinned transcription dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra
-          python -m pip install --no-cache-dir "faster-whisper==1.2.1" "av==18.1.1"
+          command -v ffmpeg
+          command -v ffprobe
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
+          python -m pip install --disable-pip-version-check --no-cache-dir "faster-whisper==1.2.1" "av==18.1.1"
       - name: Reuse the six Pexels videos already uploaded in Wang sung Release
         env:
           GH_TOKEN: ${{ github.token }}
