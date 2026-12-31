@@ -1616,3 +1616,14 @@ This is the mandatory top-level control record for the Wang Deshun Short. The co
 - **OWNER GATE:** Agent prepares/prefills inputs; owner presses Run workflow if agent lacks dispatch permission. Verify exact run logs, FFprobe QC, `UPLOAD_SUCCESS`, new video ID, `LEDGER_RECORDED`, and actual privacy/schedule state. A configured workflow or green run alone is not upload proof.
 - **DETAIL REGISTER COMMIT:** `1f4ff6b73548f9ae3bb9843dfa45847014f84889`.
 - **STATUS:** Master procedure registered. Existing script/workflow baseline inspected. Three-mode workflow input remains a clearly recorded enhancement; current Maya2 upload still requires owner dispatch and success-log verification.
+
+## Maya2 Native v4.0 TTS + Antigravity re-voice — verified master procedures (2026-12-31)
+- **TTS MASTER:** register/MAYA2_NATIVE_V4_TTS_MASTER_REGISTER.md — locked Maya2 Native v4.0 / suraj_maya2 / Hindi profile, exact Modal endpoint usage, mastering at speed=1.0, WAV/MP3 validation, decode QC, SHA and Release publication procedure.
+- **TTS EVIDENCE:** run 52906412423 GREEN; 69.105s MP3, 48kHz mono, 1,660,076 bytes, decode QC PASS; SHA-256 e13a4782f27e32e08871882ee9843bc1b59ffc121659fba6863f3e0697a27ef6; Release plant-thoughts-maya2-tts.
+- **RE-VOICE REGISTER:** register/ANTIGRAVITY_VIDEO_MAYA2_REVOICE_20261231.md updated from pending to GREEN with run 52924995759 evidence.
+- **RE-VOICE EVIDENCE:** 69.105s narration preserved at speed 1.0; old source audio not mapped; visual source looped; final 69.133s H.264 1080x1920 30fps + AAC 48kHz mono; full decode PASS; output 35,816,344 bytes; Release antigravity-maya2-revoice-final.
+- **WORKFLOWS REUSED:** .github/workflows/maya2-plant-thoughts-tts.yml and .github/workflows/antigravity-maya2-revoice.yml. Client reused: explainer-engine-v6/voice-clone-modal/clone_client.py.
+- **BOUNDARIES:** Existing Modal endpoint and existing GitHub secret only; no Azure, paid API, new credentials, local render, voice retraining, source audio reuse or YouTube upload implied.
+- **KNOWN CORRECTION:** Do not use generic CLI defaults; they differ from proven production profile. Use exact suraj_maya2/Hindi parameters and speed=1.0. Do not shorten/speed narration to fit visuals; extend visuals instead.
+- **COMMITS:** TTS master register 585e9e4861416dd3d29132059398e0ba5be58da5; re-voice register 6cff65c8642ee16a39ef9be26618bfe084a8d3f8.
+- **STATUS:** Both generation and re-voice workflows independently inspected via job logs; both completed successfully. Register updates complete.
