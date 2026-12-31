@@ -6,50 +6,50 @@ on:
       release_tag:
         description: Exact GitHub Release tag containing the finished MP4
         required: true
-        default: wang-deshun-full
+        default: wan22-doc-1min-voiced
         type: string
       asset_name:
         description: Exact MP4 asset filename
         required: true
-        default: wang-deshun-full.mp4
+        default: wan22-doc-1min-voiced-1080x1920.mp4
         type: string
       request_id:
         description: Unique idempotency key (8–64 letters/digits/hyphens)
         required: true
-        default: WANG-DESHUN-20261231-A1
+        default: WAN22-NATURE-20261231-A1
         type: string
       title:
         description: YouTube title (max 100 characters)
         required: true
-        default: "85 की उम्र में बने पायलट! Wang Deshun की प्रेरणादायक कहानी 🔥"
+        default: "एक पत्ता, पानी की बूंद और जीवन का रहस्य! 🌱 | प्रकृति का अद्भुत विज्ञान #Shorts"
         type: string
       description:
         description: YouTube description
         required: false
         default: |
-          क्या सच में सपनों की कोई उम्र होती है? वांग देशुन (Wang Deshun) की कहानी इसका जवाब है।
+          क्या आपने कभी सोचा है कि एक साधारण पत्ते, पानी की एक बूंद और मिट्टी से निकलते छोटे से अंकुर के पीछे कितने अद्भुत वैज्ञानिक रहस्य छिपे हैं? 🌱
 
-          1936 में चीन के शेनयांग में जन्मे वांग देशुन ने 44 की उम्र में अंग्रेज़ी सीखना शुरू किया, 50 में फिटनेस पर काम किया, 65 में घुड़सवारी सीखी, 78 में मोटरसाइकिल चलाना सीखा और 79 की उम्र में फैशन रनवे पर दुनिया का ध्यान खींचा।
+          प्रकृति कोई जादू नहीं—यह विज्ञान की सबसे खूबसूरत प्रयोगशाला है!
 
-          लेकिन उनकी सबसे प्रेरक उपलब्धि अभी बाकी थी। 85 साल की उम्र में, 2021 में, उन्होंने पायलट लाइसेंस हासिल किया और हल्का विमान उड़ाकर अपना सपना पूरा किया।
+          इस एक मिनट की सिनेमैटिक डॉक्यूमेंट्री में देखिए:
+          🌿 पत्तों और पौधों की अद्भुत दुनिया
+          💧 पानी और जीवन का गहरा संबंध
+          🌱 बीज से जीवन बनने की प्रक्रिया
+          🔬 सूक्ष्म दुनिया और प्रकृति के वैज्ञानिक नियम
+          ☀️ ऊर्जा, प्रकाश और पर्यावरण का संतुलन
 
-          इस Hindi motivational biography में जानिए:
-          • Wang Deshun कौन हैं?
-          • 44 की उम्र में उन्होंने क्या नया शुरू किया?
-          • 79 साल की उम्र में रनवे पर कैसे पहुंचे?
-          • 85 साल की उम्र में पायलट कैसे बने?
-          • उनकी कहानी हमें उम्र और नए सपनों के बारे में क्या सिखाती है?
+          प्रकृति को समझना सिर्फ ज्ञान नहीं, बल्कि धरती को बचाने की जिम्मेदारी भी है।
 
-          सीख: जब तक आप ज़िंदा हैं, नई शुरुआत का मौका बाकी है।
+          आपको प्रकृति का कौन-सा रहस्य सबसे अद्भुत लगा? कमेंट में बताइए।
 
-          ऐसी प्रेरणादायक सच्ची कहानियों के लिए Sanskaroot को Subscribe करें। आपको किस उम्र में नई शुरुआत करनी है? Comment में बताइए।
+          ऐसी ही शानदार डॉक्यूमेंट्री और ज्ञानवर्धक कहानियों के लिए Sanskaroot को Subscribe करें।
 
-          #WangDeshun #WangDeshunBiography #Motivation #HindiMotivation #InspirationalStory #NeverTooLate #AgeIsJustANumber #SuccessStory #HindiShorts #Sanskaroot
+          #Nature #प्रकृति #Science #NatureDocumentary #HindiShorts #NatureScience #Environment #Sanskaroot
         type: string
       tags:
         description: Comma-separated YouTube tags
         required: false
-        default: "Wang Deshun, Wang Deshun biography, Wang Deshun pilot, Wang Deshun runway, Wang Deshun motivation, Chinese bodybuilder, oldest pilot, 85 year old pilot, inspirational story, motivational story Hindi, Hindi motivation, never too late, age is just a number, success story, life lessons, Hindi Shorts, Sanskaroot"
+        default: "nature, nature documentary, nature science, amazing nature facts, science facts, hindi science, प्रकृति, प्रकृति के रहस्य, प्रकृति का विज्ञान, plant science, water science, seed germination, microscopic world, environment, earth science, life on earth, educational shorts, science documentary, hindi documentary, cinematic documentary, nature facts hindi, Sanskaroot, YouTube Shorts"
         type: string
       publish_at:
         description: Optional scheduled public release time; leave blank to upload privately only
