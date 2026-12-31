@@ -2087,3 +2087,14 @@ Keep a high-quality, regenerable master and derive delivery formats from it. Do 
 - No footage Release is currently confirmed by this registration; do not claim the 22 clips have been created or uploaded.
 
 **Status:** ARCHITECTURE LOCKED / EXISTING VOICE REUSE LOCKED / 22 USER-GENERATED CLIPS PENDING / V7.4 ASSEMBLY PENDING / PAID GENERATION NOT APPROVED.
+
+
+## Howrah Bridge + Gutka — clarification: Blender remains the production renderer — 2026-12-31
+
+- **User correction:** The previously pasted 22-clip Wan 2.2 / v7.4 description was supplied as reference/context only. It is NOT an instruction to switch this production to Wan or to make the user generate 22 clips.
+- **AUTHORITATIVE EXECUTION PATH:** Blender is the actual production tool for this video. Build genuine animated 3D scenes and render the required moving visuals from Blender. Use the locked Balanced + Hybrid direction and the existing 11-scene script / voice manifest.
+- **NOT IN SCOPE:** Wan 2.2 generation, Modal H100 spend, 22 user-generated MP4 clips, or v7.4 as the primary renderer. Do not request the estimated US$0.53 spend.
+- **QUALITY RULE:** no slideshow, no photo zoom. Use animated 3D geometry, moving camera, moving environment/objects and purposeful shot animation. Use Blender for engineering/medical technical cutaways and cinematic bridge shots. Any downstream FFmpeg use is limited to assembly/encoding/sound and must not replace genuine Blender animation.
+- **VOICE:** reuse the existing mastered Maya2 suraj_maya2 voice and WAV scene segments; no TTS regeneration.
+- **PLAN CORRECTION:** detailed plan will be corrected to remove the Wan 22-clip plan as an execution path. Keep the 22-clip message only as reference material; do not implement it.
+- **STATUS:** Blender-only production path reconfirmed; preflight pending; no paid generation authorized or required.
