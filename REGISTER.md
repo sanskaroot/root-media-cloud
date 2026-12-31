@@ -1922,3 +1922,27 @@ Keep a high-quality, regenerable master and derive delivery formats from it. Do 
 - Both master and detailed register were read back from main successfully.
 - **Current status remains PARTIAL / REGISTERED ONLY:** no code, workflow, Blender scene, media asset, dependency, Release, or production integration has been created.
 - Next gate is script-specific strategic planning: approve the target script, derive its narrative/semantic beat map and storyboard, and only then register any pilot implementation.
+
+
+## Sanskaroot Thematic Footage Library — Search-Before-Generate Asset Reuse System — 2026-12-31
+
+**User decision:** Build a growing, theme-wise library of correctly named raw/master footage and searchable clips. Every future storyboard shot must search this library first; reuse a suitable, rights-cleared, QC-approved match, or create new footage only when no suitable match exists. Every newly created and accepted clip should enrich the library for later productions.
+
+**Detailed register:** `register/THEMATIC_FOOTAGE_LIBRARY_ASSET_CATALOG_AND_REUSE_SYSTEM.md`
+
+**Architecture registered:**
+- Thematic collections with a controlled vocabulary: infrastructure/engineering, science/physics, health/biology, nature/environment, technology/computing, finance/economy, history/culture, society/daily life, food/agriculture, and abstract/motion graphics.
+- Separate binary storage from a searchable catalog. Proposed initial binary store: versioned GitHub Releases; proposed catalog: repository-tracked JSON/JSONL manifest with stable asset IDs, metadata, Release location, SHA-256 and rights/provenance. GitHub Releases suitability and limits must be verified before implementation; do not store large raw videos in ordinary Git history.
+- Stable descriptive filenames plus immutable asset IDs; master/raw footage remains immutable and all crops, encodes, grades, captions and cutdowns are linked derivatives.
+- Required metadata includes theme/subtheme/tags, visual description, subjects/actions, camera/shot type, duration/resolution/fps/codec/alpha/audio, language/transcript, source/owner, licence/permission/attribution/expiry, lifecycle/QC status, Release location, checksum, preview, in/out timecodes and usage history.
+- Search combines structured filters, descriptions/tags/transcripts and optional future visual search. Search results must expose previews and exact usable time ranges.
+- Reuse gate checks semantic and factual fit, composition/camera/motion/quality, technical suitability, rights/expiry, provenance, watermark/defects and hash integrity. Unknown rights means RESTRICTED / NOT FOR REUSE.
+- New assets enter RAW/QC_PENDING, pass decode/ffprobe, media, visual, rights and SHA-256 checks, then become APPROVED_REUSABLE and are indexed.
+- Every storyboard shot follows: search → suitable reuse OR documented search miss → create new footage → QC/rights check → release/catalog/index → future reuse.
+- Track search hit/miss rate, reuse rate, avoided production effort, rights completeness, duplicates, quality acceptance and retrieval time. Library size alone is not success.
+
+**Research basis:** Professional video asset management guidance recommends centralized storage plus a catalog, consistent naming, required metadata, lifecycle status, transcript/visual tagging, version lineage, proxies, rights/expiry tracking and checksum verification. Search should operate at scene/clip/timecode level, not filenames alone. Creative Commons permissions vary by licence; for example, CC BY permits commercial adaptation subject to attribution and notice of changes, while other licence conditions require individual review. Sources: Cloudinary video asset management and library management guides; Creative Commons CC BY 4.0 deed; Georgia Tech Library video production asset guide.
+
+**Cost, rights and security boundaries:** Free-first; no paid DAM/storage/AI vision/stock subscription or new credentials without explicit approval. No unlicensed YouTube/social downloads or assumption that public availability means reuse rights. No public Release for restricted media. No destructive Release cleanup during initial inventory. Storage backend remains replaceable; no production auto-reuse until gates are implemented and tested.
+
+**Status:** REGISTERED / NOT IMPLEMENTED / NOT INTEGRATED. No footage has been ingested, downloaded, uploaded, moved or deleted; no search index or workflow has been built. The next gate is a small, user-approved theme pilot after the current script-specific planning gate and a verification of GitHub Release storage suitability.
