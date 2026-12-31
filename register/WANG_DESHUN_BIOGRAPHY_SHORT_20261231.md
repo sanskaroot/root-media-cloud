@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-31  
 **Repository:** `sanskaroot/root-media-cloud`  
-**Status:** PARTIAL — storyboard, motion engine and manual preview workflow committed; narration now wired to the existing Suraj `suraj_v1` Modal LoRA endpoint; render pending
+**Status:** PARTIAL — existing Wang Deshun visual composition retained; narration switched to Maya2 Native v4.0 `suraj_maya2`; full final render is running/pending QC
 
 ## User brief
 Create an original Hindi motivational biography Short based on the user-provided transcript about Wang Deshun. The source reference is YouTube Short `j1LEty8n1ng`. Recreate the story and emotional arc, not the source video's exact edit, footage, graphics, or narration.
@@ -355,3 +355,14 @@ Create an original Hindi motivational biography Short based on the user-provided
 - **VALIDATION CANDIDATE:** Actions run `52873211966`, currently queued.
 - **VOICE BOUNDARY:** Keep Modal Voice Clone Benchmark v3 `suraj_v1` LoRA and Whisper. GitHub runner cloud label is not an Azure voice dependency.
 - **STATUS:** PARTIAL — code correction committed; run pending.
+
+
+## Maya2 Native v4.0 voice replacement — implementation read-back — 2026-12-31
+- **IMPLEMENTED:** `videos/wang-deshun-biography/build_wang_deshun.py` now routes every scene to the dedicated Maya2 Native v4.0 endpoint and locked `suraj_maya2` voice. It reuses the existing `clone_client.py`, existing `MODAL_VOICE_API_KEY` secret and broadcast mastering helper. No legacy Chatterbox URL, `suraj_v1`, Azure, Edge TTS, new secret or retraining.
+- **IMPLEMENTED:** `film.json` now records Maya2 Native v4.0 / `suraj_maya2` as the voice identity. Existing script, scenes, footage mapping, motion design, word-level Whisper alignment and audio mix remain unchanged.
+- **IMPLEMENTED:** Added `.github/workflows/wang-deshun-maya2-final.yml` to synthesize the full script (not preview), render the existing HyperFrames composition, mux the new Maya2 track only, run decode/profile/motion QC, calculate SHA-256 and publish the MP4 + QC + SHA directly to Release `wang-deshun-maya2-final`.
+- **COMMITS:** register-first process history `ed08f4b75f52e6a0932fbd8b9d00328414ff04ac`; builder `1dc6a0e3e1f7aaefcfa6718918591aad77820f9a`; film metadata `6205099465c4d916941117e7277f21c8aecbc08f`; final workflow `83781900c593208d5bc632ce6c786f257c62b42b`.
+- **READ-BACK:** Builder blob `257792cecf14efa1cce8646ebb02bfc61cadda6c`; film metadata blob `ab9651d0678343c7f7c78719362b0790fcf43b29`; workflow blob `67eaccffc88a8f7b929c93c812e09b08cebf4d5f`. GitHub recognizes workflow ID `475274157` as active.
+- **RUNTIME:** Full render workflow run `52910602522` was created by the feature-branch push; current state at registration update: `queued`. No final MP4 or QC pass is claimed until the run completes and Release assets are read back.
+- **SECURITY & EXECUTION-BOUNDARY:** Existing API key is referenced by secret name only; no secret value read/logged. No source Release deletion, Actions artifact publication, public YouTube upload, paid API or new credential.
+- **STATUS:** PARTIAL — code and workflow committed/read-back verified; hosted full render and Release verification pending.
