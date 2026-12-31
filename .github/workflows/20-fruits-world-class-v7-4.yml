@@ -113,7 +113,7 @@ jobs:
             renders/20-fruits-motion-qc.json \
             renders/20-fruits-sha256.txt --clobber
       - name: Upload run evidence
-        uses: actions/upload-artifact@ea0c5794e9f7a1b65e8c5f7b4f4d6b9e8c0d6a5b
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: 20-fruits-world-class-v7-4-evidence
           path: |
