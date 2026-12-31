@@ -330,3 +330,11 @@ Create an original Hindi motivational biography Short based on the user-provided
 - **REGISTERED IMPLEMENTATION:** Replace apt package installation with FFmpeg/ffprobe presence checks and install only pinned Python transcription dependencies. Explicitly preserve Modal Voice Clone Benchmark v3 with `suraj_v1` LoRA as the only narration generator; Azure and alternate TTS are not used.
 - **VALIDATION:** Workflow source read-back must show no apt installation/Azure/alternate TTS references; fresh Actions run must prove all subsequent gates before preview delivery.
 - **STATUS:** PARTIAL — registered before implementation.
+
+
+## Apt-free preview runner — implementation and read-back — 2026-12-31
+- **IMPLEMENTED:** Removed apt repository update and system package installation from `.github/workflows/wang-deshun-preview.yml`. Replaced with runner preflight `command -v ffmpeg`, `command -v ffprobe`, version checks, and pinned `faster-whisper==1.2.1` + `av==18.1.1` install.
+- **VOICE BOUNDARY:** Workflow has no Azure, Azure Speech SDK, Azure credentials, Edge TTS or alternate speech-provider reference. Narration remains the existing Modal Voice Clone Benchmark v3 `suraj_v1` LoRA via `build_wang_deshun.py --preview`.
+- **READ-BACK:** Commit `7db04c24a42310edd3eea46b6bcdc06b03e328a4`; workflow blob `480a6ff1102c4da3b74391cbf8b23d5bd9a381bb`. Static checks: aptGet=false, azure=false, alternateTTS=false, modalLoRA=true, ffmpegPreflight=true, pinnedWhisper=true.
+- **RUN:** New run `52872332930` exists and is pending behind old in-progress run `52870460251`; no render or publication is claimed yet.
+- **STATUS:** PARTIAL — code correction and source read-back complete; hosted preview pending.
