@@ -132,3 +132,5 @@ jobs:
             output/wang-deshun-maya2-revoiced-qc.json \
             output/wang-deshun-maya2-revoiced.sha256 \
             --repo "${GITHUB_REPOSITORY}" --clobber
+
+# Trigger retry: keep the registered pipeline unchanged; this commit only emits a fresh push event.
