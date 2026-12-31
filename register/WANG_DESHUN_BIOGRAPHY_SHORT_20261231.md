@@ -252,3 +252,15 @@ Create an original Hindi motivational biography Short based on the user-provided
 - **GATES:** Register this correction before source edits; read back both branch-local source files; run Python compile and a local synthetic audio regression proving non-silent output, expected tempo/duration, and end-fade behavior if an execution environment is available; then dispatch a fresh preview run. Do not rerun the old failed run as proof.
 - **SAFETY:** Keep Voice Clone v3 `suraj_v1` LoRA, `voice_name=default`, Hindi settings, existing secrets by reference only, assets, and output safety boundaries unchanged. No new credentials, paid API, public upload, or Release mutation.
 - **STATUS AT REGISTRATION:** ROOT CAUSE IDENTIFIED; source implementation and runtime retest pending.
+
+
+### Wang Deshun audio fade + final-speed timing — implementation and source read-back — 2026-12-31
+- **IMPLEMENTED:** `videos/wang-deshun-biography/build_wang_deshun.py` replaces the zero-origin 18 ms fade-out with `areverse,afade=t=in:d=0.018,areverse`, preserving the intended short end fade.
+- **IMPLEMENTED:** Each segment now applies the locked `atempo=1.08` before `duration(wav)` is measured. Scene start/end/duration therefore use the same sped-up segment timeline consumed by Whisper. The complete narration then calls `master_broadcast_voice(raw, voice, speed=1.0)`, preventing a second 1.08x speed-up while retaining the existing benchmark EQ, compression and loudness mastering chain.
+- **IMPLEMENTED:** Feature-branch `explainer-engine-v6/voice-clone-modal/clone_client.py` now explicitly passes `-ar 48000` to FFmpeg for mastered output, matching the main-branch correction and the WAV sample-rate contract.
+- **REUSED:** Existing Voice Clone v3 client, server-loaded `suraj_v1` LoRA, `voice_name=default`, all locked Hindi generation settings, current asset set, Whisper model and render workflow. No fallback voice or new service.
+- **TEST EVIDENCE:** Re-fetched both feature-branch source files after writes. Builder blob SHA `652f817a6cb6168602a2500252c805fb79ba99ad` contains the reverse-fade filter, per-segment `atempo=1.08`, mastering speed `1.0`, and Whisper on the mastered `voice` file; the old `afade=t=out:d=0.018` is absent. Clone-client blob SHA `38546112e82e509dfacb6fd3eeb1c7b63f78d8dd` contains `-ar 48000`. This is source read-back only; Python compile, audio regression, hosted Modal synthesis, Whisper word alignment, render and QC have not yet run.
+- **COMMITS:** builder `c111e45ff3f914de91ace30d8a3f6076743b2e8b`; feature clone client `47a5e8de8453e673748643163ce7da37e692f4ce`.
+- **SECURITY & EXECUTION-BOUNDARY:** No secret values accessed or changed; no new credentials, paid API, Modal deployment, Release mutation/deletion or YouTube upload. No workflow dispatched.
+- **BLOCKER:** Fresh preview workflow run is still required to prove the corrected audio is non-silent, Whisper yields real word timestamps, and downstream render/QC succeeds. The connected GitHub toolset still has no workflow-dispatch action.
+- **STATUS: PARTIAL** — source fixes committed and read-back verified; runtime validation and preview remain pending.
