@@ -1698,3 +1698,12 @@ This is the mandatory top-level control record for the Wang Deshun Short. The co
 - Corrected secret expression interpolation; changed voice alias to the proven `default` used by the previous successful v7.4 production; added safe HTTPS/key preflight.
 - Fix commits: workflow expression `8070ae62e4b35789106c42494cd91e67b16557ea`; Maya2 voice profile `9b73d6a0f993ae8143a0f56ee44264cba85ee090`; preflight/retrigger `a669d10bcc85373f7a17f353be087dfa6e584474`.
 - Status PARTIAL: confirmed cause fixed and committed; corrected rerun has not yet been observed. No final MP4/QC claim.
+
+
+## HyperFrames lint root-cause repair — 2026-12-31
+- **Observed failed run:** GitHub Actions run #4, ID `52953945164`, job `render` / ID `163950821708`.
+- **Confirmed passed stages:** renderer/audio dependency installation; Maya2 endpoint preflight; all 22 Maya2 Native v4 voice segments; voice mastering; 20-fruit SVG manifest validation (156.652 seconds of measured voice duration).
+- **Exact failure:** HyperFrames lint reported `invalid_parent_traversal_in_asset_path` because the generated HTML referenced GSAP using `../../explainer-engine-v7/meta-muse-v7-4/node_modules/...`; and `font_family_without_font_face` because Noto Sans Devanagari was used without a bundled @font-face declaration.
+- **Root-cause repair committed:** builder now references project-local `assets/vendor/gsap.min.js` and declares the bundled Devanagari WOFF2 via @font-face; voice manifest identity corrected to the proven `default` alias. Workflow installs the font package and copies GSAP + font into the project assets before generation/lint.
+- **Commits:** builder `969fac6e4e668970f19cb216588df4258a9bb71b`; workflow `67add2197575e700355aacb89c4029321b8c7eb5`.
+- **Execution boundary / current status:** the available GitHub integration exposes workflow-run read and failed-job rerun, but no workflow-dispatch action. Re-running the old failed job would use the old commit and repeat the same lint failure, so it was not retried. Commit-associated workflow query returned no run yet; the new files are committed, but the repaired workflow has not been executed. **Status: PARTIAL — awaiting a run of the repaired commit.**
