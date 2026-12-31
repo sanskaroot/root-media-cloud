@@ -348,3 +348,10 @@ Create an original Hindi motivational biography Short based on the user-provided
 - **VOICE:** workflow used configured `MODAL_VOICE_URL` and `MODAL_VOICE_API_KEY` environment bindings and invoked the repository's existing `build_wang_deshun.py --preview`; do not print or inspect secret values. Preserve this existing Modal LoRA pipeline. GitHub runner cloud label Azure is infrastructure only, not Azure TTS.
 - **CORRECTIVE CHANGE REGISTERED:** Restore FFmpeg installation only (`apt-get update -qq`, `apt-get install -y --no-install-recommends ffmpeg`), remove unnecessary Noto system-font packages because local licensed font is bundled, retain pinned Whisper/PyAV. No Azure speech service or alternate TTS.
 - **STATUS:** PARTIAL — valid preview delivered in Release; apt-free follow-up failed; restore FFmpeg runner dependency before any future rerun.
+
+
+## FFmpeg-only system dependency correction — 2026-12-31
+- **CHANGE:** Commit `39d3d3ea0349c7b084da7306e621320c97c46a2b` restores apt installation for FFmpeg only (`apt-get update -qq`, `apt-get install --no-install-recommends ffmpeg`). Removes system Noto font packages; local licensed font bundle remains.
+- **VALIDATION CANDIDATE:** Actions run `52873211966`, currently queued.
+- **VOICE BOUNDARY:** Keep Modal Voice Clone Benchmark v3 `suraj_v1` LoRA and Whisper. GitHub runner cloud label is not an Azure voice dependency.
+- **STATUS:** PARTIAL — code correction committed; run pending.
