@@ -1,0 +1,89 @@
+name: Maya2 Plant Thoughts — 1 Minute Hindi TTS
+
+on:
+  push:
+    paths:
+      - ".github/workflows/maya2-plant-thoughts-tts.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: maya2-plant-thoughts-tts
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Generate full Hindi narration with locked Maya2 voice
+        env:
+          MODAL_VOICE_URL: ${{ secrets.MODAL_VOICE_URL }}
+          MODAL_VOICE_API_KEY: ${{ secrets.MODAL_VOICE_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, pathlib, subprocess
+          url = os.environ["MODAL_VOICE_URL"].strip()
+          key = os.environ["MODAL_VOICE_API_KEY"].strip()
+          if not url or not key:
+              raise SystemExit("Modal voice secrets are missing.")
+          narration = """कल्पना कीजिए... क्या आपके विचारों का असर सिर्फ इंसानों पर होता है, या प्रकृति भी उन्हें महसूस कर सकती है?
+
+          1966 में, CIA के पूर्व पूछताछ विशेषज्ञ क्लेव बैक्स्टर ने एक अनोखा प्रयोग किया।
+
+          उन्होंने एक पौधे को पॉलीग्राफ मशीन से जोड़ा। पानी देने पर मशीन की रीडिंग बदली।
+
+          लेकिन असली हैरानी तब हुई, जब उन्होंने बिना पौधे को छुए, उसे नुकसान पहुँचाने के बारे में सिर्फ सोचा।
+
+          उन्होंने दावा किया कि मशीन की रीडिंग में एक असामान्य बदलाव दिखाई दिया।
+
+          क्या पौधा सचमुच उनके विचारों को महसूस कर रहा था?
+
+          इस प्रयोग के निष्कर्ष आज भी वैज्ञानिक रूप से प्रमाणित नहीं हैं।
+
+          लेकिन एक सवाल जरूर छोड़ जाते हैं...
+
+          क्या प्रकृति को समझने के लिए हमें अपनी सोच से भी आगे जाना होगा?"""
+          payload = json.dumps({
+              "text": narration,
+              "voice_name": "suraj_maya2",
+              "language_id": "hi",
+              "normalize": True,
+              "pause_ms": 160
+          }, ensure_ascii=False).encode("utf-8")
+          req = urllib.request.Request(url, data=payload, headers={
+              "Content-Type": "application/json",
+              "X-API-Key": key
+          }, method="POST")
+          with urllib.request.urlopen(req, timeout=600) as response:
+              data = response.read()
+              if response.status != 200 or len(data) < 10000:
+                  raise SystemExit(f"Modal returned invalid audio (HTTP {response.status}, {len(data)} bytes)")
+          pathlib.Path("plant-thoughts-maya2-raw.wav").write_bytes(data)
+          PY
+
+      - name: Master and verify voice audio
+        run: |
+          mkdir -p renders
+          ffmpeg -y -i plant-thoughts-maya2-raw.wav -af "highpass=f=130,afftdn=nf=-25,agate=threshold=0.012:ratio=2:attack=10:release=180,equalizer=f=180:t=q:w=1:g=1.2,equalizer=f=3200:t=q:w=1:g=1.5,acompressor=threshold=-18dB:ratio=2.5:attack=12:release=120,loudnorm=I=-13.8:TP=-1.2:LRA=7,afade=t=out:st=55:d=1.5" -ar 48000 -ac 1 -b:a 192k renders/plant-thoughts-maya2-hindi-tts.mp3
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,sample_rate,channels -of json renders/plant-thoughts-maya2-hindi-tts.mp3 | tee renders/plant-thoughts-maya2-qc.json
+          test "$(ffprobe -v error -show_entries format=duration -of csv=p=0 renders/plant-thoughts-maya2-hindi-tts.mp3 | cut -d. -f1)" -ge 35
+
+      - name: Publish MP3 to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="plant-thoughts-maya2-tts"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "Plant Thoughts — Maya2 Hindi Voiceover" --notes "One-minute Hindi narration generated with the existing locked Maya2 Native v4.0 suraj_maya2 voice. No retraining and no Azure."
+          fi
+          gh release upload "$TAG" renders/plant-thoughts-maya2-hindi-tts.mp3 renders/plant-thoughts-maya2-qc.json --clobber
