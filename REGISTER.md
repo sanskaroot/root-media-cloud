@@ -1565,3 +1565,10 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 - Source read-back confirms builder/workflow/storyboard/credits/font/license files. Python/font runtime validation, HyperFrames lint, hosted render, strict decode, motion QC and Release publication are still pending.
 - Existing Modal Voice Clone Benchmark v3 `suraj_v1`, source Release assets, and user approval gate for full render are preserved. No paid service, new credential, secret access, public upload or destructive Release action.
 - **STATUS: PARTIAL** — implementation committed; fresh hosted preview verification pending.
+
+
+### Font validation preflight correction — REGISTER FIRST — 2026-12-31
+- **REVIEW FINDING:** A post-commit inspection of the new workflow's Python font-header assertion found the byte escape was double-escaped in YAML (`b'\\x00...'`), which would compare literal backslash characters instead of the TrueType magic bytes and falsely reject the valid font.
+- **REGISTERED FIX:** Correct the assertion source to Python's single-escaped byte literal `b'\x00\x01\x00\x00'` in both default-branch and feature-branch workflow copies. Keep the header check, minimum-size check, font source and rendering behavior unchanged.
+- **GATE:** Re-read both workflow files and verify the exact literal before relying on a new Actions run. This is a workflow-source correction; no render result is claimed.
+- **STATUS:** PARTIAL — defect found in preflight review before the new render stage; correction pending.
