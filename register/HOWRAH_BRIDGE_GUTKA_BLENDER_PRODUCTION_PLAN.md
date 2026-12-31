@@ -11,7 +11,7 @@ Canonical Release: `howrah-bridge-3d-voice-v1`. Successful voice-only workflow r
 - Maya2 Native v4.0; voice ID `suraj_maya2`; Hindi.
 - Manifest: 5,912 bytes; SHA-256 `1d0264b4bf4a608fc2113c34248a29a45a1039b381c6ddb76b88bf461399d019`.
 - Master MP3: 2,579,372 bytes; SHA-256 `be1f692e4508a3d6d30951f864368d5b72bbdbf1918f5f575be77d5dd2b3eb93`.
-- 11 segments; total duration 107.416 s; 48 kHz mono; full decode PASS.
+- 11 segments; manifest-declared total 107.416 s; individual WAV durations sum to 107.520 s; mastered MP3 ffprobe duration 107.448 s; 48 kHz mono; full decode PASS. See timing reconciliation below.
 - `voice-script.txt` Release asset: 2,935 bytes; SHA-256 `29e38a79cd639a8ef4eee8d1ee27389144e07a59f40d846f31b304066f910350`. The exact 11 narration strings are also present in the verified manifest.
 
 **Strict reuse:** use the existing mastered MP3 and scene WAVs. No new TTS, no voice regeneration, no narration remix/retiming, and no TTS call on visual render retries.
@@ -39,7 +39,7 @@ Canonical Release: `howrah-bridge-3d-voice-v1`. Successful voice-only workflow r
 
 ## 4. Exact 11-scene narration map and 29-shot plan
 
-Scene narration text and scene boundaries below are taken from the verified manifest. Scene boundary times are exact. Intra-scene cut points are proposed editorial divisions, **not word-level transcript timestamps**.
+Scene narration text and per-scene start/end values below are taken from the verified manifest. Intra-scene cut points are proposed editorial divisions, **not word-level transcript timestamps**. Timing reconciliation: the manifest declares 107.416 s overall, its cumulative scene boundaries end at 107.520 s, the 11 WAV files sum to 107.520 s, while ffprobe reports the approved mastered MP3 at 107.448 s. Use the mastered MP3 as the final audio source; trim the last visual shot to the MP3's actual 107.448 s end (72 ms earlier than the final WAV boundary). Do not regenerate or stretch the voice. Keep this discrepancy in QC.
 
 ### Scene 01 — 00:00.000–00:09.920 (9.92 s)
 Narration: “कोलकाता का हावड़ा ब्रिज 1943 से हुगली नदी के ऊपर खड़ा है, लेकिन इसे नुकसान पहुंचाने वाली एक बड़ी वजह हमारी छोटी-सी लापरवाही बनी।”
@@ -101,7 +101,7 @@ Narration: “अगर गुटखा छोड़ना कठिन लग �
 Narration: “हावड़ा ब्रिज हमारी साझा विरासत है, और हमारा शरीर भी—गुटखा छोड़िए, सार्वजनिक जगह पर मत थूकिए, और इस संदेश को आगे पहुंचाइए।”
 - **S11-A 01:38.160–01:41.400:** Hero return to Howrah Bridge in warm daylight; slow rise/pullback, shared-heritage feeling.
 - **S11-B 01:41.400–01:44.300:** Clean public-space shot with responsible disposal/cleanliness cue; no spitting.
-- **S11-C 01:44.300–01:47.520:** Final kinetic typography: “गुटखा छोड़िए • सार्वजनिक जगह पर मत थूकिए • संदेश आगे पहुंचाइए”; bridge remains subtle background anchor.
+- **S11-C 01:44.300–01:47.448:** Final kinetic typography: “गुटखा छोड़िए • सार्वजनिक जगह पर मत थूकिए • संदेश आगे पहुंचाइए”; bridge remains subtle background anchor.
 
 ## 5. Blender build / execution prep
 
@@ -112,7 +112,7 @@ Create reusable collections: `BRIDGE_ENV`, `HANGER_SYSTEM`, `PROTECTIVE_HOODS`, 
 2. Verify FFmpeg and WebP/GIF encoders; check disk space and job time budget.
 3. Fetch exact Release assets by tag and name; verify MP3 and 11 WAV SHA-256 values against manifest.
 4. Run a short low-resolution proof for one bridge shot, one engineering cutaway, one medical shot and one typography shot; decode and inspect dimensions/alpha/colour.
-5. Only after proof passes, render approved shot assets and assemble the 107.416-second MP4 using existing narration.
+5. Only after proof passes, render approved shot assets and assemble the 107.448-second MP4 using existing narration.
 6. QC: file integrity, dimensions, frame rate, WebP/GIF decode, Hindi text legibility, technical labels, 6mm/3mm labels, quitline digits, continuity, scene relevance and narration sync.
 
 **Stop conditions:** missing Blender/FFmpeg/encoder; hash mismatch; wrong voice; unsupported format; factual scene mismatch; insufficient resources. No paid fallback, new credentials, arbitrary substitute footage, TTS regeneration, source overwrite or silent downgrade.
@@ -122,9 +122,10 @@ Create reusable collections: `BRIDGE_ENV`, `HANGER_SYSTEM`, `PROTECTIVE_HOODS`, 
 - **IMPLEMENTED:** no Blender scene or media asset yet; this is the locked plan.
 - **INTEGRATED:** no workflow/pipeline change in this plan-lock step.
 - **REUSED:** existing Release and verified voice-stage artifact; exact narration and timings read from manifest.
-- **TEST EVIDENCE:** artifact ZIP downloaded and inspected; manifest has 11 segments totalling 107.416 s; voice QC full decode PASS.
+- **TEST EVIDENCE:** artifact ZIP downloaded and inspected; manifest has 11 segments; manifest declares 107.416 s; WAV sum is 107.520 s; ffprobe MP3 is 107.448 s; voice QC full decode PASS.
 - **SECURITY & EXECUTION-BOUNDARY:** no TTS call, credentials, paid service, workflow dispatch, deletion, local Blender render or media overwrite.
 - **SOURCE SHA:** manifest `1d0264b4bf4a608fc2113c34248a29a45a1039b381c6ddb76b88bf461399d019`; MP3 `be1f692e4508a3d6d30951f864368d5b72bbdbf1918f5f575be77d5dd2b3eb93`.
+- **TIMING QC NOTE:** manifest total (107.416 s), cumulative WAV segments (107.520 s) and mastered MP3 ffprobe duration (107.448 s) differ slightly. Use the mastered MP3's 107.448 s as final mux duration; trim the last visual shot by 72 ms versus the final WAV boundary; preserve the voice unchanged.
 - **BLOCKER:** Blender execution host/runner and smoke test are not yet verified. No GIF/WebP assets are claimed to exist.
 - **STATUS:** GREEN — plan locked and source verified; PARTIAL — execution preflight pending.
 
