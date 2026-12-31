@@ -1733,3 +1733,12 @@ This is the mandatory top-level control record for the Wang Deshun Short. The co
 - **TEST EVIDENCE:** Workflow file committed at `57c9fe3dfb1cb35f24646f760430d8b5722fe3b8`; blob SHA `dca4e3f4ce6490674729f3ff1f66c870d88151c3`. Commit-associated workflow run query currently returned no run; no voice call, Release or rendering is claimed yet.
 - **SECURITY & EXECUTION-BOUNDARY:** Endpoint URL/API key remain GitHub Secrets only; preflight checks shape/presence without printing values. No TTS is run by render in this phase. User explicitly authorized one regeneration only if recovery failed.
 - **STATUS:** PARTIAL — voice-only workflow implemented; waiting for actual run, 22-file generation, Release upload and readback verification. Rendering is intentionally not started.
+
+
+## 20 Fruits — verified voice cache and separate render stage — 2026-12-31
+- **VOICE STAGE GREEN:** GitHub Actions run 52957028429 completed successfully; job 163960426808 passed the 22-segment Maya2 Native v4 generation, full audio validation, SHA-256 manifest, Release publication, and independent Actions backup steps.
+- **DURABLE CACHE:** Release tag `20-fruits-world-class-voice-v1` is published with 27 assets: 22 individual WAV segments, `voice_mastered.wav`, `bgm.m4a`, `reel_data.json`, `voice_manifest.json`, and `voice-sha256.txt`. Release metadata readback confirms the 27 assets. No voice regeneration is authorized or needed for rendering.
+- **MEASURED VOICE DURATION:** 156.652 seconds (2:36.652), from the successful voice workflow log. This differs from the earlier 05:41 target; do not stretch narration or invent silent padding. Render visuals to the exact measured narration timeline and report the actual final duration.
+- **NEXT IMPLEMENTATION:** Add a render-only workflow that downloads this exact Release, reconstructs the cache paths, verifies every SHA-256 entry before use, and runs Explainer Engine v7.4 / Meta Muse + HyperFrames + GSAP with FFmpeg finishing and full-decode/motion QC. No Modal voice secrets, no TTS calls, no voice fallback.
+- **FAIL-CLOSED RULE:** If Release download, asset count, manifest, or any hash check fails, stop before rendering. Never invoke the voice builder or Maya2 during the render stage.
+- **Current status:** Voice GREEN; render implementation pending. No MP4 or final video QC is claimed yet.
