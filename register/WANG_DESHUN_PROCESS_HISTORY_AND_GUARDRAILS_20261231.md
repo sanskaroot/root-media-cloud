@@ -258,3 +258,18 @@ undefined
 **Acceptance:** GREEN only after a completed/successful Actions run, evidence that Maya2 `suraj_maya2` generated the narration, full-video QC/decode passes, and the exact final MP4 + QC + SHA assets are visible in the new Release. Otherwise report PARTIAL/BLOCKED with the exact failing stage. No success claim from source commits or a queued run alone.
 
 **Initial status:** REGISTERED — implementation and hosted final render pending.
+
+
+### Maya2 Native v4.0 full final render — runtime/QC/Release verified — 2026-12-31
+- **RUN:** GitHub Actions run `52910602522`, completed / success. Run URL: https://github.com/sanskaroot/root-media-cloud/actions/runs/52910602522
+- **VOICE:** Logs confirm the dedicated Maya2 Native v4.0 endpoint and locked `suraj_maya2` identity; all 21 narration scenes synthesized. Faster-Whisper produced **232 genuine word-level timestamps**. Final mastered narration duration: **93.36 seconds**. No legacy Chatterbox voice route was used.
+- **VISUALS:** Existing Wang Deshun HyperFrames/GSAP composition, source footage and scene design were retained. Full render (not preview) completed: **2,801 frames**, **93.36 seconds**, 720×1280 portrait, 30 fps.
+- **QC:** HyperFrames lint/render succeeded. Full FFmpeg decode passed. H.264, yuv420p and AAC checks passed. Motion mean absolute difference **10.833** (threshold ≥5); maximum static run **0 seconds** (limit 4 seconds). All QC checks true.
+- **FINAL RELEASE:** https://github.com/sanskaroot/root-media-cloud/releases/tag/wang-deshun-maya2-final
+  - `wang-deshun-maya2-final.mp4` — **26,662,770 bytes**
+  - `wang-deshun-maya2-final-qc.json` — 322 bytes
+  - `wang-deshun-maya2-final.sha256` — 102 bytes
+- **SHA-256:** `5e13b656cf2146f22c8cb9a35bcaa5a6b52be12544bdb0ccb5405f9f4e56675b` (matches GitHub Release asset digest).
+- **IMPLEMENTED / INTEGRATED:** Existing video visuals retained; old voice omitted from final mux; new Maya2 voice and original ambient bed muxed; full final MP4/QC/SHA uploaded directly to GitHub Release, not Actions artifacts.
+- **SECURITY & EXECUTION-BOUNDARY:** Existing secret name only; no secret value exposed. No new credentials, paid services, source Release deletion or YouTube upload.
+- **STATUS: GREEN** — full hosted render, audio alignment, video QC/decode and Release asset read-back all passed.
