@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wang Deshun Short builder using locked Suraj Voice Clone Benchmark v3.0."""
+"""Wang Deshun Short builder using locked Maya2 Native v4.0 voice suraj_maya2."""
 import argparse, json, math, os, re, subprocess, sys, wave, struct
 from pathlib import Path
 
@@ -22,15 +22,18 @@ def duration(path):
     ], text=True).strip())
 
 def make_tts(text):
-    """Generate with the server-loaded suraj_v1 LoRA and its registered default.wav reference sample."""
-    url = os.environ.get("MODAL_VOICE_URL", "").strip()
+    """Generate with the already-registered Maya2 Native v4.0 voice suraj_maya2."""
+    url = os.environ.get(
+        "MAYA2_VOICE_URL",
+        "https://srjsings--sanskaroot-maya2-cloner-maya2cloner-generate.us-east.modal.run",
+    ).strip()
     api_key = os.environ.get("MODAL_VOICE_API_KEY", "").strip()
-    if not url or not api_key:
-        raise RuntimeError("Voice Benchmark v3 requires MODAL_VOICE_URL and MODAL_VOICE_API_KEY; refusing fallback.")
+    if not api_key:
+        raise RuntimeError("Maya2 Native v4.0 requires MODAL_VOICE_API_KEY; refusing fallback.")
+    print("[VOICE] Maya2 Native v4.0 | voice=suraj_maya2 | language=hi")
     return call_modal_clone(
-        url=url, api_key=api_key, text=text, voice_name="default",
-        language_id="hi", exaggeration=0.45, cfg_weight=0.55,
-        temperature=0.65, seed=42,
+        url=url, api_key=api_key, text=text,
+        voice_name="suraj_maya2", language_id="hi",
     )
 
 def clean_word(s):
