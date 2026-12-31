@@ -47,7 +47,7 @@ def synthesize(preview=False):
         raw.write_bytes(make_tts(scene["text"]))
         run(["ffmpeg","-y","-v","error","-i",str(raw),"-af",
              "silenceremove=start_periods=1:start_duration=0.04:start_threshold=-46dB,"
-             "afade=t=in:d=0.012,afade=t=out:d=0.018",
+             "afade=t=in:d=0.012,areverse,afade=t=in:d=0.018,areverse,atempo=1.08",
              "-ar","24000","-ac","1","-c:a","pcm_s16le",str(wav)])
         d = duration(wav)
         timed.append({**scene,"start":round(cursor,3),"end":round(cursor+d,3),"duration":round(d,3)})
@@ -69,9 +69,10 @@ def synthesize(preview=False):
     raw=AUDIO/"voice_raw.wav"
     run(["ffmpeg","-y","-v","error","-f","concat","-safe","0","-i",str(concat),"-c","copy",str(raw)])
     voice=AUDIO/"voice_mastered.wav"
-    # Apply the exact Voice Clone Benchmark v3.0 Claude/King-matched chain to the
-    # complete stitched narration, not a different per-scene Edge TTS chain.
-    master_broadcast_voice(raw, voice, speed=1.08)
+    # Segment audio is already at the locked 1.08x playback speed before its
+    # duration is measured, so scene boundaries and Whisper use the same timeline.
+    # Apply the remaining Benchmark v3.0 broadcast chain without a second tempo shift.
+    master_broadcast_voice(raw, voice, speed=1.0)
     total=duration(voice)
     # Original, low-level ambient pad; generated locally, not a third-party music file.
     bgm=AUDIO/"original_ambient.wav"
