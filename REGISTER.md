@@ -1820,3 +1820,17 @@ This is the mandatory top-level control record for the Wang Deshun Short. The co
 4. Build/render 10-second 3D visual chunks separately from TTS; do not call the voice endpoint in render jobs.
 5. Verify scene geometry, camera motion, no static/frozen shots, no malformed Hindi text, and voice/scene alignment; run full MP4 decode and audio QC.
 6. Record workflow/run IDs, commits, Release assets, exact hashes, measured duration, QC, and any human-review caveat in both registers.
+
+
+### Howrah Bridge — Maya2 voice cache completed — 2026-12-31
+
+- **IMPLEMENTED:** original 11-scene Hindi script, scene-wise voice builder, and separate voice-only GitHub Actions workflow.
+- **Root cause of initial failures:** the workflow used the `MODAL_VOICE_URL` secret, which returned HTTP 500 even for a 128-character scene. The exact endpoint from the already-successful Maya2 Native v4 run `52906412423` was pinned instead; the existing `MODAL_VOICE_API_KEY` secret remains the only credential. No secret value was exposed.
+- **No voice was generated in the failed attempts:** runs `52967760839`, `52967780720`, and `52968074734` failed before producing any scene WAV or canonical Release. No partial audio was carried forward.
+- **GREEN voice run:** `52968232604`; job `163997534219`; all steps succeeded.
+- **Voice profile:** Maya2 Native v4.0; `suraj_maya2`; Hindi; exaggeration 0.45; cfg_weight 0.55; temperature 0.65; seed 42; existing broadcast mastering at speed 1.0.
+- **Output:** 11 scene WAVs + mastered MP3; 107.416 seconds; MP3 48 kHz mono; 2,579,372 bytes; full FFmpeg decode PASS.
+- **Mastered MP3 SHA-256:** `be1f692e4508a3d6d30951f864368d5b72bbdbf1918f5f575be77d5dd2b3eb93`.
+- **Canonical Release:** `howrah-bridge-3d-voice-v1` — https://github.com/sanskaroot/root-media-cloud/releases/tag/howrah-bridge-3d-voice-v1 ; readback confirms 15 assets (11 WAV segments, voice-script, manifest, QC, SHA-256 manifest, mastered MP3).
+- **No-waste invariant:** canonical voice cache is immutable; every render retry downloads and hash-verifies these exact assets. No video workflow may call Maya2.
+- **Current status:** SCRIPT GREEN; VOICE GREEN; VIDEO NOT STARTED. The next visual-generation stage is gated on the user's explicit approval of metered Modal H100 compute if using Wan 2.2 for photorealistic natural-motion shots. Free Blender/Three.js remains available for true 3D animation but cannot be represented as equivalent to photorealistic AI footage.
