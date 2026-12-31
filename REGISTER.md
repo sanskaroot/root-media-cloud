@@ -1691,3 +1691,10 @@ This is the mandatory top-level control record for the Wang Deshun Short. The co
 - **TEST EVIDENCE:** Workflow ID `475535654`; push run `52951477538`; render job `163941939590` observed in progress. Final MP4 and QC are not yet verified.
 - **SECURITY:** Existing repository secrets only; no secret values committed/logged; no paid visual API.
 - **Status:** PARTIAL — cloud render pending. Do not mark complete until the MP4, full-decode, codec/resolution, motion QC, Release asset and SHA-256 are verified.
+
+
+## 20 Fruits v7.4 — failure root cause and repair — 2026-12-31
+- Run `52951477538` failed at Maya2 narration segment 1. Dependency installation succeeded. The runner log proves `MODAL_VOICE_URL` had a literal backslash before `https` because the workflow YAML contained escaped GitHub expression syntax, causing Python `URLError: unknown url type: \\https`.
+- Corrected secret expression interpolation; changed voice alias to the proven `default` used by the previous successful v7.4 production; added safe HTTPS/key preflight.
+- Fix commits: workflow expression `8070ae62e4b35789106c42494cd91e67b16557ea`; Maya2 voice profile `9b73d6a0f993ae8143a0f56ee44264cba85ee090`; preflight/retrigger `a669d10bcc85373f7a17f353be087dfa6e584474`.
+- Status PARTIAL: confirmed cause fixed and committed; corrected rerun has not yet been observed. No final MP4/QC claim.
