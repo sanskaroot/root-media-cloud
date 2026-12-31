@@ -61,3 +61,14 @@ Run URL: https://github.com/sanskaroot/root-media-cloud/actions/runs/52924995759
 Implementation boundary: GitHub Actions + FFmpeg; no Azure, paid API, new secret, local rendering, or source-audio reuse.
 
 Status: GREEN — workflow success, QC PASS, Release publication verified in job logs. YouTube upload is a separate SYA uploader operation and is not implied by this video Release.
+
+
+## Final benchmark linkage and agent handoff — 2026-12-31
+- **Upstream TTS register:** `register/MAYA2_NATIVE_V4_TTS_MASTER_REGISTER.md`; read it first for the locked Maya2 Native v4.0 / `suraj_maya2` / Hindi synthesis and mastering profile.
+- **Upstream TTS run:** `52906412423`, Release `plant-thoughts-maya2-tts`, exact MP3 `plant-thoughts-maya2-hindi-tts.mp3`, 69.105s, 48 kHz mono, SHA-256 `e13a4782f27e32e08871882ee9843bc1b59ffc121659fba6863f3e0697a27ef6`.
+- **Re-voice workflow implementation:** `.github/workflows/antigravity-maya2-revoice.yml`, implementation commit `cac765865cbc7f5c4d5fba428a8b72621d814ded`, run `52924995759`.
+- **Verified final output:** Release `antigravity-maya2-revoice-final`, asset `antigravity-maya2-revoice-final.mp4`, 35,816,344 bytes, 69.133s, H.264 1080x1920 30fps + AAC 48kHz mono; full decode PASS; old source audio discarded; narration remained speed 1.0 and untrimmed.
+- **Mistake/correction:** do not assume a 30.7 MB video is automatically the intended source; confirm the production register and exact Release asset. The registered source was `wan22-doc-1min-voiced-1080x1920.mp4`. Do not map its audio. Do not force narration to fit by speeding/trimming; loop the visual stream instead.
+- **Re-voice implementation boundary:** existing GitHub Releases + GitHub Actions + FFmpeg only; no Azure, new credential, paid service, local render, retraining, or original audio reuse.
+- **Separate YouTube step:** final Release publication does not mean YouTube upload. Follow `register/YOUTUBE_MASTER_RELEASE_TO_SYA_UPLOAD.md` and verify new `UPLOAD_SUCCESS` + `LEDGER_RECORDED`; do not treat `IDEMPOTENT_SKIP` as a new upload.
+- **Status:** GREEN for TTS generation and video re-voice; YouTube upload is a separate operation and remains pending until its own evidence is verified.
