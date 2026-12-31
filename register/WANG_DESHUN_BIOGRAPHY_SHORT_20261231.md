@@ -323,3 +323,10 @@ Create an original Hindi motivational biography Short based on the user-provided
 - **RUNTIME:** Run `52870163780` failed on the obsolete tag before synthesis. Run `52870331393` was created from the prior workflow revision and is diagnostic only; a corrected fresh push run `52870460251` is queued behind the concurrency group. Do not count either earlier run as validation of the synchronized workflow.
 - **PENDING:** Corrected run must prove six asset copies/ffprobe, raw source/21 cuts, seven-scene Voice Clone v3 synthesis, 20–30s duration, Whisper alignment, font validation, HyperFrames lint/render, strict decode, motion QC and Release read-back.
 - **STATUS:** PARTIAL — workflow correction committed and source read-back verified; corrected hosted run pending.
+
+
+## Preview workflow efficiency correction — registered — 2026-12-31
+- **ISSUE:** Run `52870460251` is stalled at a combined system-tools step that performs `apt-get update` and installs system packages unnecessarily. The project-local Devanagari font is already bundled; hosted Ubuntu runner should supply FFmpeg/ffprobe.
+- **REGISTERED IMPLEMENTATION:** Replace apt package installation with FFmpeg/ffprobe presence checks and install only pinned Python transcription dependencies. Explicitly preserve Modal Voice Clone Benchmark v3 with `suraj_v1` LoRA as the only narration generator; Azure and alternate TTS are not used.
+- **VALIDATION:** Workflow source read-back must show no apt installation/Azure/alternate TTS references; fresh Actions run must prove all subsequent gates before preview delivery.
+- **STATUS:** PARTIAL — registered before implementation.
