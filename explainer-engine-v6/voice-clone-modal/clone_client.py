@@ -68,7 +68,7 @@ def master_broadcast_voice(raw_wav: Path, out_path: Path, speed: float = 1.08):
         "loudnorm=I=-14.5:LRA=4.0:TP=-2.0"
     )
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    cmd = ["ffmpeg", "-y", "-i", str(raw_wav), "-af", af]
+    cmd = ["ffmpeg", "-y", "-i", str(raw_wav), "-af", af, "-ar", "48000"]
     if out_path.suffix.lower() == ".mp3":
         cmd += ["-c:a", "libmp3lame", "-b:a", "192k"]
     cmd.append(str(out_path))
