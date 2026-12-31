@@ -1,0 +1,106 @@
+name: Howrah Bridge Gutka — Blender Environment Preflight
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: howrah-bridge-gutka-blender-preflight-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install runner utilities
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg python3
+          ffmpeg -version | head -n 1
+          python3 --version
+          df -h "$GITHUB_WORKSPACE"
+
+      - name: Download pinned Blender 5.2.5
+        shell: bash
+        run: |
+          set -euo pipefail
+          URL="https://download.blender.org/release/Blender5.2/blender-5.2.5-linux-x64.tar.xz"
+          curl --fail --location --retry 3 "$URL" -o "$RUNNER_TEMP/blender.tar.xz"
+          mkdir -p "$RUNNER_TEMP/blender"
+          tar -xf "$RUNNER_TEMP/blender.tar.xz" -C "$RUNNER_TEMP/blender" --strip-components=1
+          "$RUNNER_TEMP/blender/blender" --version | head -n 2
+
+      - name: Verify Blender background startup and output formats
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          "$RUNNER_TEMP/blender/blender" --background --factory-startup --python-expr '
+          import bpy, json, os
+          formats = sorted(item.identifier for item in bpy.types.ImageFormatSettings.bl_rna.properties["file_format"].enum_items)
+          report = {
+            "blender_version": bpy.app.version_string,
+            "background_startup": "PASS",
+            "image_formats": formats,
+            "webp_native_in_blender": "WEBP" in formats,
+            "runner": os.environ.get("RUNNER_OS", "unknown")
+          }
+          json.dump(report, open("out/blender-preflight.json", "w"), indent=2)
+          print(json.dumps(report, indent=2))
+          ' 2>&1 | tee out/blender-startup.log
+          test -s out/blender-preflight.json
+
+      - name: Verify GIF and WebP encoder/muxer capability
+        shell: bash
+        run: |
+          set -euo pipefail
+          ffmpeg -hide_banner -encoders > out/ffmpeg-encoders.txt
+          ffmpeg -hide_banner -muxers > out/ffmpeg-muxers.txt
+          python3 - <<'PY'
+          import json
+          enc = open('out/ffmpeg-encoders.txt').read()
+          mux = open('out/ffmpeg-muxers.txt').read()
+          gif_encoder = any(line.split()[-1:] == ['gif'] for line in enc.splitlines() if line.strip())
+          webp_encoder = any('libwebp' in line or line.split()[-1:] == ['webp'] for line in enc.splitlines() if line.strip())
+          webp_muxer = any(line.split()[-1:] == ['webp'] for line in mux.splitlines() if line.strip())
+          report = {
+            'gif_encoder': gif_encoder,
+            'webp_encoder': webp_encoder,
+            'webp_muxer': webp_muxer,
+            'ffmpeg_format_policy': 'GIF requires encoder; WebP requires encoder and muxer'
+          }
+          json.dump(report, open('out/ffmpeg-format-preflight.json','w'), indent=2)
+          print(json.dumps(report, indent=2))
+          assert gif_encoder, 'GIF encoder missing'
+          assert webp_encoder and webp_muxer, 'WebP encode/mux support missing'
+          PY
+
+      - name: Record environment summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## Howrah Blender preflight"
+            echo "- Runner: Ubuntu 24.04"
+            echo "- Blender: pinned 5.2.5 download"
+            echo "- FFmpeg: installed from Ubuntu packages"
+            echo "- Scope: environment checks only; no production scenes rendered"
+            echo "- Voice/TTS: untouched"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload preflight evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: howrah-bridge-gutka-blender-preflight
+          path: out/
+          if-no-files-found: warn
+          retention-days: 3
