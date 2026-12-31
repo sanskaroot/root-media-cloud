@@ -1591,3 +1591,12 @@ These rules are **mandatory** for every human and AI agent working in `sanskaroo
 - **RUNTIME:** Run `52870163780` failed on the obsolete tag before synthesis. Run `52870331393` was created from the prior workflow revision and is diagnostic only; a corrected fresh push run `52870460251` is queued behind the concurrency group. Do not count either earlier run as validation of the synchronized workflow.
 - **PENDING:** Corrected run must prove six asset copies/ffprobe, raw source/21 cuts, seven-scene Voice Clone v3 synthesis, 20–30s duration, Whisper alignment, font validation, HyperFrames lint/render, strict decode, motion QC and Release read-back.
 - **STATUS:** PARTIAL — workflow correction committed and source read-back verified; corrected hosted run pending.
+
+
+## Wang Deshun preview — remove unnecessary apt package installation — REGISTER FIRST — 2026-12-31
+- **OBSERVED:** Corrected run `52870460251` remains in `Install free system tools`; workflow source shows this step runs `sudo apt-get update` and installs FFmpeg plus system Noto fonts before installing pinned Whisper dependencies. The project already bundles and validates its own Noto Sans Devanagari font; GitHub's `ubuntu-latest` runner provides FFmpeg/ffprobe.
+- **REGISTERED CHANGE:** Remove the slow apt repository update and apt install entirely. Replace them with explicit `command -v ffmpeg` / `command -v ffprobe` preflight checks, then install only pinned Python packages `faster-whisper==1.2.1` and `av==18.1.1`. No Azure SDK, Azure endpoint, Azure credential, Azure TTS or voice fallback is part of this workflow; narration remains the existing Modal Voice Clone Benchmark v3 `suraj_v1` LoRA.
+- **RUN CONTROL:** The current run `52870460251` has no cancellation action exposed through the connected GitHub tools. The corrected push will queue behind its existing concurrency group if that run remains active; do not claim a new run started until its run ID is observed.
+- **GATES:** Read back the edited workflow; verify absence of `apt-get`, Azure references and alternate TTS providers; prove the fresh run reaches Release retrieval, 21 raw cuts, Modal LoRA narration, Whisper timestamps, render, strict decode/QC and preview Release publication.
+- **BOUNDARY:** Keep original Release assets untouched, no new credentials, no paid services, no public YouTube upload, and no full production before preview approval.
+- **STATUS:** PARTIAL — remediation registered before workflow edit; runtime verification pending.
