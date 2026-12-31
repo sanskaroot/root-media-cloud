@@ -68,9 +68,9 @@ jobs:
           import json
           enc = open('out/ffmpeg-encoders.txt').read()
           mux = open('out/ffmpeg-muxers.txt').read()
-          gif_encoder = any(line.split()[-1:] == ['gif'] for line in enc.splitlines() if line.strip())
-          webp_encoder = any('libwebp' in line or line.split()[-1:] == ['webp'] for line in enc.splitlines() if line.strip())
-          webp_muxer = any(line.split()[-1:] == ['webp'] for line in mux.splitlines() if line.strip())
+          gif_encoder = any(len(line.split()) > 1 and line.split()[1] == 'gif' for line in enc.splitlines() if line.strip())
+          webp_encoder = any(len(line.split()) > 1 and (line.split()[1] == 'libwebp' or line.split()[1] == 'webp') for line in enc.splitlines() if line.strip())
+          webp_muxer = any(len(line.split()) > 1 and line.split()[1] == 'webp' for line in mux.splitlines() if line.strip())
           report = {
             'gif_encoder': gif_encoder,
             'webp_encoder': webp_encoder,
