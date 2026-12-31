@@ -1,5 +1,11 @@
 name: Wang Deshun Biography Short — Preview
 on:
+  push:
+    branches:
+      - feat/wang-deshun-short-20261231
+    paths:
+      - 'videos/wang-deshun-biography/**'
+      - '.github/workflows/wang-deshun-preview.yml'
   workflow_dispatch:
 permissions:
   contents: write
@@ -58,7 +64,13 @@ jobs:
         run: |
           mkdir -p renders
           cd videos/wang-deshun-biography
-          test -s assets/fonts/NotoSansDevanagari.ttf
+          python - <<'PY'
+          from pathlib import Path
+          font = Path('assets/fonts/NotoSansDevanagari.ttf').read_bytes()
+          assert font[:4] == b'\\x00\\x01\\x00\\x00', 'Invalid TrueType font header'
+          assert len(font) > 500_000, f'Unexpectedly small font file: {len(font)} bytes'
+          print(f'Bundled Devanagari font validated: {len(font)} bytes')
+          PY
           npx --yes hyperframes@0.10.72 lint index.html
           npx --yes hyperframes@0.10.72 render . \
             --output ../../renders/wang-deshun-preview-silent.mp4 \
