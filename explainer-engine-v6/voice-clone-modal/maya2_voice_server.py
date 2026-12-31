@@ -147,26 +147,39 @@ class Maya2Cloner:
         sf.write(buf, full, sr, format="WAV", subtype="PCM_16")
         return buf.getvalue()
 
-    @modal.fastapi_endpoint(method="POST", docs=True)
-    async def generate(self, request: "Request"):
-        expected = os.environ.get("VOICE_CLONE_API_KEY", "")
-        x_api_key = request.headers.get("x-api-key")
-        if not expected or x_api_key != expected:
-            raise HTTPException(status_code=401, detail="Invalid or missing X-API-Key")
+    @modal.asgi_app()
+    def generate(self):
+        from fastapi import FastAPI, HTTPException, Request
+        from fastapi.responses import Response
 
-        payload = await request.json()
-        text = (payload.get("text") or "").strip()
-        if not text:
-            raise HTTPException(status_code=400, detail="'text' is required")
+        web_app = FastAPI(title="Sanskaroot Maya2 Native v4.0")
 
-        wav_bytes = self.synthesize_bytes.local(
-            text=text,
-            voice_name=payload.get("voice_name", "default"),
-            language_id=payload.get("language_id", "hi"),
-            normalize=bool(payload.get("normalize", True)),
-            pause_ms=int(payload.get("pause_ms", 120)),
-        )
-        return Response(content=wav_bytes, media_type="audio/wav")
+        @web_app.get("/health")
+        async def health():
+            return {"status": "ok", "model": "maya-research/maya2-native", "voice": "suraj_maya2"}
+
+        @web_app.post("/")
+        async def _generate(request: Request):
+            expected = os.environ.get("VOICE_CLONE_API_KEY", "")
+            x_api_key = request.headers.get("x-api-key")
+            if not expected or x_api_key != expected:
+                raise HTTPException(status_code=401, detail="Invalid or missing X-API-Key")
+
+            payload = await request.json()
+            text = (payload.get("text") or "").strip()
+            if not text:
+                raise HTTPException(status_code=400, detail="'text' is required")
+
+            wav_bytes = self.synthesize_bytes.local(
+                text=text,
+                voice_name=payload.get("voice_name", "default"),
+                language_id=payload.get("language_id", "hi"),
+                normalize=bool(payload.get("normalize", True)),
+                pause_ms=int(payload.get("pause_ms", 120)),
+            )
+            return Response(content=wav_bytes, media_type="audio/wav")
+
+        return web_app
 
 
 @app.function(volumes={VOICES_DIR: voices_vol}, scaledown_window=15)
