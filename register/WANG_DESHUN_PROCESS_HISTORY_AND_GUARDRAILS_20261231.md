@@ -238,3 +238,23 @@ This is the durable chronological record from the initial brief to the current s
 - **FIX REGISTERED:** Reintroduce only FFmpeg installation with quiet apt update and `--no-install-recommends`; do not install Noto system font packages. Preserve Modal Voice Clone v3 and Whisper pins. Azure runner infrastructure label is not Azure TTS.
 - **STATUS:** PARTIAL — preview successfully published; later apt-free regression diagnosed; runner correction pending.
 undefined
+
+## Maya2 Native v4.0 voice replacement + final render — REGISTER FIRST — 2026-12-31
+
+**User authorization:** Replace the existing Wang Deshun video narration with the newly verified Maya2 Native v4.0 voice. Keep the current video/scene composition, footage, motion graphics, captions and storyboard; do not regenerate visuals or reuse the old narration. User confirmed this is the Wang Deshun Wan 2.2 video and asked for the final MP4 to be published in a GitHub Release.
+
+**Locked voice:** `suraj_maya2`, Maya2 Native v4.0, dedicated endpoint `https://srjsings--sanskaroot-maya2-cloner-maya2cloner-generate.us-east.modal.run`, Hindi `language_id=hi`. Reuse `explainer-engine-v6/voice-clone-modal/clone_client.py`, existing `MODAL_VOICE_API_KEY` secret and `master_broadcast_voice(..., speed=1.0)`. Do not use legacy Chatterbox `MODAL_VOICE_URL`, `suraj_v1`, Azure, Edge TTS, new secrets, or retraining.
+
+**Implementation plan:**
+1. Update this project builder's TTS routing to the Maya2 endpoint and exact locked voice ID. Keep the existing scene-by-scene narration, 1.08x segment timing, 90ms inter-scene pauses, mastering, Whisper word-level alignment, HyperFrames/GSAP motion and existing source assets.
+2. Update `film.json` voice metadata to Maya2 Native v4.0 / `suraj_maya2`.
+3. Add a dedicated final-render GitHub Actions workflow on this feature branch. Reuse the verified `wang-deshun-complete-assets` Release assets, raw source cuts, local font, pinned dependencies and existing rendering path. Render the full composition, not the seven-scene preview.
+4. Mux only the newly generated Maya2 narration + existing low-level original ambient bed. The old voice track must not be included in the final mux.
+5. Require final audio/video probe, complete FFmpeg decode, 720x1280 portrait, 30fps H.264/yuv420p, AAC, duration bounds, motion cadence, word-alignment count, SHA-256 and QC JSON.
+6. Publish final MP4, QC JSON and SHA file directly to new Release tag `wang-deshun-maya2-final`; do not use Actions artifacts and do not delete or overwrite the original source/preview Release.
+
+**Execution boundary:** No public YouTube upload, no source Release deletion, no paid API, no new credentials, and no secret-value logging. Existing visual source and scene design remain unchanged. The workflow is push-triggered only by its own workflow file on the registered feature branch so the connected GitHub integration can start the run; it is not a public/channel upload.
+
+**Acceptance:** GREEN only after a completed/successful Actions run, evidence that Maya2 `suraj_maya2` generated the narration, full-video QC/decode passes, and the exact final MP4 + QC + SHA assets are visible in the new Release. Otherwise report PARTIAL/BLOCKED with the exact failing stage. No success claim from source commits or a queued run alone.
+
+**Initial status:** REGISTERED — implementation and hosted final render pending.
