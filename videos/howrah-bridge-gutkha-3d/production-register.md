@@ -95,8 +95,7 @@ Actual scene timing must be aligned to measured voice timestamps. 10 seconds is 
 - **Measured narration:** 107.416 seconds; 11 scene segments; MP3 48 kHz mono; 2,579,372 bytes; full decode PASS.
 - **MP3 SHA-256:** `be1f692e4508a3d6d30951f864368d5b72bbdbf1918f5f575be77d5dd2b3eb93`.
 - **Hash verification:** all files in canonical manifest passed SHA-256 check before Release publication.
-- **Next stage:** create a separate render-only workflow that downloads the Release, verifies every hash, and never invokes TTS. 11 visual blocks should align to the actual scene audio durations; use two Wan 2.2 5.06-second clips per ~10-second block only after the user approves estimated H100 spend. Do not silently incur paid compute. Free Blender/Three.js can produce true 3D animation but is not a substitute for photorealistic natural video.
-- **Current status:** SCRIPT GREEN; VOICE GREEN; VIDEO PENDING COST AUTHORIZATION / RENDER WORKFLOW.
+- **Next stage:** render-only Blender workflow reuses the canonical voice Release; no Maya2 calls, no Modal voice secret, no fallback. Render retries never regenerate TTS.\n- **Current status:** SCRIPT GREEN; VOICE GREEN; Blender environment preflight GREEN; actual 3D proof render PENDING.
 
 
 ## Clarification — Blender remains primary renderer (2026-12-31)
@@ -109,3 +108,14 @@ The Wan 2.2 / 22-clip / Modal / Explainer Engine v7.4 text supplied by the user 
 - Wan 2.2, Modal metered spend, 22-clip user handoff and v7.4 as primary renderer are not in scope.
 - Existing Blender preflight workflow is the next gate; after its report, make a small proof render before the 29-shot production batch.
 - Status: plan corrected and read back; actual Blender runtime preflight and render remain pending.
+
+
+## Blender environment preflight — 2027-01-01
+
+- Workflow: `.github/workflows/howrah-bridge-gutka-blender-preflight.yml`.
+- Runs #1 `52997772919` and #2 `53064635212`: both completed successfully.
+- Blender 5.2.5 background startup, native WebP, FFmpeg GIF encoder and WebP encoder/muxer: PASS.
+- Latest evidence artifact: `https://github.com/sanskaroot/root-media-cloud/actions/runs/53064635212/artifacts/18371535432`.
+- This was an environment check, not a scene render.
+- Next: four low-resolution genuine Blender 3D proof MP4s, followed by visual review and approval before the full 29-shot production.
+- Existing Maya2 voice assets remain immutable and reused; no TTS regeneration.
