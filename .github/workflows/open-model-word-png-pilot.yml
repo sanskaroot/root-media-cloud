@@ -18,6 +18,11 @@ jobs:
     steps:
       - name: Checkout canonical inventory
         uses: actions/checkout@v4
+      - name: Set Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
         with:
           fetch-depth: 0
       - name: Install CPU image runtime and fonts
