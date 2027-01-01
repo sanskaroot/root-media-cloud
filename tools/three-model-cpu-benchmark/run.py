@@ -159,7 +159,8 @@ def run(model_key: str) -> int:
     output = ROOT / model_key
     output.mkdir(parents=True, exist_ok=True)
     manifest_path = output / f"manifest-{model_key}.json"
-    prompt = PROMPTS[model_key]\n    (output / "shared-prompt.txt").write_text(prompt + "\n", encoding="utf-8")
+    prompt = PROMPTS[model_key]
+    (output / "shared-prompt.txt").write_text(prompt + "\n", encoding="utf-8")
 
     manifest = {
         "benchmark": "three-model-cpu-image-benchmark",
