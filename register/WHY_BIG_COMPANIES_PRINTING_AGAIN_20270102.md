@@ -183,3 +183,21 @@ The first 8-image batch was only a hero-frame pilot and is not accepted as full-
 5. Master Register records cold/warm evidence, timing comparison and exact cache key.
 
 **Execution boundary:** GitHub Actions cache only, free-tier budget guard, CPU-only SD Turbo + TAESD unchanged. If cache action cannot save due repository quota, workflow must still complete without cache.
+
+
+## M3C — model cache first cold-run evidence (PARTIAL; warm test deferred)
+- Workflow run: https://github.com/sanskaroot/root-media-cloud/actions/runs/53185769401 — completed successfully.
+- Exact cache key: `sd-turbo-Linux-py311-torch280-diffusers0352-sdturbo-taesd-cache-v1`.
+- Restore outcome: MISS (no cache existed at start).
+- Model cache after download: 4,932 MB; under the 8.5 GB guard.
+- Save outcome: successful; log confirms `Cache saved with key` and 3,599,509,049 bytes uploaded.
+- All 36 scene PNGs generated and Release updated successfully.
+- Warm restore and cold-vs-warm timing comparison are intentionally deferred to the next video. Do not trigger another run for this video. No speedup claim. M3C remains PARTIAL until a later warm-run proof.
+- This run does not establish that model cache was hit; only the first cold download and successful save are proven.
+
+## M4 — this video motion assembly (REGISTERED BEFORE IMPLEMENTATION)
+**Objective:** turn the 36 SD Turbo stills and locked Maya2 narration into a cinematic 16:9 explainer, not a slideshow.
+**Implementation:** create an editable 1280x720 HTML composition using HyperFrames CLI 0.10.18 + GSAP 3.14.2. Each of the 36 images is a scene/visual beat with layered image treatment, controlled camera push/pan, parallax-style depth overlays, kinetic Devanagari typography and scene transitions. Use the existing Maya2 MP3 as the sole narration track; no extra music or voiceover. Three.js may be used only if it materially contributes; do not force a 3D dependency where the available 2.5D composition is stronger.
+**Render/QC:** render silent H.264/yuv420p at 1280x720, 30 fps; mux the exact Maya2 MP3 with FFmpeg; verify duration, dimensions, frame rate, audio codec/sample rate/channels, full decode, sampled-frame motion and SHA-256. Inspect representative frames. Publish MP4 + QC + editable source to the existing production Release.
+**Execution boundary:** reuse only existing assets, existing credentials and free GitHub Actions. No Cloudflare dependency, no new secrets, no paid APIs, no Azure, no alternate image model, no extra music. Do not overwrite the source TTS release.
+**Acceptance:** 36/36 visual beats represented; voice audible and fully decoded; final output non-empty; no black gaps; correct 720p landscape profile; output hash and Release URL recorded. M4/M5 stay pending until the evidence is available.
