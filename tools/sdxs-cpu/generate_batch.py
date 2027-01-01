@@ -51,4 +51,6 @@ timing={
     "images":rows,
 }
 (OUT/"timing.json").write_text(json.dumps(timing,indent=2)+"\n")
+import hashlib
+(OUT/"sha256.txt").write_text("\\n".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}" for p in sorted(OUT.glob("*.png")))+"\\n")
 print(json.dumps(timing,indent=2))
