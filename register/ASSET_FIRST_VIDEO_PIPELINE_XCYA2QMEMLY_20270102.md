@@ -43,3 +43,48 @@ REGISTERED / PARTIAL — register-first preflight complete. Source transcript, o
 ## Final report contract
 IMPLEMENTED / INTEGRATED / REUSED / TEST EVIDENCE / SECURITY & EXECUTION-BOUNDARY / SHA / BLOCKERS.
 Status only GREEN / PARTIAL / BLOCKED with evidence.
+
+
+---
+
+## Execution update — transcript, original script, hero prompts and manual image workflow — 2027-01-02
+
+### Transcript and source metadata
+- ProClipper job `3750` completed; video record `7346`; YouTube ID `xCya2QmemlY`; Hindi; 109 seconds; title `1 लैपटॉप 20 मिनट ₹60,000 करोड़ गायब ! | #shorts #cryptonews #northkore #ankitavasthisir` (source title metadata retained from provider; display title in video listing is `1 लैपटॉप 20 मिनट ₹60,000 करोड़ गायब ! | #shorts #cryptonews #northkorea #ankitavasthisir`). Credits: 26 before, 25 after; one credit consumed.
+- Transcript was used for research/paraphrase only. No verbatim transcript was committed as narration.
+- Fact-check sources reviewed: TRM Labs (USD 6.36B / 10 blockchains / ~20 min), Chainalysis (North Korea attribution and freeze tracking), Elliptic (complex incident; laptop not necessarily sole cause), AP and Reuters (customer-loss cover/replenishment context). The transcript's unclear rupee figure and unverified 40% weapons-funding statistic were not repeated as established facts.
+
+### Production package committed
+- Folder: `videos/binance-crypto-heist-xcya2qmemly/`.
+- `source.md`: metadata, source notes, fact-check caveats and references.
+- `script.md`: original Hindi narration/adaptation; not a transcript/translation.
+- `storyboard.md`: 22 hero concepts mapped to 22 beats.
+- `design.md`, `credits.md`.
+- `assets/prompts.json`: 22 unique vertical 9:16 prompts and stable token/reuse IDs.
+
+### Central library audit
+- Current library readback: 68 records, SHA `e1acc891eda907c47e83b809bfc072b02aaa582a`.
+- 43 legacy Printing Again assets have no SHA-256 in the central library and are not eligible for verified reuse.
+- 25 AI Ki Seema images have SHA-256/release URLs, but their subjects are not semantically relevant to this crypto-heist storyboard.
+- Result: **0/22 verified topic-matching reusable images; 22/22 concepts require generation**. No new asset has been appended.
+
+### Cloudflare workflow
+- Added manual-only workflow: `.github/workflows/binance-crypto-heist-assets.yml`.
+- GitHub Actions readback confirms active workflow ID `477152349`.
+- Static checks: exactly 22 prompts / 22 unique tokens; correct source ID and prompt path; explicit yes/no manual confirmation; sequential FLUX.1 Schnell with 4 steps; local 480x854 derivatives; SHA-256 checks; no retries on failures; existing secret names only; dedicated Release tag `binance-crypto-heist-xcya2qmemly-assets-v1`; append-only central-library update.
+- Workflow has not been dispatched. No Cloudflare inference, image download, Release or new library record is claimed. User must manually run it with `confirm_generation=yes`.
+- No Cloudflare quota/Neuron meter was available in this readback. No paid upgrade, billing change or new secret.
+
+### Commit evidence
+- Register created: `27030e73a105d35524743440c4eec2154a329e18`.
+- Root register registration commit: `25002e9c8e1ebd4041bafe5637a606bc6c489334`.
+- Source: `fbecbce8ec44ef324a735071688671056dfe2e8f`.
+- Script: `d8a5d9f65e78c4b888ae9785417c419f5f294b7b`.
+- Storyboard: `0c71d7e32fd3b66bdafef5dbea2a0b7be6dd2917`.
+- Design: `c258df8de1a1bc29fcbd740c76e444e1b9eda17d`.
+- Credits: `d067cda324e218021bd716661ddfc888335b1c32`.
+- Prompts: `09802a1c99934b1b7b8faf6d0201e8622089f0dc`.
+- Workflow: `e9aa860350076fb35b9c4f1253554e9352a6bc94` (follow-up static readback confirms workflow active).
+
+### Status
+**PARTIAL** — transcript, original script, 22 hero concepts/prompts, source research and manual image workflow implemented and verified. Image generation/download, Release publication, voice and final render remain pending.
