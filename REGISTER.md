@@ -2725,3 +2725,8 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - SECURITY & EXECUTION-BOUNDARY: runner only connects to explicit --base-url (default localhost) and uses no external provider, API key, cloud GPU or GitHub secret. No model downloads, no workflow queued, no image generated in ChatGPT. API workflow JSON remains user-local and is not committed. The runner requires explicit --require-alpha or --allow-opaque; opaque pilot is not accepted as final.
 - BLOCKERS: no reachable active ComfyUI runtime endpoint or exported API workflow/model/node IDs are available in this session. Therefore no PNG has yet been generated. The next actual execution is a 3-word local pilot on the machine running the user's ComfyUI fork; review it before batch 245.
 - STATUS: PARTIAL — repository pipeline and manifest integrated; image generation blocked only by missing live runtime/workflow selection.
+
+
+- FINAL QC hardening: runner commit 2ac35fec0da0ebb1b34f225d076f6d3d546d3257 additionally rejects fully opaque alpha channels; alpha must contain actual transparent pixels.
+- Runtime check: paired Windows device DESKTOP-S7H63PU is currently OFFLINE (last seen 2026-12-30 15:53 UTC+1). No ComfyUI process/server could be checked or run. GitHub tree contains no generated files under assets/comfyui/gutkha/words/.
+- Current truth: repository-side runner and 245-entry output mapping are committed; generated PNG count remains 0. Need the user's ComfyUI machine online with the chosen model and API workflow for the three-word pilot.
