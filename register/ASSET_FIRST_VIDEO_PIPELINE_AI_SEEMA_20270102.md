@@ -127,3 +127,34 @@ Build a staged asset-first workflow:
 - This confirms GitHub recognizes the workflow definition. It does not mean the workflow has run.
 - Manual Actions URL: https://github.com/sanskaroot/root-media-cloud/actions/workflows/ai-ki-seema-cloudflare-assets.yml
 - Current asset generation run count for this workflow: zero; no Release or Cloudflare outputs exist yet.
+
+
+---
+
+## 2027-01-02 — Permanent library-first asset reuse rule + 25 Hero Visuals
+
+### User-approved scope
+- For every new video, BEFORE any image inference: read `library/library.json`, search all entries by stable token, semantic tags, subject/scene description and available release metadata; inspect candidate asset metadata/preview where available; reuse a verified matching image rather than regenerate it.
+- Generate only concepts with no suitable reusable library match. Do not treat a text prompt as an existing image asset; only an actual file/release asset with verified metadata/hash qualifies.
+- Append every newly generated/verified asset to the central library with stable token ID, source video, scene/concept, prompt, provider/model, source dimensions, derivative dimensions, SHA-256, Release URL, provenance, rights status and reuse tags.
+- This library-first gate is mandatory for every future video workflow, not only AI Ki Seema. Register each audit and generation result.
+
+### AI Ki Seema 25-concept audit
+- Video: `SgcDA9PK5UU`; source script: `videos/ai-ki-seema-sgcda9pk5uu/script.md`.
+- Requested concepts: Machine; Human; Intelligence; Understanding; AI; Human Data; Knowledge; Human Heritage; Fast Processing; Independent Intelligence; Direction; Question; Answer; Fear; Ego; Old Belief; Attachment/Delusion (Moh); Questioner; Arjuna; Krishna; Mahabharata; Dialogue; Self-reflection; Powerful Tool; Responsibility.
+- Readback of `library/library.json`: 43 registered assets, all 43 are legacy assets for Printing Again (`source_video=kn2DN16uOys`, tags/filenames for print, banking, finance, cyber risk and documents). No suitable visual match for the 25 AI Ki Seema concepts was found.
+- Existing five entries in `assets/prompts.json` are prompts only; they are NOT generated images and are NOT counted as reusable library assets.
+- Audit outcome: 0/25 reusable verified matches; 25/25 concepts require a first-time generation unless a later preflight discovers a match.
+
+### Cloudflare efficiency / image handling constraints
+- Use existing Cloudflare Workers AI FLUX.1 Schnell and existing GitHub secrets only; no new credentials or paid plan/billing change.
+- One sequential inference request per missing concept, minimum supported steps (4), concise high-information prompts, no retries on provider/auth/quota/billing errors.
+- Do not request a second image generation for 480p/720p. Preserve the provider's original response; make a single local post-inference resize/crop derivative for the target edit profile. Post-inference resizing does not reduce inference Neurons; it only avoids a second inference.
+- Do not claim a guaranteed Neuron total or free quota without provider metering. Capture usage fields when returned; stop immediately if quota/billing errors occur.
+- Release only the assets actually generated and validated; append only validated new assets to the central library. Never register prompt-only entries as images.
+
+### Status at registration
+- Register-first audit complete. No Cloudflare request has been made for these 25 concepts yet.
+- Current Cloudflare workflow is the earlier five-image version and must be upgraded to library preflight + missing-only generation before dispatch.
+- GitHub connector has no workflow-dispatch capability; after workflow update and validation, manual Actions dispatch remains required.
+- No asset Release, downloaded image bundle or final render is claimed at this point.
