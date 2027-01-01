@@ -314,3 +314,18 @@ Use them only when storyboard relevance and image QC justify it; do not force ev
 
 - Previous run #23 (53190294889) was cancelled before a job started; it is not execution evidence. The stale earlier run #16 (53188202348) has now terminated with failure, so the concurrency queue is no longer blocked.
 - Trigger a fresh full motion workflow from the current main revision to validate cold caches, HyperFrames lint/render, FFmpeg mux, strict QC, and Release publication. Do not mark GREEN until the run and release assets are verified.
+
+
+## Cloudflare Workers AI single-image test — process and metering record (2027-01-02)
+
+- Full isolated test record: [CLOUDFLARE_WORKERS_AI_SINGLE_IMAGE_TEST_20270102.md](CLOUDFLARE_WORKERS_AI_SINGLE_IMAGE_TEST_20270102.md).
+- Successfully called Cloudflare Workers AI REST API with the existing GitHub secrets `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`; no secret values exposed.
+- Model: `@cf/black-forest-labs/flux-1-schnell`; one request; 4 inference steps; prompt stored in the Cloudflare test Release.
+- Successful run: https://github.com/sanskaroot/root-media-cloud/actions/runs/53189788174
+- Published test image: https://github.com/sanskaroot/root-media-cloud/releases/download/cloudflare-single-image-test-20270102/cloudflare-flux-1-schnell-test.jpg
+- Output reported by inference job: JPEG 1024×1024; 608,662 bytes; SHA-256 `97153b3d702b44dfcd14e515b22c5fc3b694eec470ea548f63e088a94312f419`. Pillow image verification and Release upload passed.
+- Cloudflare uses Neurons (GPU-compute units), not ordinary LLM prompt tokens. Official pricing page: https://developers.cloudflare.com/workers-ai/platform/pricing/. It lists 10,000 free Neurons/day, shared across Workers AI models, resetting at 00:00 UTC; usage above this on Workers Free fails rather than silently overcharging. Paid overage is listed at $0.011/1,000 Neurons.
+- Pricing-based estimate for the 1024×1024, 4-step FLUX.1 Schnell test: 4×4.8 + 4×9.6 = **57.6 Neurons**, or **0.576%** of 10,000; theoretical ~**173 same-setting images/day** if no other Workers AI usage and no independent rate limits. Estimated equivalent price $0.0006336; within Free daily allocation the charge is $0.
+- This is an estimate, NOT an account-meter reading: the successful workflow did not persist a per-request usage field, and account dashboard usage is not available through the GitHub connector. The exact daily image count is not guaranteed.
+- Integrity discrepancy: workflow log reports generated output as 608,662 bytes and SHA above, while GitHub Release API reports 490,686 bytes and a different asset digest. Re-download and hash the Release binary before asserting byte-identical publication.
+- Cache boundary clarification: the motion pipeline caches reusable packages, the generated Maya2 narration MP3, and the 43 SD Turbo source images. FFmpeg/ffprobe are verified runner-provided tools, not duplicated into cache; remote Maya2 model inference itself cannot be cached. The Cloudflare test image is persisted in its Release, but is not yet included in the 43-image motion input cache or production storyboard. New image prompts still require new inference; caching avoids re-generating an already-created image, not the compute for a genuinely new image.
