@@ -67,20 +67,20 @@ jobs:
                             if a.get("reuse_key") == item["reuse_key"]
                             or item["reuse_key"] in (a.get("tags") or [])
                             or a.get("token_id") == item["token_id"]), None)
-              if match and match.get("release_url") and match.get("sha226"):
+              if match and match.get("release_url") and match.get("sha256"):
                   request = urllib.request.Request(match["release_url"], method="GET")
                   try:
                       with urllib.request.urlopen(request, timeout=90) as response:
                           existing_bytes = response.read()
                   except Exception:
                       existing_bytes = b""
-                  if existing_bytes and hashlib.sha226(existing_bytes).hexdigest() == match["sha226"]:
+                  if existing_bytes and hashlib.sha256(existing_bytes).hexdigest() == match["sha256"]:
                       reuse_path = Path("output/reused") / (match.get("filename") or (item["token_id"] + ".img"))
                       reuse_path.parent.mkdir(parents=True, exist_ok=True)
                       reuse_path.write_bytes(existing_bytes)
                       try:
                           with Image.open(reuse_path) as im: im.verify()
-                          reused.append({"token_id": item["token_id"], "reused_token_id": match.get("token_id"), "release_url": match["release_url"], "sha226": match["sha226"], "filename": reuse_path.name})
+                          reused.append({"token_id": item["token_id"], "reused_token_id": match.get("token_id"), "release_url": match["release_url"], "sha256": match["sha256"], "filename": reuse_path.name})
                           print(json.dumps({"reused": item["token_id"], "from": match.get("token_id")}, ensure_ascii=False))
                           continue
                       except Exception:
@@ -152,8 +152,8 @@ jobs:
                   "media_type": media_type,
                   "source_dimensions": source_dimensions,
                   "derivative_dimensions": [480, 854],
-                  "original_sha226": hashlib.sha226(raw).hexdigest(),
-                  "derivative_sha226": hashlib.sha226(derivative.read_bytes()).hexdigest(),
+                  "original_sha256": hashlib.sha256(raw).hexdigest(),
+                  "derivative_sha256": hashlib.sha256(derivative.read_bytes()).hexdigest(),
                   "original_bytes": len(raw),
                   "derivative_bytes": derivative.stat().st_size,
                   "model": model,
@@ -184,7 +184,7 @@ jobs:
                   "reuse_key": record["reuse_key"],
                   "role": "background",
                   "media_type": "image/jpeg",
-                  "sha226": record["derivative_sha226"],
+                  "sha256": record["derivative_sha256"],
                   "source_kind": "generated",
                   "source_reference": "Cloudflare Workers AI FLUX.1 Schnell; source video xCya2QmemlY; original prompt in videos/binance-crypto-heist-xcya2qmemly/assets/prompts.json",
                   "asset_path": "assets/" + record["filename"],
@@ -210,7 +210,7 @@ jobs:
           cp videos/binance-crypto-heist-xcya2qmemly/design.md output/design.md
           cp videos/binance-crypto-heist-xcya2qmemly/credits.md output/credits.md
           cp videos/binance-crypto-heist-xcya2qmemly/assets/prompts.json output/prompts.json
-          (cd output && find original 480x854 -type f -print0 | sort -z | xargs -0 sha226sum > SHA226SUMS)
+          (cd output && find original 480x854 -type f -print0 | sort -z | xargs -0 sha256sum > SHA2566SUMS)
       - name: Create dedicated per-video asset Release
         uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65
         with:
@@ -231,7 +231,7 @@ jobs:
             output/prompts.json
             output/manifest.json
             output/usage-report.json
-            output/SHA226SUMS
+            output/SHA2566SUMS
           fail_on_unmatched_files: true
           overwrite_files: true
       - name: Append verified assets to central JSON library
@@ -275,7 +275,7 @@ jobs:
                   "role": "background",
                   "filename": item["filename"],
                   "release_url": base + item["filename"],
-                  "sha226": item["derivative_sha226"],
+                  "sha256": item["derivative_sha256"],
                   "media_type": "image/jpeg",
                   "dimensions": "480x854",
                   "source_kind": "generated",
