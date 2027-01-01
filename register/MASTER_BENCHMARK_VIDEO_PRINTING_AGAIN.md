@@ -209,3 +209,12 @@ After a failure, stop and record the exact failing stage, run/job/step, error te
 - Final Release: https://github.com/sanskaroot/root-media-cloud/releases/tag/why-companies-printing-again-final
 
 **Master benchmark status:** GREEN — the recorded workflow completed successfully and the final Release plus evidence were read back. Apply this process as the default reference for future video work, while preserving the limitations and approval gates above.
+
+
+## Next benchmark creative upgrade registered — 2027-01-02
+
+- User approved the Printing Again video’s voice/text synchronization and overall typography direction, and requested specific improvements for the next benchmark: remove the recurring thin yellow bottom line; use restrained multi-colour emphasis in large headlines; slow text entrances/exits with readable holds; remove dark flashes between image changes; use varied, slower image motion; and expand into designed backgrounds, framed image windows, picture-in-picture and split-screen editorial compositions.
+- Full creative specification, timing ranges, layout grammar, transition rules, technical implementation guidance, acceptance gates and research references are registered in `register/NEXT_VIDEO_CINEMATIC_EDITING_UPGRADE_20270102.md`.
+- This defines the next benchmark as **v7.5 Cinematic Editorial Composition**, additive to v7.4 sentence-to-scene zero-repeat rules. It does not alter the existing Printing Again MP4 or Release.
+- Preserve narration/voice quality, authored timing limitations, Devanagari shaping, mobile readability, free-first tooling, HyperFrames + GSAP + Three.js, FFmpeg QC and GitHub Releases delivery.
+- **Status:** REGISTERED for the next video only. No renderer code, workflow, existing video or Release changed in this registration.
