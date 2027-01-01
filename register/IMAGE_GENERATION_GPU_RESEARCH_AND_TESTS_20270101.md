@@ -226,29 +226,15 @@ An earlier branch-side amendment proposed three different prompts. It is superse
 
 
 
-## 9.2 Separate CPU workflows and persistent model cache — 2027-01-01
+## 9.2. Duplicate independent workflows — removed (2027-01-01)
 
-- **Status:** IMPLEMENTED — workflow definitions and prompt routing committed; no workflow run has been dispatched yet.
-- **Branch:** `feat/three-model-cpu-image-benchmark-20270101`
-- **Shared generator:** `tools/three-model-cpu-benchmark/run.py`
-- **Independent manual workflows:**
-  - `.github/workflows/benchmark-sdxs-dreamshaper-cpu.yml`
-  - `.github/workflows/benchmark-sd-turbo-taesd-cpu.yml`
-  - `.github/workflows/benchmark-hyper-sd-sdxl-cpu.yml`
-- Each workflow has its own `workflow_dispatch`, CPU-only `ubuntu-24.04` runner, a five-image cap (seeds 42–46), and an artifact upload step that runs even after generation failure.
-- Each model now uses its own registered prompt; the earlier shared stepwell prompt is not used by these independent workflows:
-  - **SDXS:** A tiny red vintage delivery bicycle parked beside a cheerful yellow flower stall on a narrow Amsterdam canal street, early morning sunlight, charming European travel photography, crisp realistic details, natural colors, no people, no text, no watermark.
-  - **SD Turbo + TAESD:** A majestic snow leopard resting on a dark rocky ledge in the Himalayas, distant misty mountain ridges behind it, soft overcast daylight, wildlife documentary photography, realistic fur texture, natural composition, no text, no watermark.
-  - **Hyper-SD SDXL:** An elegant futuristic glass greenhouse in the middle of a lush tropical garden after rain, warm interior lights glowing through the glass, reflective stone pathway, cinematic architectural photography, intricate botanical detail, no people, no text, no watermark.
-- **Persistent cache:** each workflow uses `actions/cache@v4` for `~/.cache/huggingface/hub`, with a model-specific cache key. The first successful cache save downloads the weights; later runs restore the cache and avoid re-downloading cached model files. Cache eviction, key changes, or a cache miss can still require a download. The cache does not preserve the loaded in-memory pipeline; each runner still loads model weights into RAM and performs inference.
-- Python dependencies use the setup-python pip cache separately.
-- **Cost/security boundary:** standard GitHub-hosted CPU runner only; no GPU, Modal, provider API, API key, or new secret. Model downloads are public Hugging Face downloads.
-- **Evidence boundary:** workflow YAML and script edits are committed and read back. No PNGs, timing results, cache-hit result, or successful model execution are claimed until the user starts the workflows and run logs/artifacts are verified.
+A concurrent branch-side change briefly added three separate manual workflows with three different prompts. This conflicted with the user's explicit instruction for **one identical prompt across all three models**. The three workflows were therefore removed from this feature branch, and the shared-prompt generator was restored.
 
+Their failed diagnostic runs are recorded for transparency:
+- SDXS separate workflow: run [53177927742](https://github.com/sanskaroot/root-media-cloud/actions/runs/53177927742) — Python syntax error at line 162 caused by a literal escaped newline inserted into the prompt assignment; no artifact or images.
+- SD Turbo separate workflow: run [53177933362](https://github.com/sanskaroot/root-media-cloud/actions/runs/53177933362) — same syntax error; no artifact or images.
+- Hyper-SD SDXL separate workflow: run [53177938364](https://github.com/sanskaroot/root-media-cloud/actions/runs/53177938364) — same syntax error; no artifact or images.
 
-### 9.2.1 First independent run dispatch evidence
+These three failures are **not** part of the valid unified benchmark results and must not be counted as model failures. The unified workflow run [53177475468](https://github.com/sanskaroot/root-media-cloud/actions/runs/53177475468) uses the restored single-prompt generator from commit `9bba9a3d103ed8c83d40c807d78855928c6c14c3`; its SDXS and SD Turbo jobs completed successfully, while Hyper-SD SDXL was still running at the last readback.
 
-- SDXS DreamShaper run: [53177927742](https://github.com/sanskaroot/root-media-cloud/actions/runs/53177927742) — observed `in_progress`; setup, checkout, Python setup, and Hugging Face cache restore/report steps completed; dependency installation was in progress at last readback.
-- SD Turbo + TAESD run: [53177933362](https://github.com/sanskaroot/root-media-cloud/actions/runs/53177933362) — observed `in_progress`; Python setup was in progress at last readback.
-- Hyper-SD SDXL run: [53177938364](https://github.com/sanskaroot/root-media-cloud/actions/runs/53177938364) — observed `in_progress`; Python setup was in progress at last readback.
-- Cache-hit/miss values, generated PNGs, and final conclusions have not yet been verified. Do not infer a cache hit merely because the restore step completed.
+**Current workflow policy:** one unified workflow only; manual `workflow_dispatch` after the authorized run; one shared prompt; seeds 42–46; five images per model; no duplicate independent model workflows.
