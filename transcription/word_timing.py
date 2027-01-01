@@ -31,10 +31,15 @@ def normalize_tokens(payload):
             if not raw.strip() or raw.strip() == "[BLANK_AUDIO]": continue
             ts=token.get("timestamps", {})
             offsets=token.get("offsets", {})
-            start=token.get("start", ts.get("from", offsets.get("from")))
-            end=token.get("end", ts.get("to", offsets.get("to")))
-            if start is None or end is None: continue
-            a,b=_seconds(start),_seconds(end)
+            if ts.get("from") is not None and ts.get("to") is not None:
+                a,b=_seconds(ts["from"]),_seconds(ts["to"])
+            elif token.get("start") is not None and token.get("end") is not None:
+                a,b=_seconds(token["start"]),_seconds(token["end"])
+            elif offsets.get("from") is not None and offsets.get("to") is not None:
+                # whisper.cpp offsets are always integer milliseconds, even below 1000.
+                a,b=float(offsets["from"])/1000.0,float(offsets["to"])/1000.0
+            else:
+                continue
             if a < 0 or b <= a: raise ValueError(f"invalid token interval: {a}, {b}")
             boundary=raw[0].isspace()
             piece=raw.strip()
