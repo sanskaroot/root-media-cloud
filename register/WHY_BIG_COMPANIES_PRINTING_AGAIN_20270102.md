@@ -447,3 +447,11 @@ Use them only when storyboard relevance and image QC justify it; do not force ev
 - Existing assets remain locked for reuse; no TTS, image generation, ASR, paid provider or destructive cleanup performed.
 - Next: establish PR merge/check requirements, merge only after required gates are satisfied, then execute the corrected workflow and verify all stage checkpoints, final MP4 decode/QC and Release readback.
 - Status: REGISTER UPDATED; corrected runtime render and Release remain NOT VERIFIED.
+
+
+### Manual workflow handoff — 2027-01-02
+- User requested the workflow be made available so they can press Run workflow themselves; no workflow dispatch was triggered by the assistant.
+- Ready branch: `fix/printing-again-merge-ready-20270102`; workflow: `.github/workflows/why-companies-printing-again-motion.yml`; `workflow_dispatch` is present.
+- Regression test `tests/test_printing_again_scene_schedule.py` is present on this branch and should run before asset preparation/render.
+- User action: Actions → Printing Again — Voice-Synced 3D Motion → Run workflow → select `fix/printing-again-merge-ready-20270102` → Run workflow.
+- Reuse the existing Maya2 narration and 43 SD Turbo PNGs. No paid generation or TTS regeneration. Await run logs, final MP4 QC and Release readback before GREEN.
