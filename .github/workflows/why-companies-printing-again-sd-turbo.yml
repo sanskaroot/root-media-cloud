@@ -17,8 +17,8 @@ env:
   MKL_NUM_THREADS: "2"
   TORCH_NUM_THREADS: "2"
   TOKENIZERS_PARALLELISM: "false"
-  HF_HOME: ${{ runner.temp }}/hf-home
-  HF_HUB_CACHE: ${{ runner.temp }}/hf-home/hub
+  HF_HOME: ${{ github.workspace }}/.hf-home
+  HF_HUB_CACHE: ${{ github.workspace }}/.hf-home/hub
 jobs:
   generate:
     runs-on: ubuntu-24.04
@@ -39,7 +39,7 @@ jobs:
         id: hf-cache
         uses: actions/cache/restore@v4
         with:
-          path: ${{ runner.temp }}/hf-home/hub
+          path: ${{ github.workspace }}/.hf-home/hub
           key: sd-turbo-${{ runner.os }}-py311-torch280-diffusers0352-sdturbo-taesd-cache-v1
           restore-keys: |
             sd-turbo-${{ runner.os }}-py311-torch280-diffusers0352-sdturbo-taesd-
@@ -78,7 +78,7 @@ jobs:
         if: always() && steps.hf-cache-save.outputs.cache_ok == 'true'
         uses: actions/cache/save@v4
         with:
-          path: ${{ runner.temp }}/hf-home/hub
+          path: ${{ github.workspace }}/.hf-home/hub
           key: sd-turbo-${{ runner.os }}-py311-torch280-diffusers0352-sdturbo-taesd-cache-v1
       - name: Publish PNGs and manifest to GitHub Release
         if: always()
