@@ -321,3 +321,5 @@ Run #14 (`53145059233`) successfully generated PNG (295,998 bytes; SHA-256 `f838
 - CPU-only source build, selected Q4 model components, one 512x512 image; artifact is uploaded immediately after generation before PNG QC; PNG preview Release is published before QC.
 - Dedicated trigger marker will be added only after both registers are read back. Existing FastSD and SDXL Turbo workflows remain untouched.
 - Status: IMPLEMENTED / NOT YET DISPATCHED.
+
+- Workflow follow-up fix: 709ebb53f0b703b6f724b5da2880eef15c61067d; replaced a potentially SIGPIPE-prone `head` pipeline when printing CLI help. Final workflow read-back verified before dispatch.
