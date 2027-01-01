@@ -253,3 +253,10 @@ Preserve this chronology. These were real failures; do not hide them, merge unre
 - Workflow fix commit: 3768e11f6dfc939847da5093184baa632107e915.
 - Next: re-trigger the isolated pilot using the marker file; verify artifact listing and provide the actual artifact download link. Continue Release publication/QC where possible. Do not claim GREEN until checks pass.
 - Status: PARTIAL — media generation proven; Release API failure; artifact fallback implemented, rerun pending.
+
+
+## SDXL Turbo pilot rerun #2 — artifact fallback active — 2027-01-01
+- Run #2: 53162433866 — https://github.com/sanskaroot/root-media-cloud/actions/runs/53162433866; job: 164625845580.
+- This run uses workflow commit `3768e11f6dfc939847da5093184baa632107e915`, which uploads PNG/WebP/QC JSON as a 14-day Actions artifact immediately after generation and before Release publication.
+- Verified current steps: checkout, runner disk guard, Python setup and HF cache passed; FFmpeg installation in progress at last check. Generation and artifact upload pending.
+- Status: PARTIAL / RUNNING. Do not cancel. Confirm artifact existence and exact download reference before delivery.
