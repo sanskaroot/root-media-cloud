@@ -2752,3 +2752,13 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - **BLOCKERS:** no live ComfyUI API runtime, checkpoint weights, or API workflow JSON available; GitHub connector has no Actions workflow-dispatch operation. No actual generation has run.
 - **OUTPUT TRUTH:** 0/245 PNGs generated. A three-word CPU pilot is still pending; do not mark GREEN until files exist and pass PNG/dimension/alpha/visual QC.
 - **STATUS:** PARTIAL.
+
+
+## GitHub-hosted ComfyUI execution gate — 2027-01-01
+
+- User directed immediate GitHub-side execution; no laptop/remote device and no ChatGPT image generation.
+- Register-first scope: build a manual-only CPU feasibility workflow for ComfyUI, first 3 word occurrences; verify a real public model, licence/access, API workflow and true-alpha path before inference. Do not start the 245 batch until pilot visual QC passes.
+- Acceptance: 3 real 720×1280 PNGs, valid decode, non-opaque alpha, correct inventory IDs, scene relevance and premium visual QC. No placeholders or false GREEN.
+- No paid service, GPU rental, new credentials, secrets, automatic batch, or release publication before QC.
+- Current actual output remains 0/245; workflow implementation and run evidence pending.
+- **STATUS:** REGISTERED.
