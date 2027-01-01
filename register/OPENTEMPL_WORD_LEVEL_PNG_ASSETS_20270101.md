@@ -45,5 +45,5 @@
 - **REUSED:** canonical 11-scene script/storyboard; no TTS or music regenerated.
 - **TEST EVIDENCE:** script readback; inventory count 245 / 11 scene lines; inventory commit SHA above. OpenTempl README readback only; no editor/export test.
 - **SECURITY & EXECUTION-BOUNDARY:** no API key, paid service, cloud generation, install, deployment or external publishing.
-- **BLOCKERS:** connect/run the user's `sanskaroot/opentempl` fork (or provide its reachable editor/MCP endpoint); obtain word timestamps for precise sync; then render and QC all 245 PNGs.
+- **BLOCKERS:** connect/run the user's `sanskaroot/opentempl` fork (or provide its reachable editor/MCP endpoint); render and QC all 245 PNGs; obtain word timestamps separately for precise Blender sync. Word timestamps are required for precise Blender sync, but not for PNG export.
 - **STATUS:** PARTIAL — register and inventory GREEN; PNG generation BLOCKED pending OpenTempl runtime connection.
