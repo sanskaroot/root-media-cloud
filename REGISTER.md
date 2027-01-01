@@ -3182,3 +3182,7 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - Workflow fix commit: `2e04016888872af175f632240e8b17e92de14154`; workflow blob SHA: `2cc177ec0340f848d6cd8c8854689e44c4333ed9`.
 - Manual rerun still required to register assets; library-first reuse should prevent repeat inference for assets already present in the central catalogue. No new credentials/billing changes.
 - **Status: PARTIAL** — Release assets GREEN; central library registration awaiting rerun verification.
+### Binance no-inference library registration recovery
+- Added `.github/workflows/binance-crypto-heist-register-assets.yml` (commit `13dfd3691c28fe174810ccef3bfb16836a7456f6`). It registers the 22 already-generated assets from the existing Release usage report, validates source and count, preserves matching token/SHA records, rejects conflicts, and retries concurrent main updates. No Cloudflare inference or image regeneration.
+- Dispatch only this registration workflow with `confirm_registration=yes`: https://github.com/sanskaroot/root-media-cloud/actions/workflows/binance-crypto-heist-register-assets.yml. Do not rerun the original generation workflow for recovery.
+- Status remains PARTIAL until Actions success and central-library readback prove all 22 records.
