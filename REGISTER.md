@@ -2284,3 +2284,75 @@ This entry follows the corrective audit registered immediately above. It records
 - **No runtime claim:** the corrected workflow has not yet been dispatched. Source readback is complete; shell/YAML validation and a clean Actions run remain outstanding.
 
 **LATEST STATUS:** documentation/source corrections committed and read back. Runtime remains PARTIAL pending a new proof run using the corrected summary step.
+
+
+## Visual Asset Engine — Open-source design/PNG toolchain proposal — 2027-01-01
+
+**REGISTER FIRST — no fork, vendor import, deployment, code integration, credential setup, or production change is authorized by this registration.** The user wants all visual/PNG creation options discussed in this conversation recorded before any implementation, and intends to fork selected repositories into their own GitHub account.
+
+### 1. Objective
+Build a free-first, reusable Visual Asset Engine for Root Media Cloud / Sanskaroot. Generate high-quality transparent PNG, SVG and other visual assets with the lightest suitable tool. Blender is reserved for genuine 3D geometry, camera/object/environment animation and 3D renders; it must not be the default tool for simple titles, icons, charts, labels, maps or flat infographics.
+
+### 2. Candidate repositories and canonical source links
+
+| Project | Canonical source / repository | Primary use in our pipeline | License / source caveat |
+|---|---|---|---|
+| OpenTempl | https://github.com/noah-thing/opentempl | Template-driven posters, social graphics, title cards, charts/tables, transparent PNG, SVG and reusable design templates; investigate its MCP workflow. | MIT. Verify third-party fonts, Iconify icons and Unsplash assets separately. |
+| Graphite | https://github.com/GraphiteEditor/Graphite | Node-based procedural vector/raster artwork, repeatable graphics and motion-design experiments. | Repository reports Apache-2.0 and MIT license files; audit per component/dependency before redistribution. |
+| HyCanvas | https://github.com/hyscaler/HyCanvas | Self-hosted team design studio: posters, slides, video, whiteboards, docs; PNG/SVG/GIF/MP4 export and MCP/API workflows. | AGPL-3.0-only from v0.3.17; releases through v0.3.16 were Elastic License 2.0. Network-modified deployments have source-offer obligations. Evaluate before forking/customizing. |
+| Krita | https://invent.kde.org/graphics/krita.git (canonical); https://github.com/KDE/krita (read-only mirror) | Digital painting, hand-drawn illustrations, textures, character art and matte-painting assets. | GPL-3.0. GitHub is an official read-only mirror; do not treat it as the canonical upstream for contribution/fork maintenance. |
+| Inkscape | https://gitlab.com/inkscape/inkscape | SVG-first vector illustrations, logos, icons, maps, diagrams and precise transparent PNG export. | GPL family; confirm exact version/file notices and extensions before redistribution. Canonical source is GitLab, not the old GitHub organization mirror. |
+| Blender | https://projects.blender.org/blender/blender (canonical); https://github.com/blender/blender (official read-only mirror) | Genuine 3D modelling, geometry, materials, lighting, camera animation, simulations and rendered PNG/EXR sequences. | GPL-3.0-or-later for Blender as a whole, with file-level exceptions/notices. GitHub is a read-only mirror. Keep the current Blender 5.2.5 Cycles CPU runner baseline unless a separately tested upgrade is approved. |
+
+### 3. Work allocation / selection rules
+- OpenTempl: first candidate for fast template-based PNG/title-card/infographic production and AI-assisted editable design.
+- Inkscape: preferred for clean SVG-native vector assets and deterministic batch SVG-to-PNG export.
+- Graphite: evaluate for procedural/node-based artwork and future motion graphics; not a mandatory dependency.
+- Krita: optional manual illustration/painting workstation; use only when painterly artwork is needed.
+- HyCanvas: optional larger self-hosted studio; do not select by default until AGPL obligations, Postgres/Docker footprint, authentication, storage and server costs are understood.
+- Blender: only for visual elements where 3D materially adds value. Do not render flat PNGs in Blender merely because it is already in the pipeline.
+- Lightweight SVG/Python/FFmpeg asset generation may be used for simple deterministic charts, labels, maps and compositing where it is more efficient; this does not require importing another full editor.
+
+### 4. Asset reuse and quality requirements
+- Create a versioned asset library with source project, editable master (where available), exported PNG/SVG, dimensions, alpha/transparency status, font list, license/provenance, SHA256 and intended reuse tags.
+- Render/export once; reuse the verified asset instead of regenerating it. Never repeat paid generation or expensive rendering when an approved asset already exists.
+- Validate PNG dimensions, alpha channel, color profile, font fallback, Hindi/Devanagari shaping, visual clipping and file checksum before marking an asset reusable.
+- Prefer SVG or editable source as the master; PNG is a delivery/export format, not the only retained source.
+- Maintain separate 16:9, 9:16 and 1:1 templates where needed; do not upscale low-resolution exports as a substitute for correct-size rendering.
+- Keep video narration, TTS, music, Blender render and YouTube publishing workflows untouched by this proposal.
+
+### 5. Fork/import plan — user-owned forks only
+- The user may fork GitHub-hosted OpenTempl, Graphite and HyCanvas after reviewing their repository notices and current licenses.
+- Krita and Blender GitHub URLs are read-only mirrors; their canonical upstreams are KDE Invent and projects.blender.org. Inkscape's canonical upstream is GitLab. A GitHub mirror fork may be useful for experimentation but is not the authoritative upstream contribution path.
+- Do not automatically fork, clone into Root Media Cloud, vendor source, copy bundled stock assets, or create submodules until the user supplies/identifies the fork URLs and confirms the chosen integration route.
+- Preserve upstream attribution, LICENSE/NOTICE files, third-party asset/font notices and trademark restrictions. A fork is not permission to rebrand upstream marks as Sanskaroot.
+- HyCanvas AGPL review is a mandatory gate before embedding, modifying and exposing it over a network. Keep it a standalone service unless a later legal/architecture review approves another route.
+
+### 6. Register-first implementation sequence
+1. User forks or confirms which repositories they want to own; record exact fork URLs and default branches.
+2. Audit each selected repository: license/version, active maintenance, build prerequisites, dependencies, security advisories, export fidelity, offline behavior, API/MCP capabilities, resource footprint and Windows/Linux compatibility.
+3. Select one primary template editor (OpenTempl is the initial candidate), one SVG tool (Inkscape), and optional specialist tools only when justified.
+4. Design a separate `VISUAL_ASSET_ENGINE` module boundary; do not couple the editor source into the Blender renderer.
+5. Implement a small, non-destructive proof: create one Hindi title PNG, one transparent icon/illustration, one infographic/chart and one SVG master; verify each export and reuse path.
+6. Register exact source commits, licenses, test evidence, artifact hashes, performance, blockers and rollback plan before expanding.
+7. Only after proof acceptance, integrate asset manifests/library and optional MCP/editor automation with Root Media Cloud.
+
+### 7. Security, cost and execution boundaries
+- Free-first; no new paid API, image-generation credit, cloud server, domain, subscription, or unexpected billing.
+- No API keys or credentials required for basic local PNG/SVG exports. If any optional AI provider key is proposed, request explicit approval and keep it outside Git.
+- Do not run install scripts blindly; inspect scripts, dependency lockfiles, postinstall hooks, build steps and network calls first.
+- No production deployment, public endpoint, user account/workspace migration, or external asset upload without explicit approval.
+- No destructive changes, existing repository history rewrite, release overwrite or unrelated workflow modification.
+- Keep this proposal separate from the Howrah Bridge Blender production gates; no full film render or TTS regeneration is implied.
+
+### 8. Current status and acceptance gates
+**STATUS: REGISTERED / NOT IMPLEMENTED.**
+- **IMPLEMENTED:** none. This is a planning/register update only.
+- **INTEGRATED:** none. No repositories have been forked or vendored by the assistant.
+- **REUSED:** existing Blender pipeline remains unchanged; SVG/Pango/HarfBuzz and FFmpeg may continue to be used where already present.
+- **TEST EVIDENCE:** candidate repository pages and their published license/source notes reviewed; no code build, installation, export test or security audit has run.
+- **SECURITY & EXECUTION-BOUNDARY:** no credentials, paid service, deployment, fork creation, submodule, vendor import or production change.
+- **SHA:** pending GitHub commit and post-write readback.
+- **BLOCKERS:** user-owned fork URLs/selection; full license/dependency/security audit; proof export tests; final architecture decision.
+- **NEXT ACTION:** user forks or confirms selected repositories and shares the fork URLs. Then read each upstream and fork register-first before any implementation.
+
