@@ -50,8 +50,9 @@ jobs:
           # GitHub-hosted Ubuntu images do not guarantee FFmpeg is preinstalled.
           # Install only the missing FFmpeg package; avoid broad apt-get update.
           if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
-            echo "FFmpeg/ffprobe missing; installing the minimal Ubuntu ffmpeg package."
-            sudo apt-get install -y ffmpeg
+            echo "FFmpeg/ffprobe missing; refreshing Ubuntu package indexes before installing FFmpeg."
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
           fi
           for tool in ffmpeg ffprobe cmake git fc-match fc-list; do
             command -v "$tool" >/dev/null || { echo "Required runner tool missing after setup: $tool"; exit 1; }
