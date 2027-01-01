@@ -1,32 +1,41 @@
 # ComfyUI word-PNG pipeline — Howrah Bridge + Gutkha
 
-This repository-owned runner sends one prompt per exact word occurrence to the user's already-running ComfyUI server. It does not install models, download checkpoints, start a GPU runtime, or call a paid provider.
+## Locked output target
 
-## Required once on the ComfyUI machine
+- **720×1280 portrait (9:16)**, individual transparent RGBA PNG per word occurrence.
+- 245 manifest entries, IDs GUTKHA-W001 through GUTKHA-W245.
+- This 720p target supersedes the earlier 1080×1920 target.
+- Blender remains the final scene renderer; these are independent compositing assets, not a slideshow.
 
-1. Start the user's own ComfyUI fork and confirm its local API responds at http://127.0.0.1:8188/system_stats.
-2. Load the intended image workflow in ComfyUI, choose a locally installed checkpoint/model, and export it as **API format** JSON.
-3. The workflow must contain a positive prompt node with an `inputs.text` field and a final SaveImage node. For the target deliverable, it must produce a true RGBA PNG with transparent background at exactly 1080×1920.
-4. Copy the API workflow JSON into the Root Media Cloud working tree (do not commit large model files or credentials).
+## CPU-first GitHub execution boundary
 
-## 3-word pilot
+The first feasibility attempt is restricted to GitHub-hosted CPU runners. Do not start RunPod, Comfy API, any paid GPU, or any other billed service. GitHub CPU availability does not guarantee that a diffusion checkpoint can generate premium images within runner time/RAM limits. No model weights or workflow JSON are committed to this repository by this runner.
 
-From the Root Media Cloud repository root:
+## Runner contract
+
+scripts/comfyui-word-png-batch.py connects to an already-running ComfyUI API server and runs the first three inventory entries by default. The API workflow must contain:
+
+1. A positive prompt node with inputs.text.
+2. A SaveImage output node.
+3. A model/workflow configured to render at exactly 720×1280 and produce real transparency (not a fake checkerboard).
+
+Example invocation from the Root Media Cloud repository root:
 
 ```bash
 python -m pip install requests pillow
-python scripts/comfyui-word-png-batch.py \
-  --workflow path/to/your-api-workflow.json \
-  --prompt-node YOUR_POSITIVE_PROMPT_NODE_ID \
-  --output-node YOUR_SAVE_IMAGE_NODE_ID \
-  --base-url http://127.0.0.1:8188 \
-  --limit 3 --require-alpha
+python scripts/comfyui-word-png-batch.py \\
+  --workflow path/to/api-workflow.json \\
+  --prompt-node YOUR_POSITIVE_PROMPT_NODE_ID \\
+  --output-node YOUR_SAVE_IMAGE_NODE_ID \\
+  --base-url http://127.0.0.1:8188 \\
+  --width 720 --height 1280 --limit 3 --require-alpha
 ```
 
-The default pilot selects the first three canonical inventory entries. It writes individual files under `assets/comfyui/gutkha/words/` and a report. It fails closed on missing nodes, timeouts, non-PNG output, wrong dimensions, or missing alpha.
+The runner verifies PNG decode, exact dimensions, an alpha channel with at least one transparent pixel, and records only files actually returned by ComfyUI. It fails closed on missing nodes, timeouts, non-PNG output, wrong dimensions, or missing/fully opaque alpha.
 
-If the chosen model/workflow cannot emit transparency, run a clearly labelled opaque visual test only with `--allow-opaque`; those files are not accepted as final transparent PNGs. Do not silently treat opaque images as transparent.
+## Pilot and scale-up
 
-## Scale-up
-
-After manually reviewing all three pilot images for realistic premium quality and scene relevance, run with `--limit 245`. Do not run the full batch before the pilot passes. Keep the workflow JSON and model files local unless they are explicitly approved for repository storage.
+- Generate exactly 3 pilot files first.
+- Review all three for spelling/word fidelity, scene relevance, realistic premium visual quality, transparent edges, and no clipping.
+- Only after pilot approval run --limit 245.
+- If CPU inference cannot finish within the GitHub runner limits, stop and report measured failure. Do not substitute placeholder art or claim PNGs exist.
