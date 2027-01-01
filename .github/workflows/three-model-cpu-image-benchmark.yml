@@ -224,6 +224,6 @@ jobs:
           files: |
             collected/*.png
             collected/manifest-*.json
-            collected/shared-prompt.txt
+            collected/prompt-*.txt
             summary/*
           fail_on_unmatched_files: true
