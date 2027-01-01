@@ -3060,3 +3060,12 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - PR head workflow checks observed: most unrelated contract suites successful; two SANSKAROOT KIDS render checks failed and two Whisper preflight runs were still in progress at readback. These are not the Printing Again render workflow. No merge or new render triggered yet.
 - Explicit next gate: resolve/confirm PR check policy and merge the reviewed correction; then run the Printing Again workflow on the merged head, confirm storyboard checkpoint, then render/mux/QC/Release. Preserve the input cache; do not regenerate TTS or images.
 - Status: REGISTER UPDATED; PR merge/render pending. No final MP4/Release claimed.
+
+
+## Printing Again — manual workflow dispatch handoff — 2027-01-02
+- User will manually press **Run workflow**; do not dispatch automatically.
+- Ready branch: `fix/printing-again-merge-ready-20270102`.
+- Workflow file: `.github/workflows/why-companies-printing-again-motion.yml`; it explicitly supports `workflow_dispatch`.
+- Required operator selection: Actions → “Printing Again — Voice-Synced 3D Motion” → Run workflow → Branch `fix/printing-again-merge-ready-20270102` → Run workflow.
+- Regression test file is present on this branch. Root + production registers were re-read before preparing this handoff.
+- Existing Maya2 MP3 and 43 PNG assets are to be reused. No image/TTS regeneration. Final status depends on run logs, QC and Release readback; not GREEN yet.
