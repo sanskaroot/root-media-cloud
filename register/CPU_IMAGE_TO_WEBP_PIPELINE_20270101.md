@@ -260,3 +260,20 @@ Preserve this chronology. These were real failures; do not hide them, merge unre
 - This run uses workflow commit `3768e11f6dfc939847da5093184baa632107e915`, which uploads PNG/WebP/QC JSON as a 14-day Actions artifact immediately after generation and before Release publication.
 - Verified current steps: checkout, runner disk guard, Python setup and HF cache passed; FFmpeg installation in progress at last check. Generation and artifact upload pending.
 - Status: PARTIAL / RUNNING. Do not cancel. Confirm artifact existence and exact download reference before delivery.
+
+
+## SDXL Turbo pilot rerun #2 — final verified result — 2027-01-01
+- Run: 53162433866 — https://github.com/sanskaroot/root-media-cloud/actions/runs/53162433866; job 164625845580; conclusion SUCCESS.
+- Immediate PNG preview Release: https://github.com/sanskaroot/root-media-cloud/releases/tag/sdxl-turbo-preview-2 . PNG: 362,289 bytes; SHA-256 f914c8dc99f0e5ee81621da8844ec61915cf2483e43feb11a282d9593f463b0c.
+- Final Release: https://github.com/sanskaroot/root-media-cloud/releases/tag/sdxl-turbo-webp-2 . WebP: 2,190,366 bytes; SHA-256 e65baa0d46da0b3fc64b7181c8342930445cefb47e69ca5e9c7b82932951b296. QC JSON: 1,278 bytes; SHA-256 5fe332440bd2bdf49cb3bb78e2b27688e8f070f1b7351132e6d043bd2ca97b80.
+- Verified QC: PNG decodes; WebP format WEBP, 512x512, animated, 75 frames. Artifact fallback also succeeded: sdxl-turbo-cpu-media-run-2, artifact ID 18409814584, expires 2027-01-15.
+- Status: GREEN for execution, artifact preservation, release publication and structural QC. Visual image quality not rated; user inspects PNG. SDXL Turbo checkpoint is non-commercial research-only; do not use commercially without separate license clearance.
+
+## New isolated benchmark preregistration — stable-diffusion.cpp + FLUX.2 Klein 4B GGUF — 2027-01-01
+- Dedicated branch: feat/sd-cpp-flux2-klein-cpu-20270101.
+- No changes to existing FastSD/OpenVINO FLUX.2 Klein default or SDXL Turbo workflow.
+- CPU-only standard public ubuntu-24.04; no GPU, paid runner, Azure, Modal, new credentials or external inference API.
+- Initial configuration: FLUX.2 Klein distilled 4B Q4_0 GGUF (~2.26 GB), Qwen3-4B Q4_K_S GGUF (~2.38 GB), compatible FLUX.2 VAE safetensors (~0.34 GB); total model payload approximately 4.98 GB. 512x512, 4 steps, CFG 1.0, CPU/offload, one PNG. Resource guard before downloads/build; no silent fallback to larger models.
+- Upstream model/component mapping and CLI requirements: https://github.com/leejet/stable-diffusion.cpp/blob/master/docs/models/flux2.md . Candidate CPU GGUF bundle manifest: https://huggingface.co/manishdashsharma/flux2-klein-4b-gguf . Verify exact current upstream build options and file revisions before running.
+- Acceptance: compile stable-diffusion.cpp for CPU; verify CLI help; download only selected public model components; run one image; upload PNG to Actions artifact immediately; publish preview before QC; verify PNG and SHA-256; record wall time, peak RAM and disk evidence. WebP is secondary and only after PNG preview. No claim of output quality until user inspects it.
+- Status at preregistration: IMPLEMENTATION PENDING; no run dispatched.
