@@ -1,8 +1,8 @@
 # Howrah Bridge + Gutka — Blender Production Plan
 
-**Status:** PLAN LOCKED; Blender preflight pending.  
+**Status:** PLAN LOCKED; Blender environment preflight PASS; four-shot proof render stages reported PASS with overall workflow-summary fix pending.  
 **Locked settings:** Render strategy **BALANCED**; visual style **HYBRID**.  
-**Target:** 9:16 vertical, 1080×1920, 30 fps; Blender Eevee; final MP4 via existing FFmpeg / HyperFrames lane.
+**Target:** 9:16 vertical, 1080×1920, 30 fps; Blender 5.2.5 Cycles CPU for headless rendering; PNG masters; Pango/HarfBuzz-rendered Hindi overlays; FFmpeg downstream assembly/encoding only.
 
 ## 1. Verified source and reuse lock
 
@@ -29,7 +29,7 @@ Canonical Release: `howrah-bridge-3d-voice-v1`. Successful voice-only workflow r
 ## 3. Balanced / Hybrid visual specification
 
 - Realistic but efficient 3D bridge/environment; technical engineering cutaways; restrained medical 3D infographic; clean Hindi-first kinetic typography and data overlays.
-- Eevee, moderate geometry, reusable materials, baked/static lighting where practical, simple camera animation. No heavy fluid, destruction or particle simulation.
+- Cycles CPU on headless GitHub Actions, moderate geometry, reusable materials, baked/static lighting where practical, tracked camera animation. No heavy fluid, destruction or particle simulation.
 - Steel/river documentary palette; clean clinical neutrals for medical scenes; warning accents only where needed.
 - Slow purposeful dolly/orbit/push-ins; phone-readable close-ups; no random fast camera movement.
 - Large Hindi-first labels, short overlays, no paragraph-sized text boxes.
@@ -163,7 +163,7 @@ The 22-clip Wan 2.2 / Explainer Engine v7.4 description supplied later was **ref
 - Verified on runner: Blender 5.2.5 download/version; background startup; native WebP; FFmpeg GIF encoder; FFmpeg WebP encoder and muxer.
 - Evidence artifact from latest run: `https://github.com/sanskaroot/root-media-cloud/actions/runs/53064635212/artifacts/18371535432`.
 - Boundary: environment preflight only. It did not render any bridge, engineering, medical or typography scene.
-- **Next:** four low-resolution Blender proof shots; actual rendered files and full-decode QC required before the 29-shot production batch.
+- **Completed later:** four low-resolution Blender proof outputs and reported full-decode QC are recorded in Section 10; overall workflow still requires clean rerun after summary fix.
 
 
 ## 9. Four-shot proof implementation — 2027-01-01
@@ -173,9 +173,9 @@ The 22-clip Wan 2.2 / Explainer Engine v7.4 description supplied later was **ref
 - Scenes: animated bridge/truss, engineering hanger/hood, non-graphic medical tissue, Hindi kinetic typography.
 - Target: four 540×960, 24 fps, ~3-second H.264 MP4s.
 - Workflow QC: ffprobe format/duration, full decode and unique frame-hash motion check; upload artifact.
-- Environment preflight runs #1/#2 succeeded; this new proof render itself is not yet run.
-- **Next user action:** start the manual workflow at `https://github.com/sanskaroot/root-media-cloud/actions/workflows/howrah-bridge-gutka-blender-proof.yml`.
-- **Status:** IMPLEMENTATION GREEN / RUNTIME PROOF PENDING.
+- Environment preflight runs #1/#2 succeeded. Proof run 53076196544 subsequently rendered/assembled four outputs and reported QC PASS; see Section 10.
+- **Current gate:** clean rerun after summary-step quoting correction, followed by artifact/QC readback and human visual review.
+- **Status:** IMPLEMENTATION GREEN / PROOF OUTPUTS REPORTED PASS / OVERALL WORKFLOW PARTIAL pending clean rerun.
 
 
 ## 10. Blender multi-angle proof execution — 2027-01-01
