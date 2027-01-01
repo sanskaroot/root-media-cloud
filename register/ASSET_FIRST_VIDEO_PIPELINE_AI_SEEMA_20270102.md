@@ -63,3 +63,60 @@ Build a staged asset-first workflow:
 - INTEGRATED: none yet for this video.
 - TEST EVIDENCE: source metadata verified; generic Cloudflare benchmark run `53191744548` succeeded but is unrelated and not a production asset run.
 - BLOCKERS: transcript service weekly free limit; no per-video prompts approved/generated; no voice/script/storyboard/assets/Release yet.
+
+
+---
+
+## Execution update — transcript, script, storyboard and Cloudflare batch prepared — 2027-01-02
+
+### Transcript evidence
+- User approved one transcription credit.
+- ProClipper transcription job `3747` completed; video record `7343`; YouTube ID `SgcDA9PK5UU`; Hindi transcript retrieved successfully with timestamps.
+- ProClipper reported 26 transcript credits remaining after completion.
+- The exhausted Sum.video connector was not retried.
+- Transcript was used only to extract high-level ideas. No verbatim transcript is stored in the repository or reused as narration.
+
+### Original production package committed
+- `videos/ai-ki-seema-sgcda9pk5uu/source.md` — source metadata and paraphrased research notes.
+- `script.md` — original Hindi narration, target 110–125 seconds.
+- `storyboard.md` — six narration beats; five generated hero assets cover scenes 01–05, scene 06 reuses existing imagery.
+- `design.md` — vertical 9:16 production specification; first batch derivatives 480×854.
+- `assets/prompts.json` — exactly five scene-specific Cloudflare prompts with deterministic token IDs.
+- `credits.md` — source and rights notes.
+- `voice/README.md` — approved voice intake requirements; no new paid TTS, Azure, or voice-clone training.
+- Original script is an adaptation, not a transcript or translation. Source audio is not part of the planned release.
+
+### Central library
+- Created `library/library.json` and imported all 43 existing legacy records from `library/assets/printing-again-v1.json` without deleting or changing that original file.
+- Each imported record now has `token_id = asset_id` and `registry_origin=legacy-import`.
+- New Cloudflare assets will be appended only after generation, image decode, dimensions and SHA-256 are verified. The central registry is append-only.
+
+### Cloudflare workflow
+- Added `.github/workflows/ai-ki-seema-cloudflare-assets.yml`.
+- Manual `workflow_dispatch` only; no push or scheduled trigger.
+- Requires explicit input `confirm_generation=yes`; exactly five sequential FLUX.1 Schnell requests; no automatic retries; stops on provider/auth/quota errors.
+- Retains original inference images and produces 480×854 vertical derivatives; verifies image decode, dimensions and SHA-256.
+- Creates dedicated Release `ai-ki-seema-sgcda9pk5uu-assets-v1`, uploads script/storyboard/prompts/manifest/usage report/checksums, then appends verified records to `library/library.json`.
+- Existing Cloudflare secrets only; values are never printed. No paid upgrade, billing setting change, new credential or secret creation.
+- The connected GitHub interface does not expose workflow dispatch. The workflow must be started manually from its Actions page. No inference request has yet been made by this workflow.
+
+### Commits
+- Source notes: `771c52a736ec973e01598b3e86032e0ef8222097`
+- Original narration: `0c77eda4406372345f90c860eecde70b6f1b3e70`
+- Storyboard: `114e2c69eb79ea23af47f40d23e3f9b9afa4b150`
+- Design: `4e21c3cb2ff67132dbc14223cf5372b66d317205`
+- Prompts: `027b79ab8fe52240d6c519125c9ba2fd235dbadf`
+- Credits: `5fdac530f9f15fc0e096a9448e32893b7b91be0e`
+- Voice intake: `6e732e07e5e8873b75798748a334df565b889687`
+- Cloudflare workflow: `443089243fff47da7516b301eb6e7e144e2478d4`
+- Central library: `1c2809b73199022442e6cc62b8e87c9459eb84b8`
+
+### Verification / current status
+- Readback verified workflow, script, storyboard, five prompts, voice intake and central library.
+- Central library readback contains 43 legacy records; no old asset was removed.
+- Transcript job completed successfully.
+- **IMPLEMENTED:** source research notes, original Hindi script, storyboard, visual prompts, voice intake, manual Cloudflare workflow, central library migration.
+- **INTEGRATED:** none of the new image assets yet; workflow is ready but not dispatched.
+- **TEST EVIDENCE:** transcript status completed; GitHub readback of all six key artifacts succeeded; 43-record library migration verified.
+- **BLOCKED / NEXT USER ACTION:** manual Cloudflare workflow dispatch is required. Set `confirm_generation=yes` to request exactly five images. Until that run completes, no generated image, per-video Release or new asset-library record is claimed.
+- Voice recording, final audio verification, render and final MP4 remain pending.
