@@ -1,0 +1,37 @@
+# SDXS 10-Prompt CPU Pilot — 2027-01-01
+
+Status: REGISTERED / IMPLEMENTATION PENDING
+Repository: sanskaroot/root-media-cloud
+Branch: feat/sdxs-10-prompt-cpu-pilot-20270101
+Model: rupeshs/sdxs-512-0.9-openvino (OpenRAIL++)
+Runtime: OpenVINO CPU, 512x512, 1 inference step, guidance_scale=1.0
+Batch policy: load model once, generate 10 prompts sequentially in one runner job.
+Delivery: upload PNGs and logs to Actions artifact immediately after generation; publish preview Release before optional QC.
+Safety: no paid compute, no Azure/Modal, no secrets, no changes to the existing FastSD, SDXL Turbo, or sd.cpp lanes.
+
+## Why this pilot
+The SDXS OpenVINO model card documents a one-step CPU-capable path via FastSD CPU and an OpenVINO Diffusers pipeline. The model repository is approximately 3.01 GB, so model download and Python dependency installation may dominate cold-start time. The reported sub-second benchmark elsewhere is not assumed to apply to GitHub's CPU runner.
+
+## Ten fixed prompts
+1. Cinematic photorealistic sunrise over the Himalayas, layered mountain silhouettes, golden atmospheric haze, natural colors, wide composition, no text, no watermark.
+2. A highly detailed Bengal tiger standing in a misty green forest, natural wildlife photography, soft morning light, realistic fur, no text, no watermark.
+3. A beautiful ancient Indian stepwell in Rajasthan, intricate sandstone geometry, warm late-afternoon sunlight, architectural photography, no people, no text.
+4. A futuristic Indian smart city at blue hour, clean sustainable architecture, electric public transport, cinematic realism, no logos, no text.
+5. A macro photograph of a honeybee on a purple flower, crisp pollen detail, shallow depth of field, natural daylight, no text, no watermark.
+6. A small traditional fishing boat on a calm Kerala backwater, coconut palms reflected in water, monsoon-cloud light, cinematic landscape photography, no text.
+7. A realistic red fox in a snowy pine forest, winter morning light, detailed fur, wildlife photography, no text, no watermark.
+8. An elegant glass perfume bottle on a dark stone pedestal, premium studio product photography, controlled reflections, dramatic softbox lighting, no brand, no text.
+9. A joyful Indian classical dancer in a graceful Bharatanatyam pose, richly detailed traditional costume, stage lighting, respectful cultural portrait, no text.
+10. A dramatic view of Earth from low orbit with blue atmosphere and sunrise, scientifically inspired photorealism, crisp detail, no labels, no text.
+
+## Acceptance criteria
+- One model initialization for all 10 prompts.
+- Exactly 10 non-empty 512x512 PNG files, one per prompt.
+- Record per-image inference seconds, total generation seconds, dependency-install seconds, model-download seconds, model-load seconds, and workflow wall-clock.
+- Upload images/logs/timing manifest as artifact immediately after generation.
+- Publish preview Release before optional QC.
+- Verify dimensions, file count, byte sizes, SHA-256 hashes, Actions run conclusion and Release asset URLs.
+- Do not claim any timing or success until GitHub evidence exists.
+
+## Known risk
+Cold GitHub-hosted CPU runners are ephemeral; caching a multi-GB model may be slower or unavailable. This pilot records cold-start costs separately from steady-state per-image generation. If model loading or dependency setup fails, diagnose the exact failing step and retain logs.
