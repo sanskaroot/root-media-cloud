@@ -60,3 +60,15 @@ Generate premium still PNG images on GitHub-hosted CPU runners, then create shor
 - BLOCKERS:
 - Actions run URL:
 - Release tag/assets:
+
+
+## Implementation checkpoint — 2027-01-01
+- Feature branch created from `main` commit `2c035045675b476cd1523bc87debcbd565ed56c2`.
+- Registered this plan before implementation.
+- Implemented `tools/cpu-image-webp/run_fastsd_image.py`: invokes the documented FastSD CPU CLI, saves a real PNG, validates it, creates a 75-frame 25fps zoom-only WebP using FFmpeg, probes metadata and computes SHA-256.
+- Implemented `.github/workflows/cpu-image-to-webp.yml`: public `ubuntu-24.04` CPU runner, disk guard, Python 3.11, HF cache, FFmpeg, FastSD runtime, output validation, direct GitHub Release publishing.
+- Updated `register/CHATGPT_FOCUS_REGISTER.md` with the permanent still-image/WebP lane.
+- Early workflow attempts failed before creating jobs. The job-level `runner.temp` context was replaced with the supported `github.workspace` path; the current run now starts normally.
+- Current run #5: `53141595196`, URL https://github.com/sanskaroot/root-media-cloud/actions/runs/53141595196. Verified steps: checkout, runner resource/disk guard, Python setup, HF cache and FFmpeg installation all passed. FastSD runtime installation is in progress; no PNG/WebP or Release has yet been verified.
+- Latest implementation commit at this checkpoint: `81afaf77a32fa640bd3604c03aeac3551cff5175`.
+- Status: PARTIAL — repository implementation committed; first model generation and animated WebP verification pending.
