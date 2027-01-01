@@ -244,3 +244,11 @@ An earlier branch-side amendment proposed three different prompts. It is superse
 - Python dependencies use the setup-python pip cache separately.
 - **Cost/security boundary:** standard GitHub-hosted CPU runner only; no GPU, Modal, provider API, API key, or new secret. Model downloads are public Hugging Face downloads.
 - **Evidence boundary:** workflow YAML and script edits are committed and read back. No PNGs, timing results, cache-hit result, or successful model execution are claimed until the user starts the workflows and run logs/artifacts are verified.
+
+
+### 9.2.1 First independent run dispatch evidence
+
+- SDXS DreamShaper run: [53177927742](https://github.com/sanskaroot/root-media-cloud/actions/runs/53177927742) — observed `in_progress`; setup, checkout, Python setup, and Hugging Face cache restore/report steps completed; dependency installation was in progress at last readback.
+- SD Turbo + TAESD run: [53177933362](https://github.com/sanskaroot/root-media-cloud/actions/runs/53177933362) — observed `in_progress`; Python setup was in progress at last readback.
+- Hyper-SD SDXL run: [53177938364](https://github.com/sanskaroot/root-media-cloud/actions/runs/53177938364) — observed `in_progress`; Python setup was in progress at last readback.
+- Cache-hit/miss values, generated PNGs, and final conclusions have not yet been verified. Do not infer a cache hit merely because the restore step completed.
