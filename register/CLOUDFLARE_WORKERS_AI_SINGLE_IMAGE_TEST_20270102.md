@@ -45,3 +45,7 @@ Implementation committed; workflow run evidence and generated image are pending.
 - Cloudflare request reached the response-decoding/image-save stage; no HTTP/API error was returned. The job then failed because the runner did not have Pillow installed (`ModuleNotFoundError: No module named 'PIL'`). No Release asset was published.
 - Corrected the workflow by pinning Python 3.11 and installing Pillow 11.1.0 before the single image request. HTTP error logging was also changed to emit only structured Cloudflare error code/message fields, never raw response bodies.
 - One controlled retry is required because the first runner's temporary output was discarded after job failure. The retry remains capped at one request and four steps; no further automatic retries or fallback.
+
+- Retry workflow fix commit: `30a832f09a76c93be49bcda15aafbb80ba0c757f`.
+- The updated workflow is active, but the subsequent register push did not create a new run in GitHub Actions. Manual dispatch is therefore required for the single controlled retry.
+- Manual run page: https://github.com/sanskaroot/root-media-cloud/actions/workflows/cloudflare-single-image-test.yml
