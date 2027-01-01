@@ -86,15 +86,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
           test -s image-output/sanskaroot-cpu-hero.png
           TAG="cpu-image-preview-${GITHUB_RUN_NUMBER}"
-          gh release create "$TAG" \\
-            image-output/sanskaroot-cpu-hero.png \\
-            --title "CPU Image Preview ${GITHUB_RUN_NUMBER} — inspect PNG" \\
-            --notes "Early PNG preview published immediately after generation. User visual review is independent of later automated QC." \\
-            --latest=false
+          gh release create "$TAG" image-output/sanskaroot-cpu-hero.png --title "CPU Image Preview ${GITHUB_RUN_NUMBER} — inspect PNG" --notes "Early PNG preview published immediately after generation. User visual review is independent of later automated QC." --latest=false
           gh release view "$TAG" --json url,assets
-
       - name: Validate PNG, WebP, and checksums
         run: |
           # Use the same FastSD virtual environment that generated the media;
