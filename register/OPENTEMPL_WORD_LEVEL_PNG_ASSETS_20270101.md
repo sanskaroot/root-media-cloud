@@ -30,3 +30,20 @@
 - SECURITY & EXECUTION-BOUNDARY: no model downloads, API keys, paid service, cloud GPU, install, runtime launch, render, Release overwrite or YouTube upload.
 - BLOCKERS: canonical full script/word manifest still needs to be located and read; OpenTempl export/runtime capabilities need verification; user-facing PNG generation has not started.
 - STATUS: REGISTERED / implementation NOT STARTED.
+
+
+## Implementation readback — 2027-01-01
+
+- Canonical script located and read: `videos/howrah-bridge-gutkha-3d/voice-script.txt`; source blob SHA `a576cfc3927af2f10ad006774e8405d438e60bbb`.
+- Canonical storyboard read: `videos/howrah-bridge-gutkha-3d/storyboard.md`; 11 blocks and exact on-screen phrase guidance confirmed.
+- Exact inventory prepared from the canonical voice script: **245 whitespace-delimited word occurrences across 11 scene lines**. Punctuation remains attached to the source token; no paraphrasing or invented words.
+- Inventory committed at `videos/howrah-bridge-gutkha-3d/word-png-inventory.json`; commit `4d06a33a0420af5058b4b1f086fa174fdeb9c21b`. Each entry has a stable ID, scene ID, exact source text, pending timing flag and target PNG path.
+- OpenTempl fork README verified: transparent PNG/SVG export, local/offline editor, MIT code licence, and upstream MCP endpoint documented. No OpenTempl MCP tool/connection is exposed in this ChatGPT session; the fork's own runtime/deployment and bulk export have not been verified.
+- No PNG has been generated yet. No user asset is represented as completed. Word-level timestamps are also pending; inventory currently maps words to scene lines only.
+- **IMPLEMENTED:** canonical word inventory and design/export scope.
+- **INTEGRATED:** not yet; OpenTempl runtime/MCP adapter unavailable in this session.
+- **REUSED:** canonical 11-scene script/storyboard; no TTS or music regenerated.
+- **TEST EVIDENCE:** script readback; inventory count 245 / 11 scene lines; inventory commit SHA above. OpenTempl README readback only; no editor/export test.
+- **SECURITY & EXECUTION-BOUNDARY:** no API key, paid service, cloud generation, install, deployment or external publishing.
+- **BLOCKERS:** connect/run the user's `sanskaroot/opentempl` fork (or provide its reachable editor/MCP endpoint); obtain word timestamps for precise sync; then render and QC all 245 PNGs.
+- **STATUS:** PARTIAL — register and inventory GREEN; PNG generation BLOCKED pending OpenTempl runtime connection.
