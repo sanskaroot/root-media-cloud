@@ -275,6 +275,11 @@ jobs:
           python - <<'PY'
           import json
           from pathlib import Path
+          from PIL import Image
+          source_files=sorted(Path('work/assets').glob('*.png'))
+          assert len(source_files)==43, f'expected 43 cached source PNGs, got {len(source_files)}'
+          for image_path in source_files:
+              with Image.open(image_path) as image: image.verify()
           timing=json.loads(Path('evidence/printing-again/word-timing.json').read_text(encoding='utf-8'))
           sb=json.loads(Path('evidence/printing-again/storyboard.json').read_text(encoding='utf-8'))
           duration=float(Path('work/audio-duration.txt').read_text().strip())
@@ -336,6 +341,24 @@ jobs:
           npx --yes hyperframes@0.10.18 lint ./motion/printing-again
           mkdir -p renders/printing-again
           npx --yes hyperframes@0.10.18 render ./motion/printing-again --output renders/printing-again/silent.mp4 --fps 30 --quality draft --workers 1
+      - name: Pre-mux silent render QC
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s renders/printing-again/silent.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,pix_fmt -of json renders/printing-again/silent.mp4 > evidence/printing-again/silent-ffprobe.json
+          python - <<'PY'
+          import json,subprocess,sys
+          d=json.load(open('evidence/printing-again/silent-ffprobe.json'))
+          v=next((x for x in d['streams'] if x.get('codec_type')=='video'),None)
+          if not v: sys.exit('silent render has no video stream')
+          duration=float(d['format']['duration']);voice=float(open('work/audio-duration.txt').read())
+          checks={'720p':(v.get('width'),v.get('height'))==(1280,720),'30fps':v.get('r_frame_rate')=='30/1','positive_duration':duration>0,'matches_voice':abs(duration-voice)<3.0,'file_size_ok':int(d['format'].get('size',0))>1000000}
+          subprocess.run(['ffmpeg','-v','error','-i','renders/printing-again/silent.mp4','-f','null','-'],check=True)
+          report={'silent_duration_seconds':duration,'voice_duration_seconds':voice,'checks':checks,'full_decode':'PASS'}
+          json.dump(report,open('evidence/printing-again/pre-mux-qc.json','w'),indent=2);print(json.dumps(report,indent=2))
+          if not all(checks.values()):sys.exit('PRE-MUX QC FAILED')
+          PY
       - name: Mux voice and run strict audio-video QC
         shell: bash
         run: |
@@ -346,7 +369,7 @@ jobs:
           import json,subprocess,sys
           p='renders/printing-again/why-companies-printing-again-final.mp4';d=json.load(open('evidence/printing-again/ffprobe.json'))
           v=next(x for x in d['streams'] if x.get('codec_type')=='video');a=next(x for x in d['streams'] if x.get('codec_type')=='audio')
-          dur=float(d['format']['duration']);checks={'720p':(v.get('width'),v.get('height'))==(1280,720),'30fps':v.get('r_frame_rate')=='30/1','h264':v.get('codec_name')=='h264','yuv420p':v.get('pix_fmt')=='yuv420p','aac':a.get('codec_name')=='aac','48khz':a.get('sample_rate')=='48000','duration_matches_voice':abs(dur-float(open('work/audio-duration.txt').read()))<3.0,'file_size_ok':int(d['format'].get('size',0))>1000000}
+          dur=float(d['format']['duration']);checks={'720p':(v.get('width'),v.get('height'))==(1280,720),'30fps':v.get('r_frame_rate')=='30/1','h264':v.get('codec_name')=='h264','yuv420p':v.get('pix_fmt')=='yuv420p','aac':a.get('codec_name')=='aac','48khz':a.get('sample_rate')=='48000','stereo':a.get('channels')==2,'duration_matches_voice':abs(dur-float(open('work/audio-duration.txt').read()))<3.0,'file_size_ok':int(d['format'].get('size',0))>1000000}
           subprocess.run(['ffmpeg','-v','error','-i',p,'-f','null','-'],check=True)
           report={'duration_seconds':dur,'size_bytes':int(d['format'].get('size',0)),'checks':checks,'full_decode':'PASS'}
           json.dump(report,open('evidence/printing-again/qc.json','w'),indent=2);print(json.dumps(report,indent=2))
@@ -364,6 +387,9 @@ jobs:
           files: |
             renders/printing-again/why-companies-printing-again-final.mp4
             evidence/printing-again/qc.json
+            evidence/printing-again/pre-mux-qc.json
+            evidence/printing-again/silent-ffprobe.json
+            evidence/printing-again/contact-sheet.jpg
             evidence/printing-again/ffprobe.json
             evidence/printing-again/sha256.txt
             evidence/printing-again/storyboard.json
