@@ -3087,3 +3087,13 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 ## M4-R13 — Printing Again feature-branch trigger gap
 - Motion workflow push trigger was restricted to `main`; commits on `fix/printing-again-merge-ready-20270102` therefore did not run it. Recent feature-branch runs were unrelated workflow `open-model-word-png-pilot.yml`.
 - Amend the motion workflow trigger to include the active fix branch; keep main and path filters. No automatic merge. Production register M4-R13 records the evidence.
+
+
+## MASTER BENCHMARK VIDEO — mandatory reference for future productions
+
+- Canonical video process: `register/MASTER_BENCHMARK_VIDEO_PRINTING_AGAIN.md`.
+- Reference production register: `register/WHY_BIG_COMPANIES_PRINTING_AGAIN_20270102.md`.
+- Visual standard: `register/MASTER_EXPLAINER_ENGINE_V7_4_SENTENCE_TO_SCENE_BENCHMARK.md`.
+- Final Release: https://github.com/sanskaroot/root-media-cloud/releases/tag/why-companies-printing-again-final
+- Verified workflow: https://github.com/sanskaroot/root-media-cloud/actions/runs/53197385240 (Run #42 SUCCESS).
+- **Mandatory for every future video:** read the master benchmark before planning, asset generation, voice, timing, storyboard, rendering, QC or release. Reuse proven assets/checkpoints; apply its failure-prevention ledger; register new failure root causes before corrections/retries. Do not repeat known mistakes or claim technical/visual approval without evidence.
