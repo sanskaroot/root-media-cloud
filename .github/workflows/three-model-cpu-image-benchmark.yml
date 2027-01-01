@@ -1,13 +1,6 @@
 name: Three-model CPU image benchmark (15 PNGs)
 
 on:
-  push:
-    branches:
-      - main
-      - feat/three-model-cpu-image-benchmark-20270101
-    paths:
-      - ".github/workflows/three-model-cpu-image-benchmark.yml"
-      - "tools/three-model-cpu-benchmark/**"
   workflow_dispatch:
 
 permissions:
