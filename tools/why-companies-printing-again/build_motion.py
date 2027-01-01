@@ -36,6 +36,24 @@ GROUPS=[
 ("मुश्किल वक्त",[("35_access_when_needed.png","मुश्किल वक्त में भी पहुँच","ACCESS WHEN IT MATTERS")]),
 ("डिजिटल रहिए",[("36_final_message.png","डिजिटल रहिए, सतर्क रहिए","STAY DIGITAL. STAY READY.")])]
 def norm(s): return re.sub(r"[^0-9a-z\u0900-\u097f]+","",s.casefold())
+def load_timing_words(path):
+ try:
+  data=json.loads(Path(path).read_text(encoding="utf-8"))
+ except (OSError,json.JSONDecodeError) as exc:
+  raise ValueError(f"invalid or unreadable timing JSON: {path}: {exc}") from exc
+ if not isinstance(data,dict): raise ValueError("timing JSON root must be an object")
+ words=data.get("segments")
+ if not isinstance(words,list) or len(words)<35: raise ValueError("word alignment too small; no equal-duration fallback")
+ for i,word in enumerate(words):
+  if not isinstance(word,dict) or not isinstance(word.get("text"),str) or not word["text"].strip():
+   raise ValueError(f"invalid timing token at index {i}")
+  if not isinstance(word.get("start"),(int,float)) or not isinstance(word.get("end"),(int,float)) or word["end"]<=word["start"]:
+   raise ValueError(f"invalid timing window at token index {i}")
+ return words
+def validate_scene_assets(scene_specs,asset_dir):
+ missing=sorted({x["filename"] for x in scene_specs if not (Path(asset_dir)/x["filename"]).is_file()})
+ if missing: raise FileNotFoundError("missing scene assets: "+", ".join(missing))
+ return True
 def schedule_starts(targets,duration,min_scene_seconds=.9):
  if not targets: raise ValueError("no scene targets")
  if duration<=0: raise ValueError("audio duration must be positive")
@@ -64,8 +82,7 @@ def main():
  p=argparse.ArgumentParser()
  for k in ("words","assets","out","storyboard"): p.add_argument("--"+k,required=True)
  p.add_argument("--audio-duration",type=float,required=True); a=p.parse_args()
- words=json.loads(Path(a.words).read_text(encoding="utf-8")).get("segments",[])
- if len(words)<35: raise SystemExit("word alignment too small; no equal-duration fallback")
+ words=load_timing_words(a.words)
  marks=[];cursor=0
  for anchor,items in GROUPS:
   idx,score=find_anchor(anchor,words,cursor); marks.append((words[idx]["start"],anchor,items,score));cursor=idx
@@ -78,6 +95,7 @@ def main():
    asset=Path(a.assets)/fn
    if not asset.is_file(): raise SystemExit("missing scene asset: "+fn)
    scene_specs.append({"filename":fn,"title":title,"kicker":kicker,"target":target,"anchor":anchor,"confidence":score})
+ validate_scene_assets(scene_specs,a.assets)
  starts=schedule_starts([x["target"] for x in scene_specs],a.audio_duration)
  scenes=[]
  for i,spec in enumerate(scene_specs):
