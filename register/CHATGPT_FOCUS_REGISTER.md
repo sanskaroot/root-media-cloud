@@ -228,3 +228,22 @@ Do not report a milestone as GREEN if any required acceptance gate is unverified
 - If the proven workflow changes, inspect the new implementation, run a bounded test, record evidence, and update this register before treating the change as standard.
 - When a user gives a new reusable production rule, register it here before applying it to subsequent episodes.
 - Preserve prior verified benchmark history; add dated amendments rather than silently rewriting historical evidence.
+
+
+---
+
+## 8. Dated amendment — image-generation research and tests (2027-01-01)
+
+Before any further still-image generation task, also read:
+- `register/IMAGE_GENERATION_GPU_RESEARCH_AND_TESTS_20270101.md`
+
+This dated register consolidates the SDXS CPU 10-PNG pilot, SDXS camera-motion GIF limitation, earlier SDXS/SDXL Turbo/FLUX.2 Klein GGUF investigations, Gemini + NVIDIA API runs #2–#5, and the user's Modal T4/L4 static-image research.
+
+Mandatory decisions:
+1. Preserve the verified SDXS CPU baseline and camera-motion GIF; do not mislabel camera zoom as genuine subject animation.
+2. Gemini Free Tier `limit: 0` and NVIDIA HTTP 404 / `CONTENT_FILTERED` observations are provider/model/request-specific; do not generalize them to every model or future account state.
+3. Modal SDXS-512-DreamShaper, SD Turbo + TAESD, and Hyper-SD SDXL figures are research estimates until a controlled, cost-capped pilot proves them.
+4. No Modal job, provider request, billing change, or possible overage without explicit approval. No automatic retries or batch expansion.
+5. For each pilot, inspect current pricing/credit/overage, use a strict image-count cap, and record cold-start separately from warm inference, actual GPU-seconds, actual cost, and verified image outputs.
+6. Read the dated register's evidence boundary before citing Run #5 or any of the earlier failed attempts as independently verified.
+
