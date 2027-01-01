@@ -384,3 +384,9 @@ Use them only when storyboard relevance and image QC justify it; do not force ev
 - No HyperFrames render, FFmpeg mux, final QC, or Release publication occurred in this run. No new TTS/image inference, paid provider, secret, or billing action.
 - **REGISTER FIRST:** this diagnosis is recorded before any implementation. Next gate: inspect the exact current workflow heredoc and builder contract; implement only the newline + JSON self-validation correction; validate the generated JSON locally/in a lightweight test; then launch one fresh full run.
 - **Status:** PARTIAL / ROOT CAUSE IDENTIFIED / CORRECTION NOT YET IMPLEMENTED.
+
+
+- **M4-R10 correction implemented:** workflow commit \`ee012b647695ce24a6b6ff8c3e48ef01e0a2cf3d\`. Both timing JSON writers now append an actual newline character, not a literal backslash+n. Added immediate \`json.loads\` readback validation for both files, expected phrase count, matching token count (>35), and narration-duration consistency before storyboard construction.
+- **Source readback:** workflow blob SHA \`4cbe5a92c3ee8072223151879ed4cbe2d13385ad\`; exact two writers and validation block re-fetched from GitHub. No doubled newline suffix remains in the timing-generation step.
+- **Runtime verification pending:** the workflow's push-triggered run must show the JSON validation passed, then storyboard build, HyperFrames render, FFmpeg mux, full decode, strict QC, and Release publication. Do not report GREEN until all are verified.
+- **Status:** correction committed and source-readback verified; full production run pending.
