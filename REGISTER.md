@@ -2658,3 +2658,16 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - **SECURITY & EXECUTION-BOUNDARY:** no image generated in chat; no key/secret accessed; no paid service or new billing.
 - **BLOCKERS:** live endpoint handshake and repo-side design/export orchestration still need execution.
 - **STATUS:** PARTIAL — endpoint recovered; integration/runtime verification pending.
+
+
+### Repository-side OpenTempl MCP bootstrap — 2027-01-01
+
+- **REGISTER FIRST:** proceed with a repository-owned GitHub Actions workflow that performs a read-only MCP initialize + tools/list handshake against the endpoint recovered from the user's fork source: `https://opentempl.org/api/mcp`.
+- No new provider, API key, paid service, deployment, external image generation service, or chat image generation. The first run is discovery-only and must not create or modify designs.
+- The workflow will print the MCP server's advertised tool names/descriptions, then stop. Only after confirming the exact design and export tool schemas will a separate generation workflow be added for the 3-word pilot and then 245 word assets.
+- Manual `workflow_dispatch` is used to avoid an unapproved automatic run or surprise usage. User can trigger the read-only discovery workflow from GitHub Actions.
+- **IMPLEMENTED (register):** bootstrap execution plan and strict read-only first-run boundary recorded.
+- **INTEGRATED:** workflow/script implementation follows this register update.
+- **SECURITY & EXECUTION-BOUNDARY:** no secrets read, no external image provider, no image generation in chat, no design mutation during discovery.
+- **BLOCKER:** GitHub Actions workflow must be manually dispatched; live endpoint handshake remains unverified until its run completes.
+- **STATUS:** PARTIAL — repository bootstrap authorized within existing user instruction; generation remains gated on tool discovery.
