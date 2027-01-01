@@ -288,3 +288,5 @@ Preserve this chronology. These were real failures; do not hide them, merge unre
 - Workflow uploads PNG/log/hash/timing artifact immediately after generation and before QC, then publishes a PNG preview Release before QC. Structural PNG QC and final evidence follow. No WebP generated in this initial benchmark; wait for user image inspection first.
 - Workflow trigger marker remains pending until register read-back. No run ID or successful image claimed yet.
 - Status: IMPLEMENTED / NOT DISPATCHED.
+
+- Workflow robustness fix before dispatch: 709ebb53f0b703b6f724b5da2880eef15c61067d; avoid SIGPIPE from piping sd-cli help to head under pipefail. Workflow read-back verified.
