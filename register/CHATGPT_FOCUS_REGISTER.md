@@ -291,3 +291,9 @@ Run #14 (`53145059233`) successfully generated PNG (295,998 bytes; SHA-256 `f838
 - This was a GitHub Release publication error, not a model inference failure.
 - Workflow `.github/workflows/sdxl-turbo-cpu-pilot.yml` now uploads generated PNG, WebP and QC JSON (if present) as a 14-day Actions artifact immediately after generation and before Release publication. This is a fallback, not a replacement for the preferred Release delivery.
 - Workflow fix commit: 3768e11f6dfc939847da5093184baa632107e915. Rerun and artifact verification pending.
+
+
+### SDXL Turbo pilot rerun #2 — artifact fallback active (2027-01-01)
+- Run #2: `53162433866` — https://github.com/sanskaroot/root-media-cloud/actions/runs/53162433866; job `164625845580`.
+- New workflow commit `3768e11f6dfc939847da5093184baa632107e915` places a 14-day Actions artifact upload immediately after generation, before the Release API step. PNG/WebP/QC files will be preserved there even if Release publication fails.
+- At last verification, setup/disk guard/Python/cache passed and FFmpeg was installing. Generation and artifact evidence pending. Do not cancel the run.
