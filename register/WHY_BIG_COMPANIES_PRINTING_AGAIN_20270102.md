@@ -231,3 +231,22 @@ Use them only when storyboard relevance and image QC justify it; do not force ev
 - Create a contact sheet + automated image integrity/size/duplicate checks for the 43 Release images. Human visual approval remains required before any image is promoted to approved; do not claim visual inspection from automated checks alone.
 
 **Acceptance gate:** all narration phrases covered with word/segment timing; all selected images semantically match the spoken line; old pilot assets reused only when relevant and quality-acceptable; actual Three.js code present in the rendered composition; HyperFrames lint clean; GSAP warnings resolved; font check clean; sampled frames reviewed; full FFmpeg decode passes; final MP4, QC, storyboard/timing JSON, contact sheet and SHA-256 published to the production Release. M4/M5 remain BLOCKED/PENDING until these proofs exist.
+
+
+## M4-R2 — user-directed simplification: Whisper removed; authored Hindi text and timing
+**User instruction (Jan 2, 2027):** skip Whisper; do not allow ASR-generated Urdu/script drift; author the Hindi text directly in the HyperFrames composition and avoid spending time on speech recognition.
+
+**Changes**
+- Removed the Whisper.cpp build, model download, ASR and word-timing parser from the motion workflow.
+- Motion workflow creates deterministic phrase-level timing from the approved Hindi storyboard anchors; visual beats are placed inside those phrase windows. This is an estimated phrase alignment, not true word-level forced alignment; do not claim word-perfect sync.
+- All visible Hindi captions/headlines are authored Unicode Devanagari strings in `build_motion.py`; no ASR text is displayed.
+- Bundled Noto Sans Devanagari locally from Ubuntu `fonts-noto-core`, declared with `@font-face`; no dependency on Google Fonts/network font fallback.
+- Retained 43-asset image audit/contact sheet, HyperFrames lint/render, GSAP transitions, Three.js geometry/parallax layers, FFmpeg voice mux and strict QC.
+- Audio duration is probed from the actual Maya2 MP3 and used for render-duration QC; removed the previous hard-coded duration check.
+
+**Commits**
+- Whisper removal and authored phrase timing: `18352b2928482c35111db3f1f40f3731cd49571c`
+- Local Devanagari font workflow: `97f2995e420b8e1f785ba85dc2edae9b9712ba9d`
+- Local font-face composition: `7da6e8f22d8a2848a45f7a67a04ec3790a8debeb`
+
+**Caveat:** phrase-level timing is an editorial estimate proportional to phrase word count. It is intended to keep visual order and text in Hindi while avoiding Whisper; final frame review remains necessary to assess actual narration alignment. M4 stays PARTIAL until HyperFrames lint, render, FFmpeg full decode and final Release are verified.
