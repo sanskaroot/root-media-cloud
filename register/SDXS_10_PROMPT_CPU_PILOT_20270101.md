@@ -60,3 +60,14 @@ Cold GitHub-hosted CPU runners are ephemeral; caching a multi-GB model may be sl
 - First low-cost test: generate one SDXS keyframe, create a short 2–3 second camera-motion GIF (subtle push-in/pan) from that image using FFmpeg, and publish both source PNG and GIF to a separate preview Release. This tests the requested video-like motion without claiming true character/object animation.
 - Follow-up only if the camera-motion test is acceptable: explore a multi-frame SDXS sequence with controlled prompt/seed variations and measure flicker/consistency. Do not replace the 10-PNG benchmark lane.
 - Current run 53166041698 is still generating at the time of this register update. Preserve it; do not cancel.
+
+## Benchmark lock — verified successful run (2027-01-01)
+- User visually prefers SDXS over FastSD, SDXL Turbo and the sd.cpp + FLUX.2 Klein experiment. This is the user's qualitative judgement; no automated quality score is claimed.
+- Successful corrected run: `53166041698`, commit `860ed93ca469822cbe94eee8c92eb645b6b2f2a1`.
+- Release: https://github.com/sanskaroot/root-media-cloud/releases/tag/sdxs-10prompt-preview-3
+- Media artifact: https://github.com/sanskaroot/root-media-cloud/actions/runs/53166041698/artifacts/18412890731
+- QC artifact: https://github.com/sanskaroot/root-media-cloud/actions/runs/53166041698/artifacts/18412547538
+- Verified: 10 PNGs, each 512x512, SHA-256 manifest recorded, Release and artifacts published.
+- Measured run #3: model load 4.32 seconds; batch generation+save 21.19 seconds; per-image generation+save 1.963–2.969 seconds. This supersedes the initial 34.263-second batch measurement.
+- Benchmark status: GREEN for 10-image PNG generation and Release delivery. SDXS is the preferred image-generation benchmark lane. Older lanes remain unchanged as fallbacks/comparisons.
+- GIF pilot is separate. A 3-second 24-fps camera push-in is being tested from one SDXS keyframe. This is camera motion, not genuine object animation. Corrected FFmpeg filter graph commit: `54aabd5790a5f0a675b0014f059ce4362583e7c2`; corrected workflow run #2: `53166582042` (pending at register update).
