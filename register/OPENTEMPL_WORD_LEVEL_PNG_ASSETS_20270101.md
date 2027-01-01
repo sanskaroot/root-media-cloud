@@ -218,3 +218,8 @@
 - OUTPUT: actual generated PNG count remains 0/245. CPU runtime boot is verified; image generation is not.
 - SECURITY & EXECUTION-BOUNDARY: CPU-only GitHub runner; no paid GPU, provider, credentials or laptop execution.
 - STATUS: PARTIAL — runtime boot proven; model + API workflow + inference still absent.
+
+
+## Alternative inference route — open Diffusers model pilot — 2027-01-01
+
+User said to proceed using whichever route works. ComfyUI smoke run proved only API boot and no checkpoint/workflow is present in the fork. To avoid waiting on that missing API graph, the next bounded attempt is a repository-owned GitHub Actions CPU pilot using the public Hugging Face model Lykon/dreamshaper-8 (model card: CreativeML OpenRAIL-M; Diffusers; https://huggingface.co/Lykon/dreamshaper-8). Its 8.22 GB repository size and CPU inference cost make feasibility uncertain. First generate exactly 3 real 720×1280 inventory-mapped artworks, produce true transparent alpha, overlay exact word tokens, validate files and visually inspect. Do not run 245 until pilot QC passes. No API key, paid service, GPU rental, laptop or chat image generation. Existing output remains 0/245. STATUS: REGISTERED; implementation pending.
