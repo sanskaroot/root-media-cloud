@@ -117,7 +117,7 @@ Run #4 manifest facts:
 - User supplied execution report says generator was edited to retain a longer Gemini diagnostic message and NVIDIA model changed to `stabilityai/stable-diffusion-3-medium`.
 - Run ID reported: `53173706254`.
 - Run URL: https://github.com/sanskaroot/root-media-cloud/actions/runs/53173706254
-- Independent verification: run jobs/logs were read back and artifact `18415073745` (793 bytes) was downloaded; its `manifest.json` was inspected. Gemini returned HTTP 429 / `RESOURCE_EXHAUSTED`, with `generate_content_free_tier_requests`, `limit: 0`, model `gemini-3.1-flash-image`, including daily and per-minute free-tier limit messages. NVIDIA returned HTTP 404 for `stabilityai/stable-diffusion-3-medium`; the manifest identifies the model but does not expose a precise 404 cause. The job log confirms both provider attempts ran, the artifact upload succeeded, and the combined job failed because both providers failed. No image file was generated. Artifact SHA-256: `00e51e27c645294f188f3bad8fdd6efa8a7f55f85bdf6a1d6bfa0170b00f6a89`.
+- Independent verification: run jobs/logs were read back and artifact `18415073745` (793 bytes) was downloaded; its `manifest.json` was inspected. Gemini returned HTTP 429 / `RESOURCE_EXHAUSTED`, with `generate_content_free_tier_requests`, `limit: 0`, model `gemini-3.1-flash-image`; NVIDIA returned HTTP 404 for `stabilityai/stable-diffusion-3-medium`; the precise 404 cause is unknown. The job log confirms both provider attempts ran, artifact upload succeeded, and the combined job failed because both providers failed. No image file was generated. Artifact SHA-256: `00e51e27c645294f188f3bad8fdd6efa8a7f55f85bdf6a1d6bfa0170b00f6a89`.
 - Independent verification completed: Run #5 jobs and logs were read back; artifact ID `18415073745` (793 bytes) was downloaded and its `manifest.json` inspected.
 - Run #5 Gemini: HTTP 429, provider status `RESOURCE_EXHAUSTED`; sanitized manifest reports `generate_content_free_tier_requests`, `limit: 0`, model `gemini-3.1-flash-image`, with both daily and per-minute free-tier request limit messages. The 800-character diagnostic is still bounded/truncated, but enough evidence exists to establish a zero Free Tier request allowance for this model/project at test time. This does not prove all Gemini image models or future project configurations are Free Tier locked.
 - Run #5 NVIDIA: HTTP 404 for `stabilityai/stable-diffusion-3-medium`; manifest only identifies the model and status, so the precise reason for the 404 remains unknown.
@@ -212,23 +212,22 @@ No Modal execution is authorized by this registration alone. Before any pilot:
 2. SD Turbo + TAESD — `stabilityai/sd-turbo` with `madebyollin/taesd` tiny VAE; four steps, guidance 0, 512×512. This is a distinct SD 2.1 distilled model, not the SDXS model.
 3. Hyper-SD SDXL — `stabilityai/stable-diffusion-xl-base-1.0` plus official `ByteDance/Hyper-SD` two-step SDXL LoRA; two steps, guidance 0, 512×512 for same-size comparison. SDXL's normal native resolution is larger; 512×512 is a controlled comparison setting, not a claim of its best native quality.
 
-**Fair-comparison contract:**
-- Exactly one fixed shared prompt for all three models.
-- Five fixed seeds (42–46), reused across each model.
-- Exactly five PNGs per model, no extra sampling, retries, or hidden batch expansion.
-- Sequential model jobs to avoid concurrent memory pressure.
-- Record model download/load time separately from each inference+save time and total wall time.
-- Save per-image metadata, model identifiers, seed, dimensions, steps, timings, bytes, SHA-256 and QC status.
-- Validate all 15 PNGs by Pillow decode and exact dimensions; upload artifacts even if a model job fails.
-- Do not mark a model successful unless all five image files pass QC.
-- Hyper-SD XL CPU may be RAM/disk/time constrained on a 4-core/16-GB runner. Capture the actual failure if so; do not silently change to a GPU or lower precision that changes the test contract.
+**Fair-comparison contract:** Exactly one fixed shared prompt for all three models; five fixed seeds (42–46), reused across each model; exactly five PNGs per model, no extra sampling, retries, or hidden batch expansion. Run model workloads sequentially to avoid concurrent memory pressure. Record model download/load time separately from each inference+save time and total wall time. Save per-image metadata, model identifiers, seed, dimensions, steps, timings, bytes, SHA-256 and QC status. Validate all 15 PNGs by Pillow decode and exact dimensions; upload artifacts even if a model job fails. Do not mark a model successful unless all five image files pass QC. Hyper-SD XL CPU may be RAM/disk/time constrained on a 4-core/16-GB runner; capture the actual failure if so, do not silently substitute a GPU or different model.
 
 **Runner-cost boundary:** The repository is public. GitHub's current documentation says standard GitHub-hosted runners are free and unlimited for public repositories; larger runners are excluded. Use only standard `ubuntu-24.04`, not a larger runner. No claim that this applies to private repositories or that all storage/artifact/cache use is unlimited.
 
-**User's CPU-vs-GPU cost research (hypothesis, not verified benchmark):**
-- Modal CPU estimate: $0.00007–0.00009/sec; T4 estimate: $0.000150/sec.
-- User estimates GPU is 10×–40× lower cost per image for these three workloads due to shorter runtime.
-- User's GitHub Actions estimates: SDXS 5–20 sec/image; SD Turbo + TAESD 10–30 sec/image; Hyper-SD SDXL 1–3 min/image.
-- These are planning estimates only. The 15-image Actions run is the first controlled benchmark; report observed timings, not estimates as facts.
+**User's CPU-vs-GPU cost research (hypothesis, not verified benchmark):** Modal CPU estimate $0.00007–0.00009/sec; T4 estimate $0.000150/sec. User estimates GPU is 10×–40× lower cost per image due to shorter runtime. User's GitHub Actions estimates: SDXS 5–20 sec/image; SD Turbo + TAESD 10–30 sec/image; Hyper-SD SDXL 1–3 min/image. These are planning estimates only; report observed timings, not estimates as facts.
 
 **Status at registration:** PLAN REGISTERED; implementation and Actions run pending.
+
+## 9.1. User amendment — three unique prompts, not one shared prompt
+
+The user explicitly changed the benchmark prompt rule. The previous shared alpine-lake prompt is prohibited for this benchmark. Use three new, clearly different prompts, one dedicated prompt per model; do not reuse the old prompt or use the same prompt across the three models.
+
+1. **SDXS-512-DreamShaper — prompt A:** "A tiny red vintage delivery bicycle parked beside a cheerful yellow flower stall on a narrow Amsterdam canal street, early morning sunlight, charming European travel photography, crisp realistic details, natural colors, no people, no text, no watermark."
+2. **SD Turbo + TAESD — prompt B:** "A majestic snow leopard resting on a dark rocky ledge in the Himalayas, distant misty mountain ridges behind it, soft overcast daylight, wildlife documentary photography, realistic fur texture, natural composition, no text, no watermark."
+3. **Hyper-SD SDXL — prompt C:** "An elegant futuristic glass greenhouse in the middle of a lush tropical garden after rain, warm interior lights glowing through the glass, reflective stone pathway, cinematic architectural photography, intricate botanical detail, no people, no text, no watermark."
+
+**Prompt controls:** Each model receives only its own prompt. Keep seeds 42–46 for each model, exactly five PNGs per model. Store the exact prompt string in each image's metadata and in the top-level manifest. The three prompts must remain distinct; do not silently normalize them into a common prompt. No alpine lake imagery. All other CPU-only, manual-trigger, 15-image cap, timing, QC and artifact requirements in section 9 remain unchanged.
+
+**Status:** Prompt amendment registered; implementation and Actions run remain pending.
