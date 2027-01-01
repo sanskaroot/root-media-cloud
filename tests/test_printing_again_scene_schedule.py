@@ -1,5 +1,6 @@
 import importlib.util
 import unittest
+import tempfile
 from pathlib import Path
 
 MODULE = Path(__file__).resolve().parents[1] / "tools" / "why-companies-printing-again" / "build_motion.py"
@@ -28,6 +29,26 @@ class SceneScheduleTests(unittest.TestCase):
         self.assertEqual(starts[0], 0.0)
         self.assertTrue(all(b > a for a, b in zip(starts, starts[1:])))
         self.assertLess(starts[-1], 8.0)
+
+    def test_malformed_timing_json_fails_closed(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "bad.json"
+            path.write_text('{"segments": []} trailing', encoding="utf-8")
+            with self.assertRaises(ValueError):
+                BUILDER.load_timing_words(path)
+
+    def test_empty_timing_segments_fail_closed(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "empty.json"
+            path.write_text('{"segments": []}', encoding="utf-8")
+            with self.assertRaises(ValueError):
+                BUILDER.load_timing_words(path)
+
+    def test_missing_scene_asset_fails_closed(self):
+        with tempfile.TemporaryDirectory() as folder:
+            specs = [{"filename": "not-present.png"}]
+            with self.assertRaises(FileNotFoundError):
+                BUILDER.validate_scene_assets(specs, folder)
 
     def test_invalid_inputs_fail_closed(self):
         with self.assertRaises(ValueError):
