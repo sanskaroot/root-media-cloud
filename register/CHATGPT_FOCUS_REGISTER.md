@@ -271,3 +271,12 @@ Run #14 (`53145059233`) successfully generated PNG (295,998 bytes; SHA-256 `f838
 - The five recorded root causes and corrections are preserved in the dedicated CPU pipeline register. Do not delete or rewrite failure history; add later verified amendments.
 - Permanent operating rule: after image generation, publish the PNG preview immediately, before QC. Do not cancel the run or gate the user's first visual inspection on automated QC. QC still must complete before the final WebP Release is reported GREEN.
 - Scope statement: the WebP is a 75-frame, 3-second, 25fps, 512×512 camera-only zoom animation derived from the PNG; it is not actual subject/character animation.
+
+
+### SDXL Turbo technical evaluation lane — 2027-01-01
+- A request to try SDXL Turbo means an isolated, one-image CPU research pilot, not a replacement for the successful FLUX.2 Klein default.
+- Use only the documented FastSD OpenVINO model `rupeshs/sdxl-turbo-openvino-int8`, 512×512, 1 step, guidance scale 1.0, on standard public `ubuntu-24.04` CPU.
+- Keep the pilot on its own feature branch and dedicated workflow/Release tags. Do not edit the production FLUX workflow defaults.
+- Publish the generated PNG preview immediately before QC, then validate and publish WebP. Never cancel the run to change preview timing.
+- This OpenVINO SDXL Turbo conversion is research-use-only under the Stability AI Non-Commercial Research Community License. Do not use its output in commercial/monetized Sanskaroot content unless separately licensed.
+- Register and verify exact run evidence; never claim the image exists before the real Release asset is confirmed.
