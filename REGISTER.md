@@ -2571,3 +2571,14 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - **SECURITY & EXECUTION-BOUNDARY:** no install, model/custom-node download, credential, paid service, cloud GPU, workflow trigger, Release overwrite or YouTube upload.
 - **BLOCKERS:** read-only inspect exact storyboard/manifest/audio paths; verify ComfyUI fork parent and current code/licence; choose a commercially permitted model/checkpoint; benchmark available hardware; create and QC the first Blender shot.
 - **STATUS:** REGISTER UPDATE GREEN after commit/readback; sample production remains NOT STARTED.
+
+
+### Proof sample rerun started after ComfyUI registration — 2027-01-01
+
+- **IMPLEMENTATION ACTION:** reran only the failed job from existing Blender proof run `53076196544` after confirming the summary-heredoc fix was already committed in workflow blob `d9d7af4ed29d653f263a4674106ec25f74d5c63e`.
+- **Rerun attempt:** 2; workflow run ID `53076196544`; job ID `164390623282`; run URL https://github.com/sanskaroot/root-media-cloud/actions/runs/53076196544.
+- **Readback at 2027-01-01 04:17 UTC:** run status `in_progress`; setup and checkout passed; FFmpeg/Devanagari-font/librsvg installation was in progress; Blender render, assembly, QC, artifact upload and workflow summary had not yet started.
+- Existing attempt-1 artifact `18374744897` (7,525,684 bytes; SHA-256 digest `b92ecb98fd9b54a3b50a00bcabc6c926d59995b905954ad638647b4a324ddd75`) remains historical evidence only; it is not evidence that rerun attempt 2 passed.
+- **No success claim:** no new MP4, artifact ID, QC pass or clean overall workflow conclusion is claimed until attempt 2 completes and is read back.
+- **ComfyUI boundary unchanged:** fork is registered but no model, custom node, runtime, cloud GPU or generation was started. Blender remains the final renderer.
+- **STATUS:** rerun STARTED / IN PROGRESS; final sample QC PENDING.
