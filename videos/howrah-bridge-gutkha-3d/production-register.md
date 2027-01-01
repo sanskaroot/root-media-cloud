@@ -1,6 +1,6 @@
 # Production Register — Howrah Bridge 3D Documentary Short
 
-**Status:** REGISTERED / IMPLEMENTATION PENDING  
+**Status:** SCRIPT GREEN / VOICE GREEN / BLENDER PROOF OUTPUTS REPORTED PASS / OVERALL WORKFLOW PARTIAL  
 **Repository:** sanskaroot/root-media-cloud  
 **Branch:** main  
 **Reference:** https://youtube.com/shorts/K5PDMwlRCdc  
@@ -72,7 +72,7 @@ Actual scene timing must be aligned to measured voice timestamps. 10 seconds is 
 1. Script lock and project register.
 2. Voice-only workflow creates TTS once and publishes canonical voice Release + SHA manifest.
 3. Render-only workflow downloads and verifies the voice cache; no Maya2 calls, no Modal voice secret, no fallback.
-4. Build/render 10-second visual chunks, assemble with v7.4, add captions and sound design, mux the exact cached voice.
+4. Build/render animated Blender 3D shot sequences in validated batches; use Pango/HarfBuzz for Hindi text and FFmpeg downstream for assembly, encoding and exact cached-voice mux.
 5. Render retries never regenerate TTS. Retry only the failed stage.
 6. Full decode, ffprobe, motion/frozen-frame checks, audio decode/loudness and scene-by-scene human QC.
 7. Publish MP4 + QC evidence; update both registers with actual run IDs, commits, SHA-256, duration and results.
@@ -106,8 +106,8 @@ The Wan 2.2 / 22-clip / Modal / Explainer Engine v7.4 text supplied by the user 
 - Build genuinely animated 3D scenes and render moving footage; no slideshow or photo zoom.
 - Use the existing 11-scene script and existing Maya2 voice assets. No TTS regeneration.
 - Wan 2.2, Modal metered spend, 22-clip user handoff and v7.4 as primary renderer are not in scope.
-- Existing Blender preflight workflow is the next gate; after its report, make a small proof render before the 29-shot production batch.
-- Status: plan corrected and read back; actual Blender runtime preflight and render remain pending.
+- Existing Blender preflight passed. Four-shot proof outputs were rendered and QC-reported PASS; next gate is clean workflow-summary rerun and human visual approval before full 29-shot production.
+- Status: plan corrected; Blender preflight passed; proof outputs reported PASS; overall proof workflow remains PARTIAL pending clean rerun.
 
 
 ## Blender environment preflight — 2027-01-01
@@ -128,8 +128,8 @@ The Wan 2.2 / 22-clip / Modal / Explainer Engine v7.4 text supplied by the user 
 - Four actual Blender scene definitions: bridge/truss; hanger/hood engineering; non-graphic medical tissue; animated Hindi typography.
 - Proof format: 540×960, 24 fps, ~3 seconds each. H.264 MP4.
 - Automated QC: ffprobe, full decode, and frame-hash motion check.
-- **Runtime:** not yet dispatched; no proof MP4s are claimed.
-- **User action:** open and run `https://github.com/sanskaroot/root-media-cloud/actions/workflows/howrah-bridge-gutka-blender-proof.yml`.
+- **Runtime:** run `53076196544` completed render/assembly/QC stages according to supplied evidence; four proof MP4s reported PASS. Overall run summary step failed and requires clean rerun.
+- **Next gate:** verify corrected workflow summary and complete run conclusion, then human-review all four proof outputs.
 - Voice Release and all voice assets remain unchanged.
 
 
