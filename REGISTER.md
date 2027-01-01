@@ -2861,3 +2861,12 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - **Quality iteration:** improve prompt specificity, composition, lighting, camera framing, and negative constraints; the user's visual judgement remains the final quality gate. Do not claim prompt refinement changes model capability.
 - **Commercial-use boundary:** verify the exact SDXS model card and license before commercial distribution; do not assume commercial clearance.
 - **Status:** SDXS preferred benchmark registered; 10-PNG corrected run pending at the time of update; GIF workflow implemented on its own branch, execution/output verification pending.
+
+### SDXS benchmark execution verified — run #3 (2027-01-01)
+- Actions run `53166041698` completed successfully on commit `860ed93ca469822cbe94eee8c92eb645b6b2f2a1`: https://github.com/sanskaroot/root-media-cloud/actions/runs/53166041698
+- Preview Release published successfully with all 10 PNG assets: https://github.com/sanskaroot/root-media-cloud/releases/tag/sdxs-10prompt-preview-3
+- Artifact: https://github.com/sanskaroot/root-media-cloud/actions/runs/53166041698/artifacts/18412890731 ; QC evidence artifact: https://github.com/sanskaroot/root-media-cloud/actions/runs/53166041698/artifacts/18412547538
+- Verified QC: exactly 10 valid 512x512 PNGs; SHA-256 recorded for each; Release and both artifacts uploaded successfully.
+- Corrected run metrics from job logs: model load 4.32 seconds; batch generation+save 21.19 seconds; individual image times 1.963–2.969 seconds. This run supersedes the earlier pilot run's 34.263-second batch timing as the current observed SDXS benchmark.
+- SDXS benchmark status: GREEN for 10-image PNG generation and Release delivery. Continue using this as the preferred prompt-iteration benchmark.
+- GIF experiment is separate and not yet verified. First GIF workflow run `53166523129` was launched from the initial workflow revision; FFmpeg filter graph was corrected in commit `54aabd5790a5f0a675b0014f059ce4362583e7c2`. Do not claim GIF output until a run using the corrected revision completes and its GIF asset is verified.
