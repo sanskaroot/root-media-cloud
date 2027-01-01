@@ -188,3 +188,12 @@
 - **SECURITY & EXECUTION-BOUNDARY:** CPU-only GitHub-hosted runner; no GPU, paid provider, secret, laptop, or external generation API. 25-minute timeout. This is deliberately a runtime smoke test only; it does not download a checkpoint, run inference, create PNGs, or claim image quality/alpha.
 - **BLOCKERS:** actual image inference still needs a public/licensed checkpoint and an alpha-capable ComfyUI API workflow. No verified model/workflow has been added. Generated PNG count remains 0/245. Workflow execution evidence is pending.
 - **STATUS:** PARTIAL — GitHub CPU ComfyUI boot workflow committed; image generation not yet achieved.
+
+
+### Immediate GitHub execution attempt — 2027-01-01
+
+- User instruction: proceed now; do not return another planning-only response.
+- Next action: trigger the existing ComfyUI CPU runtime smoke workflow through its path-scoped push trigger, then inspect its actual Actions run and logs.
+- This smoke test verifies ComfyUI boot only; it does not generate PNGs. The image-inference gate remains closed until a legally accessible checkpoint and an alpha-capable 720×1280 API workflow are verified.
+- No asset may be counted unless a real PNG is produced and its dimensions/transparency validated.
+- REGISTER FIRST recorded before triggering. Current verified PNG count remains 0/245.
