@@ -369,3 +369,5 @@ Use them only when storyboard relevance and image QC justify it; do not force ev
 - Minimum correction planned: replace the multi-line curl invocation with one single-line curl command. Do not alter the URLs, cache rules, assets, storyboard, renderer, encoding or QC.
 - Execution boundary: reuse existing Maya2 narration and 43 SD Turbo PNGs; no new inference, credentials, providers, paid service or destructive release changes.
 - Status: PARTIAL; register-first correction recorded. Fresh run must prove source downloads, authored Hindi timing, HyperFrames lint/render, FFmpeg mux, full decode, strict QC and final Release assets before GREEN.
+
+- M4-R9 implementation: replaced the malformed multi-line curl command with a single-line invocation in workflow commit `1cc75ae39d453a5781ae7cf2f0bd489efa98535d`. Register-close commit triggers a fresh run using the corrected workflow revision.
