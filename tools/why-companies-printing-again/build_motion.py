@@ -83,7 +83,7 @@ def main():
   anim.append(f'const e{i}=document.querySelector("#shot{i}");tl.set(e{i},{{autoAlpha:1}},{start});tl.fromTo(e{i}.querySelector(".plate"),{{scale:1.17,xPercent:{-3 if i%2 else 3},yPercent:2}},{{scale:1.035,xPercent:{3 if i%2 else -3},yPercent:-2,duration:{dur},ease:"none",immediateRender:false}},{start});tl.fromTo(e{i}.querySelector(".copy"),{{y:38,autoAlpha:0}},{{y:0,autoAlpha:1,duration:.55,ease:"power3.out",immediateRender:false}},{start+.12});tl.to(e{i}.querySelector(".progress i"),{{scaleX:1,duration:{dur},ease:"none"}},{start});tl.to(e{i},{{autoAlpha:0,duration:.26}},{max(start,end-.26)});')
  for i,c in enumerate(captions): anim.append(f'tl.set("#cap{i}",{{autoAlpha:1,y:0}},{c["start"]});tl.to("#cap{i}",{{autoAlpha:0,y:-8,duration:.12}},{c["end"]});')
  html=f"""<!doctype html><html lang="hi"><head><meta charset="utf-8"><title>Printing Again — Sanskaroot</title><style>
-@font-face{font-family:'Noto Sans Devanagari';src:url('./assets/NotoSansDevanagari-Regular.ttf') format('truetype');font-weight:400 800;font-style:normal;}
+@font-face{{font-family:'Noto Sans Devanagari';src:url('./assets/NotoSansDevanagari-Regular.ttf') format('truetype');font-weight:400 800;font-style:normal;}}
 *{{box-sizing:border-box}}html,body{{margin:0;width:1280px;height:720px;overflow:hidden;background:#05080d;color:#f8f4eb;font-family:'Noto Sans Devanagari','DM Sans',sans-serif}}
 #root{{position:relative;width:1280px;height:720px;overflow:hidden}}.shot{{position:absolute;inset:0;overflow:hidden;opacity:0;visibility:hidden}}
 .plate{{position:absolute;width:100%;height:100%;object-fit:cover;transform:scale(1.12);filter:saturate(.86) contrast(1.1)}}
