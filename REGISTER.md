@@ -2699,3 +2699,18 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - SECURITY & EXECUTION-BOUNDARY: no design mutation, image generation, API key/secret, paid provider or user asset change.
 - BLOCKERS: verify export route and transparent PNG support; verify painterly capability without new key/provider. No PNGs generated.
 - STATUS: PARTIAL — discovery GREEN; production gated on verified capability.
+
+
+### ComfyUI fork word-PNG production pipeline — 2027-01-01
+
+- REGISTER FIRST: User confirmed ComfyUI fork, not OpenTempl. Primary repository sanskaroot/ComfyUI, public, default branch master. Existing Root Media Cloud inventory has 245 exact word occurrences.
+- SCOPE: inspect fork's code, workflow examples, custom nodes, models and runtime requirements; then build a repository-owned API-format workflow and batch asset pipeline for 1080×1920 transparent PNGs. Separate stable ID/path per occurrence. Cinematic/painterly imagery required; no composite poster or text-only substitute.
+- NO COST / SAFETY: no paid provider, cloud GPU, new credential, billing, secrets in Git, guessed runtime URL, or image generation in ChatGPT. Fork source alone does not prove an active inference server or installed model.
+- GATES: inspect fork → implement runner/workflow → run 3-word pilot only if an already-authorized ComfyUI runtime is reachable → verify real PNGs (1080×1920, alpha, ID/path, inventory match, quality) → batch 245 only after pass.
+- IMPLEMENTED: ComfyUI selected as primary image engine; OpenTempl demoted to optional layout/export tool.
+- INTEGRATED: pending source inspection and pipeline implementation.
+- REUSED: canonical script, 11-scene storyboard and 245-entry inventory.
+- TEST EVIDENCE: repository search verified sanskaroot/ComfyUI, public, default branch master; tree SHA 507b58302b1a4c466d64be50aca5173c88c30da6. ComfyUI standard API supports workflow POST /prompt and image retrieval via /history and /view; protocol docs do not prove fork runtime online.
+- SECURITY & EXECUTION-BOUNDARY: read-only source inspection so far; no GPU job, secrets, paid usage or destructive change.
+- BLOCKERS: verify required checkpoint/custom nodes and determine whether an authorized running ComfyUI endpoint is configured. No PNGs generated.
+- STATUS: PARTIAL — fork confirmed; production awaits runtime/model verification.
