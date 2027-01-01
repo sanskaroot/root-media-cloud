@@ -158,7 +158,20 @@ torch.set_num_threads(2)
 try: torch.set_num_interop_threads(1)
 except RuntimeError: pass
 if torch.cuda.is_available(): raise RuntimeError("CPU-only job unexpectedly detected CUDA")
-manifest={"model":"stabilityai/sd-turbo","vae":"madebyollin/taesd","device":"CPU","dtype":"float32","resolution":"512x512","steps":1,"guidance_scale":0.0,"scene_count":len(SCENES),"scenes":[],"status":"starting"}
+def directory_size_mb(path: Path) -> int:
+    if not path.exists():
+        return 0
+    total = 0
+    for item in path.rglob("*"):
+        if item.is_file():
+            try:
+                total += item.stat().st_size
+            except OSError:
+                pass
+    return total // (1024 * 1024)
+
+hf_cache = Path(os.environ.get("HF_HUB_CACHE", str(Path.home() / ".cache/huggingface/hub")))
+manifest={"model":"stabilityai/sd-turbo","vae":"madebyollin/taesd","device":"CPU","dtype":"float32","resolution":"512x512","steps":1,"guidance_scale":0.0,"scene_count":len(SCENES),"scenes":[],"status":"starting","model_cache_status":os.environ.get("RMC_HF_CACHE_STATUS","UNSPECIFIED"),"model_cache_size_mb_start":directory_size_mb(hf_cache)}
 mp=OUT/"manifest-sd-turbo.json"
 mp.write_text(json.dumps(manifest,indent=2)+"\n")
 start=time.perf_counter()
@@ -167,6 +180,7 @@ try:
     pipe.vae=AutoencoderTiny.from_pretrained("madebyollin/taesd",torch_dtype=torch.float32)
     pipe.to("cpu"); pipe.set_progress_bar_config(disable=True); pipe.enable_attention_slicing("max")
     manifest["model_load_seconds"]=round(time.perf_counter()-start,3)
+    manifest["model_cache_size_mb_after_load"]=directory_size_mb(hf_cache)
     for idx,(key,prompt) in enumerate(SCENES,1):
         t=time.perf_counter()
         result=pipe(prompt=prompt,width=512,height=512,num_inference_steps=1,guidance_scale=0.0,generator=torch.Generator(device="cpu").manual_seed(7100+idx))
@@ -186,5 +200,6 @@ except Exception as e:
     raise
 finally:
     manifest["batch_seconds"]=round(time.perf_counter()-start,3)
+    manifest["model_cache_size_mb_final"]=directory_size_mb(hf_cache)
     manifest["finished_utc"]=time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime())
     mp.write_text(json.dumps(manifest,indent=2)+"\n")
