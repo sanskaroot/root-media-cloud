@@ -128,3 +128,24 @@ The first 8-image batch was only a hero-frame pilot and is not accepted as full-
 5. **CLOSE MILESTONE:** update the Master Register with exact commands/settings, workflow/run links, commits, test evidence, cache results, library paths and blockers before proceeding.
 
 **M3 evidence:** workflow run https://github.com/sanskaroot/root-media-cloud/actions/runs/53184684836 completed successfully. Release tag: `why-companies-printing-again-sd-turbo`. The Release currently exposes 43 unique PNG files representing 44 generation outputs (the pilot and full batch share the filename 01_digital_future.png) and `manifest-sd-turbo.json`. The 36-image manifest validates the full batch; the 8 pilot files remain separately identified as pilot assets, not part of the 36-scene manifest.
+
+
+## M3B — JSON library validator and semantic search (registered before implementation)
+**Objective:** make the JSON visual library safely reusable by later video batches through deterministic validation and tag/status search.
+
+**Implementation scope**
+- Add a dependency-free Python CLI to validate schema version, declared asset count, required fields, unique asset IDs, safe PNG filenames, supported review statuses, HTTP(S) Release URLs and filename/URL consistency.
+- Add semantic tag/status/batch search with JSON output suitable for future storyboard automation.
+- Add unit tests using temporary fixture libraries; tests must not require network, model downloads, credentials or GPU.
+- Add a lightweight GitHub Actions workflow triggered only by library/tool/test changes.
+- Keep binaries in GitHub Releases; do not embed image bytes in JSON.
+- URL existence checks are optional and separate from offline validation; never make a network check a requirement for unit tests.
+
+**Acceptance criteria**
+1. The current 43-entry catalogue validates with zero errors.
+2. Search by tags and status returns deterministic matching asset records.
+3. Duplicate IDs, missing fields, bad URLs, wrong count and unsupported statuses fail validation.
+4. Unit tests pass in a CPU-only Python standard-library environment.
+5. Master Register records workflow run, commit SHAs and evidence before M3B is marked GREEN.
+
+**Execution boundary:** read-only catalogue validation/search; no image regeneration, no Release mutation, no credential use and no paid service.
