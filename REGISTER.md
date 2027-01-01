@@ -3075,3 +3075,17 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - No Cloudflare inference, new voice generation, asset download, per-video Release or render has started. GitHub connector has no direct workflow-dispatch or Release upload operation; a dedicated workflow must be manually dispatched when implemented.
 - **Status:** REGISTERED / PARTIAL. Source metadata verified; script/voice/storyboard/assets/release/render pending. Free-first; no new billing or credentials.
 
+
+
+---
+
+## 2027-01-02 — AI की सीमा asset-first production package
+
+- Detailed execution register: `register/ASSET_FIRST_VIDEO_PIPELINE_AI_SEEMA_20270102.md`.
+- Transcript: ProClipper job `3747` completed for `SgcDA9PK5UU`; Hindi transcript retrieved after user approved one credit. 26 transcript credits remained. Only paraphrased source ideas were used; no verbatim transcript stored as narration.
+- Original Hindi script, storyboard, design notes, five Cloudflare prompts, credits and voice intake requirements committed under `videos/ai-ki-seema-sgcda9pk5uu/`.
+- Created `library/library.json`; imported all 43 existing records from `library/assets/printing-again-v1.json`, preserving the source file and adding stable legacy `token_id` aliases. New records append only after actual image validation and SHA-256.
+- Added manual-only workflow `.github/workflows/ai-ki-seema-cloudflare-assets.yml`; exactly five sequential Cloudflare FLUX.1 Schnell requests, explicit `confirm_generation=yes`, no retries, image decode/480×854 validation, checksums, dedicated per-video Release `ai-ki-seema-sgcda9pk5uu-assets-v1`, then append to central library.
+- Workflow is committed and readback verified, but not dispatched. No Cloudflare inference, generated image, Release upload or new library asset record is claimed yet. User must manually start the Actions workflow and set `confirm_generation=yes`; stop on provider/quota/auth errors. No paid upgrade, billing change or new secret.
+- Voice recording and final rendering remain pending.
+- **Status:** PARTIAL — script/storyboard/prompts/workflow/library implemented; image generation, per-video Release, voice recording and final render pending.
