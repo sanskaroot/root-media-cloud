@@ -2625,3 +2625,19 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - Created exact inventory `videos/howrah-bridge-gutkha-3d/word-png-inventory.json`: 245 source word occurrences across 11 scene lines; stable IDs, exact tokens, scene IDs and target PNG paths. Inventory commit: `4d06a33a0420af5058b4b1f086fa174fdeb9c21b`.
 - PNG files have **not** been generated. Word timestamps remain pending; no timing is fabricated. Need reachable OpenTempl fork runtime/MCP before bulk export/QC; word timestamps are separately needed for precise Blender sync.
 - **IMPLEMENTED:** plan + canonical word inventory. **INTEGRATED:** no. **REUSED:** locked script/storyboard. **TEST EVIDENCE:** 245 entries / 11 scenes; source and inventory commit SHAs recorded. **SECURITY & EXECUTION-BOUNDARY:** no paid API, credentials, cloud GPU or deployment. **BLOCKERS:** OpenTempl runtime connection and word timestamps. **STATUS:** PARTIAL.
+
+
+### User correction — repository-only image production boundary — 2027-01-01
+
+- **Explicit user instruction:** do not generate or display any images inside ChatGPT. All image-generation/design/export work must happen inside the user's GitHub repositories and be committed there. This is a hard boundary for this task.
+- **Corrected deliverable:** 245 separate, individually named transparent PNG word assets under `assets/opentempl/gutkha/words/`, based on the existing canonical inventory. Do not substitute a composite poster, contact sheet, mockup, placeholder PNG, or text-only SVG and claim it is the requested painted asset.
+- **OpenTempl capability evidence:** the fork README describes its Generate feature as using the user's own OpenAI or OpenRouter key; without a key, it only writes a prompt for the user to take elsewhere and bring an image back. The README also documents an MCP endpoint at `https://opentempl.org/api/mcp`, but that is the upstream hosted endpoint, not verified as a deployment of `sanskaroot/opentempl`. No OpenTempl connector/tool is exposed in this ChatGPT session.
+- **Execution boundary:** no OpenAI/OpenRouter key is present or authorized, no hosted fork URL/MCP endpoint has been supplied or verified, and GitHub repository tools can commit bytes/code but cannot themselves perform generative painting. Do not add credentials, switch to another image service, call ChatGPT image generation, or claim a PNG was generated.
+- **Next required integration:** connect the user's deployed `sanskaroot/opentempl` instance/MCP endpoint to the repository-side production workflow, or explicitly authorize and configure the existing OpenTempl Generate integration with a user-owned key. Once connected, generate a 3-word pilot inside that workflow, inspect exported PNGs, then batch the 245 inventory entries.
+- **IMPLEMENTED:** corrected hard boundary and documented verified OpenTempl Generate/key behavior.
+- **INTEGRATED:** no image-generation runtime or repo-side export worker connected.
+- **REUSED:** existing 245-entry inventory and canonical script; no regenerated audio.
+- **TEST EVIDENCE:** readback of `sanskaroot/opentempl/README.md` and `package.json`; README explicitly says Generate uses own OpenAI/OpenRouter key and exports PNG/SVG. No image render/export test executed.
+- **SECURITY & EXECUTION-BOUNDARY:** no image generated in chat; no credentials read or added; no paid API, billing, external image provider, or placeholder assets.
+- **BLOCKERS:** verified reachable deployment/MCP endpoint for the user's fork or user-authorized OpenTempl AI key and repo-side workflow integration.
+- **STATUS:** PARTIAL — inventory GREEN; image production BLOCKED until the user's OpenTempl runtime is connected.
