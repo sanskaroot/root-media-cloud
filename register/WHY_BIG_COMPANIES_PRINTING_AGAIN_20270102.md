@@ -464,3 +464,10 @@ Use them only when storyboard relevance and image QC justify it; do not force ev
 - Approved minimal correction: remove undeclared `DM Sans` references and use the already embedded local `Noto Sans Devanagari` family for all text (the Latin glyphs are supported), or explicitly embed DM Sans locally. Prefer no new font download/dependency; keep one embedded font and rerun lint.
 - Boundary: do not regenerate narration or images, no Whisper/ASR, no paid services, no Release overwrite until final QC. Corrected branch remains `fix/printing-again-merge-ready-20270102`; manual dispatch must select this branch, not `main`.
 - Status: BLOCKED at HyperFrames lint; MP4/render/Release not produced by Run #41. This entry is registered before implementation.
+
+
+### M4-R12 implementation — font lint correction committed
+- Replaced all `DM Sans` family references in the motion builder with the already embedded `Noto Sans Devanagari` family; no new font download, dependency, paid service or credential.
+- Builder commit: `528ae5233ba8bb48e755962732e08490df4518e2`; source readback confirms zero remaining `DM Sans` references and the local `@font-face` declaration remains.
+- Next verification: workflow push run on `fix/printing-again-merge-ready-20270102`; require HyperFrames lint PASS, render, pre-mux QC, final mux/full decode/QC and Release readback. Existing narration and 43 images remain reuse-only.
+- Status: source fix committed; runtime lint/render not yet verified; no final MP4 claim.
