@@ -22,12 +22,6 @@ from diffusers import (
     StableDiffusionPipeline,
 )
 
-PROMPT = (
-    "A cinematic photorealistic scene of an ancient Indian sandstone stepwell at sunrise, "
-    "symmetrical geometric stairs descending toward a still pool, warm golden light, "
-    "subtle atmospheric haze, detailed weathered sandstone, natural earthy colors, "
-    "realistic architectural photography, balanced composition, no people, no text, no watermark."
-)
 SEEDS = (42, 43, 44, 45, 46)
 WIDTH = 512
 HEIGHT = 512
@@ -148,12 +142,13 @@ def run(model_key: str) -> int:
     output = ROOT / model_key
     output.mkdir(parents=True, exist_ok=True)
     manifest_path = output / f"manifest-{model_key}.json"
-    (output / "shared-prompt.txt").write_text(PROMPT + "\n", encoding="utf-8")
+    prompt = PROMPTS[model_key]
+    (output / "prompt.txt").write_text(prompt + "\n", encoding="utf-8")
 
     manifest = {
         "benchmark": "three-model-cpu-image-benchmark",
         "model_key": model_key,
-        "prompt": PROMPT,
+        "prompt": prompt,
         "seeds": list(SEEDS),
         "resolution": f"{WIDTH}x{HEIGHT}",
         "device": "CPU",
@@ -191,7 +186,7 @@ def run(model_key: str) -> int:
             generator = torch.Generator(device="cpu").manual_seed(seed)
             with torch.inference_mode():
                 result = pipe(
-                    prompt=PROMPT,
+                    prompt=prompt,
                     width=WIDTH,
                     height=HEIGHT,
                     num_inference_steps=manifest["steps"],
