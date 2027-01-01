@@ -17,7 +17,6 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  HF_HOME: ${{ runner.temp }}/hf-home
   HF_HUB_DISABLE_TELEMETRY: "1"
   OMP_NUM_THREADS: "2"
   MKL_NUM_THREADS: "2"
@@ -26,6 +25,8 @@ env:
 
 jobs:
   sdxs:
+    env:
+      HF_HOME: ${{ runner.temp }}/hf-home
     name: SDXS-512-DreamShaper — 5 CPU images
     runs-on: ubuntu-24.04
     timeout-minutes: 150
@@ -63,6 +64,8 @@ jobs:
           retention-days: 14
 
   turbo:
+    env:
+      HF_HOME: ${{ runner.temp }}/hf-home
     name: SD Turbo + TAESD — 5 CPU images
     needs: sdxs
     if: ${{ always() }}
@@ -102,6 +105,8 @@ jobs:
           retention-days: 14
 
   hyper_sdxl:
+    env:
+      HF_HOME: ${{ runner.temp }}/hf-home
     name: Hyper-SD SDXL — 5 CPU images
     needs: turbo
     if: ${{ always() }}
