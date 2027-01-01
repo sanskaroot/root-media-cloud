@@ -24,3 +24,18 @@ Confirmed GitHub Actions secret names (names only; secret values are not readabl
 - No secret value appears in logs or artifacts.
 - Record workflow run URL, model ID, image dimensions, output SHA-256 and status.
 - Mark GREEN only after successful inference and image validation; otherwise PARTIAL/BLOCKED with exact evidence.
+
+## Implementation
+- Added isolated workflow: `.github/workflows/cloudflare-single-image-test.yml`.
+- Model: `@cf/black-forest-labs/flux-1-schnell`; official model-specific REST endpoint; one request, 4 steps.
+- Prompt: cinematic financial-document archive / digital resilience test image.
+- Secrets are read only from GitHub Actions secret context and injected as process environment variables. They are never echoed or included in artifacts.
+- Output is signature-checked as PNG/JPEG, decoded and verified with Pillow; metadata records model, dimensions, format, byte count and SHA-256.
+- Successful output is published to Release tag `cloudflare-single-image-test-20270102`.
+- Workflow is triggered by this register update on main or manually via workflow_dispatch.
+
+## Cost guard
+Cloudflare's published pricing states Workers AI includes 10,000 Neurons/day on Free; usage beyond that requires Workers Paid and is priced per model. FLUX.1 Schnell is listed at $0.0000528 per 512x512 tile and $0.0001056 per step. This smoke test is capped at one inference request and 4 steps; actual account plan/free-quota status is not readable from this repository integration. Stop on any billing/plan-required error; no retries or fallback. Source: https://developers.cloudflare.com/workers-ai/platform/pricing/
+
+## Status
+Implementation committed; workflow run evidence and generated image are pending. Do not mark GREEN until the single inference, image validation and Release publication succeed.
