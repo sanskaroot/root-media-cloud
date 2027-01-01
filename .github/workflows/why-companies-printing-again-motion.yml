@@ -31,6 +31,22 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg cmake build-essential git fonts-noto-core
           python -m pip install --disable-pip-version-check Pillow==11.1.0
+      - name: Download locked Maya2 voice and all reusable SD Turbo images
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p work/assets evidence/printing-again motion/printing-again/assets renders/printing-again
+          curl --fail --location --silent --show-error \\
+            'https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-maya2-tts/why-companies-printing-again-suraj-maya2.mp3' \\
+            -o work/narration.mp3
+          gh release download why-companies-printing-again-sd-turbo --repo sanskaroot/root-media-cloud --pattern '*.png' --dir work/assets
+          image_count=$(find work/assets -maxdepth 1 -type f -name '*.png' | wc -l)
+          test "$image_count" -eq 43 || { echo "Expected 43 PNGs, got $image_count"; exit 1; }
+          ffmpeg -v error -i work/narration.mp3 -f null -
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 work/narration.mp3 > work/audio-duration.txt
+          test -s work/audio-duration.txt
+          echo "Verified voice duration: $(cat work/audio-duration.txt) seconds; PNG count: $image_count"
       - name: Create authored Hindi phrase timing (no ASR)
         shell: bash
         run: |
@@ -104,11 +120,6 @@ jobs:
             evidence/printing-again/sha256.txt
             evidence/printing-again/storyboard.json
             evidence/printing-again/word-timing.json
-            evidence/printing-again/narration-hi.srt
-            evidence/printing-again/narration-hi.vtt
-            evidence/printing-again/contact-sheet.jpg
-            evidence/printing-again/image-review.json
-            evidence/printing-again/whisper-model.sha256
             evidence/printing-again/index.html
             evidence/printing-again/build_motion.py
           fail_on_unmatched_files: true
