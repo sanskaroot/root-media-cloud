@@ -158,3 +158,17 @@ Build a staged asset-first workflow:
 - Current Cloudflare workflow is the earlier five-image version and must be upgraded to library preflight + missing-only generation before dispatch.
 - GitHub connector has no workflow-dispatch capability; after workflow update and validation, manual Actions dispatch remains required.
 - No asset Release, downloaded image bundle or final render is claimed at this point.
+
+
+### Implementation update — 25 library-first hero visuals — 2027-01-02
+
+- Expanded `videos/ai-ki-seema-sgcda9pk5uu/assets/prompts.json` to 25 individual, deterministic hero prompts with unique `token_id` and `reuse_key` values; all prompts use a consistent vertical cinematic documentary style and no embedded text/logos.
+- Upgraded `.github/workflows/ai-ki-seema-cloudflare-assets.yml`: manual-only dispatch; verifies central library identity; checks each concept against existing `reuse_key`, token ID and tags; for a candidate it downloads the exact release asset and verifies SHA-256 + image decode before reuse; otherwise makes one sequential Cloudflare FLUX.1 Schnell request at 4 steps.
+- Workflow creates one local 480x854 JPEG derivative from each provider original; preserves the original inference output. No second 480p/720p inference call. Stops on provider errors without retry. Captures provider usage fields when available; does not claim an estimated Neuron total or guaranteed free quota.
+- New generated library records carry `reuse_key` plus semantic tags so future video jobs can discover/reuse them. Reused images are packaged as verified copies but are not duplicated as new library records.
+- **REGISTER-FIRST AUDIT:** central library contains 43 assets, all associated with Printing Again. No exact reusable match for the 25 AI Ki Seema hero keys was present; existing prior five prompts were not image files and were not counted. Audit result: 0 reusable exact-key matches; 25 concepts queued for generation.
+- **Static readback checks:** {"prompt_count":25,"unique_tokens":25,"unique_reuse_keys":25,"library_count":43,"library_entries":43,"workflow_manual_only":true,"workflow_25_gate":true,"workflow_library_scan":true,"workflow_hash_validation":true,"workflow_steps4":true,"workflow_no_retry":true,"workflow_one_local_derivative":true,"workflow_new_metadata":true}
+- Commits: 25 prompts `e87524c35f39a83e81f35a94af3d975e286754d9`; workflow final `2a0b5cb95899caa08fd371139d95b81c83aee518`; first register update `8281e2379e13f6c4841b59615a87afa0285d28ac`; root register policy update `40f5264a1aa6487cb5aab26654facdbc7e70c3e9`.
+- **NOT YET EXECUTED:** no Cloudflare inference, image download, Release creation or library append has occurred. GitHub connector has no workflow-dispatch capability. User must manually dispatch the updated workflow with `confirm_generation=yes` at the Actions URL below. Stop if Cloudflare returns quota/billing/auth failure; do not enable paid billing.
+- Actions URL: https://github.com/sanskaroot/root-media-cloud/actions/workflows/ai-ki-seema-cloudflare-assets.yml
+- Status: IMPLEMENTATION PARTIAL / runtime generation pending.
