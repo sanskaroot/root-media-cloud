@@ -3060,3 +3060,18 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - PR head workflow checks observed: most unrelated contract suites successful; two SANSKAROOT KIDS render checks failed and two Whisper preflight runs were still in progress at readback. These are not the Printing Again render workflow. No merge or new render triggered yet.
 - Explicit next gate: resolve/confirm PR check policy and merge the reviewed correction; then run the Printing Again workflow on the merged head, confirm storyboard checkpoint, then render/mux/QC/Release. Preserve the input cache; do not regenerate TTS or images.
 - Status: REGISTER UPDATED; PR merge/render pending. No final MP4/Release claimed.
+
+
+---
+
+## 2027-01-02 — Asset-first video production pipeline registered
+
+- Detailed plan: `register/ASSET_FIRST_VIDEO_PIPELINE_AI_SEEMA_20270102.md`.
+- Source: YouTube Short `SgcDA9PK5UU`, `AI की सीमा || आचार्य प्रशांत`, 141 seconds, channel `@ShriPrashant`.
+- Registered staged process: original script → narration/voice → storyboard/design → topic-matched assets → per-video GitHub Release → central JSON library with stable asset/token IDs and SHA-256/provenance → final render after prerequisites are ready.
+- Existing registry: `library/assets/printing-again-v1.json` (uses `asset_id`); formal metadata contract: `production-library/asset-library/asset-manifest.v1.schema.json`.
+- Existing Cloudflare five-image workflow run `53191744548` completed, but its five generic prompts are unrelated. Do not reuse those images for this video.
+- YouTube transcript connector returned `planLimitReached`; no exact transcript was retrieved. A separate one-credit transcription route is not used without approval. Any production script must be an original adaptation, not a verbatim transcript.
+- No Cloudflare inference, new voice generation, asset download, per-video Release or render has started. GitHub connector has no direct workflow-dispatch or Release upload operation; a dedicated workflow must be manually dispatched when implemented.
+- **Status:** REGISTERED / PARTIAL. Source metadata verified; script/voice/storyboard/assets/release/render pending. Free-first; no new billing or credentials.
+
