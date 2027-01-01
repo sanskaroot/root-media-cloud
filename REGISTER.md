@@ -3082,3 +3082,8 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - Corrected `DM Sans` lint failure by using the already embedded `Noto Sans Devanagari` font consistently throughout `build_motion.py`.
 - Commit: `528ae5233ba8bb48e755962732e08490df4518e2`; exact readback reports zero remaining `DM Sans` references.
 - Verification must come from a workflow run on `fix/printing-again-merge-ready-20270102`; source change alone is not render success. Preserve reuse-only narration/images and do not publish until QC passes.
+
+
+## M4-R13 — Printing Again feature-branch trigger gap
+- Motion workflow push trigger was restricted to `main`; commits on `fix/printing-again-merge-ready-20270102` therefore did not run it. Recent feature-branch runs were unrelated workflow `open-model-word-png-pilot.yml`.
+- Amend the motion workflow trigger to include the active fix branch; keep main and path filters. No automatic merge. Production register M4-R13 records the evidence.
