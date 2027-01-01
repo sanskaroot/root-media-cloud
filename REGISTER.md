@@ -3165,3 +3165,12 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - Safety editorial guardrail: never advise touching/unplugging suspect wet appliance; RCCB is additional protection, not earthing replacement; electrician inspection required.
 - **No images generated/downloaded yet.** User manual dispatch required with `confirm_generation=yes`: https://github.com/sanskaroot/root-media-cloud/actions/workflows/washing-machine-safety-assets.yml. No paid upgrade, new secrets or billing changes.
 - **Status:** PARTIAL — script/prompts/workflow verified; images, Release, voice and render pending.
+
+
+### 2027-01-02 — X3TnasSHx88 washing-machine asset workflow result
+- GitHub Actions run [53204217153](https://github.com/sanskaroot/root-media-cloud/actions/runs/53204217153) completed **success**; all generation, Release and library append steps passed.
+- 18 concepts generated; 18 originals + 18 local 480x854 derivatives; dedicated Release contains 46 assets (36 hero images + 10 support files): https://github.com/sanskaroot/root-media-cloud/releases/tag/washing-machine-electric-shock-x3tnasshx88-assets-v1.
+- Central library count increased from 68 to 86; append commit `f00b648`. A non-fatal README metadata 404 was recovered by uploader refresh; not a workflow failure. No retry needed.
+- Do not rerun the batch. Rights review, voice and final render remain pending.
+- Detailed evidence: `register/ASSET_FIRST_VIDEO_PIPELINE_X3TNAS_SHX88_20270102.md`.
+- **Status:** GREEN — asset generation/Release/library registration succeeded; final video not yet rendered.
