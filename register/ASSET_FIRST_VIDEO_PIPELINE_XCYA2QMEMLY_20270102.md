@@ -1,7 +1,7 @@
 # Asset-First Video Production — YouTube Short xCya2QmemlY (2027-01-02)
 
 ## Status
-REGISTERED / PARTIAL — register-first preflight complete. Source transcript, original script, hero-word inventory, asset audit, image prompts, generation and download remain pending.
+PARTIAL — original script and prompts are complete; 22 hero visuals and the dedicated Release were generated successfully. Central-library registration initially failed due to a concurrent main-branch push; the race-safe fix is now committed and awaits a manual rerun of the registration workflow.
 
 ## Source
 - URL: https://youtube.com/shorts/xCya2QmemlY
@@ -97,3 +97,13 @@ Status only GREEN / PARTIAL / BLOCKED with evidence.
 - Latest workflow commit: `4537ff38bb0481be5c75718624e8ea1588a4129d`; GitHub file readback SHA: `beaf4fd2b5ac0d396878c8e75c95ff4be635270e`.
 - Final static checks passed: 22 prompts, 22 unique token IDs, semantic tags on all prompts, manual-only trigger, 22-count guard, semantic library matching, 4-step requests, 60-minute timeout, SHA-256 field integrity, dedicated Release tag and append-only library registration.
 - Final library readback remains 68 entries with 0 records for this video. No generation or download has run.
+
+## 2027-01-02 — Crypto asset workflow failure diagnosis and race-safe repair
+
+- Failed Actions run: [53203827856](https://github.com/sanskaroot/root-media-cloud/actions/runs/53203827856), workflow ID `477152349`, job `generate-assets`.
+- Root cause proven by job log: all generation/preflight and Release steps succeeded; the final library append step created commit `d7791b8`, then `git push` was rejected with `[rejected] main -> main (fetch first)`. Another main-branch commit landed after runner checkout; this was a non-fast-forward race, not a Cloudflare/image-generation failure.
+- Release verified: tag `binance-crypto-heist-xcya2qmemly-assets-v1`, **54 uploaded assets** = 22 original JPEGs + 22 local 480x854 derivatives + 10 support files. No image regeneration is needed.
+- Workflow repaired in `.github/workflows/binance-crypto-heist-assets.yml`: append step now fetches latest main, rebuilds the append from the latest central JSON, preserves matching token/hash records, refuses conflicting hashes, and retries bounded push races up to five times.
+- Fix commit: `2e04016888872af175f632240e8b17e92de14154`; workflow file blob SHA: `2cc177ec0340f848d6cd8c8854689e44c4333ed9`.
+- No second Cloudflare inference is required. Fixed workflow must be manually dispatched with `confirm_generation=yes`; library-first preflight should reuse already generated images when their verified Release assets are found. Central-library inclusion remains unverified until rerun.
+- **Status: PARTIAL** — image generation and Release GREEN; central-library append pending verification. Rights review remains pending.
