@@ -161,3 +161,25 @@ The first 8-image batch was only a hero-frame pilot and is not accepted as full-
 - Implementation commits: validator final fix `9ed4ecb735e14d3bb36cab45330a3b5cb29f344e`; tests `b7593140c7de728d433bdf292516be40050a0c1d`; CI workflow `90549c948e014b9d09f592d3981b7a68c1734681`.
 - Security boundary: read-only JSON validation/search; no model download, GPU, network request, credentials, billing or Release mutation.
 - Remaining limitation: current validator checks URL structure and filename consistency, not remote HTTP availability or image visual quality. Those remain separate review gates.
+
+
+## M3C — SD Turbo/TAESD model cache integration (registered before implementation)
+**Objective:** reduce repeat-run model download time by caching Hugging Face model files in GitHub Actions, within the repository's 10 GB cache budget.
+
+**Scope**
+- Cache only Hugging Face model repository files under a dedicated `HF_HOME`; never cache generated PNG outputs as model weights.
+- Keep existing `actions/setup-python` pip cache for Python wheels.
+- Use a deterministic cache key containing runner OS, Python/runtime version, model IDs and explicit cache schema version.
+- Restore with a compatible prefix; save only on cache miss and only when cache directory is non-empty and below a conservative 8.5 GB safety threshold.
+- Log cache hit/miss, directory size and model-load/batch timings. No speedup claim until cold/warm measurements are available.
+- Cache miss must transparently fall back to normal Hugging Face download.
+- No new credentials, paid storage or external cache provider.
+
+**Acceptance criteria**
+1. Workflow restores or misses cache without breaking generation.
+2. First cold run completes and saves a bounded cache.
+3. A subsequent run reports cache hit and reuses model files.
+4. Both run manifests/logs capture cache outcome and size.
+5. Master Register records cold/warm evidence, timing comparison and exact cache key.
+
+**Execution boundary:** GitHub Actions cache only, free-tier budget guard, CPU-only SD Turbo + TAESD unchanged. If cache action cannot save due repository quota, workflow must still complete without cache.
