@@ -2856,3 +2856,14 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - **BOUNDARIES:** Kaggle T4×2 are separate devices, not pooled VRAM. Actual accelerator/quota are account-specific. No credentials, secrets, paid provider, GitHub Release upload or new billing. Existing Wan 2.2 + Modal H100 commercial route remains unchanged.
 - **TERMS:** Kaggle Terms limit use to personal/internal/non-commercial unless otherwise permitted in writing; no commercial/monetized production use without written permission.
 - **IMPLEMENTATION:** pending. **STATUS:** REGISTERED.
+
+
+### Kaggle Wan 2.1 T2V 1.3B notebook — implementation/readback — 2027-01-01
+
+- **IMPLEMENTED:** `notebooks/kaggle/wan21_t2v_13b_pilot.ipynb` (13 cells; 6 executable cells) and `notebooks/kaggle/README.md` with import/run instructions. Detailed record: [register/KAGGLE_WAN21_T2V_PILOT_REGISTER.md](register/KAGGLE_WAN21_T2V_PILOT_REGISTER.md).
+- **INTEGRATED:** three-prompt Wan 2.1 1.3B pilot; 832×480, 33 frames @ 16fps, FP16, FP32 VAE baseline, CPU offload, GPU 0 only, per-clip ffprobe validation, manifest checkpoint after each clip and ZIP export.
+- **REUSED:** Kaggle-provided PyTorch/CUDA and public Hugging Face model. Existing Wan 2.2 + Modal H100 production pipeline is unchanged.
+- **TEST EVIDENCE:** notebook JSON readback/parse passed (nbformat 4; 13 cells; 6 code cells); README and detailed register read back from branch. No Kaggle session has run, so model download/load, GPU inference, MP4 outputs, timings and visual quality are not yet verified.
+- **SECURITY & EXECUTION-BOUNDARY:** no credentials, secrets, GitHub token, Release upload, paid provider or new billing. Kaggle use remains personal/non-commercial unless written permission allows otherwise; do not use for monetized/commercial production without written Kaggle permission.
+- **COMMITS:** register-first `bdacb231ebc9665ae32f8e8151403548208ab4f3`; master register `87b44e4a23a3eaf4043ad95d96020b739041aa13`; notebook `ccf1eb118c5117b22a227e162a78176127a3298a`; README `bc1ac10535b1f8e44c95dca856764c6a1b64a05e`; evidence update `2e8f3703a9236364b67020467bcc5b46ad10f609`.
+- **STATUS:** PARTIAL — notebook ready in feature branch; Kaggle GPU run and visual QC pending.
