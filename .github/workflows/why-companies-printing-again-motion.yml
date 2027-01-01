@@ -467,7 +467,6 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: |
-            renders/printing-again/silent.mp4
             renders/printing-again/why-companies-printing-again-final.mp4
             evidence/printing-again/silent-ffprobe.json
             evidence/printing-again/pre-mux-qc.json
