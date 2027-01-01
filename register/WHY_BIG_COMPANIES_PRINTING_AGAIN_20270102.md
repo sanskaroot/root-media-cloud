@@ -497,3 +497,12 @@ Use them only when storyboard relevance and image QC justify it; do not force ev
 **Permanent master-reference instruction:** Future video work must read `register/MASTER_BENCHMARK_VIDEO_PRINTING_AGAIN.md` before starting, in addition to this production register, root `REGISTER.md`, the v7.4 visual standard and the applicable voice/asset process registers. The master benchmark records the full successful pipeline, reusable stages, exact QC and the failure-prevention ledger.
 
 **Editorial limitation:** Automated PNG integrity/contact-sheet creation and successful technical rendering do not prove every image is aesthetically perfect. The asset library retains `needs_review` status; human visual review is still required before describing all images as editorially approved.
+
+
+## Next benchmark creative upgrade registered — 2027-01-02
+
+- User approved the Printing Again video’s voice/text synchronization and overall typography direction, and requested specific improvements for the next benchmark: remove the recurring thin yellow bottom line; use restrained multi-colour emphasis in large headlines; slow text entrances/exits with readable holds; remove dark flashes between image changes; use varied, slower image motion; and expand into designed backgrounds, framed image windows, picture-in-picture and split-screen editorial compositions.
+- Full creative specification, timing ranges, layout grammar, transition rules, technical implementation guidance, acceptance gates and research references are registered in `register/NEXT_VIDEO_CINEMATIC_EDITING_UPGRADE_20270102.md`.
+- This defines the next benchmark as **v7.5 Cinematic Editorial Composition**, additive to v7.4 sentence-to-scene zero-repeat rules. It does not alter the existing Printing Again MP4 or Release.
+- Preserve narration/voice quality, authored timing limitations, Devanagari shaping, mobile readability, free-first tooling, HyperFrames + GSAP + Three.js, FFmpeg QC and GitHub Releases delivery.
+- **Status:** REGISTERED for the next video only. No renderer code, workflow, existing video or Release changed in this registration.
