@@ -228,3 +228,20 @@ Do not report a milestone as GREEN if any required acceptance gate is unverified
 - If the proven workflow changes, inspect the new implementation, run a bounded test, record evidence, and update this register before treating the change as standard.
 - When a user gives a new reusable production rule, register it here before applying it to subsequent episodes.
 - Preserve prior verified benchmark history; add dated amendments rather than silently rewriting historical evidence.
+
+
+---
+
+## 8. CPU still-image → animated WebP lane (registered 2027-01-01)
+
+1. For requests specifically asking for still PNGs or animated WebP, use the registered CPU image lane in `register/CPU_IMAGE_TO_WEBP_PIPELINE_20270101.md`; do not launch Wan/video diffusion for a still-image deliverable.
+2. The intended order is **FastSD CPU/OpenVINO first → stable-diffusion.cpp/GGUF fallback → SDXL Turbo fallback**, but select only one engine per job. Do not download or run all three models for every image.
+3. First pilot is one 512×512 image. Start with FastSD CPU + verified FLUX.2 Klein quantized OpenVINO checkpoint. If its CLI path is not verifiable, use its documented UI/API/CLI entrypoint after reading the current README; never invent CLI flags.
+4. Use a standard public-repository GitHub-hosted `ubuntu-24.04` runner only for the first pilot. Confirm actual runner specs and free disk before model download. Do not select larger or paid runners.
+5. GitHub Actions model caching must use immutable model revision + backend + quantization in the cache key. Cache is an optimization, not a guarantee; record hit/miss and download bytes. Never put generated output files in the model cache.
+6. Save the real generated PNG first. Then use FFmpeg `zoompan` to create a 3-second 25fps looped animated WebP. Preserve both source PNG and WebP.
+7. Camera-only zoom/pan is not subject animation. Do not describe it as character/object movement.
+8. Validate PNG decode/dimensions and WebP frame count/duration/dimensions/loop metadata; calculate SHA-256. Retain logs and QC JSON.
+9. Publish successful PNG/WebP files to a dedicated GitHub Release, not to Git history. Actions artifacts may hold small diagnostic logs/QC only.
+10. No GPU rental, paid runner, Modal, Azure, API provider, new secret, or external billing without explicit approval.
+11. Do not report success until a real Actions run, generated image bytes, valid WebP, Release assets, and hashes are verified.
