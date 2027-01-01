@@ -118,10 +118,13 @@ Run #4 manifest facts:
 - Run ID reported: `53173706254`.
 - Run URL: https://github.com/sanskaroot/root-media-cloud/actions/runs/53173706254
 - User's report states Gemini returned a free-tier requests quota limit of zero for `gemini-3.1-flash-image`, and NVIDIA SD3 Medium returned HTTP 404.
-- Important evidence boundary: the Run #5 command/output was supplied as a transcript, but the full Run #5 artifact manifest and runner log have not yet been independently read back while creating this register. Therefore preserve this as **reported by user; verification pending**, not as independently verified proof.
-- Reported Gemini diagnostic: quota metric `generativelanguage.googleapis.com/generate_content_free_tier_requests`, `limit: 0`, model `gemini-3.1-flash-image`. This indicates that the project/model combination had no Free Tier request allowance at the time of that response. It does not prove all Gemini image models or all future project configurations are Free Tier locked.
-- Reported NVIDIA diagnostic: HTTP 404 for `stabilityai/stable-diffusion-3-medium`. A 404 means the endpoint/model was not provisioned or resolved for that request; do not infer the precise cause without full response diagnostics.
-- No valid PNG/JPEG output is confirmed for Run #5 from the evidence captured here.
+- Independent verification completed: Run #5 jobs and logs were read back; artifact ID `18415073745` (793 bytes) was downloaded and its `manifest.json` inspected.
+- Run #5 Gemini: HTTP 429, provider status `RESOURCE_EXHAUSTED`; sanitized manifest reports `generate_content_free_tier_requests`, `limit: 0`, model `gemini-3.1-flash-image`, with both daily and per-minute free-tier request limit messages. The 800-character diagnostic is still bounded/truncated, but enough evidence exists to establish a zero Free Tier request allowance for this model/project at test time. This does not prove all Gemini image models or future project configurations are Free Tier locked.
+- Run #5 NVIDIA: HTTP 404 for `stabilityai/stable-diffusion-3-medium`; manifest only identifies the model and status, so the precise reason for the 404 remains unknown.
+- Job log confirms both provider attempts ran, artifact upload succeeded, and the final combined step failed because both provider steps failed.
+- No valid PNG/JPEG output was generated in Run #5.
+- Run #5 artifact: https://github.com/sanskaroot/root-media-cloud/actions/runs/53173706254/artifacts/18415073745
+- Artifact SHA-256: `00e51e27c645294f188f3bad8fdd6efa8a7f55f85bdf6a1d6bfa0170b00f6a89`.
 
 ### 4.5 Provider decisions
 
