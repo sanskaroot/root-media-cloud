@@ -119,14 +119,14 @@ Create reusable collections: `BRIDGE_ENV`, `HANGER_SYSTEM`, `PROTECTIVE_HOODS`, 
 
 ## 6. Status and execution boundary
 
-- **IMPLEMENTED:** no Blender scene or media asset yet; this is the locked plan.
-- **INTEGRATED:** no workflow/pipeline change in this plan-lock step.
+- **IMPLEMENTED:** four-shot Blender proof scene script and manual Actions workflow committed; runtime render pending.
+- **INTEGRATED:** manual proof workflow uses pinned Blender 5.2.5, renders four 540×960/24fps proof MP4s, performs full decode and frame-hash motion QC, and uploads evidence.
 - **REUSED:** existing Release and verified voice-stage artifact; exact narration and timings read from manifest.
 - **TEST EVIDENCE:** artifact ZIP downloaded and inspected; manifest has 11 segments; manifest declares 107.416 s; WAV sum is 107.520 s; ffprobe MP3 is 107.448 s; voice QC full decode PASS.
 - **SECURITY & EXECUTION-BOUNDARY:** no TTS call, credentials, paid service, workflow dispatch, deletion, local Blender render or media overwrite.
 - **SOURCE SHA:** manifest `1d0264b4bf4a608fc2113c34248a29a45a1039b381c6ddb76b88bf461399d019`; MP3 `be1f692e4508a3d6d30951f864368d5b72bbdbf1918f5f575be77d5dd2b3eb93`.
 - **TIMING QC NOTE:** manifest total (107.416 s), cumulative WAV segments (107.520 s) and mastered MP3 ffprobe duration (107.448 s) differ slightly. Use the mastered MP3's 107.448 s as final mux duration; trim the last visual shot by 72 ms versus the final WAV boundary; preserve the voice unchanged.
-- **BLOCKER:** Blender execution host/runner and smoke test are not yet verified. No GIF/WebP assets are claimed to exist.
+- **TEST EVIDENCE:** environment preflight runs #1 `52997772919` and #2 `53064635212` passed. Proof workflow/source commits: scene `73f8231af26703ca428ce1b57822b0e08955be0a`; workflow `95ba5f2be02ab626ebc63853036a6ab5f1ddff65`. Runtime proof output is pending manual dispatch; no MP4 proof is claimed yet.\n- **BLOCKER:** connected GitHub integration cannot dispatch a new workflow. User must start the proof workflow once from its Actions page. No GIF/WebP production assets are claimed to exist.
 - **STATUS:** GREEN — plan locked and source verified; PARTIAL — execution preflight pending.
 
 
@@ -164,3 +164,15 @@ The 22-clip Wan 2.2 / Explainer Engine v7.4 description supplied later was **ref
 - Evidence artifact from latest run: `https://github.com/sanskaroot/root-media-cloud/actions/runs/53064635212/artifacts/18371535432`.
 - Boundary: environment preflight only. It did not render any bridge, engineering, medical or typography scene.
 - **Next:** four low-resolution Blender proof shots; actual rendered files and full-decode QC required before the 29-shot production batch.
+
+
+## 9. Four-shot proof implementation — 2027-01-01
+
+- Scene script: `videos/howrah-bridge-gutkha-3d/blender/proof_render.py`; latest commit `73f8231af26703ca428ce1b57822b0e08955be0a`.
+- Manual workflow: `.github/workflows/howrah-bridge-gutka-blender-proof.yml`; commit `95ba5f2be02ab626ebc63853036a6ab5f1ddff65`.
+- Scenes: animated bridge/truss, engineering hanger/hood, non-graphic medical tissue, Hindi kinetic typography.
+- Target: four 540×960, 24 fps, ~3-second H.264 MP4s.
+- Workflow QC: ffprobe format/duration, full decode and unique frame-hash motion check; upload artifact.
+- Environment preflight runs #1/#2 succeeded; this new proof render itself is not yet run.
+- **Next user action:** start the manual workflow at `https://github.com/sanskaroot/root-media-cloud/actions/workflows/howrah-bridge-gutka-blender-proof.yml`.
+- **Status:** IMPLEMENTATION GREEN / RUNTIME PROOF PENDING.
