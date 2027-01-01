@@ -224,3 +224,14 @@ Preserve this chronology. These were real failures; do not hide them, merge unre
 - Public GitHub-hosted `ubuntu-24.04` CPU runner only; no GPU, paid runner, Azure, Modal, new credentials, or external inference API. Preserve the 9 GB free-disk guard; if dependencies/model cannot fit, fail safely and record the exact disk evidence.
 - Acceptance: real newly generated PNG; publish PNG preview immediately before QC; validate PNG and animated WebP; compute hashes; publish only after actual run success; record run ID, asset URLs/sizes/hashes and runtime. No claim of quality until the user inspects the PNG.
 - Status at registration: IMPLEMENTATION PENDING; no SDXL Turbo run claimed yet.
+
+
+## SDXL Turbo pilot implementation checkpoint — 2027-01-01
+- Dedicated workflow added: `.github/workflows/sdxl-turbo-cpu-pilot.yml`.
+- Shared generator now accepts `IMAGE_GUIDANCE_SCALE`; default remains 1.0, so the existing FLUX workflow behavior is unchanged.
+- Pilot workflow pins model `rupeshs/sdxl-turbo-openvino-int8`, CPU, 512×512, 1 step, guidance 1.0, seed 20270101, standard `ubuntu-24.04`, existing 9 GB disk guard.
+- Dedicated Release prefixes: `sdxl-turbo-preview-*` and `sdxl-turbo-webp-*`.
+- `concurrency.cancel-in-progress` is false so a later push cannot cancel an active pilot run.
+- Push trigger is intentionally gated on a dedicated marker file, which will be created only after implementation and register read-back are complete.
+- Implementation commits: generator `ed53cf8252cb7d597e1a9a6a93cbaf014bd15765`; workflow `7e7fa409c538ecf959bd3d870ee034bc2d841a81`.
+- Status: IMPLEMENTED / RUN NOT YET DISPATCHED. No PNG, WebP, or run ID is claimed at this checkpoint.
