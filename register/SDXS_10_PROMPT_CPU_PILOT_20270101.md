@@ -35,3 +35,14 @@ The SDXS OpenVINO model card documents a one-step CPU-capable path via FastSD CP
 
 ## Known risk
 Cold GitHub-hosted CPU runners are ephemeral; caching a multi-GB model may be slower or unavailable. This pilot records cold-start costs separately from steady-state per-image generation. If model loading or dependency setup fails, diagnose the exact failing step and retain logs.
+
+
+## Implementation evidence (2027-01-01)
+- Generator: `tools/sdxs-cpu/generate_batch.py` (one model load, ten sequential prompts).
+- Workflow: `.github/workflows/sdxs-10-prompt-cpu-pilot.yml`.
+- Generator commit: `792bf976ff49545e0d68ce02c58175de8488683b`.
+- Workflow commit: `a1c052120090513199f349409aeffa0d74103c4c`.
+- Register commit: `c4962ba9bd471b0b4634e4e9d9d015de65aa63ad`.
+- Actions run: `53165663156` — https://github.com/sanskaroot/root-media-cloud/actions/runs/53165663156
+- Last observed state: dependency installation in progress; model download and image generation had not started. No image or timing is claimed yet.
+- Branch: `feat/sdxs-10-prompt-cpu-pilot-20270101`.
