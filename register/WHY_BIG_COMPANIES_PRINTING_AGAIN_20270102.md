@@ -329,3 +329,12 @@ Use them only when storyboard relevance and image QC justify it; do not force ev
 - This is an estimate, NOT an account-meter reading: the successful workflow did not persist a per-request usage field, and account dashboard usage is not available through the GitHub connector. The exact daily image count is not guaranteed.
 - Integrity discrepancy: workflow log reports generated output as 608,662 bytes and SHA above, while GitHub Release API reports 490,686 bytes and a different asset digest. Re-download and hash the Release binary before asserting byte-identical publication.
 - Cache boundary clarification: the motion pipeline caches reusable packages, the generated Maya2 narration MP3, and the 43 SD Turbo source images. FFmpeg/ffprobe are verified runner-provided tools, not duplicated into cache; remote Maya2 model inference itself cannot be cached. The Cloudflare test image is persisted in its Release, but is not yet included in the 43-image motion input cache or production storyboard. New image prompts still require new inference; caching avoids re-generating an already-created image, not the compute for a genuinely new image.
+
+
+## M4-R6 — user-requested immediate render retry (2027-01-02)
+
+- User explicitly instructed: proceed with making the video now.
+- Rechecked current workflow source on main: trigger includes changes to this production register; workflow_dispatch is also enabled.
+- Reuse locked Maya2 narration, 43 SD Turbo PNGs, authored Hindi phrase timing, HyperFrames + GSAP + Three.js, 1280x720/30fps, FFmpeg H.264/AAC mux, strict full-decode QC, and final Release tag `why-companies-printing-again-final`.
+- No new TTS or image generation; no Whisper/ASR; no extra music; no paid provider.
+- This register update intentionally triggers a fresh render workflow run. Status remains PARTIAL until GitHub Actions shows a successful run and the final Release MP4/QC assets are verified.
