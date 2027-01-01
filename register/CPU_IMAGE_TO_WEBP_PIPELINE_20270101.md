@@ -295,3 +295,9 @@ Preserve this chronology. These were real failures; do not hide them, merge unre
 - Initial run 53163080998 — https://github.com/sanskaroot/root-media-cloud/actions/runs/53163080998; job 164627850648. Runner setup, free-disk guard and CPU build dependencies passed; stable-diffusion.cpp CPU compilation in progress at checkpoint. Model downloads and inference pending.
 - Final workflow fix 709ebb53f0b703b6f724b5da2880eef15c61067 was committed before marker dispatch. Marker commit 5380d69a8e7f1961563a5d05a55da40435a0d615 triggered latest run 53163180531 — https://github.com/sanskaroot/root-media-cloud/actions/runs/53163180531; queued behind initial run.
 - Status: PARTIAL / RUNNING. No image or model success claimed until logs, artifact and PNG preview are verified.
+
+## sd.cpp CPU pilot — build failure diagnosis and fix — 2027-01-01
+- Run 53163080998 failed in the build step after the stable-diffusion static library completed. Root cause: CMake had `SD_BUILD_EXAMPLES=OFF`, which excludes `examples/cli` and therefore no `sd-cli` binary exists. The workflow then failed its explicit `test -n "$SD_CLI"` guard. Model downloads, generation and artifact upload were correctly skipped.
+- Fix commit: a119947bc960437d9c2450048fd66a7a69bc8207 — switch `SD_BUILD_EXAMPLES=ON`, causing upstream `examples/cli` to build target `sd-cli`. Confirm binary and exact CLI help on the next run before model download/inference.
+- Run 53163180531 is still running the prior workflow revision; it is not cancelled. A fresh trigger is needed to exercise the fix.
+- Status: PARTIAL / correction committed, awaiting rerun.
