@@ -2231,3 +2231,43 @@ Approved corrective scope:
 - No final-render timing promise from the low-resolution proof benchmark; benchmark a representative 1080×1920 production shot.
 
 **STATUS AT REGISTRATION:** current source has Cycles CPU, Pango/HarfBuzz overlays, PNG masters, Track To and correct concurrency expression; summary-step and documentation corrections are pending. Overall proof workflow remains PARTIAL pending clean rerun.
+
+## Corrective implementation and documentation sync — 2027-01-01
+
+This entry follows the corrective audit registered immediately above. It records only changes actually committed/read back; it does not claim a new Actions run.
+
+### IMPLEMENTED
+- Workflow `.github/workflows/howrah-bridge-gutka-blender-proof.yml`: replaced nested `python3 -c` quoting in the final Workflow summary step with a Python heredoc and a safe missing-QC fallback.
+- Workflow fix commit: `550b788344a1598383d65cc0da7ead3213afffd9`.
+- Workflow blob SHA after readback: `d9d7af4ed29d653f263a4674106ec25f74d5c63e`.
+- Existing renderer/assembly source was audited and intentionally not needlessly changed: Cycles CPU is already configured; no native Blender FONT creation was found; Pango/HarfBuzz overlay is already used; camera Track To constraint is already present; PNG masters are already emitted; concurrency expression is already correct.
+
+### DOCUMENTATION CORRECTION
+- Production plan commit: `34b1a4d51173acebffb5c8639e380802e63a80ad`; blob SHA `ae47e0cd96e892896d48c870c36900e29270b0be`.
+  - Header now records preflight PASS and proof output stages reported PASS, with overall workflow summary rerun pending.
+  - Headless renderer contract corrected to Blender 5.2.5 Cycles CPU, PNG masters and downstream FFmpeg; removed stale Eevee statement from current visual specification.
+  - Historical pending statements updated to point to the later proof run and current gates.
+- Production register commit: `8c02f6d546761fdacc25a6cc7bd178ac4000b5be`; blob SHA `19560c6d3af7f374288469b6fcb0e6e6e9cd9e1e`.
+  - Header/status updated from implementation pending.
+  - Legacy Explainer Engine v7.4 files removed from Mandatory reads.
+  - Workflow separation now describes Blender shot batches, Pango/HarfBuzz Hindi and FFmpeg downstream assembly; old “assemble with v7.4” direction removed.
+  - Current proof status and next gates updated.
+
+### VERIFIED / NOT RE-IMPLEMENTED
+- Renderer source readback before this correction: `proof_render.py` blob `120731befa5822cb69f9e342a118f45d87e8f7a0`; Cycles CPU and Track To present.
+- Assembly source readback: `assemble_proof.py` blob `3358f0f97027f68d6768ce31e0a4f4b0c1bfb830`; Pango/HarfBuzz overlay pipeline present.
+- Workflow readback before correction already had the correct literal concurrency expression. The stale audit claim about the current workflow's escaped expression was not re-applied.
+- GitHub integration can update/read repository files and inspect runs, but does not expose workflow dispatch. The new summary fix has **not** yet been executed on a new run. No syntax-test or clean-run success is claimed.
+
+### SECURITY & EXECUTION-BOUNDARY
+- No new credentials, paid services, Wan/Modal/H100, TTS regeneration, Release mutation, YouTube publishing or full 29-shot render.
+- Existing voice Release and mastered MP3 remain untouched.
+- Final production still requires continuous genuine Blender 3D animation; multi-angle PNG + FFmpeg motion remains proof-only and cannot be used as a slideshow substitute.
+
+**TEST EVIDENCE:** GitHub source readback confirms updated workflow and both corrected documents. No new Actions run after the summary fix.
+
+**SHA:** workflow `550b788344a1598383d65cc0da7ead3213afffd9`; plan `34b1a4d51173acebffb5c8639e380802e63a80ad`; production register `8c02f6d546761fdacc25a6cc7bd178ac4000b5be`.
+
+**BLOCKER:** run the corrected workflow and verify overall conclusion, artifact contents and QC. Static source readback is not runtime validation.
+
+**STATUS:** SOURCE/DOCUMENTATION GREEN by GitHub readback; RUNTIME PARTIAL pending corrected Actions run; full 29-shot production NOT STARTED.
