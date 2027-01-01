@@ -55,7 +55,7 @@ jobs:
           set -euo pipefail
           git clone --depth 1 --recurse-submodules https://github.com/leejet/stable-diffusion.cpp.git /tmp/stable-diffusion.cpp
           cd /tmp/stable-diffusion.cpp
-          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DSD_BUILD_TESTS=OFF -DSD_BUILD_EXAMPLES=OFF -DSD_BUILD_PCH=OFF -DSD_OPENSSL=OFF -DSD_WEBP=OFF -DSD_WEBM=OFF
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DSD_BUILD_TESTS=OFF -DSD_BUILD_EXAMPLES=ON -DSD_BUILD_PCH=OFF -DSD_OPENSSL=OFF -DSD_WEBP=OFF -DSD_WEBM=OFF
           cmake --build build --config Release --parallel 2
           SD_CLI=$(find build -type f -name sd-cli -perm -111 -print -quit)
           test -n "$SD_CLI"
