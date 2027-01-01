@@ -98,3 +98,12 @@ The upstream `stabilityai/sdxl-turbo` model card uses the Stability AI Community
 - Fix commit: `f053cfe742a2b7c3dfd6b7cc2f7cbaf291d09400`.
 - New workflow run #11: `53143935514` — https://github.com/sanskaroot/root-media-cloud/actions/runs/53143935514 — queued at last check. PNG/WebP/Release verification pending.
 - Status remains PARTIAL until the new run passes generation, media QC, and Release publication.
+
+
+## Root-cause correction — 2027-01-01 (third failure)
+- Failed run #11: `53143935514` — https://github.com/sanskaroot/root-media-cloud/actions/runs/53143935514
+- Exact exception: `EOFError: EOF when reading a line` in FastSD `interactive_txt2img()` at the prompt input.
+- Evidence: the wrapper's `cli_input` string contained escaped backslash-n sequences (`\\n`) rather than actual newline characters, so subprocess stdin did not contain the menu selection/prompt/exit sequence expected by the interactive CLI.
+- Corrective change: changed the Python source to use actual newline escape sequences (`\n`) in the string literal: `cli_input=f"1\n{PROMPT}\nexit\n10\n"`. Read-back confirmed the source now contains the correct Python escapes.
+- Fix commit: `2c18efe7c0aa8f410cea3642eb5cb255f46cb6f1`.
+- Next run and PNG/WebP/Release evidence: pending. Status remains PARTIAL.
