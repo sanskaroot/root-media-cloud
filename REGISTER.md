@@ -2791,3 +2791,14 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - No paid service, credentials, GPU provider, laptop or chat image generation.
 - Detailed project record commit: 6cef5a59e5a3fc986a8d4efb25f2b5b3dbac3279.
 - Status: PARTIAL — execution blocked by unavailable Actions dispatch/run access.
+
+
+### ComfyUI CPU runtime smoke — verified execution — 2027-01-01
+
+- IMPLEMENTED: user manually ran the existing ComfyUI CPU Runtime Smoke Test. GitHub Actions run #4 / run ID 53114885797 completed with success; job boot-comfyui (164476812489) succeeded.
+- INTEGRATED: ComfyUI fork commit 507b58302b1a4c466d64be50aca5173c88c30da6 booted on GitHub-hosted Ubuntu 26.04. Logs prove /system_stats responded with ComfyUI 0.50.0, Python 3.11.18, PyTorch 2.16.0+cpu and CPU device (~16 GB RAM).
+- REUSED: existing workflow, ComfyUI fork and 245-entry inventory. No new model/provider/credential.
+- TEST EVIDENCE: COMFYUI_API_BOOT_PASS in job logs. Workflow run URL: https://github.com/sanskaroot/root-media-cloud/actions/runs/53114885797. Artifact list is empty.
+- SECURITY & EXECUTION-BOUNDARY: CPU-only; no paid GPU, external generation provider, new credentials, laptop or ChatGPT image generation.
+- BLOCKERS: this smoke workflow does not load a checkpoint, execute diffusion inference, or test alpha/720×1280/visual quality. No API inference workflow or checkpoint is installed in the fork. Actual PNG count remains 0/245.
+- STATUS: PARTIAL — ComfyUI runtime boot is now proven; actual PNG generation is not complete.
