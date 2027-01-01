@@ -26,6 +26,9 @@ def sha(path: Path) -> str:
 
 def run():
     before=time.time()
+    output_dir = FASTSD / "results"
+    output_dir.mkdir(parents=True, exist_ok=True)
+    existing = {p.resolve(): (p.stat().st_mtime_ns, p.stat().st_size) for p in output_dir.rglob("*") if p.is_file()}
     command=[
         sys.executable, "src/app.py",
         "--use_openvino",
@@ -46,22 +49,42 @@ def run():
     if proc.returncode:
         raise RuntimeError(f"FastSD exited {proc.returncode}")
     match=re.search(r"Output path\s*:\s*(.+)",proc.stdout)
-    search_root=Path(match.group(1).strip()) if match else FASTSD
+    search_root=Path(match.group(1).strip()) if match else output_dir
     if not search_root.is_absolute(): search_root=FASTSD/search_root
-    candidates=[p for p in search_root.rglob("*.png") if p.is_file() and p.stat().st_mtime >= before-2]
+    # FastSD may save JPEG by default; discover any new image and normalize it to PNG.
+    candidates=[]
+    seen=set()
+    for root in (search_root, output_dir):
+        if not root.exists():
+            continue
+        for p in root.rglob("*"):
+            if not p.is_file() or p.suffix.lower() not in {".png", ".jpg", ".jpeg", ".webp"}:
+                continue
+            rp=p.resolve()
+            if rp in seen:
+                continue
+            seen.add(rp)
+            stat=p.stat()
+            old=existing.get(rp)
+            if old is None or (stat.st_mtime_ns, stat.st_size) != old:
+                candidates.append(p)
     if not candidates:
-        candidates=[p for p in FASTSD.rglob("*.png") if p.is_file() and p.stat().st_mtime >= before-2]
-    if not candidates:
-        raise FileNotFoundError("FastSD completed but no new PNG was found in its reported output directory")
-    source=max(candidates,key=lambda p:p.stat().st_mtime)
+        raise FileNotFoundError(
+            f"FastSD exited successfully but produced no new image in {search_root}; "
+            f"existing files before run: {len(existing)}"
+        )
+    source=max(candidates,key=lambda p:p.stat().st_mtime_ns)
     png=OUT/"sanskaroot-cpu-hero.png"
-    shutil.copy2(source,png)
     from PIL import Image
+    with Image.open(source) as im:
+        im.load()
+        if im.size != (W,H):
+            raise RuntimeError(f"Expected {W}x{H} from FastSD, got {im.size} ({source.name})")
+        if im.mode not in ("RGB","RGBA"):
+            im=im.convert("RGB")
+        im.save(png,format="PNG",optimize=True)
     with Image.open(png) as im:
         im.verify()
-    with Image.open(png) as im:
-        if im.size != (W,H): raise RuntimeError(f"Expected {W}x{H}, got {im.size}")
-        if im.mode not in ("RGB","RGBA"): raise RuntimeError(f"Unexpected PNG mode {im.mode}")
     webp=OUT/"sanskaroot-cpu-hero-zoom.webp"
     vf=f"zoompan=z='min(zoom+0.002,1.15)':d=75:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={W}x{H}:fps=25"
     subprocess.run([
