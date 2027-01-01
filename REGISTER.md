@@ -3137,3 +3137,6 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - Manual-only Cloudflare workflow `.github/workflows/binance-crypto-heist-assets.yml` is active in Actions (workflow ID `477152349`), 22 sequential FLUX.1 Schnell requests max, 4 steps, local 480x854 resize, no retries, existing secrets only, dedicated Release and append-only library update.
 - **No image inference/download/Release has run yet.** User must manually dispatch with `confirm_generation=yes`: https://github.com/sanskaroot/root-media-cloud/actions/workflows/binance-crypto-heist-assets.yml. No paid upgrade, new credential or billing change.
 - **Status:** PARTIAL — script and workflow verified; images, Release, voice and render pending.
+
+
+- **Follow-up verification:** semantic reuse tags added to all 22 prompts; workflow now matches semantic tags against the central library, uses a 60-minute timeout and retains 4-step sequential requests/no retries. Latest prompt commit `391f994addebe14d948994d68546c649c65d1899`; workflow commit `4537ff38bb0481be5c75718624e8ea1588a4129d`. Static checks passed. Library remains at 68 records; no images generated/downloaded yet.
