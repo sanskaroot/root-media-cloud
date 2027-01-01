@@ -328,3 +328,8 @@ Run #14 (`53145059233`) successfully generated PNG (295,998 bytes; SHA-256 `f838
 - Initial workflow-triggered run 53163080998: https://github.com/sanskaroot/root-media-cloud/actions/runs/53163080998; job 164627850648. Runner setup, 9 GiB disk guard and build dependencies passed; stable-diffusion.cpp CPU compilation is in progress. No model downloads or image generation claimed yet.
 - Final workflow fix commit 709ebb53f0b703b6f724b5da2880eef15c61067 was pushed before the dedicated trigger. Latest trigger run 53163180531: https://github.com/sanskaroot/root-media-cloud/actions/runs/53163180531; queued behind the initial run.
 - Status: PARTIAL / RUNNING. Do not cancel either run; verify first successful generation, artifact and preview link.
+
+### sd.cpp CPU pilot — build failure root cause and correction (2027-01-01)
+- Run 53163080998 failed after compiling the stable-diffusion static library: workflow configured `SD_BUILD_EXAMPLES=OFF`, so the required `sd-cli` executable was never built; the subsequent `find ... -name sd-cli` returned empty and `test -n` failed. Model download and inference were skipped. This is a workflow build-target configuration issue, not a model inference failure.
+- Fix committed: a119947bc960437d9c2450048fd66a7a69bc8207; enable `SD_BUILD_EXAMPLES=ON` so upstream examples/cli builds `sd-cli`. Run 53163180531 is still compiling the earlier configuration; do not cancel it. Trigger a fresh run after register update.
+- Status: PARTIAL / corrective fix committed; new run required.
