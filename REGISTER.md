@@ -2836,3 +2836,14 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - BLOCKERS: one manual Run workflow action is required. CPU speed/memory and visual quality remain unproven.
 - OUTPUT: **0/245 actual PNGs**; no artifact/run exists yet.
 - STATUS: PARTIAL — real generation pipeline implemented; pilot execution not yet started.
+
+
+## ChatGPT Focus Register — mandatory video-production operating contract (2027-01-01)
+
+- **Canonical instructions:** `register/CHATGPT_FOCUS_REGISTER.md`.
+- **Mandatory before every video task:** read the complete ChatGPT Focus Register, `REGISTER.md`, `register/WAN22_MODAL_PRODUCTION_REGISTER.md`, and the target episode's script, storyboard, and production register before planning, coding, rendering, or dispatching.
+- **Execution discipline:** stay on task; follow REGISTER FIRST → IMPLEMENT → VERIFY → COMMIT → REPORT; reuse verified assets and proven workflows; no unnecessary TTS/media regeneration; no unverified success claims; no image generation inside ChatGPT; no new paid services/credentials/destructive actions without approval.
+- **Default vertical Shorts/Reels path:** 25–40 meaningful hero visuals (not every spoken token), Wan 2.2 + cached Modal H100 `wan22-models` + dual LightX2V LoRA, `352x640`, 33 frames @ 16fps, 4 steps, resume-safe, `modal run --detach`; reuse canonical voice + manifest with SHA-256 verification; scene-sync and master to 1080x1920 @ 30fps H.264/AAC; publish final MP4 directly to GitHub Releases.
+- **Scope guard:** episode-specific register controls format and exceptions. Sanskaroot Kids landscape 1280x720 @ 30fps is not to be overwritten by the vertical Shorts preset. Do not confuse hero visuals with word-token counts.
+- **Research validation:** Modal official CLI docs confirm `--detach`; Hugging Face Diffusers Wan docs confirm the 4k+1 frame rule and Wan 2.2 dual-denoiser LoRA considerations. Full line-by-line requirements, repository evidence, links, checklist, and report template are in the canonical Focus Register.
+- **Status:** Focus Register created and committed. Mandatory read-before-work policy is active for future video tasks.
