@@ -1,6 +1,11 @@
 name: SD Turbo + TAESD CPU — 5 images
 
 on:
+  push:
+    branches:
+      - feat/three-model-cpu-image-benchmark-20270101
+    paths:
+      - ".github/workflows/benchmark-sd-turbo-taesd-cpu.yml"
   workflow_dispatch:
 
 permissions:
