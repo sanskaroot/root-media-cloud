@@ -47,10 +47,17 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # GitHub-hosted Ubuntu images do not guarantee FFmpeg is preinstalled.
+          # Install only the missing FFmpeg package; avoid broad apt-get update.
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            echo "FFmpeg/ffprobe missing; installing the minimal Ubuntu ffmpeg package."
+            sudo apt-get install -y ffmpeg
+          fi
           for tool in ffmpeg ffprobe cmake git fc-match fc-list; do
-            command -v "$tool" >/dev/null || { echo "Required runner tool missing: $tool"; exit 1; }
+            command -v "$tool" >/dev/null || { echo "Required runner tool missing after setup: $tool"; exit 1; }
           done
-          echo "Using runner-provided FFmpeg: $(ffmpeg -version | head -n 1)"
+          echo "Verified FFmpeg: $(ffmpeg -version | head -n 1)"
+          echo "Verified ffprobe: $(ffprobe -version | head -n 1)"
           if ! fc-list : family | grep -qi 'Noto Sans Devanagari'; then
             echo "Noto Sans Devanagari missing; installing only fonts-noto-core from the runner package index."
             sudo apt-get install -y fonts-noto-core
