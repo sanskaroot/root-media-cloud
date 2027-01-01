@@ -3089,3 +3089,6 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - Workflow is committed and readback verified, but not dispatched. No Cloudflare inference, generated image, Release upload or new library asset record is claimed yet. User must manually start the Actions workflow and set `confirm_generation=yes`; stop on provider/quota/auth errors. No paid upgrade, billing change or new secret.
 - Voice recording and final rendering remain pending.
 - **Status:** PARTIAL — script/storyboard/prompts/workflow/library implemented; image generation, per-video Release, voice recording and final render pending.
+
+
+- **Workflow readback:** GitHub Actions recognizes `.github/workflows/ai-ki-seema-cloudflare-assets.yml` as active (workflow ID `477138068`). Manual dispatch URL: https://github.com/sanskaroot/root-media-cloud/actions/workflows/ai-ki-seema-cloudflare-assets.yml. Workflow has not yet run; zero generated assets and no video Release claimed.
