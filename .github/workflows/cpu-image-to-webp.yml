@@ -23,7 +23,7 @@ jobs:
     timeout-minutes: 90
     env:
       DEVICE: CPU
-      HF_HOME: ${{ runner.temp }}/hf-home
+      HF_HOME: ${{ github.workspace }}/.hf-home
       OPENVINO_MODEL: rupeshs/flux2-klein-4b-int4-ov
       OUT_DIR: ${{ github.workspace }}/image-output
       IMAGE_WIDTH: '512'
