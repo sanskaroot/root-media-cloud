@@ -2772,3 +2772,12 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - **SECURITY & EXECUTION-BOUNDARY:** CPU-only GitHub-hosted runner; no GPU, paid provider, secret, laptop, or external generation API. 25-minute timeout. This is deliberately a runtime smoke test only; it does not download a checkpoint, run inference, create PNGs, or claim image quality/alpha.
 - **BLOCKERS:** actual image inference still needs a public/licensed checkpoint and an alpha-capable ComfyUI API workflow. No verified model/workflow has been added. Generated PNG count remains 0/245. Workflow execution evidence is pending.
 - **STATUS:** PARTIAL — GitHub CPU ComfyUI boot workflow committed; image generation not yet achieved.
+
+
+## Immediate ComfyUI GitHub execution attempt — 2027-01-01
+
+- Register-first: trigger existing ComfyUI CPU runtime smoke workflow through its path-scoped push trigger and inspect actual Actions run/logs.
+- Smoke test checks ComfyUI boot only; it does not generate PNGs. Verified PNG count remains 0/245 until real transparent 720×1280 outputs pass QC.
+- No paid service, external provider, secret, or chat image generation.
+- Plan update commit: 4b0b9a046f99f5904612ad61015437d1deedd39c.
+- Status: PARTIAL; runtime evidence pending.
