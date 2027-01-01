@@ -85,6 +85,28 @@ jobs:
           ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 work/narration.mp3 > work/audio-duration.txt
           test -s work/audio-duration.txt
           echo "Verified voice duration: $(cat work/audio-duration.txt) seconds; PNG count: $image_count"
+      - name: Save reusable Maya2 narration and SD Turbo input cache
+        if: steps.input-cache.outputs.cache-hit != 'true'
+        id: input-cache-save
+        shell: bash
+        run: |
+          set -euo pipefail
+          SIZE_MB=$(du -sm work/narration.mp3 work/assets | awk '{sum += $1} END {print sum+0}')
+          echo "Narration + 43 source images cache: ${SIZE_MB} MB"
+          if [ "$SIZE_MB" -gt 0 ] && [ "$SIZE_MB" -le 500 ]; then
+            echo "cache_ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "cache_ok=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping input cache save: empty or above 500 MB budget."
+          fi
+      - name: Save reusable Maya2 narration and SD Turbo input cache
+        if: steps.input-cache-save.outputs.cache_ok == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            work/narration.mp3
+            work/assets
+          key: printing-again-inputs-${{ runner.os }}-maya2-v1-sdturbo-43-v1
       - name: Create full-script Hindi timing from measured narration (no ASR)
         shell: bash
         run: |
@@ -210,28 +232,6 @@ jobs:
           sha256sum renders/printing-again/why-companies-printing-again-final.mp4 > evidence/printing-again/sha256.txt
           cp motion/printing-again/index.html evidence/printing-again/index.html
           cp tools/why-companies-printing-again/build_motion.py evidence/printing-again/build_motion.py
-      - name: Save reusable Maya2 narration and SD Turbo input cache
-        if: steps.input-cache.outputs.cache-hit != 'true'
-        id: input-cache-save
-        shell: bash
-        run: |
-          set -euo pipefail
-          SIZE_MB=$(du -sm work/narration.mp3 work/assets | awk '{sum += $1} END {print sum+0}')
-          echo "Narration + 43 source images cache: ${SIZE_MB} MB"
-          if [ "$SIZE_MB" -gt 0 ] && [ "$SIZE_MB" -le 500 ]; then
-            echo "cache_ok=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "cache_ok=false" >> "$GITHUB_OUTPUT"
-            echo "Skipping input cache save: empty or above 500 MB budget."
-          fi
-      - name: Save reusable Maya2 narration and SD Turbo input cache
-        if: steps.input-cache-save.outputs.cache_ok == 'true'
-        uses: actions/cache/save@v4
-        with:
-          path: |
-            work/narration.mp3
-            work/assets
-          key: printing-again-inputs-${{ runner.os }}-maya2-v1-sdturbo-43-v1
       - name: Publish final video and complete production evidence
         uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65
         with:
