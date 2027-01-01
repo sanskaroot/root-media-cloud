@@ -48,3 +48,12 @@ The v7.4 sentence-to-scene visual standard now has a technically verified refere
 - Topic production chronology: [WHY_BIG_COMPANIES_PRINTING_AGAIN_20270102.md](WHY_BIG_COMPANIES_PRINTING_AGAIN_20270102.md)
 - Future productions must read the master benchmark before work, while retaining the v7.4 rule that every sentence/semantic beat needs a distinct, purposeful visual treatment.
 - Important caveats: Hindi timing in this reference is authored phrase-weighted estimation, not word-level forced alignment; contact-sheet/PNG integrity is not human visual approval.
+
+
+## Next benchmark creative upgrade registered — 2027-01-02
+
+- User approved the Printing Again video’s voice/text synchronization and overall typography direction, and requested specific improvements for the next benchmark: remove the recurring thin yellow bottom line; use restrained multi-colour emphasis in large headlines; slow text entrances/exits with readable holds; remove dark flashes between image changes; use varied, slower image motion; and expand into designed backgrounds, framed image windows, picture-in-picture and split-screen editorial compositions.
+- Full creative specification, timing ranges, layout grammar, transition rules, technical implementation guidance, acceptance gates and research references are registered in `register/NEXT_VIDEO_CINEMATIC_EDITING_UPGRADE_20270102.md`.
+- This defines the next benchmark as **v7.5 Cinematic Editorial Composition**, additive to v7.4 sentence-to-scene zero-repeat rules. It does not alter the existing Printing Again MP4 or Release.
+- Preserve narration/voice quality, authored timing limitations, Devanagari shaping, mobile readability, free-first tooling, HyperFrames + GSAP + Three.js, FFmpeg QC and GitHub Releases delivery.
+- **Status:** REGISTERED for the next video only. No renderer code, workflow, existing video or Release changed in this registration.
