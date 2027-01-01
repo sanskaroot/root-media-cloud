@@ -3050,3 +3050,20 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 
 
 - **M4-R11 final readback:** production register records exact 43 storyboard image references, corrected 43-scene validation, input-cache fallback repair, checksum verification and latest workflow commit `74392a8d82c59eada5b6b94b74917b86a87237e7`. Runtime execution remains pending; no GREEN claim.
+
+
+## 2027-01-02 — Printing Again PR #187 and prior-run evidence update
+
+- Production register remains the detailed source of truth: `register/WHY_BIG_COMPANIES_PRINTING_AGAIN_20270102.md`, branch `fix/printing-again-end-to-end-20270102`.
+- PR #187: https://github.com/sanskaroot/root-media-cloud/pull/187; head `5d633dbc13122b2dceb4ad12f46f65381b7ad92e`; open, not merged at this readback.
+- Rechecked failed prior run #38 / job `164726564410`: input cache HIT; existing Maya2 narration + all 43 PNGs reused; narration full-decode passed; measured duration 97.656 s; authored Hindi timing JSON validated (29 phrases / 252 tokens); failure was the old builder's `voice window too short: 01_digital_future.png`. This failure predates the PR correction and is not evidence against the new builder.
+- PR head workflow checks observed: most unrelated contract suites successful; two SANSKAROOT KIDS render checks failed and two Whisper preflight runs were still in progress at readback. These are not the Printing Again render workflow. No merge or new render triggered yet.
+- Explicit next gate: resolve/confirm PR check policy and merge the reviewed correction; then run the Printing Again workflow on the merged head, confirm storyboard checkpoint, then render/mux/QC/Release. Preserve the input cache; do not regenerate TTS or images.
+- Status: REGISTER UPDATED; PR merge/render pending. No final MP4/Release claimed.
+
+
+## Printing Again PR #187 — current execution gate — 2027-01-02
+- Detailed production state: `register/WHY_BIG_COMPANIES_PRINTING_AGAIN_20270102.md`.
+- Prior Run #38 proves the existing narration and 43 images were reused and validated; the old builder failed only at `voice window too short: 01_digital_future.png`.
+- Corrected scheduler, regression tests and stage checkpoints are proposed in PR #187. Do not regenerate source media.
+- PR #187 head is being kept synchronized with the latest main register to avoid a register-only merge conflict. Merge and runtime render remain pending; no MP4/Release success claim.
