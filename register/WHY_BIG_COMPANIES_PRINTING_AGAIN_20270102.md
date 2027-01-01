@@ -4,7 +4,7 @@
 **Video ID:** `kn2DN16uOys`
 **Production batch:** `why-companies-printing-again`
 **Date:** 2027-01-02
-**Status:** M1 script prepared; M2 TTS queued by workflow commit; later milestones pending evidence.
+**Status:** M1 GREEN; M2 GREEN (Maya2 TTS MP3 and QC published); M3 SD Turbo batch implementation in progress.
 
 ## Locked production pipeline
 1. Hindi narration using the already-deployed Modal Maya2 Native v4.0 endpoint and locked `suraj_maya2` voice.
@@ -75,8 +75,8 @@
 | Milestone | Acceptance evidence | Status |
 |---|---|---|
 | M1 — Script | Script recorded above | READY |
-| M2 — Maya2 TTS | Successful workflow, MP3 QC, SHA-256, Release asset | PENDING |
-| M3 — SD Turbo | Image batch files and visible Release assets | PENDING |
+| M2 — Maya2 TTS | Run 53183713141 success; MP3/QC published to Release; SHA-256 recorded in report | GREEN |
+| M3 — SD Turbo | Dedicated 8-scene CPU batch, PNGs published directly to Release; pending run evidence | IN PROGRESS |
 | M4 — Motion | HyperFrames/GSAP/Three.js build and render evidence | PENDING |
 | M5 — Final | FFprobe + full FFmpeg decode + SHA-256 + Release asset | PENDING |
 
