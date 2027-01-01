@@ -85,7 +85,7 @@ def main():
  words=load_timing_words(a.words)
  marks=[];cursor=0
  for anchor,items in GROUPS:
-  idx,score=find_anchor(anchor,words,cursor); marks.append((words[idx]["start"],anchor,items,score));cursor=idx
+  idx,score=find_anchor(anchor,words,cursor); marks.append((words[idx]["start"],anchor,items,score));cursor=idx+1
  scene_specs=[]
  for k,(start,anchor,items,score) in enumerate(marks):
   end=marks[k+1][0] if k+1<len(marks) else a.audio_duration
