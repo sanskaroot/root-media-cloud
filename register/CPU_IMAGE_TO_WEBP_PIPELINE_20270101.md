@@ -79,3 +79,12 @@ The upstream `stabilityai/sdxl-turbo` model card uses the Stability AI Community
 - SDXL Turbo may be used for an isolated technical evaluation only after reading and accepting the upstream terms.
 - Do not publish SDXL Turbo-derived assets for monetized/commercial Sanskaroot content until the applicable commercial-use permission is verified.
 - The primary FLUX.2 Klein candidate also requires its own model/checkpoint license review before commercial production use.
+
+
+## Root-cause correction — 2027-01-01
+- Failed run: `53141595196` (step 8, Generate PNG and animate WebP).
+- Exact exception: `FileNotFoundError: FastSD completed but no new PNG was found in its reported output directory`.
+- Evidence from FastSD logs: `Output path : /home/runner/work/_temp/fastsdcpu/results`; OpenVINO inference and NSFW check completed. The failure was in our output-discovery assumption, not model inference.
+- Corrective change in `tools/cpu-image-webp/run_fastsd_image.py`: inspect FastSD's reported results directory and default results directory; detect newly created/modified PNG, JPG, JPEG or WebP files; normalize the actual output to a validated PNG before FFmpeg encoding. The previous code only searched for `.png`, which did not match FastSD's possible JPEG output.
+- Fix commit: `a1dba81347ed8fce42b2fc9616de21298de48b11`.
+- Re-run and Release evidence: pending; do not mark GREEN until new PNG + animated WebP + Release are verified.
