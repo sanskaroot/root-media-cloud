@@ -121,3 +121,12 @@
 - SECURITY & EXECUTION-BOUNDARY: no design mutation, image generation, API key/secret, paid provider or user asset change.
 - BLOCKERS: verify export route and transparent PNG support; verify painterly capability without new key/provider. No PNGs generated.
 - STATUS: PARTIAL — discovery GREEN; production gated on verified capability.
+
+
+### ComfyUI fork word-PNG production pipeline — 2027-01-01
+
+- USER AUTHORIZATION: use sanskaroot/ComfyUI for the Howrah Bridge + Gutkha 245-word PNG production. This supersedes OpenTempl as primary image engine; retain the canonical script, storyboard, IDs and exact inventory.
+- Target: separate 1080×1920 transparent PNG per word occurrence; cinematic/painterly scene-specific imagery, not a composite poster or plain text card. Preserve exact Hindi/English tokens and matras.
+- Sequence: inspect fork and runtime configuration; implement API-format workflow + batch runner and manifest validation; run 3-word pilot only against an already-authorized reachable ComfyUI runtime; verify actual PNG dimensions, alpha, IDs, inventory mapping and quality; batch 245 only after pilot passes.
+- Boundary: source code is not a running inference server. No paid API, cloud GPU, new credential, external provider, guessed endpoint, chat image generation, or secret in Git/logs. Do not claim generation without actual PNG files and QC.
+- STATUS: PARTIAL — fork identified; source and runtime inspection pending.
