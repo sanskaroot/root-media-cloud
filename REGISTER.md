@@ -2889,3 +2889,36 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - Target: 10 separate short I2V clips (one per SDXS PNG), each encoded as its own optimized looping GIF. Preserve MP4 intermediates and source PNGs; publish GIFs + manifest + per-image generation/encoding timings.
 - The 2m39s timing from camera-motion run #4 applies only to that zoompan experiment, not true I2V generation.
 - Focused register: `register/SDXS_GIF_MOTION_PILOT_20270101.md` on `feat/sdxs-gif-motion-pilot-20270101`.
+
+
+### Gemini then NVIDIA API image-generation pilot — registered first (2027-01-01)
+
+**User authorization and exact order**
+- User confirmed the existing GitHub Actions repository secret names: `GEMINI_API_KEY` and `NVIDIA_API_KEY`. Secret values are not readable through the GitHub file connector and must never be requested in chat or printed in logs.
+- Test order is strict: (1) Gemini image generation first; (2) NVIDIA image generation only after Gemini test completes successfully. Use the same authored prompt for fair visual comparison.
+- Repository: `sanskaroot/root-media-cloud`; feature branch: `feat/gemini-nvidia-image-api-test-20270101`; base: `main`.
+- Target is one PNG from each provider, separate output files and provider-specific timing/status. Do not change or delete existing SDXS outputs or workflows.
+
+**Provider API preflight**
+- Gemini image generation: official Gemini API supports image output through `generateContent` with image-capable models. Candidate model: `gemini-2.5-flash-image` (deprecated March 15, 2027 according to current docs); prefer a currently supported image model only after checking API compatibility. Official docs: https://docs.cloud.google.com/gemini/platform/models/capabilities/image-generation
+- NVIDIA: official Visual Generative AI docs list image-generation endpoints including FLUX.2-klein-4b and OpenAI-compatible image generation. Public hosted endpoint/model API differs from self-hosted NIM container API; implement only against the documented hosted endpoint for the user's NVIDIA API key. References: https://build.nvidia.com/black-forest-labs/flux_2-klein-4b/apireference and https://docs.nvidia.com/nim/visual-genai/latest/api/openai-image-generation.html
+- API availability, key scope, model access, quotas, and billing are not assumed. Fail closed on non-success HTTP response; never retry blindly on billing/quota/auth errors.
+
+**Workflow requirements**
+- Manual-only GitHub Actions workflow, on feature branch; no push/PR/schedule trigger and no automatic dispatch.
+- Secret names only: `GEMINI_API_KEY`, `NVIDIA_API_KEY`. Do not echo secrets, include them in command-line arguments, artifacts, manifests, or exception text. Mask values and send via Authorization/header or query only as required by official provider contract.
+- One fixed, harmless sample prompt, one image per provider, sequential order Gemini then NVIDIA. NVIDIA step must have an explicit `needs: gemini` dependency or equivalent sequential job gating.
+- Save outputs under a dedicated run folder; upload separate provider PNGs and sanitized timing/status manifest as Actions artifact. Do not publish a Release until both providers have succeeded and user has reviewed outputs.
+- Record HTTP status, model ID, image dimensions, generation duration, total workflow duration; do not record request headers, keys, or full provider error bodies if they might contain sensitive data.
+- No paid plan changes, new credentials, or billing activation. Existing provider quotas/pricing must be respected; one request per provider only. If provider pricing/free entitlement cannot be established, report that limitation before invoking.
+- No direct API call is available from this chat runtime because GitHub Secrets are not exposed to the assistant. The GitHub Actions runner must execute the test. The connected GitHub toolset has no workflow-dispatch action; after implementation and static validation, user may need to click the manual Run workflow button. Do not claim an API test ran until run logs and PNG artifacts prove it.
+
+**Known mistakes to avoid**
+- Assuming a secret exists merely because the user says it was saved; do not attempt to read secret values.
+- Mixing Gemini and NVIDIA tests in parallel; user explicitly requested Gemini first.
+- Guessing obsolete model IDs, hosted endpoint paths, or response schemas; use current official API docs.
+- Assuming NVIDIA self-hosted NIM container endpoints are the same as hosted NVIDIA API Catalog endpoints.
+- Logging tokens or raw provider responses.
+- Claiming success without PNG files, provider timings, and run evidence.
+
+**Status at registration:** REGISTERED. No provider API has been called; no image generated; no secret value accessed. Next: implement isolated manual workflow on this branch, validate source, then provide run link. Workflow dispatch may require user click because connected GitHub actions are read/write files but do not expose workflow dispatch.
