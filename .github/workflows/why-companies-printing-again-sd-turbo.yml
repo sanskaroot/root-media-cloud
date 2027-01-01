@@ -1,0 +1,58 @@
+name: SD Turbo scene batch — printing again explainer
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/why-companies-printing-again/sd_turbo_batch.py'
+      - '.github/workflows/why-companies-printing-again-sd-turbo.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: why-companies-printing-again-sd-turbo
+  cancel-in-progress: false
+env:
+  HF_HUB_DISABLE_TELEMETRY: "1"
+  OMP_NUM_THREADS: "2"
+  MKL_NUM_THREADS: "2"
+  TORCH_NUM_THREADS: "2"
+  TOKENIZERS_PARALLELISM: "false"
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Inspect CPU and disk
+        run: |
+          echo "CPU_COUNT=$(nproc)"
+          free -h
+          df -h
+          test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 8000000
+      - name: Install pinned CPU image runtime
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "torch==2.8.0" "torchvision==0.23.0" --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install "diffusers==0.35.2" "transformers==4.57.1" "accelerate==1.11.0" "huggingface_hub==0.36.0" "safetensors==0.6.2" "Pillow==11.3.0"
+          python -c "import torch,diffusers; print(torch.__version__,diffusers.__version__); assert not torch.cuda.is_available()"
+      - name: Generate eight SD Turbo + TAESD scene PNGs
+        run: python tools/why-companies-printing-again/sd_turbo_batch.py
+      - name: Publish PNGs and manifest to GitHub Release
+        if: always()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: why-companies-printing-again-sd-turbo
+          name: Printing Again — SD Turbo scene batch
+          body: |
+            SD Turbo + TAESD, CPU-only, 8 story scenes, 512x512 PNG.
+            Each generated image is made directly visible as a release asset. Inspect the PNGs yourself; QC manifest includes SHA-256 and image validation.
+          draft: false
+          prerelease: true
+          files: |
+            output/why-companies-printing-again/sd-turbo/*.png
+            output/why-companies-printing-again/sd-turbo/manifest-sd-turbo.json
+          fail_on_unmatched_files: false
