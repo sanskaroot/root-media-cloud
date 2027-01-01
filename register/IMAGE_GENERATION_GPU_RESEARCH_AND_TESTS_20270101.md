@@ -199,3 +199,36 @@ No Modal execution is authorized by this registration alone. Before any pilot:
 - Gemini/NVIDIA run #4: https://github.com/sanskaroot/root-media-cloud/actions/runs/53173057924
 - Gemini/NVIDIA run #5 (independent artifact inspection pending): https://github.com/sanskaroot/root-media-cloud/actions/runs/53173706254
 - Provider workflow: https://github.com/sanskaroot/root-media-cloud/actions/workflows/gemini-nvidia-image-test.yml
+
+
+---
+
+## 9. Dated amendment — three-model CPU benchmark (2027-01-01)
+
+**Register-first authorization:** User requested one identical prompt and five outputs per model (15 images total) on GitHub Actions CPU. Use the public repository's standard `ubuntu-24.04` runner only; no Modal, GPU, external image API, paid service, or secrets.
+
+**Model identities — keep them separate:**
+1. SDXS-512-DreamShaper — `IDKiro/sdxs-512-dreamshaper`; one step, guidance 0, 512×512.
+2. SD Turbo + TAESD — `stabilityai/sd-turbo` with `madebyollin/taesd` tiny VAE; four steps, guidance 0, 512×512. This is a distinct SD 2.1 distilled model, not the SDXS model.
+3. Hyper-SD SDXL — `stabilityai/stable-diffusion-xl-base-1.0` plus official `ByteDance/Hyper-SD` two-step SDXL LoRA; two steps, guidance 0, 512×512 for same-size comparison. SDXL's normal native resolution is larger; 512×512 is a controlled comparison setting, not a claim of its best native quality.
+
+**Fair-comparison contract:**
+- Exactly one fixed shared prompt for all three models.
+- Five fixed seeds (42–46), reused across each model.
+- Exactly five PNGs per model, no extra sampling, retries, or hidden batch expansion.
+- Sequential model jobs to avoid concurrent memory pressure.
+- Record model download/load time separately from each inference+save time and total wall time.
+- Save per-image metadata, model identifiers, seed, dimensions, steps, timings, bytes, SHA-256 and QC status.
+- Validate all 15 PNGs by Pillow decode and exact dimensions; upload artifacts even if a model job fails.
+- Do not mark a model successful unless all five image files pass QC.
+- Hyper-SD XL CPU may be RAM/disk/time constrained on a 4-core/16-GB runner. Capture the actual failure if so; do not silently change to a GPU or lower precision that changes the test contract.
+
+**Runner-cost boundary:** The repository is public. GitHub's current documentation says standard GitHub-hosted runners are free and unlimited for public repositories; larger runners are excluded. Use only standard `ubuntu-24.04`, not a larger runner. No claim that this applies to private repositories or that all storage/artifact/cache use is unlimited.
+
+**User's CPU-vs-GPU cost research (hypothesis, not verified benchmark):**
+- Modal CPU estimate: $0.00007–0.00009/sec; T4 estimate: $0.000150/sec.
+- User estimates GPU is 10×–40× lower cost per image for these three workloads due to shorter runtime.
+- User's GitHub Actions estimates: SDXS 5–20 sec/image; SD Turbo + TAESD 10–30 sec/image; Hyper-SD SDXL 1–3 min/image.
+- These are planning estimates only. The 15-image Actions run is the first controlled benchmark; report observed timings, not estimates as facts.
+
+**Status at registration:** PLAN REGISTERED; implementation and Actions run pending.
