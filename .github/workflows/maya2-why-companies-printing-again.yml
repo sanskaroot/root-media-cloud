@@ -1,0 +1,158 @@
+name: Maya2 TTS — Why Big Companies Are Printing Again
+
+on:
+  push:
+    paths:
+      - ".github/workflows/maya2-why-companies-printing-again.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: maya2-why-companies-printing-again
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Generate and master Maya2 Native v4.0 narration
+        env:
+          MODAL_VOICE_URL: https://srjsings--sanskaroot-maya2-cloner-maya2cloner-generate.us-east.modal.run
+          MODAL_VOICE_API_KEY: ${{ secrets.MODAL_VOICE_API_KEY }}
+        run: |
+          cat > why-companies-printing-again-script.txt <<'SCRIPT'
+          सोचिए...
+
+          जिस दुनिया ने हमें सिखाया कि भविष्य डिजिटल है...
+          आज वही दुनिया अपने सबसे जरूरी डेटा का प्रिंटआउट क्यों निकाल रही है?
+
+          दुनिया भर में साइबर हमलों और डिजिटल सिस्टम की परेशानियों ने एक बड़ा सवाल खड़ा कर दिया है।
+
+          अगर आपका बैंकिंग सिस्टम बंद हो जाए...
+          आपका क्लाउड अकाउंट खुलना बंद हो जाए...
+          और आपके जरूरी डिजिटल दस्तावेज़ अचानक आपके हाथ से निकल जाएँ...
+          तो आपके पास क्या बचेगा?
+
+          हाल ही में Xerox के शेयर में जबरदस्त उछाल देखने को मिला।
+
+          लेकिन असली कहानी सिर्फ एक कंपनी के शेयर की नहीं है।
+
+          असली कहानी है उस भरोसे की, जो हमने डिजिटल सिस्टम पर कर लिया है।
+
+          बांग्लादेश में कई बैंकों की ऑनलाइन सेवाएँ प्रभावित हुईं।
+          पुर्तगाल में बड़े बैंक की डिजिटल सेवाओं पर साइबर हमले का असर पड़ा।
+          फ्रांस में बड़े वित्तीय साइबर हमले की आशंका सामने आई।
+          और भारत में भी बैंकिंग साइबर फ्रॉड के मामले सामने आते रहे हैं।
+
+          अब एक मिनट रुककर अपने बारे में सोचिए।
+
+          आपका बैंक स्टेटमेंट...
+          आपकी प्रॉपर्टी के कागज़...
+          आपके इंश्योरेंस के दस्तावेज़...
+          आपके जरूरी पहचान और वित्तीय रिकॉर्ड...
+
+          क्या इन सबकी सुरक्षित कॉपी आपके पास है?
+
+          याद रखिए...
+
+          डिजिटल सुविधा जरूरी है।
+          लेकिन डिजिटल सिस्टम पर निर्भरता के साथ जोखिम भी आता है।
+
+          अपने महत्वपूर्ण दस्तावेज़ों की सुरक्षित प्रिंट कॉपी रखिए।
+          साथ ही उनका सुरक्षित डिजिटल बैकअप भी बनाकर रखिए।
+
+          क्योंकि असली समझदारी सिर्फ डेटा सेव करने में नहीं...
+          बल्कि मुश्किल वक्त में उस डेटा तक पहुँच बनाए रखने में है।
+
+          डिजिटल रहिए, लेकिन पूरी तरह डिजिटल सिस्टम के भरोसे मत रहिए।
+          SCRIPT
+
+          python3 - <<'PY'
+          import os, sys, json, hashlib, subprocess
+          from pathlib import Path
+          from urllib.error import HTTPError, URLError
+
+          sys.path.insert(0, "explainer-engine-v6/voice-clone-modal")
+          from clone_client import call_modal_clone, master_broadcast_voice
+
+          url = os.environ.get("MODAL_VOICE_URL", "").strip()
+          key = os.environ.get("MODAL_VOICE_API_KEY", "").strip()
+          if not url or not key:
+              raise SystemExit("BLOCKED: required Modal credential is not configured.")
+          script = Path("why-companies-printing-again-script.txt").read_text(encoding="utf-8").strip()
+          print(f"[MAYA2] Script chars={len(script)}; voice=suraj_maya2; language=hi")
+          try:
+              wav = call_modal_clone(
+                  url=url, api_key=key, text=script,
+                  voice_name="suraj_maya2", language_id="hi",
+                  exaggeration=0.45, cfg_weight=0.55,
+                  temperature=0.65, seed=42
+              )
+          except HTTPError as exc:
+              detail = exc.read().decode("utf-8", "replace")[:2000]
+              print(f"[MAYA2] HTTP {exc.code}; response={detail}")
+              raise SystemExit("BLOCKED: Maya2 endpoint rejected synthesis request.")
+          except URLError as exc:
+              print(f"[MAYA2] Connection error: {exc.reason}")
+              raise SystemExit("BLOCKED: Maya2 endpoint could not be reached.")
+          if len(wav) < 10000 or not wav.startswith(b"RIFF"):
+              raise SystemExit(f"BLOCKED: endpoint did not return a valid WAV ({len(wav)} bytes).")
+
+          Path("why-companies-printing-again-raw.wav").write_bytes(wav)
+          out = Path("renders/why-companies-printing-again-suraj-maya2.mp3")
+          master_broadcast_voice(Path("why-companies-printing-again-raw.wav"), out, speed=1.0)
+
+          probe = subprocess.check_output([
+              "ffprobe", "-v", "error", "-show_entries",
+              "format=duration,size:stream=codec_name,sample_rate,channels",
+              "-of", "json", str(out)
+          ], text=True)
+          info = json.loads(probe)
+          duration = float(info["format"]["duration"])
+          stream = info["streams"][0]
+          if duration < 35.0 or duration > 240.0:
+              raise SystemExit(f"BLOCKED: duration {duration:.2f}s outside 35–240s acceptance window.")
+          if stream.get("codec_name") != "mp3" or stream.get("sample_rate") != "48000" or stream.get("channels") != 1:
+              raise SystemExit(f"BLOCKED: unexpected audio stream: {stream}")
+          decode = subprocess.run(["ffmpeg", "-v", "error", "-i", str(out), "-f", "null", "-"], capture_output=True, text=True)
+          if decode.returncode:
+              raise SystemExit("BLOCKED: MP3 decode QC failed: " + decode.stderr[-1500:])
+          digest = hashlib.sha256(out.read_bytes()).hexdigest()
+          qc = {
+              "source_video_id": "kn2DN16uOys",
+              "engine": "Maya2 Native v4.0",
+              "voice_id": "suraj_maya2",
+              "language": "hi",
+              "duration_seconds": round(duration, 3),
+              "codec": stream.get("codec_name"),
+              "sample_rate": stream.get("sample_rate"),
+              "channels": stream.get("channels"),
+              "size_bytes": out.stat().st_size,
+              "sha256": digest,
+              "decode_qc": "PASS",
+              "mastering": "clone_client.master_broadcast_voice(speed=1.0)"
+          }
+          Path("renders/why-companies-printing-again-qc.json").write_text(json.dumps(qc, ensure_ascii=False, indent=2)+"\\n", encoding="utf-8")
+          print("[QC] " + json.dumps(qc, ensure_ascii=False))
+          PY
+
+      - name: Publish verified MP3 and QC to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="why-companies-printing-again-maya2-tts"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "Why Big Companies Are Printing Again — Maya2 Hindi TTS" --notes "Maya2 Native v4.0 locked suraj_maya2 narration. QC manifest included."
+          fi
+          gh release upload "$TAG" renders/why-companies-printing-again-suraj-maya2.mp3 renders/why-companies-printing-again-qc.json --clobber
