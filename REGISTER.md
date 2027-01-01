@@ -2271,3 +2271,16 @@ This entry follows the corrective audit registered immediately above. It records
 **BLOCKER:** run the corrected workflow and verify overall conclusion, artifact contents and QC. Static source readback is not runtime validation.
 
 **STATUS:** SOURCE/DOCUMENTATION GREEN by GitHub readback; RUNTIME PARTIAL pending corrected Actions run; full 29-shot production NOT STARTED.
+
+
+### Documentation follow-up readback — 2027-01-01
+
+- Production register mandatory reads were corrected in commit `e503cc4643a4adb2c1931674f8a97deae6159d86`; blob SHA `5fe03894b89bfe876ead27e213414880411f450b`. Removed legacy v7.4 builder files from this project's mandatory execution reads and replaced them with Blender scripts/workflow and the authoritative production plan.
+- Production register stale “No TTS or video render has been run yet” statement and old v7.4 assembly instruction were corrected in the same commit.
+- Production plan literal backslash-newline artifacts were normalized in commit `cf46405caea5ebb8cd969f62920f7c2102c8e65d`; blob SHA `4eb341bc224b903a6666d44b94b8c5b942a5e152`.
+- Final readback confirms plan header now states Blender environment preflight PASS and proof render stages reported PASS; production register header reflects SCRIPT GREEN / VOICE GREEN / proof output reported PASS / overall workflow PARTIAL.
+- Current workflow summary source contains a Python heredoc and no old nested `python3 -c '` block. The current workflow expression is literal `${{ github.ref }}`.
+- Historical v7.4 mentions elsewhere in the repository-wide MASTER_REGISTER refer to other productions or historical records; they were not deleted. Only this project's production-register execution dependencies were removed.
+- **No runtime claim:** the corrected workflow has not yet been dispatched. Source readback is complete; shell/YAML validation and a clean Actions run remain outstanding.
+
+**LATEST STATUS:** documentation/source corrections committed and read back. Runtime remains PARTIAL pending a new proof run using the corrected summary step.
