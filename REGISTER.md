@@ -1,3 +1,19 @@
+# 🔒 ROOT MEDIA CLOUD — GOLDEN PUNCHLINE
+
+> **REGISTER FIRST → WORK SECOND → RESULT THIRD.**
+>
+> **NO REGISTER CHECK → NO WORK → NO CLAIM.**
+
+This is the mandatory operating rule for every human and AI agent working in Root Media Cloud. Before any implementation, edit, command, workflow run, retry, render, release, cleanup, or production decision:
+
+1. **REGISTER FIRST:** Read the latest root `REGISTER.md`, the relevant project/production register, and the applicable benchmark/process instructions. Check the latest commits, workflow runs, failures, decisions, approved scope, and existing assets.
+2. **WORK SECOND:** Only then act, following the registered process and approved scope. Prefer the smallest evidence-led correction; reuse verified work and never repeat completed or failed steps blindly.
+3. **RESULT THIRD:** Verify the actual output and tests before reporting. State GREEN / PARTIAL / BLOCKED with links, commit SHA, test evidence, and blockers. Never claim a run, render, QC, release, or success that has not been observed.
+
+**Hard stop:** If the relevant register has not been read, do not start work. If the register and live repository evidence disagree, stop and reconcile the discrepancy in the register before proceeding.
+
+---
+
 
 
 ## YouTube-published media retention cleanup + free GitHub uploader — 2026-12-17
