@@ -1,0 +1,264 @@
+name: AI Ki Seema — Cloudflare Asset Batch
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_generation:
+        description: "Explicitly authorize exactly five Cloudflare Workers AI image requests"
+        required: true
+        type: choice
+        options:
+          - "no"
+          - "yes"
+        default: "no"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ai-ki-seema-cloudflare-assets
+  cancel-in-progress: false
+
+jobs:
+  generate-assets:
+    if: ${{ inputs.confirm_generation == 'yes' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.11"
+      - name: Install pinned image validation dependency
+        run: python -m pip install --disable-pip-version-check Pillow==11.1.0
+      - name: Generate five topic-specific images sequentially
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "Missing CLOUDFLARE_ACCOUNT_ID secret"; exit 1; }
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "Missing CLOUDFLARE_API_TOKEN secret"; exit 1; }
+          mkdir -p output/original output/480x854
+          python - <<'PY'
+          import base64, hashlib, json, os, urllib.request, urllib.error
+          from pathlib import Path
+          from PIL import Image
+
+          account = os.environ["CLOUDFLARE_ACCOUNT_ID"]
+          token = os.environ["CLOUDFLARE_API_TOKEN"]
+          model = "@cf/black-forest-labs/flux-1-schnell"
+          prompts = json.loads(Path("videos/ai-ki-seema-sgcda9pk5uu/assets/prompts.json").read_text(encoding="utf-8"))
+          if len(prompts) != 5:
+              raise SystemExit(f"Expected exactly 5 approved prompts; got {len(prompts)}")
+          records = []
+          for item in prompts:
+              body = json.dumps({"prompt": item["prompt"], "steps": 4}).encode()
+              req = urllib.request.Request(
+                  f"https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/{model}",
+                  data=body,
+                  headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"},
+                  method="POST",
+              )
+              try:
+                  with urllib.request.urlopen(req, timeout=240) as response:
+                      headers = {k.lower(): v for k, v in response.headers.items()}
+                      payload = json.loads(response.read())
+              except urllib.error.HTTPError as exc:
+                  # Never print provider body, credentials, or headers. Stop immediately on any failure.
+                  raise SystemExit(f"Cloudflare HTTP {exc.code} for {item['id']}; no retry attempted")
+              if payload.get("success") is not True:
+                  errors = payload.get("errors") or []
+                  safe_codes = [str(e.get("code", "unknown"))[:80] for e in errors if isinstance(e, dict)]
+                  raise SystemExit(f"Cloudflare inference failed for {item['id']}; safe error codes={safe_codes}; no retry attempted")
+              encoded = (payload.get("result") or {}).get("image")
+              if not isinstance(encoded, str) or not encoded:
+                  raise SystemExit(f"No image returned for {item['id']}")
+              raw = base64.b64decode(encoded, validate=True)
+              if raw.startswith(b"\x89PNG\r\n\x1a\n"):
+                  ext, media_type = "png", "image/png"
+              elif raw.startswith(b"\xff\xd8\xff"):
+                  ext, media_type = "jpg", "image/jpeg"
+              else:
+                  raise SystemExit(f"Unrecognized image format for {item['id']}")
+              original_path = Path("output/original") / f"{item['id']}.{ext}"
+              original_path.write_bytes(raw)
+              with Image.open(original_path) as image:
+                  image.verify()
+              with Image.open(original_path) as image:
+                  source_dimensions = list(image.size)
+                  image = image.convert("RGB")
+                  target_ratio = 480 / 854
+                  source_ratio = image.width / image.height
+                  if source_ratio > target_ratio:
+                      new_width = round(image.height * target_ratio)
+                      left = (image.width - new_width) // 2
+                      image = image.crop((left, 0, left + new_width, image.height))
+                  else:
+                      new_height = round(image.width / target_ratio)
+                      top = (image.height - new_height) // 2
+                      image = image.crop((0, top, image.width, top + new_height))
+                  image = image.resize((480, 854), Image.Resampling.LANCZOS)
+                  derivative = Path("output/480x854") / f"{item['id']}-480x854.jpg"
+                  image.save(derivative, "JPEG", quality=92, optimize=True)
+              with Image.open(derivative) as image:
+                  image.verify()
+              with Image.open(derivative) as image:
+                  if image.size != (480, 854):
+                      raise SystemExit(f"Wrong derivative dimensions for {item['id']}: {image.size}")
+              usage = {k: v for k, v in headers.items() if "neuron" in k or "usage" in k or "cf-ai" in k}
+              result_usage = (payload.get("result") or {}).get("usage")
+              if isinstance(result_usage, dict):
+                  usage["result.usage"] = result_usage
+              records.append({
+                  "asset_id": item["token_id"],
+                  "token_id": item["token_id"],
+                  "scene_id": item["scene_id"],
+                  "filename": derivative.name,
+                  "original_filename": original_path.name,
+                  "media_type": media_type,
+                  "source_dimensions": source_dimensions,
+                  "derivative_dimensions": [480, 854],
+                  "original_sha256": hashlib.sha256(raw).hexdigest(),
+                  "derivative_sha256": hashlib.sha256(derivative.read_bytes()).hexdigest(),
+                  "original_bytes": len(raw),
+                  "derivative_bytes": derivative.stat().st_size,
+                  "model": model,
+                  "steps": 4,
+                  "usage_fields_returned": usage,
+              })
+              print(json.dumps({"completed": item["token_id"], "dimensions": [480, 854], "usage_fields_returned": usage}, ensure_ascii=False))
+          report = {
+              "provider": "Cloudflare Workers AI",
+              "model": model,
+              "video_id": "SgcDA9PK5UU",
+              "image_count": len(records),
+              "steps_per_image": 4,
+              "derivative": "480x854 JPEG, 9:16 post-inference crop/resize",
+              "billing_note": "Post-inference resize does not reduce inference Neurons. API schema used prompt and steps only; no paid billing or quota changes are made by this workflow.",
+              "measured_total_neurons": None,
+              "meter_note": "Only report usage when identifiable fields are returned by the provider; otherwise check the Cloudflare dashboard.",
+              "assets": records,
+          }
+          Path("output/usage-report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+          manifest_assets = []
+          for record in records:
+              manifest_assets.append({
+                  "asset_id": record["asset_id"],
+                  "role": "background",
+                  "media_type": "image/jpeg",
+                  "sha256": record["derivative_sha256"],
+                  "source_kind": "generated_fixture",
+                  "source_reference": "Cloudflare Workers AI FLUX.1 Schnell; source video SgcDA9PK5UU; original prompt in videos/ai-ki-seema-sgcda9pk5uu/assets/prompts.json",
+                  "asset_path": "assets/" + record["filename"],
+                  "license_id": "cloudflare-workers-ai-terms-review-pending",
+                  "attribution": "Generated for Sanskaroot Root Media Cloud; provider terms review pending",
+                  "commercial_use": False,
+                  "redistribution_allowed": False,
+                  "rights_review_status": "pending",
+              })
+          manifest = {"schema_version":"1.0.0","kind":"asset_manifest","manifest_id":"ai-seema-assets-v1","assets":manifest_assets}
+          Path("output/manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+          if len(records) != 5:
+              raise SystemExit("Expected exactly five completed images")
+          print("PASS: 5 original image responses, 5 verified 480x854 derivatives, hashes and manifest prepared.")
+          PY
+      - name: Prepare per-video release bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp videos/ai-ki-seema-sgcda9pk5uu/source.md output/source.md
+          cp videos/ai-ki-seema-sgcda9pk5uu/script.md output/script.md
+          cp videos/ai-ki-seema-sgcda9pk5uu/storyboard.md output/storyboard.md
+          cp videos/ai-ki-seema-sgcda9pk5uu/design.md output/design.md
+          cp videos/ai-ki-seema-sgcda9pk5uu/credits.md output/credits.md
+          cp videos/ai-ki-seema-sgcda9pk5uu/assets/prompts.json output/prompts.json
+          (cd output && find original 480x854 -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - name: Create dedicated per-video asset Release
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65
+        with:
+          tag_name: ai-ki-seema-sgcda9pk5uu-assets-v1
+          name: AI की सीमा — Video Assets v1
+          body: |
+            Five topic-specific Cloudflare Workers AI visual assets for source video SgcDA9PK5UU.
+            Includes original inference images, verified 480x854 vertical derivatives, original narration script, storyboard, prompts, metadata, hashes and rights status.
+            Commercial use and redistribution remain unapproved pending rights review.
+          files: |
+            output/original/*
+            output/480x854/*
+            output/source.md
+            output/script.md
+            output/storyboard.md
+            output/design.md
+            output/credits.md
+            output/prompts.json
+            output/manifest.json
+            output/usage-report.json
+            output/SHA256SUMS
+          fail_on_unmatched_files: true
+          overwrite_files: true
+      - name: Append verified assets to central JSON library
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("library/library.json")
+          legacy = json.loads(Path("library/assets/printing-again-v1.json").read_text(encoding="utf-8"))
+          if p.exists():
+              library = json.loads(p.read_text(encoding="utf-8"))
+          else:
+              library = {
+                  "schema_version": "1.0.0",
+                  "library_id": "sanskaroot-visual-assets",
+                  "description": "Central append-only asset catalogue. Legacy entries are preserved verbatim in legacy_assets; new records include stable token IDs and checksums.",
+                  "legacy_sources": ["library/assets/printing-again-v1.json"],
+                  "legacy_assets": legacy.get("assets", []),
+                  "assets": []
+              }
+          if library.get("library_id") != "sanskaroot-visual-assets":
+              raise SystemExit("Unexpected library_id; refusing to overwrite")
+          report = json.loads(Path("output/usage-report.json").read_text(encoding="utf-8"))
+          tag = "ai-ki-seema-sgcda9pk5uu-assets-v1"
+          base = "https://github.com/sanskaroot/root-media-cloud/releases/download/" + tag + "/"
+          existing = {x.get("token_id") for x in library.get("assets", [])}
+          for item in report["assets"]:
+              token_id = item["token_id"]
+              if token_id in existing:
+                  raise SystemExit("Duplicate token_id; refusing append: " + token_id)
+              library["assets"].append({
+                  "asset_id": item["asset_id"],
+                  "token_id": token_id,
+                  "source_video": "SgcDA9PK5UU",
+                  "scene_id": item["scene_id"],
+                  "role": "background",
+                  "filename": item["filename"],
+                  "release_url": base + item["filename"],
+                  "sha256": item["derivative_sha256"],
+                  "media_type": "image/jpeg",
+                  "dimensions": "480x854",
+                  "source_kind": "generated_fixture",
+                  "provider": "Cloudflare Workers AI",
+                  "model": item["model"],
+                  "license_id": "cloudflare-workers-ai-terms-review-pending",
+                  "commercial_use": False,
+                  "redistribution_allowed": False,
+                  "rights_review_status": "pending",
+                  "status": "needs_review",
+                  "tags": ["ai-ki-seema", "SgcDA9PK5UU", "scene-" + item["scene_id"], "visual-asset"]
+              })
+          library["asset_count"] = len(library.get("legacy_assets", [])) + len(library.get("assets", []))
+          p.parent.mkdir(parents=True, exist_ok=True)
+          p.write_text(json.dumps(library, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add library/library.json
+          git commit -m "Register AI ki Seema verified visual assets"
+          git push
