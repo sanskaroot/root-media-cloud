@@ -78,7 +78,7 @@ def sanitized_gemini_error(response):
             if isinstance(status, str):
                 safe["provider_status"] = status[:80]
             if isinstance(message, str):
-                safe["message"] = " ".join(message.split())[:360]
+                safe["message"] = " ".join(message.split())[:800]
             details = error.get("details", [])
             if isinstance(details, list):
                 reasons, metrics = [], []
@@ -143,9 +143,20 @@ def nvidia():
     key = os.environ.get("NVIDIA_API_KEY")
     if not key:
         fail("nvidia", 0, "MISSING_SECRET")
-    model = "black-forest-labs/flux.2-klein-4b"
-    url = "https://ai.api.nvidia.com/v1/genai/black-forest-labs/flux.2-klein-4b"
-    payload = {"prompt": PROMPT, "width": 1024, "height": 1024, "steps": 4, "samples": 1}
+    # Switched from black-forest-labs/flux.2-klein-4b (globally returning CONTENT_FILTERED on NIM since Dec 19, 2026)
+    model = "stabilityai/stable-diffusion-3-medium"
+    url = "https://ai.api.nvidia.com/v1/genai/stabilityai/stable-diffusion-3-medium"
+    payload = {
+        "prompt": PROMPT,
+        "cfg_scale": 5,
+        "aspect_ratio": "1:1",
+        "seed": 42,
+        "steps": 30,
+        "negative_prompt": "blurry, watermark, text, distorted",
+        "mode": "text-to-image",
+        "model": "sd3",
+        "output_format": "jpeg",
+    }
     start = time.monotonic()
     try:
         response = requests.post(
@@ -157,19 +168,30 @@ def nvidia():
         fail("nvidia", 0, type(exc).__name__)
     elapsed = time.monotonic() - start
     if response.status_code != 200:
-        fail("nvidia", response.status_code, "PROVIDER_HTTP_ERROR")
+        fail("nvidia", response.status_code, "PROVIDER_HTTP_ERROR", {"model": model})
     try:
         body = response.json()
-        raw = base64.b64decode(body["artifacts"][0]["base64"], validate=True)
-        finish = body["artifacts"][0].get("finishReason", "UNKNOWN")
-        if finish != "SUCCESS":
-            # Record only bounded, non-sensitive provider metadata; never raw response data.
-            fail("nvidia", response.status_code, f"FINISH_{str(finish)[:80]}",
-                 {"finish_reason": str(finish)[:80]})
+        if "artifacts" in body and body["artifacts"]:
+            art = body["artifacts"][0]
+            finish = art.get("finishReason", "SUCCESS")
+            if finish != "SUCCESS":
+                fail("nvidia", response.status_code, f"FINISH_{str(finish)[:80]}",
+                     {"model": model, "finish_reason": str(finish)[:80]})
+            raw = base64.b64decode(art["base64"], validate=True)
+        elif "image" in body and isinstance(body["image"], str):
+            finish = body.get("finish_reason", "SUCCESS")
+            if finish != "SUCCESS":
+                fail("nvidia", response.status_code, f"FINISH_{str(finish)[:80]}",
+                     {"model": model, "finish_reason": str(finish)[:80]})
+            raw = base64.b64decode(body["image"], validate=True)
+        else:
+            fail("nvidia", response.status_code, "INVALID_IMAGE_RESPONSE_NO_IMAGE_FIELD",
+                 {"model": model, "keys": sorted(body.keys())[:10]})
     except SystemExit:
         raise
     except Exception as exc:
-        fail("nvidia", response.status_code, f"INVALID_IMAGE_RESPONSE_{type(exc).__name__}")
+        fail("nvidia", response.status_code, f"INVALID_IMAGE_RESPONSE_{type(exc).__name__}",
+             {"model": model})
     save_result("nvidia", model, raw, "jpg", elapsed, response.status_code)
 
 
