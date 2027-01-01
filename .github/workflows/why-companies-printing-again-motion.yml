@@ -1,6 +1,11 @@
 name: Printing Again — Motion Assembly
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/why-companies-printing-again/build_motion.py'
+      - '.github/workflows/why-companies-printing-again-motion.yml'
 permissions:
   contents: write
 concurrency:
