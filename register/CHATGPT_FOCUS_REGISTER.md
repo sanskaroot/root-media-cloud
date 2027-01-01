@@ -280,3 +280,5 @@ Run #14 (`53145059233`) successfully generated PNG (295,998 bytes; SHA-256 `f838
 - Publish the generated PNG preview immediately before QC, then validate and publish WebP. Never cancel the run to change preview timing.
 - This OpenVINO SDXL Turbo conversion is research-use-only under the Stability AI Non-Commercial Research Community License. Do not use its output in commercial/monetized Sanskaroot content unless separately licensed.
 - Register and verify exact run evidence; never claim the image exists before the real Release asset is confirmed.
+
+- SDXL Turbo pilot implementation is isolated in `.github/workflows/sdxl-turbo-cpu-pilot.yml`; generator's guidance scale is environment-configurable and defaults to 1.0, preserving FLUX.2 Klein behavior. Do not trigger the pilot until the dedicated marker is committed and both registers have been read back.
