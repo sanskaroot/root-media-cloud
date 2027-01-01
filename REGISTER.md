@@ -2881,3 +2881,11 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - **Timing requirement:** record per-image model generation, FFmpeg encoding, and full workflow duration; preserve PNG inputs and publish artifact/Release only after frame/duration validation.
 - **Known errors to avoid:** infinite FFmpeg input; filter graph that cannot reach EOF; confusing camera motion with object motion; misreading “10 GIFs” as one 10-image slideshow; declaring success without release/artifact evidence; omitting timings/register updates.
 - **Focused register:** `register/SDXS_GIF_MOTION_PILOT_20270101.md` on branch `feat/sdxs-gif-motion-pilot-20270101`.
+
+### True image-to-video GIF feasibility gate (2027-01-01)
+- Real subject/environment animation requires an image-to-video model to synthesize temporally coherent frames. FFmpeg only encodes those frames to GIF; camera zoom/pan is not accepted as a substitute.
+- Candidate model for a free-GPU pilot: LTX-Video 2B distilled. Official project lists the 2B distilled checkpoint as the lower-VRAM/faster variant; Hugging Face Diffusers LTX guide indicates approximately 10 GB VRAM: https://github.com/Lightricks/LTX-Video ; https://github.com/huggingface/diffusers/blob/main/docs/source/en/api/pipelines/ltx_video.md
+- Execution gate: only test in a user-launched no-cost Colab GPU session if adequate GPU memory is actually allocated. No paid Runway/Fal/Replicate/Modal/Azure, no credentials, no surprise billing. If no suitable free GPU is available, stop BLOCKED rather than generating camera-only GIFs.
+- Target: 10 separate short I2V clips (one per SDXS PNG), each encoded as its own optimized looping GIF. Preserve MP4 intermediates and source PNGs; publish GIFs + manifest + per-image generation/encoding timings.
+- The 2m39s timing from camera-motion run #4 applies only to that zoompan experiment, not true I2V generation.
+- Focused register: `register/SDXS_GIF_MOTION_PILOT_20270101.md` on `feat/sdxs-gif-motion-pilot-20270101`.
