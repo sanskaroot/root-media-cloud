@@ -1,0 +1,105 @@
+name: Howrah Bridge Gutka — Blender 4-shot proof render
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: howrah-bridge-gutka-blender-proof-\${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  proof-render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg and Devanagari font
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core
+          ffmpeg -version | head -n 1
+
+      - name: Download pinned Blender 5.2.5
+        shell: bash
+        run: |
+          set -euo pipefail
+          URL="https://download.blender.org/release/Blender5.2/blender-5.2.5-linux-x64.tar.xz"
+          curl --fail --location --retry 3 "$URL" -o "$RUNNER_TEMP/blender.tar.xz"
+          mkdir -p "$RUNNER_TEMP/blender"
+          tar -xf "$RUNNER_TEMP/blender.tar.xz" -C "$RUNNER_TEMP/blender" --strip-components=1
+          "$RUNNER_TEMP/blender/blender" --version | head -n 2
+
+      - name: Render four genuine 3D proof shots
+        shell: bash
+        env:
+          PROOF_OUT: proof-output
+        run: |
+          set -euo pipefail
+          mkdir -p "$PROOF_OUT"
+          "$RUNNER_TEMP/blender/blender" --background --factory-startup \
+            --python videos/howrah-bridge-gutkha-3d/blender/proof_render.py \
+            2>&1 | tee "$PROOF_OUT/blender-render.log"
+          test -s "$PROOF_OUT/proof_manifest.json"
+
+      - name: Full decode, format and motion QC
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, subprocess, pathlib
+          root=pathlib.Path("proof-output")
+          names=["proof_01_bridge.mp4","proof_02_engineering.mp4","proof_03_medical.mp4","proof_04_hindi_typography.mp4"]
+          report={"status":"PASS","clips":[]}
+          for name in names:
+              p=root/name
+              if not p.is_file() or p.stat().st_size < 10000:
+                  raise SystemExit(f"Missing or implausibly small proof: {name}")
+              meta=json.loads(subprocess.check_output([
+                  "ffprobe","-v","error","-select_streams","v:0",
+                  "-show_entries","stream=codec_name,width,height,r_frame_rate",
+                  "-show_entries","format=duration","-of","json",str(p)],text=True))
+              s=meta["streams"][0]; duration=float(meta["format"]["duration"])
+              if (s["width"],s["height"]) != (540,960): raise SystemExit(f"Wrong dimensions: {name} {s}")
+              if s["codec_name"] != "h264" or s["r_frame_rate"] != "24/1": raise SystemExit(f"Wrong codec/fps: {name} {s}")
+              if not 2.8 <= duration <= 3.3: raise SystemExit(f"Wrong duration: {name} {duration}")
+              subprocess.run(["ffmpeg","-v","error","-i",str(p),"-f","null","-"],check=True)
+              hashes=subprocess.check_output([
+                  "ffmpeg","-v","error","-i",str(p),"-map","0:v:0","-f","framemd5","-"],text=True)
+              frame_hashes=[line.split(",")[-1].strip() for line in hashes.splitlines() if line and not line.startswith("#")]
+              unique=len(set(frame_hashes))
+              if unique < 5: raise SystemExit(f"Motion/frozen-frame check failed: {name} unique={unique}")
+              report["clips"].append({"file":name,"bytes":p.stat().st_size,"codec":s["codec_name"],
+                  "width":s["width"],"height":s["height"],"fps":s["r_frame_rate"],
+                  "duration_seconds":round(duration,3),"unique_frame_hashes":unique,
+                  "full_decode":"PASS","motion_hash_check":"PASS"})
+          (root/"proof_qc.json").write_text(json.dumps(report,indent=2))
+          print(json.dumps(report,indent=2))
+          PY
+
+      - name: Upload proof-render evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: howrah-bridge-gutka-blender-proof
+          path: proof-output/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Workflow summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## Howrah Bridge + Gutka — Blender proof render"
+            echo "- Scope: four short genuine Blender 3D proof shots only"
+            echo "- Output: 540x960, 24 fps, approximately 3 seconds each"
+            echo "- Full production and narration were not rendered or modified"
+            echo "- Voice/TTS: untouched; no paid services or secrets"
+          } >> "$GITHUB_STEP_SUMMARY"
