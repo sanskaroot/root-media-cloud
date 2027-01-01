@@ -348,3 +348,13 @@ Use them only when storyboard relevance and image QC justify it; do not force ev
 - Corrective change: install the Ubuntu `ffmpeg` package only when either `ffmpeg` or `ffprobe` is missing, then verify both binaries. Keep CMake/Git/fontconfig verification and conditional Noto font installation. Do not run a broad `apt-get update` or install unrelated build tools.
 - Preserve locked assets, voice, storyboard, rendering stack, final encoding and strict QC. No new provider, credentials, paid service, TTS or image generation.
 - Status remains PARTIAL until a fresh run passes setup, input validation, HyperFrames lint/render, FFmpeg mux, full decode, strict metadata QC and final Release verification.
+
+
+## M4-R8 — stale Ubuntu package index caused FFmpeg install failure (2027-01-02)
+
+- Run `53192977562` failed at step 7 before any video inputs were downloaded or render work began.
+- Exact log: FFmpeg package install attempted; Ubuntu mirror returned HTTP 404 for `libsndfile1` and `libcaca0`; apt ended with exit code 100 and advised refreshing package indexes.
+- Root cause: the previous M4-R7 fix installed FFmpeg when missing but intentionally skipped `apt-get update`; the hosted runner's preloaded apt package index was stale relative to its mirror.
+- Corrective action: when ffmpeg/ffprobe are missing, run `sudo apt-get update` followed by `sudo apt-get install -y --no-install-recommends ffmpeg`; then verify both binaries. This is conditional and only runs on a missing binary. No unrelated build packages are installed.
+- No new provider, credentials, TTS, image generation or paid service. Preserve all locked production inputs, 720p/30fps output and strict QC.
+- Status remains PARTIAL until a fresh workflow passes setup, downloads, storyboard build, HyperFrames lint/render, FFmpeg mux, full decode, metadata QC and final Release verification.
