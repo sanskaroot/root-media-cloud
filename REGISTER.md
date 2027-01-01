@@ -2814,3 +2814,13 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - **SECURITY & EXECUTION-BOUNDARY:** no chat image generation, paid provider, secret, credential, laptop, or destructive operation. No unapproved billing.
 - **BLOCKERS:** ComfyUI still needs an actual checkpoint file and an API-format workflow configured for 720×1280 output with genuine transparency. 245 PNG count remains 0/245.
 - **STATUS:** PARTIAL — alternatives audited; ComfyUI is the viable existing local engine, generation awaits model/workflow assets.
+
+
+### Alternative no-key open-model pilot — 2027-01-01
+
+- **REGISTER FIRST:** User authorized proceeding by whichever existing route can actually produce the 245 separate assets. Preserve the no-chat-image-generation boundary; all image files must be created in the repository workflow.
+- **SELECTED PILOT ROUTE:** test a public Hugging Face Diffusers checkpoint (Lykon/dreamshaper-8; model card declares CreativeML OpenRAIL-M) directly in a GitHub-hosted CPU runner, rather than waiting on a missing ComfyUI API workflow. Model source: https://huggingface.co/Lykon/dreamshaper-8. The model card currently describes a Diffusers text-to-image model; its full model download is large, so CPU memory/time feasibility is unproven.
+- **PILOT GATE:** generate exactly 3 inventory-linked sample artworks at 720×1280; remove background to genuine alpha; composite exact source word typography; validate PNG decode, dimensions, alpha, non-empty content and inspect visual relevance/quality. Do not expand to 245 until all checks pass.
+- **COST / SECURITY:** public model download only; no API key, paid inference provider, GPU rental, new secret, laptop or remote desktop. GitHub Actions runner minutes and model download are still resource consumption; stop on memory/time failure rather than retrying expensive jobs.
+- **OUTPUT TRUTH:** current assets remain 0/245 until the pilot workflow produces and validates real files. This is an execution attempt, not a completion claim.
+- **STATUS:** REGISTERED — implementation and execution evidence pending.
