@@ -9,3 +9,5 @@ execution=ubuntu-24.04 CPU only
 resolution=512x512
 steps=4
 cfg=1.0
+
+rerun=enable-sd-cli-examples-on
