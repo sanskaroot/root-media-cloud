@@ -59,6 +59,8 @@ def main() -> int:
     ap.add_argument("--out-root", default=".")
     ap.add_argument("--limit", type=int, default=3, help="Pilot defaults to 3; use 245 only after visual QC")
     ap.add_argument("--timeout", type=int, default=1800)
+    ap.add_argument("--width", type=int, default=720, help="Required output width; default 720")
+    ap.add_argument("--height", type=int, default=1280, help="Required output height; default 1280")
     ap.add_argument("--require-alpha", action="store_true", help="Reject outputs without a real alpha channel")
     ap.add_argument("--allow-opaque", action="store_true", help="Explicitly permit opaque PNGs (not the target deliverable)")
     args = ap.parse_args()
@@ -137,8 +139,8 @@ def main() -> int:
             im.load()
             if im.format != "PNG":
                 raise RuntimeError(f"{asset_id}: ComfyUI returned {im.format}, not PNG")
-            if im.size != (1080, 1920):
-                raise RuntimeError(f"{asset_id}: expected 1080x1920, got {im.size}; fix workflow output size")
+            if im.size != (args.width, args.height):
+                raise RuntimeError(f"{asset_id}: expected {args.width}x{args.height}, got {im.size}; fix workflow output size")
             has_alpha = "A" in im.getbands()
             if args.require_alpha and not has_alpha:
                 raise RuntimeError(f"{asset_id}: output has no alpha channel; use an alpha-capable workflow")
