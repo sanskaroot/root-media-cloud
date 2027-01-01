@@ -455,3 +455,12 @@ Use them only when storyboard relevance and image QC justify it; do not force ev
 - Regression test `tests/test_printing_again_scene_schedule.py` is present on this branch and should run before asset preparation/render.
 - User action: Actions → Printing Again — Voice-Synced 3D Motion → Run workflow → select `fix/printing-again-merge-ready-20270102` → Run workflow.
 - Reuse the existing Maya2 narration and 43 SD Turbo PNGs. No paid generation or TTS regeneration. Await run logs, final MP4 QC and Release readback before GREEN.
+
+
+### M4-R12 — Run #41 HyperFrames font lint failure — 2027-01-02
+- User-triggered workflow dispatch Run #41: `53196843514`, branch `main`, commit `2caa8c0f40bb9bf7a2e0966467180e7773d40b11`; job `164734712834`; result FAILURE.
+- Verified successful gates: YAML + scene scheduler regression tests; Python/Node toolchain cache HIT; dependency install/HyperFrames prime; input stage completed. Storyboard checkpoint was not restored (cache miss), so timing/storyboard build was bypassed only because the run used the main workflow's cache state and not the corrected feature branch.
+- Exact blocking error from HyperFrames lint: `font_family_without_font_face: dm sans`. Builder CSS references `DM Sans` in body fallback and `.hud`, `.copy small`, `.brand`, but declares only `Noto Sans Devanagari`; renderer stops before video render.
+- Approved minimal correction: remove undeclared `DM Sans` references and use the already embedded local `Noto Sans Devanagari` family for all text (the Latin glyphs are supported), or explicitly embed DM Sans locally. Prefer no new font download/dependency; keep one embedded font and rerun lint.
+- Boundary: do not regenerate narration or images, no Whisper/ASR, no paid services, no Release overwrite until final QC. Corrected branch remains `fix/printing-again-merge-ready-20270102`; manual dispatch must select this branch, not `main`.
+- Status: BLOCKED at HyperFrames lint; MP4/render/Release not produced by Run #41. This entry is registered before implementation.
