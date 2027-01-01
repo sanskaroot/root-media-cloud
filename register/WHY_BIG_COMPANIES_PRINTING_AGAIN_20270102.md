@@ -358,3 +358,14 @@ Use them only when storyboard relevance and image QC justify it; do not force ev
 - Corrective action: when ffmpeg/ffprobe are missing, run `sudo apt-get update` followed by `sudo apt-get install -y --no-install-recommends ffmpeg`; then verify both binaries. This is conditional and only runs on a missing binary. No unrelated build packages are installed.
 - No new provider, credentials, TTS, image generation or paid service. Preserve all locked production inputs, 720p/30fps output and strict QC.
 - Status remains PARTIAL until a fresh workflow passes setup, downloads, storyboard build, HyperFrames lint/render, FFmpeg mux, full decode, metadata QC and final Release verification.
+
+
+## M4-R9 — malformed curl continuation blocked narration download (2027-01-02)
+
+- Latest corrected-apt run: https://github.com/sanskaroot/root-media-cloud/actions/runs/53193223484; job 164723230869.
+- Verified setup now succeeds: FFmpeg 6.1.1 and ffprobe verified; Noto Sans Devanagari installed; Pillow installed.
+- Failure moved to step 8, “Reuse cached Maya2 narration and SD Turbo images or download once”. Exact log: `curl: (3) URL rejected: Bad hostname`; PNG download, timing, storyboard, HyperFrames, mux and QC were skipped.
+- Root cause: the YAML shell command's curl URL line ends in a doubled backslash (`\\`) rather than a valid single shell continuation. The earlier M4-R5 note that line continuations were fixed was not reflected in the currently executed workflow source; this discrepancy is explicitly recorded.
+- Minimum correction planned: replace the multi-line curl invocation with one single-line curl command. Do not alter the URLs, cache rules, assets, storyboard, renderer, encoding or QC.
+- Execution boundary: reuse existing Maya2 narration and 43 SD Turbo PNGs; no new inference, credentials, providers, paid service or destructive release changes.
+- Status: PARTIAL; register-first correction recorded. Fresh run must prove source downloads, authored Hindi timing, HyperFrames lint/render, FFmpeg mux, full decode, strict QC and final Release assets before GREEN.
