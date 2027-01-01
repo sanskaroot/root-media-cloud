@@ -250,3 +250,68 @@ The user explicitly required one prompt, not a different prompt per model. The v
 - A concurrent branch-side change briefly introduced three separate workflows with three distinct prompts and a malformed literal `\\n` in Python source. Those three separate runs (53177927742, 53177933362, 53177938364) failed before model loading and produced no images. They are not part of the successful 15-image benchmark.
 - The clean follow-up branch retains one shared-prompt generator and one unified workflow only. The workflow is manual `workflow_dispatch` after the authorized benchmark; no push-triggered repeat.
 - No paid API, Modal GPU, billing change or new secret was used.
+
+
+## 10. Three-model CPU benchmark — corrected implementation and measured comparison (2027-01-02)
+
+This section supersedes conflicting statements in Sections 9.1 and 9.3 about a single shared prompt, sequential jobs, and manual-only triggering for this new three-model run. Preserve the older successful Run #4 (53177475468) as its own historical benchmark; it used a shared prompt and is not the same experiment as Run #10/#13.
+
+### 10.1. Actual implementation and reproducible process
+
+- Repository: `sanskaroot/root-media-cloud`; workflow: `.github/workflows/three-model-cpu-image-benchmark.yml`.
+- Generator: `tools/three-model-cpu-benchmark/run.py`; aggregator/QC: `tools/three-model-cpu-benchmark/finalize.py`.
+- Each model runs as an independent GitHub Actions job on `ubuntu-24.04`; all inference is CPU-only, PyTorch float32, 2 CPU threads, 512×512 output.
+- Seeds per model: 42, 43, 44, 45, 46. The seed set is consistent, but the prompts are deliberately model-specific; therefore this is a practical model/workflow comparison, not a strict same-prompt visual benchmark.
+- Each model writes its own `prompt-<model>.txt` and `manifest-<model>.json`. The manifest records model ID, adapter/VAE, prompt, seed, resolution, inference and save times, output file, byte count, SHA-256 and QC.
+- Every generated image is opened and verified as a real PNG at 512×512. The aggregate stage downloads all three job artifacts, reopens every image, checks dimensions and format, recalculates SHA-256, and checks that all five expected seeds exist for each model.
+- Model setup:
+  - SDXS: `IDKiro/sdxs-512-dreamshaper`, bundled TAESD VAE, 1 inference step, guidance 0.
+  - SD Turbo: `stabilityai/sd-turbo` + `madebyollin/taesd`, 1 inference step, guidance 0.
+  - Hyper-SD SDXL: `stabilityai/stable-diffusion-xl-base-1.0` + `ByteDance/Hyper-SD/Hyper-SDXL-2steps-lora.safetensors`, fused LoRA, DDIM trailing timestep spacing, 2 inference steps, guidance 0.
+- No Modal, paid GPU, provider image API, or new secret was used.
+
+### 10.2. Three model-specific prompts
+
+- SDXS: “A tiny red vintage delivery bicycle parked beside a cheerful yellow flower stall on a narrow Amsterdam canal street, early morning sunlight, charming European travel photography, crisp realistic details, natural colors, no people, no text, no watermark.”
+- SD Turbo: “A majestic snow leopard resting on a dark rocky ledge in the Himalayas, distant misty mountain ridges behind it, soft overcast daylight, wildlife documentary photography, realistic fur texture, natural composition, no text, no watermark.”
+- Hyper-SD SDXL: “An elegant futuristic glass greenhouse in the middle of a lush tropical garden after rain, warm interior lights glowing through the glass, reflective stone pathway, cinematic architectural photography, intricate botanical detail, no people, no text, no watermark.”
+
+### 10.3. Measured timing — Run #10, CPU, 5 images/model
+
+Workflow run: https://github.com/sanskaroot/root-media-cloud/actions/runs/53180117561
+
+All three model jobs succeeded. The aggregate stage verified 15/15 PNGs, all SHA-256 values and dimensions, and uploaded aggregate evidence. The Release step alone failed because it still referenced the removed `collected/shared-prompt.txt` path. This is a publication-path defect, not an image-generation or image-QC failure.
+
+| Model | Model load (s) | 5-image batch (s) | Load + batch (s) | Mean inference/image (s) |
+|---|---:|---:|---:|---:|
+| SDXS-512-DreamShaper | 12.157 | 10.933 | 23.090 | 1.991 |
+| SD Turbo + TAESD | 28.469 | 23.055 | 51.524 | 4.454 |
+| Hyper-SD SDXL | 91.089 | 189.532 | 280.621 (4m 40.621s) | 37.632 |
+
+- Fastest: SDXS. Its five-image generation batch was about 2.11× faster than SD Turbo and 17.33× faster than Hyper-SD SDXL.
+- SD Turbo took about 2.11× SDXS batch time.
+- Hyper-SD SDXL took about 8.22× SD Turbo batch time.
+- These measurements are for the observed GitHub-hosted CPU runner and this exact model configuration. They are not Modal/GPU speed or cost estimates.
+- User reviewed the generated results and reported that all three models produced good results. Keep that qualitative feedback distinct from objective QC: all 15 files passed technical PNG/hash checks.
+
+### 10.4. Fixes and lessons from failed attempts
+
+1. Three earlier independent attempts (runs 53177927742, 53177933362, 53177938364) failed before model loading because `run.py` contained a malformed literal newline/backslash sequence and Python raised a SyntaxError. Corrected the source and added a Python compilation gate before dependency installation/model inference.
+2. Replaced the one-shared-prompt assumption with a prompt dictionary keyed by model. Each model now records its own prompt file and manifest. The same seed list is retained for repeatability, but do not call the experiment a same-prompt apples-to-apples visual comparison.
+3. Removed job dependencies so SDXS, SD Turbo and Hyper-SD SDXL can execute independently; one model's failure does not prevent the others from running.
+4. Added a separate Hugging Face model-weight cache per model to the later workflow revision, preventing cache-key collisions and avoiding unnecessary repeat downloads when GitHub cache restore succeeds.
+5. Corrected the Release asset pattern from the stale shared prompt filename to `collected/prompt-*.txt`. The first complete image run's aggregate artifact was successfully uploaded even though Release publication failed; the corrected workflow run #13 is the verification of the new cache and release path.
+6. Do not cancel a useful active generation run just because a newer source commit is queued. Wait for model jobs and artifact upload; then verify the latest corrected run and publish.
+7. Keep model-specific prompts, manifests, timing and SHA-256 evidence together in the release/aggregate artifact so future comparisons are reproducible.
+
+### 10.5. Evidence and current status
+
+- Run #10 (all 3 model jobs success; 15/15 aggregate PNG/hash QC passed; Release path failed): https://github.com/sanskaroot/root-media-cloud/actions/runs/53180117561
+- Run #10 aggregate artifact: https://github.com/sanskaroot/root-media-cloud/actions/runs/53180117561/artifacts/18418295942
+- Run #10 SDXS artifact: https://github.com/sanskaroot/root-media-cloud/actions/runs/53180117561/artifacts/18417504555
+- Run #10 SD Turbo artifact: https://github.com/sanskaroot/root-media-cloud/actions/runs/53180117561/artifacts/18418680063
+- Run #10 Hyper-SD SDXL artifact: https://github.com/sanskaroot/root-media-cloud/actions/runs/53180117561/artifacts/18418596133
+- Corrected cached/release workflow run #13: https://github.com/sanskaroot/root-media-cloud/actions/runs/53180191930
+- Run #13 current commit: `c903fc29d3c82d6f7db81c848aab97891842cbad`.
+- At the time of this register update, Run #13 SDXS and SD Turbo jobs had succeeded and Hyper-SD SDXL was still running. Do not mark corrected Release publication GREEN until Run #13 aggregate QC and Release job complete successfully.
+- Benchmark generation/QC result: GREEN for Run #10 (15/15 images). Corrected Release/cache pipeline: PARTIAL pending Run #13 completion.
