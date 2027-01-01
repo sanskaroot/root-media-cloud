@@ -284,3 +284,10 @@ Run #14 (`53145059233`) successfully generated PNG (295,998 bytes; SHA-256 `f838
 - SDXL Turbo pilot implementation is isolated in `.github/workflows/sdxl-turbo-cpu-pilot.yml`; generator's guidance scale is environment-configurable and defaults to 1.0, preserving FLUX.2 Klein behavior. Do not trigger the pilot until the dedicated marker is committed and both registers have been read back.
 
 - Current isolated SDXL Turbo CPU pilot Actions run: `53161979674` (https://github.com/sanskaroot/root-media-cloud/actions/runs/53161979674). Do not cancel it; verify the PNG preview Release before providing an image link.
+
+
+### SDXL Turbo CPU pilot — publication fallback amendment (2027-01-01)
+- Run #1 (53161979674) generated PNG (356,313 bytes; SHA-256 024056ce0fbb6eb142f9ace775499c4acbd7229d4222fa32206d16b8e82c3c6e) and WebP (2,141,082 bytes). Immediate preview Release creation failed with GitHub API HTTP 500; later QC/final Release steps were skipped.
+- This was a GitHub Release publication error, not a model inference failure.
+- Workflow `.github/workflows/sdxl-turbo-cpu-pilot.yml` now uploads generated PNG, WebP and QC JSON (if present) as a 14-day Actions artifact immediately after generation and before Release publication. This is a fallback, not a replacement for the preferred Release delivery.
+- Workflow fix commit: 3768e11f6dfc939847da5093184baa632107e915. Rerun and artifact verification pending.
