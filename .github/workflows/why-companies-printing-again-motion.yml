@@ -31,6 +31,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg cmake build-essential git
           python -m pip install --disable-pip-version-check Pillow==11.1.0
+      - name: Validate Hindi word-timing parser
+        run: python -m unittest discover -s tests/transcription -v
       - name: Download locked narration and all 43 unique image assets
         shell: bash
         run: |
