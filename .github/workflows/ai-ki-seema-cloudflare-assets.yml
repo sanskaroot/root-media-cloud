@@ -42,7 +42,8 @@ jobs:
           set -euo pipefail
           test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "Missing CLOUDFLARE_ACCOUNT_ID secret"; exit 1; }
           test -n "$CLOUDFLARE_API_TOKEN" || { echo "Missing CLOUDFLARE_API_TOKEN secret"; exit 1; }
-          mkdir -p output/original output/480x854
+          mkdir -p output/original output/480x854 output/reused
+          printf 'Reused images are verified copies from the central library; see usage-report.json.\n' > output/reused/README.md
           python - <<'PY'
           import base64, hashlib, json, os, urllib.request, urllib.error
           from pathlib import Path
