@@ -3069,3 +3069,10 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - Required operator selection: Actions → “Printing Again — Voice-Synced 3D Motion” → Run workflow → Branch `fix/printing-again-merge-ready-20270102` → Run workflow.
 - Regression test file is present on this branch. Root + production registers were re-read before preparing this handoff.
 - Existing Maya2 MP3 and 43 PNG assets are to be reused. No image/TTS regeneration. Final status depends on run logs, QC and Release readback; not GREEN yet.
+
+
+## M4-R12 — Printing Again Run #41 lint failure (2027-01-02)
+- Run #41 (`53196843514`) was manually dispatched on `main` rather than the corrected feature branch and failed at HyperFrames lint before rendering.
+- Exact lint failure: undeclared `DM Sans` font-family; the builder embeds only Noto Sans Devanagari. Correct by using the already embedded local font consistently; do not add paid dependencies or regenerate assets.
+- Production register: `register/WHY_BIG_COMPANIES_PRINTING_AGAIN_20270102.md`, M4-R12. Existing Maya2 narration and 43 SD Turbo images remain reuse-only.
+- No MP4/Release success claimed. Select `fix/printing-again-merge-ready-20270102` for the next manual dispatch.
