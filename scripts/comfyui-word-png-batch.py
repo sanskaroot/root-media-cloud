@@ -142,6 +142,8 @@ def main() -> int:
             has_alpha = "A" in im.getbands()
             if args.require_alpha and not has_alpha:
                 raise RuntimeError(f"{asset_id}: output has no alpha channel; use an alpha-capable workflow")
+            if args.require_alpha and has_alpha and im.getchannel("A").getextrema() == (255, 255):
+                raise RuntimeError(f"{asset_id}: alpha channel is fully opaque; transparent pixels are required")
             if not has_alpha and not args.allow_opaque:
                 raise RuntimeError(f"{asset_id}: opaque output rejected")
         temp.replace(dest)
