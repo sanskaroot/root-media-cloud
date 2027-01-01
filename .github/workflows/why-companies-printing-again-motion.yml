@@ -294,7 +294,7 @@ jobs:
           test "$(find motion/printing-again/assets -maxdepth 1 -type f -name '*.png' | wc -l)" -eq 43
           SIZE_MB=$(du -sm evidence/printing-again/word-timing.json evidence/printing-again/narration-hi-authored-timing.json evidence/printing-again/storyboard.json evidence/printing-again/contact-sheet.jpg motion/printing-again/index.html motion/printing-again/assets | awk '{sum += $1} END {print sum+0}')
           echo "Validated storyboard checkpoint: ${SIZE_MB} MB"
-          if [ "$SIZE_MB" -gt 0 ] && [ "$SIZE_MB" -le 500 ]; then echo "cache_ok=true" >> "$GITHUB_OUTPUT"; else echo "cache_ok=false" >> "$GITHUB_OUTPUT"; fi
+          if [ "$SIZE_MB" -gt 0 ] && [ "$SIZE_MB" -le 50 ]; then echo "cache_ok=true" >> "$GITHUB_OUTPUT"; else echo "cache_ok=false" >> "$GITHUB_OUTPUT"; fi
       - name: Save reusable storyboard checkpoint cache
         if: steps.storyboard-cache-save.outputs.cache_ok == 'true'
         uses: actions/cache/save@v4
@@ -312,7 +312,6 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: |
-            renders/printing-again/silent.mp4
             renders/printing-again/why-companies-printing-again-final.mp4
             evidence/printing-again/silent-ffprobe.json
             evidence/printing-again/pre-mux-qc.json
@@ -341,10 +340,14 @@ jobs:
           test -s evidence/printing-again/qc.json
           test -s evidence/printing-again/ffprobe.json
           test -s evidence/printing-again/sha256.txt
-          (cd renders/printing-again && sha256sum -c ../../evidence/printing-again/sha256.txt)
+          test -s evidence/printing-again/pre-mux-qc.json
+          test -s evidence/printing-again/contact-sheet.jpg
+          sha256sum -c evidence/printing-again/sha256.txt
           python - <<'PY'
           import json,subprocess
           qc=json.load(open('evidence/printing-again/qc.json'))
+          pre=json.load(open('evidence/printing-again/pre-mux-qc.json'))
+          assert pre.get('full_decode')=='PASS' and all(pre.get('checks',{}).values()), 'cached pre-mux QC is not green'
           assert qc.get('full_decode')=='PASS' and all(qc.get('checks',{}).values()), 'cached QC is not green'
           subprocess.run(['ffmpeg','-v','error','-i','renders/printing-again/why-companies-printing-again-final.mp4','-f','null','-'],check=True)
           print(json.dumps({'final_checkpoint':'VALID','full_decode':'PASS','checks':qc['checks']}))
@@ -368,7 +371,7 @@ jobs:
           mkdir -p ~/.cache/pip ~/.npm
           SIZE_MB=$(du -sm ~/.cache/pip ~/.npm motion/printing-again/node_modules 2>/dev/null | awk '{sum += $1} END {print sum+0}')
           echo "Reusable Python/Node package cache: ${SIZE_MB} MB"
-          if [ "$SIZE_MB" -gt 0 ] && [ "$SIZE_MB" -le 1000 ]; then
+          if [ "$SIZE_MB" -gt 0 ] && [ "$SIZE_MB" -le 700 ]; then
             echo "cache_ok=true" >> "$GITHUB_OUTPUT"
           else
             echo "cache_ok=false" >> "$GITHUB_OUTPUT"
@@ -412,8 +415,17 @@ jobs:
           json.dump(report,open('evidence/printing-again/pre-mux-qc.json','w'),indent=2);print(json.dumps(report,indent=2))
           if not all(checks.values()):sys.exit('PRE-MUX QC FAILED')
           PY
-      - name: Save reusable silent-render checkpoint
+      - name: Measure reusable silent-render checkpoint
         if: steps.final-cache.outputs.cache-hit != 'true' && steps.silent-cache.outputs.cache-hit != 'true'
+        id: save-silent-checkpoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          SIZE_MB=$(du -sm renders/printing-again/silent.mp4 evidence/printing-again/silent-ffprobe.json evidence/printing-again/pre-mux-qc.json | awk '{sum += $1} END {print sum+0}')
+          echo "Silent render checkpoint size: ${SIZE_MB} MB"
+          if [ "$SIZE_MB" -gt 0 ] && [ "$SIZE_MB" -le 125 ]; then echo "cache_ok=true" >> "$GITHUB_OUTPUT"; else echo "cache_ok=false" >> "$GITHUB_OUTPUT"; echo "Silent checkpoint exceeds 125 MB; skip cache save."; fi
+      - name: Save reusable silent-render checkpoint
+        if: steps.final-cache.outputs.cache-hit != 'true' && steps.silent-cache.outputs.cache-hit != 'true' && steps.save-silent-checkpoint.outputs.cache_ok == 'true'
         uses: actions/cache/save@v4
         with:
           path: |
@@ -447,9 +459,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          SIZE_MB=$(du -sm renders/printing-again/why-companies-printing-again-final.mp4 evidence/printing-again/qc.json evidence/printing-again/ffprobe.json evidence/printing-again/sha256.txt evidence/printing-again/index.html evidence/printing-again/build_motion.py renders/printing-again/silent.mp4 evidence/printing-again/silent-ffprobe.json evidence/printing-again/pre-mux-qc.json | awk '{sum += $1} END {print sum+0}')
+          SIZE_MB=$(du -sm renders/printing-again/why-companies-printing-again-final.mp4 evidence/printing-again/qc.json evidence/printing-again/ffprobe.json evidence/printing-again/sha256.txt evidence/printing-again/index.html evidence/printing-again/build_motion.py evidence/printing-again/silent-ffprobe.json evidence/printing-again/pre-mux-qc.json | awk '{sum += $1} END {print sum+0}')
           echo "Verified final-video checkpoint size: ${SIZE_MB} MB"
-          if [ "$SIZE_MB" -gt 0 ] && [ "$SIZE_MB" -le 500 ]; then echo "cache_ok=true" >> "$GITHUB_OUTPUT"; else echo "cache_ok=false" >> "$GITHUB_OUTPUT"; echo "Final checkpoint exceeds 500 MB; skip cache save."; fi
+          if [ "$SIZE_MB" -gt 0 ] && [ "$SIZE_MB" -le 125 ]; then echo "cache_ok=true" >> "$GITHUB_OUTPUT"; else echo "cache_ok=false" >> "$GITHUB_OUTPUT"; echo "Final checkpoint exceeds 125 MB; skip cache save."; fi
       - name: Persist verified final-video checkpoint
         if: steps.final-cache.outputs.cache-hit != 'true' && steps.save-final-checkpoint.outputs.cache_ok == 'true'
         uses: actions/cache/save@v4
