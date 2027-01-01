@@ -1,0 +1,140 @@
+name: sd.cpp FLUX.2 Klein 4B CPU Pilot
+
+on:
+  push:
+    branches:
+      - feat/sd-cpp-flux2-klein-cpu-20270101
+    paths:
+      - 'tools/cpu-image-webp/sd-cpp-flux2-klein.trigger'
+      - '.github/workflows/sd-cpp-flux2-klein-cpu.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: sd-cpp-flux2-klein-cpu-pilot
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      MODEL_DIR: models/sd-cpp-flux2-klein
+      OUT_DIR: image-output/sd-cpp-flux2-klein
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: false
+
+      - name: Enforce free runner disk guard
+        shell: bash
+        run: |
+          set -euo pipefail
+          df -h /
+          FREE_KB=$(df -Pk / | awk 'NR==2 {print $4}')
+          FREE_GB=$((FREE_KB / 1024 / 1024))
+          echo "Free disk: ${FREE_GB} GiB"
+          if [ "$FREE_GB" -lt 9 ]; then
+            echo "::error::Need at least 9 GiB free before source build and model downloads."
+            exit 1
+          fi
+          grep MemTotal /proc/meminfo
+
+      - name: Install CPU build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential cmake git curl ca-certificates python3 python3-venv
+
+      - name: Build stable-diffusion.cpp for CPU only
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --recurse-submodules https://github.com/leejet/stable-diffusion.cpp.git /tmp/stable-diffusion.cpp
+          cd /tmp/stable-diffusion.cpp
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DSD_BUILD_TESTS=OFF -DSD_BUILD_EXAMPLES=OFF -DSD_BUILD_PCH=OFF -DSD_OPENSSL=OFF -DSD_WEBP=OFF -DSD_WEBM=OFF
+          cmake --build build --config Release --parallel 2
+          SD_CLI=$(find build -type f -name sd-cli -perm -111 -print -quit)
+          test -n "$SD_CLI"
+          "$SD_CLI" --help > /tmp/sd-cli-help.txt
+          echo "SD_CLI=$SD_CLI" >> "$GITHUB_ENV"
+          "$SD_CLI" --help | head -n 35
+
+      - name: Download pinned public FLUX.2 Klein 4B Q4 components
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$MODEL_DIR" "$OUT_DIR"
+          curl -fL --retry 3 --retry-delay 2 "https://huggingface.co/manishdashsharma/flux2-klein-4b-gguf/resolve/main/flux-2-klein-4b-q4_0.gguf" -o "$MODEL_DIR/flux-2-klein-4b-q4_0.gguf"
+          curl -fL --retry 3 --retry-delay 2 "https://huggingface.co/manishdashsharma/flux2-klein-4b-gguf/resolve/main/Qwen3-4B-Q4_K_S.gguf" -o "$MODEL_DIR/Qwen3-4B-Q4_K_S.gguf"
+          curl -fL --retry 3 --retry-delay 2 "https://huggingface.co/manishdashsharma/flux2-klein-4b-gguf/resolve/main/flux2-vae.safetensors" -o "$MODEL_DIR/flux2-vae.safetensors"
+          du -h "$MODEL_DIR"/*
+          sha256sum "$MODEL_DIR"/* | tee "$OUT_DIR/model-sha256.txt"
+          df -h /
+
+      - name: Generate one 512x512 PNG on CPU
+        shell: bash
+        run: |
+          set -euo pipefail
+          START=$(date +%s)
+          /usr/bin/time -v "$SD_CLI" \
+            --diffusion-model "$MODEL_DIR/flux-2-klein-4b-q4_0.gguf" \
+            --llm "$MODEL_DIR/Qwen3-4B-Q4_K_S.gguf" \
+            --vae "$MODEL_DIR/flux2-vae.safetensors" \
+            -p "A premium cinematic editorial photograph of a majestic Indian Bengal tiger standing in a lush misty forest at sunrise, natural anatomy, realistic fur detail, volumetric golden light, rich but restrained color grading, professional wildlife photography, crisp focal subject, no text, no watermark" \
+            --cfg-scale 1.0 --steps 4 -W 512 -H 512 \
+            -o "$OUT_DIR/sanskaroot-sd-cpp-flux2-klein.png" 2>&1 | tee "$OUT_DIR/generation.log"
+          END=$(date +%s)
+          echo "generation_seconds=$((END-START))" | tee "$OUT_DIR/timing.txt"
+          test -s "$OUT_DIR/sanskaroot-sd-cpp-flux2-klein.png"
+          sha256sum "$OUT_DIR/sanskaroot-sd-cpp-flux2-klein.png" | tee "$OUT_DIR/png-sha256.txt"
+          df -h /
+
+      - name: Preserve PNG and logs as Actions artifact before QC
+        uses: actions/upload-artifact@v4
+        with:
+          name: sd-cpp-flux2-klein-cpu-run-${{ github.run_number }}
+          path: |
+            image-output/sd-cpp-flux2-klein/sanskaroot-sd-cpp-flux2-klein.png
+            image-output/sd-cpp-flux2-klein/model-sha256.txt
+            image-output/sd-cpp-flux2-klein/png-sha256.txt
+            image-output/sd-cpp-flux2-klein/timing.txt
+            image-output/sd-cpp-flux2-klein/generation.log
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publish PNG preview immediately before QC
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="sd-cpp-flux2-klein-preview-${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" "$OUT_DIR/sanskaroot-sd-cpp-flux2-klein.png" --title "sd.cpp FLUX.2 Klein 4B CPU PNG Preview ${GITHUB_RUN_NUMBER}" --notes "Experimental CPU-only benchmark preview. Inspect image before automated QC. Model files: FLUX.2 Klein 4B Q4_0 GGUF + Qwen3-4B Q4_K_S GGUF + FLUX.2 VAE." --latest=false
+          gh release view "$TAG" --json url,assets
+
+      - name: Validate PNG and record final hashes
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/qc-venv
+          /tmp/qc-venv/bin/pip install --disable-pip-version-check pillow
+          /tmp/qc-venv/bin/python - <<'PY'
+          from PIL import Image
+          p = "image-output/sd-cpp-flux2-klein/sanskaroot-sd-cpp-flux2-klein.png"
+          with Image.open(p) as im:
+              im.verify()
+          with Image.open(p) as im:
+              print("PNG QC PASS", im.format, im.size, im.mode)
+              assert im.format == "PNG" and im.size == (512, 512)
+          PY
+          sha256sum "$OUT_DIR"/* | tee "$OUT_DIR/final-sha256.txt"
+
+      - name: Attach QC and evidence to preview Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="sd-cpp-flux2-klein-preview-${GITHUB_RUN_NUMBER}"
+          gh release upload "$TAG" "$OUT_DIR/final-sha256.txt" --clobber
+          gh release view "$TAG" --json url,assets
