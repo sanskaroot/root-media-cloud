@@ -2867,3 +2867,6 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - **SECURITY & EXECUTION-BOUNDARY:** no credentials, secrets, GitHub token, Release upload, paid provider or new billing. Kaggle use remains personal/non-commercial unless written permission allows otherwise; do not use for monetized/commercial production without written Kaggle permission.
 - **COMMITS:** register-first `bdacb231ebc9665ae32f8e8151403548208ab4f3`; master register `87b44e4a23a3eaf4043ad95d96020b739041aa13`; notebook `ccf1eb118c5117b22a227e162a78176127a3298a`; README `bc1ac10535b1f8e44c95dca856764c6a1b64a05e`; evidence update `2e8f3703a9236364b67020467bcc5b46ad10f609`.
 - **STATUS:** PARTIAL — notebook ready in feature branch; Kaggle GPU run and visual QC pending.
+
+- **ONE-CLICK IMPORT:** Kaggle importer URL is included in `notebooks/kaggle/README.md`; direct notebook URL: https://www.kaggle.com/notebooks/welcome?src=https://github.com/sanskaroot/root-media-cloud/blob/feat/kaggle-wan21-t2v-pilot/notebooks/kaggle/wan21_t2v_13b_pilot.ipynb
+- **LATEST REGISTER COMMITS:** detailed pilot register `3a7816a0a59b6185a563159459a32c3d3ceea73c`; latest README link commit `d190f777bfc8ad2a9fe21445e723eb72ce3230b5`.
