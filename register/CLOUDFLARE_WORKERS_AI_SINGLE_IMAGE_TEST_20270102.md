@@ -39,3 +39,9 @@ Cloudflare's published pricing states Workers AI includes 10,000 Neurons/day on 
 
 ## Status
 Implementation committed; workflow run evidence and generated image are pending. Do not mark GREEN until the single inference, image validation and Release publication succeed.
+
+## First execution and correction
+- Run: https://github.com/sanskaroot/root-media-cloud/actions/runs/53189298351
+- Cloudflare request reached the response-decoding/image-save stage; no HTTP/API error was returned. The job then failed because the runner did not have Pillow installed (`ModuleNotFoundError: No module named 'PIL'`). No Release asset was published.
+- Corrected the workflow by pinning Python 3.11 and installing Pillow 11.1.0 before the single image request. HTTP error logging was also changed to emit only structured Cloudflare error code/message fields, never raw response bodies.
+- One controlled retry is required because the first runner's temporary output was discarded after job failure. The retry remains capped at one request and four steps; no further automatic retries or fallback.
