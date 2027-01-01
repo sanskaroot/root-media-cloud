@@ -1,0 +1,1 @@
+FFmpeg input-loop root cause fixed in workflow commit ed39751306736fedcb7a1d57f0b1d30a21715b0f. Use a finite single-frame PNG input; zoompan expands it to 72 frames. This marker triggers the corrected pilot run.
