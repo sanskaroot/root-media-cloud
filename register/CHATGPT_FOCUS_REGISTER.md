@@ -254,3 +254,7 @@ Run #11 (`53143935514`) failed with `EOFError` because the wrapper passed litera
 
 ### FastSD QC interpreter rule — 2027-01-01
 Run #12 generated both media files successfully, then failed because the QC step invoked runner-global Python without Pillow (`ModuleNotFoundError: No module named 'PIL'`). The QC step must activate the FastSD virtual environment before importing Pillow. Fixed in commit `346034770468ca91dce24a6094b312526becf4c2`. Do not mark complete until QC and Release publishing pass.
+
+
+### PNG preview Release command correction — 2027-01-01
+Run #14 (`53145059233`) successfully generated PNG (295,998 bytes; SHA-256 `f8383e83b6dbc32771f3d971fda468927e79cbd9c20ea8597a2f1d3a6aeb352f`) and animated WebP (1,168,348 bytes; 75 frames). The early-preview Release step failed because the YAML contained doubled shell line-continuation backslashes (`\\`), producing `\: syntax error in pattern`. Fixed the preview step to use a single-line `gh release create` invocation with no continuation characters. Fix commit: `d0a07a007db9eb778dfc0b93bc967d078aebda24`. Re-run and Release URL verification pending.
