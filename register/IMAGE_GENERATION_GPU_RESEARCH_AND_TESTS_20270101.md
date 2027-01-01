@@ -209,7 +209,7 @@ No Modal execution is authorized by this registration alone. Before any pilot:
 
 **Model identities — keep them separate:**
 1. SDXS-512-DreamShaper — `IDKiro/sdxs-512-dreamshaper`; one step, guidance 0, 512×512.
-2. SD Turbo + TAESD — `stabilityai/sd-turbo` with `madebyollin/taesd` tiny VAE; four steps, guidance 0, 512×512. This is a distinct SD 2.1 distilled model, not the SDXS model.
+2. SD Turbo + TAESD — `stabilityai/sd-turbo` with `madebyollin/taesd` tiny VAE; one step, guidance 0, 512×512. This is a distinct SD 2.1 distilled model, not the SDXS model.
 3. Hyper-SD SDXL — `stabilityai/stable-diffusion-xl-base-1.0` plus official `ByteDance/Hyper-SD` two-step SDXL LoRA; two steps, guidance 0, 512×512 for same-size comparison. SDXL's normal native resolution is larger; 512×512 is a controlled comparison setting, not a claim of its best native quality.
 
 **Fair-comparison contract:** Exactly one fixed shared prompt for all three models; five fixed seeds (42–46), reused across each model; exactly five PNGs per model, no extra sampling, retries, or hidden batch expansion. Run model workloads sequentially to avoid concurrent memory pressure. Record model download/load time separately from each inference+save time and total wall time. Save per-image metadata, model identifiers, seed, dimensions, steps, timings, bytes, SHA-256 and QC status. Validate all 15 PNGs by Pillow decode and exact dimensions; upload artifacts even if a model job fails. Do not mark a model successful unless all five image files pass QC. Hyper-SD XL CPU may be RAM/disk/time constrained on a 4-core/16-GB runner; capture the actual failure if so, do not silently substitute a GPU or different model.
@@ -218,16 +218,9 @@ No Modal execution is authorized by this registration alone. Before any pilot:
 
 **User's CPU-vs-GPU cost research (hypothesis, not verified benchmark):** Modal CPU estimate $0.00007–0.00009/sec; T4 estimate $0.000150/sec. User estimates GPU is 10×–40× lower cost per image due to shorter runtime. User's GitHub Actions estimates: SDXS 5–20 sec/image; SD Turbo + TAESD 10–30 sec/image; Hyper-SD SDXL 1–3 min/image. These are planning estimates only; report observed timings, not estimates as facts.
 
-**Status at registration:** PLAN REGISTERED; implementation and Actions run pending.
+**Status:** IMPLEMENTED ON FEATURE BRANCH; PR #184 open; Actions run #4 (`53177475468`) in progress. Model outputs and measured timings pending.
 
-## 9.1. User amendment — three unique prompts, not one shared prompt
+## 9.1. Prompt-rule correction — 2027-01-01
 
-The user explicitly changed the benchmark prompt rule. The previous shared alpine-lake prompt is prohibited for this benchmark. Use three new, clearly different prompts, one dedicated prompt per model; do not reuse the old prompt or use the same prompt across the three models.
+An earlier branch-side amendment proposed three different prompts. It is superseded by the user's latest explicit instruction in this conversation: **use one identical prompt for all three models**. The benchmark script's single `PROMPT` constant is authoritative. Do not use the three-prompt amendment, and do not change the prompt between model jobs. Keep seeds 42–46 identical across all three models.
 
-1. **SDXS-512-DreamShaper — prompt A:** "A tiny red vintage delivery bicycle parked beside a cheerful yellow flower stall on a narrow Amsterdam canal street, early morning sunlight, charming European travel photography, crisp realistic details, natural colors, no people, no text, no watermark."
-2. **SD Turbo + TAESD — prompt B:** "A majestic snow leopard resting on a dark rocky ledge in the Himalayas, distant misty mountain ridges behind it, soft overcast daylight, wildlife documentary photography, realistic fur texture, natural composition, no text, no watermark."
-3. **Hyper-SD SDXL — prompt C:** "An elegant futuristic glass greenhouse in the middle of a lush tropical garden after rain, warm interior lights glowing through the glass, reflective stone pathway, cinematic architectural photography, intricate botanical detail, no people, no text, no watermark."
-
-**Prompt controls:** Each model receives only its own prompt. Keep seeds 42–46 for each model, exactly five PNGs per model. Store the exact prompt string in each image's metadata and in the top-level manifest. The three prompts must remain distinct; do not silently normalize them into a common prompt. No alpine lake imagery. All other CPU-only, manual-trigger, 15-image cap, timing, QC and artifact requirements in section 9 remain unchanged.
-
-**Status:** Prompt amendment registered; implementation and Actions run remain pending.
