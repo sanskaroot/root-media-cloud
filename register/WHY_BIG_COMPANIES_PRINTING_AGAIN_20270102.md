@@ -4,7 +4,7 @@
 **Video ID:** `kn2DN16uOys`
 **Production batch:** `why-companies-printing-again`
 **Date:** 2027-01-02
-**Status:** M1 GREEN; M2 GREEN; M3 GREEN; M3B GREEN (JSON library validation/search and 7 unit tests passed); M4 PENDING; M5 PENDING.
+**Status:** M1 GREEN; M2 GREEN; M3 GREEN; M3B GREEN; M4 GREEN (Run #42 HyperFrames render + pre-mux QC passed); M5 GREEN (final FFmpeg mux, strict QC/full decode and Release readback passed). Visual editorial sign-off remains a separate human review gate.
 
 ## Locked production pipeline
 1. Hindi narration using the already-deployed Modal Maya2 Native v4.0 endpoint and locked `suraj_maya2` voice.
@@ -478,3 +478,22 @@ Use them only when storyboard relevance and image QC justify it; do not force ev
 - The previous pushes triggered unrelated `open-model-word-png-pilot.yml`, not the Printing Again motion workflow. No Printing Again run exists yet for the corrected branch.
 - Approved correction: add the active fix branch to the motion workflow push branch allowlist, preserving `main` and existing path filters. Then use the resulting branch-specific workflow run to verify lint/render/QC. No merge to main without approval.
 - Status: registered before workflow trigger edit; MP4/Release remains not produced.
+
+
+## M4/M5 final end-to-end verification — Run #42 GREEN (2027-01-02)
+
+- **Workflow:** `why-companies-printing-again-motion.yml`; run `53197385240`; job `164736420722`; branch `fix/printing-again-merge-ready-20270102`; head `24526bf67a4b3adace55ce49970001bfa881adee`.
+- **Result:** GitHub Actions run completed with conclusion `success`. Every production step reported success, including setup, input/cache reuse, Hindi timing, storyboard, 43-image integrity/contact sheet, HyperFrames lint/render, pre-mux silent-render QC, FFmpeg narration mux, strict final QC/full decode, final checkpoint and Release publication.
+- **TTS reused:** Maya2 Native v4.0 / `suraj_maya2`, Hindi, TTS run `53183713141`; 97.656-second MP3; SHA-256 `48433f23d0b4bfa40c26ae20c3d060b3e841685d989c9c48623621c59174bf31`. No TTS regeneration in Run #42.
+- **Images reused:** SD Turbo + TAESD CPU batch run `53184684836`; 43 unique 512×512 PNG assets (36 full-script + 7 pilot inserts). No image regeneration in Run #42.
+- **Timing/storyboard:** 29 authored Hindi phrases / 252 tokens; actual narration duration probed from MP3; 43 scene/image references; phrase-weighted timing is estimated, not phoneme/word-level alignment. No Whisper/ASR.
+- **Renderer:** HyperFrames CLI 0.10.18, GSAP 3.14.2, Three.js 0.180.0; embedded Noto Sans Devanagari; HTML/GSAP/Three.js layered motion, parallax, camera/particle/geometry and authored Hindi captions.
+- **Final profile:** 1280×720, 30 fps, H.264, yuv420p, AAC 192 kbps, 48 kHz stereo; strict workflow checks and complete FFmpeg decode passed.
+- **Release:** https://github.com/sanskaroot/root-media-cloud/releases/tag/why-companies-printing-again-final
+- **MP4:** 25,902,296 bytes; SHA-256 `15850d791e9da1ec4d7b0cb6175662ccc19c7f8062c1f375fc721a3977d0ef50`.
+- **Published evidence:** MP4, QC JSON, pre-mux QC, final/silent ffprobe JSON, SHA-256 file, contact sheet, storyboard, phrase/word timing JSON, rendered HTML and builder source.
+- **No paid generation, new credential, Whisper/ASR, extra music/voiceover, or Actions-artifact delivery was used.**
+
+**Permanent master-reference instruction:** Future video work must read `register/MASTER_BENCHMARK_VIDEO_PRINTING_AGAIN.md` before starting, in addition to this production register, root `REGISTER.md`, the v7.4 visual standard and the applicable voice/asset process registers. The master benchmark records the full successful pipeline, reusable stages, exact QC and the failure-prevention ledger.
+
+**Editorial limitation:** Automated PNG integrity/contact-sheet creation and successful technical rendering do not prove every image is aesthetically perfect. The asset library retains `needs_review` status; human visual review is still required before describing all images as editorially approved.
