@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "library_id": "sanskaroot-visual-assets",
   "created_utc": "2027-01-02",
-  "description": "Reusable visual asset catalogue. Binary files remain in GitHub Releases; this JSON stores metadata and provenance.",
+  "description": "Reusable visual asset catalogue: 43 unique PNG files represent 44 generated outputs; pilot scene 01 filename was replaced by full-batch scene 01.",
   "source_release": {
     "tag": "why-companies-printing-again-sd-turbo",
     "workflow_run": "https://github.com/sanskaroot/root-media-cloud/actions/runs/53184684836"
@@ -691,5 +691,10 @@
         "final-message"
       ]
     }
+  ],
+  "notes": [
+    "The 8-image pilot and 36-scene batch produced 44 image outputs in total.",
+    "Both batches used 01_digital_future.png, so the Release retains one file for that filename; 43 unique PNG files are currently available.",
+    "The pilot's 01_digital_future.png original is not separately retained in the current Release and is not indexed as a separate asset."
   ]
 }
