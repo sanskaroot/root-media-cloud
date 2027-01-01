@@ -1,0 +1,81 @@
+name: SDXS short camera-motion GIF pilot
+
+on:
+  push:
+    branches:
+      - feat/sdxs-gif-motion-pilot-20270101
+    paths:
+      - "tools/sdxs-gif/**"
+      - ".github/workflows/sdxs-gif-motion-pilot.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sdxs-gif-motion-pilot
+  cancel-in-progress: false
+
+jobs:
+  gif:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install CPU dependencies and FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python3 -m pip install --upgrade pip
+          python3 -m pip install --no-cache-dir "optimum-intel[openvino]" diffusers transformers onnx huggingface_hub pillow
+
+      - name: Download SDXS OpenVINO model
+        run: |
+          python3 - <<'PY'
+          from huggingface_hub import snapshot_download
+          snapshot_download(
+              repo_id="rupeshs/sdxs-512-0.9-openvino",
+              local_dir="models/sdxs-512-0.9-openvino",
+              local_dir_use_symlinks=False,
+          )
+          PY
+
+      - name: Generate SDXS keyframe
+        env:
+          OMP_NUM_THREADS: "2"
+          MKL_NUM_THREADS: "2"
+          OPENVINO_NUM_THREADS: "2"
+        run: python3 tools/sdxs-gif/generate_keyframe.py
+
+      - name: Create 3-second camera-motion GIF
+        run: |
+          ffmpeg -y -loop 1 -i output/sdxs-gif/sdxs-gif-keyframe.png \
+            -vf "zoompan=z='min(zoom+0.00155,1.11)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=72:s=512x512:fps=24,split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=sierra2_4a" \
+            -t 3 -loop 0 output/sdxs-gif/sdxs-camera-motion-3s.gif
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,nb_frames,r_frame_rate -of default=nw=1 output/sdxs-gif/sdxs-camera-motion-3s.gif
+          ls -lh output/sdxs-gif/
+
+      - name: Preserve PNG, GIF and timing evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sdxs-camera-motion-gif-${{ github.run_number }}
+          path: output/sdxs-gif/*
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Publish GIF preview Release
+        if: success()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: sdxs-camera-motion-gif-${{ github.run_number }}
+          name: SDXS Camera Motion GIF ${{ github.run_number }}
+          draft: false
+          prerelease: true
+          files: |
+            output/sdxs-gif/sdxs-gif-keyframe.png
+            output/sdxs-gif/sdxs-camera-motion-3s.gif
+            output/sdxs-gif/timing.txt
+          fail_on_unmatched_files: true
