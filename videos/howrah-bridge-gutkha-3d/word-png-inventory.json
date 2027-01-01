@@ -4,8 +4,8 @@
   "source_script_path": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
   "source_script_blob_sha": "a576cfc3927af2f10ad006774e8405d438e60bbb",
   "canvas": {
-    "width": 1080,
-    "height": 1920,
+    "width": 720,
+    "height": 1280,
     "orientation": "portrait",
     "background": "transparent"
   },
@@ -14,9 +14,10 @@
     "repository": "https://github.com/sanskaroot/ComfyUI",
     "workflow_format": "API JSON",
     "export_format": "PNG",
-    "target_width": 1080,
-    "target_height": 1920,
-    "alpha_required": true
+    "target_width": 720,
+    "target_height": 1280,
+    "alpha_required": true,
+    "resolution_policy": "720x1280 portrait; supersedes prior 1080x1920 target"
   },
   "count": 245,
   "scenes": 11,
