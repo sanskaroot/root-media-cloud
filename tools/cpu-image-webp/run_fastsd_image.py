@@ -17,6 +17,7 @@ SEED = int(os.environ.get("IMAGE_SEED", "20270101"))
 W = int(os.environ.get("IMAGE_WIDTH", "512"))
 H = int(os.environ.get("IMAGE_HEIGHT", "512"))
 STEPS = int(os.environ.get("IMAGE_STEPS", "4"))
+GUIDANCE_SCALE = float(os.environ.get("IMAGE_GUIDANCE_SCALE", "1.0"))
 
 def sha(path: Path) -> str:
     h=hashlib.sha256()
@@ -36,7 +37,7 @@ def run():
         "--prompt", PROMPT,
         "--image_width", str(W), "--image_height", str(H),
         "--inference_steps", str(STEPS),
-        "--guidance_scale", "1.0",
+        "--guidance_scale", str(GUIDANCE_SCALE),
         "--seed", str(SEED),
         "--use_safety_checker",
         "--interactive",
@@ -124,7 +125,7 @@ def run():
     qc={
         "engine":"FastSD CPU / OpenVINO",
         "model":MODEL,"device":"CPU","seed":SEED,"prompt":PROMPT,
-        "resolution":f"{W}x{H}","steps":STEPS,
+        "resolution":f"{W}x{H}","steps":STEPS,"guidance_scale":GUIDANCE_SCALE,
         "png":{"file":png.name,"bytes":png.stat().st_size,"sha256":sha(png)},
         "webp":{"file":webp.name,"bytes":webp.stat().st_size,"sha256":sha(webp),"ffprobe":meta},
         "generation_and_encode_seconds":round(time.time()-before,2),
