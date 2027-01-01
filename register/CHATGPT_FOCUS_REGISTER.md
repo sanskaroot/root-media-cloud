@@ -282,3 +282,5 @@ Run #14 (`53145059233`) successfully generated PNG (295,998 bytes; SHA-256 `f838
 - Register and verify exact run evidence; never claim the image exists before the real Release asset is confirmed.
 
 - SDXL Turbo pilot implementation is isolated in `.github/workflows/sdxl-turbo-cpu-pilot.yml`; generator's guidance scale is environment-configurable and defaults to 1.0, preserving FLUX.2 Klein behavior. Do not trigger the pilot until the dedicated marker is committed and both registers have been read back.
+
+- Current isolated SDXL Turbo CPU pilot Actions run: `53161979674` (https://github.com/sanskaroot/root-media-cloud/actions/runs/53161979674). Do not cancel it; verify the PNG preview Release before providing an image link.
