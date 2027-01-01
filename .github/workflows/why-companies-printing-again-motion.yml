@@ -267,7 +267,7 @@ jobs:
           assert len(timing.get('phrases',[]))==29
           assert len(timing.get('segments',[]))==252
           assert abs(float(timing['audio_duration_seconds'])-duration)<0.001
-          assert len(sb.get('scenes',[]))==36 and len(sb.get('captions',[]))>0
+          assert len(sb.get('scenes',[]))==43 and len(sb.get('captions',[]))>0
           assert abs(float(sb['audio_duration'])-duration)<0.001
           assert Path('motion/printing-again/index.html').is_file()
           assert Path('evidence/printing-again/contact-sheet.jpg').is_file()
