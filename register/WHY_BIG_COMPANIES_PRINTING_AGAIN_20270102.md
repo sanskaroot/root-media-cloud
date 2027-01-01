@@ -371,3 +371,16 @@ Use them only when storyboard relevance and image QC justify it; do not force ev
 - Status: PARTIAL; register-first correction recorded. Fresh run must prove source downloads, authored Hindi timing, HyperFrames lint/render, FFmpeg mux, full decode, strict QC and final Release assets before GREEN.
 
 - M4-R9 implementation: replaced the malformed multi-line curl command with a single-line invocation in workflow commit `1cc75ae39d453a5781ae7cf2f0bd489efa98535d`. Register-close commit triggers a fresh run using the corrected workflow revision.
+
+
+## M4-R10 — timing JSON emitted invalid trailing data; storyboard builder blocked (2027-01-02)
+
+- Latest corrected-input run #35: https://github.com/sanskaroot/root-media-cloud/actions/runs/53193667955; job ID \`164724674073\`; checked-out commit \`b422f26f6703e074e9b05acc3c67f69081987edd\`.
+- Steps 1–11 passed: runner setup, FFmpeg/ffprobe, font/Pillow, source downloads, 43-PNG count, narration full decode, measured duration (97.656 s), cache save, and authored Hindi timing generation (29 phrases / 252 tokens; no ASR).
+- Step 12, “Build voice-timed storyboard and 3D composition”, failed before HyperFrames/GSAP/Three.js install or rendering. Exact traceback: \`tools/why-companies-printing-again/build_motion.py:54\`, \`json.loads(Path(a.words).read_text(...))\`, \`JSONDecodeError: Extra data: line 1414 column 2 (char 23338)\`.
+- Root cause identified from the executed workflow heredoc: both \`Path(...).write_text(... + '\\\\n', ...)\` statements append the two literal characters backslash+n instead of a newline terminator. This leaves invalid trailing data after otherwise valid JSON. The generated JSON is therefore rejected by the builder.
+- Minimum correction to verify against current source: write a real newline terminator (\`+ '\\n'\`) or use \`json.dump(...)\` followed by a real newline. Add a regression check in the timing-generation step that parses both emitted JSON files with \`json.loads\` before the storyboard builder runs; assert the expected 29 phrases / 252 tokens and valid JSON object shape. Do not modify timing allocation, narration, assets, scene builder, renderer, encoding, or QC beyond what is necessary.
+- Cache evidence: input cache miss was populated successfully with narration + 43 PNGs (reported 20 MB). Do not re-download or regenerate these assets on the next run; verify cache hit.
+- No HyperFrames render, FFmpeg mux, final QC, or Release publication occurred in this run. No new TTS/image inference, paid provider, secret, or billing action.
+- **REGISTER FIRST:** this diagnosis is recorded before any implementation. Next gate: inspect the exact current workflow heredoc and builder contract; implement only the newline + JSON self-validation correction; validate the generated JSON locally/in a lightweight test; then launch one fresh full run.
+- **Status:** PARTIAL / ROOT CAUSE IDENTIFIED / CORRECTION NOT YET IMPLEMENTED.
