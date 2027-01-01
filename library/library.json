@@ -1,0 +1,779 @@
+{
+  "schema_version": "1.0.0",
+  "library_id": "sanskaroot-visual-assets",
+  "created_utc": "2027-01-02",
+  "description": "Central append-only visual asset library. Legacy catalogue imported without removing any records; token_id is a stable internal alias of asset_id for legacy records. New records include SHA-256, provenance, rights status and per-video release URL.",
+  "legacy_sources": [
+    "library/assets/printing-again-v1.json"
+  ],
+  "asset_count": 43,
+  "assets": [
+    {
+      "asset_id": "printagain-pilot-01",
+      "filename": "02_printer_revival.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/02_printer_revival.png",
+      "source_batch": "8-image-pilot",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "pilot",
+        "visual-asset"
+      ],
+      "token_id": "printagain-pilot-01",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-pilot-02",
+      "filename": "03_cyber_threat.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/03_cyber_threat.png",
+      "source_batch": "8-image-pilot",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "pilot",
+        "visual-asset"
+      ],
+      "token_id": "printagain-pilot-02",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-pilot-03",
+      "filename": "04_banking_disruption.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/04_banking_disruption.png",
+      "source_batch": "8-image-pilot",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "pilot",
+        "visual-asset"
+      ],
+      "token_id": "printagain-pilot-03",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-pilot-04",
+      "filename": "05_global_finance_network.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/05_global_finance_network.png",
+      "source_batch": "8-image-pilot",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "pilot",
+        "visual-asset"
+      ],
+      "token_id": "printagain-pilot-04",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-pilot-05",
+      "filename": "06_critical_documents.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/06_critical_documents.png",
+      "source_batch": "8-image-pilot",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "pilot",
+        "visual-asset"
+      ],
+      "token_id": "printagain-pilot-05",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-pilot-06",
+      "filename": "07_secure_backup.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/07_secure_backup.png",
+      "source_batch": "8-image-pilot",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "pilot",
+        "visual-asset"
+      ],
+      "token_id": "printagain-pilot-06",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-pilot-07",
+      "filename": "08_digital_and_paper.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/08_digital_and_paper.png",
+      "source_batch": "8-image-pilot",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "pilot",
+        "visual-asset"
+      ],
+      "token_id": "printagain-pilot-07",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-scene-01",
+      "filename": "01_digital_future.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/01_digital_future.png",
+      "source_batch": "36-scene-full-script",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "resolution": "512x512",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "full-script-coverage",
+        "digital-future"
+      ],
+      "token_id": "printagain-scene-01",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-scene-02",
+      "filename": "02_digital_promise.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/02_digital_promise.png",
+      "source_batch": "36-scene-full-script",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "resolution": "512x512",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "full-script-coverage",
+        "digital-promise"
+      ],
+      "token_id": "printagain-scene-02",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-scene-03",
+      "filename": "03_data_everywhere.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/03_data_everywhere.png",
+      "source_batch": "36-scene-full-script",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "resolution": "512x512",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "full-script-coverage",
+        "data-everywhere"
+      ],
+      "token_id": "printagain-scene-03",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-scene-04",
+      "filename": "04_paper_returns.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/04_paper_returns.png",
+      "source_batch": "36-scene-full-script",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "resolution": "512x512",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "full-script-coverage",
+        "paper-returns"
+      ],
+      "token_id": "printagain-scene-04",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-scene-05",
+      "filename": "05_critical_printout.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/05_critical_printout.png",
+      "source_batch": "36-scene-full-script",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "resolution": "512x512",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "full-script-coverage",
+        "critical-printout"
+      ],
+      "token_id": "printagain-scene-05",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-scene-06",
+      "filename": "06_cyber_attack.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/06_cyber_attack.png",
+      "source_batch": "36-scene-full-script",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "resolution": "512x512",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "full-script-coverage",
+        "cyber-attack"
+      ],
+      "token_id": "printagain-scene-06",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-scene-07",
+      "filename": "07_system_failure.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/07_system_failure.png",
+      "source_batch": "36-scene-full-script",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "resolution": "512x512",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "full-script-coverage",
+        "system-failure"
+      ],
+      "token_id": "printagain-scene-07",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-scene-08",
+      "filename": "08_bank_access_blocked.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/08_bank_access_blocked.png",
+      "source_batch": "36-scene-full-script",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "resolution": "512x512",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "full-script-coverage",
+        "bank-access-blocked"
+      ],
+      "token_id": "printagain-scene-08",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-scene-09",
+      "filename": "09_cloud_account_locked.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/09_cloud_account_locked.png",
+      "source_batch": "36-scene-full-script",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "resolution": "512x512",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "full-script-coverage",
+        "cloud-account-locked"
+      ],
+      "token_id": "printagain-scene-09",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-scene-10",
+      "filename": "10_documents_out_of_reach.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/10_documents_out_of_reach.png",
+      "source_batch": "36-scene-full-script",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "resolution": "512x512",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "full-script-coverage",
+        "documents-out-of-reach"
+      ],
+      "token_id": "printagain-scene-10",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-scene-11",
+      "filename": "11_xerox_printer.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/11_xerox_printer.png",
+      "source_batch": "36-scene-full-script",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "resolution": "512x512",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "full-script-coverage",
+        "xerox-printer"
+      ],
+      "token_id": "printagain-scene-11",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-scene-12",
+      "filename": "12_stock_market_surge.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/12_stock_market_surge.png",
+      "source_batch": "36-scene-full-script",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "resolution": "512x512",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "full-script-coverage",
+        "stock-market-surge"
+      ],
+      "token_id": "printagain-scene-12",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-scene-13",
+      "filename": "13_market_volatility.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/13_market_volatility.png",
+      "source_batch": "36-scene-full-script",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "resolution": "512x512",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "full-script-coverage",
+        "market-volatility"
+      ],
+      "token_id": "printagain-scene-13",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-scene-14",
+      "filename": "14_digital_trust.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/14_digital_trust.png",
+      "source_batch": "36-scene-full-script",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "resolution": "512x512",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "full-script-coverage",
+        "digital-trust"
+      ],
+      "token_id": "printagain-scene-14",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-scene-15",
+      "filename": "15_trust_fragility.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/15_trust_fragility.png",
+      "source_batch": "36-scene-full-script",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "resolution": "512x512",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "full-script-coverage",
+        "trust-fragility"
+      ],
+      "token_id": "printagain-scene-15",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-scene-16",
+      "filename": "16_bangladesh_banking.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/16_bangladesh_banking.png",
+      "source_batch": "36-scene-full-script",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "resolution": "512x512",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "full-script-coverage",
+        "bangladesh-banking"
+      ],
+      "token_id": "printagain-scene-16",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-scene-17",
+      "filename": "17_portugal_banking.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/17_portugal_banking.png",
+      "source_batch": "36-scene-full-script",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "resolution": "512x512",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "full-script-coverage",
+        "portugal-banking"
+      ],
+      "token_id": "printagain-scene-17",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-scene-18",
+      "filename": "18_france_finance.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/18_france_finance.png",
+      "source_batch": "36-scene-full-script",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "resolution": "512x512",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "full-script-coverage",
+        "france-finance"
+      ],
+      "token_id": "printagain-scene-18",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-scene-19",
+      "filename": "19_india_banking.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/19_india_banking.png",
+      "source_batch": "36-scene-full-script",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "resolution": "512x512",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "full-script-coverage",
+        "india-banking"
+      ],
+      "token_id": "printagain-scene-19",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-scene-20",
+      "filename": "20_global_cyber_risk.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/20_global_cyber_risk.png",
+      "source_batch": "36-scene-full-script",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "resolution": "512x512",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "full-script-coverage",
+        "global-cyber-risk"
+      ],
+      "token_id": "printagain-scene-20",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-scene-21",
+      "filename": "21_pause_reflect.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/21_pause_reflect.png",
+      "source_batch": "36-scene-full-script",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "resolution": "512x512",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "full-script-coverage",
+        "pause-reflect"
+      ],
+      "token_id": "printagain-scene-21",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-scene-22",
+      "filename": "22_bank_statement.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/22_bank_statement.png",
+      "source_batch": "36-scene-full-script",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "resolution": "512x512",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "full-script-coverage",
+        "bank-statement"
+      ],
+      "token_id": "printagain-scene-22",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-scene-23",
+      "filename": "23_property_documents.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/23_property_documents.png",
+      "source_batch": "36-scene-full-script",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "resolution": "512x512",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "full-script-coverage",
+        "property-documents"
+      ],
+      "token_id": "printagain-scene-23",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-scene-24",
+      "filename": "24_insurance_documents.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/24_insurance_documents.png",
+      "source_batch": "36-scene-full-script",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "resolution": "512x512",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "full-script-coverage",
+        "insurance-documents"
+      ],
+      "token_id": "printagain-scene-24",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-scene-25",
+      "filename": "25_identity_records.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/25_identity_records.png",
+      "source_batch": "36-scene-full-script",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "resolution": "512x512",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "full-script-coverage",
+        "identity-records"
+      ],
+      "token_id": "printagain-scene-25",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-scene-26",
+      "filename": "26_financial_records.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/26_financial_records.png",
+      "source_batch": "36-scene-full-script",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "resolution": "512x512",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "full-script-coverage",
+        "financial-records"
+      ],
+      "token_id": "printagain-scene-26",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-scene-27",
+      "filename": "27_safe_copy_question.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/27_safe_copy_question.png",
+      "source_batch": "36-scene-full-script",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "resolution": "512x512",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "full-script-coverage",
+        "safe-copy-question"
+      ],
+      "token_id": "printagain-scene-27",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-scene-28",
+      "filename": "28_digital_convenience.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/28_digital_convenience.png",
+      "source_batch": "36-scene-full-script",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "resolution": "512x512",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "full-script-coverage",
+        "digital-convenience"
+      ],
+      "token_id": "printagain-scene-28",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-scene-29",
+      "filename": "29_hidden_dependency.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/29_hidden_dependency.png",
+      "source_batch": "36-scene-full-script",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "resolution": "512x512",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "full-script-coverage",
+        "hidden-dependency"
+      ],
+      "token_id": "printagain-scene-29",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-scene-30",
+      "filename": "30_risk_invisible.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/30_risk_invisible.png",
+      "source_batch": "36-scene-full-script",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "resolution": "512x512",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "full-script-coverage",
+        "risk-invisible"
+      ],
+      "token_id": "printagain-scene-30",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-scene-31",
+      "filename": "31_paper_archive.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/31_paper_archive.png",
+      "source_batch": "36-scene-full-script",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "resolution": "512x512",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "full-script-coverage",
+        "paper-archive"
+      ],
+      "token_id": "printagain-scene-31",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-scene-32",
+      "filename": "32_document_protection.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/32_document_protection.png",
+      "source_batch": "36-scene-full-script",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "resolution": "512x512",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "full-script-coverage",
+        "document-protection"
+      ],
+      "token_id": "printagain-scene-32",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-scene-33",
+      "filename": "33_digital_backup.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/33_digital_backup.png",
+      "source_batch": "36-scene-full-script",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "resolution": "512x512",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "full-script-coverage",
+        "digital-backup"
+      ],
+      "token_id": "printagain-scene-33",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-scene-34",
+      "filename": "34_two_layer_resilience.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/34_two_layer_resilience.png",
+      "source_batch": "36-scene-full-script",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "resolution": "512x512",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "full-script-coverage",
+        "two-layer-resilience"
+      ],
+      "token_id": "printagain-scene-34",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-scene-35",
+      "filename": "35_access_when_needed.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/35_access_when_needed.png",
+      "source_batch": "36-scene-full-script",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "resolution": "512x512",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "full-script-coverage",
+        "access-when-needed"
+      ],
+      "token_id": "printagain-scene-35",
+      "registry_origin": "legacy-import"
+    },
+    {
+      "asset_id": "printagain-scene-36",
+      "filename": "36_final_message.png",
+      "release_url": "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/36_final_message.png",
+      "source_batch": "36-scene-full-script",
+      "source_video": "kn2DN16uOys",
+      "model": "stabilityai/sd-turbo",
+      "vae": "madebyollin/taesd",
+      "resolution": "512x512",
+      "status": "needs_review",
+      "tags": [
+        "printing-again",
+        "full-script-coverage",
+        "final-message"
+      ],
+      "token_id": "printagain-scene-36",
+      "registry_origin": "legacy-import"
+    }
+  ]
+}
