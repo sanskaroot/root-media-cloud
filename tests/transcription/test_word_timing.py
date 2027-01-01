@@ -52,4 +52,15 @@ class WordTimingTests(unittest.TestCase):
     def test_long_hour_timestamp(self):
         self.assertEqual(m.stamp(3661.25),"01:01:01.250")
 
+    def test_whisper_cpp_comma_timestamp(self):
+        p={"transcription":[{"tokens":[{"text":" हिंदी","timestamps":{"from":"00:00:00,250","to":"00:00:00,700"}}]}]}
+        w=m.normalize_tokens(p)["segments"][0]
+        self.assertEqual(w["start"],0.25)
+        self.assertEqual(w["end"],0.7)
+    def test_whisper_cpp_small_millisecond_offsets(self):
+        p={"transcription":[{"tokens":[{"text":" समय","offsets":{"from":250,"to":700}}]}]}
+        w=m.normalize_tokens(p)["segments"][0]
+        self.assertEqual(w["start"],0.25)
+        self.assertEqual(w["end"],0.7)
+
 if __name__=="__main__": unittest.main()
