@@ -143,6 +143,7 @@ jobs:
               records.append({
                   "asset_id": item["token_id"],
                   "token_id": item["token_id"],
+                  "reuse_key": item["reuse_key"],
                   "scene_id": item["scene_id"],
                   "filename": derivative.name,
                   "original_filename": original_path.name,
@@ -178,10 +179,11 @@ jobs:
           for record in records:
               manifest_assets.append({
                   "asset_id": record["asset_id"],
+                  "reuse_key": record["reuse_key"],
                   "role": "background",
                   "media_type": "image/jpeg",
                   "sha256": record["derivative_sha256"],
-                  "source_kind": "generated_fixture",
+                  "source_kind": "generated",
                   "source_reference": "Cloudflare Workers AI FLUX.1 Schnell; source video SgcDA9PK5UU; original prompt in videos/ai-ki-seema-sgcda9pk5uu/assets/prompts.json",
                   "asset_path": "assets/" + record["filename"],
                   "license_id": "cloudflare-workers-ai-terms-review-pending",
@@ -265,6 +267,7 @@ jobs:
               library["assets"].append({
                   "asset_id": item["asset_id"],
                   "token_id": token_id,
+                  "reuse_key": item["reuse_key"],
                   "source_video": "SgcDA9PK5UU",
                   "scene_id": item["scene_id"],
                   "role": "background",
@@ -273,7 +276,7 @@ jobs:
                   "sha256": item["derivative_sha256"],
                   "media_type": "image/jpeg",
                   "dimensions": "480x854",
-                  "source_kind": "generated_fixture",
+                  "source_kind": "generated",
                   "provider": "Cloudflare Workers AI",
                   "model": item["model"],
                   "license_id": "cloudflare-workers-ai-terms-review-pending",
@@ -281,7 +284,7 @@ jobs:
                   "redistribution_allowed": False,
                   "rights_review_status": "pending",
                   "status": "needs_review",
-                  "tags": ["ai-ki-seema", "SgcDA9PK5UU", "scene-" + item["scene_id"], "visual-asset"]
+                  "tags": ["ai-ki-seema", "SgcDA9PK5UU", "scene-" + item["scene_id"], "visual-asset", item["reuse_key"]]
               })
           library["asset_count"] = len(library.get("legacy_assets", [])) + len(library.get("assets", []))
           p.parent.mkdir(parents=True, exist_ok=True)
