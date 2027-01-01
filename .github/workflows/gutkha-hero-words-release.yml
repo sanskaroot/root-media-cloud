@@ -1,0 +1,64 @@
+name: Howrah Bridge Hero Words (36 Wan 2.2 Loops + Maya2 Voice)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/gutkha-hero-words-release.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gutkha-hero-words-release
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Download canonical Maya2 voiceover from Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p tools/wan22-modal/outputs/gutkha_hero_words_36_webp/voice
+          gh release download howrah-bridge-3d-voice-v1 \
+            -D tools/wan22-modal/outputs/gutkha_hero_words_36_webp/voice \
+            -p "voice_mastered.mp3" \
+            -p "voice_manifest.json" \
+            --clobber
+          echo "be1f692e4508a3d6d30951f864368d5b72bbdbf1918f5f575be77d5dd2b3eb93  tools/wan22-modal/outputs/gutkha_hero_words_36_webp/voice/voice_mastered.mp3" | sha256sum -c -
+
+      - name: Assemble scene-synced 1080x1920@30fps voiced video
+        run: |
+          python3 tools/wan22-modal/build_gutkha_hero_video.py
+
+      - name: Publish final MP4 directly to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="gutkha-hero-words-preview-v1"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" \
+              --title "Howrah Bridge + Gutkha — 36 Hero Words Wan 2.2 Voiced Preview" \
+              --notes "1080x1920 30fps MP4 assembled from 36 deduplicated Wan 2.2 hero-word clips (352x640, 33f @ 16fps) synced scene-by-scene to canonical Maya2 voiceover (howrah-bridge-3d-voice-v1, 107.42s). Zero TTS regeneration." \
+              --latest=false
+          fi
+          gh release upload "$TAG" \
+            tools/wan22-modal/outputs/gutkha_hero_words_36_webp/howrah_bridge_hero_words_voiced_1080x1920.mp4 \
+            tools/wan22-modal/outputs/gutkha_hero_words_36_webp/summary.json \
+            --clobber

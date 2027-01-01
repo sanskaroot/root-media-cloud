@@ -68,3 +68,60 @@
 3. **Never rely on Wan 2.2 for audio** — it outputs silent video; always run `build_wan22_doc_voiced.py` (or equivalent Maya2 + BGM/SFX mux) before publishing.
 4. **Keep raw transfer small** — transfer the compact `352×640` raw MP4 (`~3.8 MB`) into Git, let GitHub Actions upscale to `1080×1920 @ 30fps`, and publish the big final MP4 (`~29 MB`) only to **GitHub Releases**.
 5. **Recommended future formula (Hybrid):** Use **`v7.4` HTML/SVG engine** for sharp UI/text/Hindi labels, **Wan 2.2** for 3–4 cinematic hero B-roll shots, and **Blender `bpy` (EEVEE on Modal L40S)** for 3D cutaways.
+
+---
+
+## 5. Howrah Bridge + Gutkha — 36 Hero-Word Loops (MP4 + Animated WebP) & Voiced Assembly (`2027-01-01`)
+
+> **Status:** **COMPLETE & VERIFIED**  
+> **Scripts:** `tools/wan22-modal/wan22_hero_words_webp.py` (Modal H100 batch, resume-safe) + `tools/wan22-modal/build_gutkha_hero_video.py` (scene-synced FFmpeg assembler)
+
+### Process Followed (End-to-End)
+1. **Deduplicated Hero-Word Selection:** Extracted **36 unique visual hero words/concepts** across all 11 scenes from `videos/howrah-bridge-gutkha-3d/voice-script.txt` and `storyboard.md` (excluding repeated tokens and connector words). Followed storyboard guardrails (no person spitting, no brands/logos, non-graphic medical illustration).
+2. **Resume-Safe Modal H100 Render (`wan22_hero_words_webp.py`):**
+   - Reused cached `wan22-models` Modal Volume (**zero re-download**).
+   - Settings: `352×640`, **`33 frames` @ `16 fps`** (`~2.06s` GIF-style loop; satisfies Wan 2.2 `4k+1` frame rule), `num_inference_steps=4`, `guidance_scale=1.0`, `flow_shift=3.0`.
+   - Dual output per word: raw **MP4** (for Blender/FFmpeg editing) + looping **Animated WebP** (24-bit color GIF replacement, `-q:v 72`, `-loop 0`).
+   - Added resume-skip logic: skips any word whose `mp4/` + `webp/` pair already exists and is non-empty, and encodes prompts **only** for pending items.
+   - Run 1 (`ap-2SIsiTWnmof5kmjn1c0VBF`): rendered words `01–14`, stopped on local cancel signal.
+   - Run 2 (`ap-hI36VNxDk70wCWyFPFuw62`): skipped `14` existing words, rendered remaining `22` words (`15–36`) cleanly.
+3. **Scene-Synced Voiced Assembly (`build_gutkha_hero_video.py`):**
+   - Downloaded canonical Maya2 voiceover from GitHub Release **`howrah-bridge-3d-voice-v1`** (`voice_mastered.mp3`, `107.448s`, SHA-256 `be1f692e4508a3d6d30951f864368d5b72bbdbf1918f5f575be77d5dd2b3eb93`, **zero TTS regeneration**) + `voice_manifest.json`.
+   - Mapped each scene's hero-word clips to that exact scene's audio duration (S01: 5, S02: 3, S03: 3, S04: 6, S05: 3, S06: 3, S07: 1, S08: 4, S09: 2, S10: 3, S11: 3).
+   - Smooth slot pacing: trim (`<=1.0×`), gentle slow-motion (`1.0–1.75×`), or forward+reverse boomerang loop (`>1.75×`) so there are no frozen frames or harsh jumps.
+   - Upscaled `352×640 @ 16fps` → **`1080×1920 @ 30fps`** (`lanczos` + `unsharp=3:3:0.35:3:3:0.0`), H.264 `yuv420p`, `AAC 192 kbps @ 48 kHz`, `+faststart`.
+
+### Verified Live Benchmark & File-Size Findings (`gutkha_hero_words_36_webp`)
+
+| Metric | Value |
+| :--- | :--- |
+| **Total hero words** | **`36 / 36`** (`14` skipped + `22` newly rendered on resume) |
+| **Resolution / length** | `352×640`, `33 frames` @ `16 fps` (`2.06s` / clip = `74.2s` raw AI footage) |
+| **Model load + encode** | `109.22s` (encode: `11.29s`) |
+| **Avg speed / word** | **`3.62s`** GPU gen + **`~0.79s`** WebP convert = **`4.41s`** total |
+| **Resume H100 run (22 words)** | `206.21s` (~`3.4 min`) = **`$0.2458`** (~₹21) |
+| **Marginal cost / word** | **`$0.00526`** (~**45 पैसे / word**) |
+| **Estimated single-run 36 words** | **`$0.3194`** (~₹27–₹28) |
+| **Peak VRAM** | `73.23 GB` |
+| **All 36 MP4s total size** | **`3.47 MB`** (~99 KB / word) |
+| **All 36 Animated WebPs total size** | **`17.32 MB`** (~493 KB / word — **5× larger than MP4**) |
+
+### 1-Min Batch vs 36 Hero-Words Comparison
+
+| Comparison | `1-min batch` (12 × 5.06s) | `36 Hero-Words` (36 × 2.06s) |
+| :--- | :---: | :---: |
+| **Total AI footage generated** | `60.7s` | `74.2s` |
+| **Final voiced video duration** | `60.7s` | **`107.4s`** |
+| **Single-run H100 cost** | `$0.2888` (~₹25) | `$0.3194` (~₹27–₹28) |
+| **Marginal cost / generated sec** | `~$0.0021/s` | `~$0.0021–0.0025/s` |
+| **Best use case** | Slow cinematic establishing shots | Fast-paced Shorts/Reels explainers & reusable word assets |
+
+### Outputs & Artifacts
+- **Modal Volume:** `wan22-outputs/gutkha_hero_words_36_webp/{mp4,webp,summary.json}` (`36` MP4 + `36` WebP).
+- **Local summary:** `tools/wan22-modal/outputs/gutkha_hero_words_36_webp/summary.json`.
+- **Final voiced MP4 (`ffprobe` verified):** `tools/wan22-modal/outputs/gutkha_hero_words_36_webp/howrah_bridge_hero_words_voiced_1080x1920.mp4` (`H.264 1080×1920 @ 30fps`, `AAC 48 kHz`, **`107.416s`**, **`41.80 MiB`** / `43,830,913 bytes`).
+- **GitHub Actions Workflow:** `.github/workflows/gutkha-hero-words-release.yml` (reuses `howrah-bridge-3d-voice-v1` + 36 committed raw MP4s, publishes to GitHub Release via `GITHUB_TOKEN`).
+- **GitHub Release:** `https://github.com/sanskaroot/root-media-cloud/releases/tag/gutkha-hero-words-preview-v1`
+- **Direct MP4 Download:** `https://github.com/sanskaroot/root-media-cloud/releases/download/gutkha-hero-words-preview-v1/howrah_bridge_hero_words_voiced_1080x1920.mp4`
+- **Modal Run IDs:** `ap-2SIsiTWnmof5kmjn1c0VBF` (words 01–14), `ap-hI36VNxDk70wCWyFPFuw62` (words 15–36 resume).
+
