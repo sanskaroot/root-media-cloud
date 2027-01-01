@@ -71,7 +71,7 @@ def main():
   chunk.append(w)
  if chunk:caps.append(chunk)
  captions=[{"start":c[0]["start"],"end":c[-1]["end"],"text":" ".join(w["text"] for w in c)} for c in caps]
- sb={"schema_version":"1.0.0","timing_source":"whisper.cpp Hindi word timestamps","audio_duration":a.audio_duration,"word_count":len(words),"scene_count":len(scenes),"scenes":scenes,"captions":captions}
+ sb={"schema_version":"1.0.0","timing_source":"approved Hindi script; phrase-weighted estimated timing against measured Maya2 narration duration; no ASR","audio_duration":a.audio_duration,"word_count":len(words),"scene_count":len(scenes),"scenes":scenes,"captions":captions}
  Path(a.storyboard).parent.mkdir(parents=True,exist_ok=True);Path(a.storyboard).write_text(json.dumps(sb,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  sec=[]
  for s in scenes:
