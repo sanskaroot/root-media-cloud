@@ -2824,3 +2824,15 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - **COST / SECURITY:** public model download only; no API key, paid inference provider, GPU rental, new secret, laptop or remote desktop. GitHub Actions runner minutes and model download are still resource consumption; stop on memory/time failure rather than retrying expensive jobs.
 - **OUTPUT TRUTH:** current assets remain 0/245 until the pilot workflow produces and validates real files. This is an execution attempt, not a completion claim.
 - **STATUS:** REGISTERED — implementation and execution evidence pending.
+
+
+### Open-model CPU pilot — implementation and dispatch boundary — 2027-01-01
+
+- IMPLEMENTED: repository-side Diffusers pilot script uses public Lykon/dreamshaper-8, rembg background removal, exact word overlay and strict 720×1280 RGBA alpha QC. Commit `cbc1cfac3a26d7f60b7387f894aeef8fc93174ff`.
+- INTEGRATED: manual-only 3-word CPU pilot workflow, workflow ID `476539644`; Python 3.11 pinned. Workflow URL: https://github.com/sanskaroot/root-media-cloud/actions/workflows/476539644. Workflow commit `0202b5490e2a3cdadedd837533df78a56f990a0d`.
+- REUSED: 245-entry source inventory; only first three entries are selected for this pilot. Public model card declares CreativeML OpenRAIL-M and Diffusers: https://huggingface.co/Lykon/dreamshaper-8.
+- TEST EVIDENCE: script/workflow readback successful; workflow state active. Push commit produced no run. Connected GitHub tool has no workflow-dispatch write action; actual model download/inference has not started.
+- SECURITY & EXECUTION-BOUNDARY: CPU-only GitHub runner; no key, paid inference API, GPU rental, new secret, laptop or ChatGPT image generation. 6-hour job cap. Only three files may be generated/committed after QC.
+- BLOCKERS: one manual Run workflow action is required. CPU speed/memory and visual quality remain unproven.
+- OUTPUT: **0/245 actual PNGs**; no artifact/run exists yet.
+- STATUS: PARTIAL — real generation pipeline implemented; pilot execution not yet started.
