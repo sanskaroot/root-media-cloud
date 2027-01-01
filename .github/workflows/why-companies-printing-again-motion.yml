@@ -47,30 +47,70 @@ jobs:
           ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 work/narration.mp3 > work/audio-duration.txt
           test -s work/audio-duration.txt
           echo "Verified voice duration: $(cat work/audio-duration.txt) seconds; PNG count: $image_count"
-      - name: Create authored Hindi phrase timing (no ASR)
+      - name: Create full-script Hindi timing from measured narration (no ASR)
         shell: bash
         run: |
           set -euo pipefail
           python - <<'PY'
-          import json,runpy
+          import json
           from pathlib import Path
-          groups=runpy.run_path('tools/why-companies-printing-again/build_motion.py')['GROUPS']
-          duration=float(Path('work/audio-duration.txt').read_text().strip())
-          weights=[max(1,len(anchor.split())) for anchor,_ in groups]
-          total=sum(weights); cursor=0.0; segments=[]
-          for (anchor,_),weight in zip(groups,weights):
-              end=cursor+duration*weight/total
-              tokens=anchor.split()
-              for i,token in enumerate(tokens):
-                  s=cursor+(end-cursor)*i/len(tokens)
-                  e=cursor+(end-cursor)*(i+1)/len(tokens)
-                  segments.append({'text':token,'start':round(s,3),'end':round(e,3)})
-              cursor=end
-          out={'language':'hi','timing_method':'authored Hindi phrase-level estimated timing; no ASR','segments':segments}
-          Path('evidence/printing-again/word-timing.json').write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
-          print(json.dumps({'language':'hi','method':out['timing_method'],'phrases':len(groups),'tokens':len(segments),'duration':duration},ensure_ascii=False))
+          script = [
+            "सोचिए...",
+            "जिस दुनिया ने हमें सिखाया कि भविष्य डिजिटल है...",
+            "आज वही दुनिया अपने सबसे जरूरी डेटा का प्रिंटआउट क्यों निकाल रही है?",
+            "दुनिया भर में साइबर हमलों और डिजिटल सिस्टम की परेशानियों ने एक बड़ा सवाल खड़ा कर दिया है।",
+            "अगर आपका बैंकिंग सिस्टम बंद हो जाए...",
+            "आपका क्लाउड अकाउंट खुलना बंद हो जाए...",
+            "और आपके जरूरी डिजिटल दस्तावेज़ अचानक आपके हाथ से निकल जाएँ...",
+            "तो आपके पास क्या बचेगा?",
+            "हाल ही में Xerox के शेयर में जबरदस्त उछाल देखने को मिला।",
+            "लेकिन असली कहानी सिर्फ एक कंपनी के शेयर की नहीं है।",
+            "असली कहानी है उस भरोसे की, जो हमने डिजिटल सिस्टम पर कर लिया है।",
+            "बांग्लादेश में कई बैंकों की ऑनलाइन सेवाएँ प्रभावित हुईं।",
+            "पुर्तगाल में बड़े बैंक की डिजिटल सेवाओं पर साइबर हमले का असर पड़ा।",
+            "फ्रांस में बड़े वित्तीय साइबर हमले की आशंका सामने आई।",
+            "और भारत में भी बैंकिंग साइबर फ्रॉड के मामले सामने आते रहे हैं।",
+            "अब एक मिनट रुककर अपने बारे में सोचिए।",
+            "आपका बैंक स्टेटमेंट...",
+            "आपकी प्रॉपर्टी के कागज़...",
+            "आपके इंश्योरेंस के दस्तावेज़...",
+            "आपके जरूरी पहचान और वित्तीय रिकॉर्ड...",
+            "क्या इन सबकी सुरक्षित कॉपी आपके पास है?",
+            "याद रखिए...",
+            "डिजिटल सुविधा जरूरी है।",
+            "लेकिन डिजिटल सिस्टम पर निर्भरता के साथ जोखिम भी आता है।",
+            "अपने महत्वपूर्ण दस्तावेज़ों की सुरक्षित प्रिंट कॉपी रखिए।",
+            "साथ ही उनका सुरक्षित डिजिटल बैकअप भी बनाकर रखिए।",
+            "क्योंकि असली समझदारी सिर्फ डेटा सेव करने में नहीं...",
+            "बल्कि मुश्किल वक्त में उस डेटा तक पहुँच बनाए रखने में है।",
+            "डिजिटल रहिए, लेकिन पूरी तरह डिजिटल सिस्टम के भरोसे मत रहिए।",
+          ]
+          duration = float(Path('work/audio-duration.txt').read_text().strip())
+          tokens_by_line = [line.split() for line in script]
+          weights = [max(1, len(tokens)) for tokens in tokens_by_line]
+          total = sum(weights)
+          cursor = 0.0
+          segments = []
+          phrases = []
+          for line, tokens, weight in zip(script, tokens_by_line, weights):
+              phrase_end = cursor + duration * weight / total
+              phrases.append({'text': line, 'start': round(cursor, 3), 'end': round(phrase_end, 3)})
+              for i, token in enumerate(tokens):
+                  s = cursor + (phrase_end - cursor) * i / len(tokens)
+                  e = cursor + (phrase_end - cursor) * (i + 1) / len(tokens)
+                  segments.append({'text': token, 'start': round(s, 3), 'end': round(e, 3)})
+              cursor = phrase_end
+          out = {
+              'language': 'hi',
+              'timing_method': 'full approved Hindi script; measured Maya2 audio duration; phrase-weighted estimated boundaries; no ASR',
+              'audio_duration_seconds': duration,
+              'phrases': phrases,
+              'segments': segments,
+          }
+          Path('evidence/printing-again/word-timing.json').write_text(json.dumps(out, ensure_ascii=False, indent=2) + '\\n', encoding='utf-8')
+          Path('evidence/printing-again/narration-hi-authored-timing.json').write_text(json.dumps(out, ensure_ascii=False, indent=2) + '\\n', encoding='utf-8')
+          print(json.dumps({'language': 'hi', 'phrases': len(phrases), 'tokens': len(segments), 'duration': duration, 'method': out['timing_method']}, ensure_ascii=False))
           PY
-          cp evidence/printing-again/word-timing.json evidence/printing-again/narration-hi-authored-timing.json
       - name: Build voice-timed storyboard and 3D composition
         run: |
           python tools/why-companies-printing-again/build_motion.py --words evidence/printing-again/word-timing.json --audio-duration "$(cat work/audio-duration.txt)" --assets work/assets --out motion/printing-again/index.html --storyboard evidence/printing-again/storyboard.json
