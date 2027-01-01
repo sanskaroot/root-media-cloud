@@ -2730,3 +2730,13 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - FINAL QC hardening: runner commit 2ac35fec0da0ebb1b34f225d076f6d3d546d3257 additionally rejects fully opaque alpha channels; alpha must contain actual transparent pixels.
 - Runtime check: paired Windows device DESKTOP-S7H63PU is currently OFFLINE (last seen 2026-12-30 15:53 UTC+1). No ComfyUI process/server could be checked or run. GitHub tree contains no generated files under assets/comfyui/gutkha/words/.
 - Current truth: repository-side runner and 245-entry output mapping are committed; generated PNG count remains 0. Need the user's ComfyUI machine online with the chosen model and API workflow for the three-word pilot.
+
+
+## Howrah Bridge + Gutkha word PNGs — 720p CPU-first update — 2027-01-01
+
+- User changed the asset canvas from 1080×1920 to **720×1280 portrait (9:16)**; transparent PNG remains required, with 245 separate word-occurrence files.
+- Execution is constrained to available GitHub-hosted CPU for the first 3-word feasibility pilot. No RunPod, Comfy API, paid GPU, cloud billing, new credentials, or user laptop/remote desktop.
+- Register-first plan update committed before implementation: `37465edda7e4470e2a33f53278c0414360f570a3`.
+- Acceptance: actual 3 PNGs must decode, be exactly 720×1280, contain real transparent pixels, and pass visual quality review. Only then may the 245-word batch be considered.
+- CPU feasibility is not assumed: ComfyUI diffusion inference may be too slow or exceed GitHub runner limits. If it fails, report actual evidence; do not fabricate PNGs or replace the premium-image requirement with placeholders.
+- **STATUS:** REGISTERED; 720p implementation and CPU feasibility run pending.
