@@ -39,7 +39,7 @@ jobs:
           python -m pip install "torch==2.8.0" "torchvision==0.23.0" --index-url https://download.pytorch.org/whl/cpu
           python -m pip install "diffusers==0.35.2" "transformers==4.57.1" "accelerate==1.11.0" "huggingface_hub==0.36.0" "safetensors==0.6.2" "Pillow==11.3.0"
           python -c "import torch,diffusers; print(torch.__version__,diffusers.__version__); assert not torch.cuda.is_available()"
-      - name: Generate eight SD Turbo + TAESD scene PNGs
+      - name: Generate 36 script-mapped SD Turbo + TAESD scene PNGs
         run: python tools/why-companies-printing-again/sd_turbo_batch.py
       - name: Publish PNGs and manifest to GitHub Release
         if: always()
@@ -48,7 +48,7 @@ jobs:
           tag_name: why-companies-printing-again-sd-turbo
           name: Printing Again — SD Turbo scene batch
           body: |
-            SD Turbo + TAESD, CPU-only, 8 story scenes, 512x512 PNG.
+            SD Turbo + TAESD, CPU-only, 36 script-mapped cinematic visual beats, 512x512 PNG.
             Each generated image is made directly visible as a release asset. Inspect the PNGs yourself; QC manifest includes SHA-256 and image validation.
           draft: false
           prerelease: true
