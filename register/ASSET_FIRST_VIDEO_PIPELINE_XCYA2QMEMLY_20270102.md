@@ -107,3 +107,8 @@ Status only GREEN / PARTIAL / BLOCKED with evidence.
 - Fix commit: `2e04016888872af175f632240e8b17e92de14154`; workflow file blob SHA: `2cc177ec0340f848d6cd8c8854689e44c4333ed9`.
 - No second Cloudflare inference is required. Fixed workflow must be manually dispatched with `confirm_generation=yes`; library-first preflight should reuse already generated images when their verified Release assets are found. Central-library inclusion remains unverified until rerun.
 - **Status: PARTIAL** — image generation and Release GREEN; central-library append pending verification. Rights review remains pending.
+### No-inference registration path added
+- Do NOT rerun the generation workflow for this already-generated batch; it could issue new Cloudflare inference requests.
+- Added `.github/workflows/binance-crypto-heist-register-assets.yml` (commit `13dfd3691c28fe174810ccef3bfb16836a7456f6`). It downloads the existing Release `usage-report.json`, validates source ID and exactly 22 asset records, then idempotently appends matching SHA-256 records to the latest central library with bounded retry on concurrent pushes. It makes no Cloudflare API calls and performs no image generation.
+- Manual dispatch URL: https://github.com/sanskaroot/root-media-cloud/actions/workflows/binance-crypto-heist-register-assets.yml. Set `confirm_registration=yes` only. After dispatch, verify 22 source-video records in `library/library.json` and update this register with the run ID and resulting library SHA/count.
+- Existing generation workflow remains hardened but should not be used for this recovery.
