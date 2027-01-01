@@ -88,3 +88,13 @@ The upstream `stabilityai/sdxl-turbo` model card uses the Stability AI Community
 - Corrective change in `tools/cpu-image-webp/run_fastsd_image.py`: inspect FastSD's reported results directory and default results directory; detect newly created/modified PNG, JPG, JPEG or WebP files; normalize the actual output to a validated PNG before FFmpeg encoding. The previous code only searched for `.png`, which did not match FastSD's possible JPEG output.
 - Fix commit: `a1dba81347ed8fce42b2fc9616de21298de48b11`.
 - Re-run and Release evidence: pending; do not mark GREEN until new PNG + animated WebP + Release are verified.
+
+
+## Confirmed root cause and correction — 2027-01-01 (second failure)
+- Failed run #10: `53142902066` — https://github.com/sanskaroot/root-media-cloud/actions/runs/53142902066
+- Exact log: OpenVINO inference completed and safety check passed (`NSFW score: 0.000131...`), but no image file was written. The output inventory contained only pre-existing FastSD package/docs images.
+- Source inspection of upstream `rupeshs/fastsdcpu/src/app.py` showed the non-interactive CLI branch calls `context.generate_text_to_image(...)` but does **not** call `context.save_images(...)`. The interactive CLI implementation does call both. Our wrapper had incorrectly assumed the non-interactive CLI persists images automatically. This is the actual root cause; file-extension discovery was not sufficient to fix it.
+- Corrective change: drive FastSD's supported interactive CLI in a deterministic, non-interactive subprocess using stdin: select Text-to-Image, provide the prompt, send `exit`, then select Quit. This uses FastSD's own save path and preserves its output format. The output-discovery logic remains as a defensive normalization layer.
+- Fix commit: `f053cfe742a2b7c3dfd6b7cc2f7cbaf291d09400`.
+- New workflow run #11: `53143935514` — https://github.com/sanskaroot/root-media-cloud/actions/runs/53143935514 — queued at last check. PNG/WebP/Release verification pending.
+- Status remains PARTIAL until the new run passes generation, media QC, and Release publication.
