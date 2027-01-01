@@ -6,6 +6,8 @@ on:
       - 'tools/why-companies-printing-again/**'
       - '.github/workflows/why-companies-printing-again-motion.yml'
       - 'register/WHY_BIG_COMPANIES_PRINTING_AGAIN_20270102.md'
+      - 'transcription/word_timing.py'
+      - 'tests/transcription/test_word_timing.py'
   workflow_dispatch:
 permissions:
   contents: write
