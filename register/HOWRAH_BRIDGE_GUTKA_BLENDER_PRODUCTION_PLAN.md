@@ -126,7 +126,8 @@ Create reusable collections: `BRIDGE_ENV`, `HANGER_SYSTEM`, `PROTECTIVE_HOODS`, 
 - **SECURITY & EXECUTION-BOUNDARY:** no TTS call, credentials, paid service, workflow dispatch, deletion, local Blender render or media overwrite.
 - **SOURCE SHA:** manifest `1d0264b4bf4a608fc2113c34248a29a45a1039b381c6ddb76b88bf461399d019`; MP3 `be1f692e4508a3d6d30951f864368d5b72bbdbf1918f5f575be77d5dd2b3eb93`.
 - **TIMING QC NOTE:** manifest total (107.416 s), cumulative WAV segments (107.520 s) and mastered MP3 ffprobe duration (107.448 s) differ slightly. Use the mastered MP3's 107.448 s as final mux duration; trim the last visual shot by 72 ms versus the final WAV boundary; preserve the voice unchanged.
-- **TEST EVIDENCE:** environment preflight runs #1 `52997772919` and #2 `53064635212` passed. Proof workflow/source commits: scene `73f8231af26703ca428ce1b57822b0e08955be0a`; workflow `95ba5f2be02ab626ebc63853036a6ab5f1ddff65`. Runtime proof output is pending manual dispatch; no MP4 proof is claimed yet.\n- **BLOCKER:** connected GitHub integration cannot dispatch a new workflow. User must start the proof workflow once from its Actions page. No GIF/WebP production assets are claimed to exist.
+- **TEST EVIDENCE:** environment preflight runs #1 `52997772919` and #2 `53064635212` passed. Proof workflow/source commits: scene `73f8231af26703ca428ce1b57822b0e08955be0a`; workflow `95ba5f2be02ab626ebc63853036a6ab5f1ddff65`. Runtime proof output is pending manual dispatch; no MP4 proof is claimed yet.
+- **BLOCKER:** connected GitHub integration cannot dispatch a new workflow. User must start the proof workflow once from its Actions page. No GIF/WebP production assets are claimed to exist.
 - **STATUS:** GREEN — plan locked and source verified; PARTIAL — execution preflight pending.
 
 
@@ -153,7 +154,9 @@ The 22-clip Wan 2.2 / Explainer Engine v7.4 description supplied later was **ref
 - Wan 2.2 generation, Modal H100 metered spend, user-generated 22-clip handoff and Explainer Engine v7.4 as primary renderer are **out of scope**. No Wan/Modal spend is required or authorized.
 - The 29 shot IDs in Sections 4–5 remain the Blender shot plan. Build reusable 3D assets and animate them across these shots; render in small validated batches.
 
-**Preflight evidence (2027-01-01):** two manual environment preflight runs succeeded: #1 `52997772919`, #2 `53064635212`. Blender 5.2.5 background startup, native WebP, FFmpeg GIF encoder and WebP encoder/muxer all passed. This is environment evidence only; no scene has yet been rendered.\n\n**Next execution gate:** run the newly registered four-shot Blender proof workflow, inspect all four actual MP4 outputs and motion/QC evidence, then seek human approval before full 29-shot rendering.
+**Preflight evidence (2027-01-01):** two manual environment preflight runs succeeded: #1 `52997772919`, #2 `53064635212`. Blender 5.2.5 background startup, native WebP, FFmpeg GIF encoder and WebP encoder/muxer all passed. This is environment evidence only; no scene has yet been rendered.
+
+**Next execution gate:** run the newly registered four-shot Blender proof workflow, inspect all four actual MP4 outputs and motion/QC evidence, then seek human approval before full 29-shot rendering.
 
 
 ## 8. Blender environment preflight — verified 2027-01-01
