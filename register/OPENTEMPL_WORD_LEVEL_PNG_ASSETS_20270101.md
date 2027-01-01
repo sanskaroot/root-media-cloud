@@ -168,3 +168,13 @@
 - **Not run / blocker:** GitHub connector exposes no Actions workflow-dispatch operation in this session; repository's runner also requires a live ComfyUI API server, a compatible API workflow JSON, and checkpoint weights. The fork source tree contains no model weights. Therefore no CPU inference was started and no PNGs have been generated; actual output remains 0/245.
 - No paid endpoint, GPU billing, external credentials, or laptop execution was used.
 - **STATUS:** PARTIAL — 720p implementation committed and read back; real CPU generation blocked by missing ComfyUI runtime/model/workflow and no available workflow-dispatch action.
+
+
+### GitHub-hosted ComfyUI execution — workflow implementation gate — 2027-01-01
+
+- User directed immediate execution in GitHub; no more laptop/remote-device steps and no image generation inside ChatGPT.
+- Implement a repository-owned GitHub Actions CPU feasibility workflow for the existing ComfyUI pipeline, manual dispatch only, starting with exactly 3 manifest entries. It must install/run ComfyUI on the GitHub runner, acquire a declared public model only if its licence/access and checksum are verified, and use a real API-format workflow. Do not fabricate PNGs or silently claim a run succeeded.
+- Hard acceptance: three actual PNGs at 720×1280, RGBA with non-opaque alpha, decoded and visually reviewed; only then permit 245. If model, alpha workflow, runner memory/time, or licence cannot be established, stop with precise evidence and leave assets untouched.
+- No paid provider, GPU service, secret, external credential, or laptop. No automatic batch of 245. No Release publication until pilot passes QC.
+- **REGISTER FIRST:** this execution plan is recorded before any new workflow or runtime changes.
+- **STATUS:** REGISTERED; actual inference and PNG count unchanged at 0/245.
