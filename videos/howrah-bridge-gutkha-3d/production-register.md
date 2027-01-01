@@ -9,13 +9,13 @@
 
 ## Mandatory reads
 - `Agent.md`
-- `REGISTER.md` — Howrah Bridge 3D documentary production entry
+- `REGISTER.md` — Howrah Bridge + Gutka authoritative project register
+- `register/HOWRAH_BRIDGE_GUTKA_BLENDER_PRODUCTION_PLAN.md`
 - `register/MAYA2_NATIVE_V4_TTS_MASTER_REGISTER.md`
-- `explainer-engine-v7/chatgpt-god-v7-4/build_chatgpt_god.py`
-- `explainer-engine-v7/chatgpt-god-v7-4/god_engine.js`
-- `explainer-engine-v7/meta-muse-v7-4/build_meta_muse.py`
-- `explainer-engine-v7/meta-muse-v7-4/muse_engine.js`
-- Existing Blender benchmark and v7.4 render workflow.
+- `videos/howrah-bridge-gutkha-3d/blender/proof_render.py`
+- `videos/howrah-bridge-gutkha-3d/blender/assemble_proof.py`
+- `.github/workflows/howrah-bridge-gutka-blender-proof.yml`
+- Existing Blender benchmark only as a pinned-runner precedent, not as the primary production renderer.
 
 ## Reference extraction
 - Transcript retrieval succeeded for YouTube ID `K5PDMwlRCdc`; title and channel verified.
@@ -79,8 +79,8 @@ Actual scene timing must be aligned to measured voice timestamps. 10 seconds is 
 
 ## Current status
 - **REGISTERED:** production scope and safety gates recorded in `REGISTER.md` before implementation.
-- **PENDING:** original script, storyboard, design, credits, TTS, 3D scene production, render, QC and Release.
-- No TTS or video render has been run yet.
+- **COMPLETED:** original script, storyboard/shot plan, canonical voice stage, Blender environment preflight and four-shot proof render/QC stages (reported PASS).
+- **PENDING:** clean workflow-summary rerun, final artifact readback/human proof approval, full 29-shot animated Blender production, final QC and Release.
 
 
 ## Voice stage completed — 2026-12-31
