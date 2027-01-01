@@ -2616,3 +2616,12 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - SECURITY & EXECUTION-BOUNDARY: no model downloads, API keys, paid service, cloud GPU, install, runtime launch, render, Release overwrite or YouTube upload.
 - BLOCKERS: canonical full script/word manifest still needs to be located and read; OpenTempl export/runtime capabilities need verification; user-facing PNG generation has not started.
 - STATUS: REGISTERED / implementation NOT STARTED.
+
+
+### OpenTempl Gutkha word-PNG inventory — 2027-01-01
+- Registered plan: `register/OPENTEMPL_WORD_LEVEL_PNG_ASSETS_20270101.md`.
+- Verified user's fork: `sanskaroot/opentempl`; upstream OpenTempl README advertises transparent PNG/SVG export and MCP. No OpenTempl MCP tool is currently connected in this session; no runtime/export integration is claimed.
+- Read canonical script `videos/howrah-bridge-gutkha-3d/voice-script.txt` (blob SHA `a576cfc3927af2f10ad006774e8405d438e60bbb`) and storyboard (11 scene blocks).
+- Created exact inventory `videos/howrah-bridge-gutkha-3d/word-png-inventory.json`: 245 source word occurrences across 11 scene lines; stable IDs, exact tokens, scene IDs and target PNG paths. Inventory commit: `4d06a33a0420af5058b4b1f086fa174fdeb9c21b`.
+- PNG files have **not** been generated. Word timestamps remain pending; no timing is fabricated. Need reachable OpenTempl fork runtime/MCP and timestamp data before bulk export/QC.
+- **IMPLEMENTED:** plan + canonical word inventory. **INTEGRATED:** no. **REUSED:** locked script/storyboard. **TEST EVIDENCE:** 245 entries / 11 scenes; source and inventory commit SHAs recorded. **SECURITY & EXECUTION-BOUNDARY:** no paid API, credentials, cloud GPU or deployment. **BLOCKERS:** OpenTempl runtime connection and word timestamps. **STATUS:** PARTIAL.
