@@ -438,3 +438,12 @@ Use them only when storyboard relevance and image QC justify it; do not force ev
 - Final workflow fixes also correct stale FFmpeg-install comments, report the actual input-cache fallback result, rebuild an incomplete input cache, require the local Devanagari font in a restored storyboard checkpoint, and verify SHA256 from repository root.
 - The GROUPS manifest contains exactly 43 image references; the workflow checkpoint gate now asserts 43 scenes (not 36) and caption coverage from the first through final narration token.
 - Latest workflow commit: 74392a8d82c59eada5b6b94b74917b86a87237e7. Source readback and static inspection completed on the feature branch. Runtime tests and render are still pending.
+
+
+### M4-R11 execution-status update — 2027-01-02
+- Re-read the exact Run #38 job log (job `164726564410`): cache restored successfully; Maya2 MP3 full decode passed; 43 PNG assets reused; duration `97.656` seconds; Hindi timing validation passed with 29 phrases and 252 tokens.
+- Exact old-run failure: `voice window too short: 01_digital_future.png`. This is the defect addressed by the PR's bounded scene scheduler. The failed run used the pre-correction workflow/builder, so do not treat it as a runtime test of PR #187.
+- PR #187 is OPEN / NOT MERGED; head SHA `5d633dbc13122b2dceb4ad12f46f65381b7ad92e`. The PR-head check list included unrelated successful contract checks, failed SANSKAROOT KIDS render checks, and in-progress Whisper preflight checks. Printing Again workflow execution on the corrected head is not yet evidenced.
+- Existing assets remain locked for reuse; no TTS, image generation, ASR, paid provider or destructive cleanup performed.
+- Next: establish PR merge/check requirements, merge only after required gates are satisfied, then execute the corrected workflow and verify all stage checkpoints, final MP4 decode/QC and Release readback.
+- Status: REGISTER UPDATED; corrected runtime render and Release remain NOT VERIFIED.
