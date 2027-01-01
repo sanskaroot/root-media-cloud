@@ -1,4 +1,5 @@
 name: ComfyUI CPU Runtime Smoke Test
+# Execution attempt 2027-01-01: re-triggered by a scoped push; boot check only.
 
 on:
   workflow_dispatch:
