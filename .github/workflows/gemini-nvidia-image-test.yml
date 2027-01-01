@@ -28,11 +28,15 @@ jobs:
           python -m pip install --disable-pip-version-check requests==2.32.3 Pillow==11.1.0
 
       - name: Generate with Gemini first
+        id: gemini
+        continue-on-error: true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python tools/provider-image-test/generate.py gemini
 
-      - name: Generate with NVIDIA only after Gemini succeeds
+      - name: Generate with NVIDIA after Gemini attempt
+        id: nvidia
+        continue-on-error: true
         env:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
         run: python tools/provider-image-test/generate.py nvidia
@@ -45,3 +49,16 @@ jobs:
           path: provider-image-test/
           if-no-files-found: warn
           retention-days: 7
+
+      - name: Report combined provider result
+        if: always()
+        env:
+          GEMINI_OUTCOME: ${{ steps.gemini.outcome }}
+          NVIDIA_OUTCOME: ${{ steps.nvidia.outcome }}
+        run: |
+          echo "GEMINI_STEP_OUTCOME=$GEMINI_OUTCOME"
+          echo "NVIDIA_STEP_OUTCOME=$NVIDIA_OUTCOME"
+          if [ "$GEMINI_OUTCOME" != "success" ] || [ "$NVIDIA_OUTCOME" != "success" ]; then
+            echo "At least one provider failed; inspect the sanitized artifact manifest."
+            exit 1
+          fi
