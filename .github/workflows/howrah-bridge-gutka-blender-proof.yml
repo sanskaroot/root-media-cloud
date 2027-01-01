@@ -7,24 +7,25 @@ permissions:
   contents: read
 
 concurrency:
-  group: howrah-bridge-gutka-blender-proof-\${{ github.ref }}
+  group: howrah-bridge-gutka-blender-proof-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   proof-render:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install FFmpeg and Devanagari font
+      - name: Install FFmpeg, Devanagari font and librsvg
         shell: bash
         run: |
           set -euo pipefail
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-noto-core
+          sudo apt-get install -y ffmpeg fonts-noto-core librsvg2-bin
           ffmpeg -version | head -n 1
+          rsvg-convert --version | head -n 1
 
       - name: Download pinned Blender 5.2.5
         shell: bash
@@ -36,10 +37,14 @@ jobs:
           tar -xf "$RUNNER_TEMP/blender.tar.xz" -C "$RUNNER_TEMP/blender" --strip-components=1
           "$RUNNER_TEMP/blender/blender" --version | head -n 2
 
-      - name: Render four genuine 3D proof shots
+      - name: Render multi-angle PNG masters in Blender (Cycles CPU)
         shell: bash
         env:
           PROOF_OUT: proof-output
+          PROOF_W: "540"
+          PROOF_H: "960"
+          CYCLES_SAMPLES: "8"
+          CYCLES_THREADS: "4"
         run: |
           set -euo pipefail
           mkdir -p "$PROOF_OUT"
@@ -48,39 +53,80 @@ jobs:
             2>&1 | tee "$PROOF_OUT/blender-render.log"
           test -s "$PROOF_OUT/proof_manifest.json"
 
-      - name: Full decode, format and motion QC
+      - name: Assemble clips with FFmpeg and Pango-shaped Hindi overlays
+        shell: bash
+        env:
+          PROOF_OUT: proof-output
+        run: |
+          set -euo pipefail
+          python3 videos/howrah-bridge-gutkha-3d/blender/assemble_proof.py \
+            2>&1 | tee "$PROOF_OUT/ffmpeg-assemble.log"
+          test -s "$PROOF_OUT/proof_assembly.json"
+
+      - name: Full decode, format, motion and timing QC
         shell: bash
         run: |
           set -euo pipefail
           python3 - <<'PY'
           import json, subprocess, pathlib
-          root=pathlib.Path("proof-output")
-          names=["proof_01_bridge.mp4","proof_02_engineering.mp4","proof_03_medical.mp4","proof_04_hindi_typography.mp4"]
-          report={"status":"PASS","clips":[]}
+          root = pathlib.Path("proof-output")
+          names = [
+              "proof_01_bridge.mp4",
+              "proof_02_engineering.mp4",
+              "proof_03_medical.mp4",
+              "proof_04_hindi_typography.mp4",
+          ]
+          manifest = json.loads((root / "proof_manifest.json").read_text(encoding="utf-8"))
+          assembly = json.loads((root / "proof_assembly.json").read_text(encoding="utf-8"))
+          report = {
+              "status": "PASS",
+              "engine": manifest["engine"],
+              "total_pngs": manifest["total_pngs"],
+              "total_blender_seconds": manifest["total_blender_seconds"],
+              "avg_seconds_per_png": manifest["avg_seconds_per_png"],
+              "total_ffmpeg_seconds": assembly["total_ffmpeg_seconds"],
+              "clips": [],
+          }
           for name in names:
-              p=root/name
+              p = root / name
               if not p.is_file() or p.stat().st_size < 10000:
                   raise SystemExit(f"Missing or implausibly small proof: {name}")
-              meta=json.loads(subprocess.check_output([
-                  "ffprobe","-v","error","-select_streams","v:0",
-                  "-show_entries","stream=codec_name,width,height,r_frame_rate",
-                  "-show_entries","format=duration","-of","json",str(p)],text=True))
-              s=meta["streams"][0]; duration=float(meta["format"]["duration"])
-              if (s["width"],s["height"]) != (540,960): raise SystemExit(f"Wrong dimensions: {name} {s}")
-              if s["codec_name"] != "h264" or s["r_frame_rate"] != "24/1": raise SystemExit(f"Wrong codec/fps: {name} {s}")
-              if not 2.8 <= duration <= 3.3: raise SystemExit(f"Wrong duration: {name} {duration}")
-              subprocess.run(["ffmpeg","-v","error","-i",str(p),"-f","null","-"],check=True)
-              hashes=subprocess.check_output([
-                  "ffmpeg","-v","error","-i",str(p),"-map","0:v:0","-f","framemd5","-"],text=True)
-              frame_hashes=[line.split(",")[-1].strip() for line in hashes.splitlines() if line and not line.startswith("#")]
-              unique=len(set(frame_hashes))
-              if unique < 5: raise SystemExit(f"Motion/frozen-frame check failed: {name} unique={unique}")
-              report["clips"].append({"file":name,"bytes":p.stat().st_size,"codec":s["codec_name"],
-                  "width":s["width"],"height":s["height"],"fps":s["r_frame_rate"],
-                  "duration_seconds":round(duration,3),"unique_frame_hashes":unique,
-                  "full_decode":"PASS","motion_hash_check":"PASS"})
-          (root/"proof_qc.json").write_text(json.dumps(report,indent=2))
-          print(json.dumps(report,indent=2))
+              meta = json.loads(subprocess.check_output([
+                  "ffprobe", "-v", "error", "-select_streams", "v:0",
+                  "-show_entries", "stream=codec_name,width,height,r_frame_rate,pix_fmt",
+                  "-show_entries", "format=duration", "-of", "json", str(p)
+              ], text=True))
+              s = meta["streams"][0]
+              duration = float(meta["format"]["duration"])
+              if (s["width"], s["height"]) != (540, 960):
+                  raise SystemExit(f"Wrong dimensions: {name} {s}")
+              if s["codec_name"] != "h264" or s["r_frame_rate"] != "24/1" or s["pix_fmt"] != "yuv420p":
+                  raise SystemExit(f"Wrong codec/fps/pix_fmt: {name} {s}")
+              if not 2.8 <= duration <= 3.3:
+                  raise SystemExit(f"Wrong duration: {name} {duration}")
+              subprocess.run(["ffmpeg", "-v", "error", "-i", str(p), "-f", "null", "-"], check=True)
+              hashes = subprocess.check_output([
+                  "ffmpeg", "-v", "error", "-i", str(p), "-map", "0:v:0", "-f", "framemd5", "-"
+              ], text=True)
+              frame_hashes = [line.split(",")[-1].strip() for line in hashes.splitlines() if line and not line.startswith("#")]
+              unique = len(set(frame_hashes))
+              if unique < 5:
+                  raise SystemExit(f"Motion/frozen-frame check failed: {name} unique={unique}")
+              report["clips"].append({
+                  "file": name,
+                  "bytes": p.stat().st_size,
+                  "codec": s["codec_name"],
+                  "pix_fmt": s["pix_fmt"],
+                  "width": s["width"],
+                  "height": s["height"],
+                  "fps": s["r_frame_rate"],
+                  "duration_seconds": round(duration, 3),
+                  "unique_frame_hashes": unique,
+                  "full_decode": "PASS",
+                  "motion_hash_check": "PASS",
+              })
+          (root / "proof_qc.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+          print(json.dumps(report, indent=2))
           PY
 
       - name: Upload proof-render evidence
@@ -97,9 +143,16 @@ jobs:
         shell: bash
         run: |
           {
-            echo "## Howrah Bridge + Gutka — Blender proof render"
-            echo "- Scope: four short genuine Blender 3D proof shots only"
-            echo "- Output: 540x960, 24 fps, approximately 3 seconds each"
-            echo "- Full production and narration were not rendered or modified"
+            echo "## Howrah Bridge + Gutka — Multi-angle PNG -> FFmpeg Proof"
+            if [ -f proof-output/proof_qc.json ]; then
+              python3 -c '
+          import json
+          d=json.load(open("proof-output/proof_qc.json"))
+          print(f"- Status: **{d[\"status\"]}**")
+          print(f"- Engine: `{d[\"engine\"]}`")
+          print(f"- Blender PNGs: **{d[\"total_pngs\"]}** in **{d[\"total_blender_seconds\"]}s** (avg **{d[\"avg_seconds_per_png\"]}s/PNG**)")
+          print(f"- FFmpeg assembly (4 clips + Hindi overlays): **{d[\"total_ffmpeg_seconds\"]}s**")
+          '
+            fi
             echo "- Voice/TTS: untouched; no paid services or secrets"
           } >> "$GITHUB_STEP_SUMMARY"
