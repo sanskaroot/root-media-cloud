@@ -5,9 +5,7 @@ on:
     branches:
       - feat/sdxs-10-prompt-cpu-pilot-20270101
     paths:
-      - ".github/workflows/sdxs-10-prompt-cpu-pilot.yml"
       - "tools/sdxs-cpu/**"
-      - "register/SDXS_10_PROMPT_CPU_PILOT_20270101.md"
   workflow_dispatch:
 
 permissions:
