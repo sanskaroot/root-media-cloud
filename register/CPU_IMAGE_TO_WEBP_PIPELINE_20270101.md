@@ -72,3 +72,10 @@ Generate premium still PNG images on GitHub-hosted CPU runners, then create shor
 - Current run #5: `53141595196`, URL https://github.com/sanskaroot/root-media-cloud/actions/runs/53141595196. Verified steps: checkout, runner resource/disk guard, Python setup, HF cache and FFmpeg installation all passed. FastSD runtime installation is in progress; no PNG/WebP or Release has yet been verified.
 - Latest implementation commit at this checkpoint: `81afaf77a32fa640bd3604c03aeac3551cff5175`.
 - Status: PARTIAL — repository implementation committed; first model generation and animated WebP verification pending.
+
+
+## Model-license gate — SDXL Turbo
+The upstream `stabilityai/sdxl-turbo` model card uses the Stability AI Community License and directs commercial users to Stability AI's commercial licensing/membership terms. The FastSD OpenVINO SDXL Turbo conversion is marked "research use only" in FastSD's OpenVINO model list. Therefore:
+- SDXL Turbo may be used for an isolated technical evaluation only after reading and accepting the upstream terms.
+- Do not publish SDXL Turbo-derived assets for monetized/commercial Sanskaroot content until the applicable commercial-use permission is verified.
+- The primary FLUX.2 Klein candidate also requires its own model/checkpoint license review before commercial production use.
