@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       confirm_generation:
-        description: "Explicitly authorize exactly five Cloudflare Workers AI image requests"
+        description: "Authorize up to 25 missing-only Cloudflare Workers AI requests after library preflight"
         required: true
         type: choice
         options:
@@ -33,7 +33,7 @@ jobs:
           python-version: "3.11"
       - name: Install pinned image validation dependency
         run: python -m pip install --disable-pip-version-check Pillow==11.1.0
-      - name: Generate five topic-specific images sequentially
+      - name: Library-first preflight and generate only missing topic images sequentially
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -52,10 +52,36 @@ jobs:
           token = os.environ["CLOUDFLARE_API_TOKEN"]
           model = "@cf/black-forest-labs/flux-1-schnell"
           prompts = json.loads(Path("videos/ai-ki-seema-sgcda9pk5uu/assets/prompts.json").read_text(encoding="utf-8"))
-          if len(prompts) != 5:
-              raise SystemExit(f"Expected exactly 5 approved prompts; got {len(prompts)}")
-          records = []
+          library = json.loads(Path("library/library.json").read_text(encoding="utf-8"))
+          if len(prompts) != 25:
+              raise SystemExit(f"Expected exactly 25 approved prompts; got {len(prompts)}")
+          if library.get("library_id") != "sanskaroot-visual-assets":
+              raise SystemExit("Central library identity mismatch; refusing generation")
+          registered = library.get("assets", []) + library.get("legacy_assets", [])
+          records, reused = [], []
           for item in prompts:
+              match = next((a for a in registered
+                            if a.get("reuse_key") == item["reuse_key"]
+                            or item["reuse_key"] in (a.get("tags") or [])
+                            or a.get("token_id") == item["token_id"]), None)
+              if match and match.get("release_url") and match.get("sha256"):
+                  request = urllib.request.Request(match["release_url"], method="GET")
+                  try:
+                      with urllib.request.urlopen(request, timeout=90) as response:
+                          existing_bytes = response.read()
+                  except Exception:
+                      existing_bytes = b""
+                  if existing_bytes and hashlib.sha256(existing_bytes).hexdigest() == match["sha256"]:
+                      reuse_path = Path("output/reused") / (match.get("filename") or (item["token_id"] + ".img"))
+                      reuse_path.parent.mkdir(parents=True, exist_ok=True)
+                      reuse_path.write_bytes(existing_bytes)
+                      try:
+                          with Image.open(reuse_path) as im: im.verify()
+                          reused.append({"token_id": item["token_id"], "reused_token_id": match.get("token_id"), "release_url": match["release_url"], "sha256": match["sha256"], "filename": reuse_path.name})
+                          print(json.dumps({"reused": item["token_id"], "from": match.get("token_id")}, ensure_ascii=False))
+                          continue
+                      except Exception:
+                          reuse_path.unlink(missing_ok=True)
               body = json.dumps({"prompt": item["prompt"], "steps": 4}).encode()
               req = urllib.request.Request(
                   f"https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/{model}",
@@ -135,7 +161,10 @@ jobs:
               "provider": "Cloudflare Workers AI",
               "model": model,
               "video_id": "SgcDA9PK5UU",
+              "concept_count": len(prompts),
               "image_count": len(records),
+              "reused_count": len(reused),
+              "reused_assets": reused,
               "steps_per_image": 4,
               "derivative": "480x854 JPEG, 9:16 post-inference crop/resize",
               "billing_note": "Post-inference resize does not reduce inference Neurons. API schema used prompt and steps only; no paid billing or quota changes are made by this workflow.",
@@ -162,9 +191,9 @@ jobs:
               })
           manifest = {"schema_version":"1.0.0","kind":"asset_manifest","manifest_id":"ai-seema-assets-v1","assets":manifest_assets}
           Path("output/manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-          if len(records) != 5:
-              raise SystemExit("Expected exactly five completed images")
-          print("PASS: 5 original image responses, 5 verified 480x854 derivatives, hashes and manifest prepared.")
+          if len(records) + len(reused) != 25:
+              raise SystemExit(f"Expected 25 covered concepts; generated={len(records)} reused={len(reused)}")
+          print(f"PASS: 25 concepts covered; generated={len(records)}, reused={len(reused)}; originals, derivatives, hashes and manifest verified.")
           PY
       - name: Prepare per-video release bundle
         shell: bash
@@ -183,12 +212,12 @@ jobs:
           tag_name: ai-ki-seema-sgcda9pk5uu-assets-v1
           name: AI की सीमा — Video Assets v1
           body: |
-            Five topic-specific Cloudflare Workers AI visual assets for source video SgcDA9PK5UU.
-            Includes original inference images, verified 480x854 vertical derivatives, original narration script, storyboard, prompts, metadata, hashes and rights status.
+            Up to 25 library-first hero visuals for source video SgcDA9PK5UU. Only missing concepts are generated; matching verified library assets are reused. Original inference outputs are preserved; one local 480x854 derivative is created without a second inference request.
             Commercial use and redistribution remain unapproved pending rights review.
           files: |
             output/original/*
             output/480x854/*
+            output/reused/*
             output/source.md
             output/script.md
             output/storyboard.md
