@@ -173,9 +173,15 @@ jobs:
               'phrases': phrases,
               'segments': segments,
           }
-          Path('evidence/printing-again/word-timing.json').write_text(json.dumps(out, ensure_ascii=False, indent=2) + '\\n', encoding='utf-8')
-          Path('evidence/printing-again/narration-hi-authored-timing.json').write_text(json.dumps(out, ensure_ascii=False, indent=2) + '\\n', encoding='utf-8')
-          print(json.dumps({'language': 'hi', 'phrases': len(phrases), 'tokens': len(segments), 'duration': duration, 'method': out['timing_method']}, ensure_ascii=False))
+          Path('evidence/printing-again/word-timing.json').write_text(json.dumps(out, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          Path('evidence/printing-again/narration-hi-authored-timing.json').write_text(json.dumps(out, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          # Fail here if either timing artifact is not valid standalone JSON.
+          for timing_path in ('evidence/printing-again/word-timing.json', 'evidence/printing-again/narration-hi-authored-timing.json'):
+              parsed = json.loads(Path(timing_path).read_text(encoding='utf-8'))
+              assert len(parsed['phrases']) == len(script), f"Unexpected phrase count in {timing_path}"
+              assert len(parsed['segments']) == len(segments) and len(parsed['segments']) > 35, f"Invalid token count in {timing_path}"
+              assert abs(float(parsed['audio_duration_seconds']) - duration) < 0.001
+          print(json.dumps({'language': 'hi', 'phrases': len(phrases), 'tokens': len(segments), 'duration': duration, 'json_validation': 'passed', 'method': out['timing_method']}, ensure_ascii=False))
           PY
       - name: Build voice-timed storyboard and 3D composition
         run: |
