@@ -2423,3 +2423,93 @@ Root Media Cloud remains the master controller and integration boundary. The nin
 - **REGISTER BLOB SHA (readback):** `bce97baa89ce86e43e35a22f56293f7659894616`.
 - **BLOCKERS:** per-repository license/dependency/security audits; proof exports; adapter architecture; tool selection for production.
 - **STATUS:** REGISTRY/LINKS GREEN — implementation and runtime integration remain NOT STARTED.
+
+
+## YouTube Engine 7.4 → 7.5 — Visual Asset Production Blueprint — 2027-01-01
+
+**REGISTER FIRST:** this section defines the asset catalogue and tool responsibilities for the 7.5 production pipeline. It is a planning/architecture register only. No repository source, renderer, workflow, credentials, model weights, deployment or publishing pipeline was changed by this entry.
+
+### A. Production principles and truthful image categories
+
+1. **Photographic truth vs photorealistic generation:** a genuine real-world photograph must come from a camera/original footage or a properly licensed stock-photo source. An AI-generated photorealistic image may look real but is synthetic and must never be represented as documentary evidence.
+2. **Editing is not generation:** GIMP, MyPaint, SVG-Edit, Penpot, Graphite and OpenTempl are primarily editing/design/painting/vector/procedural tools. They do not independently provide a general-purpose high-quality photorealistic image-generation model. OpenTempl's optional Generate feature requires a user-supplied external API key and may incur provider charges; keep it disabled by default under the free-first policy.
+3. **3D is not photography:** Blender/Bforartists can create physically plausible, controllable 3D environments, products, diagrams and camera moves. They are suitable for reconstructions and explanatory scenes, but must not be labelled as authentic footage.
+4. **4K target presets:** landscape master = 3840×2160 (16:9); vertical master = 2160×3840 (9:16); square = 2160×2160 (1:1). Preserve editable masters and render delivery exports from them. These are target presets, not proof that every listed application has native 4K timeline/render capability.
+5. **Source-of-truth:** preserve editable project (SVG/JSON/native project/BLEND) and source media, export PNG/EXR/video as required, record provenance, licence, model/checkpoint, prompt/workflow, dimensions, alpha, colour profile and SHA-256.
+6. **Do not create a slide show by default:** 7.5 must use visual assets as story shots, layered motion scenes, animated diagrams and cutaway inserts, not a sequence of static presentation slides.
+
+### B. Asset catalogue — what each project can produce
+
+| Project | Assets it can prepare for YouTube 7.5 | Best use / difficulty | Limitations and hand-off |
+|---|---|---|---|
+| OpenTempl — https://github.com/sanskaroot/opentempl | 16:9/9:16 thumbnail layouts, title/end cards, episode covers, chapter cards, quote cards, stat cards, comparison cards, maps/labels assembled from assets, lower-third design, branded social cut-down covers, transparent PNG/SVG, PDF, GIF/MP4 exports | **EASIEST** for repeatable branded graphics and quick design variants | Template/layout engine, not a true photo-real AI engine. Export scale and font/render fidelity need test at target dimensions. Its optional external Generate feature requires a supplied provider key and can bill externally; do not enable by default. Keep editable OpenTempl file plus PNG/SVG export. |
+| Graphite — https://github.com/sanskaroot/Graphite | Node-based vector/raster compositions, procedural patterns, repeatable backgrounds, abstract textures, geometric diagrams, data-art, reusable graphic effects and design variants | Medium; useful for procedural assets that should be reproducible | Not the first choice for documentary photography or conventional 3D. Validate project maturity, export/API and batch automation before adoption. |
+| HyCanvas — https://github.com/sanskaroot/HyCanvas | Deck/storyboard planning, timeline rough cuts, animated title cards, caption layouts, whiteboard diagrams, charts/tables, SVG/PNG/PDF/GIF/Lottie/video exports and editorial review boards | Medium/high; useful as a broader editorial workspace if self-hosting is justified | Not a default renderer until AGPL-3.0 obligations, server/storage/database, authentication, resource use and export parity are audited. Some publishing/planner functions may be local/mock only; do not assume social publishing works. |
+| GIMP — https://github.com/sanskaroot/gimp | Photo cleanup, cut-outs, alpha masks, background removal/refinement, compositing, colour correction, thumbnail finishing, texture overlays, channel art, image restoration, transparent PNG and batch image processing | **EASY** for post-processing and final polish | Does not create original photorealistic scenes from text. Upscaling/resizing does not restore missing real detail. Preserve source layers and export proof. |
+| MyPaint — https://github.com/sanskaroot/mypaint | Hand-painted illustrations, historical/educational scene concepts, brush textures, skies, clouds, smoke, foliage, stylised backgrounds, storybook/children's art and hand-drawn overlays | Easy for artists; medium for a repeatable production workflow | Painterly output, not a camera-real image engine. No assumption of automated batch pipeline until tested. |
+| SVG-Edit — https://github.com/sanskaroot/svgedit | Clean editable SVG icons, labels, arrows, flowcharts, maps, timelines, callouts, process diagrams, logo/brand marks, transparent vector elements and scalable lower-thirds | **EASIEST** for lightweight reusable vector graphics | Not raster photo editing or AI image generation. Save SVG master; rasterize to exact 4K canvas only at composition/export time. |
+| Penpot — https://github.com/sanskaroot/penpot | Brand kits, thumbnail systems, UI/device mockups, dashboard mockups, app/browser screens, layout systems, reusable components, storyboards, infographic layouts and review prototypes | Easy/medium for design systems and team review | Primarily design/prototyping; not a 3D renderer or photoreal image generator. Confirm export automation and self-hosting requirements before engine integration. |
+| Bforartists — https://github.com/sanskaroot/Bforartists | 3D scene assets, environments, props, camera angles, product shots, architectural reconstructions, terrain, maps, particles, smoke/fog, lighting, materials, 3D typography, still renders, turntables and animated shots | Medium/hard; specialist 3D production | Blender-derived workflow, not a separate photoreal AI model. Use only if its UI/workflow materially helps; avoid maintaining duplicate Blender/Bforartists pipelines without reason. |
+| Godot — https://github.com/sanskaroot/godot | Interactive 2D/3D explainer scenes, animated process simulations, UI/app walkthroughs, maps, dashboards, data-driven scenes, camera paths and real-time visualisations; capture rendered frames/video for edit | Harder; specialist real-time scenes | Not the default cinematic renderer or AI image generator. Validate capture quality, deterministic playback and export integration before use. |
+
+### C. Canonical projects discussed but not present as Sanskaroot forks
+
+| Project | Canonical source | 7.5 asset responsibility | Status |
+|---|---|---|---|
+| Krita | https://invent.kde.org/graphics/krita | Hand-painted concept art, matte paintings, character/prop illustrations, texture painting, frame-by-frame 2D animation and paint-over fixes | Not forked; canonical source is GitLab |
+| Inkscape | https://gitlab.com/inkscape/inkscape | Precise vector maps, diagrams, logos, charts, typography paths and batch SVG-to-PNG export | Not forked; canonical source is GitLab |
+| Blender | https://projects.blender.org/blender/blender | Main 3D production: photoreal/stylised scene renders, physically based materials, geometry nodes, camera animation, particles, environments and 3D motion graphics | Not forked; canonical source is projects.blender.org; GitHub mirror is read-only |
+
+### D. Genuine photography and photorealistic image-generation gap
+
+**For genuine real photographs:** use original camera footage/stills or licensed stock-photo sources with per-asset licence/provenance records. OpenTempl's photo search may help source Unsplash imagery, but each asset's licence/attribution and suitability must be checked before use. Do not label stock or AI imagery as footage captured by the production team.
+
+**For photorealistic synthetic images:** the current nine-repository fork set has no dedicated general-purpose AI image-generation backend. Recommended candidate to evaluate separately is **ComfyUI**:
+- Upstream: https://github.com/Comfy-Org/ComfyUI
+- Capabilities: reusable node workflows for image generation/editing, inpainting/outpainting, reference conditioning, upscaling, segmentation, depth and video/model workflows; local API supports pipeline integration.
+- It is a new candidate only — **not forked, not installed, not integrated, not approved for production**.
+- Repository code is GPL-3.0; each model/checkpoint/LoRA has its own separate licence and commercial-use restrictions that must be checked independently.
+- GPU/VRAM, RAM, model download size, render time and storage must be benchmarked. On low-memory/no-discrete-GPU machines, local generation may be impractical; cloud GPU use is not allowed without explicit cost approval.
+- Never assume "open source code" means every model weight is open or commercially usable.
+
+### E. Recommended YouTube Engine 7.5 asset workflow
+
+1. **Script/storyboard parser:** convert approved narration into shot IDs, scene purpose, factual claims, required assets, aspect ratio, duration and source/provenance requirements.
+2. **Asset planner:** choose source type: genuine photo/footage, AI-generated illustrative image, 2D vector, painted art, 3D render, or data graphic. Flag claims needing documentary evidence.
+3. **Asset creation:** 
+   - quick branded cards/layouts → OpenTempl;
+   - vector labels/maps/flowcharts → SVG-Edit or Inkscape;
+   - factual photo cut-outs/compositing/cleanup → GIMP;
+   - painted illustrations/texture/paint-over → MyPaint or Krita;
+   - genuine 3D scenes and cinematic shots → Blender (Bforartists only if justified);
+   - procedural design → Graphite;
+   - interactive data-driven explainer → Godot;
+   - collaborative storyboards/editorial layouts → Penpot or HyCanvas after audit;
+   - AI photoreal image generation → ComfyUI only after separate approval and model/licence/hardware tests.
+4. **Asset normalisation:** transparent PNG where needed; SVG/native master retained; EXR for suitable 3D render passes; exact canvas presets; safe margins; Hindi/Devanagari shaping and font embedding/licensing checks.
+5. **Motion assembly:** feed approved stills, layered PNG/SVG, Blender renders and data-driven scenes into the existing 7.5 motion/render pipeline (HyperFrames/GSAP/Three.js/FFmpeg as already approved). No slide-show substitution; every still must have a deliberate camera, parallax, typography or compositing treatment where appropriate.
+6. **Quality gates:** visual inspection; correct facts/source; no invented documentary details; dimensions/aspect ratio; no clipping; alpha edge check; colour profile; text readability; asset hash; complete decode/render QC; source and licence manifest.
+7. **Reuse-first policy:** generate/paint/render once, register and hash it, reuse approved masters across episodes/Shorts/thumbnails. Do not regenerate an already-approved voice, music or asset unless the user requests a change or QC finds a defect.
+
+### F. Easiest and highest-value starting set
+
+- **First production-ready candidates:** OpenTempl + SVG-Edit + GIMP. Together cover branded cards, vector diagrams and image finishing with the lowest conceptual complexity.
+- **Illustration layer:** MyPaint (Krita canonical source if later obtained) for bespoke painterly visuals.
+- **Cinematic 3D layer:** existing Blender pipeline remains the source of truth; Bforartists is optional UI alternative, not a replacement requirement.
+- **Specialist/phase-two:** Graphite, Penpot, HyCanvas and Godot after targeted tests.
+- **Photoreal AI gap:** ComfyUI is a separate candidate and must not be silently treated as already part of the forked stack.
+
+### G. Asset catalogue / naming / provenance fields
+
+Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_type`, `tool_name`, `tool_version_or_commit`, `source_repository`, `source_media_uri`, `source_creator`, `licence_id`, `commercial_use_review`, `prompt_or_workflow_ref`, `model_checkpoint_and_hash` (if AI), `native_master_path`, `export_path`, `width`, `height`, `fps` (if moving), `alpha`, `colour_profile`, `sha256`, `review_status`, `reuse_tags`. No asset is production-approved without source/licence and QC fields.
+
+### H. Status, evidence and execution boundary
+
+- **IMPLEMENTED:** YouTube Engine 7.4 → 7.5 asset-production blueprint, tool-to-asset mapping, 4K target presets, truth/provenance rules, production sequence and quality gates registered.
+- **INTEGRATED:** no visual tool source, plugin, model, API, MCP endpoint, CLI adapter or runtime service integrated in this change.
+- **REUSED:** all nine previously inventoried Sanskaroot repository links; canonical Krita/Inkscape/Blender sources documented as not-forked exceptions.
+- **TEST EVIDENCE:** official project documentation/repository descriptions checked for OpenTempl exports/MCP and offline/API model, HyCanvas export/editor scope, ComfyUI generation/editing/API and offline operation, GIMP layers/masks, Krita painting/animation, Inkscape PNG/SVG export and Blender rendering/geometry nodes. This is a capability-based design review, not a runtime export benchmark.
+- **SECURITY & EXECUTION-BOUNDARY:** no clone, build, install, model download, API key, paid API, cloud GPU, deploy, render, Release overwrite or YouTube upload.
+- **COMMIT SHA:** pending successful GitHub write/readback.
+- **BLOCKERS:** ComfyUI approval/fork decision; model-specific licence review; hardware/GPU benchmark; per-tool export automation and 4K QC; current 7.5 code-level interface mapping.
+- **STATUS:** BLUEPRINT REGISTERED — no runtime integration or asset generation claimed.
