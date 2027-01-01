@@ -68,11 +68,11 @@ jobs:
           SIZE_MB=$(du -sm "$HF_HUB_CACHE" | cut -f1)
           echo "Model cache size: ${SIZE_MB} MB"
           echo "RMC_HF_CACHE_SIZE_MB=${SIZE_MB}" >> "$GITHUB_ENV"
-          if [ "$SIZE_MB" -gt 0 ] && [ "$SIZE_MB" -le 8500 ]; then
+          if [ "$SIZE_MB" -gt 0 ] && [ "$SIZE_MB" -le 7000 ]; then
             echo "cache_ok=true" >> "$GITHUB_OUTPUT"
           else
             echo "cache_ok=false" >> "$GITHUB_OUTPUT"
-            echo "Skipping cache save: empty or above 8.5 GB safety threshold."
+            echo "Skipping cache save: empty or above 7 GB HF allocation ceiling (8.5 GB aggregate cache budget)."
           fi
       - name: Save SD Turbo and TAESD model cache
         if: always() && steps.hf-cache-save.outputs.cache_ok == 'true'
