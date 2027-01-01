@@ -3092,3 +3092,14 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 
 
 - **Workflow readback:** GitHub Actions recognizes `.github/workflows/ai-ki-seema-cloudflare-assets.yml` as active (workflow ID `477138068`). Manual dispatch URL: https://github.com/sanskaroot/root-media-cloud/actions/workflows/ai-ki-seema-cloudflare-assets.yml. Workflow has not yet run; zero generated assets and no video Release claimed.
+
+
+---
+
+## 2027-01-02 — Mandatory library-first image reuse + AI Ki Seema 25 Hero Visuals
+
+- Permanent rule for every video: inspect `library/library.json` BEFORE image generation; match by token ID, semantic tags, scene/subject metadata and verified asset file/release; reuse suitable existing images; generate only unmatched concepts. Prompt-only records do not count as existing image files.
+- AI Ki Seema (`SgcDA9PK5UU`) audit: 43 current library entries were inspected; all belong to Printing Again (`kn2DN16uOys`); no suitable match for the 25 requested concepts. Existing five AI Ki Seema prompts are not generated assets. Result: 0/25 reusable matches; 25 concepts pending generation.
+- Approved cost discipline: existing Cloudflare FLUX.1 Schnell, one sequential request per missing concept, minimum 4 steps, concise descriptive prompts, no retries on errors; preserve provider originals and create only a local 480x854 derivative—never spend another inference request just to get 480p/720p. Post-inference resize does not reduce Neurons. Capture actual provider usage when exposed; never invent a Neuron total or assume free quota.
+- No generation has run yet. Upgrade and validate the current five-image workflow to perform a library-first preflight and generate only missing concepts; then user manually dispatches it. No paid upgrade, new secret, or billing change.
+- Detailed register: `register/ASSET_FIRST_VIDEO_PIPELINE_AI_SEEMA_20270102.md`.
