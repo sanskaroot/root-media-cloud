@@ -2781,3 +2781,13 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - No paid service, external provider, secret, or chat image generation.
 - Plan update commit: 4b0b9a046f99f5904612ad61015437d1deedd39c.
 - Status: PARTIAL; runtime evidence pending.
+
+
+## ComfyUI execution trigger result — 2027-01-01
+
+- Workflow trigger commit: `85708c2ea83f9014c6b8dc8bc68fa66fdabc11f1`; workflow blob: `867c9343f373149f125d9f3e8a891d4e86b685b3`.
+- Exact-commit push-run lookup returned no workflow runs. The connected GitHub toolset has no workflow-dispatch action; the direct Actions runs endpoint was rejected. No runtime or image-generation success is claimed.
+- Actual PNG output remains 0/245. No placeholders or opaque files were added.
+- No paid service, credentials, GPU provider, laptop or chat image generation.
+- Detailed project record commit: 6cef5a59e5a3fc986a8d4efb25f2b5b3dbac3279.
+- Status: PARTIAL — execution blocked by unavailable Actions dispatch/run access.
