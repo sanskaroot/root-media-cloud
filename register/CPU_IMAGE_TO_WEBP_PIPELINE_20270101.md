@@ -235,3 +235,11 @@ Preserve this chronology. These were real failures; do not hide them, merge unre
 - Push trigger is intentionally gated on a dedicated marker file, which will be created only after implementation and register read-back are complete.
 - Implementation commits: generator `ed53cf8252cb7d597e1a9a6a93cbaf014bd15765`; workflow `7e7fa409c538ecf959bd3d870ee034bc2d841a81`.
 - Status: IMPLEMENTED / RUN NOT YET DISPATCHED. No PNG, WebP, or run ID is claimed at this checkpoint.
+
+
+## SDXL Turbo pilot run started — 2027-01-01
+- Actions run #1: `53161979674` — https://github.com/sanskaroot/root-media-cloud/actions/runs/53161979674
+- Job: `164624382553`; runner label `ubuntu-24.04`; current status at register update: `in_progress`.
+- Verified completed steps: job setup, checkout, disk guard, Python 3.11 setup, Hugging Face cache setup. FFmpeg installation was running at last check; FastSD install, generation, preview, QC and final Release were pending.
+- Do not cancel this run. No PNG/WebP URL is available until the PNG preview Release step succeeds.
+- Status: PARTIAL / RUNNING. Continue checking this exact run ID; record any failure root cause or final asset evidence here.
