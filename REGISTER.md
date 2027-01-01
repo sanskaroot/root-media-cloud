@@ -3154,3 +3154,14 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - ProClipper currently reports 25 transcript credits. Existing Cloudflare secrets only; no paid upgrades, new credentials or billing changes.
 - No transcript request or image inference at registration time.
 - **Status:** REGISTERED / PARTIAL; all production stages pending.
+
+
+### 2027-01-02 — X3TnasSHx88 washing-machine safety video
+- Detailed register: `register/ASSET_FIRST_VIDEO_PIPELINE_X3TNAS_SHX88_20270102.md`.
+- ProClipper Hindi transcript job `3751` completed; 71-second source; one credit used, 24 remain.
+- Original Hindi script, source/safety research, storyboard, design, credits and 18 unique tagged hero prompts committed under `videos/washing-machine-electric-shock-x3tnasshx88/`.
+- Library audit: 68 records; 0/18 topic-matching verified reuse; 18 concepts pending generation.
+- Manual-only workflow `.github/workflows/washing-machine-safety-assets.yml` active in Actions (ID `477155478`); 4-step sequential FLUX.1 Schnell, local 480x854 derivative, SHA-256, no retries, dedicated Release and append-only library update.
+- Safety editorial guardrail: never advise touching/unplugging suspect wet appliance; RCCB is additional protection, not earthing replacement; electrician inspection required.
+- **No images generated/downloaded yet.** User manual dispatch required with `confirm_generation=yes`: https://github.com/sanskaroot/root-media-cloud/actions/workflows/washing-machine-safety-assets.yml. No paid upgrade, new secrets or billing changes.
+- **Status:** PARTIAL — script/prompts/workflow verified; images, Release, voice and render pending.
