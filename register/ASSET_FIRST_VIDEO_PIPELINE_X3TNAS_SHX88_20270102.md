@@ -76,3 +76,19 @@ Status only GREEN / PARTIAL / BLOCKED with proof.
 
 ### Status
 **PARTIAL** — transcript, original script, safety review, 18 concepts/prompts and active manual workflow complete. Image generation/download, Release, voice and final render pending.
+
+
+---
+
+## Workflow execution verification — 2027-01-02
+
+- GitHub Actions run: [53204217153](https://github.com/sanskaroot/root-media-cloud/actions/runs/53204217153), attempt 1; final conclusion **success**.
+- Job `generate-assets` completed successfully. Steps 1–8 all completed successfully, including library-first generation, release bundle, Release creation and central library append.
+- Generated 18 concepts: 18 provider-original JPGs plus 18 local 480x854 derivatives; SHA256SUMS, manifest and usage report included. No library matches were reused in this batch.
+- Dedicated Release: [washing-machine-electric-shock-x3tnasshx88-assets-v1](https://github.com/sanskaroot/root-media-cloud/releases/tag/washing-machine-electric-shock-x3tnasshx88-assets-v1); 46 uploaded assets total (36 hero images + 10 supporting files).
+- Central library now reports 86 total assets (68 pre-run + 18 new verified derivative records); append commit: `f00b648` (main advanced from `cfce040`).
+- Log contained a non-fatal `README.md` release-asset metadata update 404; uploader refreshed, confirmed the matching asset existed, continued, and the release finalized. This was not a workflow failure. Node.js 20 deprecation warnings were also non-fatal.
+- No failed step or retry was observed. Do not rerun this batch; doing so risks duplicate inference/spend and duplicate Release work.
+- Next work: verify library records/checksums against Release downloads, then voice/render pipeline. Rights status remains pending; generated assets are not yet approved for commercial use/redistribution.
+
+**Status:** GREEN — asset batch execution, Release publication and library append succeeded. Voice and final render remain pending.
