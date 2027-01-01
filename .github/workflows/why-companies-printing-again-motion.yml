@@ -81,9 +81,7 @@ jobs:
             echo "RMC_INPUT_CACHE_STATUS=MISS"
             rm -f work/narration.mp3
             find work/assets -maxdepth 1 -type f -name '*.png' -delete
-            curl --fail --location --silent --show-error \\
-              'https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-maya2-tts/why-companies-printing-again-suraj-maya2.mp3' \\
-              -o work/narration.mp3
+            curl --fail --location --silent --show-error 'https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-maya2-tts/why-companies-printing-again-suraj-maya2.mp3' -o work/narration.mp3
             gh release download why-companies-printing-again-sd-turbo --repo sanskaroot/root-media-cloud --pattern '*.png' --dir work/assets
           fi
           echo "RMC_INPUT_CACHE_STATUS=$( [ "$INPUT_CACHE_HIT" = "true" ] && echo HIT || echo MISS )" >> "$GITHUB_ENV"
