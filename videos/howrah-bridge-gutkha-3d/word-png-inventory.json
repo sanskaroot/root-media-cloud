@@ -10,9 +10,13 @@
     "background": "transparent"
   },
   "tool": {
-    "name": "OpenTempl",
-    "repository": "https://github.com/sanskaroot/opentempl",
-    "export_format": "PNG"
+    "name": "ComfyUI",
+    "repository": "https://github.com/sanskaroot/ComfyUI",
+    "workflow_format": "API JSON",
+    "export_format": "PNG",
+    "target_width": 1080,
+    "target_height": 1920,
+    "alpha_required": true
   },
   "count": 245,
   "scenes": 11,
@@ -24,7 +28,7 @@
       "text_exact": "कोलकाता",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W001.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W001.png"
     },
     {
       "asset_id": "GUTKHA-W002",
@@ -33,7 +37,7 @@
       "text_exact": "का",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W002.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W002.png"
     },
     {
       "asset_id": "GUTKHA-W003",
@@ -42,7 +46,7 @@
       "text_exact": "हावड़ा",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W003.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W003.png"
     },
     {
       "asset_id": "GUTKHA-W004",
@@ -51,7 +55,7 @@
       "text_exact": "ब्रिज",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W004.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W004.png"
     },
     {
       "asset_id": "GUTKHA-W005",
@@ -60,7 +64,7 @@
       "text_exact": "1943",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W005.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W005.png"
     },
     {
       "asset_id": "GUTKHA-W006",
@@ -69,7 +73,7 @@
       "text_exact": "से",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W006.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W006.png"
     },
     {
       "asset_id": "GUTKHA-W007",
@@ -78,7 +82,7 @@
       "text_exact": "हुगली",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W007.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W007.png"
     },
     {
       "asset_id": "GUTKHA-W008",
@@ -87,7 +91,7 @@
       "text_exact": "नदी",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W008.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W008.png"
     },
     {
       "asset_id": "GUTKHA-W009",
@@ -96,7 +100,7 @@
       "text_exact": "के",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W009.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W009.png"
     },
     {
       "asset_id": "GUTKHA-W010",
@@ -105,7 +109,7 @@
       "text_exact": "ऊपर",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W010.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W010.png"
     },
     {
       "asset_id": "GUTKHA-W011",
@@ -114,7 +118,7 @@
       "text_exact": "खड़ा",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W011.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W011.png"
     },
     {
       "asset_id": "GUTKHA-W012",
@@ -123,7 +127,7 @@
       "text_exact": "है,",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W012.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W012.png"
     },
     {
       "asset_id": "GUTKHA-W013",
@@ -132,7 +136,7 @@
       "text_exact": "लेकिन",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W013.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W013.png"
     },
     {
       "asset_id": "GUTKHA-W014",
@@ -141,7 +145,7 @@
       "text_exact": "इसे",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W014.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W014.png"
     },
     {
       "asset_id": "GUTKHA-W015",
@@ -150,7 +154,7 @@
       "text_exact": "नुकसान",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W015.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W015.png"
     },
     {
       "asset_id": "GUTKHA-W016",
@@ -159,7 +163,7 @@
       "text_exact": "पहुंचाने",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W016.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W016.png"
     },
     {
       "asset_id": "GUTKHA-W017",
@@ -168,7 +172,7 @@
       "text_exact": "वाली",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W017.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W017.png"
     },
     {
       "asset_id": "GUTKHA-W018",
@@ -177,7 +181,7 @@
       "text_exact": "एक",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W018.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W018.png"
     },
     {
       "asset_id": "GUTKHA-W019",
@@ -186,7 +190,7 @@
       "text_exact": "बड़ी",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W019.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W019.png"
     },
     {
       "asset_id": "GUTKHA-W020",
@@ -195,7 +199,7 @@
       "text_exact": "वजह",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W020.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W020.png"
     },
     {
       "asset_id": "GUTKHA-W021",
@@ -204,7 +208,7 @@
       "text_exact": "हमारी",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W021.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W021.png"
     },
     {
       "asset_id": "GUTKHA-W022",
@@ -213,7 +217,7 @@
       "text_exact": "छोटी-सी",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W022.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W022.png"
     },
     {
       "asset_id": "GUTKHA-W023",
@@ -222,7 +226,7 @@
       "text_exact": "लापरवाही",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W023.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W023.png"
     },
     {
       "asset_id": "GUTKHA-W024",
@@ -231,7 +235,7 @@
       "text_exact": "बनी।",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W024.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W024.png"
     },
     {
       "asset_id": "GUTKHA-W025",
@@ -240,7 +244,7 @@
       "text_exact": "इस",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W025.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W025.png"
     },
     {
       "asset_id": "GUTKHA-W026",
@@ -249,7 +253,7 @@
       "text_exact": "विशाल",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W026.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W026.png"
     },
     {
       "asset_id": "GUTKHA-W027",
@@ -258,7 +262,7 @@
       "text_exact": "cantilever",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W027.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W027.png"
     },
     {
       "asset_id": "GUTKHA-W028",
@@ -267,7 +271,7 @@
       "text_exact": "bridge",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W028.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W028.png"
     },
     {
       "asset_id": "GUTKHA-W029",
@@ -276,7 +280,7 @@
       "text_exact": "के",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W029.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W029.png"
     },
     {
       "asset_id": "GUTKHA-W030",
@@ -285,7 +289,7 @@
       "text_exact": "डेक",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W030.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W030.png"
     },
     {
       "asset_id": "GUTKHA-W031",
@@ -294,7 +298,7 @@
       "text_exact": "को",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W031.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W031.png"
     },
     {
       "asset_id": "GUTKHA-W032",
@@ -303,7 +307,7 @@
       "text_exact": "78",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W032.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W032.png"
     },
     {
       "asset_id": "GUTKHA-W033",
@@ -312,7 +316,7 @@
       "text_exact": "steel",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W033.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W033.png"
     },
     {
       "asset_id": "GUTKHA-W034",
@@ -321,7 +325,7 @@
       "text_exact": "hangers",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W034.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W034.png"
     },
     {
       "asset_id": "GUTKHA-W035",
@@ -330,7 +334,7 @@
       "text_exact": "संभालते",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W035.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W035.png"
     },
     {
       "asset_id": "GUTKHA-W036",
@@ -339,7 +343,7 @@
       "text_exact": "हैं—दोनों",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W036.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W036.png"
     },
     {
       "asset_id": "GUTKHA-W037",
@@ -348,7 +352,7 @@
       "text_exact": "तरफ",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W037.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W037.png"
     },
     {
       "asset_id": "GUTKHA-W038",
@@ -357,7 +361,7 @@
       "text_exact": "39-39।",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W038.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W038.png"
     },
     {
       "asset_id": "GUTKHA-W039",
@@ -366,7 +370,7 @@
       "text_exact": "इन",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W039.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W039.png"
     },
     {
       "asset_id": "GUTKHA-W040",
@@ -375,7 +379,7 @@
       "text_exact": "hangers",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W040.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W040.png"
     },
     {
       "asset_id": "GUTKHA-W041",
@@ -384,7 +388,7 @@
       "text_exact": "के",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W041.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W041.png"
     },
     {
       "asset_id": "GUTKHA-W042",
@@ -393,7 +397,7 @@
       "text_exact": "निचले",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W042.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W042.png"
     },
     {
       "asset_id": "GUTKHA-W043",
@@ -402,7 +406,7 @@
       "text_exact": "जोड़",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W043.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W043.png"
     },
     {
       "asset_id": "GUTKHA-W044",
@@ -411,7 +415,7 @@
       "text_exact": "पर",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W044.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W044.png"
     },
     {
       "asset_id": "GUTKHA-W045",
@@ -420,7 +424,7 @@
       "text_exact": "protective",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W045.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W045.png"
     },
     {
       "asset_id": "GUTKHA-W046",
@@ -429,7 +433,7 @@
       "text_exact": "steel",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W046.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W046.png"
     },
     {
       "asset_id": "GUTKHA-W047",
@@ -438,7 +442,7 @@
       "text_exact": "hoods",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W047.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W047.png"
     },
     {
       "asset_id": "GUTKHA-W048",
@@ -447,7 +451,7 @@
       "text_exact": "लगाए",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W048.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W048.png"
     },
     {
       "asset_id": "GUTKHA-W049",
@@ -456,7 +460,7 @@
       "text_exact": "गए",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W049.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W049.png"
     },
     {
       "asset_id": "GUTKHA-W050",
@@ -465,7 +469,7 @@
       "text_exact": "थे,",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W050.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W050.png"
     },
     {
       "asset_id": "GUTKHA-W051",
@@ -474,7 +478,7 @@
       "text_exact": "ताकि",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W051.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W051.png"
     },
     {
       "asset_id": "GUTKHA-W052",
@@ -483,7 +487,7 @@
       "text_exact": "पानी",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W052.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W052.png"
     },
     {
       "asset_id": "GUTKHA-W053",
@@ -492,7 +496,7 @@
       "text_exact": "critical",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W053.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W053.png"
     },
     {
       "asset_id": "GUTKHA-W054",
@@ -501,7 +505,7 @@
       "text_exact": "joints",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W054.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W054.png"
     },
     {
       "asset_id": "GUTKHA-W055",
@@ -510,7 +514,7 @@
       "text_exact": "तक",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W055.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W055.png"
     },
     {
       "asset_id": "GUTKHA-W056",
@@ -519,7 +523,7 @@
       "text_exact": "न",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W056.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W056.png"
     },
     {
       "asset_id": "GUTKHA-W057",
@@ -528,7 +532,7 @@
       "text_exact": "पहुंचे।",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W057.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W057.png"
     },
     {
       "asset_id": "GUTKHA-W058",
@@ -537,7 +541,7 @@
       "text_exact": "2011",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W058.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W058.png"
     },
     {
       "asset_id": "GUTKHA-W059",
@@ -546,7 +550,7 @@
       "text_exact": "की",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W059.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W059.png"
     },
     {
       "asset_id": "GUTKHA-W060",
@@ -555,7 +559,7 @@
       "text_exact": "मीडिया",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W060.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W060.png"
     },
     {
       "asset_id": "GUTKHA-W061",
@@ -564,7 +568,7 @@
       "text_exact": "रिपोर्टों",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W061.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W061.png"
     },
     {
       "asset_id": "GUTKHA-W062",
@@ -573,7 +577,7 @@
       "text_exact": "में",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W062.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W062.png"
     },
     {
       "asset_id": "GUTKHA-W063",
@@ -582,7 +586,7 @@
       "text_exact": "Kolkata",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W063.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W063.png"
     },
     {
       "asset_id": "GUTKHA-W064",
@@ -591,7 +595,7 @@
       "text_exact": "Port",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W064.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W064.png"
     },
     {
       "asset_id": "GUTKHA-W065",
@@ -600,7 +604,7 @@
       "text_exact": "Trust",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W065.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W065.png"
     },
     {
       "asset_id": "GUTKHA-W066",
@@ -609,7 +613,7 @@
       "text_exact": "के",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W066.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W066.png"
     },
     {
       "asset_id": "GUTKHA-W067",
@@ -618,7 +622,7 @@
       "text_exact": "अधिकारियों",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W067.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W067.png"
     },
     {
       "asset_id": "GUTKHA-W068",
@@ -627,7 +631,7 @@
       "text_exact": "ने",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W068.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W068.png"
     },
     {
       "asset_id": "GUTKHA-W069",
@@ -636,7 +640,7 @@
       "text_exact": "बताया",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W069.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W069.png"
     },
     {
       "asset_id": "GUTKHA-W070",
@@ -645,7 +649,7 @@
       "text_exact": "कि",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W070.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W070.png"
     },
     {
       "asset_id": "GUTKHA-W071",
@@ -654,7 +658,7 @@
       "text_exact": "पान",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W071.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W071.png"
     },
     {
       "asset_id": "GUTKHA-W072",
@@ -663,7 +667,7 @@
       "text_exact": "और",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W072.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W072.png"
     },
     {
       "asset_id": "GUTKHA-W073",
@@ -672,7 +676,7 @@
       "text_exact": "गुटखे",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W073.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W073.png"
     },
     {
       "asset_id": "GUTKHA-W074",
@@ -681,7 +685,7 @@
       "text_exact": "से",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W074.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W074.png"
     },
     {
       "asset_id": "GUTKHA-W075",
@@ -690,7 +694,7 @@
       "text_exact": "सना",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W075.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W075.png"
     },
     {
       "asset_id": "GUTKHA-W076",
@@ -699,7 +703,7 @@
       "text_exact": "थूक",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W076.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W076.png"
     },
     {
       "asset_id": "GUTKHA-W077",
@@ -708,7 +712,7 @@
       "text_exact": "इन",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W077.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W077.png"
     },
     {
       "asset_id": "GUTKHA-W078",
@@ -717,7 +721,7 @@
       "text_exact": "protective",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W078.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W078.png"
     },
     {
       "asset_id": "GUTKHA-W079",
@@ -726,7 +730,7 @@
       "text_exact": "covers",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W079.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W079.png"
     },
     {
       "asset_id": "GUTKHA-W080",
@@ -735,7 +739,7 @@
       "text_exact": "को",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W080.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W080.png"
     },
     {
       "asset_id": "GUTKHA-W081",
@@ -744,7 +748,7 @@
       "text_exact": "corrode",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W081.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W081.png"
     },
     {
       "asset_id": "GUTKHA-W082",
@@ -753,7 +757,7 @@
       "text_exact": "कर",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W082.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W082.png"
     },
     {
       "asset_id": "GUTKHA-W083",
@@ -762,7 +766,7 @@
       "text_exact": "रहा",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W083.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W083.png"
     },
     {
       "asset_id": "GUTKHA-W084",
@@ -771,7 +775,7 @@
       "text_exact": "था।",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W084.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W084.png"
     },
     {
       "asset_id": "GUTKHA-W085",
@@ -780,7 +784,7 @@
       "text_exact": "उन्हीं",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W085.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W085.png"
     },
     {
       "asset_id": "GUTKHA-W086",
@@ -789,7 +793,7 @@
       "text_exact": "रिपोर्टों",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W086.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W086.png"
     },
     {
       "asset_id": "GUTKHA-W087",
@@ -798,7 +802,7 @@
       "text_exact": "के",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W087.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W087.png"
     },
     {
       "asset_id": "GUTKHA-W088",
@@ -807,7 +811,7 @@
       "text_exact": "मुताबिक,",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W088.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W088.png"
     },
     {
       "asset_id": "GUTKHA-W089",
@@ -816,7 +820,7 @@
       "text_exact": "2007",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W089.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W089.png"
     },
     {
       "asset_id": "GUTKHA-W090",
@@ -825,7 +829,7 @@
       "text_exact": "में",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W090.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W090.png"
     },
     {
       "asset_id": "GUTKHA-W091",
@@ -834,7 +838,7 @@
       "text_exact": "बदले",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W091.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W091.png"
     },
     {
       "asset_id": "GUTKHA-W092",
@@ -843,7 +847,7 @@
       "text_exact": "गए",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W092.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W092.png"
     },
     {
       "asset_id": "GUTKHA-W093",
@@ -852,7 +856,7 @@
       "text_exact": "6",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W093.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W093.png"
     },
     {
       "asset_id": "GUTKHA-W094",
@@ -861,7 +865,7 @@
       "text_exact": "millimetre",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W094.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W094.png"
     },
     {
       "asset_id": "GUTKHA-W095",
@@ -870,7 +874,7 @@
       "text_exact": "steel",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W095.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W095.png"
     },
     {
       "asset_id": "GUTKHA-W096",
@@ -879,7 +883,7 @@
       "text_exact": "covers",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W096.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W096.png"
     },
     {
       "asset_id": "GUTKHA-W097",
@@ -888,7 +892,7 @@
       "text_exact": "कुछ",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W097.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W097.png"
     },
     {
       "asset_id": "GUTKHA-W098",
@@ -897,7 +901,7 @@
       "text_exact": "वर्षों",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W098.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W098.png"
     },
     {
       "asset_id": "GUTKHA-W099",
@@ -906,7 +910,7 @@
       "text_exact": "में",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W099.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W099.png"
     },
     {
       "asset_id": "GUTKHA-W100",
@@ -915,7 +919,7 @@
       "text_exact": "लगभग",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W100.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W100.png"
     },
     {
       "asset_id": "GUTKHA-W101",
@@ -924,7 +928,7 @@
       "text_exact": "3",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W101.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W101.png"
     },
     {
       "asset_id": "GUTKHA-W102",
@@ -933,7 +937,7 @@
       "text_exact": "millimetre",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W102.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W102.png"
     },
     {
       "asset_id": "GUTKHA-W103",
@@ -942,7 +946,7 @@
       "text_exact": "तक",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W103.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W103.png"
     },
     {
       "asset_id": "GUTKHA-W104",
@@ -951,7 +955,7 @@
       "text_exact": "घिस",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W104.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W104.png"
     },
     {
       "asset_id": "GUTKHA-W105",
@@ -960,7 +964,7 @@
       "text_exact": "गए",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W105.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W105.png"
     },
     {
       "asset_id": "GUTKHA-W106",
@@ -969,7 +973,7 @@
       "text_exact": "थे।",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W106.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W106.png"
     },
     {
       "asset_id": "GUTKHA-W107",
@@ -978,7 +982,7 @@
       "text_exact": "बाद",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W107.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W107.png"
     },
     {
       "asset_id": "GUTKHA-W108",
@@ -987,7 +991,7 @@
       "text_exact": "में",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W108.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W108.png"
     },
     {
       "asset_id": "GUTKHA-W109",
@@ -996,7 +1000,7 @@
       "text_exact": "hanger",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W109.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W109.png"
     },
     {
       "asset_id": "GUTKHA-W110",
@@ -1005,7 +1009,7 @@
       "text_exact": "bases",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W110.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W110.png"
     },
     {
       "asset_id": "GUTKHA-W111",
@@ -1014,7 +1018,7 @@
       "text_exact": "पर",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W111.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W111.png"
     },
     {
       "asset_id": "GUTKHA-W112",
@@ -1023,7 +1027,7 @@
       "text_exact": "washable",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W112.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W112.png"
     },
     {
       "asset_id": "GUTKHA-W113",
@@ -1032,7 +1036,7 @@
       "text_exact": "fibreglass",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W113.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W113.png"
     },
     {
       "asset_id": "GUTKHA-W114",
@@ -1041,7 +1045,7 @@
       "text_exact": "covers",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W114.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W114.png"
     },
     {
       "asset_id": "GUTKHA-W115",
@@ -1050,7 +1054,7 @@
       "text_exact": "लगाने",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W115.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W115.png"
     },
     {
       "asset_id": "GUTKHA-W116",
@@ -1059,7 +1063,7 @@
       "text_exact": "की",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W116.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W116.png"
     },
     {
       "asset_id": "GUTKHA-W117",
@@ -1068,7 +1072,7 @@
       "text_exact": "व्यवस्था",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W117.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W117.png"
     },
     {
       "asset_id": "GUTKHA-W118",
@@ -1077,7 +1081,7 @@
       "text_exact": "की",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W118.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W118.png"
     },
     {
       "asset_id": "GUTKHA-W119",
@@ -1086,7 +1090,7 @@
       "text_exact": "गई—यानी",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W119.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W119.png"
     },
     {
       "asset_id": "GUTKHA-W120",
@@ -1095,7 +1099,7 @@
       "text_exact": "समस्या",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W120.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W120.png"
     },
     {
       "asset_id": "GUTKHA-W121",
@@ -1104,7 +1108,7 @@
       "text_exact": "का",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W121.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W121.png"
     },
     {
       "asset_id": "GUTKHA-W122",
@@ -1113,7 +1117,7 @@
       "text_exact": "जवाब",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W122.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W122.png"
     },
     {
       "asset_id": "GUTKHA-W123",
@@ -1122,7 +1126,7 @@
       "text_exact": "बेहतर",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W123.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W123.png"
     },
     {
       "asset_id": "GUTKHA-W124",
@@ -1131,7 +1135,7 @@
       "text_exact": "protection",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W124.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W124.png"
     },
     {
       "asset_id": "GUTKHA-W125",
@@ -1140,7 +1144,7 @@
       "text_exact": "और",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W125.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W125.png"
     },
     {
       "asset_id": "GUTKHA-W126",
@@ -1149,7 +1153,7 @@
       "text_exact": "maintenance",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W126.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W126.png"
     },
     {
       "asset_id": "GUTKHA-W127",
@@ -1158,7 +1162,7 @@
       "text_exact": "से",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W127.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W127.png"
     },
     {
       "asset_id": "GUTKHA-W128",
@@ -1167,7 +1171,7 @@
       "text_exact": "दिया",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W128.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W128.png"
     },
     {
       "asset_id": "GUTKHA-W129",
@@ -1176,7 +1180,7 @@
       "text_exact": "गया।",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W129.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W129.png"
     },
     {
       "asset_id": "GUTKHA-W130",
@@ -1185,7 +1189,7 @@
       "text_exact": "एक",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W130.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W130.png"
     },
     {
       "asset_id": "GUTKHA-W131",
@@ -1194,7 +1198,7 @@
       "text_exact": "जरूरी",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W131.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W131.png"
     },
     {
       "asset_id": "GUTKHA-W132",
@@ -1203,7 +1207,7 @@
       "text_exact": "बात",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W132.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W132.png"
     },
     {
       "asset_id": "GUTKHA-W133",
@@ -1212,7 +1216,7 @@
       "text_exact": "समझिए:",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W133.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W133.png"
     },
     {
       "asset_id": "GUTKHA-W134",
@@ -1221,7 +1225,7 @@
       "text_exact": "नुकसान",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W134.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W134.png"
     },
     {
       "asset_id": "GUTKHA-W135",
@@ -1230,7 +1234,7 @@
       "text_exact": "protective",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W135.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W135.png"
     },
     {
       "asset_id": "GUTKHA-W136",
@@ -1239,7 +1243,7 @@
       "text_exact": "hoods",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W136.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W136.png"
     },
     {
       "asset_id": "GUTKHA-W137",
@@ -1248,7 +1252,7 @@
       "text_exact": "को",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W137.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W137.png"
     },
     {
       "asset_id": "GUTKHA-W138",
@@ -1257,7 +1261,7 @@
       "text_exact": "हुआ",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W138.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W138.png"
     },
     {
       "asset_id": "GUTKHA-W139",
@@ -1266,7 +1270,7 @@
       "text_exact": "था;",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W139.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W139.png"
     },
     {
       "asset_id": "GUTKHA-W140",
@@ -1275,7 +1279,7 @@
       "text_exact": "इसे",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W140.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W140.png"
     },
     {
       "asset_id": "GUTKHA-W141",
@@ -1284,7 +1288,7 @@
       "text_exact": "पूरे",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W141.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W141.png"
     },
     {
       "asset_id": "GUTKHA-W142",
@@ -1293,7 +1297,7 @@
       "text_exact": "पुल",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W142.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W142.png"
     },
     {
       "asset_id": "GUTKHA-W143",
@@ -1302,7 +1306,7 @@
       "text_exact": "के",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W143.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W143.png"
     },
     {
       "asset_id": "GUTKHA-W144",
@@ -1311,7 +1315,7 @@
       "text_exact": "तुरंत",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W144.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W144.png"
     },
     {
       "asset_id": "GUTKHA-W145",
@@ -1320,7 +1324,7 @@
       "text_exact": "ढहने",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W145.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W145.png"
     },
     {
       "asset_id": "GUTKHA-W146",
@@ -1329,7 +1333,7 @@
       "text_exact": "का",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W146.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W146.png"
     },
     {
       "asset_id": "GUTKHA-W147",
@@ -1338,7 +1342,7 @@
       "text_exact": "सबूत",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W147.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W147.png"
     },
     {
       "asset_id": "GUTKHA-W148",
@@ -1347,7 +1351,7 @@
       "text_exact": "बताना",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W148.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W148.png"
     },
     {
       "asset_id": "GUTKHA-W149",
@@ -1356,7 +1360,7 @@
       "text_exact": "गलत",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W149.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W149.png"
     },
     {
       "asset_id": "GUTKHA-W150",
@@ -1365,7 +1369,7 @@
       "text_exact": "होगा।",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W150.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W150.png"
     },
     {
       "asset_id": "GUTKHA-W151",
@@ -1374,7 +1378,7 @@
       "text_exact": "लेकिन",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W151.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W151.png"
     },
     {
       "asset_id": "GUTKHA-W152",
@@ -1383,7 +1387,7 @@
       "text_exact": "गुटखा",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W152.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W152.png"
     },
     {
       "asset_id": "GUTKHA-W153",
@@ -1392,7 +1396,7 @@
       "text_exact": "सिर्फ",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W153.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W153.png"
     },
     {
       "asset_id": "GUTKHA-W154",
@@ -1401,7 +1405,7 @@
       "text_exact": "सार्वजनिक",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W154.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W154.png"
     },
     {
       "asset_id": "GUTKHA-W155",
@@ -1410,7 +1414,7 @@
       "text_exact": "जगहों",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W155.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W155.png"
     },
     {
       "asset_id": "GUTKHA-W156",
@@ -1419,7 +1423,7 @@
       "text_exact": "को",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W156.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W156.png"
     },
     {
       "asset_id": "GUTKHA-W157",
@@ -1428,7 +1432,7 @@
       "text_exact": "दागता",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W157.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W157.png"
     },
     {
       "asset_id": "GUTKHA-W158",
@@ -1437,7 +1441,7 @@
       "text_exact": "नहीं—तंबाकू",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W158.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W158.png"
     },
     {
       "asset_id": "GUTKHA-W159",
@@ -1446,7 +1450,7 @@
       "text_exact": "और",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W159.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W159.png"
     },
     {
       "asset_id": "GUTKHA-W160",
@@ -1455,7 +1459,7 @@
       "text_exact": "सुपारी,",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W160.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W160.png"
     },
     {
       "asset_id": "GUTKHA-W161",
@@ -1464,7 +1468,7 @@
       "text_exact": "दोनों",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W161.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W161.png"
     },
     {
       "asset_id": "GUTKHA-W162",
@@ -1473,7 +1477,7 @@
       "text_exact": "इंसानी",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W162.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W162.png"
     },
     {
       "asset_id": "GUTKHA-W163",
@@ -1482,7 +1486,7 @@
       "text_exact": "सेहत",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W163.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W163.png"
     },
     {
       "asset_id": "GUTKHA-W164",
@@ -1491,7 +1495,7 @@
       "text_exact": "के",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W164.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W164.png"
     },
     {
       "asset_id": "GUTKHA-W165",
@@ -1500,7 +1504,7 @@
       "text_exact": "लिए",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W165.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W165.png"
     },
     {
       "asset_id": "GUTKHA-W166",
@@ -1509,7 +1513,7 @@
       "text_exact": "गंभीर",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W166.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W166.png"
     },
     {
       "asset_id": "GUTKHA-W167",
@@ -1518,7 +1522,7 @@
       "text_exact": "और",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W167.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W167.png"
     },
     {
       "asset_id": "GUTKHA-W168",
@@ -1527,7 +1531,7 @@
       "text_exact": "कैंसरकारी",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W168.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W168.png"
     },
     {
       "asset_id": "GUTKHA-W169",
@@ -1536,7 +1540,7 @@
       "text_exact": "खतरे",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W169.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W169.png"
     },
     {
       "asset_id": "GUTKHA-W170",
@@ -1545,7 +1549,7 @@
       "text_exact": "हैं।",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W170.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W170.png"
     },
     {
       "asset_id": "GUTKHA-W171",
@@ -1554,7 +1558,7 @@
       "text_exact": "सुपारी",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W171.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W171.png"
     },
     {
       "asset_id": "GUTKHA-W172",
@@ -1563,7 +1567,7 @@
       "text_exact": "चबाने",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W172.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W172.png"
     },
     {
       "asset_id": "GUTKHA-W173",
@@ -1572,7 +1576,7 @@
       "text_exact": "से",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W173.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W173.png"
     },
     {
       "asset_id": "GUTKHA-W174",
@@ -1581,7 +1585,7 @@
       "text_exact": "oral",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W174.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W174.png"
     },
     {
       "asset_id": "GUTKHA-W175",
@@ -1590,7 +1594,7 @@
       "text_exact": "submucous",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W175.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W175.png"
     },
     {
       "asset_id": "GUTKHA-W176",
@@ -1599,7 +1603,7 @@
       "text_exact": "fibrosis",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W176.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W176.png"
     },
     {
       "asset_id": "GUTKHA-W177",
@@ -1608,7 +1612,7 @@
       "text_exact": "हो",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W177.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W177.png"
     },
     {
       "asset_id": "GUTKHA-W178",
@@ -1617,7 +1621,7 @@
       "text_exact": "सकता",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W178.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W178.png"
     },
     {
       "asset_id": "GUTKHA-W179",
@@ -1626,7 +1630,7 @@
       "text_exact": "है,",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W179.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W179.png"
     },
     {
       "asset_id": "GUTKHA-W180",
@@ -1635,7 +1639,7 @@
       "text_exact": "जिसमें",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W180.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W180.png"
     },
     {
       "asset_id": "GUTKHA-W181",
@@ -1644,7 +1648,7 @@
       "text_exact": "मुंह",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W181.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W181.png"
     },
     {
       "asset_id": "GUTKHA-W182",
@@ -1653,7 +1657,7 @@
       "text_exact": "के",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W182.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W182.png"
     },
     {
       "asset_id": "GUTKHA-W183",
@@ -1662,7 +1666,7 @@
       "text_exact": "अंदर",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W183.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W183.png"
     },
     {
       "asset_id": "GUTKHA-W184",
@@ -1671,7 +1675,7 @@
       "text_exact": "के",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W184.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W184.png"
     },
     {
       "asset_id": "GUTKHA-W185",
@@ -1680,7 +1684,7 @@
       "text_exact": "ऊतक",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W185.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W185.png"
     },
     {
       "asset_id": "GUTKHA-W186",
@@ -1689,7 +1693,7 @@
       "text_exact": "सख्त",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W186.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W186.png"
     },
     {
       "asset_id": "GUTKHA-W187",
@@ -1698,7 +1702,7 @@
       "text_exact": "होते",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W187.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W187.png"
     },
     {
       "asset_id": "GUTKHA-W188",
@@ -1707,7 +1711,7 @@
       "text_exact": "हैं",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W188.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W188.png"
     },
     {
       "asset_id": "GUTKHA-W189",
@@ -1716,7 +1720,7 @@
       "text_exact": "और",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W189.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W189.png"
     },
     {
       "asset_id": "GUTKHA-W190",
@@ -1725,7 +1729,7 @@
       "text_exact": "मुंह",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W190.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W190.png"
     },
     {
       "asset_id": "GUTKHA-W191",
@@ -1734,7 +1738,7 @@
       "text_exact": "खोलना",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W191.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W191.png"
     },
     {
       "asset_id": "GUTKHA-W192",
@@ -1743,7 +1747,7 @@
       "text_exact": "मुश्किल",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W192.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W192.png"
     },
     {
       "asset_id": "GUTKHA-W193",
@@ -1752,7 +1756,7 @@
       "text_exact": "पड़",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W193.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W193.png"
     },
     {
       "asset_id": "GUTKHA-W194",
@@ -1761,7 +1765,7 @@
       "text_exact": "सकता",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W194.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W194.png"
     },
     {
       "asset_id": "GUTKHA-W195",
@@ -1770,7 +1774,7 @@
       "text_exact": "है।",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W195.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W195.png"
     },
     {
       "asset_id": "GUTKHA-W196",
@@ -1779,7 +1783,7 @@
       "text_exact": "अगर",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W196.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W196.png"
     },
     {
       "asset_id": "GUTKHA-W197",
@@ -1788,7 +1792,7 @@
       "text_exact": "गुटखा",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W197.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W197.png"
     },
     {
       "asset_id": "GUTKHA-W198",
@@ -1797,7 +1801,7 @@
       "text_exact": "छोड़ना",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W198.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W198.png"
     },
     {
       "asset_id": "GUTKHA-W199",
@@ -1806,7 +1810,7 @@
       "text_exact": "कठिन",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W199.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W199.png"
     },
     {
       "asset_id": "GUTKHA-W200",
@@ -1815,7 +1819,7 @@
       "text_exact": "लग",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W200.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W200.png"
     },
     {
       "asset_id": "GUTKHA-W201",
@@ -1824,7 +1828,7 @@
       "text_exact": "रहा",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W201.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W201.png"
     },
     {
       "asset_id": "GUTKHA-W202",
@@ -1833,7 +1837,7 @@
       "text_exact": "है,",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W202.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W202.png"
     },
     {
       "asset_id": "GUTKHA-W203",
@@ -1842,7 +1846,7 @@
       "text_exact": "भारत",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W203.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W203.png"
     },
     {
       "asset_id": "GUTKHA-W204",
@@ -1851,7 +1855,7 @@
       "text_exact": "की",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W204.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W204.png"
     },
     {
       "asset_id": "GUTKHA-W205",
@@ -1860,7 +1864,7 @@
       "text_exact": "National",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W205.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W205.png"
     },
     {
       "asset_id": "GUTKHA-W206",
@@ -1869,7 +1873,7 @@
       "text_exact": "Tobacco",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W206.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W206.png"
     },
     {
       "asset_id": "GUTKHA-W207",
@@ -1878,7 +1882,7 @@
       "text_exact": "Quitline",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W207.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W207.png"
     },
     {
       "asset_id": "GUTKHA-W208",
@@ -1887,7 +1891,7 @@
       "text_exact": "1800-112-356",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W208.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W208.png"
     },
     {
       "asset_id": "GUTKHA-W209",
@@ -1896,7 +1900,7 @@
       "text_exact": "पर",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W209.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W209.png"
     },
     {
       "asset_id": "GUTKHA-W210",
@@ -1905,7 +1909,7 @@
       "text_exact": "संपर्क",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W210.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W210.png"
     },
     {
       "asset_id": "GUTKHA-W211",
@@ -1914,7 +1918,7 @@
       "text_exact": "करें",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W211.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W211.png"
     },
     {
       "asset_id": "GUTKHA-W212",
@@ -1923,7 +1927,7 @@
       "text_exact": "और",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W212.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W212.png"
     },
     {
       "asset_id": "GUTKHA-W213",
@@ -1932,7 +1936,7 @@
       "text_exact": "डॉक्टर",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W213.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W213.png"
     },
     {
       "asset_id": "GUTKHA-W214",
@@ -1941,7 +1945,7 @@
       "text_exact": "से",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W214.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W214.png"
     },
     {
       "asset_id": "GUTKHA-W215",
@@ -1950,7 +1954,7 @@
       "text_exact": "counselling",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W215.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W215.png"
     },
     {
       "asset_id": "GUTKHA-W216",
@@ -1959,7 +1963,7 @@
       "text_exact": "तथा",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W216.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W216.png"
     },
     {
       "asset_id": "GUTKHA-W217",
@@ -1968,7 +1972,7 @@
       "text_exact": "सही",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W217.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W217.png"
     },
     {
       "asset_id": "GUTKHA-W218",
@@ -1977,7 +1981,7 @@
       "text_exact": "cessation",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W218.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W218.png"
     },
     {
       "asset_id": "GUTKHA-W219",
@@ -1986,7 +1990,7 @@
       "text_exact": "treatment",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W219.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W219.png"
     },
     {
       "asset_id": "GUTKHA-W220",
@@ -1995,7 +1999,7 @@
       "text_exact": "के",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W220.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W220.png"
     },
     {
       "asset_id": "GUTKHA-W221",
@@ -2004,7 +2008,7 @@
       "text_exact": "बारे",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W221.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W221.png"
     },
     {
       "asset_id": "GUTKHA-W222",
@@ -2013,7 +2017,7 @@
       "text_exact": "में",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W222.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W222.png"
     },
     {
       "asset_id": "GUTKHA-W223",
@@ -2022,7 +2026,7 @@
       "text_exact": "पूछें।",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W223.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W223.png"
     },
     {
       "asset_id": "GUTKHA-W224",
@@ -2031,7 +2035,7 @@
       "text_exact": "हावड़ा",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W224.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W224.png"
     },
     {
       "asset_id": "GUTKHA-W225",
@@ -2040,7 +2044,7 @@
       "text_exact": "ब्रिज",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W225.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W225.png"
     },
     {
       "asset_id": "GUTKHA-W226",
@@ -2049,7 +2053,7 @@
       "text_exact": "हमारी",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W226.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W226.png"
     },
     {
       "asset_id": "GUTKHA-W227",
@@ -2058,7 +2062,7 @@
       "text_exact": "साझा",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W227.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W227.png"
     },
     {
       "asset_id": "GUTKHA-W228",
@@ -2067,7 +2071,7 @@
       "text_exact": "विरासत",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W228.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W228.png"
     },
     {
       "asset_id": "GUTKHA-W229",
@@ -2076,7 +2080,7 @@
       "text_exact": "है,",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W229.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W229.png"
     },
     {
       "asset_id": "GUTKHA-W230",
@@ -2085,7 +2089,7 @@
       "text_exact": "और",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W230.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W230.png"
     },
     {
       "asset_id": "GUTKHA-W231",
@@ -2094,7 +2098,7 @@
       "text_exact": "हमारा",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W231.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W231.png"
     },
     {
       "asset_id": "GUTKHA-W232",
@@ -2103,7 +2107,7 @@
       "text_exact": "शरीर",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W232.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W232.png"
     },
     {
       "asset_id": "GUTKHA-W233",
@@ -2112,7 +2116,7 @@
       "text_exact": "भी—गुटखा",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W233.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W233.png"
     },
     {
       "asset_id": "GUTKHA-W234",
@@ -2121,7 +2125,7 @@
       "text_exact": "छोड़िए,",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W234.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W234.png"
     },
     {
       "asset_id": "GUTKHA-W235",
@@ -2130,7 +2134,7 @@
       "text_exact": "सार्वजनिक",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W235.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W235.png"
     },
     {
       "asset_id": "GUTKHA-W236",
@@ -2139,7 +2143,7 @@
       "text_exact": "जगह",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W236.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W236.png"
     },
     {
       "asset_id": "GUTKHA-W237",
@@ -2148,7 +2152,7 @@
       "text_exact": "पर",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W237.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W237.png"
     },
     {
       "asset_id": "GUTKHA-W238",
@@ -2157,7 +2161,7 @@
       "text_exact": "मत",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W238.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W238.png"
     },
     {
       "asset_id": "GUTKHA-W239",
@@ -2166,7 +2170,7 @@
       "text_exact": "थूकिए,",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W239.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W239.png"
     },
     {
       "asset_id": "GUTKHA-W240",
@@ -2175,7 +2179,7 @@
       "text_exact": "और",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W240.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W240.png"
     },
     {
       "asset_id": "GUTKHA-W241",
@@ -2184,7 +2188,7 @@
       "text_exact": "इस",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W241.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W241.png"
     },
     {
       "asset_id": "GUTKHA-W242",
@@ -2193,7 +2197,7 @@
       "text_exact": "संदेश",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W242.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W242.png"
     },
     {
       "asset_id": "GUTKHA-W243",
@@ -2202,7 +2206,7 @@
       "text_exact": "को",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W243.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W243.png"
     },
     {
       "asset_id": "GUTKHA-W244",
@@ -2211,7 +2215,7 @@
       "text_exact": "आगे",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W244.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W244.png"
     },
     {
       "asset_id": "GUTKHA-W245",
@@ -2220,7 +2224,7 @@
       "text_exact": "पहुंचाइए।",
       "source": "videos/howrah-bridge-gutkha-3d/voice-script.txt",
       "timing_status": "PENDING_WORD_TIMESTAMPS",
-      "png_path": "assets/opentempl/gutkha/words/GUTKHA-W245.png"
+      "png_path": "assets/comfyui/gutkha/words/GUTKHA-W245.png"
     }
   ]
 }
