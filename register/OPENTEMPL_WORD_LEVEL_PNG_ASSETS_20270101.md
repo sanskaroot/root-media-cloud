@@ -197,3 +197,14 @@
 - This smoke test verifies ComfyUI boot only; it does not generate PNGs. The image-inference gate remains closed until a legally accessible checkpoint and an alpha-capable 720×1280 API workflow are verified.
 - No asset may be counted unless a real PNG is produced and its dimensions/transparency validated.
 - REGISTER FIRST recorded before triggering. Current verified PNG count remains 0/245.
+
+
+### ComfyUI execution trigger result — 2027-01-01
+
+- **IMPLEMENTED:** re-committed the path-scoped CPU smoke workflow to attempt a push-triggered run. Trigger commit: `85708c2ea83f9014c6b8dc8bc68fa66fdabc11f1`; workflow blob readback: `867c9343f373149f125d9f3e8a891d4e86b685b3`.
+- **TEST EVIDENCE:** `fetch_commit_workflow_runs` for that exact commit and event `push` returned an empty run list. The connected GitHub tools expose no workflow-dispatch operation; direct Actions runs-list endpoint was rejected by the connector. No workflow run or ComfyUI runtime boot is claimed.
+- **INTEGRATED:** workflow remains committed and recognized as active from prior workflow lookup. No image inference workflow, checkpoint, or alpha workflow has been verified.
+- **OUTPUT:** generated PNGs remain **0/245**. No placeholder or opaque images added.
+- **SECURITY & EXECUTION-BOUNDARY:** no secrets, paid provider, GPU service, laptop, or chat image generation.
+- **BLOCKER:** GitHub Actions execution cannot be started or inspected through the currently connected GitHub capability; the ComfyUI smoke trigger produced no observable run. Real PNG production remains blocked, not complete.
+- **STATUS:** PARTIAL — repository implementation present; runtime execution and actual assets not achieved.
