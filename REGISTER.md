@@ -2973,3 +2973,12 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - Next correction: switch to a benign, non-animal scenic landscape prompt to avoid testing with a potentially sensitive animal depiction; persist a bounded allowlist of NVIDIA finish reason and safe provider error fields in the manifest. Keep one request/provider, manual-only dispatch, and explicit usage approval. Do not change quotas, billing, or keys.
 - Live rerun not authorized by this register update; user must manually approve provider usage again.
 - Status: observed failure causes documented; corrective implementation pending.
+
+
+**Safe-prompt correction implemented — 2027-01-01**
+- Generator prompt changed from a tiger/animal depiction to a benign alpine lake landscape with no people or animals.
+- NVIDIA non-success finish reason is now recorded as a bounded `finish_reason` diagnostic in the manifest; raw provider response body is not stored.
+- Existing Gemini sanitized quota diagnostics, Gemini-first/NVIDIA-second ordering, explicit usage approval, and manual-only trigger remain unchanged.
+- Readback verification: updated Python blob SHA e83eb9767a46ae63f3aab0c07bd596a0cfe176b7; previous tiger prompt absent; new landscape prompt and finish-reason diagnostic present.
+- No provider request made during this correction. Retest requires the user to manually dispatch and approve provider usage.
+- Status: implementation complete on feature branch; live retest pending.
