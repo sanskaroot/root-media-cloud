@@ -89,6 +89,7 @@ jobs:
           printf '%s\n' "$font_path" > work/noto-font-path.txt
           python -m pip install --disable-pip-version-check Pillow==11.1.0
       - name: Reuse cached Maya2 narration and SD Turbo images or download once
+        id: input-restore
         env:
           GH_TOKEN: ${{ github.token }}
           INPUT_CACHE_HIT: ${{ steps.input-cache.outputs.cache-hit }}
@@ -105,6 +106,7 @@ jobs:
             gh release download why-companies-printing-again-sd-turbo --repo sanskaroot/root-media-cloud --pattern '*.png' --dir work/assets
           fi
           echo "RMC_INPUT_CACHE_STATUS=$CACHE_STATUS" >> "$GITHUB_ENV"
+          echo "cache_status=$CACHE_STATUS" >> "$GITHUB_OUTPUT"
           echo "Verified input cache status: $CACHE_STATUS"
           image_count=$(find work/assets -maxdepth 1 -type f -name '*.png' | wc -l)
           test "$image_count" -eq 43 || { echo "Expected 43 PNGs, got $image_count"; exit 1; }
@@ -113,7 +115,7 @@ jobs:
           test -s work/audio-duration.txt
           echo "Verified voice duration: $(cat work/audio-duration.txt) seconds; PNG count: $image_count"
       - name: Save reusable Maya2 narration and SD Turbo input cache
-        if: steps.input-cache.outputs.cache-hit != 'true'
+        if: steps.input-restore.outputs.cache_status == 'MISS'
         id: input-cache-save
         shell: bash
         run: |
