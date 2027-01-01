@@ -1,0 +1,100 @@
+name: Promote Blender proof artifact to Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: write
+
+concurrency:
+  group: promote-howrah-bridge-gutkha-proof
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    name: Verify, publish Release asset, then delete source artifact
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: sanskaroot/root-media-cloud
+      SOURCE_ARTIFACT_ID: "18374744897"
+      SOURCE_ARTIFACT_NAME: howrah-bridge-gutka-blender-proof
+      SOURCE_ARTIFACT_SIZE: "7525684"
+      SOURCE_ARTIFACT_DIGEST: b92ecb98fd9b54a3b50a00bcabc6c926d59995b905954ad638647b4a324ddd75
+      RELEASE_TAG: howrah-bridge-gutka-proof-20270101
+      ASSET_NAME: howrah-bridge-gutka-blender-proof.zip
+    steps:
+      - name: Download and verify exact source artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p promotion
+          gh api --method GET "/repos/$REPO/actions/artifacts/$SOURCE_ARTIFACT_ID" > promotion/source-artifact.json
+          python3 - <<'PY'
+          import json, os, sys
+          d=json.load(open("promotion/source-artifact.json", encoding="utf-8"))
+          assert str(d.get("id")) == os.environ["SOURCE_ARTIFACT_ID"], "Artifact ID mismatch"
+          assert d.get("name") == os.environ["SOURCE_ARTIFACT_NAME"], "Artifact name mismatch"
+          assert str(d.get("size_in_bytes")) == os.environ["SOURCE_ARTIFACT_SIZE"], "Artifact size mismatch"
+          assert d.get("expired") is False, "Artifact is expired"
+          digest=(d.get("digest") or "").removeprefix("sha256:")
+          assert digest == os.environ["SOURCE_ARTIFACT_DIGEST"], "GitHub artifact digest mismatch"
+          print("Source artifact identity, size and GitHub digest verified.")
+          PY
+          gh api --method GET "/repos/$REPO/actions/artifacts/$SOURCE_ARTIFACT_ID/zip" > "promotion/$ASSET_NAME"
+          test "$(stat -c%s "promotion/$ASSET_NAME")" = "$SOURCE_ARTIFACT_SIZE"
+          echo "$(sha256sum "promotion/$ASSET_NAME" | cut -d' ' -f1)  promotion/$ASSET_NAME" | sha256sum -c -
+          echo "SOURCE_SHA256=$(sha256sum "promotion/$ASSET_NAME" | cut -d' ' -f1)" >> "$GITHUB_ENV"
+
+      - name: Create Release if missing and upload without overwriting
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! gh release view "$RELEASE_TAG" --repo "$REPO" >/dev/null 2>&1; then
+            gh release create "$RELEASE_TAG" "promotion/$ASSET_NAME"               --repo "$REPO"               --title "Howrah Bridge + Gutkha — Blender proof bundle"               --notes "Verified Blender proof bundle from workflow run 53076196544. Proof only; not the final 1080x1920/30fps episode."
+          else
+            if gh release view "$RELEASE_TAG" --repo "$REPO" --json assets --jq ".assets[].name" | grep -Fxq "$ASSET_NAME"; then
+              echo "Exact asset name already exists; will verify it in the next step without overwriting."
+            else
+              gh release upload "$RELEASE_TAG" "promotion/$ASSET_NAME" --repo "$REPO"
+            fi
+          fi
+
+      - name: Verify uploaded Release asset byte-for-byte
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release view "$RELEASE_TAG" --repo "$REPO" --json assets > promotion/release-assets.json
+          python3 - <<'PY'
+          import json, os
+          assets=json.load(open("promotion/release-assets.json", encoding="utf-8"))["assets"]
+          matches=[a for a in assets if a.get("name")==os.environ["ASSET_NAME"]]
+          assert len(matches)==1, f"Expected exactly one Release asset, found {len(matches)}"
+          assert int(matches[0]["size"])==int(os.environ["SOURCE_ARTIFACT_SIZE"]), "Release asset size mismatch"
+          print("Release asset identity and byte size verified.")
+          PY
+          gh release download "$RELEASE_TAG" --repo "$REPO" --pattern "$ASSET_NAME" --dir promotion/verify
+          test "$(sha256sum "promotion/verify/$ASSET_NAME" | cut -d' ' -f1)" = "$SOURCE_SHA256"
+          echo "Release download SHA-256 matches source artifact ZIP."
+
+      - name: Delete exact Actions artifact only after Release verification
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Re-check exact source identity immediately before deletion.
+          gh api --method GET "/repos/$REPO/actions/artifacts/$SOURCE_ARTIFACT_ID" > promotion/pre-delete.json
+          python3 - <<'PY'
+          import json, os
+          d=json.load(open("promotion/pre-delete.json", encoding="utf-8"))
+          assert str(d.get("id"))==os.environ["SOURCE_ARTIFACT_ID"]
+          assert d.get("name")==os.environ["SOURCE_ARTIFACT_NAME"]
+          assert str(d.get("size_in_bytes"))==os.environ["SOURCE_ARTIFACT_SIZE"]
+          PY
+          gh api --method DELETE "/repos/$REPO/actions/artifacts/$SOURCE_ARTIFACT_ID"
+          if gh api --method GET "/repos/$REPO/actions/artifacts/$SOURCE_ARTIFACT_ID" >/dev/null 2>&1; then
+            echo "ERROR: source artifact still exists after DELETE." >&2
+            exit 1
+          fi
+          echo "SUCCESS: verified Release asset retained; exact source Actions artifact deleted and 404-confirmed."
