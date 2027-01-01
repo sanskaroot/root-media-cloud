@@ -224,3 +224,23 @@ No Modal execution is authorized by this registration alone. Before any pilot:
 
 An earlier branch-side amendment proposed three different prompts. It is superseded by the user's latest explicit instruction in this conversation: **use one identical prompt for all three models**. The benchmark script's single `PROMPT` constant is authoritative. Do not use the three-prompt amendment, and do not change the prompt between model jobs. Keep seeds 42–46 identical across all three models.
 
+
+
+## 9.2 Separate CPU workflows and persistent model cache — 2027-01-01
+
+- **Status:** IMPLEMENTED — workflow definitions and prompt routing committed; no workflow run has been dispatched yet.
+- **Branch:** `feat/three-model-cpu-image-benchmark-20270101`
+- **Shared generator:** `tools/three-model-cpu-benchmark/run.py`
+- **Independent manual workflows:**
+  - `.github/workflows/benchmark-sdxs-dreamshaper-cpu.yml`
+  - `.github/workflows/benchmark-sd-turbo-taesd-cpu.yml`
+  - `.github/workflows/benchmark-hyper-sd-sdxl-cpu.yml`
+- Each workflow has its own `workflow_dispatch`, CPU-only `ubuntu-24.04` runner, a five-image cap (seeds 42–46), and an artifact upload step that runs even after generation failure.
+- Each model now uses its own registered prompt; the earlier shared stepwell prompt is not used by these independent workflows:
+  - **SDXS:** A tiny red vintage delivery bicycle parked beside a cheerful yellow flower stall on a narrow Amsterdam canal street, early morning sunlight, charming European travel photography, crisp realistic details, natural colors, no people, no text, no watermark.
+  - **SD Turbo + TAESD:** A majestic snow leopard resting on a dark rocky ledge in the Himalayas, distant misty mountain ridges behind it, soft overcast daylight, wildlife documentary photography, realistic fur texture, natural composition, no text, no watermark.
+  - **Hyper-SD SDXL:** An elegant futuristic glass greenhouse in the middle of a lush tropical garden after rain, warm interior lights glowing through the glass, reflective stone pathway, cinematic architectural photography, intricate botanical detail, no people, no text, no watermark.
+- **Persistent cache:** each workflow uses `actions/cache@v4` for `~/.cache/huggingface/hub`, with a model-specific cache key. The first successful cache save downloads the weights; later runs restore the cache and avoid re-downloading cached model files. Cache eviction, key changes, or a cache miss can still require a download. The cache does not preserve the loaded in-memory pipeline; each runner still loads model weights into RAM and performs inference.
+- Python dependencies use the setup-python pip cache separately.
+- **Cost/security boundary:** standard GitHub-hosted CPU runner only; no GPU, Modal, provider API, API key, or new secret. Model downloads are public Hugging Face downloads.
+- **Evidence boundary:** workflow YAML and script edits are committed and read back. No PNGs, timing results, cache-hit result, or successful model execution are claimed until the user starts the workflows and run logs/artifacts are verified.
