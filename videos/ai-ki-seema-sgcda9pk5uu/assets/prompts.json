@@ -1,32 +1,202 @@
 [
   {
-    "id": "ai-seema-scene-01-human-machine",
+    "id": "ai-seema-hero-machine",
     "scene_id": "01",
-    "token_id": "ai-seema-scene-01-human-machine",
-    "prompt": "Premium cinematic documentary still, vertical 9:16 composition. A realistic human face and a sophisticated humanoid robot face each other at close range, both in profile, mirrored symmetrical framing, subtle reflections in their eyes, dark charcoal and deep indigo environment with a restrained warm amber rim light, photorealistic skin and brushed metal, emotionally intelligent visual storytelling, shallow depth of field, fine film grain, dramatic but natural lighting, subject faces fully inside central safe area, no text, no logos, no watermark."
+    "token_id": "ai-seema-hero-machine",
+    "reuse_key": "ai-seema-hero-machine",
+    "concept": "मशीन",
+    "prompt": "Premium cinematic documentary still, vertical 9:16. A precision humanoid machine in a dark workshop, articulated metal hands and brushed steel. Realistic detail, uncluttered central subject, strong silhouette, natural depth, dramatic natural lighting, deep indigo shadows with restrained amber highlights, no text, no logos, no watermark."
   },
   {
-    "id": "ai-seema-scene-02-human-data",
+    "id": "ai-seema-hero-human",
     "scene_id": "02",
-    "token_id": "ai-seema-scene-02-human-data",
-    "prompt": "Premium cinematic technology documentary still, vertical 9:16 composition. An immense dark archive of human knowledge: old books, handwritten pages, scientific diagrams and distant human silhouettes connected by delicate luminous data threads flowing toward a central abstract neural computing core, deep indigo and charcoal palette with warm amber highlights, realistic volumetric light, intricate details, sophisticated and grounded rather than fantasy, strong foreground midground background separation for parallax, no readable text, no logos, no watermark."
+    "token_id": "ai-seema-hero-human",
+    "reuse_key": "ai-seema-hero-human",
+    "concept": "इंसान",
+    "prompt": "Premium cinematic documentary still, vertical 9:16. A thoughtful Indian adult in close portrait, expressive natural face and soft window light. Realistic detail, uncluttered central subject, strong silhouette, natural depth, dramatic natural lighting, deep indigo shadows with restrained amber highlights, no text, no logos, no watermark."
   },
   {
-    "id": "ai-seema-scene-03-speed-direction",
+    "id": "ai-seema-hero-intelligence",
     "scene_id": "03",
-    "token_id": "ai-seema-scene-03-speed-direction",
-    "prompt": "Premium cinematic conceptual documentary still, vertical 9:16 composition. A brilliant high-speed train moving rapidly through a vast intricate fixed rail network and branching maze, viewed from elevated three-quarter angle, glowing motion trails convey speed while the rails clearly define a predetermined route, deep midnight blue and charcoal with amber highlights, photorealistic cinematic environment, atmospheric depth, crisp central subject, no text, no logos, no watermark."
+    "token_id": "ai-seema-hero-intelligence",
+    "reuse_key": "ai-seema-hero-intelligence",
+    "concept": "बुद्धि",
+    "prompt": "Premium cinematic documentary still, vertical 9:16. A human head silhouette with a delicate illuminated neural network inside. Realistic detail, uncluttered central subject, strong silhouette, natural depth, dramatic natural lighting, deep indigo shadows with restrained amber highlights, no text, no logos, no watermark."
   },
   {
-    "id": "ai-seema-scene-04-inner-question",
+    "id": "ai-seema-hero-understanding",
     "scene_id": "04",
-    "token_id": "ai-seema-scene-04-inner-question",
-    "prompt": "Intimate philosophical documentary still, vertical 9:16 composition. A solitary adult person seen from behind in a quiet dark reflective room, standing before layered glass reflections and a soft pool of warm light, subtle concentric reflections suggest hidden questions and self-examination, restrained charcoal and deep indigo palette, warm amber light revealing depth, photorealistic cinematic lighting, contemplative mood, elegant negative space in upper third, no text, no logos, no watermark."
+    "token_id": "ai-seema-hero-understanding",
+    "reuse_key": "ai-seema-hero-understanding",
+    "concept": "समझ",
+    "prompt": "Premium cinematic documentary still, vertical 9:16. Two people in attentive face-to-face conversation, empathetic listening and expressive eyes. Realistic detail, uncluttered central subject, strong silhouette, natural depth, dramatic natural lighting, deep indigo shadows with restrained amber highlights, no text, no logos, no watermark."
   },
   {
-    "id": "ai-seema-scene-05-chariot-dialogue",
+    "id": "ai-seema-hero-ai",
     "scene_id": "05",
-    "token_id": "ai-seema-scene-05-chariot-dialogue",
-    "prompt": "Respectful symbolic cinematic depiction inspired by the broad setting of the ancient Indian Mahabharata battlefield, vertical 9:16 composition. At dawn on a vast misty plain, a traditional Indian chariot with two small human silhouettes in conversation, one seated as a troubled warrior and one calm guide, distant army forms only as soft silhouettes, no identifiable deity depiction, no religious iconography, no violence, no weapons in close-up, warm sunrise breaking through deep indigo haze, historically evocative Indian landscape, painterly photorealism, grand scale, no text, no logos, no watermark."
+    "token_id": "ai-seema-hero-ai",
+    "reuse_key": "ai-seema-hero-ai",
+    "concept": "AI",
+    "prompt": "Premium cinematic documentary still, vertical 9:16. An abstract but believable artificial intelligence core made of luminous circuits. Realistic detail, uncluttered central subject, strong silhouette, natural depth, dramatic natural lighting, deep indigo shadows with restrained amber highlights, no text, no logos, no watermark."
+  },
+  {
+    "id": "ai-seema-hero-human-data",
+    "scene_id": "06",
+    "token_id": "ai-seema-hero-human-data",
+    "reuse_key": "ai-seema-hero-human-data",
+    "concept": "मानव डेटा",
+    "prompt": "Premium cinematic documentary still, vertical 9:16. Books, handwritten pages, charts and human silhouettes flowing into a digital archive. Realistic detail, uncluttered central subject, strong silhouette, natural depth, dramatic natural lighting, deep indigo shadows with restrained amber highlights, no text, no logos, no watermark."
+  },
+  {
+    "id": "ai-seema-hero-knowledge",
+    "scene_id": "07",
+    "token_id": "ai-seema-hero-knowledge",
+    "reuse_key": "ai-seema-hero-knowledge",
+    "concept": "ज्ञान",
+    "prompt": "Premium cinematic documentary still, vertical 9:16. Ancient and modern open books illuminated by a focused warm beam in a dark library. Realistic detail, uncluttered central subject, strong silhouette, natural depth, dramatic natural lighting, deep indigo shadows with restrained amber highlights, no text, no logos, no watermark."
+  },
+  {
+    "id": "ai-seema-hero-human-heritage",
+    "scene_id": "08",
+    "token_id": "ai-seema-hero-human-heritage",
+    "reuse_key": "ai-seema-hero-human-heritage",
+    "concept": "मानव विरासत",
+    "prompt": "Premium cinematic documentary still, vertical 9:16. An elder teaching a child beside manuscripts, tools and scientific sketches. Realistic detail, uncluttered central subject, strong silhouette, natural depth, dramatic natural lighting, deep indigo shadows with restrained amber highlights, no text, no logos, no watermark."
+  },
+  {
+    "id": "ai-seema-hero-fast-processing",
+    "scene_id": "09",
+    "token_id": "ai-seema-hero-fast-processing",
+    "reuse_key": "ai-seema-hero-fast-processing",
+    "concept": "तेज़ प्रोसेसिंग",
+    "prompt": "Premium cinematic documentary still, vertical 9:16. A high-speed stream of data racing through a processor with crisp motion trails. Realistic detail, uncluttered central subject, strong silhouette, natural depth, dramatic natural lighting, deep indigo shadows with restrained amber highlights, no text, no logos, no watermark."
+  },
+  {
+    "id": "ai-seema-hero-independent-intelligence",
+    "scene_id": "10",
+    "token_id": "ai-seema-hero-independent-intelligence",
+    "reuse_key": "ai-seema-hero-independent-intelligence",
+    "concept": "स्वतंत्र बुद्धिमत्ता",
+    "prompt": "Premium cinematic documentary still, vertical 9:16. A small autonomous robot at branching luminous paths, learned patterns versus independent thought. Realistic detail, uncluttered central subject, strong silhouette, natural depth, dramatic natural lighting, deep indigo shadows with restrained amber highlights, no text, no logos, no watermark."
+  },
+  {
+    "id": "ai-seema-hero-direction",
+    "scene_id": "11",
+    "token_id": "ai-seema-hero-direction",
+    "reuse_key": "ai-seema-hero-direction",
+    "concept": "दिशा",
+    "prompt": "Premium cinematic documentary still, vertical 9:16. A lone traveler at a fork in a mountain road at sunrise, one path illuminated. Realistic detail, uncluttered central subject, strong silhouette, natural depth, dramatic natural lighting, deep indigo shadows with restrained amber highlights, no text, no logos, no watermark."
+  },
+  {
+    "id": "ai-seema-hero-question",
+    "scene_id": "12",
+    "token_id": "ai-seema-hero-question",
+    "reuse_key": "ai-seema-hero-question",
+    "concept": "सवाल",
+    "prompt": "Premium cinematic documentary still, vertical 9:16. A single glowing question mark above a thoughtful human silhouette in a dark quiet space. Realistic detail, uncluttered central subject, strong silhouette, natural depth, dramatic natural lighting, deep indigo shadows with restrained amber highlights, no text, no logos, no watermark."
+  },
+  {
+    "id": "ai-seema-hero-answer",
+    "scene_id": "13",
+    "token_id": "ai-seema-hero-answer",
+    "reuse_key": "ai-seema-hero-answer",
+    "concept": "जवाब",
+    "prompt": "Premium cinematic documentary still, vertical 9:16. A person studying a screen as one clear beam emerges from complex blurred information. Realistic detail, uncluttered central subject, strong silhouette, natural depth, dramatic natural lighting, deep indigo shadows with restrained amber highlights, no text, no logos, no watermark."
+  },
+  {
+    "id": "ai-seema-hero-fear",
+    "scene_id": "14",
+    "token_id": "ai-seema-hero-fear",
+    "reuse_key": "ai-seema-hero-fear",
+    "concept": "डर",
+    "prompt": "Premium cinematic documentary still, vertical 9:16. A solitary person at the edge of a dim corridor, long shadows and a narrow shaft of light. Realistic detail, uncluttered central subject, strong silhouette, natural depth, dramatic natural lighting, deep indigo shadows with restrained amber highlights, no text, no logos, no watermark."
+  },
+  {
+    "id": "ai-seema-hero-ego",
+    "scene_id": "15",
+    "token_id": "ai-seema-hero-ego",
+    "reuse_key": "ai-seema-hero-ego",
+    "concept": "अहंकार",
+    "prompt": "Premium cinematic documentary still, vertical 9:16. A confident person facing a tall mirror whose reflection appears larger. Realistic detail, uncluttered central subject, strong silhouette, natural depth, dramatic natural lighting, deep indigo shadows with restrained amber highlights, no text, no logos, no watermark."
+  },
+  {
+    "id": "ai-seema-hero-old-belief",
+    "scene_id": "16",
+    "token_id": "ai-seema-hero-old-belief",
+    "reuse_key": "ai-seema-hero-old-belief",
+    "concept": "पुरानी धारणा",
+    "prompt": "Premium cinematic documentary still, vertical 9:16. An aged portrait and brittle handwritten pages as a hand opens a window to daylight. Realistic detail, uncluttered central subject, strong silhouette, natural depth, dramatic natural lighting, deep indigo shadows with restrained amber highlights, no text, no logos, no watermark."
+  },
+  {
+    "id": "ai-seema-hero-moh",
+    "scene_id": "17",
+    "token_id": "ai-seema-hero-moh",
+    "reuse_key": "ai-seema-hero-moh",
+    "concept": "मोह",
+    "prompt": "Premium cinematic documentary still, vertical 9:16. A person gently holding a fading mirror reflection, symbolic attachment and illusion. Realistic detail, uncluttered central subject, strong silhouette, natural depth, dramatic natural lighting, deep indigo shadows with restrained amber highlights, no text, no logos, no watermark."
+  },
+  {
+    "id": "ai-seema-hero-questioner",
+    "scene_id": "18",
+    "token_id": "ai-seema-hero-questioner",
+    "reuse_key": "ai-seema-hero-questioner",
+    "concept": "प्रश्नकर्ता",
+    "prompt": "Premium cinematic documentary still, vertical 9:16. Close portrait of a curious person looking inward, calm searching expression and glass reflections. Realistic detail, uncluttered central subject, strong silhouette, natural depth, dramatic natural lighting, deep indigo shadows with restrained amber highlights, no text, no logos, no watermark."
+  },
+  {
+    "id": "ai-seema-hero-arjuna",
+    "scene_id": "19",
+    "token_id": "ai-seema-hero-arjuna",
+    "reuse_key": "ai-seema-hero-arjuna",
+    "concept": "अर्जुन",
+    "prompt": "Premium cinematic documentary still, vertical 9:16. Respectful classical Indian epic-inspired Arjuna seated in a chariot, conflicted noble warrior at dawn. Realistic detail, uncluttered central subject, strong silhouette, natural depth, dramatic natural lighting, deep indigo shadows with restrained amber highlights, no text, no logos, no watermark."
+  },
+  {
+    "id": "ai-seema-hero-krishna",
+    "scene_id": "20",
+    "token_id": "ai-seema-hero-krishna",
+    "reuse_key": "ai-seema-hero-krishna",
+    "concept": "कृष्ण",
+    "prompt": "Premium cinematic documentary still, vertical 9:16. Respectful devotional classical Indian Lord Krishna as calm charioteer-guide, blue complexion, peacock feather, yellow garments. Realistic detail, uncluttered central subject, strong silhouette, natural depth, dramatic natural lighting, deep indigo shadows with restrained amber highlights, no text, no logos, no watermark."
+  },
+  {
+    "id": "ai-seema-hero-mahabharata",
+    "scene_id": "21",
+    "token_id": "ai-seema-hero-mahabharata",
+    "reuse_key": "ai-seema-hero-mahabharata",
+    "concept": "महाभारत",
+    "prompt": "Premium cinematic documentary still, vertical 9:16. Vast Kurukshetra battlefield at dawn, distant chariots and formations as atmospheric silhouettes. Realistic detail, uncluttered central subject, strong silhouette, natural depth, dramatic natural lighting, deep indigo shadows with restrained amber highlights, no text, no logos, no watermark."
+  },
+  {
+    "id": "ai-seema-hero-dialogue",
+    "scene_id": "22",
+    "token_id": "ai-seema-hero-dialogue",
+    "reuse_key": "ai-seema-hero-dialogue",
+    "concept": "संवाद",
+    "prompt": "Premium cinematic documentary still, vertical 9:16. Two figures seated together on a traditional chariot, one speaking gently and the other listening. Realistic detail, uncluttered central subject, strong silhouette, natural depth, dramatic natural lighting, deep indigo shadows with restrained amber highlights, no text, no logos, no watermark."
+  },
+  {
+    "id": "ai-seema-hero-self-reflection",
+    "scene_id": "23",
+    "token_id": "ai-seema-hero-self-reflection",
+    "reuse_key": "ai-seema-hero-self-reflection",
+    "concept": "आत्मचिंतन",
+    "prompt": "Premium cinematic documentary still, vertical 9:16. A solitary person meditating beside still water at twilight, clear reflection and quiet sky. Realistic detail, uncluttered central subject, strong silhouette, natural depth, dramatic natural lighting, deep indigo shadows with restrained amber highlights, no text, no logos, no watermark."
+  },
+  {
+    "id": "ai-seema-hero-powerful-tool",
+    "scene_id": "24",
+    "token_id": "ai-seema-hero-powerful-tool",
+    "reuse_key": "ai-seema-hero-powerful-tool",
+    "concept": "शक्तिशाली औजार",
+    "prompt": "Premium cinematic documentary still, vertical 9:16. A human hand using a sophisticated digital tool at a workstation, person clearly in control. Realistic detail, uncluttered central subject, strong silhouette, natural depth, dramatic natural lighting, deep indigo shadows with restrained amber highlights, no text, no logos, no watermark."
+  },
+  {
+    "id": "ai-seema-hero-responsibility",
+    "scene_id": "25",
+    "token_id": "ai-seema-hero-responsibility",
+    "reuse_key": "ai-seema-hero-responsibility",
+    "concept": "जिम्मेदारी",
+    "prompt": "Premium cinematic documentary still, vertical 9:16. A person at a crossroads holding a small glowing lamp, choosing a path toward a bright horizon. Realistic detail, uncluttered central subject, strong silhouette, natural depth, dramatic natural lighting, deep indigo shadows with restrained amber highlights, no text, no logos, no watermark."
   }
 ]
