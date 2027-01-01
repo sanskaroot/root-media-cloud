@@ -124,13 +124,3 @@ jobs:
             --notes "FastSD CPU/OpenVINO image-generation pilot. PNG source + FFmpeg zoom-only animated WebP. See QC JSON for model, timing, metadata and SHA-256." \
             --latest=false
           gh release view "$TAG" --json url,assets
-
-      - name: Upload diagnostic logs only
-        if: always()
-        uses: actions/upload-artifact@ea8e8e7ab7b9e9a1c7e7d4d4fca7e2d1a6a3f7e5c
-        with:
-          name: cpu-image-webp-diagnostics-${{ github.run_number }}
-          path: |
-            image-output/image_webp_qc.json
-          if-no-files-found: ignore
-          retention-days: 3
