@@ -208,3 +208,13 @@
 - **SECURITY & EXECUTION-BOUNDARY:** no secrets, paid provider, GPU service, laptop, or chat image generation.
 - **BLOCKER:** GitHub Actions execution cannot be started or inspected through the currently connected GitHub capability; the ComfyUI smoke trigger produced no observable run. Real PNG production remains blocked, not complete.
 - **STATUS:** PARTIAL — repository implementation present; runtime execution and actual assets not achieved.
+
+
+### ComfyUI CPU runtime smoke — verified run — 2027-01-01
+
+- TEST EVIDENCE: user manually dispatched workflow run 53114885797 (run number 4); conclusion success. Job boot-comfyui (164476812489) completed successfully.
+- RUNTIME PROOF: GitHub-hosted Ubuntu 26.04 runner booted ComfyUI fork commit 507b58302b1a4c466d64be50aca5173c88c30da6; /system_stats returned ComfyUI 0.50.0, Python 3.11.18, PyTorch 2.16.0+cpu, device type CPU, approximately 16 GB RAM. Log contains COMFYUI_API_BOOT_PASS.
+- LIMIT: workflow explicitly did not load a checkpoint or run inference. It tested no transparent-alpha workflow, no 720×1280 PNG, and no visual quality. Run artifacts list is empty.
+- OUTPUT: actual generated PNG count remains 0/245. CPU runtime boot is verified; image generation is not.
+- SECURITY & EXECUTION-BOUNDARY: CPU-only GitHub runner; no paid GPU, provider, credentials or laptop execution.
+- STATUS: PARTIAL — runtime boot proven; model + API workflow + inference still absent.
