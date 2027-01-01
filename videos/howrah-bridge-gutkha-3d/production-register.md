@@ -54,11 +54,11 @@ Actual scene timing must be aligned to measured voice timestamps. 10 seconds is 
 
 ## Visual quality contract
 - Real 3D geometry and camera movement for the bridge, hangers, protective hoods, corrosion and fibre-glass replacement. Use Blender/Three.js where appropriate.
-- HyperFrames v7.4 owns the final timeline; GSAP handles captions and graphic overlays; FFmpeg handles final mux/encode.
+- Blender is the primary renderer and scene animator. FFmpeg is downstream-only for encoding, muxing and audio synchronization; it does not replace 3D animation.
 - No still-image zoom/pan substituted for 3D footage. If free rendering cannot meet photorealistic natural-motion expectations, state that limitation and ask before any metered H100/video generation.
 - No Wan2.2 H100 or paid video generation without explicit spend approval.
 - Hindi captions: word-level timestamps, 3–7 key words highlighted; keep Devanagari words intact.
-- Target 720×1280 at 30 fps per the locked Shorts benchmark; upscale only if source detail supports it.
+- Final target 1080×1920 at 30 fps, 9:16. Proof-only target 540×960 at 24 fps.
 
 ## Research sources
 - https://indianexpress.com/article/news-archive/web/gutkha-is-corroding-howrah-bridge-study/
@@ -119,3 +119,15 @@ The Wan 2.2 / 22-clip / Modal / Explainer Engine v7.4 text supplied by the user 
 - This was an environment check, not a scene render.
 - Next: four low-resolution genuine Blender 3D proof MP4s, followed by visual review and approval before the full 29-shot production.
 - Existing Maya2 voice assets remain immutable and reused; no TTS regeneration.
+
+
+## Blender proof implementation — 2027-01-01
+
+- Scene script commit: `73f8231af26703ca428ce1b57822b0e08955be0a`.
+- Manual proof workflow commit: `95ba5f2be02ab626ebc63853036a6ab5f1ddff65`.
+- Four actual Blender scene definitions: bridge/truss; hanger/hood engineering; non-graphic medical tissue; animated Hindi typography.
+- Proof format: 540×960, 24 fps, ~3 seconds each. H.264 MP4.
+- Automated QC: ffprobe, full decode, and frame-hash motion check.
+- **Runtime:** not yet dispatched; no proof MP4s are claimed.
+- **User action:** open and run `https://github.com/sanskaroot/root-media-cloud/actions/workflows/howrah-bridge-gutka-blender-proof.yml`.
+- Voice Release and all voice assets remain unchanged.
