@@ -2945,3 +2945,22 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - **Live test still not dispatched:** available GitHub connector has no workflow-dispatch action. The user must open the workflow URL, click **Run workflow**, and select `approve_provider_usage=yes` only if willing to consume provider quota / potentially incur provider charges. Selecting `no` intentionally skips both API calls.
 - No Gemini or NVIDIA request has yet been sent; no image, timing, or provider result exists yet. No charges incurred by this work.
 - **Current status:** implementation integrated and GitHub workflow recognized; live provider test pending manual dispatch.
+
+
+**Provider test failure analysis and corrective plan — 2027-01-01**
+- Observed run #2: https://github.com/sanskaroot/root-media-cloud/actions/runs/53171949695; job ID `164655901847`.
+- Evidence from runner log: Gemini request returned HTTP 429 (`GEMINI_REASON=PROVIDER_HTTP_ERROR`). NVIDIA step was skipped because the workflow's normal fail-fast sequence prevented an independent NVIDIA diagnostic. Artifact contained only the 432-byte failure manifest; no image was generated.
+- Root cause currently established only as Gemini-side HTTP 429. The old client discarded Google's structured error payload, so quota/rate-limit/model-access detail is unknown. Do not guess that billing is disabled or quota is exhausted.
+- Corrective implementation: capture only a strict allowlist of sanitized Gemini error fields (HTTP status, provider status, bounded message, quota reason/metric and retry delay where present); never persist raw response bodies, project identifiers, headers, or keys. Run NVIDIA sequentially after Gemini even when Gemini fails, then fail the overall job if either provider failed. Preserve explicit per-run provider-usage approval and one request per provider.
+- No retry loop, no billing change, no new credentials, no automatic dispatch. Live retest requires the user to start a new manual run with `approve_provider_usage=yes` because provider requests may consume quota or incur charges.
+- **Status:** diagnosis PARTIAL; correction registered before implementation. No provider request made during this analysis.
+
+
+**Provider 429 correction implemented — 2027-01-01**
+- Feature branch: fix/provider-429-diagnostics-nvidia-independent-20270101.
+- Python generator now stores only allowlisted Gemini diagnostic fields: provider status, bounded/normalized message, quota reason, quota metric, and Retry-After when present. It does not store raw provider response JSON, headers, or credentials.
+- Workflow remains manual-only and approval-gated. It now attempts Gemini first, then NVIDIA sequentially even if Gemini fails; each provider step is independently captured, artifact upload runs, and a final summary fails the job if either provider failed.
+- Static readback checks: manual dispatch present; Gemini precedes NVIDIA; both provider steps use continue-on-error; artifact upload precedes final combined status; sanitized diagnostics present; raw response body persistence absent; secrets remain isolated to provider-specific step environments.
+- Readback blob SHAs: workflow d3a81e60f712bbeeff89ba0557ab44cd90832071; Python ff23519350eeebedfa55f3adb7763b3e32b08ced.
+- Live execution intentionally not triggered here. A new manual run still requires user approval (approve_provider_usage=yes) because it makes one request to each provider and may consume quota or incur charges.
+- Status: IMPLEMENTED on feature branch; static readback GREEN; awaiting PR review/merge and user-dispatched provider test.

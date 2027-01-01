@@ -52,18 +52,57 @@ def save_result(provider, model, image_bytes, suffix, elapsed, http_status):
     print(f"{provider.upper()}_IMAGE={path} {image.width}x{image.height}")
 
 
-def fail(provider, status, reason_code):
+def fail(provider, status, reason_code, diagnostics=None):
     data = load_manifest()
     data["providers"][provider] = {
         "status": "failed",
         "http_status": status,
         "reason_code": reason_code,
+        "diagnostics": diagnostics or {},
     }
     MANIFEST.write_text(json.dumps(data, indent=2), encoding="utf-8")
     print(f"{provider.upper()}_STATUS=FAILED")
     print(f"{provider.upper()}_HTTP_STATUS={status}")
     print(f"{provider.upper()}_REASON={reason_code}")
     raise SystemExit(1)
+
+
+def sanitized_gemini_error(response):
+    """Keep only bounded, non-secret quota diagnostics; never persist raw provider JSON."""
+    safe = {}
+    try:
+        error = response.json().get("error", {})
+        if isinstance(error, dict):
+            status = error.get("status")
+            message = error.get("message")
+            if isinstance(status, str):
+                safe["provider_status"] = status[:80]
+            if isinstance(message, str):
+                safe["message"] = " ".join(message.split())[:360]
+            details = error.get("details", [])
+            if isinstance(details, list):
+                reasons, metrics = [], []
+                for item in details[:12]:
+                    if not isinstance(item, dict):
+                        continue
+                    reason = item.get("reason")
+                    if isinstance(reason, str) and reason not in reasons:
+                        reasons.append(reason[:100])
+                    metadata = item.get("metadata", {})
+                    if isinstance(metadata, dict):
+                        metric = metadata.get("quotaMetric")
+                        if isinstance(metric, str) and metric not in metrics:
+                            metrics.append(metric[:160])
+                if reasons:
+                    safe["reasons"] = reasons[:6]
+                if metrics:
+                    safe["quota_metrics"] = metrics[:4]
+    except (ValueError, TypeError):
+        safe["diagnostic_parse"] = "UNAVAILABLE"
+    retry = response.headers.get("Retry-After")
+    if retry and len(retry) <= 40:
+        safe["retry_after"] = retry
+    return safe
 
 
 def gemini():
@@ -87,7 +126,8 @@ def gemini():
     elapsed = time.monotonic() - start
     if response.status_code != 200:
         # Do not print or persist provider response text; it may echo sensitive metadata.
-        fail("gemini", response.status_code, "PROVIDER_HTTP_ERROR")
+        fail("gemini", response.status_code, "PROVIDER_HTTP_ERROR",
+             sanitized_gemini_error(response))
     try:
         body = response.json()
         parts = body["candidates"][0]["content"]["parts"]
