@@ -210,7 +210,7 @@ jobs:
           cp videos/binance-crypto-heist-xcya2qmemly/design.md output/design.md
           cp videos/binance-crypto-heist-xcya2qmemly/credits.md output/credits.md
           cp videos/binance-crypto-heist-xcya2qmemly/assets/prompts.json output/prompts.json
-          (cd output && find original 480x854 -type f -print0 | sort -z | xargs -0 sha256sum > SHA2566SUMS)
+          (cd output && find original 480x854 -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
       - name: Create dedicated per-video asset Release
         uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65
         with:
@@ -231,7 +231,7 @@ jobs:
             output/prompts.json
             output/manifest.json
             output/usage-report.json
-            output/SHA2566SUMS
+            output/SHA256SUMS
           fail_on_unmatched_files: true
           overwrite_files: true
       - name: Append verified assets to central JSON library
