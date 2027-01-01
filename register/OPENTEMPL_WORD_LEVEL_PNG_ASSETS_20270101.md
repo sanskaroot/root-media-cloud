@@ -130,3 +130,13 @@
 - Sequence: inspect fork and runtime configuration; implement API-format workflow + batch runner and manifest validation; run 3-word pilot only against an already-authorized reachable ComfyUI runtime; verify actual PNG dimensions, alpha, IDs, inventory mapping and quality; batch 245 only after pilot passes.
 - Boundary: source code is not a running inference server. No paid API, cloud GPU, new credential, external provider, guessed endpoint, chat image generation, or secret in Git/logs. Do not claim generation without actual PNG files and QC.
 - STATUS: PARTIAL — fork identified; source and runtime inspection pending.
+
+
+### ComfyUI pipeline implementation readback — 2027-01-01
+
+- Added scripts/comfyui-word-png-batch.py (commit 0bd747c1d403dfe819b2e16455437b1b29e1c890). The runner sends one request per word entry to an explicitly supplied ComfyUI server, polls /history, fetches image bytes via /view and validates PNG format, exact 1080×1920 dimensions and alpha when --require-alpha is selected.
+- Added videos/howrah-bridge-gutkha-3d/COMFYUI_WORD_PNG_PIPELINE.md (commit cb90b6c61b9da3f1899f7e054d02209f1777f9a3) with local pilot and scale-up instructions.
+- Updated inventory to ComfyUI output paths for all 245 entries; commit b14124dc257308c0bbd832ef6a4355af724a104b.
+- ComfyUI fork tree SHA 507b58302b1a4c466d64be50aca5173c88c30da6; inspected README and requirements. Repository source contains no checkpoint weights; custom_nodes tree has only two scaffold paths. A live runtime, actual model and exported API workflow are not available from GitHub source alone.
+- No PNGs generated. No GPU job queued. The first run remains a 3-word pilot and must be launched on the machine where the user's ComfyUI server is already running. It must pass transparent-alpha and quality review before all 245 are generated.
+- STATUS: PARTIAL — code and inventory integrated; runtime/model/workflow gate remains.
