@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'register/CLOUDFLARE_WORKERS_AI_SINGLE_IMAGE_TEST_20270102.md'
+      - '.github/workflows/cloudflare-single-image-test.yml'
   workflow_dispatch:
 
 permissions:
@@ -54,8 +55,8 @@ jobs:
               with urllib.request.urlopen(req, timeout=240) as response:
                   payload = json.loads(response.read())
           except urllib.error.HTTPError as exc:
-              # Do not print request headers or credentials.
-              try:\n                  error_payload = json.loads(exc.read().decode("utf-8", "replace"))\n                  safe_errors = [{"code": e.get("code"), "message": e.get("message")} for e in error_payload.get("errors", []) if isinstance(e, dict)]\n              except Exception:\n                  safe_errors = []\n              raise SystemExit(f"Cloudflare HTTP {exc.code}: {json.dumps(safe_errors)[:1200]}")
+              # Never print the response body; it may contain sensitive diagnostics.
+              raise SystemExit(f"Cloudflare HTTP {exc.code}; response body suppressed")
           if payload.get("success") is not True:
               raise SystemExit("Cloudflare inference returned success=false: " + json.dumps(payload.get("errors", []))[:2000])
           image = (payload.get("result") or {}).get("image")
