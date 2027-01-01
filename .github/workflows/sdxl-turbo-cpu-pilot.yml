@@ -82,6 +82,17 @@ jobs:
           source "$FASTSD_DIR/env/bin/activate"
           python tools/cpu-image-webp/run_fastsd_image.py
 
+      - name: Preserve generated media as Actions artifact (Release fallback)
+        uses: actions/upload-artifact@v4
+        with:
+          name: sdxl-turbo-cpu-media-run-${{ github.run_number }}
+          path: |
+            image-output/sanskaroot-cpu-hero.png
+            image-output/sanskaroot-cpu-hero-zoom.webp
+            image-output/image_webp_qc.json
+          if-no-files-found: warn
+          retention-days: 14
+
       - name: Publish PNG preview immediately (before QC)
         env:
           GH_TOKEN: ${{ github.token }}
