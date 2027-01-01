@@ -13,10 +13,10 @@ from PIL import Image
 from io import BytesIO
 
 PROMPT = (
-    "Create a premium cinematic editorial photograph of a majestic Bengal tiger "
-    "standing on a mossy rock beside a misty forest stream at dawn, natural anatomy, "
-    "realistic fur detail, soft golden light filtering through trees, layered depth, "
-    "beautiful composition, no text, no watermark, square image."
+    "Create a premium cinematic landscape photograph of a peaceful alpine lake at sunrise, "
+    "distant snow-capped mountains reflected in perfectly calm water, pine forest along the "
+    "shore, soft golden morning light, natural colors, realistic photography, elegant "
+    "composition, no people, no animals, no text, no watermark, square image."
 )
 OUT = Path("provider-image-test")
 OUT.mkdir(parents=True, exist_ok=True)
@@ -163,7 +163,9 @@ def nvidia():
         raw = base64.b64decode(body["artifacts"][0]["base64"], validate=True)
         finish = body["artifacts"][0].get("finishReason", "UNKNOWN")
         if finish != "SUCCESS":
-            fail("nvidia", response.status_code, f"FINISH_{finish}")
+            # Record only bounded, non-sensitive provider metadata; never raw response data.
+            fail("nvidia", response.status_code, f"FINISH_{str(finish)[:80]}",
+                 {"finish_reason": str(finish)[:80]})
     except SystemExit:
         raise
     except Exception as exc:
