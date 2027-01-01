@@ -1,0 +1,194 @@
+name: Three-model CPU image benchmark (15 PNGs)
+
+on:
+  push:
+    branches:
+      - feat/three-model-cpu-image-benchmark-20270101
+    paths:
+      - ".github/workflows/three-model-cpu-image-benchmark.yml"
+      - "tools/three-model-cpu-benchmark/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: three-model-cpu-image-benchmark
+  cancel-in-progress: false
+
+env:
+  HF_HOME: ${{ runner.temp }}/hf-home
+  HF_HUB_DISABLE_TELEMETRY: "1"
+  OMP_NUM_THREADS: "2"
+  MKL_NUM_THREADS: "2"
+  TORCH_NUM_THREADS: "2"
+  TOKENIZERS_PARALLELISM: "false"
+
+jobs:
+  sdxs:
+    name: SDXS-512-DreamShaper — 5 CPU images
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Inspect standard runner resources
+        run: |
+          echo "RUNNER_OS=$RUNNER_OS"
+          echo "CPU_COUNT=$(nproc)"
+          free -h
+          df -h
+          AVAILABLE_KB=$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')
+          test "$AVAILABLE_KB" -gt 8000000 || { echo "::error::Insufficient free disk before model download"; exit 1; }
+      - name: Install pinned CPU runtime
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "torch==2.8.0" "torchvision==0.23.0" --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install "diffusers==0.35.2" "transformers==4.57.1" "accelerate==1.11.0" "peft==0.18.0" "huggingface_hub==0.36.0" "safetensors==0.6.2" "Pillow==11.3.0"
+          python -c "import torch, diffusers, transformers; print('torch',torch.__version__,'diffusers',diffusers.__version__,'transformers',transformers.__version__); print('cuda_available',torch.cuda.is_available())"
+      - name: Generate five SDXS DreamShaper PNGs
+        run: python tools/three-model-cpu-benchmark/run.py --model sdxs
+      - name: Upload SDXS images and manifest even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: three-model-cpu-sdxs-${{ github.run_number }}
+          path: output/three-model-cpu/sdxs/*
+          if-no-files-found: warn
+          retention-days: 14
+
+  turbo:
+    name: SD Turbo + TAESD — 5 CPU images
+    needs: sdxs
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Inspect standard runner resources
+        run: |
+          echo "RUNNER_OS=$RUNNER_OS"
+          echo "CPU_COUNT=$(nproc)"
+          free -h
+          df -h
+          AVAILABLE_KB=$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')
+          test "$AVAILABLE_KB" -gt 8000000 || { echo "::error::Insufficient free disk before model download"; exit 1; }
+      - name: Install pinned CPU runtime
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "torch==2.8.0" "torchvision==0.23.0" --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install "diffusers==0.35.2" "transformers==4.57.1" "accelerate==1.11.0" "peft==0.18.0" "huggingface_hub==0.36.0" "safetensors==0.6.2" "Pillow==11.3.0"
+          python -c "import torch, diffusers, transformers; print('torch',torch.__version__,'diffusers',diffusers.__version__,'transformers',transformers.__version__); print('cuda_available',torch.cuda.is_available())"
+      - name: Generate five SD Turbo plus TAESD PNGs
+        run: python tools/three-model-cpu-benchmark/run.py --model turbo
+      - name: Upload SD Turbo images and manifest even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: three-model-cpu-turbo-${{ github.run_number }}
+          path: output/three-model-cpu/turbo/*
+          if-no-files-found: warn
+          retention-days: 14
+
+  hyper_sdxl:
+    name: Hyper-SD SDXL — 5 CPU images
+    needs: turbo
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Inspect standard runner resources
+        run: |
+          echo "RUNNER_OS=$RUNNER_OS"
+          echo "CPU_COUNT=$(nproc)"
+          free -h
+          df -h
+          AVAILABLE_KB=$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')
+          test "$AVAILABLE_KB" -gt 8000000 || { echo "::error::Insufficient free disk before SDXL model download"; exit 1; }
+      - name: Install pinned CPU runtime
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "torch==2.8.0" "torchvision==0.23.0" --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install "diffusers==0.35.2" "transformers==4.57.1" "accelerate==1.11.0" "peft==0.18.0" "huggingface_hub==0.36.0" "safetensors==0.6.2" "Pillow==11.3.0"
+          python -c "import torch, diffusers, transformers; print('torch',torch.__version__,'diffusers',diffusers.__version__,'transformers',transformers.__version__); print('cuda_available',torch.cuda.is_available())"
+      - name: Generate five Hyper-SD SDXL PNGs
+        run: python tools/three-model-cpu-benchmark/run.py --model hyper_sdxl
+      - name: Upload Hyper-SD SDXL images and manifest even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: three-model-cpu-hyper-sdxl-${{ github.run_number }}
+          path: output/three-model-cpu/hyper_sdxl/*
+          if-no-files-found: warn
+          retention-days: 14
+
+  aggregate:
+    name: Aggregate 15 PNGs and publish verified comparison
+    needs: [sdxs, turbo, hyper_sdxl]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install image QC dependency
+        run: python -m pip install "Pillow==11.3.0"
+      - name: Download each model's artifact
+        id: download
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: three-model-cpu-*
+          merge-multiple: true
+          path: collected
+      - name: Verify 15 images and calculate timings
+        id: finalize
+        run: python tools/three-model-cpu-benchmark/finalize.py --input-dir collected --output-dir summary
+      - name: Upload aggregate evidence even if incomplete
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: three-model-cpu-benchmark-complete-${{ github.run_number }}
+          path: |
+            collected/*
+            summary/*
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Publish all 15 PNGs and comparison report to GitHub Release
+        if: steps.finalize.outcome == 'success'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: three-model-cpu-benchmark-${{ github.run_number }}
+          name: Three-model CPU image benchmark ${{ github.run_number }}
+          body: |
+            Controlled CPU-only comparison: 5 images each from SDXS-512-DreamShaper, SD Turbo + TAESD, and Hyper-SD SDXL.
+            Same prompt, seeds 42–46, 512×512. See summary.md and summary.json for timings and SHA-256.
+          draft: false
+          prerelease: true
+          files: |
+            collected/*.png
+            collected/manifest-*.json
+            collected/shared-prompt.txt
+            summary/*
+          fail_on_unmatched_files: true
