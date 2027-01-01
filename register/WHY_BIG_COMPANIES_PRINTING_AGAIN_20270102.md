@@ -270,3 +270,13 @@ Use them only when storyboard relevance and image QC justify it; do not force ev
 **M4-R3 implementation commits:** register-first correction `d074d18ae1fe1e15ea60a73e8f53e1cfc626bbc2`; restore narration/43-image downloads and ffprobe duration `a2db8f0572594a29b4b852f787ab5675c9d02320`; full approved-script timing `5881ae2cf84e6abc7ab4737f132b2720acf4d5df`; correct storyboard timing provenance `85646402039d6645d4d55695f15abe69efd10801`.
 - Latest workflow run after the timing-provenance fix: https://github.com/sanskaroot/root-media-cloud/actions/runs/53188171461 — PENDING at time of register update.
 - An earlier run from the register-only commit was still executing the dependency-install step and uses the old workflow revision; the latest corrected workflow is queued behind it due the no-cancel concurrency policy. Do not treat either as render evidence until the corrected run completes.
+
+
+## M4-R4 — Runner bootstrap correction (2027-01-02)
+
+- Investigation: the active render run #53188202348 remained at the dependency-install step; no download, storyboard, HyperFrames render, or FFmpeg mux had started.
+- Root cause candidate isolated to unnecessary apt-get update plus bulk apt installation on the GitHub-hosted Ubuntu runner. The runner image already supplies FFmpeg, ffprobe, CMake, build-essential, and Git; installing them again is redundant and can stall on package mirrors.
+- Planned correction: verify preinstalled binaries, install only pinned Pillow, resolve the installed Noto Devanagari font through fontconfig, and install fonts-noto-core only if the font is genuinely absent. Remove apt-get update.
+- Preserve 43 image inputs, Maya2 narration, Hindi authored phrase timing, HyperFrames/GSAP/Three.js, 720p/30fps, H.264 CRF18, AAC 192kbps, and full-decode QC.
+- No changes to TTS or image-generation releases. No quality downgrade or new paid service.
+- Status: correction registered; implementation and fresh-run evidence pending.
