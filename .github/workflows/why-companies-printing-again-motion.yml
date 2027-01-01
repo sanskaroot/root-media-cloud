@@ -26,6 +26,23 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.19.0'
+      - name: Restore Python and Node toolchain caches
+        id: toolchain-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.npm
+            motion/printing-again/node_modules
+          key: printing-again-toolchain-${{ runner.os }}-py311-node2219-hf0-hyperframes01018-gsap3142-three0180-v1
+      - name: Restore Maya2 narration and SD Turbo source assets
+        id: input-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            work/narration.mp3
+            work/assets
+          key: printing-again-inputs-${{ runner.os }}-maya2-v1-sdturbo-43-v1
       - name: Verify runner tools and install only required dependencies
         shell: bash
         run: |
@@ -43,16 +60,25 @@ jobs:
           mkdir -p work
           printf '%s\n' "$font_path" > work/noto-font-path.txt
           python -m pip install --disable-pip-version-check Pillow==11.1.0
-      - name: Download locked Maya2 voice and all reusable SD Turbo images
+      - name: Reuse cached Maya2 narration and SD Turbo images or download once
         env:
           GH_TOKEN: ${{ github.token }}
+          INPUT_CACHE_HIT: ${{ steps.input-cache.outputs.cache-hit }}
         run: |
           set -euo pipefail
           mkdir -p work/assets evidence/printing-again motion/printing-again/assets renders/printing-again
-          curl --fail --location --silent --show-error \\
-            'https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-maya2-tts/why-companies-printing-again-suraj-maya2.mp3' \\
-            -o work/narration.mp3
-          gh release download why-companies-printing-again-sd-turbo --repo sanskaroot/root-media-cloud --pattern '*.png' --dir work/assets
+          if [ "$INPUT_CACHE_HIT" = "true" ] && [ -s work/narration.mp3 ] && [ "$(find work/assets -maxdepth 1 -type f -name '*.png' | wc -l)" -eq 43 ]; then
+            echo "RMC_INPUT_CACHE_STATUS=HIT"
+          else
+            echo "RMC_INPUT_CACHE_STATUS=MISS"
+            rm -f work/narration.mp3
+            find work/assets -maxdepth 1 -type f -name '*.png' -delete
+            curl --fail --location --silent --show-error \\
+              'https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-maya2-tts/why-companies-printing-again-suraj-maya2.mp3' \\
+              -o work/narration.mp3
+            gh release download why-companies-printing-again-sd-turbo --repo sanskaroot/root-media-cloud --pattern '*.png' --dir work/assets
+          fi
+          echo "RMC_INPUT_CACHE_STATUS=$( [ "$INPUT_CACHE_HIT" = "true" ] && echo HIT || echo MISS )" >> "$GITHUB_ENV"
           image_count=$(find work/assets -maxdepth 1 -type f -name '*.png' | wc -l)
           test "$image_count" -eq 43 || { echo "Expected 43 PNGs, got $image_count"; exit 1; }
           ffmpeg -v error -i work/narration.mp3 -f null -
@@ -132,6 +158,30 @@ jobs:
           cp "$font_path" motion/printing-again/assets/NotoSansDevanagari-Regular.ttf
       - name: Install pinned GSAP and Three.js
         run: npm install --prefix motion/printing-again --no-save --no-package-lock gsap@3.14.2 three@0.180.0
+      - name: Measure and save reusable toolchain caches
+        if: steps.toolchain-cache.outputs.cache-hit != 'true'
+        id: toolchain-cache-save
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.cache/pip ~/.npm
+          SIZE_MB=$(du -sm ~/.cache/pip ~/.npm motion/printing-again/node_modules 2>/dev/null | awk '{sum += $1} END {print sum+0}')
+          echo "Reusable Python/Node package cache: ${SIZE_MB} MB"
+          if [ "$SIZE_MB" -gt 0 ] && [ "$SIZE_MB" -le 1000 ]; then
+            echo "cache_ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "cache_ok=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping toolchain cache save: empty or above 1 GB budget."
+          fi
+      - name: Save reusable Python and Node toolchain caches
+        if: steps.toolchain-cache-save.outputs.cache_ok == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.npm
+            motion/printing-again/node_modules
+          key: printing-again-toolchain-${{ runner.os }}-py311-node2219-hf0-hyperframes01018-gsap3142-three0180-v1
       - name: HyperFrames lint and render
         env:
           HYPERFRAMES_NO_UPDATE_CHECK: '1'
@@ -160,6 +210,28 @@ jobs:
           sha256sum renders/printing-again/why-companies-printing-again-final.mp4 > evidence/printing-again/sha256.txt
           cp motion/printing-again/index.html evidence/printing-again/index.html
           cp tools/why-companies-printing-again/build_motion.py evidence/printing-again/build_motion.py
+      - name: Save reusable Maya2 narration and SD Turbo input cache
+        if: steps.input-cache.outputs.cache-hit != 'true'
+        id: input-cache-save
+        shell: bash
+        run: |
+          set -euo pipefail
+          SIZE_MB=$(du -sm work/narration.mp3 work/assets | awk '{sum += $1} END {print sum+0}')
+          echo "Narration + 43 source images cache: ${SIZE_MB} MB"
+          if [ "$SIZE_MB" -gt 0 ] && [ "$SIZE_MB" -le 500 ]; then
+            echo "cache_ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "cache_ok=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping input cache save: empty or above 500 MB budget."
+          fi
+      - name: Save reusable Maya2 narration and SD Turbo input cache
+        if: steps.input-cache-save.outputs.cache_ok == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            work/narration.mp3
+            work/assets
+          key: printing-again-inputs-${{ runner.os }}-maya2-v1-sdturbo-43-v1
       - name: Publish final video and complete production evidence
         uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65
         with:
