@@ -157,3 +157,14 @@
 - If the CPU ComfyUI inference test is too slow or fails model/runtime prerequisites, stop and report the measured blocker; do not silently substitute flat placeholder art or opaque files.
 - **REGISTER FIRST complete:** this resolution and execution boundary are recorded before code/workflow changes.
 - **STATUS:** REGISTERED; implementation and real image generation pending.
+
+
+## 720p implementation readback — 2027-01-01
+
+- Inventory updated to 720×1280 portrait and retains all 245 unique occurrence IDs: commit 59e14fb26a2f457b7c26b04ae927ae5a8f5f87cd.
+- ComfyUI runner now defaults to width 720 / height 1280 and validates against the requested dimensions: commit 8fe015d973794d81ff1617ed49909e3189b117b4.
+- Pipeline guide rewritten for the 720p CPU-first policy and three-file pilot: commit ba75bb142c108bdce34e57c17156ae522c66dbe1.
+- Readback checks: {"runner_default_720":true,"runner_dynamic_check":true,"no_old_dimension_check":true,"inventory_count":245,"inventory_canvas":{"width":720,"height":1280,"orientation":"portrait","background":"transparent"},"output_entries":245}.
+- **Not run / blocker:** GitHub connector exposes no Actions workflow-dispatch operation in this session; repository's runner also requires a live ComfyUI API server, a compatible API workflow JSON, and checkpoint weights. The fork source tree contains no model weights. Therefore no CPU inference was started and no PNGs have been generated; actual output remains 0/245.
+- No paid endpoint, GPU billing, external credentials, or laptop execution was used.
+- **STATUS:** PARTIAL — 720p implementation committed and read back; real CPU generation blocked by missing ComfyUI runtime/model/workflow and no available workflow-dispatch action.
