@@ -3113,3 +3113,16 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - Static readback verified 25 prompts/unique IDs, manual-only trigger, library preflight, checksum validation, four-step request and reuse metadata.
 - No Cloudflare request/image download/Release/library append has run yet. User must manually dispatch with `confirm_generation=yes`: https://github.com/sanskaroot/root-media-cloud/actions/workflows/ai-ki-seema-cloudflare-assets.yml. No guaranteed neuron total or free quota is claimed; no billing changes or new credentials.
 - Detailed record: `register/ASSET_FIRST_VIDEO_PIPELINE_AI_SEEMA_20270102.md`.
+
+
+---
+
+## 2027-01-02 — New asset-first video registered: xCya2QmemlY
+
+- Detailed register: `register/ASSET_FIRST_VIDEO_PIPELINE_XCYA2QMEMLY_20270102.md`.
+- Source: https://youtube.com/shorts/xCya2QmemlY (YouTube ID `xCya2QmemlY`).
+- Required sequence: Hindi transcript → original narration script → complete hero-word inventory → central-library semantic reuse audit → missing-only Cloudflare image generation → validated downloads/SHA-256 → per-video Release + library append.
+- Current library readback: 68 records, SHA `e1acc891eda907c47e83b809bfc072b02aaa582a`. Existing AI Ki Seema assets are not presumed relevant; every reuse requires verified semantic match and valid release file/hash.
+- Free-first guard: existing Cloudflare Workers AI FLUX.1 Schnell only; sequential minimum-4-step requests; local resize only; no retry on quota/auth/provider errors; no new billing/credentials.
+- No transcript request or image inference was made at registration time. No images are claimed generated/downloaded yet.
+- **Status:** REGISTERED / PARTIAL; transcript, script, hero concepts, library audit, prompts and image workflow pending.
