@@ -140,3 +140,8 @@
 - ComfyUI fork tree SHA 507b58302b1a4c466d64be50aca5173c88c30da6; inspected README and requirements. Repository source contains no checkpoint weights; custom_nodes tree has only two scaffold paths. A live runtime, actual model and exported API workflow are not available from GitHub source alone.
 - No PNGs generated. No GPU job queued. The first run remains a 3-word pilot and must be launched on the machine where the user's ComfyUI server is already running. It must pass transparent-alpha and quality review before all 245 are generated.
 - STATUS: PARTIAL — code and inventory integrated; runtime/model/workflow gate remains.
+
+
+- FINAL QC hardening: runner commit 2ac35fec0da0ebb1b34f225d076f6d3d546d3257 additionally rejects fully opaque alpha channels; alpha must contain actual transparent pixels.
+- Runtime check: paired Windows device DESKTOP-S7H63PU is currently OFFLINE (last seen 2026-12-30 15:53 UTC+1). No ComfyUI process/server could be checked or run. GitHub tree contains no generated files under assets/comfyui/gutkha/words/.
+- Current truth: repository-side runner and 245-entry output mapping are committed; generated PNG count remains 0. Need the user's ComfyUI machine online with the chosen model and API workflow for the three-word pilot.
