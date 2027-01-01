@@ -1,0 +1,27 @@
+name: Validate reusable visual asset library
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'library/assets/**'
+      - 'tools/asset_library.py'
+      - 'tests/test_asset_library.py'
+      - '.github/workflows/asset-library-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate JSON library
+        run: python tools/asset_library.py validate
+      - name: Run offline unit tests
+        run: python -m unittest discover -s tests -p 'test_asset_library.py' -v
+      - name: Search smoke test
+        run: |
+          python tools/asset_library.py search --tag printing-again --status needs_review
