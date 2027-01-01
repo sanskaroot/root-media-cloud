@@ -8,6 +8,7 @@ on:
       - 'register/WHY_BIG_COMPANIES_PRINTING_AGAIN_20270102.md'
       - 'transcription/word_timing.py'
       - 'tests/transcription/test_word_timing.py'
+      - 'tests/test_printing_again_scene_schedule.py'
   workflow_dispatch:
 permissions:
   contents: write
@@ -43,6 +44,18 @@ jobs:
             work/narration.mp3
             work/assets
           key: printing-again-inputs-${{ runner.os }}-maya2-v1-sdturbo-43-v1
+      - name: Restore validated storyboard checkpoint
+        id: storyboard-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            evidence/printing-again/word-timing.json
+            evidence/printing-again/narration-hi-authored-timing.json
+            evidence/printing-again/storyboard.json
+            evidence/printing-again/contact-sheet.jpg
+            motion/printing-again/index.html
+            motion/printing-again/assets
+          key: printing-again-storyboard-${{ runner.os }}-${{ hashFiles('tools/why-companies-printing-again/build_motion.py', '.github/workflows/why-companies-printing-again-motion.yml') }}-v2
       - name: Verify runner tools and install only required dependencies
         shell: bash
         run: |
@@ -114,6 +127,7 @@ jobs:
             work/assets
           key: printing-again-inputs-${{ runner.os }}-maya2-v1-sdturbo-43-v1
       - name: Create full-script Hindi timing from measured narration (no ASR)
+        if: steps.storyboard-cache.outputs.cache-hit != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -184,12 +198,103 @@ jobs:
           print(json.dumps({'language': 'hi', 'phrases': len(phrases), 'tokens': len(segments), 'duration': duration, 'json_validation': 'passed', 'method': out['timing_method']}, ensure_ascii=False))
           PY
       - name: Build voice-timed storyboard and 3D composition
+        if: steps.storyboard-cache.outputs.cache-hit != 'true'
         run: |
           python tools/why-companies-printing-again/build_motion.py --words evidence/printing-again/word-timing.json --audio-duration "$(cat work/audio-duration.txt)" --assets work/assets --out motion/printing-again/index.html --storyboard evidence/printing-again/storyboard.json
           mkdir -p motion/printing-again/assets
           cp work/assets/*.png motion/printing-again/assets/
           font_path="$(cat work/noto-font-path.txt)"
           cp "$font_path" motion/printing-again/assets/NotoSansDevanagari-Regular.ttf
+      - name: Validate images and create contact sheet
+        if: steps.storyboard-cache.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageDraw
+          import json, hashlib
+          assets=Path('work/assets')
+          files=sorted(assets.glob('*.png'))
+          if len(files)!=43: raise SystemExit(f'Expected 43 source PNGs, found {len(files)}')
+          thumbs=[]
+          seen=set()
+          for path in files:
+              digest=hashlib.sha256(path.read_bytes()).hexdigest()
+              if digest in seen: print(f'WARNING duplicate image bytes: {path.name}')
+              seen.add(digest)
+              with Image.open(path) as im:
+                  im.verify()
+              with Image.open(path) as im:
+                  im=im.convert('RGB'); im.thumbnail((160,120))
+                  tile=Image.new('RGB',(180,150),'#101820')
+                  tile.paste(im,((180-im.width)//2,4))
+                  ImageDraw.Draw(tile).text((5,128),path.name[:26],fill='white')
+                  thumbs.append(tile)
+          cols=7; rows=(len(thumbs)+cols-1)//cols
+          sheet=Image.new('RGB',(cols*180,rows*150),'#080d14')
+          for i,tile in enumerate(thumbs): sheet.paste(tile,((i%cols)*180,(i//cols)*150))
+          out=Path('evidence/printing-again/contact-sheet.jpg')
+          out.parent.mkdir(parents=True,exist_ok=True); sheet.save(out,quality=88,optimize=True)
+          sb=json.loads(Path('evidence/printing-again/storyboard.json').read_text(encoding='utf-8'))
+          missing=sorted({s['filename'] for s in sb['scenes'] if not (Path('motion/printing-again/assets')/s['filename']).is_file()})
+          if missing: raise SystemExit(f'Storyboard references missing copied assets: {missing}')
+          if not sb.get('scenes') or not sb.get('captions'): raise SystemExit('Storyboard scenes/captions empty')
+          print(json.dumps({'source_pngs':len(files),'scene_count':len(sb['scenes']),'caption_count':len(sb['captions']),'contact_sheet':str(out),'duplicate_hash_count':len(files)-len(seen)}))
+          PY
+      - name: Save reusable validated storyboard checkpoint
+        if: steps.storyboard-cache.outputs.cache-hit != 'true'
+        id: storyboard-cache-save
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s evidence/printing-again/word-timing.json
+          test -s evidence/printing-again/storyboard.json
+          test -s evidence/printing-again/contact-sheet.jpg
+          test -s motion/printing-again/index.html
+          test "$(find motion/printing-again/assets -maxdepth 1 -type f -name '*.png' | wc -l)" -eq 43
+          SIZE_MB=$(du -sm evidence/printing-again/word-timing.json evidence/printing-again/narration-hi-authored-timing.json evidence/printing-again/storyboard.json evidence/printing-again/contact-sheet.jpg motion/printing-again/index.html motion/printing-again/assets | awk '{sum += $1} END {print sum+0}')
+          echo "Validated storyboard checkpoint: ${SIZE_MB} MB"
+          if [ "$SIZE_MB" -gt 0 ] && [ "$SIZE_MB" -le 500 ]; then echo "cache_ok=true" >> "$GITHUB_OUTPUT"; else echo "cache_ok=false" >> "$GITHUB_OUTPUT"; fi
+      - name: Save reusable storyboard checkpoint cache
+        if: steps.storyboard-cache-save.outputs.cache_ok == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            evidence/printing-again/word-timing.json
+            evidence/printing-again/narration-hi-authored-timing.json
+            evidence/printing-again/storyboard.json
+            evidence/printing-again/contact-sheet.jpg
+            motion/printing-again/index.html
+            motion/printing-again/assets
+          key: printing-again-storyboard-${{ runner.os }}-${{ hashFiles('tools/why-companies-printing-again/build_motion.py', '.github/workflows/why-companies-printing-again-motion.yml') }}-v2
+      - name: Verify restored or newly built storyboard checkpoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          timing=json.loads(Path('evidence/printing-again/word-timing.json').read_text(encoding='utf-8'))
+          sb=json.loads(Path('evidence/printing-again/storyboard.json').read_text(encoding='utf-8'))
+          duration=float(Path('work/audio-duration.txt').read_text().strip())
+          assert len(timing.get('phrases',[]))==29
+          assert len(timing.get('segments',[]))==252
+          assert abs(float(timing['audio_duration_seconds'])-duration)<0.001
+          assert len(sb.get('scenes',[]))>=30 and len(sb.get('captions',[]))>0
+          assert abs(float(sb['audio_duration'])-duration)<0.001
+          assert Path('motion/printing-again/index.html').is_file()
+          assert Path('evidence/printing-again/contact-sheet.jpg').is_file()
+          assets=Path('motion/printing-again/assets')
+          missing=[s['filename'] for s in sb['scenes'] if not (assets/s['filename']).is_file()]
+          assert not missing, f'missing storyboard assets: {missing}'
+          scenes=sb['scenes']
+          assert abs(float(scenes[0]['start']))<0.001
+          assert abs(float(scenes[-1]['end'])-duration)<0.01
+          assert all(float(s['end'])>float(s['start']) for s in scenes)
+          assert all(float(scenes[i]['end'])<=float(scenes[i+1]['start'])+0.01 for i in range(len(scenes)-1))
+          print(json.dumps({'checkpoint':'VALID','scene_count':len(scenes),'caption_count':len(sb['captions']),'duration':duration,'cache_hit':'${{ steps.storyboard-cache.outputs.cache-hit }}'}))
+          PY
       - name: Install pinned GSAP and Three.js
         run: npm install --prefix motion/printing-again --no-save --no-package-lock gsap@3.14.2 three@0.180.0
       - name: Prime HyperFrames package cache
