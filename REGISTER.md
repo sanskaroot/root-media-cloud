@@ -2802,3 +2802,15 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - SECURITY & EXECUTION-BOUNDARY: CPU-only; no paid GPU, external generation provider, new credentials, laptop or ChatGPT image generation.
 - BLOCKERS: this smoke workflow does not load a checkpoint, execute diffusion inference, or test alpha/720×1280/visual quality. No API inference workflow or checkpoint is installed in the fork. Actual PNG count remains 0/245.
 - STATUS: PARTIAL — ComfyUI runtime boot is now proven; actual PNG generation is not complete.
+
+
+### Existing visual-tool forks capability audit — 2027-01-01
+
+- **REGISTER FIRST:** audited the user's existing forks before requesting a model name: `sanskaroot/ComfyUI`, `sanskaroot/HyCanvas`, `sanskaroot/Graphite`, and `sanskaroot/opentempl`. Detailed record: [register/EXISTING_IMAGE_TOOL_FORKS_AUDIT_20270101.md](register/EXISTING_IMAGE_TOOL_FORKS_AUDIT_20270101.md).
+- **IMPLEMENTED:** repository/source audit only; no model downloads, image-generation jobs, provider setup, or new credentials.
+- **INTEGRATED:** ComfyUI remains the correct native diffusion engine; Graphite/OpenTempl are downstream vector/design/export tools, not substitutes for diffusion inference.
+- **REUSED:** HyCanvas has image-generation and MCP support, but its provider architecture is bring-your-own-key and can incur metered usage; not selected without explicit approval. OpenTempl live MCP tool discovery exposed no explicit image-generation tool. Graphite is vector/procedural graphics, not a text-to-image model runtime.
+- **TEST EVIDENCE:** inspected recursive GitHub trees and source files on all four fork default branches. ComfyUI tree includes model loader code and example blueprints referencing checkpoint filenames, but no checkpoint weight assets. HyCanvas source confirms separate image provider config and API-key-backed image provider routes. Graphite README identifies a vector/procedural graphics editor. OpenTempl MCP source exposes design/template tools; prior live tools/list found 14 tools and no explicit image-generation or PNG-export tool.
+- **SECURITY & EXECUTION-BOUNDARY:** no chat image generation, paid provider, secret, credential, laptop, or destructive operation. No unapproved billing.
+- **BLOCKERS:** ComfyUI still needs an actual checkpoint file and an API-format workflow configured for 720×1280 output with genuine transparency. 245 PNG count remains 0/245.
+- **STATUS:** PARTIAL — alternatives audited; ComfyUI is the viable existing local engine, generation awaits model/workflow assets.
