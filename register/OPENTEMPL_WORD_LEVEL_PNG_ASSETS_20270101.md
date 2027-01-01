@@ -93,3 +93,15 @@
 - **SECURITY & EXECUTION-BOUNDARY:** no secrets read, no external image provider, no image generation in chat, no design mutation during discovery.
 - **BLOCKER:** GitHub Actions workflow must be manually dispatched; live endpoint handshake remains unverified until its run completes.
 - **STATUS:** PARTIAL — repository bootstrap authorized within existing user instruction; generation remains gated on tool discovery.
+
+
+### OpenTempl MCP discovery workflow committed — 2027-01-01
+
+- **IMPLEMENTED:** added `scripts/opentempl-mcp-discovery.mjs` and manual workflow `.github/workflows/opentempl-mcp-discovery.yml` in Root Media Cloud. The script performs MCP initialize + tools/list only and prints server identity and advertised schemas; it does not call design creation, image generation, or export tools.
+- **INTEGRATED:** repository-side read-only discovery client and GitHub Actions workflow are committed. Live endpoint handshake has not yet run because this session exposes no GitHub Actions workflow-dispatch action.
+- **REUSED:** endpoint recovered from `sanskaroot/opentempl` source: `https://opentempl.org/api/mcp`; existing 245-entry inventory unchanged.
+- **TEST EVIDENCE:** GitHub readback verified workflow and script on `main`. Script commit: `f20542eee21c6c19a49fa339657761a14fe2743f`; workflow commit: `4c3a0d32ea44753fc456cc92921ff17b0d59173a`; bootstrap register commits: plan `e3108f0a5aea497d6f1e9cbbb53a64cc0bf31b9a`, master register `a7e30f8981c1bfcc85d206b2bab1d39c5bc9e391`.
+- **SECURITY & EXECUTION-BOUNDARY:** workflow is manual-only, `contents: read`, no secrets, no API key, no paid service, no external provider, no design mutation, no image generated in ChatGPT.
+- **NEXT ACTION:** manually run the read-only workflow from GitHub Actions; inspect the returned tool schemas; then implement the exact OpenTempl design/PNG export calls for a 3-word pilot. Do not claim PNG generation until actual PNG files are present and QC passes.
+- **BLOCKERS:** first workflow run must complete to verify live MCP endpoint and reveal actual tool schema. This ChatGPT GitHub connector does not expose workflow dispatch.
+- **STATUS:** PARTIAL — repository integration committed; actual image production awaits MCP discovery run.
