@@ -2922,3 +2922,16 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - Claiming success without PNG files, provider timings, and run evidence.
 
 **Status at registration:** REGISTERED. No provider API has been called; no image generated; no secret value accessed. Next: implement isolated manual workflow on this branch, validate source, then provide run link. Workflow dispatch may require user click because connected GitHub actions are read/write files but do not expose workflow dispatch.
+
+
+**Implementation update — 2027-01-01**
+- Register-first commit: `3258f22d7820e9ba667f0f048fb8495684635e51`.
+- Implemented on the feature branch:
+  - `.github/workflows/gemini-nvidia-image-test.yml` — manual-only workflow; one Gemini image request first; NVIDIA step executes only if Gemini succeeds; explicit per-run `approve_provider_usage=yes` gate to avoid surprise quota consumption/charges; 7-day artifact retention.
+  - `tools/provider-image-test/generate.py` — same fixed prompt for both providers; Gemini model `gemini-3.1-flash-image` via Gemini Developer API `generateContent`; NVIDIA `black-forest-labs/flux.2-klein-4b` hosted API; saves image files and sanitized manifest with model, HTTP status, dimensions, bytes, and generation seconds.
+- Provider API schemas were checked against official docs: Gemini image generation model list and GenerateContent image output; NVIDIA FLUX.2-klein-4b hosted endpoint, bearer authentication, 1024x1024 dimensions, 4 steps, and base64 JPEG artifact response.
+- Security: each key is injected only into its own step environment; no secret values in repository; provider response bodies are not printed or persisted on HTTP failure; no key values were read by ChatGPT.
+- Readback verification: Python file blob SHA `f899fe2adcc90513ccee23156637a4396f6cee61`; workflow blob SHA `0528229f04897d92a93f517c45be6fc473ae7a56`. Manual-only trigger and Gemini-before-NVIDIA ordering confirmed by source readback.
+- **Execution not yet performed:** connected GitHub tools expose file/PR operations but no workflow-dispatch operation. Workflow must be available on default branch before GitHub's manual Run workflow control can be used. No provider request has been sent, no image generated, and no usage/charge incurred.
+- **Next gate:** create PR, merge the reviewed workflow into `main`, then open Actions and manually run with `approve_provider_usage=yes`. The affirmative input is an explicit acknowledgement that provider quota may be consumed or charges may apply; if user does not approve, leave it at `no`.
+- **Status:** IMPLEMENTED on feature branch; static readback checks GREEN; live provider test BLOCKED pending default-branch availability and manual dispatch capability.
