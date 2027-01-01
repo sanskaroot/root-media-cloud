@@ -432,3 +432,9 @@ Use them only when storyboard relevance and image QC justify it; do not force ev
 - Cache budget: preserve the registered 8.5 GB planning ceiling by capping HF 7,000 MB + inputs 500 MB + toolchain 700 MB + storyboard 50 MB + silent render 125 MB + final package 125 MB. Caches above their stage cap are not saved.
 - Commits: scheduler 879dfbd9021d3fbde7da32bd113f03012b5d3a2e; tests d0a17d824ddd63f2df2aa84157fef735c9d70a04; checkpoint workflow f31a21a0164d1da7ddcfdeec742aa987f0e5920a; pre-mux QC/contact sheet 7e10cd0860a294cfaaf7ea7020736940c953917e; consolidated tests c2ebc9a537ed4595b270e97882497aa59380bae3; final cache/resume a625636d79f2d1e6bc3c3408d95bbc2be1362173; cache budget/checksum 850459eab4bced6c177adafce4410f166e2609a3; input validators d314c4b21fbc4df8a91f41d2bfbfd40edd833ead; validator tests 16f11208906642b033f3a161e47741229cd4e90d; strict anchor order 58ee398b76d29239b48593419f7acc2f1482eee6; 43-scene/caption coverage e2f1058ebd49c4b182d51e88071fe1c389367d11; final workflow commit is recorded by the branch readback.
 - Status: implementation source readback pending; runtime tests/render/Release still NOT VERIFIED. No TTS/image generation or paid service used.
+
+
+### M4-R11 final source readback — 2027-01-02
+- Final workflow fixes also correct stale FFmpeg-install comments, report the actual input-cache fallback result, rebuild an incomplete input cache, require the local Devanagari font in a restored storyboard checkpoint, and verify SHA256 from repository root.
+- The GROUPS manifest contains exactly 43 image references; the workflow checkpoint gate now asserts 43 scenes (not 36) and caption coverage from the first through final narration token.
+- Latest workflow commit: 74392a8d82c59eada5b6b94b74917b86a87237e7. Source readback and static inspection completed on the feature branch. Runtime tests and render are still pending.
