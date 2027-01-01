@@ -22,6 +22,23 @@ from diffusers import (
     StableDiffusionPipeline,
 )
 
+PROMPTS = {
+    "sdxs": (
+        "A tiny red vintage delivery bicycle parked beside a cheerful yellow flower stall on a narrow "
+        "Amsterdam canal street, early morning sunlight, charming European travel photography, "
+        "crisp realistic details, natural colors, no people, no text, no watermark."
+    ),
+    "turbo": (
+        "A majestic snow leopard resting on a dark rocky ledge in the Himalayas, distant misty mountain "
+        "ridges behind it, soft overcast daylight, wildlife documentary photography, realistic fur "
+        "texture, natural composition, no text, no watermark."
+    ),
+    "hyper_sdxl": (
+        "An elegant futuristic glass greenhouse in the middle of a lush tropical garden after rain, "
+        "warm interior lights glowing through the glass, reflective stone pathway, cinematic "
+        "architectural photography, intricate botanical detail, no people, no text, no watermark."
+    ),
+}
 SEEDS = (42, 43, 44, 45, 46)
 WIDTH = 512
 HEIGHT = 512
