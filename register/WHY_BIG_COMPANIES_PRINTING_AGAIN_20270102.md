@@ -4,7 +4,7 @@
 **Video ID:** `kn2DN16uOys`
 **Production batch:** `why-companies-printing-again`
 **Date:** 2027-01-02
-**Status:** M1 GREEN; M2 GREEN (Maya2 TTS MP3 and QC published); M3 SD Turbo batch implementation in progress.
+**Status:** M1 GREEN; M2 GREEN (Maya2 TTS MP3 and QC published); M3 GREEN (44 PNG assets published and counted); M4 PENDING; M5 PENDING.
 
 ## Locked production pipeline
 1. Hindi narration using the already-deployed Modal Maya2 Native v4.0 endpoint and locked `suraj_maya2` voice.
@@ -76,7 +76,7 @@
 |---|---|---|
 | M1 — Script | Script recorded above | READY |
 | M2 — Maya2 TTS | Run 53183713141 success; MP3/QC published to Release; SHA-256 recorded in report | GREEN |
-| M3 — SD Turbo | Expanded 36 script-mapped visual beats; CPU batch run and PNG Release evidence pending | IN PROGRESS |
+| M3 — SD Turbo | 36-scene batch run 53184684836 success; 36 generated scene PNGs plus 8 pilot PNGs = 44 PNG Release assets; manifest published | GREEN |
 | M4 — Motion | HyperFrames/GSAP/Three.js build and render evidence | PENDING |
 | M5 — Final | FFprobe + full FFmpeg decode + SHA-256 + Release asset | PENDING |
 
@@ -100,3 +100,31 @@ The first 8-image batch was only a hero-frame pilot and is not accepted as full-
 - Encrypted digital backup, dual-layer resilience, emergency access and final balanced digital/paper message.
 
 **Visual coverage rule:** one image per distinct visual beat or meaningful visualizable object/concept, not one image per sentence and not a fixed 8-image cap. A storyboard pass must map every narration line to one or more visual beats before motion assembly. SD Turbo remains the required image model; no substitution. The 36 images are a first complete visual-coverage batch, not a claim that every spoken word needs a separate image.
+
+
+## Reusable asset library — policy and implementation target
+**Library rule:** every production asset batch must be indexed in a versioned JSON library so future videos can discover and reuse suitable visuals instead of regenerating them. Release assets are the durable binary store; the JSON library is the searchable metadata/catalogue layer. Never store image binaries as base64 inside the JSON.
+
+**Initial library catalogue:** `library/assets/printing-again-v1.json`
+- Contains all 44 currently published PNG assets: 8 earlier pilot assets and 36 full-script visual-beat assets.
+- Each entry records a stable asset ID, filename, direct GitHub Release URL, source video/batch, model, dimensions where verified, scene/visual tags, reuse status and provenance.
+- New production batches append entries rather than overwriting prior assets. Duplicate detection uses SHA-256 when available; identical assets should point to one canonical asset record with aliases.
+- Future search/reuse should filter by semantic tags, scene purpose, aspect ratio, model and licence/provenance. Reuse is preferred when the asset fits the new storyboard; do not force a poor visual match.
+- A library entry is not proof of visual quality. Human visual review remains the acceptance gate before an asset is promoted to `approved`; generated assets start as `needs_review`.
+- Keep the JSON schema versioned. Validate unique IDs, required URLs, file existence, SHA-256 and metadata before publishing.
+
+## Cache and reusable runtime policy
+- Cache only repeatable model weights and dependency downloads (SD Turbo, TAESD and pip packages); do not cache per-run generated PNGs as the model cache.
+- Use GitHub Actions cache with deterministic keys derived from OS, Python version, model IDs/revisions and dependency lock/version set. Restore fallback may use a broader prefix; save under the exact key.
+- Respect the repository's 10 GB cache budget; monitor cache size/evictions and avoid adding large duplicate caches. Cache is an optimization, never the only source of truth.
+- On cache miss, download normally. Record hit/miss, restored bytes, model-load time, dependency-install time and total batch time in run manifest/register.
+- Do not claim speedup until a cold-run vs warm-run comparison is measured. No paid cache or external storage is approved.
+
+## Standard production sequence (mandatory)
+1. **REGISTER FIRST:** record objective, script, constraints, pipeline versions, cache/library plan, acceptance criteria and milestone IDs in the Master Register before implementation.
+2. **WORK SECOND:** implement in small, reproducible batches; reuse existing models, code, assets and credentials; avoid unnecessary reruns.
+3. **RESULT THIRD:** verify workflow status, output counts, dimensions, decode/integrity, hashes, direct Release URLs and timing. Report only evidence-backed results.
+4. **LIBRARY UPDATE:** index every reusable output and its provenance in versioned JSON; update tags/metadata and register the library commit and validation evidence.
+5. **CLOSE MILESTONE:** update the Master Register with exact commands/settings, workflow/run links, commits, test evidence, cache results, library paths and blockers before proceeding.
+
+**M3 evidence:** workflow run https://github.com/sanskaroot/root-media-cloud/actions/runs/53184684836 completed successfully. Release tag: `why-companies-printing-again-sd-turbo`. The Release currently exposes 44 PNG files (8 pilot + 36 full batch) and `manifest-sd-turbo.json`. The 36-image manifest validates the full batch; the 8 pilot files remain separately identified as pilot assets, not part of the 36-scene manifest.
