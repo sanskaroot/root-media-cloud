@@ -2091,3 +2091,20 @@ Keep a high-quality, regenerable master and derive delivery formats from it. Do 
 **Next:** implement the proof scene script and manual proof workflow; then run and inspect the actual artifact.
 
 **Status:** REGISTERED / PROOF IMPLEMENTATION PENDING.
+
+
+## Howrah Bridge + Gutka — four-shot Blender proof implementation — 2027-01-01
+
+**IMPLEMENTED on main**
+- Scene builder: `videos/howrah-bridge-gutkha-3d/blender/proof_render.py`; initial commit `9d28479e67d1a0a30d576394d1b3f7f1e1466ee8`; Blender animation API compatibility correction `73f8231af26703ca428ce1b57822b0e08955be0a`.
+- Manual workflow: `.github/workflows/howrah-bridge-gutka-blender-proof.yml`; commit `95ba5f2be02ab626ebc63853036a6ab5f1ddff65`.
+- Four genuine Blender scenes are scripted: bridge/truss environment, hanger and localized protective hood engineering cutaway, non-graphic layered medical tissue visual, and animated Hindi typography.
+- Proof output target: four MP4s, 540×960, 24 fps, approximately 3 seconds each. This is deliberately a low-resolution proof gate, not the final 1080×1920 / 30 fps film.
+- Workflow includes H.264/dimensions/fps/duration checks, full FFmpeg decode, frame-hash motion check and artifact upload (7-day retention).
+- **INTEGRATED:** manual dispatch only; Ubuntu 24.04; pinned Blender 5.2.5; least-privilege `contents: read`; no secrets, TTS, paid generation, Release writes, or YouTube publishing.
+- **REUSED:** existing verified Blender preflight environment; existing Maya2 voice Release remains untouched and is not regenerated.
+- **TEST EVIDENCE:** source files committed. Runtime render has not yet been dispatched; therefore no rendered MP4 or proof QC is claimed.
+- **SECURITY & EXECUTION-BOUNDARY:** visual-only proof. No full 29-shot render. No Wan/Modal/H100, no credentials, no voice regeneration.
+- **SHA:** proof scene commit `73f8231af26703ca428ce1b57822b0e08955be0a`; workflow commit `95ba5f2be02ab626ebc63853036a6ab5f1ddff65`.
+- **BLOCKER:** connected GitHub capability can inspect Actions runs but does not expose manual workflow dispatch. The user must start the workflow once from its Actions page; after that, the run and artifact can be inspected.
+- **STATUS:** IMPLEMENTATION GREEN / RUNTIME PROOF PARTIAL-PENDING.
