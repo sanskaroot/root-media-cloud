@@ -6,6 +6,7 @@ on:
       - feat/three-model-cpu-image-benchmark-20270101
     paths:
       - ".github/workflows/benchmark-sdxs-dreamshaper-cpu.yml"
+      - "tools/three-model-cpu-benchmark/run.py"
   workflow_dispatch:
 
 permissions:
