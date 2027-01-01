@@ -123,16 +123,16 @@ def main():
  for i,c in enumerate(captions): anim.append(f'tl.set("#cap{i}",{{autoAlpha:1,y:0}},{c["start"]});tl.to("#cap{i}",{{autoAlpha:0,y:-8,duration:.12}},{c["end"]});')
  html=f"""<!doctype html><html lang="hi"><head><meta charset="utf-8"><title>Printing Again — Sanskaroot</title><style>
 @font-face{{font-family:'Noto Sans Devanagari';src:url('./assets/NotoSansDevanagari-Regular.ttf') format('truetype');font-weight:400 800;font-style:normal;}}
-*{{box-sizing:border-box}}html,body{{margin:0;width:1280px;height:720px;overflow:hidden;background:#05080d;color:#f8f4eb;font-family:'Noto Sans Devanagari','DM Sans',sans-serif}}
+*{{box-sizing:border-box}}html,body{{margin:0;width:1280px;height:720px;overflow:hidden;background:#05080d;color:#f8f4eb;font-family:'Noto Sans Devanagari','Noto Sans Devanagari',sans-serif}}
 #root{{position:relative;width:1280px;height:720px;overflow:hidden}}.shot{{position:absolute;inset:0;overflow:hidden;opacity:0;visibility:hidden}}
 .plate{{position:absolute;width:100%;height:100%;object-fit:cover;transform:scale(1.12);filter:saturate(.86) contrast(1.1)}}
 .shade{{position:absolute;inset:0;background:linear-gradient(90deg,#030810e8,#03081020 85%),linear-gradient(0deg,#000b,transparent 65%)}}
-.hud{{position:absolute;top:36px;left:62px;right:62px;display:flex;justify-content:space-between;font:700 13px 'DM Sans';letter-spacing:3px;color:#e7c994}}
-.copy{{position:absolute;left:74px;bottom:130px;max-width:940px;text-shadow:0 5px 25px #000}}.copy small{{display:block;color:#e9bd73;font:800 15px 'DM Sans';letter-spacing:3.5px;margin-bottom:18px}}.copy h1{{font-size:56px;line-height:1.22;margin:0;font-weight:800}}
+.hud{{position:absolute;top:36px;left:62px;right:62px;display:flex;justify-content:space-between;font:700 13px 'Noto Sans Devanagari';letter-spacing:3px;color:#e7c994}}
+.copy{{position:absolute;left:74px;bottom:130px;max-width:940px;text-shadow:0 5px 25px #000}}.copy small{{display:block;color:#e9bd73;font:800 15px 'Noto Sans Devanagari';letter-spacing:3.5px;margin-bottom:18px}}.copy h1{{font-size:56px;line-height:1.22;margin:0;font-weight:800}}
 .progress{{position:absolute;bottom:0;left:0;right:0;height:5px;background:#fff3}}.progress i{{display:block;height:100%;background:linear-gradient(90deg,#d99a4c,#f5dfb1);transform:scaleX(0);transform-origin:left}}
 #three-layer{{position:absolute;inset:0;z-index:90;pointer-events:none}}#captions{{position:absolute;z-index:120;left:70px;right:70px;bottom:38px;height:55px;display:flex;align-items:center;justify-content:center;pointer-events:none}}
 .spoken{{position:absolute;left:0;right:0;text-align:center;opacity:0;visibility:hidden;font-size:23px;font-weight:700;color:#fff8e8;text-shadow:0 2px 8px #000;background:linear-gradient(90deg,transparent,#07101be8 12%,#07101be8 88%,transparent);padding:8px 20px}}
-.brand{{position:absolute;right:62px;top:38px;z-index:130;font:700 11px 'DM Sans';letter-spacing:2px;color:#e6c38d}}
+.brand{{position:absolute;right:62px;top:38px;z-index:130;font:700 11px 'Noto Sans Devanagari';letter-spacing:2px;color:#e6c38d}}
 </style></head><body><main id="root" class="clip" data-composition-id="root" data-width="1280" data-height="720" data-duration="{a.audio_duration}">{''.join(sec)}<div id="three-layer"></div><div id="captions">{caphtml}</div><div class="brand">SANSKAROOT • DIGITAL RESILIENCE</div></main>
 <script src="./node_modules/gsap/dist/gsap.min.js"></script><script type="module">
 import * as THREE from './node_modules/three/build/three.module.js';
