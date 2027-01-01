@@ -1,0 +1,70 @@
+name: Word PNG Open-Model CPU Pilot
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/open-model-word-png-pilot.py"
+      - ".github/workflows/open-model-word-png-pilot.yml"
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: word-png-open-model-pilot
+  cancel-in-progress: false
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout canonical inventory
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install CPU image runtime and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-core
+          python -m pip install --upgrade pip
+          python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install diffusers==0.30.3 transformers==4.44.2 accelerate==0.34.2 safetensors pillow==10.4.0 rembg[cpu]==2.0.59
+      - name: Generate exactly three pilot assets
+        env:
+          HF_HUB_DISABLE_TELEMETRY: "1"
+          HF_HUB_ENABLE_HF_TRANSFER: "0"
+        run: |
+          python scripts/open-model-word-png-pilot.py --start 0 --limit 3
+      - name: Verify pilot inventory outputs
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from PIL import Image
+          inv=json.loads(Path("videos/howrah-bridge-gutkha-3d/word-png-inventory.json").read_text())
+          entries=inv["entries"][:3]
+          assert len(entries)==3
+          for item in entries:
+              p=Path(item["png_path"])
+              assert p.is_file() and p.stat().st_size > 10000, (item["asset_id"], "missing/tiny")
+              with Image.open(p) as im:
+                  im.load()
+                  assert im.format=="PNG" and im.mode=="RGBA" and im.size==(720,1280)
+                  a=im.getchannel("A")
+                  assert a.getextrema()[0] < 16 and a.getextrema()[1] > 240
+              print("OUTPUT_QC_PASS", item["asset_id"], p.stat().st_size)
+          PY
+      - name: Upload pilot preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gutkha-word-png-open-model-pilot
+          path: assets/comfyui/gutkha/words/GUTKHA-W00*.png
+          if-no-files-found: error
+          retention-days: 7
+      - name: Commit validated pilot PNGs to repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/comfyui/gutkha/words/GUTKHA-W00*.png
+          git commit -m "Generate three transparent word-art pilot PNGs"
+          git push origin HEAD:${{ github.ref_name }}
