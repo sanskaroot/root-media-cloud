@@ -1,0 +1,114 @@
+name: CPU WebP Benchmark — Blender vs AnimateDiff-Lightning (3 Hero Words)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/cpu-webp-benchmark.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cpu-webp-benchmark
+  cancel-in-progress: false
+
+jobs:
+  blender-cpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+
+      - name: Download pinned Blender 5.2.5
+        run: |
+          URL="https://download.blender.org/release/Blender5.2/blender-5.2.5-linux-x64.tar.xz"
+          curl --fail --location --retry 3 "$URL" -o "$RUNNER_TEMP/blender.tar.xz"
+          mkdir -p "$RUNNER_TEMP/blender"
+          tar -xf "$RUNNER_TEMP/blender.tar.xz" -C "$RUNNER_TEMP/blender" --strip-components=1
+          "$RUNNER_TEMP/blender/blender" --version | head -n 2
+
+      - name: Render 3 hero-word loops in Blender Cycles CPU
+        env:
+          OUT_DIR: benchmark-output/blender
+          RENDER_W: "352"
+          RENDER_H: "640"
+          RENDER_FRAMES: "16"
+          RENDER_FPS: "8"
+          CYCLES_SAMPLES: "12"
+        run: |
+          "$RUNNER_TEMP/blender/blender" --background --factory-startup \
+            --python tools/cpu-webp-benchmark/blender_3_hero_webp.py
+
+      - name: Publish Blender outputs to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="cpu-webp-benchmark-v1"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" \
+              --title "CPU WebP Benchmark — Blender vs AnimateDiff-Lightning (3 Hero Words)" \
+              --notes "Apples-to-apples GitHub Actions CPU comparison on 3 hero words (howrah_bridge, protective_steel_hood, tobacco_supari) vs Wan 2.2 H100." \
+              --latest=false || true
+          fi
+          gh release upload "$TAG" \
+            benchmark-output/blender/*.webp \
+            benchmark-output/blender/*.mp4 \
+            benchmark-output/blender/blender_benchmark.json \
+            --clobber
+
+  animatediff-lightning-cpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+
+      - name: Install CPU PyTorch & Diffusers
+        run: |
+          pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch
+          pip install --no-cache-dir diffusers transformers accelerate safetensors huggingface_hub imageio imageio-ffmpeg
+
+      - name: Render 3 hero-word loops with AnimateDiff-Lightning 4-step CPU
+        env:
+          OUT_DIR: benchmark-output/animatediff
+          RENDER_W: "256"
+          RENDER_H: "448"
+          RENDER_FRAMES: "16"
+          RENDER_FPS: "8"
+          DIFF_STEPS: "4"
+        run: |
+          python3 tools/cpu-webp-benchmark/animatediff_3_hero_webp.py
+
+      - name: Publish AnimateDiff outputs to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="cpu-webp-benchmark-v1"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" \
+              --title "CPU WebP Benchmark — Blender vs AnimateDiff-Lightning (3 Hero Words)" \
+              --notes "Apples-to-apples GitHub Actions CPU comparison on 3 hero words (howrah_bridge, protective_steel_hood, tobacco_supari) vs Wan 2.2 H100." \
+              --latest=false || true
+          fi
+          gh release upload "$TAG" \
+            benchmark-output/animatediff/*.webp \
+            benchmark-output/animatediff/*.mp4 \
+            benchmark-output/animatediff/animatediff_benchmark.json \
+            --clobber
