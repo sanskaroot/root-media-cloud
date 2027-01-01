@@ -78,6 +78,7 @@ def main() -> int:
             "status": "success" if model_ok else data.get("status", "partial"),
             "model_id": data.get("model_id"),
             "adapter_or_vae": data.get("adapter_or_vae"),
+            "prompt": data.get("prompt"),
             "device": data.get("device"),
             "resolution": data.get("resolution"),
             "steps": data.get("steps"),
@@ -95,8 +96,8 @@ def main() -> int:
         "status": "GREEN" if complete and total == 15 else "PARTIAL",
         "expected_images": 15,
         "verified_images": total,
-        "same_prompt_and_seed_set": True,
-        "prompt_file": "shared-prompt.txt",
+        "same_prompt_and_seed_set": False,
+        "prompt_files": [f"prompt-{model}.txt" for model in MODELS],
         "seeds": list(EXPECTED_SEEDS),
         "resolution": "512x512",
         "device": "GitHub Actions standard CPU runner",
@@ -109,7 +110,7 @@ def main() -> int:
         "",
         f"**Status:** {summary['status']}  ",
         f"**Verified images:** {total}/15  ",
-        "**Shared prompt:** see shared-prompt.txt  ",
+        "**Prompts:** model-specific; see each prompt-<model>.txt file  ",
         "**Seeds:** 42, 43, 44, 45, 46  ",
         "**Resolution:** 512×512  ",
         "",
@@ -122,6 +123,9 @@ def main() -> int:
             f"| {model} | {item['status']} | {item['images_generated']}/5 | "
             f"{item.get('pipeline_load_seconds', '—')} | {item.get('batch_generation_seconds', '—')} |"
         )
+    lines.extend(["", "## Model-specific prompts", ""])
+    for model in MODELS:
+        lines.append(f"- **{model}:** {results[model].get('prompt', 'Prompt not recorded')}")
     lines.extend(["", "## Per-image timing", "", "| Model | Seed | Inference (s) | Save (s) | File |", "|---|---:|---:|---:|---|"])
     for model in MODELS:
         for row in results[model]["images"]:
