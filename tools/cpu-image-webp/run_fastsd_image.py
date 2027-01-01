@@ -39,12 +39,17 @@ def run():
         "--guidance_scale", "1.0",
         "--seed", str(SEED),
         "--use_safety_checker",
+        "--interactive",
     ]
     env=os.environ.copy()
     env.setdefault("DEVICE","CPU")
     print("[FastSD] Model:",MODEL,flush=True)
     print("[FastSD] Command:", " ".join(command),flush=True)
-    proc=subprocess.run(command,cwd=FASTSD,env=env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+    # FastSD's non-interactive app.py path calls generate_text_to_image()
+    # but never calls context.save_images(). Its interactive CLI does both.
+    # Drive that supported CLI path non-interactively to persist the PNG/JPEG.
+    cli_input=f"1\\n{PROMPT}\\nexit\\n10\\n"
+    proc=subprocess.run(command,cwd=FASTSD,env=env,input=cli_input,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
     print(proc.stdout,flush=True)
     if proc.returncode:
         raise RuntimeError(f"FastSD exited {proc.returncode}")
