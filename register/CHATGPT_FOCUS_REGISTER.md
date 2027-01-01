@@ -323,3 +323,8 @@ Run #14 (`53145059233`) successfully generated PNG (295,998 bytes; SHA-256 `f838
 - Status: IMPLEMENTED / NOT YET DISPATCHED.
 
 - Workflow follow-up fix: 709ebb53f0b703b6f724b5da2880eef15c61067d; replaced a potentially SIGPIPE-prone `head` pipeline when printing CLI help. Final workflow read-back verified before dispatch.
+
+### sd.cpp FLUX.2 Klein CPU pilot — dispatch status (2027-01-01)
+- Initial workflow-triggered run 53163080998: https://github.com/sanskaroot/root-media-cloud/actions/runs/53163080998; job 164627850648. Runner setup, 9 GiB disk guard and build dependencies passed; stable-diffusion.cpp CPU compilation is in progress. No model downloads or image generation claimed yet.
+- Final workflow fix commit 709ebb53f0b703b6f724b5da2880eef15c61067 was pushed before the dedicated trigger. Latest trigger run 53163180531: https://github.com/sanskaroot/root-media-cloud/actions/runs/53163180531; queued behind the initial run.
+- Status: PARTIAL / RUNNING. Do not cancel either run; verify first successful generation, artifact and preview link.
