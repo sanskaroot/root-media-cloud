@@ -7,7 +7,6 @@ on:
     paths:
       - '.github/workflows/cpu-image-to-webp.yml'
       - 'tools/cpu-image-webp/**'
-      - 'register/CPU_IMAGE_TO_WEBP_PIPELINE_20270101.md'
   workflow_dispatch:
 
 permissions:
