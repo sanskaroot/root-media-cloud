@@ -1,4 +1,4 @@
-name: CPU Image → Animated WebP (FastSD OpenVINO)
+name: CPU Image to Animated WebP — FastSD OpenVINO
 
 on:
   push:
@@ -9,15 +9,6 @@ on:
       - 'tools/cpu-image-webp/**'
       - 'register/CPU_IMAGE_TO_WEBP_PIPELINE_20270101.md'
   workflow_dispatch:
-    inputs:
-      model:
-        description: FastSD OpenVINO model ID
-        required: true
-        default: rupeshs/flux2-klein-4b-int4-ov
-        type: choice
-        options:
-          - rupeshs/flux2-klein-4b-int4-ov
-          - rupeshs/sdxl-turbo-openvino-int8
 
 permissions:
   contents: write
@@ -33,11 +24,11 @@ jobs:
     env:
       DEVICE: CPU
       HF_HOME: ${{ runner.temp }}/hf-home
-      OPENVINO_MODEL: ${{ inputs.model || 'rupeshs/flux2-klein-4b-int4-ov' }}
+      OPENVINO_MODEL: rupeshs/flux2-klein-4b-int4-ov
       OUT_DIR: ${{ github.workspace }}/image-output
       IMAGE_WIDTH: '512'
       IMAGE_HEIGHT: '512'
-      IMAGE_STEPS: ${{ inputs.model == 'rupeshs/sdxl-turbo-openvino-int8' && '1' || '4' }}
+      IMAGE_STEPS: '4'
       IMAGE_SEED: '20270101'
     steps:
       - name: Checkout repository
