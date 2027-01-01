@@ -238,3 +238,14 @@ Their failed diagnostic runs are recorded for transparency:
 These three failures are **not** part of the valid unified benchmark results and must not be counted as model failures. The unified workflow run [53177475468](https://github.com/sanskaroot/root-media-cloud/actions/runs/53177475468) uses the restored single-prompt generator from commit `9bba9a3d103ed8c83d40c807d78855928c6c14c3`; its SDXS and SD Turbo jobs completed successfully, while Hyper-SD SDXL was still running at the last readback.
 
 **Current workflow policy:** one unified workflow only; manual `workflow_dispatch` after the authorized run; one shared prompt; seeds 42–46; five images per model; no duplicate independent model workflows.
+
+
+## 9.3 Root-cause correction after first three CPU runs — 2027-01-01
+
+- **Original failure evidence:** all three initial runs (53177927742, 53177933362, 53177938364) failed at the generator start with the same Python `SyntaxError: unexpected character after line continuation character` on line 162. The prompt-routing edit had inserted the two literal characters `\n` into Python source instead of a real newline. No model weights were loaded and no PNG was generated in those attempts.
+- **Second code defect found during correction:** the generator still referenced the removed global `PROMPT` variable in prompt output, manifest metadata and pipeline inference. The model-specific prompt mapping was also missing after a subsequent cleanup. Both have now been corrected: a `PROMPTS` mapping exists for all three models, and each generation call and manifest uses `prompt = PROMPTS[model_key]`.
+- **Artifact/report correction:** each model now writes a unique `prompt-{model_key}.txt`; aggregate metadata records that prompts are model-specific rather than claiming one shared prompt. Release glob updated to include all model-specific prompt files.
+- **Cache:** persistent per-model Hugging Face cache restore/save remains configured in the benchmark workflow. The initial failures happened before model downloads, so no cache hit or saved model cache can be claimed from those runs.
+- **Implementation commits:** `4c1d3ec4867e146c047d7d9fba8edd880264a208`, `427f1e4e35cfa5c2d5cda1b51095503a102f6732`, `7a832a28575c7214d24e3f83871cca5e74d87509`, `d54ef352087d7d4a8ee09c6ca77fce74de89f16e`, `3807634d33e3d3948c9e3cf666ed3025709dc4dc`, `df165c67cb15b4ba739b39350c87cf1f6b491f13`, `2b53ea8fe5faa83bb6bd1dad61eeb4b9a89909f6`.
+- **Verification boundary:** source was read back after edits. The corrected benchmark workflow has not yet produced a verified successful run or output artifacts. Do not label this GREEN. A new run must first pass the workflow's `py_compile` step, then load each model, generate five images, and pass aggregate PNG/SHA-256 checks.
+- **Status:** PARTIAL — root cause corrected in source; successful rerun and 15-image output still unverified.
