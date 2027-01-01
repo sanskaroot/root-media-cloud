@@ -172,3 +172,9 @@ Build a staged asset-first workflow:
 - **NOT YET EXECUTED:** no Cloudflare inference, image download, Release creation or library append has occurred. GitHub connector has no workflow-dispatch capability. User must manually dispatch the updated workflow with `confirm_generation=yes` at the Actions URL below. Stop if Cloudflare returns quota/billing/auth failure; do not enable paid billing.
 - Actions URL: https://github.com/sanskaroot/root-media-cloud/actions/workflows/ai-ki-seema-cloudflare-assets.yml
 - Status: IMPLEMENTATION PARTIAL / runtime generation pending.
+
+
+### Audit precision correction — 2027-01-02
+- The 43-record library metadata was reviewed; all records belong to Printing Again. No exact stable-token/reuse-key match exists for the 25 new AI Ki Seema prompts.
+- Some broad labels (for example digital-future or pause-reflect) could be semantic candidates, but the underlying image bytes could not be visually inspected through the connected GitHub tools in this session. They are therefore **not counted as verified reusable matches** and are not automatically reused. A future visual audit may promote one if its actual composition fits.
+- Workflow reuse is fail-closed: only a matching token/reuse key/tag with a release URL, matching SHA-256 and successful image decode qualifies. Otherwise it generates a new image.
