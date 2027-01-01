@@ -313,3 +313,11 @@ Run #14 (`53145059233`) successfully generated PNG (295,998 bytes; SHA-256 `f838
 - Publish PNG preview immediately after generation and preserve PNG in Actions artifact before QC/Release; then validate PNG, record hashes and elapsed time. No WebP until PNG is generated and inspected/accepted; if included in this technical benchmark, follow existing image-to-WebP process.
 - Model/component and CLI compatibility reference: https://github.com/leejet/stable-diffusion.cpp/blob/master/docs/models/flux2.md ; GGUF component sizes and CLI example: https://huggingface.co/manishdashsharma/flux2-klein-4b-gguf . Confirm current upstream CLI/build flags before execution.
 - Status: REGISTERED / IMPLEMENTATION PENDING. No generation or runtime success claimed.
+
+
+### sd.cpp + FLUX.2 Klein 4B GGUF — implementation checkpoint (2027-01-01)
+- Dedicated workflow added: .github/workflows/sd-cpp-flux2-klein-cpu.yml .
+- Workflow commit: 25d23b4c9461ae4bae2d3bd2a165cc1757e06a61.
+- CPU-only source build, selected Q4 model components, one 512x512 image; artifact is uploaded immediately after generation before PNG QC; PNG preview Release is published before QC.
+- Dedicated trigger marker will be added only after both registers are read back. Existing FastSD and SDXL Turbo workflows remain untouched.
+- Status: IMPLEMENTED / NOT YET DISPATCHED.
