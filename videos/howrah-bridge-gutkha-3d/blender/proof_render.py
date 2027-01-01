@@ -91,8 +91,6 @@ def base_scene(name):
 def animate_camera(cam, start, end):
     cam.location=start; cam.keyframe_insert(data_path="location",frame=1)
     cam.location=end; cam.keyframe_insert(data_path="location",frame=FRAMES)
-    for fc in cam.animation_data.action.fcurves:
-        for k in fc.keyframe_points: k.interpolation="BEZIER"
 
 def bridge():
     sc=base_scene("proof_01_bridge")
