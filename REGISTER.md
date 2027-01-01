@@ -2994,3 +2994,15 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - Verified Run #5 artifact: run `53173706254`, artifact `18415073745`, 793 bytes; Gemini HTTP 429 with Free Tier request quota `limit: 0`; NVIDIA SD3 Medium HTTP 404; no generated image. Artifact SHA-256: `00e51e27c645294f188f3bad8fdd6efa8a7f55f85bdf6a1d6bfa0170b00f6a89`.
 - Modal T4/L4 speeds and per-image costs remain research estimates, not repository benchmarks. No Modal image pilot or billing action authorized by this registration.
 - Status: PARTIAL — research and historical test evidence consolidated; next controlled Modal pilot requires explicit cost/usage approval.
+
+
+---
+
+## 2027-01-01 — Three-model CPU image benchmark registered
+
+- Dated research/test register: `register/IMAGE_GENERATION_GPU_RESEARCH_AND_TESTS_20270101.md`, section 9.
+- User authorized a public GitHub Actions standard CPU comparison: SDXS-512-DreamShaper, SD Turbo + TAESD, and Hyper-SD SDXL; one shared prompt, five fixed seeds per model, 15 PNGs total.
+- Model jobs must run sequentially, preserve artifacts on failure, record model load separately from inference, validate all PNGs, and record SHA-256.
+- Modal/GPU/paid API usage is excluded. Public repository standard runners only.
+- User's CPU/GPU price and timing figures remain hypotheses until the Actions benchmark measures them.
+- Registration state: PLAN REGISTERED; implementation and test pending.
