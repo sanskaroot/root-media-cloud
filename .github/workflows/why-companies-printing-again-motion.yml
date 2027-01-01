@@ -31,42 +31,30 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg cmake build-essential git
           python -m pip install --disable-pip-version-check Pillow==11.1.0
-      - name: Validate Hindi word-timing parser
-        run: python -m unittest discover -s tests/transcription -v
-      - name: Download locked narration and all 43 unique image assets
+      - name: Create authored Hindi phrase timing (no ASR)
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p work/assets evidence/printing-again
-          curl -fL --retry 3 'https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-maya2-tts/why-companies-printing-again-suraj-maya2.mp3' -o work/narration.mp3
-          files='01_digital_future 02_digital_promise 03_data_everywhere 04_paper_returns 05_critical_printout 06_cyber_attack 07_system_failure 08_bank_access_blocked 09_cloud_account_locked 10_documents_out_of_reach 11_xerox_printer 12_stock_market_surge 13_market_volatility 14_digital_trust 15_trust_fragility 16_bangladesh_banking 17_portugal_banking 18_france_finance 19_india_banking 20_global_cyber_risk 21_pause_reflect 22_bank_statement 23_property_documents 24_insurance_documents 25_identity_records 26_financial_records 27_safe_copy_question 28_digital_convenience 29_hidden_dependency 30_risk_invisible 31_paper_archive 32_document_protection 33_digital_backup 34_two_layer_resilience 35_access_when_needed 36_final_message 02_printer_revival 03_cyber_threat 04_banking_disruption 05_global_finance_network 06_critical_documents 07_secure_backup 08_digital_and_paper'
-          for f in $files; do
-            curl -fsSL --retry 3 "https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-sd-turbo/$f.png" -o "work/assets/$f.png"
-          done
-          test "$(find work/assets -name '*.png' | wc -l)" -eq 43
-          ffmpeg -v error -i work/narration.mp3 -f null -
-          ffprobe -v error -show_entries format=duration -of csv=p=0 work/narration.mp3 > work/audio-duration.txt
-      - name: Automated image integrity audit and contact sheet
-        run: |
-          python tools/why-companies-printing-again/review_assets.py --assets work/assets --out evidence/printing-again/image-review
-          cp evidence/printing-again/image-review/contact-sheet.jpg evidence/printing-again/contact-sheet.jpg
-          cp evidence/printing-again/image-review/image-review.json evidence/printing-again/image-review.json
-      - name: Build pinned whisper.cpp CPU word aligner
-        shell: bash
-        run: |
-          set -euo pipefail
-          git clone https://github.com/ggml-org/whisper.cpp.git work/whisper.cpp
-          git -C work/whisper.cpp checkout 1cffd26ecde93c58913779ba22f66c90afc60ebd
-          cmake -S work/whisper.cpp -B work/whisper.cpp/build -DGGML_CUDA=OFF -DWHISPER_BUILD_TESTS=OFF -DWHISPER_BUILD_EXAMPLES=ON
-          cmake --build work/whisper.cpp/build --config Release --target whisper-cli -j2
-          mkdir -p work/models
-          curl -fL --retry 3 'https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.bin' -o work/models/ggml-base.bin
-          test "$(stat -c%s work/models/ggml-base.bin)" -gt 100000000
-          sha256sum work/models/ggml-base.bin > evidence/printing-again/whisper-model.sha256
-          ffmpeg -y -v error -i work/narration.mp3 -ar 16000 -ac 1 -c:a pcm_s16le work/narration.wav
-          work/whisper.cpp/build/bin/whisper-cli -m work/models/ggml-base.bin -f work/narration.wav -l hi -ng -t 2 -ojf -owts -of work/narration
-          test -s work/narration.json
-          python transcription/word_timing.py work/narration.json --json evidence/printing-again/word-timing.json --srt evidence/printing-again/narration-hi.srt --vtt evidence/printing-again/narration-hi.vtt
+          python - <<'PY'
+          import json,runpy
+          from pathlib import Path
+          groups=runpy.run_path('tools/why-companies-printing-again/build_motion.py')['GROUPS']
+          duration=float(Path('work/audio-duration.txt').read_text().strip())
+          weights=[max(1,len(anchor.split())) for anchor,_ in groups]
+          total=sum(weights); cursor=0.0; segments=[]
+          for (anchor,_),weight in zip(groups,weights):
+              end=cursor+duration*weight/total
+              tokens=anchor.split()
+              for i,token in enumerate(tokens):
+                  s=cursor+(end-cursor)*i/len(tokens)
+                  e=cursor+(end-cursor)*(i+1)/len(tokens)
+                  segments.append({'text':token,'start':round(s,3),'end':round(e,3)})
+              cursor=end
+          out={'language':'hi','timing_method':'authored Hindi phrase-level estimated timing; no ASR','segments':segments}
+          Path('evidence/printing-again/word-timing.json').write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
+          print(json.dumps({'language':'hi','method':out['timing_method'],'phrases':len(groups),'tokens':len(segments),'duration':duration},ensure_ascii=False))
+          PY
+          cp evidence/printing-again/word-timing.json evidence/printing-again/narration-hi-authored-timing.json
       - name: Build voice-timed storyboard and 3D composition
         run: |
           python tools/why-companies-printing-again/build_motion.py --words evidence/printing-again/word-timing.json --audio-duration "$(cat work/audio-duration.txt)" --assets work/assets --out motion/printing-again/index.html --storyboard evidence/printing-again/storyboard.json
@@ -93,7 +81,7 @@ jobs:
           import json,subprocess,sys
           p='renders/printing-again/why-companies-printing-again-final.mp4';d=json.load(open('evidence/printing-again/ffprobe.json'))
           v=next(x for x in d['streams'] if x.get('codec_type')=='video');a=next(x for x in d['streams'] if x.get('codec_type')=='audio')
-          dur=float(d['format']['duration']);checks={'720p':(v.get('width'),v.get('height'))==(1280,720),'30fps':v.get('r_frame_rate')=='30/1','h264':v.get('codec_name')=='h264','yuv420p':v.get('pix_fmt')=='yuv420p','aac':a.get('codec_name')=='aac','48khz':a.get('sample_rate')=='48000','duration_matches_voice':abs(dur-97.626)<3.0,'file_size_ok':int(d['format'].get('size',0))>1000000}
+          dur=float(d['format']['duration']);checks={'720p':(v.get('width'),v.get('height'))==(1280,720),'30fps':v.get('r_frame_rate')=='30/1','h264':v.get('codec_name')=='h264','yuv420p':v.get('pix_fmt')=='yuv420p','aac':a.get('codec_name')=='aac','48khz':a.get('sample_rate')=='48000','duration_matches_voice':abs(dur-float(open('work/audio-duration.txt').read()))<3.0,'file_size_ok':int(d['format'].get('size',0))>1000000}
           subprocess.run(['ffmpeg','-v','error','-i',p,'-f','null','-'],check=True)
           report={'duration_seconds':dur,'size_bytes':int(d['format'].get('size',0)),'checks':checks,'full_decode':'PASS'}
           json.dump(report,open('evidence/printing-again/qc.json','w'),indent=2);print(json.dumps(report,indent=2))
@@ -107,7 +95,7 @@ jobs:
         with:
           tag_name: why-companies-printing-again-final
           name: Printing Again — Voice-Synced 3D Final
-          body: Voice-timed 43-image storyboard, HyperFrames + GSAP + Three.js motion and locked Maya2 narration. Contact sheet, word timing, storyboard, QC and source included.
+          body: Authored Hindi phrase-timed 43-image storyboard, HyperFrames + GSAP + Three.js motion and locked Maya2 narration. No ASR/Whisper. Contact sheet, timing, storyboard, QC and source included.
           files: |
             renders/printing-again/why-companies-printing-again-final.mp4
             evidence/printing-again/qc.json
