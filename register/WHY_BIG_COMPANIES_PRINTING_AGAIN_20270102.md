@@ -296,3 +296,13 @@ Use them only when storyboard relevance and image QC justify it; do not force ev
 - Do not claim actual savings until a successful warm run proves cache hits and restored sizes.
 
 **Status:** plan registered before implementation. Workflow changes and warm-run evidence pending.
+
+
+**M4-R5 implementation**
+- Motion workflow now restores/saves Python pip, npm/npx (including HyperFrames package cache), and pinned GSAP/Three.js node_modules caches using versioned cache keys.
+- Motion workflow now restores/saves the exact Maya2 narration MP3 and 43 SD Turbo PNG source inputs, keyed to the locked Release identities. Cache is saved immediately after input validation, before render.
+- Cache ceilings: toolchain 1,000 MB; narration + 43 images 500 MB. Existing SD Turbo HF model cache ceiling reduced from 8,500 MB to 7,000 MB, leaving 1,500 MB for the other caches under the 8.5 GB aggregate planning budget.
+- FFmpeg/ffprobe remain runner-provided binaries and are verified rather than redundantly installed or cached. Noto font is resolved from runner fontconfig; package installation is conditional.
+- TTS inference itself remains on the remote Modal Maya2 service and cannot be cached on the ephemeral GitHub runner. The already-generated narration MP3 is cached as a workflow input.
+- Commits: cache plan 36b570d45cf84bd10da9b79632e390b20524db16; toolchain/input cache implementation b1f12650f098104e9b8268d283e1dd503e0147ed; save inputs immediately after validation 71fb075d0c9d33fb7a2bf191aa2f61f9c272d3c1; HF budget adjustment 70d58a7335f4eeccdffb47f48854fbf22b5610a5.
+- Pending: validate YAML/workflow execution, first cold cache save, then next-run warm cache hit. No runtime speedup claim until warm-hit evidence.
