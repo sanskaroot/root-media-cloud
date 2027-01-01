@@ -46,3 +46,17 @@ Cold GitHub-hosted CPU runners are ephemeral; caching a multi-GB model may be sl
 - Actions run: `53165663156` — https://github.com/sanskaroot/root-media-cloud/actions/runs/53165663156
 - Last observed state: dependency installation in progress; model download and image generation had not started. No image or timing is claimed yet.
 - Branch: `feat/sdxs-10-prompt-cpu-pilot-20270101`.
+
+## Benchmark lock and comparative decision (2027-01-01)
+- User's evaluation: SDXS output is currently preferred over the three previously tested lanes (FastSD baseline, SDXL Turbo, and sd.cpp + FLUX.2 Klein pilot). This is recorded as the user's visual-quality judgement, not an independently measured objective quality score.
+- Measured SDXS CPU batch: 10 PNGs generated and saved in 34.263 seconds; mean 3.426 seconds/image; model load 4.85 seconds; model download approximately 22 seconds. One model initialization served the full batch.
+- Prior measured generation+encode times: FastSD 203.51 seconds; SDXL Turbo 63.11 seconds. sd.cpp + FLUX.2 Klein has no verified successful generation timing in the evidence currently available, so no numeric three-way speed claim is made.
+- Benchmark decision: SDXS OpenVINO CPU is the preferred 10-image PNG benchmark lane for Root Media Cloud prompt/image iteration, pending completion of the current corrected Release run. Keep FastSD, SDXL Turbo and sd.cpp experiments intact as comparison/fallback lanes; do not delete or overwrite them.
+- Quality improvement strategy: iterate prompt craft, composition, lighting, subject specificity and negative constraints; compare the user's visual selections. Do not claim that prompt changes improve the model itself.
+- Commercial-use gate: review the exact SDXS model card/license before commercial distribution; do not assume commercial clearance.
+
+## GIF / motion experiment — planned
+- A GIF is a sequence of frames, not a single still PNG. SDXS can generate source frames, but a coherent video-like animation requires temporal consistency between frames.
+- First low-cost test: generate one SDXS keyframe, create a short 2–3 second camera-motion GIF (subtle push-in/pan) from that image using FFmpeg, and publish both source PNG and GIF to a separate preview Release. This tests the requested video-like motion without claiming true character/object animation.
+- Follow-up only if the camera-motion test is acceptable: explore a multi-frame SDXS sequence with controlled prompt/seed variations and measure flicker/consistency. Do not replace the 10-PNG benchmark lane.
+- Current run 53166041698 is still generating at the time of this register update. Preserve it; do not cancel.
