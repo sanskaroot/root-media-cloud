@@ -3103,3 +3103,13 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - Approved cost discipline: existing Cloudflare FLUX.1 Schnell, one sequential request per missing concept, minimum 4 steps, concise descriptive prompts, no retries on errors; preserve provider originals and create only a local 480x854 derivative—never spend another inference request just to get 480p/720p. Post-inference resize does not reduce Neurons. Capture actual provider usage when exposed; never invent a Neuron total or assume free quota.
 - No generation has run yet. Upgrade and validate the current five-image workflow to perform a library-first preflight and generate only missing concepts; then user manually dispatches it. No paid upgrade, new secret, or billing change.
 - Detailed register: `register/ASSET_FIRST_VIDEO_PIPELINE_AI_SEEMA_20270102.md`.
+
+
+### 2027-01-02 — AI Ki Seema 25-image workflow implementation
+
+- 25 unique visual prompts prepared and registered with stable tokens/reuse keys; central library audit found no exact reusable match in the 43 existing Printing Again assets.
+- Cloudflare workflow upgraded for library-first SHA-verified reuse, missing-only sequential generation, 4-step FLUX.1 Schnell requests, one local 480x854 derivative, original preservation, no retries, provider usage capture and future semantic reuse keys.
+- Commits: prompts `e87524c35f39a83e81f35a94af3d975e286754d9`; workflow `2a0b5cb95899caa08fd371139d95b81c83aee518`.
+- Static readback verified 25 prompts/unique IDs, manual-only trigger, library preflight, checksum validation, four-step request and reuse metadata.
+- No Cloudflare request/image download/Release/library append has run yet. User must manually dispatch with `confirm_generation=yes`: https://github.com/sanskaroot/root-media-cloud/actions/workflows/ai-ki-seema-cloudflare-assets.yml. No guaranteed neuron total or free quota is claimed; no billing changes or new credentials.
+- Detailed record: `register/ASSET_FIRST_VIDEO_PIPELINE_AI_SEEMA_20270102.md`.
