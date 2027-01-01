@@ -180,6 +180,12 @@ jobs:
           cp "$font_path" motion/printing-again/assets/NotoSansDevanagari-Regular.ttf
       - name: Install pinned GSAP and Three.js
         run: npm install --prefix motion/printing-again --no-save --no-package-lock gsap@3.14.2 three@0.180.0
+      - name: Prime HyperFrames package cache
+        env:
+          HYPERFRAMES_NO_UPDATE_CHECK: '1'
+          HYPERFRAMES_SKIP_SKILLS: '1'
+          DO_NOT_TRACK: '1'
+        run: npx --yes hyperframes@0.10.18 --help >/dev/null
       - name: Measure and save reusable toolchain caches
         if: steps.toolchain-cache.outputs.cache-hit != 'true'
         id: toolchain-cache-save
