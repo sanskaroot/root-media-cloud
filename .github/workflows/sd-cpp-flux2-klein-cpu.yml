@@ -61,7 +61,7 @@ jobs:
           test -n "$SD_CLI"
           "$SD_CLI" --help > /tmp/sd-cli-help.txt
           echo "SD_CLI=$SD_CLI" >> "$GITHUB_ENV"
-          "$SD_CLI" --help | head -n 35
+          sed -n '1,35p' /tmp/sd-cli-help.txt
 
       - name: Download pinned public FLUX.2 Klein 4B Q4 components
         shell: bash
