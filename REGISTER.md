@@ -2847,3 +2847,12 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - **Scope guard:** episode-specific register controls format and exceptions. Sanskaroot Kids landscape 1280x720 @ 30fps is not to be overwritten by the vertical Shorts preset. Do not confuse hero visuals with word-token counts.
 - **Research validation:** Modal official CLI docs confirm `--detach`; Hugging Face Diffusers Wan docs confirm the 4k+1 frame rule and Wan 2.2 dual-denoiser LoRA considerations. Full line-by-line requirements, repository evidence, links, checklist, and report template are in the canonical Focus Register.
 - **Status:** Focus Register created and committed. Mandatory read-before-work policy is active for future video tasks.
+
+
+## Kaggle Wan 2.1 T2V 1.3B GPU pilot — register-first scope — 2027-01-01
+
+- **REGISTER FIRST:** detailed scope and acceptance gates are in [register/KAGGLE_WAN21_T2V_PILOT_REGISTER.md](register/KAGGLE_WAN21_T2V_PILOT_REGISTER.md).
+- **SELECTED:** separate experimental Kaggle Notebook for `Wan-AI/Wan2.1-T2V-1.3B`; one-GPU first, three short prompts, 480p landscape baseline, FP16 on T4, CPU offload, per-clip manifest checkpoint and MP4 validation.
+- **BOUNDARIES:** Kaggle T4×2 are separate devices, not pooled VRAM. Actual accelerator/quota are account-specific. No credentials, secrets, paid provider, GitHub Release upload or new billing. Existing Wan 2.2 + Modal H100 commercial route remains unchanged.
+- **TERMS:** Kaggle Terms limit use to personal/internal/non-commercial unless otherwise permitted in writing; no commercial/monetized production use without written permission.
+- **IMPLEMENTATION:** pending. **STATUS:** REGISTERED.
