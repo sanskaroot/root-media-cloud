@@ -52,8 +52,8 @@ jobs:
       - name: Create 3-second camera-motion GIF
         run: |
           ffmpeg -y -loop 1 -i output/sdxs-gif/sdxs-gif-keyframe.png \
-            -vf "zoompan=z='min(zoom+0.00155,1.11)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=72:s=512x512:fps=24,split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=sierra2_4a" \
-            -t 3 -loop 0 output/sdxs-gif/sdxs-camera-motion-3s.gif
+            -filter_complex "[0:v]zoompan=z='min(zoom+0.00155,1.11)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=72:s=512x512:fps=24,split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=sierra2_4a[v]" \
+            -map "[v]" -frames:v 72 -loop 0 output/sdxs-gif/sdxs-camera-motion-3s.gif
           ffprobe -v error -select_streams v:0 -show_entries stream=width,height,nb_frames,r_frame_rate -of default=nw=1 output/sdxs-gif/sdxs-camera-motion-3s.gif
           ls -lh output/sdxs-gif/
 
