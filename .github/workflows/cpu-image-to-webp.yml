@@ -1,0 +1,136 @@
+name: CPU Image → Animated WebP (FastSD OpenVINO)
+
+on:
+  push:
+    branches:
+      - feat/cpu-image-to-webp-pipeline-20270101
+    paths:
+      - '.github/workflows/cpu-image-to-webp.yml'
+      - 'tools/cpu-image-webp/**'
+      - 'register/CPU_IMAGE_TO_WEBP_PIPELINE_20270101.md'
+  workflow_dispatch:
+    inputs:
+      model:
+        description: FastSD OpenVINO model ID
+        required: true
+        default: rupeshs/flux2-klein-4b-int4-ov
+        type: choice
+        options:
+          - rupeshs/flux2-klein-4b-int4-ov
+          - rupeshs/sdxl-turbo-openvino-int8
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cpu-image-webp-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      DEVICE: CPU
+      HF_HOME: ${{ runner.temp }}/hf-home
+      OPENVINO_MODEL: ${{ inputs.model || 'rupeshs/flux2-klein-4b-int4-ov' }}
+      OUT_DIR: ${{ github.workspace }}/image-output
+      IMAGE_WIDTH: '512'
+      IMAGE_HEIGHT: '512'
+      IMAGE_STEPS: ${{ inputs.model == 'rupeshs/sdxl-turbo-openvino-int8' && '1' || '4' }}
+      IMAGE_SEED: '20270101'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Show runner resources and enforce disk guard
+        run: |
+          echo "CPU: $(nproc)"
+          free -h
+          df -h
+          AVAILABLE_KB=$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')
+          if [ "$AVAILABLE_KB" -lt 9000000 ]; then
+            echo "::error::Less than 9 GB free before model download; refusing a likely disk-exhaustion run."
+            exit 1
+          fi
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+
+      - name: Cache Hugging Face model files
+        uses: actions/cache@0c45773b623bea8c8e75f6c82b208c3cf94ea4f9
+        with:
+          path: ${{ env.HF_HOME }}
+          key: fastsd-openvino-${{ env.OPENVINO_MODEL }}-rev-main-v1
+          restore-keys: |
+            fastsd-openvino-${{ env.OPENVINO_MODEL }}-
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -n 2
+          ffmpeg -hide_banner -encoders | grep -q libwebp
+
+      - name: Install FastSD CPU runtime
+        run: |
+          git clone --depth 1 https://github.com/rupeshs/fastsdcpu.git "$RUNNER_TEMP/fastsdcpu"
+          cd "$RUNNER_TEMP/fastsdcpu"
+          python -m pip install --upgrade uv
+          uv venv --python 3.11 env
+          source env/bin/activate
+          uv pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
+          grep -vE '^\s*(#|PyQt5)' requirements.txt | grep -v '^\s*$' > "$RUNNER_TEMP/fastsd-requirements.txt"
+          uv pip install -r "$RUNNER_TEMP/fastsd-requirements.txt"
+          python -c "import openvino, diffusers, torch; print('OpenVINO',openvino.__version__,'Diffusers',diffusers.__version__,'Torch',torch.__version__)"
+          echo "FASTSD_DIR=$RUNNER_TEMP/fastsdcpu" >> "$GITHUB_ENV"
+
+      - name: Generate PNG and animate WebP
+        run: |
+          source "$FASTSD_DIR/env/bin/activate"
+          python tools/cpu-image-webp/run_fastsd_image.py
+
+      - name: Validate PNG, WebP, and checksums
+        run: |
+          test -s image-output/sanskaroot-cpu-hero.png
+          test -s image-output/sanskaroot-cpu-hero-zoom.webp
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          p=Path("image-output/sanskaroot-cpu-hero.png")
+          with Image.open(p) as im:
+              im.verify()
+          with Image.open("image-output/sanskaroot-cpu-hero-zoom.webp") as im:
+              assert im.format == "WEBP", im.format
+              assert im.is_animated, "WebP is not animated"
+              assert im.n_frames == 75, im.n_frames
+              assert im.size == (512,512), im.size
+              print("WEBP QC PASS", im.size, "frames", im.n_frames, "duration_ms", im.info.get("duration"))
+          PY
+          sha256sum image-output/*
+
+      - name: Publish PNG and animated WebP to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="cpu-image-webp-${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" \
+            image-output/sanskaroot-cpu-hero.png \
+            image-output/sanskaroot-cpu-hero-zoom.webp \
+            image-output/image_webp_qc.json \
+            --title "CPU Image → Animated WebP ${GITHUB_RUN_NUMBER}" \
+            --notes "FastSD CPU/OpenVINO image-generation pilot. PNG source + FFmpeg zoom-only animated WebP. See QC JSON for model, timing, metadata and SHA-256." \
+            --latest=false
+          gh release view "$TAG" --json url,assets
+
+      - name: Upload diagnostic logs only
+        if: always()
+        uses: actions/upload-artifact@ea8e8e7ab7b9e9a1c7e7d4d4fca7e2d1a6a3f7e5c
+        with:
+          name: cpu-image-webp-diagnostics-${{ github.run_number }}
+          path: |
+            image-output/image_webp_qc.json
+          if-no-files-found: ignore
+          retention-days: 3
