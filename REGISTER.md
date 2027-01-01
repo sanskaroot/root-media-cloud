@@ -2356,3 +2356,69 @@ Build a free-first, reusable Visual Asset Engine for Root Media Cloud / Sanskaro
 - **BLOCKERS:** user-owned fork URLs/selection; full license/dependency/security audit; proof export tests; final architecture decision.
 - **NEXT ACTION:** user forks or confirms selected repositories and shares the fork URLs. Then read each upstream and fork register-first before any implementation.
 
+
+
+## Visual Asset Engine — Sanskaroot fork inventory and Root Media Cloud links — 2027-01-01
+
+**REGISTER UPDATE FIRST — repository inventory verified from the authenticated GitHub account `sanskaroot` before any source integration.**
+
+### 1. Verified user-owned repositories
+
+The authenticated GitHub repository listing returned the following nine visual-tool repositories under `sanskaroot`. All nine are visible, public repositories with owner/admin access. Their default branches are recorded below.
+
+| Tool / repository | Sanskaroot repository link | Upstream source | Default branch | Intended role |
+|---|---|---|---|---|
+| OpenTempl | https://github.com/sanskaroot/opentempl | https://github.com/noah-thing/opentempl | `main` | Template-based PNG, title cards, posters and infographics |
+| Graphite | https://github.com/sanskaroot/Graphite | https://github.com/GraphiteEditor/Graphite | `master` | Procedural node-based vector/raster design |
+| HyCanvas | https://github.com/sanskaroot/HyCanvas | https://github.com/hyscaler/HyCanvas | `development` | Self-hosted collaborative design studio; AGPL review gate |
+| GIMP | https://github.com/sanskaroot/gimp | https://github.com/GNOME/gimp | `master` | Raster image editing, compositing, masks and PNG processing |
+| MyPaint | https://github.com/sanskaroot/mypaint | https://github.com/mypaint/mypaint | `master` | Digital painting, brushwork and illustration |
+| SVG-Edit | https://github.com/sanskaroot/svgedit | https://github.com/SVG-Edit/svgedit | `master` | Lightweight SVG editing and vector assets |
+| Penpot | https://github.com/sanskaroot/penpot | https://github.com/penpot/penpot | `develop` | Browser-based design studio and design systems |
+| Bforartists | https://github.com/sanskaroot/Bforartists | https://github.com/Bforartists/Bforartists | `master` | Blender-derived 3D authoring interface/workflow |
+| Godot | https://github.com/sanskaroot/godot | https://github.com/godotengine/godot | `master` | Real-time interactive 2D/3D scenes and applications |
+
+**Inventory evidence:** GitHub authenticated account login = `sanskaroot`; account repository listing returned all nine exact `sanskaroot/<name>` repositories, each with the default branch above and public visibility. The repositories have been linked here by their canonical GitHub URLs. The current connector's repository metadata response does not expose the fork `parent/source` fields, so upstream parentage is recorded from the exact upstream/fork name mapping but has not been independently verified from those API fields.
+
+### 2. Not forked / canonical-source exception list
+
+The following three were not present in the authenticated `sanskaroot` repository inventory and are therefore **not recorded as forked**:
+
+- **Krita:** canonical source https://invent.kde.org/graphics/krita ; GitHub mirror https://github.com/KDE/krita is read-only.
+- **Inkscape:** canonical source https://gitlab.com/inkscape/inkscape ; GitHub is not the canonical project source.
+- **Blender:** canonical source https://projects.blender.org/blender/blender ; GitHub mirror https://github.com/blender/blender is read-only.
+
+These are optional source/mirror exceptions, not blockers for registering the nine repositories above. No further fork is required for this inventory task.
+
+### 3. Root Media Cloud integration map
+
+Root Media Cloud remains the master controller and integration boundary. The nine repositories are independent upstream/fork workspaces; they are not copied into the Root Media Cloud Git history.
+
+- **Template/design:** OpenTempl (primary candidate), Penpot (browser-based design workspace), HyCanvas (standalone-only pending AGPL and infrastructure review).
+- **Raster/painting:** GIMP (general raster processing), MyPaint (illustration/painting).
+- **Vector:** SVG-Edit (lightweight SVG editing); preserve SVG as editable master and export PNG for delivery.
+- **Procedural graphics:** Graphite (optional node-based design evaluation).
+- **3D:** Bforartists (optional Blender-derived alternative); keep the existing Blender production pipeline as the primary genuine 3D renderer until a measured replacement passes.
+- **Interactive real-time scenes:** Godot (separate specialist path; not a default video renderer).
+
+**Linking rule:** Root Media Cloud may invoke approved tools through a narrow adapter, CLI/API/MCP or separately hosted service after audit. Do not vendor complete repositories, add submodules, trigger builds, deploy services or expose network endpoints merely because a repository is linked in this register.
+
+### 4. License, security and integration gates
+
+- Treat every fork's current license and upstream license as **pending version-specific verification** before redistribution, embedding or network deployment. Preserve LICENSE, NOTICE, attribution, trademarks, fonts, icons and bundled media notices.
+- HyCanvas is a mandatory legal/architecture review before any network-accessible modified deployment because AGPL obligations may apply.
+- Inspect dependency lockfiles, build scripts, install/postinstall hooks, network access, security advisories, export quality, offline behavior and Windows/Linux compatibility before installation.
+- Free-first: no paid APIs, cloud services, new credentials, subscriptions or unexpected billing.
+- No production deployment, source import, submodule, destructive change, workflow change or public endpoint without explicit approval.
+- Keep Blender, TTS, narration, existing render workflows, Releases and YouTube publishing untouched by this registry update.
+
+### 5. Status and evidence
+
+- **IMPLEMENTED:** repository inventory and links added to this register.
+- **INTEGRATED:** no tool source code, package, submodule, API adapter or service has been integrated into Root Media Cloud.
+- **REUSED:** none newly invoked; existing media/render pipelines remain unchanged.
+- **TEST EVIDENCE:** authenticated GitHub account listing returned 33 repositories total; all nine named visual-tool repositories were present under owner `sanskaroot`, public visibility, with default branches recorded above. Register write and subsequent readback are required for final confirmation.
+- **SECURITY & EXECUTION-BOUNDARY:** documentation/link-only change; no clone, build, install, credential, deployment, billing, release, render or publishing action.
+- **SHA:** to be filled from the successful GitHub commit and readback below.
+- **BLOCKERS:** per-repository license/dependency/security audits; proof exports; adapter architecture; tool selection for production.
+- **STATUS:** REGISTRY/LINKS ONLY — implementation and runtime integration remain NOT STARTED.
