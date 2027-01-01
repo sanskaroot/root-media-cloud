@@ -68,7 +68,7 @@ jobs:
         run: |
           set -euo pipefail
           # GitHub-hosted Ubuntu images do not guarantee FFmpeg is preinstalled.
-          # Install only the missing FFmpeg package; avoid broad apt-get update.
+          # Refresh package indexes only when FFmpeg is missing to avoid stale mirror metadata.
           if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
             echo "FFmpeg/ffprobe missing; refreshing Ubuntu package indexes before installing FFmpeg."
             sudo apt-get update
@@ -96,15 +96,16 @@ jobs:
           set -euo pipefail
           mkdir -p work/assets evidence/printing-again motion/printing-again/assets renders/printing-again
           if [ "$INPUT_CACHE_HIT" = "true" ] && [ -s work/narration.mp3 ] && [ "$(find work/assets -maxdepth 1 -type f -name '*.png' | wc -l)" -eq 43 ]; then
-            echo "RMC_INPUT_CACHE_STATUS=HIT"
+            CACHE_STATUS=HIT
           else
-            echo "RMC_INPUT_CACHE_STATUS=MISS"
+            CACHE_STATUS=MISS
             rm -f work/narration.mp3
             find work/assets -maxdepth 1 -type f -name '*.png' -delete
             curl --fail --location --silent --show-error 'https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-maya2-tts/why-companies-printing-again-suraj-maya2.mp3' -o work/narration.mp3
             gh release download why-companies-printing-again-sd-turbo --repo sanskaroot/root-media-cloud --pattern '*.png' --dir work/assets
           fi
-          echo "RMC_INPUT_CACHE_STATUS=$( [ "$INPUT_CACHE_HIT" = "true" ] && echo HIT || echo MISS )" >> "$GITHUB_ENV"
+          echo "RMC_INPUT_CACHE_STATUS=$CACHE_STATUS" >> "$GITHUB_ENV"
+          echo "Verified input cache status: $CACHE_STATUS"
           image_count=$(find work/assets -maxdepth 1 -type f -name '*.png' | wc -l)
           test "$image_count" -eq 43 || { echo "Expected 43 PNGs, got $image_count"; exit 1; }
           ffmpeg -v error -i work/narration.mp3 -f null -
@@ -270,6 +271,7 @@ jobs:
           assert len(sb.get('scenes',[]))==43 and len(sb.get('captions',[]))>0
           assert abs(float(sb['audio_duration'])-duration)<0.001
           assert Path('motion/printing-again/index.html').is_file()
+          assert (Path('motion/printing-again/assets')/'NotoSansDevanagari-Regular.ttf').is_file()
           assert Path('evidence/printing-again/contact-sheet.jpg').is_file()
           assets=Path('motion/printing-again/assets')
           missing=[s['filename'] for s in sb['scenes'] if not (assets/s['filename']).is_file()]
