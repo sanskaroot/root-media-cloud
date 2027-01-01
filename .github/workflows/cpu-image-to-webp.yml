@@ -14,7 +14,7 @@ permissions:
 
 concurrency:
   group: cpu-image-webp-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   generate:
