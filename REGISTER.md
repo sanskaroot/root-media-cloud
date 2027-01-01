@@ -2740,3 +2740,15 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - Acceptance: actual 3 PNGs must decode, be exactly 720×1280, contain real transparent pixels, and pass visual quality review. Only then may the 245-word batch be considered.
 - CPU feasibility is not assumed: ComfyUI diffusion inference may be too slow or exceed GitHub runner limits. If it fails, report actual evidence; do not fabricate PNGs or replace the premium-image requirement with placeholders.
 - **STATUS:** REGISTERED; 720p implementation and CPU feasibility run pending.
+
+
+### 720p CPU-first word PNG implementation — 2027-01-01
+
+- **IMPLEMENTED:** inventory, ComfyUI runner and guide changed from 1080×1920 to **720×1280 portrait**, preserving 245 individual word-occurrence IDs.
+- **INTEGRATED:** runner defaults to 720×1280 and checks actual PNG dimensions; transparency remains mandatory for final output.
+- **REUSED:** existing ComfyUI API client and scene-specific prompts; no model/provider added.
+- **TEST EVIDENCE:** GitHub readback confirms runner width/height defaults and dynamic dimension validation; inventory confirms 245 entries and 720×1280 canvas. Commits: inventory `59e14fb26a2f457b7c26b04ae927ae5a8f5f87cd`; runner `8fe015d973794d81ff1617ed49909e3189b117b4`; guide `ba75bb142c108bdce34e57c17156ae522c66dbe1`.
+- **SECURITY & EXECUTION-BOUNDARY:** no paid GPU, RunPod, external credential, model download, laptop execution, or secret committed.
+- **BLOCKERS:** no live ComfyUI API runtime, checkpoint weights, or API workflow JSON available; GitHub connector has no Actions workflow-dispatch operation. No actual generation has run.
+- **OUTPUT TRUTH:** 0/245 PNGs generated. A three-word CPU pilot is still pending; do not mark GREEN until files exist and pass PNG/dimension/alpha/visual QC.
+- **STATUS:** PARTIAL.
