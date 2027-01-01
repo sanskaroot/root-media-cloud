@@ -2417,8 +2417,9 @@ Root Media Cloud remains the master controller and integration boundary. The nin
 - **IMPLEMENTED:** repository inventory and links added to this register.
 - **INTEGRATED:** no tool source code, package, submodule, API adapter or service has been integrated into Root Media Cloud.
 - **REUSED:** none newly invoked; existing media/render pipelines remain unchanged.
-- **TEST EVIDENCE:** authenticated GitHub account listing returned 33 repositories total; all nine named visual-tool repositories were present under owner `sanskaroot`, public visibility, with default branches recorded above. Register write and subsequent readback are required for final confirmation.
+- **TEST EVIDENCE:** authenticated GitHub account listing returned 33 repositories total; all nine named visual-tool repositories were present under owner `sanskaroot`, public visibility, with default branches recorded above. Post-write readback confirmed all nine exact URLs and the complete inventory section.
 - **SECURITY & EXECUTION-BOUNDARY:** documentation/link-only change; no clone, build, install, credential, deployment, billing, release, render or publishing action.
-- **SHA:** to be filled from the successful GitHub commit and readback below.
+- **COMMIT SHA:** `543c30d8a05e370873086116c651dc5d9bd76e63`.
+- **REGISTER BLOB SHA (readback):** `bce97baa89ce86e43e35a22f56293f7659894616`.
 - **BLOCKERS:** per-repository license/dependency/security audits; proof exports; adapter architecture; tool selection for production.
-- **STATUS:** REGISTRY/LINKS ONLY — implementation and runtime integration remain NOT STARTED.
+- **STATUS:** REGISTRY/LINKS GREEN — implementation and runtime integration remain NOT STARTED.
