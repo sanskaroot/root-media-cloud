@@ -1,0 +1,236 @@
+[
+  {
+    "id": "washing-machine-hero-washing-machine",
+    "scene_id": "01",
+    "token_id": "washing-machine-hero-washing-machine",
+    "reuse_key": "washing-machine-hero-washing-machine",
+    "concept": "वॉशिंग मशीन",
+    "semantic_tags": [
+      "washing-machine",
+      "washing-machine",
+      "laundry-appliance"
+    ],
+    "prompt": "Premium cinematic Indian home-safety documentary still, vertical 9:16. A realistic modern household washing machine in a modest Indian laundry area, cinematic documentary lighting, no brand. Realistic materials, clear central subject, deep neutral shadows with restrained amber safety highlights, crisp professional photography, no text, no logos, no watermark. Do not depict anyone touching a live appliance or performing electrical repair."
+  },
+  {
+    "id": "washing-machine-hero-electric-shock",
+    "scene_id": "02",
+    "token_id": "washing-machine-hero-electric-shock",
+    "reuse_key": "washing-machine-hero-electric-shock",
+    "concept": "बिजली का झटका",
+    "semantic_tags": [
+      "electric-shock",
+      "electric-shock",
+      "electrical-hazard"
+    ],
+    "prompt": "Premium cinematic Indian home-safety documentary still, vertical 9:16. A dramatic but non-graphic visual of a hand stopping short of a metal appliance with a subtle electric spark reflection, no contact or injury. Realistic materials, clear central subject, deep neutral shadows with restrained amber safety highlights, crisp professional photography, no text, no logos, no watermark. Do not depict anyone touching a live appliance or performing electrical repair."
+  },
+  {
+    "id": "washing-machine-hero-haryana-incident",
+    "scene_id": "03",
+    "token_id": "washing-machine-hero-haryana-incident",
+    "reuse_key": "washing-machine-hero-haryana-incident",
+    "concept": "हरियाणा की घटना",
+    "semantic_tags": [
+      "haryana-incident",
+      "haryana",
+      "home-safety"
+    ],
+    "prompt": "Premium cinematic Indian home-safety documentary still, vertical 9:16. A respectful exterior establishing shot of a modest North Indian home in winter, documentary realism, no identifiable people. Realistic materials, clear central subject, deep neutral shadows with restrained amber safety highlights, crisp professional photography, no text, no logos, no watermark. Do not depict anyone touching a live appliance or performing electrical repair."
+  },
+  {
+    "id": "washing-machine-hero-metal-body",
+    "scene_id": "04",
+    "token_id": "washing-machine-hero-metal-body",
+    "reuse_key": "washing-machine-hero-metal-body",
+    "concept": "मशीन की धातु बॉडी",
+    "semantic_tags": [
+      "metal-body",
+      "metal-casing",
+      "appliance-body"
+    ],
+    "prompt": "Premium cinematic Indian home-safety documentary still, vertical 9:16. Close-up of the metal outer casing and control panel edge of a washing machine, detailed realistic texture. Realistic materials, clear central subject, deep neutral shadows with restrained amber safety highlights, crisp professional photography, no text, no logos, no watermark. Do not depict anyone touching a live appliance or performing electrical repair."
+  },
+  {
+    "id": "washing-machine-hero-internal-wire",
+    "scene_id": "05",
+    "token_id": "washing-machine-hero-internal-wire",
+    "reuse_key": "washing-machine-hero-internal-wire",
+    "concept": "अंदर का तार",
+    "semantic_tags": [
+      "internal-wire",
+      "internal-wiring",
+      "electrical-wiring"
+    ],
+    "prompt": "Premium cinematic Indian home-safety documentary still, vertical 9:16. Safe educational cutaway illustration of insulated wires and motor components inside a washing machine, no exposed live terminals. Realistic materials, clear central subject, deep neutral shadows with restrained amber safety highlights, crisp professional photography, no text, no logos, no watermark. Do not depict anyone touching a live appliance or performing electrical repair."
+  },
+  {
+    "id": "washing-machine-hero-three-pin-plug",
+    "scene_id": "06",
+    "token_id": "washing-machine-hero-three-pin-plug",
+    "reuse_key": "washing-machine-hero-three-pin-plug",
+    "concept": "तीन-पिन प्लग",
+    "semantic_tags": [
+      "three-pin-plug",
+      "three-pin-plug",
+      "plug"
+    ],
+    "prompt": "Premium cinematic Indian home-safety documentary still, vertical 9:16. Close-up of a standard Indian three-pin electrical plug, clearly showing the longer earth pin, neutral studio background. Realistic materials, clear central subject, deep neutral shadows with restrained amber safety highlights, crisp professional photography, no text, no logos, no watermark. Do not depict anyone touching a live appliance or performing electrical repair."
+  },
+  {
+    "id": "washing-machine-hero-earth-pin",
+    "scene_id": "07",
+    "token_id": "washing-machine-hero-earth-pin",
+    "reuse_key": "washing-machine-hero-earth-pin",
+    "concept": "अर्थिंग पिन",
+    "semantic_tags": [
+      "earth-pin",
+      "earth-pin",
+      "earthing"
+    ],
+    "prompt": "Premium cinematic Indian home-safety documentary still, vertical 9:16. Macro view of the earth pin of a three-pin plug highlighted with a subtle amber glow, no text. Realistic materials, clear central subject, deep neutral shadows with restrained amber safety highlights, crisp professional photography, no text, no logos, no watermark. Do not depict anyone touching a live appliance or performing electrical repair."
+  },
+  {
+    "id": "washing-machine-hero-earthing-wire",
+    "scene_id": "08",
+    "token_id": "washing-machine-hero-earthing-wire",
+    "reuse_key": "washing-machine-hero-earthing-wire",
+    "concept": "अर्थिंग वायर",
+    "semantic_tags": [
+      "earthing-wire",
+      "earthing",
+      "protective-earth"
+    ],
+    "prompt": "Premium cinematic Indian home-safety documentary still, vertical 9:16. A cutaway educational view of a properly earthed household electrical installation, protective earth conductor leading to ground, clean technical realism. Realistic materials, clear central subject, deep neutral shadows with restrained amber safety highlights, crisp professional photography, no text, no logos, no watermark. Do not depict anyone touching a live appliance or performing electrical repair."
+  },
+  {
+    "id": "washing-machine-hero-two-pin-adapter",
+    "scene_id": "09",
+    "token_id": "washing-machine-hero-two-pin-adapter",
+    "reuse_key": "washing-machine-hero-two-pin-adapter",
+    "concept": "दो-पिन अडैप्टर",
+    "semantic_tags": [
+      "two-pin-adapter",
+      "two-pin-adapter",
+      "unsafe-adapter"
+    ],
+    "prompt": "Premium cinematic Indian home-safety documentary still, vertical 9:16. A two-pin adapter beside a three-pin appliance plug on a clean tabletop, cautionary composition, no brand. Realistic materials, clear central subject, deep neutral shadows with restrained amber safety highlights, crisp professional photography, no text, no logos, no watermark. Do not depict anyone touching a live appliance or performing electrical repair."
+  },
+  {
+    "id": "washing-machine-hero-wet-floor",
+    "scene_id": "10",
+    "token_id": "washing-machine-hero-wet-floor",
+    "reuse_key": "washing-machine-hero-wet-floor",
+    "concept": "गीला फर्श",
+    "semantic_tags": [
+      "wet-floor",
+      "wet-floor",
+      "water-hazard"
+    ],
+    "prompt": "Premium cinematic Indian home-safety documentary still, vertical 9:16. A wet tiled laundry-room floor near a washing machine, realistic water reflections, no person touching appliance. Realistic materials, clear central subject, deep neutral shadows with restrained amber safety highlights, crisp professional photography, no text, no logos, no watermark. Do not depict anyone touching a live appliance or performing electrical repair."
+  },
+  {
+    "id": "washing-machine-hero-bare-feet",
+    "scene_id": "11",
+    "token_id": "washing-machine-hero-bare-feet",
+    "reuse_key": "washing-machine-hero-bare-feet",
+    "concept": "नंगे पैर",
+    "semantic_tags": [
+      "bare-feet",
+      "bare-feet",
+      "electrical-safety"
+    ],
+    "prompt": "Premium cinematic Indian home-safety documentary still, vertical 9:16. A pair of bare feet kept at a safe distance from a wet laundry floor and appliance, non-graphic safety illustration. Realistic materials, clear central subject, deep neutral shadows with restrained amber safety highlights, crisp professional photography, no text, no logos, no watermark. Do not depict anyone touching a live appliance or performing electrical repair."
+  },
+  {
+    "id": "washing-machine-hero-warning-tingle",
+    "scene_id": "12",
+    "token_id": "washing-machine-hero-warning-tingle",
+    "reuse_key": "washing-machine-hero-warning-tingle",
+    "concept": "हल्की झनझनाहट",
+    "semantic_tags": [
+      "warning-tingle",
+      "electric-tingle",
+      "warning-sign"
+    ],
+    "prompt": "Premium cinematic Indian home-safety documentary still, vertical 9:16. A person noticing a subtle tingling sensation and stepping away from a washing machine, non-graphic, no visible injury. Realistic materials, clear central subject, deep neutral shadows with restrained amber safety highlights, crisp professional photography, no text, no logos, no watermark. Do not depict anyone touching a live appliance or performing electrical repair."
+  },
+  {
+    "id": "washing-machine-hero-power-switch",
+    "scene_id": "13",
+    "token_id": "washing-machine-hero-power-switch",
+    "reuse_key": "washing-machine-hero-power-switch",
+    "concept": "मेन स्विच",
+    "semantic_tags": [
+      "power-switch",
+      "power-switch",
+      "isolation"
+    ],
+    "prompt": "Premium cinematic Indian home-safety documentary still, vertical 9:16. A household electrical switchboard with a clearly isolated appliance switch, safe dry setting, no labels. Realistic materials, clear central subject, deep neutral shadows with restrained amber safety highlights, crisp professional photography, no text, no logos, no watermark. Do not depict anyone touching a live appliance or performing electrical repair."
+  },
+  {
+    "id": "washing-machine-hero-licensed-electrician",
+    "scene_id": "14",
+    "token_id": "washing-machine-hero-licensed-electrician",
+    "reuse_key": "washing-machine-hero-licensed-electrician",
+    "concept": "इलेक्ट्रीशियन से जांच",
+    "semantic_tags": [
+      "licensed-electrician",
+      "electrician",
+      "electrical-inspection"
+    ],
+    "prompt": "Premium cinematic Indian home-safety documentary still, vertical 9:16. A qualified Indian electrician testing a household earthing point with professional test equipment, safe working practice. Realistic materials, clear central subject, deep neutral shadows with restrained amber safety highlights, crisp professional photography, no text, no logos, no watermark. Do not depict anyone touching a live appliance or performing electrical repair."
+  },
+  {
+    "id": "washing-machine-hero-rccb-device",
+    "scene_id": "15",
+    "token_id": "washing-machine-hero-rccb-device",
+    "reuse_key": "washing-machine-hero-rccb-device",
+    "concept": "RCCB सुरक्षा",
+    "semantic_tags": [
+      "rccb-device",
+      "rccb",
+      "residual-current-device"
+    ],
+    "prompt": "Premium cinematic Indian home-safety documentary still, vertical 9:16. A realistic RCCB residual-current protection device installed inside a household distribution board, no brand or readable text. Realistic materials, clear central subject, deep neutral shadows with restrained amber safety highlights, crisp professional photography, no text, no logos, no watermark. Do not depict anyone touching a live appliance or performing electrical repair."
+  },
+  {
+    "id": "washing-machine-hero-dry-footwear",
+    "scene_id": "16",
+    "token_id": "washing-machine-hero-dry-footwear",
+    "reuse_key": "washing-machine-hero-dry-footwear",
+    "concept": "सूखी चप्पल",
+    "semantic_tags": [
+      "dry-footwear",
+      "dry-footwear",
+      "safety-footwear"
+    ],
+    "prompt": "Premium cinematic Indian home-safety documentary still, vertical 9:16. A pair of dry rubber-soled slippers placed neatly outside a laundry area, clean bright safety visual. Realistic materials, clear central subject, deep neutral shadows with restrained amber safety highlights, crisp professional photography, no text, no logos, no watermark. Do not depict anyone touching a live appliance or performing electrical repair."
+  },
+  {
+    "id": "washing-machine-hero-family-safety",
+    "scene_id": "17",
+    "token_id": "washing-machine-hero-family-safety",
+    "reuse_key": "washing-machine-hero-family-safety",
+    "concept": "परिवार की सुरक्षा",
+    "semantic_tags": [
+      "family-safety",
+      "family-safety",
+      "home-safety"
+    ],
+    "prompt": "Premium cinematic Indian home-safety documentary still, vertical 9:16. An Indian family in a safe, dry laundry area, parent explaining appliance safety to another family member, warm documentary photography. Realistic materials, clear central subject, deep neutral shadows with restrained amber safety highlights, crisp professional photography, no text, no logos, no watermark. Do not depict anyone touching a live appliance or performing electrical repair."
+  },
+  {
+    "id": "washing-machine-hero-safe-home",
+    "scene_id": "18",
+    "token_id": "washing-machine-hero-safe-home",
+    "reuse_key": "washing-machine-hero-safe-home",
+    "concept": "सुरक्षित घर",
+    "semantic_tags": [
+      "safe-home",
+      "safe-home",
+      "electrical-safety"
+    ],
+    "prompt": "Premium cinematic Indian home-safety documentary still, vertical 9:16. A bright modern Indian home laundry corner with properly installed appliance, neat wiring and safe dry floor, hopeful cinematic ending. Realistic materials, clear central subject, deep neutral shadows with restrained amber safety highlights, crisp professional photography, no text, no logos, no watermark. Do not depict anyone touching a live appliance or performing electrical repair."
+  }
+]
