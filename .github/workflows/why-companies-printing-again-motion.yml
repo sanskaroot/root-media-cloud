@@ -1,7 +1,7 @@
 name: Printing Again — Voice-Synced 3D Motion
 on:
   push:
-    branches: [main]
+    branches: [main, 'fix/printing-again-merge-ready-20270102']
     paths:
       - 'tools/why-companies-printing-again/**'
       - '.github/workflows/why-companies-printing-again-motion.yml'
