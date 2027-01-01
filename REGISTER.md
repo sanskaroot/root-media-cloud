@@ -2063,32 +2063,6 @@ Keep a high-quality, regenerable master and derive delivery formats from it. Do 
 - **Status:** workflow IMPLEMENTED / source readback GREEN / runtime preflight PENDING.
 
 
-## Howrah Bridge + Gutka — authoritative 22-clip natural-motion footage plan correction — 2026-12-31
-
-**User clarification:** The production details supplied in the latest message are the authoritative requirements for THIS video. They supersede the earlier Blender-only 29-shot asset proposal as the primary motion-footage plan.
-
-### Locked production architecture
-- **Primary natural-motion footage:** 22 separately generated Wan 2.2 video clips, each approximately 5–6 seconds; expected raw coverage 110–132 seconds.
-- **Structure:** 11 narration scenes / visual blocks; plan for two moving clips per block, then cut to the actual spoken timing. The 10-second block is a planning unit, not permission to stretch speech or add dead air.
-- **Video quality target:** vertical 9:16, 1080×1920, 24 or 30 fps as supported consistently by the selected generator and v7.4 ingest. No text, subtitles, watermark or logo baked into generated footage.
-- **Natural-motion rule:** every clip must contain real subject/environment/camera motion. No still-photo zoom, slideshow or HyperFrames-only simulation passed off as natural 3D footage.
-- **Specialist 3D:** Blender / Three.js may create genuine technical 3D assets or cutaways (bridge structure, hangers, protective hood, 6mm/3mm cover comparison, fibreglass cover, medical illustration) where generated footage cannot preserve technical accuracy. They are supporting shots, not a replacement for the 22 natural-motion clips.
-- **Assembly:** Explainer Engine v7.4 owns timeline, scene composition, captions, transitions, sound design and final MP4. HyperFrames/GSAP is an assembly/overlay tool, not the source of the photorealistic moving footage.
-- **Audio:** reuse only the existing howrah-bridge-3d-voice-v1 Release and hash-verified Maya2 suraj_maya2 voice. No TTS call or voice regeneration in render retries.
-- **Footage handoff:** user generates the 22 MP4 clips and uploads them to GitHub Release tag howrah-bridge-3d-footage-v1 with exact names clip_01.mp4 … clip_22.mp4. Assistant must download/read back and verify every clip's presence, decode, duration, resolution, fps, codec and checksum before v7.4 assembly. Never assume assets exist from a planned list.
-- **Factual guardrails:** 6mm → ~3mm applies only to protective steel covers in historical reporting; do not imply primary bridge steel was halved or that the bridge was about to collapse. No real-person spitting, brand/product promotion, or graphic medical imagery. Quitline digits must remain 1800-112-356.
-
-### Cost and execution boundary
-- The prior estimate of approximately US$0.53 for 22 Wan 2.2 clips using existing Modal H100 compute is an estimate only, not an approved spend.
-- No Modal/Wan generation, metered compute, new subscription, paid fallback or workflow dispatch is authorized by this clarification alone. Explicit cost approval is still required before any paid generation initiated by the assistant.
-- User-generated footage uploaded to the named Release can be processed after verification; no additional AI footage generation is needed or permitted unless separately approved.
-- The earlier .github/workflows/howrah-bridge-gutka-blender-preflight.yml remains a manual environment-check utility only. It is not the primary production render path and has not been dispatched.
-- The previous 29-shot Blender-only plan is SUPERSEDED for primary natural-motion footage. Retain it only as optional technical 3D supplement guidance; do not run its full render sequence.
-- No footage Release is currently confirmed by this registration; do not claim the 22 clips have been created or uploaded.
-
-**Status:** ARCHITECTURE LOCKED / EXISTING VOICE REUSE LOCKED / 22 USER-GENERATED CLIPS PENDING / V7.4 ASSEMBLY PENDING / PAID GENERATION NOT APPROVED.
-
-
 ## Howrah Bridge + Gutka — clarification: Blender remains the production renderer — 2026-12-31
 
 - **User correction:** The previously pasted 22-clip Wan 2.2 / v7.4 description was supplied as reference/context only. It is NOT an instruction to switch this production to Wan or to make the user generate 22 clips.
@@ -2098,3 +2072,22 @@ Keep a high-quality, regenerable master and derive delivery formats from it. Do 
 - **VOICE:** reuse the existing mastered Maya2 suraj_maya2 voice and WAV scene segments; no TTS regeneration.
 - **PLAN CORRECTION:** detailed plan will be corrected to remove the Wan 22-clip plan as an execution path. Keep the 22-clip message only as reference material; do not implement it.
 - **STATUS:** Blender-only production path reconfirmed; preflight pending; no paid generation authorized or required.
+
+
+## Howrah Bridge + Gutka — Blender proof-render implementation registration — 2027-01-01
+
+**Register-first authorization:** Proceed with a free GitHub Actions Blender proof render, using the already verified Blender 5.2.5 runner. This is a visual proof gate, not authorization for paid services or full production rendering.
+
+- **Primary renderer:** Blender only; genuine animated 3D geometry, camera motion and object/environment animation. Locked Balanced + Hybrid style.
+- **Proof outputs:** four short low-resolution vertical MP4s: (1) bridge environment, (2) engineering hanger/hood cutaway, (3) non-graphic medical tissue illustration, and (4) Hindi typography motion.
+- **Render target:** 540×960, 24 fps, approximately 3 seconds per proof. Final production remains 1080×1920, 30 fps, 9:16, 29 registered shots and 107.448-second narration timeline.
+- **Voice:** reuse canonical Release `howrah-bridge-3d-voice-v1`; proof render is visual-only. Do not download/regenerate/modify narration in this proof stage.
+- **Runner:** GitHub-hosted Ubuntu 24.04, pinned Blender 5.2.5. No local laptop rendering, paid compute, Wan/Modal, new credentials or TTS calls.
+- **Evidence:** upload rendered proof MP4s, render log, and machine-readable QC (codec/dimensions/fps/duration/full decode) as a short-retention Actions artifact.
+- **Acceptance gate:** verify all four MP4s decode, are vertical, have expected duration and show actual motion. Human visual review is still required before full 29-shot production.
+- **Execution boundary:** manual workflow_dispatch only; no publishing, Release mutation, or full production render. Do not claim proof success until an actual Actions run and artifact are verified.
+- **Existing preflight evidence:** workflow `.github/workflows/howrah-bridge-gutka-blender-preflight.yml`; runs #1 `52997772919` and #2 `53064635212`, both successful. Blender 5.2.5 startup, native WebP, FFmpeg GIF encoder and WebP encoder/muxer passed. This validates the environment only, not rendered scenes.
+
+**Next:** implement the proof scene script and manual proof workflow; then run and inspect the actual artifact.
+
+**Status:** REGISTERED / PROOF IMPLEMENTATION PENDING.
