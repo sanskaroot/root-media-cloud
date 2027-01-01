@@ -250,3 +250,18 @@ Use them only when storyboard relevance and image QC justify it; do not force ev
 - Local font-face composition: `7da6e8f22d8a2848a45f7a67a04ec3790a8debeb`
 
 **Caveat:** phrase-level timing is an editorial estimate proportional to phrase word count. It is intended to keep visual order and text in Hindi while avoiding Whisper; final frame review remains necessary to assess actual narration alignment. M4 stays PARTIAL until HyperFrames lint, render, FFmpeg full decode and final Release are verified.
+
+
+## M4-R3 — align authored script, narration duration and visual assets; workflow bootstrap repair
+**User direction (Jan 2, 2027):** use the approved Hindi script as the exact source for visible text, use the supplied Maya2 narration as the timing reference, and select/use images according to the meaning of each spoken line. Keep Whisper/ASR out of the pipeline.
+
+**Failure evidence / root cause:** run https://github.com/sanskaroot/root-media-cloud/actions/runs/53187902955 failed in step 6 before storyboard/render. The timing step attempted to read `work/audio-duration.txt`, but the current workflow did not create `work/`, download the narration MP3, or probe its duration. This is a workflow bootstrap/order defect, not a HyperFrames or font failure. The existing timing implementation also used proportional phrase-length estimates; this is only a coarse timing fallback and must not be described as actual speech-boundary alignment.
+
+**Corrective implementation:**
+- Restore explicit setup/download steps before timing: create work/evidence directories, download the exact Maya2 MP3 from the TTS Release, download the SD Turbo Release's 43 PNGs, verify counts and file integrity, then use ffprobe on that exact MP3.
+- Keep the approved Hindi script and authored Devanagari text as the sole text source. Do not pass ASR output into the composition.
+- Map every authored phrase/scene to its semantically matching primary image; use the seven pilot images only as additional inserts where the visual match is strong. Scene titles/captions must remain in Hindi/Devanagari and must not invent narration claims.
+- Use the measured narration duration and explicit phrase/scene timing table for the composition. Proportional phrase timing is marked estimated; it is not word-level sync. A later timing refinement must be based on listening to the supplied voice and manually adjusting phrase boundaries, without Whisper.
+- Remove stale SRT/VTT/Whisper-model assets from the Release upload list unless those files are actually generated in this no-ASR workflow.
+
+**Acceptance:** asset/audio downloads and count checks pass; voice duration is probed from the exact MP3; authored Hindi script text and relevant image choices are represented in storyboard; HyperFrames lint/render passes; FFmpeg mux/full decode and output QC pass; MP4 and evidence are published. M4/M5 remain PARTIAL/PENDING until all evidence exists.
