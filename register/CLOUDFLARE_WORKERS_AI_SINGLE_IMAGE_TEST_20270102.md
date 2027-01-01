@@ -49,3 +49,13 @@ Implementation committed; workflow run evidence and generated image are pending.
 - Retry workflow fix commit: `30a832f09a76c93be49bcda15aafbb80ba0c757f`.
 - The updated workflow is active, but the subsequent register push did not create a new run in GitHub Actions. Manual dispatch is therefore required for the single controlled retry.
 - Manual run page: https://github.com/sanskaroot/root-media-cloud/actions/workflows/cloudflare-single-image-test.yml
+
+
+## Retry correction — 2027-01-02
+
+- Initial run failed after the Python/Pillow dependency was installed: the HTTP error handler contained literal escaped newline characters and caused a Python SyntaxError before the Cloudflare request.
+- Corrected the handler to suppress response bodies and report only the HTTP status code, avoiding accidental diagnostic disclosure.
+- Added the workflow file itself to the push path filter so a workflow correction triggers a fresh smoke-test run.
+- Correction commit: 616709b0035a9bd443817ec1488e83d26e0bc968.
+- Secret values are not readable through the connected GitHub interface. The prior runner log showed both secret environment variables masked; the workflow's non-empty checks passed before the syntax error, but this is not a verification of token permissions or Cloudflare account entitlement.
+- Pending: one fresh Cloudflare inference, image validation, and Release publication.
