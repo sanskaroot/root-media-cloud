@@ -54,24 +54,42 @@ def run():
     # FastSD may save JPEG by default; discover any new image and normalize it to PNG.
     candidates=[]
     seen=set()
-    for root in (search_root, output_dir):
+    # FastSD's printed output directory can differ from the effective save
+    # directory resolved by its settings/path helper. Search its complete
+    # runtime tree plus the checked-out workspace for newly written images.
+    roots = (search_root, output_dir, FASTSD, ROOT, Path(os.environ.get("RUNNER_TEMP", FASTSD.parent)))
+    for root in roots:
         if not root.exists():
             continue
         for p in root.rglob("*"):
-            if not p.is_file() or p.suffix.lower() not in {".png", ".jpg", ".jpeg", ".webp"}:
+            if not p.is_file() or p.suffix.lower() not in {".png", ".jpg", ".jpeg", ".webp", ".bmp"}:
                 continue
-            rp=p.resolve()
+            try:
+                stat=p.stat()
+                rp=p.resolve()
+            except OSError:
+                continue
             if rp in seen:
                 continue
             seen.add(rp)
-            stat=p.stat()
             old=existing.get(rp)
-            if old is None or (stat.st_mtime_ns, stat.st_size) != old:
-                candidates.append(p)
+            if stat.st_mtime >= before - 2 and (old is None or (stat.st_mtime_ns, stat.st_size) != old):
+                # Ignore tiny thumbnails/cache fragments; a real 512px render is larger.
+                if stat.st_size >= 10_000:
+                    candidates.append(p)
     if not candidates:
+        image_inventory = []
+        for root in roots:
+            if root.exists():
+                image_inventory.extend(
+                    f"{p} ({p.stat().st_size} bytes)"
+                    for p in root.rglob("*")
+                    if p.is_file() and p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".bmp"}
+                )
         raise FileNotFoundError(
-            f"FastSD exited successfully but produced no new image in {search_root}; "
-            f"existing files before run: {len(existing)}"
+            f"FastSD exited successfully but no new image was found. "
+            f"Reported output={search_root}; searched roots={roots}; "
+            f"existing results before run={len(existing)}; image inventory={image_inventory[-30:]}"
         )
     source=max(candidates,key=lambda p:p.stat().st_mtime_ns)
     png=OUT/"sanskaroot-cpu-hero.png"
