@@ -56,6 +56,13 @@ jobs:
             motion/printing-again/index.html
             motion/printing-again/assets
           key: printing-again-storyboard-${{ runner.os }}-${{ hashFiles('tools/why-companies-printing-again/build_motion.py', '.github/workflows/why-companies-printing-again-motion.yml') }}-v2
+      - name: Validate workflow YAML and run scene-scheduler regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          ruby -e "require 'yaml'; YAML.load_file('.github/workflows/why-companies-printing-again-motion.yml')"
+          python -m py_compile tools/why-companies-printing-again/build_motion.py
+          python -m unittest discover -s tests -p 'test_printing_again_scene_schedule.py' -v
       - name: Verify runner tools and install only required dependencies
         shell: bash
         run: |
@@ -242,32 +249,6 @@ jobs:
           if not sb.get('scenes') or not sb.get('captions'): raise SystemExit('Storyboard scenes/captions empty')
           print(json.dumps({'source_pngs':len(files),'scene_count':len(sb['scenes']),'caption_count':len(sb['captions']),'contact_sheet':str(out),'duplicate_hash_count':len(files)-len(seen)}))
           PY
-      - name: Save reusable validated storyboard checkpoint
-        if: steps.storyboard-cache.outputs.cache-hit != 'true'
-        id: storyboard-cache-save
-        shell: bash
-        run: |
-          set -euo pipefail
-          test -s evidence/printing-again/word-timing.json
-          test -s evidence/printing-again/storyboard.json
-          test -s evidence/printing-again/contact-sheet.jpg
-          test -s motion/printing-again/index.html
-          test "$(find motion/printing-again/assets -maxdepth 1 -type f -name '*.png' | wc -l)" -eq 43
-          SIZE_MB=$(du -sm evidence/printing-again/word-timing.json evidence/printing-again/narration-hi-authored-timing.json evidence/printing-again/storyboard.json evidence/printing-again/contact-sheet.jpg motion/printing-again/index.html motion/printing-again/assets | awk '{sum += $1} END {print sum+0}')
-          echo "Validated storyboard checkpoint: ${SIZE_MB} MB"
-          if [ "$SIZE_MB" -gt 0 ] && [ "$SIZE_MB" -le 500 ]; then echo "cache_ok=true" >> "$GITHUB_OUTPUT"; else echo "cache_ok=false" >> "$GITHUB_OUTPUT"; fi
-      - name: Save reusable storyboard checkpoint cache
-        if: steps.storyboard-cache-save.outputs.cache_ok == 'true'
-        uses: actions/cache/save@v4
-        with:
-          path: |
-            evidence/printing-again/word-timing.json
-            evidence/printing-again/narration-hi-authored-timing.json
-            evidence/printing-again/storyboard.json
-            evidence/printing-again/contact-sheet.jpg
-            motion/printing-again/index.html
-            motion/printing-again/assets
-          key: printing-again-storyboard-${{ runner.os }}-${{ hashFiles('tools/why-companies-printing-again/build_motion.py', '.github/workflows/why-companies-printing-again-motion.yml') }}-v2
       - name: Verify restored or newly built storyboard checkpoint
         shell: bash
         run: |
@@ -300,6 +281,32 @@ jobs:
           assert all(float(scenes[i]['end'])<=float(scenes[i+1]['start'])+0.01 for i in range(len(scenes)-1))
           print(json.dumps({'checkpoint':'VALID','scene_count':len(scenes),'caption_count':len(sb['captions']),'duration':duration,'cache_hit':'${{ steps.storyboard-cache.outputs.cache-hit }}'}))
           PY
+      - name: Save reusable validated storyboard checkpoint
+        if: steps.storyboard-cache.outputs.cache-hit != 'true'
+        id: storyboard-cache-save
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s evidence/printing-again/word-timing.json
+          test -s evidence/printing-again/storyboard.json
+          test -s evidence/printing-again/contact-sheet.jpg
+          test -s motion/printing-again/index.html
+          test "$(find motion/printing-again/assets -maxdepth 1 -type f -name '*.png' | wc -l)" -eq 43
+          SIZE_MB=$(du -sm evidence/printing-again/word-timing.json evidence/printing-again/narration-hi-authored-timing.json evidence/printing-again/storyboard.json evidence/printing-again/contact-sheet.jpg motion/printing-again/index.html motion/printing-again/assets | awk '{sum += $1} END {print sum+0}')
+          echo "Validated storyboard checkpoint: ${SIZE_MB} MB"
+          if [ "$SIZE_MB" -gt 0 ] && [ "$SIZE_MB" -le 500 ]; then echo "cache_ok=true" >> "$GITHUB_OUTPUT"; else echo "cache_ok=false" >> "$GITHUB_OUTPUT"; fi
+      - name: Save reusable storyboard checkpoint cache
+        if: steps.storyboard-cache-save.outputs.cache_ok == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            evidence/printing-again/word-timing.json
+            evidence/printing-again/narration-hi-authored-timing.json
+            evidence/printing-again/storyboard.json
+            evidence/printing-again/contact-sheet.jpg
+            motion/printing-again/index.html
+            motion/printing-again/assets
+          key: printing-again-storyboard-${{ runner.os }}-${{ hashFiles('tools/why-companies-printing-again/build_motion.py', '.github/workflows/why-companies-printing-again-motion.yml') }}-v2
       - name: Install pinned GSAP and Three.js
         run: npm install --prefix motion/printing-again --no-save --no-package-lock gsap@3.14.2 three@0.180.0
       - name: Prime HyperFrames package cache
@@ -394,6 +401,7 @@ jobs:
             evidence/printing-again/sha256.txt
             evidence/printing-again/storyboard.json
             evidence/printing-again/word-timing.json
+            evidence/printing-again/narration-hi-authored-timing.json
             evidence/printing-again/index.html
             evidence/printing-again/build_motion.py
           fail_on_unmatched_files: true
