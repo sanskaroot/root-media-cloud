@@ -131,3 +131,36 @@ The Wan 2.2 / 22-clip / Modal / Explainer Engine v7.4 text supplied by the user 
 - **Runtime:** not yet dispatched; no proof MP4s are claimed.
 - **User action:** open and run `https://github.com/sanskaroot/root-media-cloud/actions/workflows/howrah-bridge-gutka-blender-proof.yml`.
 - Voice Release and all voice assets remain unchanged.
+
+
+## Blender proof execution and benchmark — 2027-01-01
+
+This addendum supersedes the earlier statement that the proof workflow had not yet been dispatched.
+
+- Failed initial proof run: `53066158854`. Root cause: `BLENDER_EEVEE_NEXT` is not available in pinned Blender 5.2.5; failure occurred before rendering.
+- Corrected implementation short commit: `81a1a27` (full SHA pending readback).
+- Renderer: Blender 5.2.5, Cycles CPU, 8 samples, 4 threads.
+- Blender produced 9 camera-angle PNG masters: 3 bridge, 3 engineering, 2 medical and 1 typography/backdrop.
+- Hindi overlays use `rsvg-convert` (Pango + HarfBuzz) to preserve Devanagari matras. FFmpeg assembles the four proof clips using `zoompan` + `xfade`.
+- Run `53076196544` reported 9 PNG renders in **15.435 s** (average **1.715 s/PNG**): bridge 2.12/3.06/2.83 s; engineering 0.93/1.42/0.97 s; medical 0.94/1.70 s; typography/backdrop 1.27 s.
+- FFmpeg assembly reported **4.941 s**.
+- All four MP4s reported QC PASS: 540×960, H.264, yuv420p, 24 fps, 3.0 s, 72/72 unique frames, full decode PASS.
+- Hindi strings checked: “गुटखा छोड़िए” and “सार्वजनिक जगह पर मत थूकिए”.
+- Workflow-summary step reportedly failed on a quote-escape issue after render/QC/artifact upload. Therefore overall Actions run is not declared GREEN; fix and rerun that final step.
+- Important quality distinction: these are Blender-rendered 3D multi-angle PNG masters assembled with FFmpeg motion/transitions. This proof does not yet establish continuous per-frame Blender animation. The final 29-shot production must satisfy the genuine 3D camera/object/environment animation requirement; no slideshow/photo-zoom substitute.
+- Final-resolution timing figures are estimates only. Benchmark one representative 1080×1920 production shot before estimating the complete render.
+- Existing Maya2 voice remains reused and immutable; no TTS regeneration. Final mastered MP3 target remains 107.448 s.
+
+**Next gates:** repair summary quoting; rerun and verify Actions conclusion/artifact/QC readback; human-review four clips; then proceed to 29-shot Blender batches after approval.
+
+**IMPLEMENTED / INTEGRATED:** Cycles CPU multi-angle proof path, Pango/HarfBuzz Hindi overlays, FFmpeg proof assembly.
+
+**TEST EVIDENCE:** run 53076196544, reported 9 PNGs / 15.435 s, assembly / 4.941 s, four MP4 QC PASS.
+
+**SECURITY & EXECUTION-BOUNDARY:** no paid service, new credential, TTS regeneration, public upload or full production render.
+
+**SHA:** short commit 81a1a27; full SHA pending readback.
+
+**BLOCKER:** final workflow-summary quoting issue; full run conclusion and artifact ID require verification.
+
+**STATUS:** PARTIAL — render and QC stages reported PASS; overall workflow and final production remain pending.
