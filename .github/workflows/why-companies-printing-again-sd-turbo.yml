@@ -17,6 +17,8 @@ env:
   MKL_NUM_THREADS: "2"
   TORCH_NUM_THREADS: "2"
   TOKENIZERS_PARALLELISM: "false"
+  HF_HOME: ${{ runner.temp }}/hf-home
+  HF_HUB_CACHE: ${{ runner.temp }}/hf-home/hub
 jobs:
   generate:
     runs-on: ubuntu-24.04
@@ -33,6 +35,23 @@ jobs:
           free -h
           df -h
           test "$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -gt 8000000
+      - name: Restore SD Turbo and TAESD model cache
+        id: hf-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/hf-home/hub
+          key: sd-turbo-${{ runner.os }}-py311-torch280-diffusers0352-sdturbo-taesd-cache-v1
+          restore-keys: |
+            sd-turbo-${{ runner.os }}-py311-torch280-diffusers0352-sdturbo-taesd-
+      - name: Record model cache status
+        run: |
+          if [ "${{ steps.hf-cache.outputs.cache-hit }}" = "true" ]; then
+            echo "RMC_HF_CACHE_STATUS=HIT" >> "$GITHUB_ENV"
+          else
+            echo "RMC_HF_CACHE_STATUS=MISS" >> "$GITHUB_ENV"
+          fi
+          mkdir -p "$HF_HUB_CACHE"
+          du -sh "$HF_HUB_CACHE" || true
       - name: Install pinned CPU image runtime
         run: |
           python -m pip install --upgrade pip
@@ -41,6 +60,26 @@ jobs:
           python -c "import torch,diffusers; print(torch.__version__,diffusers.__version__); assert not torch.cuda.is_available()"
       - name: Generate 36 script-mapped SD Turbo + TAESD scene PNGs
         run: python tools/why-companies-printing-again/sd_turbo_batch.py
+      - name: Measure model cache size
+        if: always() && steps.hf-cache.outputs.cache-hit != 'true'
+        id: hf-cache-save
+        run: |
+          mkdir -p "$HF_HUB_CACHE"
+          SIZE_MB=$(du -sm "$HF_HUB_CACHE" | cut -f1)
+          echo "Model cache size: ${SIZE_MB} MB"
+          echo "RMC_HF_CACHE_SIZE_MB=${SIZE_MB}" >> "$GITHUB_ENV"
+          if [ "$SIZE_MB" -gt 0 ] && [ "$SIZE_MB" -le 8500 ]; then
+            echo "cache_ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "cache_ok=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping cache save: empty or above 8.5 GB safety threshold."
+          fi
+      - name: Save SD Turbo and TAESD model cache
+        if: always() && steps.hf-cache-save.outputs.cache_ok == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/hf-home/hub
+          key: sd-turbo-${{ runner.os }}-py311-torch280-diffusers0352-sdturbo-taesd-cache-v1
       - name: Publish PNGs and manifest to GitHub Release
         if: always()
         uses: softprops/action-gh-release@v2
