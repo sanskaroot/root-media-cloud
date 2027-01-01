@@ -2935,3 +2935,13 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - **Execution not yet performed:** connected GitHub tools expose file/PR operations but no workflow-dispatch operation. Workflow must be available on default branch before GitHub's manual Run workflow control can be used. No provider request has been sent, no image generated, and no usage/charge incurred.
 - **Next gate:** create PR, merge the reviewed workflow into `main`, then open Actions and manually run with `approve_provider_usage=yes`. The affirmative input is an explicit acknowledgement that provider quota may be consumed or charges may apply; if user does not approve, leave it at `no`.
 - **Status:** IMPLEMENTED on feature branch; static readback checks GREEN; live provider test BLOCKED pending default-branch availability and manual dispatch capability.
+
+
+**Merge and main-branch verification — 2027-01-01**
+- PR #181 merged successfully: https://github.com/sanskaroot/root-media-cloud/pull/181
+- Squash merge commit: `ca34032bb1ec2a6af3ebac2a30b4a9a1d4963c06`.
+- GitHub recognizes workflow ID `476926265`, state `active`: https://github.com/sanskaroot/root-media-cloud/actions/workflows/gemini-nvidia-image-test.yml
+- Main-branch workflow blob SHA: `0528229f04897d92a93f517c45be6fc473ae7a56`.
+- **Live test still not dispatched:** available GitHub connector has no workflow-dispatch action. The user must open the workflow URL, click **Run workflow**, and select `approve_provider_usage=yes` only if willing to consume provider quota / potentially incur provider charges. Selecting `no` intentionally skips both API calls.
+- No Gemini or NVIDIA request has yet been sent; no image, timing, or provider result exists yet. No charges incurred by this work.
+- **Current status:** implementation integrated and GitHub workflow recognized; live provider test pending manual dispatch.
