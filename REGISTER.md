@@ -2510,6 +2510,7 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - **REUSED:** all nine previously inventoried Sanskaroot repository links; canonical Krita/Inkscape/Blender sources documented as not-forked exceptions.
 - **TEST EVIDENCE:** official project documentation/repository descriptions checked for OpenTempl exports/MCP and offline/API model, HyCanvas export/editor scope, ComfyUI generation/editing/API and offline operation, GIMP layers/masks, Krita painting/animation, Inkscape PNG/SVG export and Blender rendering/geometry nodes. This is a capability-based design review, not a runtime export benchmark.
 - **SECURITY & EXECUTION-BOUNDARY:** no clone, build, install, model download, API key, paid API, cloud GPU, deploy, render, Release overwrite or YouTube upload.
-- **COMMIT SHA:** pending successful GitHub write/readback.
+- **COMMIT SHA (blueprint):** `37aa9ff8abb33629c8971a32bac36854eb48d90c`.
+- **REGISTER BLOB SHA (blueprint readback):** `2696b0542f1e92eeb125bc6b897f13af7a83a368`.
 - **BLOCKERS:** ComfyUI approval/fork decision; model-specific licence review; hardware/GPU benchmark; per-tool export automation and 4K QC; current 7.5 code-level interface mapping.
-- **STATUS:** BLUEPRINT REGISTERED — no runtime integration or asset generation claimed.
+- **STATUS:** BLUEPRINT GREEN — registration/readback verified; runtime integration and asset generation remain NOT STARTED.
