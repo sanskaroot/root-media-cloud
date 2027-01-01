@@ -199,3 +199,54 @@ No Modal execution is authorized by this registration alone. Before any pilot:
 - Gemini/NVIDIA run #4: https://github.com/sanskaroot/root-media-cloud/actions/runs/53173057924
 - Gemini/NVIDIA run #5 (independent artifact inspection pending): https://github.com/sanskaroot/root-media-cloud/actions/runs/53173706254
 - Provider workflow: https://github.com/sanskaroot/root-media-cloud/actions/workflows/gemini-nvidia-image-test.yml
+
+
+## 9.1. Prompt and reproducibility contract — final
+
+The user explicitly required one prompt, not a different prompt per model. The verified run used this exact same prompt for SDXS, SD Turbo + TAESD, and Hyper-SD SDXL:
+
+> A cinematic photorealistic scene of an ancient Indian sandstone stepwell at sunrise, symmetrical geometric stairs descending toward a still pool, warm golden light, subtle atmospheric haze, detailed weathered sandstone, natural earthy colors, realistic architectural photography, balanced composition, no people, no text, no watermark.
+
+- Seeds reused across all three models: 42, 43, 44, 45, 46.
+- Exactly five PNGs per model; 15 total.
+- All images 512×512 PNG, valid decode, non-empty, SHA-256 recorded.
+- Model jobs ran sequentially on standard `ubuntu-24.04` CPU runners; no Modal, GPU, paid image API, API key, or automatic retries.
+- Hyper-SD SDXL used two-step LoRA at 512×512 for same-size comparison; this is not a native 1024px/vertical-resolution quality test.
+
+## 9.2. Verified unified benchmark results — Run #4
+
+- **Workflow run:** [53177475468](https://github.com/sanskaroot/root-media-cloud/actions/runs/53177475468)
+- **Run conclusion:** success; all three model jobs and aggregate job passed.
+- **Run head SHA:** `9bba9a3d103ed8c83d40c807d78855928c6c14c3`.
+- **Aggregate artifact:** [three-model-cpu-benchmark-complete-4](https://github.com/sanskaroot/root-media-cloud/actions/runs/53177475468/artifacts/18416784422), artifact ID `18416784422`, 6,652,164 bytes; archive SHA-256 `a79c193400d77a8211340c55dc48cb1c3dfa91c71372a9f1e864be29dec0f404`.
+- **GitHub Release:** [three-model-cpu-benchmark-4](https://github.com/sanskaroot/root-media-cloud/releases/tag/three-model-cpu-benchmark-4), prerelease, 22 assets: 15 PNGs, three manifests, shared prompt, SHA-256 list, summary JSON and Markdown.
+- **Aggregate result:** GREEN; 15/15 images passed final PNG and SHA-256 verification.
+
+| Model | Exact model/adapter | Steps | Pipeline load incl. download (s) | Five-image generation batch (s) | Per-image inference (s) |
+|---|---|---:|---:|---:|---:|
+| SDXS-512-DreamShaper | `IDKiro/sdxs-512-dreamshaper` + bundled TAESD VAE | 1 | 8.440 | 19.491 | 3.621–3.779 (mean 3.670) |
+| SD Turbo + TAESD | `stabilityai/sd-turbo` + `madebyollin/taesd` | 1 | 26.209 | 23.631 | 4.502–4.612 (mean 4.555) |
+| Hyper-SD SDXL | `stabilityai/stable-diffusion-xl-base-1.0` + `ByteDance/Hyper-SD/Hyper-SDXL-2steps-lora.safetensors` | 2 | 80.758 | 159.686 | first image 62.413; warm images 23.662–24.371 (warm mean 24.029) |
+
+### 9.2.1. Resource and visual findings
+
+- SDXS peak process RSS: 2,701,884 KiB (approximately 2.58 GiB).
+- SD Turbo peak process RSS: 5,743,468 KiB (approximately 5.48 GiB).
+- Hyper-SD SDXL peak process RSS: 15,375,252 KiB (approximately 14.66 GiB), close to the standard runner's available RAM. Keep Hyper-SD SDXL sequential; do not parallelize it or increase resolution on the same runner without a separate resource test.
+- Visual spot-check of all five images per model: SDXS gave usable architectural images at the fastest rate; SD Turbo was slightly slower and showed more stylized/less consistent stepwell geometry; Hyper-SD SDXL gave the richest architectural detail in this 512×512 comparison but has the highest RAM and warm-up cost.
+- The first Hyper-SD SDXL inference is a cold/warm-up outlier (62.413 s); the following four are approximately 24 s each. Do not use the first-image time as the steady-state rate.
+- The user's GitHub CPU timing estimates (SDXS 5–20 s, SD Turbo 10–30 s, Hyper-SD 1–3 min per image) were all slower than these observed timings. Modal T4/L4 price/performance estimates remain untested; this Actions benchmark does not validate Modal costs.
+
+### 9.2.2. Per-model evidence artifacts
+
+- SDXS artifact ID `18416683728`: https://github.com/sanskaroot/root-media-cloud/actions/runs/53177475468/artifacts/18416683728
+- SD Turbo artifact ID `18416447309`: https://github.com/sanskaroot/root-media-cloud/actions/runs/53177475468/artifacts/18416447309
+- Hyper-SD SDXL artifact ID `18417636214`: https://github.com/sanskaroot/root-media-cloud/actions/runs/53177475468/artifacts/18417636214
+- Aggregate artifact ID `18416784422`: https://github.com/sanskaroot/root-media-cloud/actions/runs/53177475468/artifacts/18416784422
+
+## 9.3. Workflow corrections and branch hygiene
+
+- The first unified workflow attempts produced zero jobs and zero artifacts because of unsupported runner-context use in workflow environment. This was corrected; the successful Run #4 passed Python syntax compilation, runner preflight, all model generation steps, artifact upload, aggregate QC and Release publication.
+- A concurrent branch-side change briefly introduced three separate workflows with three distinct prompts and a malformed literal `\\n` in Python source. Those three separate runs (53177927742, 53177933362, 53177938364) failed before model loading and produced no images. They are not part of the successful 15-image benchmark.
+- The clean follow-up branch retains one shared-prompt generator and one unified workflow only. The workflow is manual `workflow_dispatch` after the authorized benchmark; no push-triggered repeat.
+- No paid API, Modal GPU, billing change or new secret was used.

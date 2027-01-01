@@ -2994,3 +2994,20 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - Verified Run #5 artifact: run `53173706254`, artifact `18415073745`, 793 bytes; Gemini HTTP 429 with Free Tier request quota `limit: 0`; NVIDIA SD3 Medium HTTP 404; no generated image. Artifact SHA-256: `00e51e27c645294f188f3bad8fdd6efa8a7f55f85bdf6a1d6bfa0170b00f6a89`.
 - Modal T4/L4 speeds and per-image costs remain research estimates, not repository benchmarks. No Modal image pilot or billing action authorized by this registration.
 - Status: PARTIAL — research and historical test evidence consolidated; next controlled Modal pilot requires explicit cost/usage approval.
+
+
+---
+
+## 2027-01-01 — Three-model CPU image benchmark completed (GREEN)
+
+- One shared prompt; seeds 42–46; exactly five 512×512 PNGs each from SDXS-512-DreamShaper, SD Turbo + TAESD, and Hyper-SD SDXL.
+- **15/15 images passed** final PNG decode, dimensions, and SHA-256 verification.
+- SDXS: load 8.440 s; 5-image batch 19.491 s; mean 3.670 s/image.
+- SD Turbo + TAESD: load 26.209 s; 5-image batch 23.631 s; mean 4.555 s/image.
+- Hyper-SD SDXL: load 80.758 s; 5-image batch 159.686 s; first image 62.413 s, warm mean 24.029 s/image. Peak RSS approximately 14.66 GiB; keep sequential.
+- Actions run: https://github.com/sanskaroot/root-media-cloud/actions/runs/53177475468
+- Release: https://github.com/sanskaroot/root-media-cloud/releases/tag/three-model-cpu-benchmark-4
+- Aggregate artifact: https://github.com/sanskaroot/root-media-cloud/actions/runs/53177475468/artifacts/18416784422
+- No Modal, GPU, paid provider API, billing change, or new secret used. Modal cost estimates remain research-only.
+- Detailed run logs, prompt, per-image timings, hashes and earlier duplicate-workflow failures: `register/IMAGE_GENERATION_GPU_RESEARCH_AND_TESTS_20270101.md`, sections 9.1–9.3.
+- Status: GREEN — implementation, 15-image verification and release completed; clean shared-prompt branch prepared for merge.

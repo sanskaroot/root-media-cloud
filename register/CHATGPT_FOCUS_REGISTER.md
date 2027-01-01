@@ -247,3 +247,18 @@ Mandatory decisions:
 5. For each pilot, inspect current pricing/credit/overage, use a strict image-count cap, and record cold-start separately from warm inference, actual GPU-seconds, actual cost, and verified image outputs.
 6. Read the dated register's evidence boundary before citing Run #5 or any of the earlier failed attempts as independently verified.
 
+
+
+---
+
+## 10. Three-model CPU benchmark — verified outcome
+
+- Run #4: https://github.com/sanskaroot/root-media-cloud/actions/runs/53177475468
+- GREEN: 15/15 PNGs, 512×512, one shared prompt, seeds 42–46, all final QC and SHA-256 checks passed.
+- SDXS DreamShaper: model load 8.440 s; five-image batch 19.491 s; mean inference 3.670 s/image.
+- SD Turbo + TAESD: model load 26.209 s; five-image batch 23.631 s; mean inference 4.555 s/image.
+- Hyper-SD SDXL: model load 80.758 s; five-image batch 159.686 s; first inference 62.413 s, following four average 24.029 s/image.
+- Hyper-SD peak RSS was approximately 14.66 GiB; keep it sequential and 512×512 on standard CPU runners. Do not parallelize or raise resolution without a separate memory test.
+- Release: https://github.com/sanskaroot/root-media-cloud/releases/tag/three-model-cpu-benchmark-4
+- Aggregate artifact: https://github.com/sanskaroot/root-media-cloud/actions/runs/53177475468/artifacts/18416784422
+- All three models used one identical prompt and seeds 42–46. No Modal/GPU/paid API was used. Modal price estimates remain unverified.
