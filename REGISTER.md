@@ -2514,3 +2514,60 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - **REGISTER BLOB SHA (blueprint readback):** `2696b0542f1e92eeb125bc6b897f13af7a83a368`.
 - **BLOCKERS:** ComfyUI approval/fork decision; model-specific licence review; hardware/GPU benchmark; per-tool export automation and 4K QC; current 7.5 code-level interface mapping.
 - **STATUS:** BLUEPRINT GREEN — registration/readback verified; runtime integration and asset generation remain NOT STARTED.
+
+
+### ComfyUI fork verified in account — Howrah Bridge + Gutkha sample — 2027-01-01
+
+**REGISTER FIRST — scope update**
+- User reports that ComfyUI has now been forked into the Sanskaroot GitHub account.
+- Authenticated repository inventory confirms public repository `sanskaroot/ComfyUI`, default branch `master`, repository URL: https://github.com/sanskaroot/ComfyUI.
+- Upstream project reference: https://github.com/Comfy-Org/ComfyUI. The current repository inventory response does not expose `parent` / `source` metadata, so the fork relationship is user-reported and the matching repository is present; parentage is not independently API-verified.
+- This supersedes the earlier blueprint statement that ComfyUI was not forked. It is now **fork present, not yet installed or integrated**.
+
+**ComfyUI responsibilities in YouTube Engine 7.5**
+- Generate synthetic photorealistic reference stills, controlled concept variations, material/texture references, inpainting fixes and optional depth/segmentation guides.
+- Maintain reusable node-graph workflows and record exact workflow JSON, model/checkpoint name + SHA-256, model licence/commercial-use status, seed, prompt, dimensions and output SHA-256.
+- ComfyUI outputs are synthetic references/illustrations, not documentary photographs or evidence. Any AI-generated image depicting Howrah Bridge must be labelled/treated as a reconstruction/reference, not an authentic photo.
+- **Production boundary for this episode:** Blender remains the final scene renderer and animation system, per the existing Blender-only lock. ComfyUI may supply approved still/reference/texture inputs only; it must not replace Blender with a video-generation model or become the final video renderer.
+- No model/checkpoint download, custom node installation, server launch, cloud GPU, paid API, credentials, runtime integration or render was performed by this register change.
+- Model/checkpoint and custom-node licences are separate from ComfyUI's GPL-3.0 code licence. Review each before use. Hardware feasibility remains untested; do not assume local execution on the low-memory/no-discrete-GPU laptop.
+
+**Tool-to-asset quick list for the Howrah Bridge + Gutkha episode**
+| Tool | Sample assets / role | Priority |
+|---|---|---|
+| Blender (canonical source) | Hooghly/Howrah Bridge establishing scene; cantilever structure and hanger layout; steel joint/hood close-ups; residue/corrosion cutaway; 6mm-to-~3mm cover comparison; fibreglass replacement; medical 3D oral-health sequence; camera animation, lighting, particles and final scene renders | PRIMARY / final 3D |
+| ComfyUI fork | Synthetic visual references for bridge material/hood details, controlled corrosion texture concepts, fibreglass material references, medical illustration concepts, depth/segmentation guides and inpainting of approved reference stills | SUPPORTING / pending model and licence gate |
+| GIMP | Clean masks, composite reference plates, alpha-edge repair, colour correction and texture cleanup | FINISHING |
+| SVG-Edit / Inkscape canonical | Structural labels, 39+39 hanger annotations, 6mm vs ~3mm comparison, corrosion callouts, medical labels and end-card vectors | FACTUAL GRAPHICS |
+| OpenTempl | Thumbnail/title/end-card layouts and branded cards | PACKAGING |
+| MyPaint / Krita canonical | Hand-painted explanatory inserts, smoke/cloud/foliage paintovers and stylised medical concept overlays | OPTIONAL ILLUSTRATION |
+| Graphite | Procedural patterns, abstract corrosion/metal textures and reusable graphic treatments | OPTIONAL |
+| Penpot / HyCanvas | Storyboard/review boards and layout prototypes; HyCanvas remains gated by AGPL/self-hosting audit | REVIEW ONLY |
+| Godot | Not required for this episode; reserve for interactive/data-driven explainer simulations | NOT IN FIRST SAMPLE |
+
+**Sample-first plan — reuse the locked production**
+- Existing episode: “How We Damaged Howrah Bridge?”; 11 scenes / 29 shots; 107.448-second mastered narration; vertical 1080×1920, 30 FPS.
+- Reuse existing `suraj_maya2` mastered audio and the existing 11-scene script/voice manifest. Do not regenerate TTS, music or narration.
+- Sample three shots from the existing storyboard before expanding:
+  1. **S01 — Establishing:** cinematic 3D Howrah Bridge over the Hooghly; slow controlled camera push; atmospheric dawn; subtle gutkha-stain evidence shown only on the relevant protective hood surfaces, not exaggerated across the bridge.
+  2. **S03 — Steel joint macro:** Blender close-up of protective hood and joint; layered engineering cutaway with a clearly marked residue/corrosion concept. Do not visually claim structural failure or bridge-collapse risk.
+  3. **S05 — Cover comparison:** engineering comparison showing original 6mm cover versus approximately 3mm reported remaining thickness; dimension labels and source qualifier must be readable. This is an explanatory reconstruction, not a forensic measurement.
+- First approval deliverable: one short storyboard/shot-spec package with camera, lens, lighting, material, geometry, text-safe area, timing and asset provenance. Then build one Blender sample shot and QC it before producing the remaining shots.
+- The sample must be a moving 3D shot, not a slideshow. No new voice/music. Do not overwrite an existing Release asset or publish to YouTube.
+
+**Acceptance / evidence gates**
+1. Register update committed before any sample implementation.
+2. Confirm exact existing episode script/manifest and audio asset references from the repository before building the .blend scene.
+3. Inspect ComfyUI fork README, requirements, custom-node policy and model licences before installing or executing anything.
+4. Build the first sample in Blender; inspect the rendered frame/video, verify 1080×1920/30 FPS and decode, and preserve editable .blend plus source manifest.
+5. Reuse existing approved audio; no new TTS or music generation.
+6. Record file paths, hashes, tool versions, source/model licences, QC evidence and commit SHA.
+
+**Status**
+- **IMPLEMENTED:** ComfyUI fork presence and its bounded role registered; episode-specific asset list and three-shot sample plan registered.
+- **INTEGRATED:** none. ComfyUI and the other visual tools are not yet wired into Root Media Cloud.
+- **REUSED:** locked 11-scene/29-shot plan and existing narration are designated for reuse; no new audio generated.
+- **TEST EVIDENCE:** GitHub account repository search returned `sanskaroot/ComfyUI`, public, default branch `master`. Fork parent metadata not exposed by this result. No ComfyUI runtime/model test or Blender render has run.
+- **SECURITY & EXECUTION-BOUNDARY:** no install, model/custom-node download, credential, paid service, cloud GPU, workflow trigger, Release overwrite or YouTube upload.
+- **BLOCKERS:** read-only inspect exact storyboard/manifest/audio paths; verify ComfyUI fork parent and current code/licence; choose a commercially permitted model/checkpoint; benchmark available hardware; create and QC the first Blender shot.
+- **STATUS:** REGISTER UPDATE GREEN after commit/readback; sample production remains NOT STARTED.
