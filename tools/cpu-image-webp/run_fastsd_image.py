@@ -48,7 +48,7 @@ def run():
     # FastSD's non-interactive app.py path calls generate_text_to_image()
     # but never calls context.save_images(). Its interactive CLI does both.
     # Drive that supported CLI path non-interactively to persist the PNG/JPEG.
-    cli_input=f"1\\n{PROMPT}\\nexit\\n10\\n"
+    cli_input=f"1\n{PROMPT}\nexit\n10\n"
     proc=subprocess.run(command,cwd=FASTSD,env=env,input=cli_input,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
     print(proc.stdout,flush=True)
     if proc.returncode:
