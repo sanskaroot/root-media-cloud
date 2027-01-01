@@ -37,3 +37,14 @@
 ## 3. Cumulative `v1 → v7.4` Heritage
 
 Preserves `v1–v3` clarity, `v4.1` HyperFrames + GSAP + ducked `-14.0 LUFS` audio, `v4.2` `≤ 5.0s` motion & Rule #9 fail-closed QC, `v4.3` live typing, `v5.0` word-synced highlights, `v6.x` Blender/2.5D depth, `v7.0–v7.3` tactile UI & frost-glass polish, `sanskaroot-voice-v1` Modal voice cloning, and adds **`v7.4` Sentence-to-Scene Zero-Repeat Cinematography**.
+
+
+## Verified master benchmark video — Printing Again (2027-01-02)
+
+The v7.4 sentence-to-scene visual standard now has a technically verified reference production: **“Why Are Big Companies Printing Everything Again?”** The canonical end-to-end process, assets, voice, timing limitations, renderer versions, cache/resume strategy, QC profile, Release evidence and full failure-prevention ledger are recorded in [MASTER_BENCHMARK_VIDEO_PRINTING_AGAIN.md](MASTER_BENCHMARK_VIDEO_PRINTING_AGAIN.md).
+
+- Successful workflow Run #42: https://github.com/sanskaroot/root-media-cloud/actions/runs/53197385240
+- Final Release: https://github.com/sanskaroot/root-media-cloud/releases/tag/why-companies-printing-again-final
+- Topic production chronology: [WHY_BIG_COMPANIES_PRINTING_AGAIN_20270102.md](WHY_BIG_COMPANIES_PRINTING_AGAIN_20270102.md)
+- Future productions must read the master benchmark before work, while retaining the v7.4 rule that every sentence/semantic beat needs a distinct, purposeful visual treatment.
+- Important caveats: Hindi timing in this reference is authored phrase-weighted estimation, not word-level forced alignment; contact-sheet/PNG integrity is not human visual approval.
