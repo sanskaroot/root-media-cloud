@@ -153,4 +153,14 @@ The 22-clip Wan 2.2 / Explainer Engine v7.4 description supplied later was **ref
 - Wan 2.2 generation, Modal H100 metered spend, user-generated 22-clip handoff and Explainer Engine v7.4 as primary renderer are **out of scope**. No Wan/Modal spend is required or authorized.
 - The 29 shot IDs in Sections 4–5 remain the Blender shot plan. Build reusable 3D assets and animate them across these shots; render in small validated batches.
 
-**Next execution gate:** manually run the already implemented Blender environment preflight workflow, review the actual runner report, then build and render a small Blender proof scene. No production render should be claimed until its output is actually present and decoded.
+**Preflight evidence (2027-01-01):** two manual environment preflight runs succeeded: #1 `52997772919`, #2 `53064635212`. Blender 5.2.5 background startup, native WebP, FFmpeg GIF encoder and WebP encoder/muxer all passed. This is environment evidence only; no scene has yet been rendered.\n\n**Next execution gate:** run the newly registered four-shot Blender proof workflow, inspect all four actual MP4 outputs and motion/QC evidence, then seek human approval before full 29-shot rendering.
+
+
+## 8. Blender environment preflight — verified 2027-01-01
+
+- Workflow: `.github/workflows/howrah-bridge-gutka-blender-preflight.yml`.
+- Successful run #1: `52997772919`; successful run #2: `53064635212`.
+- Verified on runner: Blender 5.2.5 download/version; background startup; native WebP; FFmpeg GIF encoder; FFmpeg WebP encoder and muxer.
+- Evidence artifact from latest run: `https://github.com/sanskaroot/root-media-cloud/actions/runs/53064635212/artifacts/18371535432`.
+- Boundary: environment preflight only. It did not render any bridge, engineering, medical or typography scene.
+- **Next:** four low-resolution Blender proof shots; actual rendered files and full-decode QC required before the 29-shot production batch.
