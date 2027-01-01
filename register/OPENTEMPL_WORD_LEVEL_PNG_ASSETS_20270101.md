@@ -63,3 +63,20 @@
 - **SECURITY & EXECUTION-BOUNDARY:** no image generated in chat; no credentials read or added; no paid API, billing, external image provider, or placeholder assets.
 - **BLOCKERS:** verified reachable deployment/MCP endpoint for the user's fork or user-authorized OpenTempl AI key and repo-side workflow integration.
 - **STATUS:** PARTIAL — inventory GREEN; image production BLOCKED until the user's OpenTempl runtime is connected.
+
+
+### OpenTempl endpoint recovered from the user's fork — 2027-01-01
+
+- **Correction to prior blocker:** the user was right; the MCP endpoint was already documented inside `sanskaroot/opentempl`. Do not ask the user to provide it again.
+- `README.md` documents the Streamable HTTP MCP endpoint as `https://opentempl.org/api/mcp`.
+- `api/mcp.ts` independently confirms the same endpoint in its source comment and implements POST-based stateless MCP transport, with OPTIONS preflight and GET behavior documented in code.
+- `vercel.json` configures `api/mcp.ts` as a Vercel function with 120-second max duration. This establishes intended deployment configuration, not proof that the live domain currently serves this exact fork revision.
+- **Next technical gate:** connect to the documented endpoint and perform MCP initialize + tools/list; verify server identity/capabilities and discover design/create/edit/preview/export tools. Then run a no-cost 3-word pilot using the existing inventory. Do not generate anything in ChatGPT or use another provider.
+- A web open attempt could not retrieve the endpoint; live HTTP/MCP handshake remains unverified in this session. No credentials or secrets were requested or read.
+- **IMPLEMENTED:** recovered endpoint from repository source/docs; corrected the inaccurate prior statement that the user needed to provide it.
+- **INTEGRATED:** MCP client connection not yet established.
+- **REUSED:** existing 245-word inventory, OpenTempl fork and repo-defined MCP endpoint.
+- **TEST EVIDENCE:** readback of `README.md`, `api/mcp.ts`, and `vercel.json`; endpoint documented/configured. Live initialize/tools/list not yet tested.
+- **SECURITY & EXECUTION-BOUNDARY:** no image generated in chat; no key/secret accessed; no paid service or new billing.
+- **BLOCKERS:** live endpoint handshake and repo-side design/export orchestration still need execution.
+- **STATUS:** PARTIAL — endpoint recovered; integration/runtime verification pending.
