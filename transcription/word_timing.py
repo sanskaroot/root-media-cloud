@@ -11,7 +11,7 @@ def _seconds(value):
         value=value.strip()
         if value.endswith("ms"): return float(value[:-2])/1000.0
         if re.fullmatch(r"\d+(?:\.\d+)?", value): return float(value)
-        match=re.fullmatch(r"(\d+):(\d{2}):(\d{2})\.(\d{1,3})", value)
+        match=re.fullmatch(r"(\d+):(\d{2}):(\d{2})[,.](\d{1,3})", value)
         if match:
             hours, minutes, seconds, millis=match.groups()
             return int(hours)*3600+int(minutes)*60+int(seconds)+int(millis.ljust(3,"0"))/1000.0
