@@ -145,3 +145,15 @@
 - FINAL QC hardening: runner commit 2ac35fec0da0ebb1b34f225d076f6d3d546d3257 additionally rejects fully opaque alpha channels; alpha must contain actual transparent pixels.
 - Runtime check: paired Windows device DESKTOP-S7H63PU is currently OFFLINE (last seen 2026-12-30 15:53 UTC+1). No ComfyUI process/server could be checked or run. GitHub tree contains no generated files under assets/comfyui/gutkha/words/.
 - Current truth: repository-side runner and 245-entry output mapping are committed; generated PNG count remains 0. Need the user's ComfyUI machine online with the chosen model and API workflow for the three-word pilot.
+
+
+## Resolution change — 2027-01-01 (720p CPU-first)
+
+- User-approved canvas change: **720×1280 portrait (9:16)**, transparent PNG; supersedes the earlier 1080×1920 target for this episode's word assets.
+- Keep 245 separate word-occurrence PNGs and stable IDs; do not merge occurrences into a sheet.
+- Execution target: first test GitHub-hosted CPU only; no RunPod/Comfy API/GPU endpoint, billing, paid service, external credential, or laptop/remote desktop.
+- Pilot gate: 3 real PNGs, verify PNG decode, exact 720×1280, alpha transparency, non-zero file size, and visual quality before batch expansion.
+- Important feasibility boundary: GitHub CPU availability does not guarantee that ComfyUI plus a diffusion checkpoint can complete premium image inference within runner limits. Do not fabricate outputs or mark the pilot successful without actual files and evidence.
+- If the CPU ComfyUI inference test is too slow or fails model/runtime prerequisites, stop and report the measured blocker; do not silently substitute flat placeholder art or opaque files.
+- **REGISTER FIRST complete:** this resolution and execution boundary are recorded before code/workflow changes.
+- **STATUS:** REGISTERED; implementation and real image generation pending.
