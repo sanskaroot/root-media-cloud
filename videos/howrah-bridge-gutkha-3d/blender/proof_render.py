@@ -77,7 +77,7 @@ def lighting():
     fill.rotation_euler=(Vector((0,0,0))-fill.location).to_track_quat("-Z","Y").to_euler()
 
 def base_scene(name):
-    clear_scene(); sc=bpy.context.scene; sc.render.engine="BLENDER_EEVEE_NEXT"
+    clear_scene(); sc=bpy.context.scene; sc.render.engine="BLENDER_EEVEE"
     sc.render.resolution_x=W; sc.render.resolution_y=H; sc.render.resolution_percentage=100
     sc.render.fps=FPS; sc.frame_start=1; sc.frame_end=FRAMES
     sc.world.color=(0.025,0.035,0.055)
