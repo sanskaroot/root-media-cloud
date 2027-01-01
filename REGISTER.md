@@ -3126,3 +3126,14 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - Free-first guard: existing Cloudflare Workers AI FLUX.1 Schnell only; sequential minimum-4-step requests; local resize only; no retry on quota/auth/provider errors; no new billing/credentials.
 - No transcript request or image inference was made at registration time. No images are claimed generated/downloaded yet.
 - **Status:** REGISTERED / PARTIAL; transcript, script, hero concepts, library audit, prompts and image workflow pending.
+
+
+### 2027-01-02 — xCya2QmemlY crypto-heist script and image workflow
+
+- Detailed register: `register/ASSET_FIRST_VIDEO_PIPELINE_XCYA2QMEMLY_20270102.md`.
+- ProClipper Hindi transcript job `3750` completed for `xCya2QmemlY`; one transcript credit used, 25 remain.
+- Original Hindi narration, source/fact-check notes, storyboard, design, rights notes and 22 unique hero prompts committed under `videos/binance-crypto-heist-xcya2qmemly/`.
+- Library audit: 68 entries; no verified topic-matching assets for this crypto-heist storyboard (0/22 reuse, 22 concepts pending generation). AI Ki Seema visuals are not relevant; legacy records without hashes are not reusable.
+- Manual-only Cloudflare workflow `.github/workflows/binance-crypto-heist-assets.yml` is active in Actions (workflow ID `477152349`), 22 sequential FLUX.1 Schnell requests max, 4 steps, local 480x854 resize, no retries, existing secrets only, dedicated Release and append-only library update.
+- **No image inference/download/Release has run yet.** User must manually dispatch with `confirm_generation=yes`: https://github.com/sanskaroot/root-media-cloud/actions/workflows/binance-crypto-heist-assets.yml. No paid upgrade, new credential or billing change.
+- **Status:** PARTIAL — script and workflow verified; images, Release, voice and render pending.
