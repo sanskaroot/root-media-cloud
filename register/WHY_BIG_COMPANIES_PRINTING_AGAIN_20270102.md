@@ -471,3 +471,10 @@ Use them only when storyboard relevance and image QC justify it; do not force ev
 - Builder commit: `528ae5233ba8bb48e755962732e08490df4518e2`; source readback confirms zero remaining `DM Sans` references and the local `@font-face` declaration remains.
 - Next verification: workflow push run on `fix/printing-again-merge-ready-20270102`; require HyperFrames lint PASS, render, pre-mux QC, final mux/full decode/QC and Release readback. Existing narration and 43 images remain reuse-only.
 - Status: source fix committed; runtime lint/render not yet verified; no final MP4 claim.
+
+
+### M4-R13 — corrected branch was not wired to push trigger — 2027-01-02
+- Readback of `.github/workflows/why-companies-printing-again-motion.yml` shows `push.branches: [main]`; therefore commits to `fix/printing-again-merge-ready-20270102` do not automatically launch this production workflow. Only `workflow_dispatch` can run that branch until the trigger list is amended.
+- The previous pushes triggered unrelated `open-model-word-png-pilot.yml`, not the Printing Again motion workflow. No Printing Again run exists yet for the corrected branch.
+- Approved correction: add the active fix branch to the motion workflow push branch allowlist, preserving `main` and existing path filters. Then use the resulting branch-specific workflow run to verify lint/render/QC. No merge to main without approval.
+- Status: registered before workflow trigger edit; MP4/Release remains not produced.
