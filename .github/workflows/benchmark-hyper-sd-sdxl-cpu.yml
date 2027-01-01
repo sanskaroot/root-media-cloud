@@ -1,6 +1,11 @@
 name: Hyper-SD SDXL CPU — 5 images
 
 on:
+  push:
+    branches:
+      - feat/three-model-cpu-image-benchmark-20270101
+    paths:
+      - ".github/workflows/benchmark-hyper-sd-sdxl-cpu.yml"
   workflow_dispatch:
 
 permissions:
