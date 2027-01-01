@@ -46,12 +46,12 @@ jobs:
           fi
 
       - name: Set up Python 3.11
-        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
       - name: Cache Hugging Face model files
-        uses: actions/cache@0c45773b623bea8c8e75f6c82b208c3cf94ea4f9
+        uses: actions/cache@v4
         with:
           path: ${{ env.HF_HOME }}
           key: fastsd-openvino-${{ env.OPENVINO_MODEL }}-rev-main-v1
