@@ -2186,3 +2186,48 @@ Keep a high-quality, regenerable master and derive delivery formats from it. Do 
 **BLOCKERS:** final workflow-summary step quoting bug; full Actions conclusion and artifact ID need readback; human visual approval and representative final-resolution benchmark remain pending.
 
 **STATUS:** proof render/QC stages PARTIAL-GREEN by reported step evidence; overall workflow PARTIAL until summary fix/rerun. Full production NOT STARTED.
+
+
+## Corrective audit — Blender proof pipeline, documentation drift and workflow summary — 2027-01-01
+
+**REGISTER FIRST — this corrective record is the authority for the next implementation.** The user supplied a line-by-line audit of earlier mistakes. Rechecking the current `main` files shows some items were already corrected in the later Cycles/multi-angle implementation, while several documentation/status defects remain. Do not blindly reapply stale audit claims; verify current source and preserve evidence.
+
+### 1. Mistakes and correct decisions
+
+| Area | Earlier mistake / risk | Correct path |
+|---|---|---|
+| Blender render engine | Initial code used unsupported `BLENDER_EEVEE_NEXT`; switching to `BLENDER_EEVEE` alone would leave headless OpenGL risk unproven. | Keep pinned Blender 5.2.5 **Cycles CPU**. Current proof source already sets `CYCLES` / CPU. Do not revert to Eevee without a successful headless runner test. |
+| Hindi typography | Native Blender FONT text was proposed for Devanagari, risking broken matras/ligatures. | Keep Hindi out of Blender FONT objects; render transparent SVG/PNG using Pango + HarfBuzz (`rsvg-convert`) and composite downstream. Current `assemble_proof.py` already follows this. |
+| Workflow expression | Escaped `\${{ github.ref }}` was invalid in YAML. | Use the literal GitHub expression `${{ github.ref }}`. Current workflow readback already has the correct expression. |
+| Render masters | Direct MP4-only Blender output would lose the requested image-sequence masters. | Blender renders PNG masters; downstream FFmpeg assembles proof MP4s. Current proof code already follows this. Preserve PNGs as evidence/artifact. |
+| Camera tracking | Location-only camera movement can lose the subject. | Camera must use a Track To constraint or equivalent target tracking. Current `make_camera` already creates a Track To target; verify animation retains the constraint. |
+| Workflow summary | Nested shell/Python quoting caused final summary step failure after earlier render/QC steps. | Replace nested `python -c` quoting with a standalone Python heredoc (or a checked helper script); validate shell/YAML and run Actions to confirm final job conclusion. |
+| Documentation | Plan header still said preflight pending; literal `\\n` artifacts; stale status and legacy v7.4 references remained in production register. | Update header/status, replace literal escape text with real newlines, remove obsolete v7.4 execution dependencies, and explicitly distinguish historical records from current state. |
+
+### 2. Verified current source state before correction
+
+- `proof_render.py` blob SHA: `120731befa5822cb69f9e342a118f45d87e8f7a0`. Readback confirms `scene.render.engine = "CYCLES"`, CPU device, and camera Track To target/constraint. No native Blender FONT creation was found in the inspected source.
+- `assemble_proof.py` blob SHA: `3358f0f97027f68d6768ce31e0a4f4b0c1bfb830`. Readback confirms `rsvg-convert` with Pango + HarfBuzz for Hindi overlay PNGs, followed by FFmpeg assembly.
+- Proof workflow blob SHA: `476b0495e508be15bd27150698d8f998dcb0fa3e`. Readback confirms the concurrency expression is correct and not escaped.
+- Current docs still contain stale status/wording: production-plan header says preflight pending; production-register header says implementation pending and retains v7.4 files in mandatory reads. These must be corrected.
+- Earlier run `53076196544` reported render/assembly/QC success but the final Workflow summary step failed. Treat overall run as PARTIAL until a clean rerun confirms the full workflow conclusion.
+
+### 3. Register-first implementation authorization
+
+Approved corrective scope:
+1. Make the final workflow-summary step quote-safe using a heredoc or standalone helper; do not change render logic unnecessarily.
+2. Run syntax validation (Python compile and YAML parse) and verify the workflow expression.
+3. Update plan and production register headers/status, remove obsolete v7.4 mandatory execution reads, and repair literal escaped-newline artifacts.
+4. Update this MASTER_REGISTER with exact commit/blob SHAs and readback evidence after implementation.
+5. Rerun the proof workflow only after the above is committed. Inspect complete run conclusion, artifact, manifest and QC before declaring GREEN.
+
+### 4. Quality and execution boundaries
+
+- Keep Blender 5.2.5 + Cycles CPU for headless Actions until another engine has runtime evidence.
+- Keep PNG masters and Pango/HarfBuzz Hindi overlay pipeline.
+- Maintain real 3D geometry and camera/object/environment animation for final shots. Multi-angle PNG + FFmpeg zoompan/xfade is acceptable as a proof assembly technique only; it is not a substitute for continuous Blender animation in final production.
+- Do not regenerate Maya2 voice; retain the existing mastered MP3 and 107.448-second final timeline.
+- No Wan/Modal/H100, paid service, new credential, YouTube publishing, Release overwrite or full 29-shot render in this correction.
+- No final-render timing promise from the low-resolution proof benchmark; benchmark a representative 1080×1920 production shot.
+
+**STATUS AT REGISTRATION:** current source has Cycles CPU, Pango/HarfBuzz overlays, PNG masters, Track To and correct concurrency expression; summary-step and documentation corrections are pending. Overall proof workflow remains PARTIAL pending clean rerun.
