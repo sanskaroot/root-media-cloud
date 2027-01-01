@@ -1,0 +1,112 @@
+name: Binance Crypto Heist — Register Existing Release Assets
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_registration:
+        description: "Type yes to register the already-published Release assets (no image generation)"
+        required: true
+        type: choice
+        options:
+          - "no"
+          - "yes"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: binance-crypto-heist-library-registration
+  cancel-in-progress: false
+
+jobs:
+  register-existing-assets:
+    if: ${{ inputs.confirm_registration == 'yes' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Download existing Release usage report (no inference)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p output
+          curl --fail --location --retry 3 \
+            "https://github.com/sanskaroot/root-media-cloud/releases/download/binance-crypto-heist-xcya2qmemly-assets-v1/usage-report.json" \
+            --output output/usage-report.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("output/usage-report.json").read_text())
+          assert report.get("video_id") == "xCya2QmemlY", "Wrong source video in release report"
+          assert len(report.get("assets", [])) == 22, "Expected exactly 22 generated assets"
+          for item in report["assets"]:
+              assert item.get("token_id") and item.get("derivative_sha256") and item.get("filename")
+          print("PASS: existing Release report verified; 22 assets; no image generation invoked.")
+          PY
+      - name: Append existing assets to central library safely
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            echo "Library registration attempt ${attempt}/5"
+            git fetch origin main
+            git reset --hard origin/main
+            python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("library/library.json")
+          legacy = json.loads(Path("library/assets/printing-again-v1.json").read_text())
+          if p.exists():
+              library = json.loads(p.read_text())
+          else:
+              library = {"schema_version":"1.0.0","library_id":"sanskaroot-visual-assets","description":"Central append-only asset catalogue.","legacy_sources":["library/assets/printing-again-v1.json"],"legacy_assets":legacy.get("assets",[]),"assets":[]}
+          if library.get("library_id") != "sanskaroot-visual-assets":
+              raise SystemExit("Unexpected library_id; refusing update")
+          report = json.loads(Path("output/usage-report.json").read_text())
+          tag = "binance-crypto-heist-xcya2qmemly-assets-v1"
+          base = "https://github.com/sanskaroot/root-media-cloud/releases/download/" + tag + "/"
+          by_token = {x.get("token_id"): x for x in library.get("assets",[]) if x.get("token_id")}
+          for item in report["assets"]:
+              token = item["token_id"]
+              record = {
+                  "asset_id":item["asset_id"],"token_id":token,"reuse_key":item["reuse_key"],
+                  "source_video":"xCya2QmemlY","scene_id":item["scene_id"],"role":"background",
+                  "filename":item["filename"],"release_url":base+item["filename"],
+                  "sha256":item["derivative_sha256"],"media_type":"image/jpeg","dimensions":"480x854",
+                  "source_kind":"generated","provider":"Cloudflare Workers AI","model":item["model"],
+                  "license_id":"cloudflare-workers-ai-terms-review-pending","commercial_use":False,
+                  "redistribution_allowed":False,"rights_review_status":"pending","status":"needs_review",
+                  "tags":["binance-crypto-heist","xCya2QmemlY","scene-"+item["scene_id"],"visual-asset",item["reuse_key"]]
+              }
+              if token in by_token:
+                  if by_token[token].get("sha256") != record["sha256"]:
+                      raise SystemExit("Token/SHA conflict; refusing overwrite: "+token)
+                  continue
+              library.setdefault("assets",[]).append(record)
+              by_token[token]=record
+          library["asset_count"] = len(library.get("legacy_assets",[])) + len(library.get("assets",[]))
+          p.parent.mkdir(parents=True,exist_ok=True)
+          p.write_text(json.dumps(library,ensure_ascii=False,indent=2)+"\n")
+          count=sum(1 for x in library["assets"] if x.get("source_video")=="xCya2QmemlY")
+          if count != 22:
+              raise SystemExit("Expected 22 registered crypto assets; found "+str(count))
+          print("PASS: central library contains 22 crypto assets; total count",library["asset_count"])
+          PY
+            git add library/library.json
+            if git diff --cached --quiet; then
+              echo "All 22 crypto assets already registered with matching hashes."
+              exit 0
+            fi
+            git commit -m "Register existing Binance Crypto Heist Release assets"
+            if git push origin HEAD:main; then
+              echo "Central library registration complete."
+              exit 0
+            fi
+            echo "Concurrent main update; retrying from latest main."
+          done
+          echo "Registration failed after five concurrent-update attempts." >&2
+          exit 1
