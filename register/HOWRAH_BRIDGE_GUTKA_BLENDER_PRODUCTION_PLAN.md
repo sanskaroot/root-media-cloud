@@ -176,3 +176,51 @@ The 22-clip Wan 2.2 / Explainer Engine v7.4 description supplied later was **ref
 - Environment preflight runs #1/#2 succeeded; this new proof render itself is not yet run.
 - **Next user action:** start the manual workflow at `https://github.com/sanskaroot/root-media-cloud/actions/workflows/howrah-bridge-gutka-blender-proof.yml`.
 - **Status:** IMPLEMENTATION GREEN / RUNTIME PROOF PENDING.
+
+
+## 10. Blender multi-angle proof execution — 2027-01-01
+
+This section supersedes the earlier “proof runtime pending” statement in Section 9. The failed first attempt remains recorded as history; the corrected proof run produced render/QC outputs according to the execution evidence supplied.
+
+### Failure and correction
+- Failed run `53066158854`: Blender 5.2.5 did not expose `BLENDER_EEVEE_NEXT`; the scene failed before MP4 render.
+- Corrected pipeline commit: `81a1a27` (short SHA supplied; full SHA pending readback).
+- `proof_render.py` now uses Blender 5.2.5 **Cycles CPU**, 8 samples and 4 threads.
+- Blender creates 9 camera-angle PNG masters: bridge 3, engineering 3, medical 2, typography/backdrop 1.
+- `assemble_proof.py` uses Pango/HarfBuzz via `rsvg-convert` for Hindi overlay PNGs, then FFmpeg `zoompan` + `xfade` to assemble four 3-second proof MP4s.
+- The PNG masters are Blender-rendered 3D views. FFmpeg adds proof-stage movement/transitions; this does not by itself prove continuous per-frame Blender animation. Full production shots must still meet the registered genuine 3D animation requirement.
+
+### Measured run — `53076196544`
+- Blender render time for 9 PNG masters: **15.435 s** total; **1.715 s/PNG** average.
+- Bridge: 2.12 / 3.06 / 2.83 s; Engineering: 0.93 / 1.42 / 0.97 s; Medical: 0.94 / 1.70 s; Typography/backdrop: 1.27 s.
+- FFmpeg assembly time: **4.941 s**.
+- Four proof MP4s reported QC PASS: 540×960, H.264, yuv420p, 24 fps, 3.0 s, 72/72 unique frames and full decode PASS.
+- Pango/HarfBuzz Hindi overlay check: “गुटखा छोड़िए” and “सार्वजनिक जगह पर मत थूकिए” rendered with intact Devanagari matras.
+- The final workflow-summary step reportedly failed due to a quote-escape bug after render, assembly, QC and artifact upload had completed. Overall Actions conclusion is therefore not GREEN until that summary fix is rerun and verified.
+
+### Estimate discipline
+- 1080×1920 high-sample timing and full-film wall-clock figures are estimates only, not measured evidence.
+- Do not assume 15–40 seconds per final PNG, 10–25 minutes total, or 5–10 minutes parallel completion as guaranteed.
+- Before full production, benchmark a representative actual 1080×1920 shot with final geometry, textures, samples and denoising.
+
+### Next gates
+1. Fix summary quoting and rerun the proof workflow.
+2. Verify final run conclusion, artifact ID, manifest, all four MP4s and QC JSON from Actions.
+3. Human-review the four outputs.
+4. After approval, build/render the 29 registered shots in small Blender batches; retain the 107.448-second existing voice unchanged.
+
+**IMPLEMENTED:** Cycles CPU multi-angle Blender proof renderer and FFmpeg proof assembler; short commit `81a1a27`.
+
+**INTEGRATED:** Blender 5.2.5 / Cycles CPU, Pango-HarfBuzz Hindi overlay, FFmpeg assembly and per-stage timing/QC.
+
+**REUSED:** existing preflight and Maya2 voice Release; no TTS regeneration.
+
+**TEST EVIDENCE:** run `53076196544`; 9 PNGs in 15.435 s; assembly in 4.941 s; four MP4s reported PASS with full decode and 72/72 unique frames.
+
+**SECURITY & EXECUTION-BOUNDARY:** no paid compute, Wan/Modal, credentials, TTS call, publishing or full production render.
+
+**SHA:** `81a1a27` short SHA; full SHA/blob SHA pending readback.
+
+**BLOCKERS:** final summary-step quote bug; overall run conclusion/artifact ID readback; human visual approval; representative final-resolution benchmark.
+
+**STATUS:** proof render/QC PARTIAL-GREEN by reported step evidence; overall workflow PARTIAL; full production NOT STARTED.
