@@ -5,8 +5,8 @@ from html import escape
 GROUPS=[
 ("सोचिए",[("01_digital_future.png","भविष्य डिजिटल है","THE DIGITAL PROMISE")]),
 ("जिस दुनिया ने हमें",[("02_digital_promise.png","जिस दुनिया ने हमें डिजिटल बनाया","A NEW DEPENDENCY")]),
-("प्रिंटआउट क्यों",[("03_data_everywhere.png","हर जगह हमारा डेटा","DATA EVERYWHERE"),("04_paper_returns.png","कागज़ की वापसी","PAPER RETURNS"),("02_printer_revival.png","प्रिंटिंग फिर चर्चा में","PRINTING REVIVAL")]),
 ("सबसे जरूरी डेटा",[("05_critical_printout.png","सबसे जरूरी डेटा","CRITICAL RECORDS")]),
+("प्रिंटआउट क्यों",[("03_data_everywhere.png","हर जगह हमारा डेटा","DATA EVERYWHERE"),("04_paper_returns.png","कागज़ की वापसी","PAPER RETURNS"),("02_printer_revival.png","प्रिंटिंग फिर चर्चा में","PRINTING REVIVAL")]),
 ("साइबर हमलों",[("06_cyber_attack.png","साइबर हमलों का खतरा","CYBER RISK"),("03_cyber_threat.png","डिजिटल खतरे का दूसरा पहलू","THREAT LANDSCAPE")]),
 ("बैंकिंग सिस्टम बंद",[("07_system_failure.png","जब सिस्टम बंद हो जाए","SYSTEM FAILURE"),("08_bank_access_blocked.png","बैंक तक पहुँच रुक जाए","ACCESS DENIED")]),
 ("क्लाउड अकाउंट",[("09_cloud_account_locked.png","क्लाउड अकाउंट लॉक हो जाए","CLOUD LOCKOUT")]),
@@ -18,7 +18,7 @@ GROUPS=[
 ("पुर्तगाल",[("17_portugal_banking.png","पुर्तगाल: डिजिटल बैंकिंग","PORTUGAL")]),
 ("फ्रांस",[("18_france_finance.png","फ्रांस: वित्तीय साइबर जोखिम","FRANCE")]),
 ("भारत में भी",[("19_india_banking.png","भारत: बैंकिंग साइबर फ्रॉड","INDIA")]),
-("साइबर जोखिम",[("20_global_cyber_risk.png","वैश्विक साइबर जोखिम","GLOBAL RISK"),("05_global_finance_network.png","दुनिया का वित्तीय नेटवर्क","GLOBAL FINANCE")]),
+("अब एक मिनट",[("20_global_cyber_risk.png","वैश्विक साइबर जोखिम","GLOBAL RISK"),("05_global_finance_network.png","दुनिया का वित्तीय नेटवर्क","GLOBAL FINANCE")]),
 ("रुककर",[("21_pause_reflect.png","अब अपने बारे में सोचिए","PAUSE & REFLECT")]),
 ("बैंक स्टेटमेंट",[("22_bank_statement.png","आपका बैंक स्टेटमेंट","BANK STATEMENT"),("06_critical_documents.png","महत्वपूर्ण दस्तावेज़","CRITICAL DOCUMENTS")]),
 ("प्रॉपर्टी",[("23_property_documents.png","प्रॉपर्टी के कागज़","PROPERTY RECORDS")]),
@@ -30,9 +30,9 @@ GROUPS=[
 ("निर्भरता",[("29_hidden_dependency.png","निर्भरता का छिपा जोखिम","HIDDEN DEPENDENCY")]),
 ("जोखिम",[("30_risk_invisible.png","खतरा हमेशा दिखाई नहीं देता","INVISIBLE RISK")]),
 ("प्रिंट कॉपी",[("31_paper_archive.png","सुरक्षित प्रिंट कॉपी","PHYSICAL BACKUP")]),
-("सुरक्षित प्रिंट",[("32_document_protection.png","महत्वपूर्ण दस्तावेज़ सुरक्षित रखें","PROTECT YOUR RECORDS")]),
+("साथ ही उनका",[("32_document_protection.png","महत्वपूर्ण दस्तावेज़ सुरक्षित रखें","PROTECT YOUR RECORDS")]),
 ("डिजिटल बैकअप",[("33_digital_backup.png","सुरक्षित डिजिटल बैकअप","DIGITAL BACKUP"),("07_secure_backup.png","बैकअप की दूसरी परत","BACKUP LAYER")]),
-("दोहरी सुरक्षा",[("34_two_layer_resilience.png","कागज़ और डिजिटल—दोनों","TWO-LAYER RESILIENCE"),("08_digital_and_paper.png","दोनों माध्यमों का संतुलन","PAPER + DIGITAL")]),
+("क्योंकि असली समझदारी",[("34_two_layer_resilience.png","कागज़ और डिजिटल—दोनों","TWO-LAYER RESILIENCE"),("08_digital_and_paper.png","दोनों माध्यमों का संतुलन","PAPER + DIGITAL")]),
 ("मुश्किल वक्त",[("35_access_when_needed.png","मुश्किल वक्त में भी पहुँच","ACCESS WHEN IT MATTERS")]),
 ("डिजिटल रहिए",[("36_final_message.png","डिजिटल रहिए, सतर्क रहिए","STAY DIGITAL. STAY READY.")])]
 def norm(s): return re.sub(r"[^0-9a-z\u0900-\u097f]+","",s.casefold())
