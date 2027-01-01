@@ -76,7 +76,7 @@
 |---|---|---|
 | M1 — Script | Script recorded above | READY |
 | M2 — Maya2 TTS | Run 53183713141 success; MP3/QC published to Release; SHA-256 recorded in report | GREEN |
-| M3 — SD Turbo | 36-scene batch run 53184684836 success; 36 generated scene PNGs plus 8 pilot PNGs = 44 PNG Release assets; manifest published | GREEN |
+| M3 — SD Turbo | 36-scene batch run 53184684836 success; 44 image generations across pilot + full batch; 43 unique PNG Release assets because 01_digital_future.png was reused/overwritten by the full batch; manifest published | GREEN |
 | M4 — Motion | HyperFrames/GSAP/Three.js build and render evidence | PENDING |
 | M5 — Final | FFprobe + full FFmpeg decode + SHA-256 + Release asset | PENDING |
 
@@ -106,7 +106,7 @@ The first 8-image batch was only a hero-frame pilot and is not accepted as full-
 **Library rule:** every production asset batch must be indexed in a versioned JSON library so future videos can discover and reuse suitable visuals instead of regenerating them. Release assets are the durable binary store; the JSON library is the searchable metadata/catalogue layer. Never store image binaries as base64 inside the JSON.
 
 **Initial library catalogue:** `library/assets/printing-again-v1.json`
-- Contains all 44 currently published PNG assets: 8 earlier pilot assets and 36 full-script visual-beat assets.
+- Indexes all 43 unique currently published PNG assets: 7 separately retained pilot-only files plus 36 full-script visual-beat files. The 8th pilot output used the same filename as full-batch scene 01 and was replaced on the Release.
 - Each entry records a stable asset ID, filename, direct GitHub Release URL, source video/batch, model, dimensions where verified, scene/visual tags, reuse status and provenance.
 - New production batches append entries rather than overwriting prior assets. Duplicate detection uses SHA-256 when available; identical assets should point to one canonical asset record with aliases.
 - Future search/reuse should filter by semantic tags, scene purpose, aspect ratio, model and licence/provenance. Reuse is preferred when the asset fits the new storyboard; do not force a poor visual match.
@@ -127,4 +127,4 @@ The first 8-image batch was only a hero-frame pilot and is not accepted as full-
 4. **LIBRARY UPDATE:** index every reusable output and its provenance in versioned JSON; update tags/metadata and register the library commit and validation evidence.
 5. **CLOSE MILESTONE:** update the Master Register with exact commands/settings, workflow/run links, commits, test evidence, cache results, library paths and blockers before proceeding.
 
-**M3 evidence:** workflow run https://github.com/sanskaroot/root-media-cloud/actions/runs/53184684836 completed successfully. Release tag: `why-companies-printing-again-sd-turbo`. The Release currently exposes 44 PNG files (8 pilot + 36 full batch) and `manifest-sd-turbo.json`. The 36-image manifest validates the full batch; the 8 pilot files remain separately identified as pilot assets, not part of the 36-scene manifest.
+**M3 evidence:** workflow run https://github.com/sanskaroot/root-media-cloud/actions/runs/53184684836 completed successfully. Release tag: `why-companies-printing-again-sd-turbo`. The Release currently exposes 43 unique PNG files representing 44 generation outputs (the pilot and full batch share the filename 01_digital_future.png) and `manifest-sd-turbo.json`. The 36-image manifest validates the full batch; the 8 pilot files remain separately identified as pilot assets, not part of the 36-scene manifest.
