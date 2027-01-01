@@ -31,11 +31,11 @@
 ## Implementation record
 
 - REGISTER FIRST: this register was committed before notebook implementation.
-- IMPLEMENTED: `notebooks/kaggle/wan21_t2v_13b_pilot.ipynb` (13 cells; 6 executable cells) and `notebooks/kaggle/README.md` (import/run guide).
+- IMPLEMENTED: `notebooks/kaggle/wan21_t2v_13b_pilot.ipynb` (13 cells; 6 executable cells) and `notebooks/kaggle/README.md` (import/run guide plus one-click Kaggle import URL).
 - INTEGRATED: three-prompt Wan 2.1 1.3B pilot; 832×480, 33 frames @ 16fps, FP16, FP32 VAE baseline, CPU offload, ffprobe validation, per-clip manifest checkpoints and ZIP export. GPU 0 only; no pooled dual-GPU assumption.
 - REUSED: Kaggle-provided PyTorch/CUDA; public Hugging Face model download. No Modal or Wan 2.2 production assets changed.
 - TEST EVIDENCE: GitHub readback succeeded; notebook JSON parses as nbformat 4, with 13 cells and 6 code cells. Notebook/README paths and content were read back from branch. No Kaggle execution, model load, MP4 generation or visual QC has been performed yet.
 - SECURITY & EXECUTION-BOUNDARY: no credentials, secrets, GitHub token, Release upload, paid provider or new billing. Kaggle is research-only pending written commercial-use permission.
-- SHA: register-first commit `bdacb231ebc9665ae32f8e8151403548208ab4f3`; master register commit `87b44e4a23a3eaf4043ad95d96020b739041aa13`; notebook commit `ccf1eb118c5117b22a227e162a78176127a3298a`; README commit `bc1ac10535b1f8e44c95dca856764c6a1b64a05e`.
+- SHA: register-first commit `bdacb231ebc9665ae32f8e8151403548208ab4f3`; master register commit `87b44e4a23a3eaf4043ad95d96020b739041aa13`; notebook commit `ccf1eb118c5117b22a227e162a78176127a3298a`; README commits `bc1ac10535b1f8e44c95dca856764c6a1b64a05e` and `d190f777bfc8ad2a9fe21445e723eb72ce3230b5` (direct Kaggle import link).
 - BLOCKERS: one-time Kaggle import and GPU execution in the user's Kaggle account; actual runtime compatibility/performance and visual QC remain unverified.
 - STATUS: PARTIAL — repository notebook is ready; actual Kaggle GPU run is pending.
