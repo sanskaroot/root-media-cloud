@@ -308,3 +308,9 @@ Use them only when storyboard relevance and image QC justify it; do not force ev
 - Pending: validate YAML/workflow execution, first cold cache save, then next-run warm cache hit. No runtime speedup claim until warm-hit evidence.
 
 - Follow-up validation fix: corrected two escaped shell line continuations in the source-download command and explicitly primes HyperFrames via npx before saving the npm/npx cache, so the first successful cold run actually stores the CLI package. Commit: 2be0ba6183c0b125db8eac9a74e7cd1c593ba4a1.
+
+
+## M4-R5 execution retry — 2027-01-02
+
+- Previous run #23 (53190294889) was cancelled before a job started; it is not execution evidence. The stale earlier run #16 (53188202348) has now terminated with failure, so the concurrency queue is no longer blocked.
+- Trigger a fresh full motion workflow from the current main revision to validate cold caches, HyperFrames lint/render, FFmpeg mux, strict QC, and Release publication. Do not mark GREEN until the run and release assets are verified.
