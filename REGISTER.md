@@ -2982,3 +2982,15 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - Readback verification: updated Python blob SHA e83eb9767a46ae63f3aab0c07bd596a0cfe176b7; previous tiger prompt absent; new landscape prompt and finish-reason diagnostic present.
 - No provider request made during this correction. Retest requires the user to manually dispatch and approve provider usage.
 - Status: implementation complete on feature branch; live retest pending.
+
+
+---
+
+## 2027-01-01 — Image generation research and provider test consolidation
+
+- Detailed dated record: [register/IMAGE_GENERATION_GPU_RESEARCH_AND_TESTS_20270101.md](register/IMAGE_GENERATION_GPU_RESEARCH_AND_TESTS_20270101.md)
+- Operational read-first rules amended: [register/CHATGPT_FOCUS_REGISTER.md](register/CHATGPT_FOCUS_REGISTER.md), section 8.
+- Consolidates SDXS CPU 10-PNG success, SDXS camera-motion GIF result and limitation, earlier SDXS/SDXL Turbo/FLUX.2 Klein GGUF investigations, Gemini + NVIDIA runs #2–#5, and user-supplied Modal T4/L4 static-image estimates.
+- Verified Run #5 artifact: run `53173706254`, artifact `18415073745`, 793 bytes; Gemini HTTP 429 with Free Tier request quota `limit: 0`; NVIDIA SD3 Medium HTTP 404; no generated image. Artifact SHA-256: `00e51e27c645294f188f3bad8fdd6efa8a7f55f85bdf6a1d6bfa0170b00f6a89`.
+- Modal T4/L4 speeds and per-image costs remain research estimates, not repository benchmarks. No Modal image pilot or billing action authorized by this registration.
+- Status: PARTIAL — research and historical test evidence consolidated; next controlled Modal pilot requires explicit cost/usage approval.
