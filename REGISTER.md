@@ -3076,3 +3076,9 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - Exact lint failure: undeclared `DM Sans` font-family; the builder embeds only Noto Sans Devanagari. Correct by using the already embedded local font consistently; do not add paid dependencies or regenerate assets.
 - Production register: `register/WHY_BIG_COMPANIES_PRINTING_AGAIN_20270102.md`, M4-R12. Existing Maya2 narration and 43 SD Turbo images remain reuse-only.
 - No MP4/Release success claimed. Select `fix/printing-again-merge-ready-20270102` for the next manual dispatch.
+
+
+## M4-R12 implementation record
+- Corrected `DM Sans` lint failure by using the already embedded `Noto Sans Devanagari` font consistently throughout `build_motion.py`.
+- Commit: `528ae5233ba8bb48e755962732e08490df4518e2`; exact readback reports zero remaining `DM Sans` references.
+- Verification must come from a workflow run on `fix/printing-again-merge-ready-20270102`; source change alone is not render success. Preserve reuse-only narration/images and do not publish until QC passes.
