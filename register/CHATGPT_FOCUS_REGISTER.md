@@ -250,3 +250,7 @@ Do not report a milestone as GREEN if any required acceptance gate is unverified
 
 ### FastSD interactive stdin correction — 2027-01-01
 Run #11 (`53143935514`) failed with `EOFError` because the wrapper passed literal backslash-n text instead of newline-delimited menu input. Corrected `tools/cpu-image-webp/run_fastsd_image.py` to pass actual newline escapes in `cli_input`; source read-back verified. Fix commit: `2c18efe7c0aa8f410cea3642eb5cb255f46cb6f1`. Do not mark this lane complete until a new run proves PNG, animated WebP, QC and Release assets.
+
+
+### FastSD QC interpreter rule — 2027-01-01
+Run #12 generated both media files successfully, then failed because the QC step invoked runner-global Python without Pillow (`ModuleNotFoundError: No module named 'PIL'`). The QC step must activate the FastSD virtual environment before importing Pillow. Fixed in commit `346034770468ca91dce24a6094b312526becf4c2`. Do not mark complete until QC and Release publishing pass.
