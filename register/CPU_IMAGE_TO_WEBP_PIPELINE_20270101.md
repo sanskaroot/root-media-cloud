@@ -209,3 +209,18 @@ Preserve this chronology. These were real failures; do not hide them, merge unre
 - SECURITY & EXECUTION-BOUNDARY: no GPU, paid runner, Azure, Modal, external API, or new credentials; binaries stored in Releases only.
 - SHA: implementation/fix commit `d0a07a007db9eb778dfc0b93bc967d078aebda24`. Register update commit will be recorded in the subsequent change entry.
 - BLOCKERS: None for the tested technical pipeline. Commercial model-license approval remains a separate content-use gate.
+
+
+## SDXL Turbo isolated CPU pilot — registered before implementation (2027-01-01)
+
+**Objective:** run one 512×512 still-image technical evaluation using FastSD CPU + OpenVINO SDXL Turbo INT8, without changing the proven FLUX.2 Klein workflow or its defaults.
+
+- Dedicated branch: `feat/sdxl-turbo-cpu-pilot-20270101`.
+- Exact model: `rupeshs/sdxl-turbo-openvino-int8` (4.76 GB model repository).
+- FastSD official OpenVINO model table lists SDXL Turbo INT8 at 1 inference step and marks it research-use-only. The model card states the Stability AI Non-Commercial Research Community License. Sources: https://huggingface.co/rupeshs/sdxl-turbo-openvino-int8 and https://github.com/rupeshs/fastsdcpu/blob/main/docs/openvino.md
+- Test settings: CPU, 512×512, 1 step, guidance scale 1.0 (matching the model card's direct OpenVINO example), existing registered test prompt/seed, PNG preview before QC, then 3-second 75-frame zoom-only WebP.
+- No commercial/monetized use of this model or its generated output is authorized by this pilot. Do not reuse the output in commercial Sanskaroot content unless license terms are separately cleared.
+- Keep this as a separate workflow and release namespace; do not replace the default FLUX.2 Klein model or mutate the successful production workflow.
+- Public GitHub-hosted `ubuntu-24.04` CPU runner only; no GPU, paid runner, Azure, Modal, new credentials, or external inference API. Preserve the 9 GB free-disk guard; if dependencies/model cannot fit, fail safely and record the exact disk evidence.
+- Acceptance: real newly generated PNG; publish PNG preview immediately before QC; validate PNG and animated WebP; compute hashes; publish only after actual run success; record run ID, asset URLs/sizes/hashes and runtime. No claim of quality until the user inspects the PNG.
+- Status at registration: IMPLEMENTATION PENDING; no SDXL Turbo run claimed yet.
