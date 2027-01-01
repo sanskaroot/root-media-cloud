@@ -2945,3 +2945,12 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - **Live test still not dispatched:** available GitHub connector has no workflow-dispatch action. The user must open the workflow URL, click **Run workflow**, and select `approve_provider_usage=yes` only if willing to consume provider quota / potentially incur provider charges. Selecting `no` intentionally skips both API calls.
 - No Gemini or NVIDIA request has yet been sent; no image, timing, or provider result exists yet. No charges incurred by this work.
 - **Current status:** implementation integrated and GitHub workflow recognized; live provider test pending manual dispatch.
+
+
+**Provider test failure analysis and corrective plan — 2027-01-01**
+- Observed run #2: https://github.com/sanskaroot/root-media-cloud/actions/runs/53171949695; job ID `164655901847`.
+- Evidence from runner log: Gemini request returned HTTP 429 (`GEMINI_REASON=PROVIDER_HTTP_ERROR`). NVIDIA step was skipped because the workflow's normal fail-fast sequence prevented an independent NVIDIA diagnostic. Artifact contained only the 432-byte failure manifest; no image was generated.
+- Root cause currently established only as Gemini-side HTTP 429. The old client discarded Google's structured error payload, so quota/rate-limit/model-access detail is unknown. Do not guess that billing is disabled or quota is exhausted.
+- Corrective implementation: capture only a strict allowlist of sanitized Gemini error fields (HTTP status, provider status, bounded message, quota reason/metric and retry delay where present); never persist raw response bodies, project identifiers, headers, or keys. Run NVIDIA sequentially after Gemini even when Gemini fails, then fail the overall job if either provider failed. Preserve explicit per-run provider-usage approval and one request per provider.
+- No retry loop, no billing change, no new credentials, no automatic dispatch. Live retest requires the user to start a new manual run with `approve_provider_usage=yes` because provider requests may consume quota or incur charges.
+- **Status:** diagnosis PARTIAL; correction registered before implementation. No provider request made during this analysis.
