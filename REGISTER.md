@@ -3037,3 +3037,13 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - Consolidated correction scope: deterministic minimum-duration scene scheduling + tests; durable versioned storyboard checkpoint restore/save; preserve dependency cache before render; validate all 43 images and create contact sheet; pre-mux render QC + final metadata/full-decode QC; publish only verified generated evidence.
 - Locked: reuse existing narration and images; no TTS/image regeneration, Whisper/ASR, paid provider, new credentials, extra music, or source/release destruction.
 - Status: REGISTERED / implementation pending; no final MP4 or Release success claimed.
+
+
+## Printing Again — consolidated source implementation update — 2027-01-02
+
+- M4-R11 source corrections are implemented on feature branch fix/printing-again-end-to-end-20270102 and recorded in the production register.
+- Added deterministic short-window scene scheduling, strictly ordered semantic anchors, malformed/empty timing and missing-asset fail-closed checks, plus regression tests.
+- Added validated storyboard, silent-render and final-video checkpoints. A retry can restore the latest verified stage; a final-cache hit validates SHA256 and full decode and skips both render and mux.
+- Added all-43-image decode validation, contact sheet generation, 43-scene/full-caption coverage checks, pre-mux QC and final metadata/full-decode QC.
+- Cache caps now allocate within the existing 8.5 GB planning budget: HF 7,000 MB; inputs 500 MB; toolchain 700 MB; storyboard 50 MB; silent render 125 MB; final package 125 MB. Oversized stage caches fail closed and are skipped.
+- Feature branch latest commit: 455d336f52d6bf1487ed1791c29b953e1c44f162. Runtime tests, full render, Release upload/readback remain pending; do not report GREEN until verified.
