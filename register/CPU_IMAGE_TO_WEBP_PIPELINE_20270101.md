@@ -277,3 +277,14 @@ Preserve this chronology. These were real failures; do not hide them, merge unre
 - Upstream model/component mapping and CLI requirements: https://github.com/leejet/stable-diffusion.cpp/blob/master/docs/models/flux2.md . Candidate CPU GGUF bundle manifest: https://huggingface.co/manishdashsharma/flux2-klein-4b-gguf . Verify exact current upstream build options and file revisions before running.
 - Acceptance: compile stable-diffusion.cpp for CPU; verify CLI help; download only selected public model components; run one image; upload PNG to Actions artifact immediately; publish preview before QC; verify PNG and SHA-256; record wall time, peak RAM and disk evidence. WebP is secondary and only after PNG preview. No claim of output quality until user inspects it.
 - Status at preregistration: IMPLEMENTATION PENDING; no run dispatched.
+
+
+## sd.cpp + FLUX.2 Klein 4B GGUF — workflow implementation checkpoint — 2027-01-01
+- Dedicated workflow: .github/workflows/sd-cpp-flux2-klein-cpu.yml .
+- Implementation commit: 25d23b4c9461ae4bae2d3bd2a165cc1757e06a61.
+- Build: stable-diffusion.cpp source with CPU-only default backend, submodules initialized, CMake Release, low parallelism (2 jobs), PCH/tests/examples disabled.
+- Model set: public FLUX.2 Klein 4B Q4_0 GGUF, Qwen3-4B Q4_K_S GGUF, FLUX.2 VAE safetensors. One 512x512 image, 4 steps, CFG 1.0.
+- Resource guard: minimum 9 GiB free disk before build/download; standard ubuntu-24.04 hosted runner only.
+- Workflow uploads PNG/log/hash/timing artifact immediately after generation and before QC, then publishes a PNG preview Release before QC. Structural PNG QC and final evidence follow. No WebP generated in this initial benchmark; wait for user image inspection first.
+- Workflow trigger marker remains pending until register read-back. No run ID or successful image claimed yet.
+- Status: IMPLEMENTED / NOT DISPATCHED.
