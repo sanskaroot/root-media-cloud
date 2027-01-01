@@ -1,0 +1,23 @@
+name: OpenTempl MCP Discovery (read-only)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: opentempl-mcp-discovery
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Discover OpenTempl MCP tools (no design mutation)
+        env:
+          OPENTEMPL_MCP_ENDPOINT: https://opentempl.org/api/mcp
+        run: node scripts/opentempl-mcp-discovery.mjs
