@@ -3027,3 +3027,13 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - No Modal, GPU, paid provider API, billing change, or new secret used. Modal cost estimates remain research-only.
 - Detailed run logs, prompt, per-image timings, hashes and earlier duplicate-workflow failures: `register/IMAGE_GENERATION_GPU_RESEARCH_AND_TESTS_20270101.md`, sections 9.1–9.3.
 - Status: GREEN — implementation, 15-image verification and release completed; clean shared-prompt branch prepared for merge.
+
+
+## Printing Again — consolidated end-to-end audit registered — 2027-01-02
+
+- Production-specific audit and correction gates are recorded in `register/WHY_BIG_COMPANIES_PRINTING_AGAIN_20270102.md` (M4-R11), on feature branch `fix/printing-again-end-to-end-20270102`.
+- Latest run #38 (`53194268632`) reused the cached Maya2 MP3 + 43 SD Turbo PNGs (19,907,061 bytes; cache HIT), passed audio decode and Hindi timing JSON validation (29 phrases / 252 tokens; 97.656 seconds), then failed in storyboard construction with `voice window too short: 01_digital_future.png`.
+- Root cause: minimum-duration scene scheduling did not handle two semantically adjacent anchors close together under estimated phrase timing. No source assets need regeneration.
+- Consolidated correction scope: deterministic minimum-duration scene scheduling + tests; durable versioned storyboard checkpoint restore/save; preserve dependency cache before render; validate all 43 images and create contact sheet; pre-mux render QC + final metadata/full-decode QC; publish only verified generated evidence.
+- Locked: reuse existing narration and images; no TTS/image regeneration, Whisper/ASR, paid provider, new credentials, extra music, or source/release destruction.
+- Status: REGISTERED / implementation pending; no final MP4 or Release success claimed.
