@@ -3047,3 +3047,6 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - Added all-43-image decode validation, contact sheet generation, 43-scene/full-caption coverage checks, pre-mux QC and final metadata/full-decode QC.
 - Cache caps now allocate within the existing 8.5 GB planning budget: HF 7,000 MB; inputs 500 MB; toolchain 700 MB; storyboard 50 MB; silent render 125 MB; final package 125 MB. Oversized stage caches fail closed and are skipped.
 - Feature branch latest commit: 455d336f52d6bf1487ed1791c29b953e1c44f162. Runtime tests, full render, Release upload/readback remain pending; do not report GREEN until verified.
+
+
+- **M4-R11 final readback:** production register records exact 43 storyboard image references, corrected 43-scene validation, input-cache fallback repair, checksum verification and latest workflow commit `74392a8d82c59eada5b6b94b74917b86a87237e7`. Runtime execution remains pending; no GREEN claim.
