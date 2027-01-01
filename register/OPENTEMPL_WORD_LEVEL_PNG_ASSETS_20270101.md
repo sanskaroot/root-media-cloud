@@ -105,3 +105,19 @@
 - **NEXT ACTION:** manually run the read-only workflow from GitHub Actions; inspect the returned tool schemas; then implement the exact OpenTempl design/PNG export calls for a 3-word pilot. Do not claim PNG generation until actual PNG files are present and QC passes.
 - **BLOCKERS:** first workflow run must complete to verify live MCP endpoint and reveal actual tool schema. This ChatGPT GitHub connector does not expose workflow dispatch.
 - **STATUS:** PARTIAL — repository integration committed; actual image production awaits MCP discovery run.
+
+
+### OpenTempl live MCP discovery passed — 2027-01-01
+
+- LIVE TEST: GitHub Actions run 53106815186 completed success; https://github.com/sanskaroot/root-media-cloud/actions/runs/53106815186. Job 164451735489 passed.
+- MCP initialize and tools/list succeeded at https://opentempl.org/api/mcp. Server identity: opentempl 1.0.0; protocol 2025-03-26.
+- 14 tools discovered: design_guide, list_styles, list_formats, list_library, search_templates, get_template, create_design, edit_design, undo_edits, get_design, preview_design, search_photos, search_icons, search_fonts.
+- Capability boundary: no explicit image-generation tool and no explicit PNG/SVG export tool appears in the advertised list. Do not assume create_design makes painterly imagery or preview is an exportable transparent PNG. Handshake proves endpoint reachability, not that the live domain serves this exact fork revision.
+- REGISTER-FIRST next step: inspect design_guide, list_formats and OpenTempl source for the actual export route/API and alpha-background support. Then run a zero-cost three-word pilot only if quality and export requirements can be met. If painterly generation requires an OpenAI/OpenRouter key or another provider, stop for explicit approval; do not switch providers or incur cost.
+- IMPLEMENTED: live MCP handshake and tool-schema discovery verified.
+- INTEGRATED: read-only discovery workflow operational; design/export pipeline not yet integrated.
+- REUSED: existing 245-entry inventory, canonical script, storyboard and endpoint.
+- TEST EVIDENCE: run 53106815186, job 164451735489, success; logs confirm server identity and 14 tools.
+- SECURITY & EXECUTION-BOUNDARY: no design mutation, image generation, API key/secret, paid provider or user asset change.
+- BLOCKERS: verify export route and transparent PNG support; verify painterly capability without new key/provider. No PNGs generated.
+- STATUS: PARTIAL — discovery GREEN; production gated on verified capability.
