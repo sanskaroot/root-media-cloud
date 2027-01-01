@@ -2714,3 +2714,14 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - SECURITY & EXECUTION-BOUNDARY: read-only source inspection so far; no GPU job, secrets, paid usage or destructive change.
 - BLOCKERS: verify required checkpoint/custom nodes and determine whether an authorized running ComfyUI endpoint is configured. No PNGs generated.
 - STATUS: PARTIAL — fork confirmed; production awaits runtime/model verification.
+
+
+### ComfyUI pipeline implementation — 2027-01-01
+
+- IMPLEMENTED: added scripts/comfyui-word-png-batch.py, a repository-side ComfyUI API client that submits one prompt per manifest word, polls execution history, downloads each SaveImage result, and fails closed on wrong format/dimensions or missing alpha. Added videos/howrah-bridge-gutkha-3d/COMFYUI_WORD_PNG_PIPELINE.md with exact pilot instructions. Commits: runner 0bd747c1d403dfe819b2e16455437b1b29e1c890; guide cb90b6c61b9da3f1899f7e054d02209f1777f9a3.
+- INTEGRATED: canonical 245-entry inventory now points to ComfyUI and individual paths assets/comfyui/gutkha/words/GUTKHA-W001.png through GUTKHA-W245.png. Inventory commit b14124dc257308c0bbd832ef6a4355af724a104b.
+- REUSED: exact voice-script tokens, 11 scene IDs, existing occurrence-specific IDs; no audio/TTS regenerated.
+- TEST EVIDENCE: ComfyUI fork source tree read (tree SHA 507b58302b1a4c466d64be50aca5173c88c30da6); standard API endpoints used by runner are /system_stats, /prompt, /history/{prompt_id}, /view. Repository tree shows no model checkpoint assets; only two paths under custom_nodes (folder scaffolding), so model/custom-node installation is not established. Static repository readback confirms runner/docs/inventory commits.
+- SECURITY & EXECUTION-BOUNDARY: runner only connects to explicit --base-url (default localhost) and uses no external provider, API key, cloud GPU or GitHub secret. No model downloads, no workflow queued, no image generated in ChatGPT. API workflow JSON remains user-local and is not committed. The runner requires explicit --require-alpha or --allow-opaque; opaque pilot is not accepted as final.
+- BLOCKERS: no reachable active ComfyUI runtime endpoint or exported API workflow/model/node IDs are available in this session. Therefore no PNG has yet been generated. The next actual execution is a 3-word local pilot on the machine running the user's ComfyUI fork; review it before batch 245.
+- STATUS: PARTIAL — repository pipeline and manifest integrated; image generation blocked only by missing live runtime/workflow selection.
