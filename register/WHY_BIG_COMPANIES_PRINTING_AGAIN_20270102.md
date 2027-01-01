@@ -338,3 +338,13 @@ Use them only when storyboard relevance and image QC justify it; do not force ev
 - Reuse locked Maya2 narration, 43 SD Turbo PNGs, authored Hindi phrase timing, HyperFrames + GSAP + Three.js, 1280x720/30fps, FFmpeg H.264/AAC mux, strict full-decode QC, and final Release tag `why-companies-printing-again-final`.
 - No new TTS or image generation; no Whisper/ASR; no extra music; no paid provider.
 - This register update intentionally triggers a fresh render workflow run. Status remains PARTIAL until GitHub Actions shows a successful run and the final Release MP4/QC assets are verified.
+
+
+## M4-R7 — FFmpeg runner dependency root cause and correction (2027-01-02)
+
+- Latest immediate retry run `53192391045` failed before any source download, storyboard, HyperFrames render or mux.
+- Exact log evidence: step 7, “Verify runner tools and install only required dependencies”, exited with `Required runner tool missing: ffmpeg`.
+- Root cause: workflow assumed GitHub-hosted `ubuntu-24.04` runner preinstalled FFmpeg/ffprobe. That assumption is false for the runner image used by this job.
+- Corrective change: install the Ubuntu `ffmpeg` package only when either `ffmpeg` or `ffprobe` is missing, then verify both binaries. Keep CMake/Git/fontconfig verification and conditional Noto font installation. Do not run a broad `apt-get update` or install unrelated build tools.
+- Preserve locked assets, voice, storyboard, rendering stack, final encoding and strict QC. No new provider, credentials, paid service, TTS or image generation.
+- Status remains PARTIAL until a fresh run passes setup, input validation, HyperFrames lint/render, FFmpeg mux, full decode, strict metadata QC and final Release verification.
