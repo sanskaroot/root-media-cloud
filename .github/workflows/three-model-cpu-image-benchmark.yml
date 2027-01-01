@@ -3,6 +3,7 @@ name: Three-model CPU image benchmark (15 PNGs)
 on:
   push:
     branches:
+      - main
       - feat/three-model-cpu-image-benchmark-20270101
     paths:
       - ".github/workflows/three-model-cpu-image-benchmark.yml"
@@ -26,13 +27,14 @@ env:
 jobs:
   sdxs:
     env:
-      HF_HOME: ${{ runner.temp }}/hf-home
-    name: SDXS-512-DreamShaper — 5 CPU images
+        name: SDXS-512-DreamShaper — 5 CPU images
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Compile benchmark scripts
+        run: python3 -m py_compile tools/three-model-cpu-benchmark/run.py tools/three-model-cpu-benchmark/finalize.py
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -64,8 +66,6 @@ jobs:
           retention-days: 14
 
   turbo:
-    env:
-      HF_HOME: ${{ runner.temp }}/hf-home
     name: SD Turbo + TAESD — 5 CPU images
     needs: sdxs
     if: ${{ always() }}
