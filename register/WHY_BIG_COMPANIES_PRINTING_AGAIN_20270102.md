@@ -76,7 +76,7 @@
 |---|---|---|
 | M1 — Script | Script recorded above | READY |
 | M2 — Maya2 TTS | Run 53183713141 success; MP3/QC published to Release; SHA-256 recorded in report | GREEN |
-| M3 — SD Turbo | Dedicated 8-scene CPU batch, PNGs published directly to Release; pending run evidence | IN PROGRESS |
+| M3 — SD Turbo | Expanded 36 script-mapped visual beats; CPU batch run and PNG Release evidence pending | IN PROGRESS |
 | M4 — Motion | HyperFrames/GSAP/Three.js build and render evidence | PENDING |
 | M5 — Final | FFprobe + full FFmpeg decode + SHA-256 + Release asset | PENDING |
 
@@ -87,3 +87,16 @@ Previously verified output: 69.105s, MP3, 48 kHz mono, FFmpeg decode PASS.
 This is historical evidence for the engine only, not evidence that this video's TTS has completed.
 
 **Canonical sequence:** Register first → Implement → Verify → Commit → Report.
+
+
+## M3 visual coverage correction — 36 visual beats
+The first 8-image batch was only a hero-frame pilot and is not accepted as full-script visual coverage. The SD Turbo batch was expanded in commit `d20a69622d5c3b5f1452f9dacf63e22ba3bc813b` to 36 individually prompted visual beats, covering:
+- Digital future, digital promise, global data, printout revival and corporate printing.
+- Cyberattack, banking system disruption, inaccessible banking/cloud accounts and unavailable documents.
+- Xerox/printing industry, market chart and digital trust/dependence.
+- Bangladesh, Portugal, France and India financial-system establishing visuals plus global cyber risk.
+- Personal reflection, bank statement, property papers, insurance, identity and financial records.
+- Digital convenience, hidden dependency, invisible risk, paper archive and secure physical document protection.
+- Encrypted digital backup, dual-layer resilience, emergency access and final balanced digital/paper message.
+
+**Visual coverage rule:** one image per distinct visual beat or meaningful visualizable object/concept, not one image per sentence and not a fixed 8-image cap. A storyboard pass must map every narration line to one or more visual beats before motion assembly. SD Turbo remains the required image model; no substitution. The 36 images are a first complete visual-coverage batch, not a claim that every spoken word needs a separate image.
