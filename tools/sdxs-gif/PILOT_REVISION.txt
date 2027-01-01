@@ -1,0 +1,1 @@
+Revision 2: corrected FFmpeg filter_complex graph; preserve PNG keyframe and create a 72-frame, 24-fps, 3-second GIF. This marker intentionally triggers the corrected workflow revision.
