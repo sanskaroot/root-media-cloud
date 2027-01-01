@@ -280,3 +280,19 @@ Use them only when storyboard relevance and image QC justify it; do not force ev
 - Preserve 43 image inputs, Maya2 narration, Hindi authored phrase timing, HyperFrames/GSAP/Three.js, 720p/30fps, H.264 CRF18, AAC 192kbps, and full-decode QC.
 - No changes to TTS or image-generation releases. No quality downgrade or new paid service.
 - Status: correction registered; implementation and fresh-run evidence pending.
+
+
+## M4-R5 — Reusable CI cache plan (2027-01-02)
+
+**User direction:** cache recurring FFmpeg/HyperFrames/Three.js/GSAP/TTS-related pipeline resources instead of repeatedly downloading or installing them, while staying inside the existing 8.5 GB cache budget.
+
+**Cache boundaries**
+- FFmpeg/ffprobe: use the preinstalled GitHub Ubuntu runner binaries; do not download or cache another FFmpeg distribution.
+- HyperFrames CLI, GSAP, Three.js: persist npm/npx package caches using a versioned cache key. HyperFrames is invoked through npx, so its package cache is included.
+- Python/Pillow: persist pip's download/wheel cache with a versioned key.
+- Maya2 TTS: inference runs on the existing remote Modal service; the model/server runtime is not present on the GitHub runner and cannot be cached there. The generated narration MP3 is already persisted in the TTS Release and may be cached as a reusable input by Release/tag identity.
+- 43 SD Turbo PNG inputs: may be cached as reusable source inputs keyed by the existing image Release tag; never cache the rendered MP4 as a dependency.
+- Preserve the existing HF model cache. Establish an aggregate 8.5 GB planning ceiling: HF cache maximum 7 GB, dependency caches maximum 1 GB, reusable narration/image input cache maximum 0.5 GB. Log cache hits/misses and measured sizes; fail closed rather than exceed limits.
+- Do not claim actual savings until a successful warm run proves cache hits and restored sizes.
+
+**Status:** plan registered before implementation. Workflow changes and warm-run evidence pending.
