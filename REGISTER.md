@@ -3140,3 +3140,17 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 
 
 - **Follow-up verification:** semantic reuse tags added to all 22 prompts; workflow now matches semantic tags against the central library, uses a 60-minute timeout and retains 4-step sequential requests/no retries. Latest prompt commit `391f994addebe14d948994d68546c649c65d1899`; workflow commit `4537ff38bb0481be5c75718624e8ea1588a4129d`. Static checks passed. Library remains at 68 records; no images generated/downloaded yet.
+
+
+---
+
+## 2027-01-02 — New asset-first video registered: X3TnasSHx88
+
+- Detailed register: `register/ASSET_FIRST_VIDEO_PIPELINE_X3TNAS_SHX88_20270102.md`.
+- Source: https://youtube.com/shorts/X3TnasSHx88.
+- Required order: Hindi transcript → original script → complete hero-word inventory → semantic library reuse audit → missing-only Cloudflare image generation → validated download/SHA-256 → dedicated Release and library append.
+- Root register read before work; prior SHA `5b6391af51aa4d28b9436a8cc6f6c6a93c45d85f`.
+- Central library read before work: 68 records, SHA `e1acc891eda907c47e83b809bfc072b02aaa582a`; exact semantic matches to be checked after script/hero concepts exist.
+- ProClipper currently reports 25 transcript credits. Existing Cloudflare secrets only; no paid upgrades, new credentials or billing changes.
+- No transcript request or image inference at registration time.
+- **Status:** REGISTERED / PARTIAL; all production stages pending.
