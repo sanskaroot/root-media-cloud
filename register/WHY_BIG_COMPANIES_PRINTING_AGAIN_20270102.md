@@ -422,3 +422,13 @@ Use them only when storyboard relevance and image QC justify it; do not force ev
 - A subsequent warm retry must demonstrate checkpoint + toolchain cache HIT and skip upstream builder work. Do not claim this until observed.
 
 **Status:** REGISTERED / implementation pending on feature branch. No new TTS/image inference, paid service, Release overwrite, or final-video success claimed.
+
+
+### M4-R11 implementation update — source changes committed on feature branch
+- Scene scheduler: deterministic ordered-anchor scheduling with a bounded minimum window; short opening anchors no longer hard-fail. Strictly advance anchor search; verify full-duration coverage and monotonic non-overlapping scenes. Added explicit timing JSON schema/token validation and missing-asset validation.
+- Regression tests: tests for close anchors, dense targets, short-duration scheduling, malformed/empty timing JSON and missing image assets. Workflow runs YAML parse, Python compile and these tests before production work.
+- Checkpoint resume: versioned caches for validated storyboard/HTML/assets, silent render and final QC-approved MP4. Downstream failures resume at the earliest missing checkpoint; warm final-package retries validate SHA256 + full decode and skip rendering/mux. Cache keys include builder/workflow source identity.
+- Visual/QC evidence: validate all 43 PNGs, create a contact sheet, verify 43 storyboard scenes and full narration caption coverage, pre-mux silent render QC, final 720p/30fps/H.264/yuv420p/AAC/48kHz/stereo QC and full decode.
+- Cache budget: preserve the registered 8.5 GB planning ceiling by capping HF 7,000 MB + inputs 500 MB + toolchain 700 MB + storyboard 50 MB + silent render 125 MB + final package 125 MB. Caches above their stage cap are not saved.
+- Commits: scheduler 879dfbd9021d3fbde7da32bd113f03012b5d3a2e; tests d0a17d824ddd63f2df2aa84157fef735c9d70a04; checkpoint workflow f31a21a0164d1da7ddcfdeec742aa987f0e5920a; pre-mux QC/contact sheet 7e10cd0860a294cfaaf7ea7020736940c953917e; consolidated tests c2ebc9a537ed4595b270e97882497aa59380bae3; final cache/resume a625636d79f2d1e6bc3c3408d95bbc2be1362173; cache budget/checksum 850459eab4bced6c177adafce4410f166e2609a3; input validators d314c4b21fbc4df8a91f41d2bfbfd40edd833ead; validator tests 16f11208906642b033f3a161e47741229cd4e90d; strict anchor order 58ee398b76d29239b48593419f7acc2f1482eee6; 43-scene/caption coverage e2f1058ebd49c4b182d51e88071fe1c389367d11; final workflow commit is recorded by the branch readback.
+- Status: implementation source readback pending; runtime tests/render/Release still NOT VERIFIED. No TTS/image generation or paid service used.
