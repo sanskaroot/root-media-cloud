@@ -390,3 +390,51 @@ Use them only when storyboard relevance and image QC justify it; do not force ev
 - **Source readback:** workflow blob SHA \`4cbe5a92c3ee8072223151879ed4cbe2d13385ad\`; exact two writers and validation block re-fetched from GitHub. No doubled newline suffix remains in the timing-generation step.
 - **Runtime verification pending:** the workflow's push-triggered run must show the JSON validation passed, then storyboard build, HyperFrames render, FFmpeg mux, full decode, strict QC, and Release publication. Do not report GREEN until all are verified.
 - **Status:** correction committed and source-readback verified; full production run pending.
+
+
+## M4-R11 — consolidated end-to-end failure audit and checkpoint-resume correction gate — 2027-01-02
+
+**User direction:** stop serial one-error-at-a-time retries; audit the full production path and correct known defects together. This entry is recorded before implementation on branch `fix/printing-again-end-to-end-20270102`.
+
+### Latest runtime evidence
+- Run #38: `53194268632`, job `164726564410`, checked-out main commit `d47fb4ef3651d02e4f82dc1e96e2b9d5bdd7a4fa`; overall FAILURE.
+- Reuse was successful: input cache HIT restored 19,907,061 bytes (~19 MB); exact narration MP3 and all 43 PNGs were reused; no TTS or image regeneration/download occurred. Audio full-decode passed; measured duration 97.656 seconds; authored timing JSON validation passed (29 phrases / 252 tokens).
+- Exact failure: builder stopped at `voice window too short: 01_digital_future.png`. The first anchor `सोचिए` and next anchor `जिस दुनिया ने हमें` are close together under phrase-weighted estimated timing, producing a scene window shorter than the hard-coded 0.65-second minimum. This is a scene scheduling defect, not a missing asset, bad JSON, TTS, or HyperFrames failure.
+- Toolchain cache was a MISS in this run. Because the job failed before GSAP/Three.js/HyperFrames installation and the cache-save steps, the dependency cache was not populated. The existing input cache was restored correctly.
+
+### Consolidated source audit findings / required fixes
+1. **Scene scheduler:** replace brittle fail-on-short-window behaviour with deterministic minimum-duration scheduling across the full narration; preserve semantic anchor order, enforce positive monotonic scene windows, ensure every referenced image exists, and ensure all scenes fit inside measured narration duration. Keep the existing authored script/voice and disclose phrase-weighted timing as estimated—not true phoneme/word alignment.
+2. **Durable storyboard checkpoint:** cache validated timing JSON, storyboard JSON, generated HTML and copied scene assets under a versioned key derived from the builder/workflow source. On a warm retry, validate and reuse this checkpoint and skip timing generation + storyboard construction; never rebuild successful upstream stages after a downstream render/mux/QC failure.
+3. **Dependency cache:** preserve the existing pinned Python/npm/HyperFrames/GSAP/Three.js cache; populate it immediately after successful install/prime and before render so a render failure does not lose the work. Keep measured cache-size ceilings and cache-hit/miss evidence.
+4. **Asset/evidence validation:** validate all 43 PNGs decode, build a contact sheet, verify every storyboard scene reference exists, and include the contact sheet in the final Release. Do not describe a contact sheet as published unless the file is generated and uploaded.
+5. **Pre-mux and final QC:** inspect the silent render before mux (dimensions, fps, codec/pixel format, positive duration and voice-duration tolerance); then retain final MP4 metadata checks and full decode. Validate storyboard/caption coverage against measured duration. Fail before publishing if any gate fails.
+6. **Release truthfulness:** publish only files that are actually generated; include MP4, QC, ffprobe, SHA256, timing, storyboard, HTML/source and contact sheet. Do not overwrite a verified final release unless the new output has passed all QC gates.
+
+### Locked boundaries
+- Reuse exact Maya2 narration and 43 SD Turbo images. No TTS, image regeneration, Whisper/ASR, paid services, new credentials, or extra music.
+- Keep 1280x720, 30fps, H.264/yuv420p, AAC 192kbps/48kHz, existing HyperFrames + GSAP + Three.js and FFmpeg pipeline.
+- No destructive cleanup or replacement of source assets. No release publication until complete QC passes.
+
+### Acceptance gates
+- Unit/synthetic tests cover close anchors, dense multi-image groups, minimum duration, monotonicity, final duration bound, missing images, empty timing and malformed JSON.
+- Validate YAML and Python syntax; run builder against cached 43 images and exact 97.656-second timing; verify storyboard/contact sheet and deterministic output.
+- One controlled Actions run must show input cache HIT, checkpoint cache MISS then save, toolchain cache save, successful lint/render, pre-mux QC, final mux/full decode/QC, and final Release readback.
+- A subsequent warm retry must demonstrate checkpoint + toolchain cache HIT and skip upstream builder work. Do not claim this until observed.
+
+**Status:** REGISTERED / implementation pending on feature branch. No new TTS/image inference, paid service, Release overwrite, or final-video success claimed.
+
+
+### M4-R11 implementation update — source changes committed on feature branch
+- Scene scheduler: deterministic ordered-anchor scheduling with a bounded minimum window; short opening anchors no longer hard-fail. Strictly advance anchor search; verify full-duration coverage and monotonic non-overlapping scenes. Added explicit timing JSON schema/token validation and missing-asset validation.
+- Regression tests: tests for close anchors, dense targets, short-duration scheduling, malformed/empty timing JSON and missing image assets. Workflow runs YAML parse, Python compile and these tests before production work.
+- Checkpoint resume: versioned caches for validated storyboard/HTML/assets, silent render and final QC-approved MP4. Downstream failures resume at the earliest missing checkpoint; warm final-package retries validate SHA256 + full decode and skip rendering/mux. Cache keys include builder/workflow source identity.
+- Visual/QC evidence: validate all 43 PNGs, create a contact sheet, verify 43 storyboard scenes and full narration caption coverage, pre-mux silent render QC, final 720p/30fps/H.264/yuv420p/AAC/48kHz/stereo QC and full decode.
+- Cache budget: preserve the registered 8.5 GB planning ceiling by capping HF 7,000 MB + inputs 500 MB + toolchain 700 MB + storyboard 50 MB + silent render 125 MB + final package 125 MB. Caches above their stage cap are not saved.
+- Commits: scheduler 879dfbd9021d3fbde7da32bd113f03012b5d3a2e; tests d0a17d824ddd63f2df2aa84157fef735c9d70a04; checkpoint workflow f31a21a0164d1da7ddcfdeec742aa987f0e5920a; pre-mux QC/contact sheet 7e10cd0860a294cfaaf7ea7020736940c953917e; consolidated tests c2ebc9a537ed4595b270e97882497aa59380bae3; final cache/resume a625636d79f2d1e6bc3c3408d95bbc2be1362173; cache budget/checksum 850459eab4bced6c177adafce4410f166e2609a3; input validators d314c4b21fbc4df8a91f41d2bfbfd40edd833ead; validator tests 16f11208906642b033f3a161e47741229cd4e90d; strict anchor order 58ee398b76d29239b48593419f7acc2f1482eee6; 43-scene/caption coverage e2f1058ebd49c4b182d51e88071fe1c389367d11; final workflow commit is recorded by the branch readback.
+- Status: implementation source readback pending; runtime tests/render/Release still NOT VERIFIED. No TTS/image generation or paid service used.
+
+
+### M4-R11 final source readback — 2027-01-02
+- Final workflow fixes also correct stale FFmpeg-install comments, report the actual input-cache fallback result, rebuild an incomplete input cache, require the local Devanagari font in a restored storyboard checkpoint, and verify SHA256 from repository root.
+- The GROUPS manifest contains exactly 43 image references; the workflow checkpoint gate now asserts 43 scenes (not 36) and caption coverage from the first through final narration token.
+- Latest workflow commit: 74392a8d82c59eada5b6b94b74917b86a87237e7. Source readback and static inspection completed on the feature branch. Runtime tests and render are still pending.

@@ -8,6 +8,7 @@ on:
       - 'register/WHY_BIG_COMPANIES_PRINTING_AGAIN_20270102.md'
       - 'transcription/word_timing.py'
       - 'tests/transcription/test_word_timing.py'
+      - 'tests/test_printing_again_scene_schedule.py'
   workflow_dispatch:
 permissions:
   contents: write
@@ -43,12 +44,31 @@ jobs:
             work/narration.mp3
             work/assets
           key: printing-again-inputs-${{ runner.os }}-maya2-v1-sdturbo-43-v1
+      - name: Restore validated storyboard checkpoint
+        id: storyboard-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            evidence/printing-again/word-timing.json
+            evidence/printing-again/narration-hi-authored-timing.json
+            evidence/printing-again/storyboard.json
+            evidence/printing-again/contact-sheet.jpg
+            motion/printing-again/index.html
+            motion/printing-again/assets
+          key: printing-again-storyboard-${{ runner.os }}-${{ hashFiles('tools/why-companies-printing-again/build_motion.py', '.github/workflows/why-companies-printing-again-motion.yml') }}-v2
+      - name: Validate workflow YAML and run scene-scheduler regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          ruby -e "require 'yaml'; YAML.load_file('.github/workflows/why-companies-printing-again-motion.yml')"
+          python -m py_compile tools/why-companies-printing-again/build_motion.py
+          python -m unittest discover -s tests -p 'test_printing_again_scene_schedule.py' -v
       - name: Verify runner tools and install only required dependencies
         shell: bash
         run: |
           set -euo pipefail
           # GitHub-hosted Ubuntu images do not guarantee FFmpeg is preinstalled.
-          # Install only the missing FFmpeg package; avoid broad apt-get update.
+          # Refresh package indexes only when FFmpeg is missing to avoid stale mirror metadata.
           if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
             echo "FFmpeg/ffprobe missing; refreshing Ubuntu package indexes before installing FFmpeg."
             sudo apt-get update
@@ -69,6 +89,7 @@ jobs:
           printf '%s\n' "$font_path" > work/noto-font-path.txt
           python -m pip install --disable-pip-version-check Pillow==11.1.0
       - name: Reuse cached Maya2 narration and SD Turbo images or download once
+        id: input-restore
         env:
           GH_TOKEN: ${{ github.token }}
           INPUT_CACHE_HIT: ${{ steps.input-cache.outputs.cache-hit }}
@@ -76,15 +97,17 @@ jobs:
           set -euo pipefail
           mkdir -p work/assets evidence/printing-again motion/printing-again/assets renders/printing-again
           if [ "$INPUT_CACHE_HIT" = "true" ] && [ -s work/narration.mp3 ] && [ "$(find work/assets -maxdepth 1 -type f -name '*.png' | wc -l)" -eq 43 ]; then
-            echo "RMC_INPUT_CACHE_STATUS=HIT"
+            CACHE_STATUS=HIT
           else
-            echo "RMC_INPUT_CACHE_STATUS=MISS"
+            CACHE_STATUS=MISS
             rm -f work/narration.mp3
             find work/assets -maxdepth 1 -type f -name '*.png' -delete
             curl --fail --location --silent --show-error 'https://github.com/sanskaroot/root-media-cloud/releases/download/why-companies-printing-again-maya2-tts/why-companies-printing-again-suraj-maya2.mp3' -o work/narration.mp3
             gh release download why-companies-printing-again-sd-turbo --repo sanskaroot/root-media-cloud --pattern '*.png' --dir work/assets
           fi
-          echo "RMC_INPUT_CACHE_STATUS=$( [ "$INPUT_CACHE_HIT" = "true" ] && echo HIT || echo MISS )" >> "$GITHUB_ENV"
+          echo "RMC_INPUT_CACHE_STATUS=$CACHE_STATUS" >> "$GITHUB_ENV"
+          echo "cache_status=$CACHE_STATUS" >> "$GITHUB_OUTPUT"
+          echo "Verified input cache status: $CACHE_STATUS"
           image_count=$(find work/assets -maxdepth 1 -type f -name '*.png' | wc -l)
           test "$image_count" -eq 43 || { echo "Expected 43 PNGs, got $image_count"; exit 1; }
           ffmpeg -v error -i work/narration.mp3 -f null -
@@ -92,7 +115,7 @@ jobs:
           test -s work/audio-duration.txt
           echo "Verified voice duration: $(cat work/audio-duration.txt) seconds; PNG count: $image_count"
       - name: Save reusable Maya2 narration and SD Turbo input cache
-        if: steps.input-cache.outputs.cache-hit != 'true'
+        if: steps.input-restore.outputs.cache_status == 'MISS'
         id: input-cache-save
         shell: bash
         run: |
@@ -114,6 +137,7 @@ jobs:
             work/assets
           key: printing-again-inputs-${{ runner.os }}-maya2-v1-sdturbo-43-v1
       - name: Create full-script Hindi timing from measured narration (no ASR)
+        if: steps.storyboard-cache.outputs.cache-hit != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -184,22 +208,168 @@ jobs:
           print(json.dumps({'language': 'hi', 'phrases': len(phrases), 'tokens': len(segments), 'duration': duration, 'json_validation': 'passed', 'method': out['timing_method']}, ensure_ascii=False))
           PY
       - name: Build voice-timed storyboard and 3D composition
+        if: steps.storyboard-cache.outputs.cache-hit != 'true'
         run: |
           python tools/why-companies-printing-again/build_motion.py --words evidence/printing-again/word-timing.json --audio-duration "$(cat work/audio-duration.txt)" --assets work/assets --out motion/printing-again/index.html --storyboard evidence/printing-again/storyboard.json
           mkdir -p motion/printing-again/assets
           cp work/assets/*.png motion/printing-again/assets/
           font_path="$(cat work/noto-font-path.txt)"
           cp "$font_path" motion/printing-again/assets/NotoSansDevanagari-Regular.ttf
+      - name: Validate images and create contact sheet
+        if: steps.storyboard-cache.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageDraw
+          import json, hashlib
+          assets=Path('work/assets')
+          files=sorted(assets.glob('*.png'))
+          if len(files)!=43: raise SystemExit(f'Expected 43 source PNGs, found {len(files)}')
+          thumbs=[]
+          seen=set()
+          for path in files:
+              digest=hashlib.sha256(path.read_bytes()).hexdigest()
+              if digest in seen: print(f'WARNING duplicate image bytes: {path.name}')
+              seen.add(digest)
+              with Image.open(path) as im:
+                  im.verify()
+              with Image.open(path) as im:
+                  im=im.convert('RGB'); im.thumbnail((160,120))
+                  tile=Image.new('RGB',(180,150),'#101820')
+                  tile.paste(im,((180-im.width)//2,4))
+                  ImageDraw.Draw(tile).text((5,128),path.name[:26],fill='white')
+                  thumbs.append(tile)
+          cols=7; rows=(len(thumbs)+cols-1)//cols
+          sheet=Image.new('RGB',(cols*180,rows*150),'#080d14')
+          for i,tile in enumerate(thumbs): sheet.paste(tile,((i%cols)*180,(i//cols)*150))
+          out=Path('evidence/printing-again/contact-sheet.jpg')
+          out.parent.mkdir(parents=True,exist_ok=True); sheet.save(out,quality=88,optimize=True)
+          sb=json.loads(Path('evidence/printing-again/storyboard.json').read_text(encoding='utf-8'))
+          missing=sorted({s['filename'] for s in sb['scenes'] if not (Path('motion/printing-again/assets')/s['filename']).is_file()})
+          if missing: raise SystemExit(f'Storyboard references missing copied assets: {missing}')
+          if not sb.get('scenes') or not sb.get('captions'): raise SystemExit('Storyboard scenes/captions empty')
+          print(json.dumps({'source_pngs':len(files),'scene_count':len(sb['scenes']),'caption_count':len(sb['captions']),'contact_sheet':str(out),'duplicate_hash_count':len(files)-len(seen)}))
+          PY
+      - name: Verify restored or newly built storyboard checkpoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from PIL import Image
+          source_files=sorted(Path('work/assets').glob('*.png'))
+          assert len(source_files)==43, f'expected 43 cached source PNGs, got {len(source_files)}'
+          for image_path in source_files:
+              with Image.open(image_path) as image: image.verify()
+          timing=json.loads(Path('evidence/printing-again/word-timing.json').read_text(encoding='utf-8'))
+          sb=json.loads(Path('evidence/printing-again/storyboard.json').read_text(encoding='utf-8'))
+          duration=float(Path('work/audio-duration.txt').read_text().strip())
+          assert len(timing.get('phrases',[]))==29
+          assert len(timing.get('segments',[]))==252
+          assert abs(float(timing['audio_duration_seconds'])-duration)<0.001
+          assert len(sb.get('scenes',[]))==43 and len(sb.get('captions',[]))>0
+          assert abs(float(sb['audio_duration'])-duration)<0.001
+          assert Path('motion/printing-again/index.html').is_file()
+          assert (Path('motion/printing-again/assets')/'NotoSansDevanagari-Regular.ttf').is_file()
+          assert Path('evidence/printing-again/contact-sheet.jpg').is_file()
+          assets=Path('motion/printing-again/assets')
+          missing=[s['filename'] for s in sb['scenes'] if not (assets/s['filename']).is_file()]
+          assert not missing, f'missing storyboard assets: {missing}'
+          scenes=sb['scenes']; captions=sb['captions']
+          assert abs(float(captions[0]['start']))<0.01
+          assert abs(float(captions[-1]['end'])-duration)<0.01
+          assert abs(float(scenes[0]['start']))<0.001
+          assert abs(float(scenes[-1]['end'])-duration)<0.01
+          assert all(float(s['end'])>float(s['start']) for s in scenes)
+          assert all(float(scenes[i]['end'])<=float(scenes[i+1]['start'])+0.01 for i in range(len(scenes)-1))
+          print(json.dumps({'checkpoint':'VALID','scene_count':len(scenes),'caption_count':len(sb['captions']),'duration':duration,'cache_hit':'${{ steps.storyboard-cache.outputs.cache-hit }}'}))
+          PY
+      - name: Save reusable validated storyboard checkpoint
+        if: steps.storyboard-cache.outputs.cache-hit != 'true'
+        id: storyboard-cache-save
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s evidence/printing-again/word-timing.json
+          test -s evidence/printing-again/storyboard.json
+          test -s evidence/printing-again/contact-sheet.jpg
+          test -s motion/printing-again/index.html
+          test "$(find motion/printing-again/assets -maxdepth 1 -type f -name '*.png' | wc -l)" -eq 43
+          SIZE_MB=$(du -sm evidence/printing-again/word-timing.json evidence/printing-again/narration-hi-authored-timing.json evidence/printing-again/storyboard.json evidence/printing-again/contact-sheet.jpg motion/printing-again/index.html motion/printing-again/assets | awk '{sum += $1} END {print sum+0}')
+          echo "Validated storyboard checkpoint: ${SIZE_MB} MB"
+          if [ "$SIZE_MB" -gt 0 ] && [ "$SIZE_MB" -le 50 ]; then echo "cache_ok=true" >> "$GITHUB_OUTPUT"; else echo "cache_ok=false" >> "$GITHUB_OUTPUT"; fi
+      - name: Save reusable storyboard checkpoint cache
+        if: steps.storyboard-cache-save.outputs.cache_ok == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            evidence/printing-again/word-timing.json
+            evidence/printing-again/narration-hi-authored-timing.json
+            evidence/printing-again/storyboard.json
+            evidence/printing-again/contact-sheet.jpg
+            motion/printing-again/index.html
+            motion/printing-again/assets
+          key: printing-again-storyboard-${{ runner.os }}-${{ hashFiles('tools/why-companies-printing-again/build_motion.py', '.github/workflows/why-companies-printing-again-motion.yml') }}-v2
+      - name: Restore verified final-video checkpoint
+        id: final-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            renders/printing-again/why-companies-printing-again-final.mp4
+            evidence/printing-again/silent-ffprobe.json
+            evidence/printing-again/pre-mux-qc.json
+            evidence/printing-again/qc.json
+            evidence/printing-again/ffprobe.json
+            evidence/printing-again/sha256.txt
+            evidence/printing-again/index.html
+            evidence/printing-again/build_motion.py
+          key: printing-again-final-${{ runner.os }}-${{ hashFiles('tools/why-companies-printing-again/build_motion.py', '.github/workflows/why-companies-printing-again-motion.yml') }}-v1
+      - name: Restore silent-render checkpoint
+        if: steps.final-cache.outputs.cache-hit != 'true'
+        id: silent-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            renders/printing-again/silent.mp4
+            evidence/printing-again/silent-ffprobe.json
+            evidence/printing-again/pre-mux-qc.json
+          key: printing-again-silent-${{ runner.os }}-${{ hashFiles('tools/why-companies-printing-again/build_motion.py', '.github/workflows/why-companies-printing-again-motion.yml') }}-v1
+      - name: Validate restored final-video checkpoint
+        if: steps.final-cache.outputs.cache-hit == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s renders/printing-again/why-companies-printing-again-final.mp4
+          test -s evidence/printing-again/qc.json
+          test -s evidence/printing-again/ffprobe.json
+          test -s evidence/printing-again/sha256.txt
+          test -s evidence/printing-again/pre-mux-qc.json
+          test -s evidence/printing-again/contact-sheet.jpg
+          sha256sum -c evidence/printing-again/sha256.txt
+          python - <<'PY'
+          import json,subprocess
+          qc=json.load(open('evidence/printing-again/qc.json'))
+          pre=json.load(open('evidence/printing-again/pre-mux-qc.json'))
+          assert pre.get('full_decode')=='PASS' and all(pre.get('checks',{}).values()), 'cached pre-mux QC is not green'
+          assert qc.get('full_decode')=='PASS' and all(qc.get('checks',{}).values()), 'cached QC is not green'
+          subprocess.run(['ffmpeg','-v','error','-i','renders/printing-again/why-companies-printing-again-final.mp4','-f','null','-'],check=True)
+          print(json.dumps({'final_checkpoint':'VALID','full_decode':'PASS','checks':qc['checks']}))
+          PY
       - name: Install pinned GSAP and Three.js
+        if: steps.final-cache.outputs.cache-hit != 'true' && steps.silent-cache.outputs.cache-hit != 'true'
         run: npm install --prefix motion/printing-again --no-save --no-package-lock gsap@3.14.2 three@0.180.0
       - name: Prime HyperFrames package cache
+        if: steps.final-cache.outputs.cache-hit != 'true' && steps.silent-cache.outputs.cache-hit != 'true'
         env:
           HYPERFRAMES_NO_UPDATE_CHECK: '1'
           HYPERFRAMES_SKIP_SKILLS: '1'
           DO_NOT_TRACK: '1'
         run: npx --yes hyperframes@0.10.18 --help >/dev/null
       - name: Measure and save reusable toolchain caches
-        if: steps.toolchain-cache.outputs.cache-hit != 'true'
+        if: steps.final-cache.outputs.cache-hit != 'true' && steps.silent-cache.outputs.cache-hit != 'true' && steps.toolchain-cache.outputs.cache-hit != 'true'
         id: toolchain-cache-save
         shell: bash
         run: |
@@ -207,14 +377,14 @@ jobs:
           mkdir -p ~/.cache/pip ~/.npm
           SIZE_MB=$(du -sm ~/.cache/pip ~/.npm motion/printing-again/node_modules 2>/dev/null | awk '{sum += $1} END {print sum+0}')
           echo "Reusable Python/Node package cache: ${SIZE_MB} MB"
-          if [ "$SIZE_MB" -gt 0 ] && [ "$SIZE_MB" -le 1000 ]; then
+          if [ "$SIZE_MB" -gt 0 ] && [ "$SIZE_MB" -le 700 ]; then
             echo "cache_ok=true" >> "$GITHUB_OUTPUT"
           else
             echo "cache_ok=false" >> "$GITHUB_OUTPUT"
             echo "Skipping toolchain cache save: empty or above 1 GB budget."
           fi
       - name: Save reusable Python and Node toolchain caches
-        if: steps.toolchain-cache-save.outputs.cache_ok == 'true'
+        if: steps.final-cache.outputs.cache-hit != 'true' && steps.silent-cache.outputs.cache-hit != 'true' && steps.toolchain-cache-save.outputs.cache_ok == 'true'
         uses: actions/cache/save@v4
         with:
           path: |
@@ -223,6 +393,7 @@ jobs:
             motion/printing-again/node_modules
           key: printing-again-toolchain-${{ runner.os }}-py311-node2219-hf0-hyperframes01018-gsap3142-three0180-v1
       - name: HyperFrames lint and render
+        if: steps.final-cache.outputs.cache-hit != 'true' && steps.silent-cache.outputs.cache-hit != 'true'
         env:
           HYPERFRAMES_NO_UPDATE_CHECK: '1'
           HYPERFRAMES_SKIP_SKILLS: '1'
@@ -231,7 +402,45 @@ jobs:
           npx --yes hyperframes@0.10.18 lint ./motion/printing-again
           mkdir -p renders/printing-again
           npx --yes hyperframes@0.10.18 render ./motion/printing-again --output renders/printing-again/silent.mp4 --fps 30 --quality draft --workers 1
+      - name: Pre-mux silent render QC
+        if: steps.final-cache.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s renders/printing-again/silent.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,pix_fmt -of json renders/printing-again/silent.mp4 > evidence/printing-again/silent-ffprobe.json
+          python - <<'PY'
+          import json,subprocess,sys
+          d=json.load(open('evidence/printing-again/silent-ffprobe.json'))
+          v=next((x for x in d['streams'] if x.get('codec_type')=='video'),None)
+          if not v: sys.exit('silent render has no video stream')
+          duration=float(d['format']['duration']);voice=float(open('work/audio-duration.txt').read())
+          checks={'720p':(v.get('width'),v.get('height'))==(1280,720),'30fps':v.get('r_frame_rate')=='30/1','positive_duration':duration>0,'matches_voice':abs(duration-voice)<3.0,'file_size_ok':int(d['format'].get('size',0))>1000000}
+          subprocess.run(['ffmpeg','-v','error','-i','renders/printing-again/silent.mp4','-f','null','-'],check=True)
+          report={'silent_duration_seconds':duration,'voice_duration_seconds':voice,'checks':checks,'full_decode':'PASS'}
+          json.dump(report,open('evidence/printing-again/pre-mux-qc.json','w'),indent=2);print(json.dumps(report,indent=2))
+          if not all(checks.values()):sys.exit('PRE-MUX QC FAILED')
+          PY
+      - name: Measure reusable silent-render checkpoint
+        if: steps.final-cache.outputs.cache-hit != 'true' && steps.silent-cache.outputs.cache-hit != 'true'
+        id: save-silent-checkpoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          SIZE_MB=$(du -sm renders/printing-again/silent.mp4 evidence/printing-again/silent-ffprobe.json evidence/printing-again/pre-mux-qc.json | awk '{sum += $1} END {print sum+0}')
+          echo "Silent render checkpoint size: ${SIZE_MB} MB"
+          if [ "$SIZE_MB" -gt 0 ] && [ "$SIZE_MB" -le 125 ]; then echo "cache_ok=true" >> "$GITHUB_OUTPUT"; else echo "cache_ok=false" >> "$GITHUB_OUTPUT"; echo "Silent checkpoint exceeds 125 MB; skip cache save."; fi
+      - name: Save reusable silent-render checkpoint
+        if: steps.final-cache.outputs.cache-hit != 'true' && steps.silent-cache.outputs.cache-hit != 'true' && steps.save-silent-checkpoint.outputs.cache_ok == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            renders/printing-again/silent.mp4
+            evidence/printing-again/silent-ffprobe.json
+            evidence/printing-again/pre-mux-qc.json
+          key: printing-again-silent-${{ runner.os }}-${{ hashFiles('tools/why-companies-printing-again/build_motion.py', '.github/workflows/why-companies-printing-again-motion.yml') }}-v1
       - name: Mux voice and run strict audio-video QC
+        if: steps.final-cache.outputs.cache-hit != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -241,7 +450,7 @@ jobs:
           import json,subprocess,sys
           p='renders/printing-again/why-companies-printing-again-final.mp4';d=json.load(open('evidence/printing-again/ffprobe.json'))
           v=next(x for x in d['streams'] if x.get('codec_type')=='video');a=next(x for x in d['streams'] if x.get('codec_type')=='audio')
-          dur=float(d['format']['duration']);checks={'720p':(v.get('width'),v.get('height'))==(1280,720),'30fps':v.get('r_frame_rate')=='30/1','h264':v.get('codec_name')=='h264','yuv420p':v.get('pix_fmt')=='yuv420p','aac':a.get('codec_name')=='aac','48khz':a.get('sample_rate')=='48000','duration_matches_voice':abs(dur-float(open('work/audio-duration.txt').read()))<3.0,'file_size_ok':int(d['format'].get('size',0))>1000000}
+          dur=float(d['format']['duration']);checks={'720p':(v.get('width'),v.get('height'))==(1280,720),'30fps':v.get('r_frame_rate')=='30/1','h264':v.get('codec_name')=='h264','yuv420p':v.get('pix_fmt')=='yuv420p','aac':a.get('codec_name')=='aac','48khz':a.get('sample_rate')=='48000','stereo':a.get('channels')==2,'duration_matches_voice':abs(dur-float(open('work/audio-duration.txt').read()))<3.0,'file_size_ok':int(d['format'].get('size',0))>1000000}
           subprocess.run(['ffmpeg','-v','error','-i',p,'-f','null','-'],check=True)
           report={'duration_seconds':dur,'size_bytes':int(d['format'].get('size',0)),'checks':checks,'full_decode':'PASS'}
           json.dump(report,open('evidence/printing-again/qc.json','w'),indent=2);print(json.dumps(report,indent=2))
@@ -250,6 +459,29 @@ jobs:
           sha256sum renders/printing-again/why-companies-printing-again-final.mp4 > evidence/printing-again/sha256.txt
           cp motion/printing-again/index.html evidence/printing-again/index.html
           cp tools/why-companies-printing-again/build_motion.py evidence/printing-again/build_motion.py
+      - name: Measure reusable verified final-video checkpoint
+        if: steps.final-cache.outputs.cache-hit != 'true'
+        id: save-final-checkpoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          SIZE_MB=$(du -sm renders/printing-again/why-companies-printing-again-final.mp4 evidence/printing-again/qc.json evidence/printing-again/ffprobe.json evidence/printing-again/sha256.txt evidence/printing-again/index.html evidence/printing-again/build_motion.py evidence/printing-again/silent-ffprobe.json evidence/printing-again/pre-mux-qc.json | awk '{sum += $1} END {print sum+0}')
+          echo "Verified final-video checkpoint size: ${SIZE_MB} MB"
+          if [ "$SIZE_MB" -gt 0 ] && [ "$SIZE_MB" -le 125 ]; then echo "cache_ok=true" >> "$GITHUB_OUTPUT"; else echo "cache_ok=false" >> "$GITHUB_OUTPUT"; echo "Final checkpoint exceeds 125 MB; skip cache save."; fi
+      - name: Persist verified final-video checkpoint
+        if: steps.final-cache.outputs.cache-hit != 'true' && steps.save-final-checkpoint.outputs.cache_ok == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            renders/printing-again/why-companies-printing-again-final.mp4
+            evidence/printing-again/silent-ffprobe.json
+            evidence/printing-again/pre-mux-qc.json
+            evidence/printing-again/qc.json
+            evidence/printing-again/ffprobe.json
+            evidence/printing-again/sha256.txt
+            evidence/printing-again/index.html
+            evidence/printing-again/build_motion.py
+          key: printing-again-final-${{ runner.os }}-${{ hashFiles('tools/why-companies-printing-again/build_motion.py', '.github/workflows/why-companies-printing-again-motion.yml') }}-v1
       - name: Publish final video and complete production evidence
         uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65
         with:
@@ -259,10 +491,14 @@ jobs:
           files: |
             renders/printing-again/why-companies-printing-again-final.mp4
             evidence/printing-again/qc.json
+            evidence/printing-again/pre-mux-qc.json
+            evidence/printing-again/silent-ffprobe.json
+            evidence/printing-again/contact-sheet.jpg
             evidence/printing-again/ffprobe.json
             evidence/printing-again/sha256.txt
             evidence/printing-again/storyboard.json
             evidence/printing-again/word-timing.json
+            evidence/printing-again/narration-hi-authored-timing.json
             evidence/printing-again/index.html
             evidence/printing-again/build_motion.py
           fail_on_unmatched_files: true

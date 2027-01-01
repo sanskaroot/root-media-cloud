@@ -3027,3 +3027,26 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - No Modal, GPU, paid provider API, billing change, or new secret used. Modal cost estimates remain research-only.
 - Detailed run logs, prompt, per-image timings, hashes and earlier duplicate-workflow failures: `register/IMAGE_GENERATION_GPU_RESEARCH_AND_TESTS_20270101.md`, sections 9.1–9.3.
 - Status: GREEN — implementation, 15-image verification and release completed; clean shared-prompt branch prepared for merge.
+
+
+## Printing Again — consolidated end-to-end audit registered — 2027-01-02
+
+- Production-specific audit and correction gates are recorded in `register/WHY_BIG_COMPANIES_PRINTING_AGAIN_20270102.md` (M4-R11), on feature branch `fix/printing-again-end-to-end-20270102`.
+- Latest run #38 (`53194268632`) reused the cached Maya2 MP3 + 43 SD Turbo PNGs (19,907,061 bytes; cache HIT), passed audio decode and Hindi timing JSON validation (29 phrases / 252 tokens; 97.656 seconds), then failed in storyboard construction with `voice window too short: 01_digital_future.png`.
+- Root cause: minimum-duration scene scheduling did not handle two semantically adjacent anchors close together under estimated phrase timing. No source assets need regeneration.
+- Consolidated correction scope: deterministic minimum-duration scene scheduling + tests; durable versioned storyboard checkpoint restore/save; preserve dependency cache before render; validate all 43 images and create contact sheet; pre-mux render QC + final metadata/full-decode QC; publish only verified generated evidence.
+- Locked: reuse existing narration and images; no TTS/image regeneration, Whisper/ASR, paid provider, new credentials, extra music, or source/release destruction.
+- Status: REGISTERED / implementation pending; no final MP4 or Release success claimed.
+
+
+## Printing Again — consolidated source implementation update — 2027-01-02
+
+- M4-R11 source corrections are implemented on feature branch fix/printing-again-end-to-end-20270102 and recorded in the production register.
+- Added deterministic short-window scene scheduling, strictly ordered semantic anchors, malformed/empty timing and missing-asset fail-closed checks, plus regression tests.
+- Added validated storyboard, silent-render and final-video checkpoints. A retry can restore the latest verified stage; a final-cache hit validates SHA256 and full decode and skips both render and mux.
+- Added all-43-image decode validation, contact sheet generation, 43-scene/full-caption coverage checks, pre-mux QC and final metadata/full-decode QC.
+- Cache caps now allocate within the existing 8.5 GB planning budget: HF 7,000 MB; inputs 500 MB; toolchain 700 MB; storyboard 50 MB; silent render 125 MB; final package 125 MB. Oversized stage caches fail closed and are skipped.
+- Feature branch latest commit: 455d336f52d6bf1487ed1791c29b953e1c44f162. Runtime tests, full render, Release upload/readback remain pending; do not report GREEN until verified.
+
+
+- **M4-R11 final readback:** production register records exact 43 storyboard image references, corrected 43-scene validation, input-cache fallback repair, checksum verification and latest workflow commit `74392a8d82c59eada5b6b94b74917b86a87237e7`. Runtime execution remains pending; no GREEN claim.

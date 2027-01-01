@@ -36,6 +36,37 @@ GROUPS=[
 ("मुश्किल वक्त",[("35_access_when_needed.png","मुश्किल वक्त में भी पहुँच","ACCESS WHEN IT MATTERS")]),
 ("डिजिटल रहिए",[("36_final_message.png","डिजिटल रहिए, सतर्क रहिए","STAY DIGITAL. STAY READY.")])]
 def norm(s): return re.sub(r"[^0-9a-z\u0900-\u097f]+","",s.casefold())
+def load_timing_words(path):
+ try:
+  data=json.loads(Path(path).read_text(encoding="utf-8"))
+ except (OSError,json.JSONDecodeError) as exc:
+  raise ValueError(f"invalid or unreadable timing JSON: {path}: {exc}") from exc
+ if not isinstance(data,dict): raise ValueError("timing JSON root must be an object")
+ words=data.get("segments")
+ if not isinstance(words,list) or len(words)<35: raise ValueError("word alignment too small; no equal-duration fallback")
+ for i,word in enumerate(words):
+  if not isinstance(word,dict) or not isinstance(word.get("text"),str) or not word["text"].strip():
+   raise ValueError(f"invalid timing token at index {i}")
+  if not isinstance(word.get("start"),(int,float)) or not isinstance(word.get("end"),(int,float)) or word["end"]<=word["start"]:
+   raise ValueError(f"invalid timing window at token index {i}")
+ return words
+def validate_scene_assets(scene_specs,asset_dir):
+ missing=sorted({x["filename"] for x in scene_specs if not (Path(asset_dir)/x["filename"]).is_file()})
+ if missing: raise FileNotFoundError("missing scene assets: "+", ".join(missing))
+ return True
+def schedule_starts(targets,duration,min_scene_seconds=.9):
+ if not targets: raise ValueError("no scene targets")
+ if duration<=0: raise ValueError("audio duration must be positive")
+ count=len(targets); minimum=min(min_scene_seconds,duration/(count+1))
+ starts=[]
+ for i,target in enumerate(targets):
+  target=float(target)
+  if not 0<=target<=duration: raise ValueError(f"scene target outside audio: {target}")
+  lower=0.0 if i==0 else starts[-1]+minimum
+  upper=duration-minimum*(count-1-i)
+  if upper<lower: raise ValueError("cannot fit minimum scene windows into narration")
+  starts.append(min(max(target,lower),upper))
+ return starts
 def find_anchor(anchor,words,after):
  target="".join(norm(x) for x in anchor.split()); toks=[norm(w["text"]) for w in words]
  best=None
@@ -51,27 +82,35 @@ def main():
  p=argparse.ArgumentParser()
  for k in ("words","assets","out","storyboard"): p.add_argument("--"+k,required=True)
  p.add_argument("--audio-duration",type=float,required=True); a=p.parse_args()
- words=json.loads(Path(a.words).read_text(encoding="utf-8")).get("segments",[])
- if len(words)<35: raise SystemExit("word alignment too small; no equal-duration fallback")
+ words=load_timing_words(a.words)
  marks=[];cursor=0
  for anchor,items in GROUPS:
-  idx,score=find_anchor(anchor,words,cursor); marks.append((words[idx]["start"],anchor,items,score));cursor=idx
- scenes=[]
+  idx,score=find_anchor(anchor,words,cursor); marks.append((words[idx]["start"],anchor,items,score));cursor=idx+1
+ scene_specs=[]
  for k,(start,anchor,items,score) in enumerate(marks):
   end=marks[k+1][0] if k+1<len(marks) else a.audio_duration
   if end<=start: raise SystemExit("non-monotonic voice anchors")
   for j,(fn,title,kicker) in enumerate(items):
-   s=start+(end-start)*j/len(items);e=start+(end-start)*(j+1)/len(items)
-   if e-s<.65: raise SystemExit("voice window too short: "+fn)
-   if not (Path(a.assets)/fn).is_file(): raise SystemExit("missing "+fn)
-   scenes.append({"id":len(scenes)+1,"filename":fn,"title":title,"kicker":kicker,"start":round(s,3),"end":round(e,3),"anchor":anchor,"confidence":round(score,3)})
+   target=start+(end-start)*j/len(items)
+   asset=Path(a.assets)/fn
+   if not asset.is_file(): raise SystemExit("missing scene asset: "+fn)
+   scene_specs.append({"filename":fn,"title":title,"kicker":kicker,"target":target,"anchor":anchor,"confidence":score})
+ validate_scene_assets(scene_specs,a.assets)
+ starts=schedule_starts([x["target"] for x in scene_specs],a.audio_duration)
+ scenes=[]
+ for i,spec in enumerate(scene_specs):
+  s=starts[i];e=starts[i+1] if i+1<len(starts) else a.audio_duration
+  if e-s<.35: raise SystemExit("scheduled scene window below hard safety floor: "+spec["filename"])
+  scenes.append({"id":i+1,"filename":spec["filename"],"title":spec["title"],"kicker":spec["kicker"],"start":round(s,3),"end":round(e,3),"anchor":spec["anchor"],"confidence":round(spec["confidence"],3)})
+ if scenes[0]["start"]!=0 or abs(scenes[-1]["end"]-a.audio_duration)>.001: raise SystemExit("scene schedule does not cover full narration")
+ if any(scenes[i]["end"]>scenes[i+1]["start"]+.001 for i in range(len(scenes)-1)): raise SystemExit("scene schedule overlaps or is non-monotonic")
  caps=[];chunk=[]
  for w in words:
   if chunk and (len(chunk)>=6 or w["start"]-chunk[-1]["end"]>.48): caps.append(chunk);chunk=[]
   chunk.append(w)
  if chunk:caps.append(chunk)
  captions=[{"start":c[0]["start"],"end":c[-1]["end"],"text":" ".join(w["text"] for w in c)} for c in caps]
- sb={"schema_version":"1.0.0","timing_source":"approved Hindi script; phrase-weighted estimated timing against measured Maya2 narration duration; no ASR","audio_duration":a.audio_duration,"word_count":len(words),"scene_count":len(scenes),"scenes":scenes,"captions":captions}
+ sb={"schema_version":"1.0.0","timing_source":"approved Hindi script; phrase-weighted estimated timing against measured Maya2 narration duration; no ASR","audio_duration":a.audio_duration,"word_count":len(words),"scene_count":len(scenes),"scene_minimum_seconds":round(min(.9,a.audio_duration/(len(scenes)+1)),3),"scene_schedule":"ordered semantic anchors with bounded minimum-duration windows","scenes":scenes,"captions":captions}
  Path(a.storyboard).parent.mkdir(parents=True,exist_ok=True);Path(a.storyboard).write_text(json.dumps(sb,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  sec=[]
  for s in scenes:
@@ -101,7 +140,7 @@ const host=document.querySelector('#three-layer');const scene=new THREE.Scene();
 const renderer=new THREE.WebGLRenderer({{alpha:true,antialias:true,powerPreference:'low-power'}});renderer.setPixelRatio(1);renderer.setSize(1280,720);renderer.setClearColor(0x000000,0);host.appendChild(renderer.domElement);
 scene.add(new THREE.AmbientLight(0xffffff,1.1));const light=new THREE.PointLight(0xe7bd79,25,40);light.position.set(-4,4,7);scene.add(light);
 const rig=new THREE.Group();scene.add(rig);const particles=[];
-for(let i=0;i<72;i++){{const o=new THREE.Mesh(new THREE.SphereGeometry(.018+(i%3)*.01,6,6),new THREE.MeshBasicMaterial({{color:i%4?0x78b6c4:0xe8c58c,transparent:true,opacity:.35}}));o.position.set((Math.random()-.5)*17,(Math.random()-.5)*10,(Math.random()-.5)*4);rig.add(o);particles.push(o);}}
+for(let i=0;i<72;i++){{const o=new THREE.Mesh(new THREE.SphereGeometry(.018+(i%3)*.01,6,6),new THREE.MeshBasicMaterial({{color:i%4?0x78b6c4:0xe8c58c,transparent:true,opacity:.35}}));o.position.set(Math.sin(i*12.9898)*8.5,Math.sin(i*7.233)*5,Math.sin(i*3.117)*2);rig.add(o);particles.push(o);}}
 const grid=new THREE.GridHelper(20,34,0x6d9ca4,0x31505b);grid.position.y=-4.5;grid.material.transparent=true;grid.material.opacity=.16;rig.add(grid);
 const rings=[];for(let i=0;i<3;i++){{const o=new THREE.Mesh(new THREE.TorusGeometry(1+i*.55,.009,6,90),new THREE.MeshBasicMaterial({{color:0xe8c58c,transparent:true,opacity:.32}}));o.position.set(4.2,1.1,-1-i*.4);o.rotation.x=.7+i*.2;rig.add(o);rings.push(o);}}
 const pages=[];for(let i=0;i<5;i++){{const o=new THREE.Mesh(new THREE.BoxGeometry(.72,.95,.035),new THREE.MeshStandardMaterial({{color:0xe7e1d3,transparent:true,opacity:.15,roughness:.8}}));o.position.set(-4.3+i*.4,-.5+i*.12,-1.5-i*.1);o.rotation.z=(i-2)*.12;rig.add(o);pages.push(o);}}
