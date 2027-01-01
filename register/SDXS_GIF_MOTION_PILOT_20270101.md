@@ -31,3 +31,13 @@
 - **Acceptance:** each output must show actual subject/environment change across frames, not merely camera movement; user visually reviews outputs. Suggested initial target: 1–2 seconds per GIF, 12–16 fps, 512x512 unless model requires otherwise.
 - **Known previous mistakes to avoid:** infinite-loop FFmpeg input; filter graph that cannot reach EOF; assuming camera zoom equals animation; combining 10 images into one slideshow when 10 independent animations were requested; claiming success without artifact/Release and frame validation; failing to record timing and register evidence.
 - **Status:** camera-motion pipeline GREEN after run #4; requested 10 video-like animations NOT YET IMPLEMENTED — preflight/model feasibility must be completed before generation.
+
+
+## Video-model feasibility preflight (2027-01-01)
+
+- **Finding:** a real video-like GIF needs an image-to-video model to synthesize temporally coherent frames; FFmpeg remains only the encoder. A CPU-only GitHub Actions runner is not an acceptable assumption for current I2V diffusion models.
+- **Candidate for a free-GPU test:** LTX-Video 2B distilled, because the official LTX repository lists a 2B distilled checkpoint intended for faster/lower-VRAM use; the Diffusers LTX guide states the LTX pipeline needs approximately 10 GB VRAM. References: https://github.com/Lightricks/LTX-Video and https://github.com/huggingface/diffusers/blob/main/docs/source/en/api/pipelines/ltx_video.md
+- **Proposed execution boundary:** a user-launched Google Colab free GPU session only if a suitable GPU is actually allocated; no paid Runway/Fal/Replicate/Modal/Azure, no credentials, and no surprise billing. If Colab does not allocate enough VRAM, stop and report BLOCKED; do not silently fall back to zoom/pan.
+- **Planned output:** process the 10 PNG source files independently with image-to-video prompts tailored to each subject; generate short MP4 clips with coherent subject/environment movement; convert each MP4 to its own optimized looping GIF with FFmpeg. Preserve each MP4 as an intermediate for review; deliver 10 GIFs plus a manifest and per-image timing log.
+- **Timing plan:** record model load/download separately, per-image I2V generation time, GIF encoding time, and total batch wall time. Do not claim the 2m39s camera-motion run is the time for true I2V animation.
+- **Gate:** before implementing the GPU notebook, confirm a no-cost Colab GPU is available. Until then, do not dispatch CPU-only I2V work or create fake animations.
