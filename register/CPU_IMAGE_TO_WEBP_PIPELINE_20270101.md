@@ -243,3 +243,13 @@ Preserve this chronology. These were real failures; do not hide them, merge unre
 - Verified completed steps: job setup, checkout, disk guard, Python 3.11 setup, Hugging Face cache setup. FFmpeg installation was running at last check; FastSD install, generation, preview, QC and final Release were pending.
 - Do not cancel this run. No PNG/WebP URL is available until the PNG preview Release step succeeds.
 - Status: PARTIAL / RUNNING. Continue checking this exact run ID; record any failure root cause or final asset evidence here.
+
+
+## SDXL Turbo run #1 — Release API failure and artifact fallback — 2027-01-01
+- Run: 53161979674 — https://github.com/sanskaroot/root-media-cloud/actions/runs/53161979674; job: 164624382553.
+- Model inference and media generation completed. PNG: 356,313 bytes; SHA-256: 024056ce0fbb6eb142f9ace775499c4acbd7229d4222fa32206d16b8e82c3c6e. WebP: 2,141,082 bytes.
+- Exact failure: the immediate preview Release creation returned GitHub API HTTP 500. QC and final Release steps were skipped. This is a publication failure, not a CPU/model generation failure.
+- Corrective change: workflow now uploads the generated PNG, WebP and QC JSON (when present) as a GitHub Actions artifact immediately after generation and before attempting the Release. Artifact retention is 14 days. This preserves the files even if Release API or QC fails.
+- Workflow fix commit: 3768e11f6dfc939847da5093184baa632107e915.
+- Next: re-trigger the isolated pilot using the marker file; verify artifact listing and provide the actual artifact download link. Continue Release publication/QC where possible. Do not claim GREEN until checks pass.
+- Status: PARTIAL — media generation proven; Release API failure; artifact fallback implemented, rerun pending.
