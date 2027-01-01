@@ -107,3 +107,12 @@ The upstream `stabilityai/sdxl-turbo` model card uses the Stability AI Community
 - Corrective change: changed the Python source to use actual newline escape sequences (`\n`) in the string literal: `cli_input=f"1\n{PROMPT}\nexit\n10\n"`. Read-back confirmed the source now contains the correct Python escapes.
 - Fix commit: `2c18efe7c0aa8f410cea3642eb5cb255f46cb6f1`.
 - Next run and PNG/WebP/Release evidence: pending. Status remains PARTIAL.
+
+
+## Root-cause correction — 2027-01-01 (fourth failure)
+- Run #12: `53144306035` — https://github.com/sanskaroot/root-media-cloud/actions/runs/53144306035
+- FastSD CPU/OpenVINO inference completed. The PNG and animated WebP were both generated; log evidence: PNG 301,905 bytes, WebP 1,190,260 bytes, 75 frames, 512x512. SHA-256 PNG `16e5ec8ecf38740e3b5938bd1df2cdf71f34138fb625417d40815e908d099d47`; WebP `e95b180c4e8255f4a4d60f10a55ee8c8837ecd313eba3e1808b6a4564c1a4fd4`.
+- Exact failure: validation step used runner-global Python, which did not have Pillow: `ModuleNotFoundError: No module named 'PIL'`. FastSD's virtual environment did have Pillow (the generator imported PIL and completed both outputs).
+- Fix: validation step now activates `$FASTSD_DIR/env/bin/activate` before invoking Python, so generation and QC use the same installed dependencies.
+- Fix commit: `346034770468ca91dce24a6094b312526becf4c2`.
+- Release not published by run #12 because QC stopped first. Re-run evidence pending; status PARTIAL.
