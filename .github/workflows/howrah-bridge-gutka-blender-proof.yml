@@ -145,14 +145,18 @@ jobs:
           {
             echo "## Howrah Bridge + Gutka — Multi-angle PNG -> FFmpeg Proof"
             if [ -f proof-output/proof_qc.json ]; then
-              python3 -c '
+              python3 - <<'PY'
           import json
-          d=json.load(open("proof-output/proof_qc.json"))
-          print(f"- Status: **{d[\"status\"]}**")
-          print(f"- Engine: `{d[\"engine\"]}`")
-          print(f"- Blender PNGs: **{d[\"total_pngs\"]}** in **{d[\"total_blender_seconds\"]}s** (avg **{d[\"avg_seconds_per_png\"]}s/PNG**)")
-          print(f"- FFmpeg assembly (4 clips + Hindi overlays): **{d[\"total_ffmpeg_seconds\"]}s**")
-          '
+          from pathlib import Path
+
+          data = json.loads(Path("proof-output/proof_qc.json").read_text(encoding="utf-8"))
+          print(f"- Status: **{data['status']}**")
+          print(f"- Engine: `{data['engine']}`")
+          print(f"- Blender PNGs: **{data['total_pngs']}** in **{data['total_blender_seconds']}s** (avg **{data['avg_seconds_per_png']}s/PNG**)")
+          print(f"- FFmpeg assembly (4 clips + Hindi overlays): **{data['total_ffmpeg_seconds']}s**")
+          PY
+            else
+              echo "- QC report: not available (inspect earlier failed step logs)"
             fi
             echo "- Voice/TTS: untouched; no paid services or secrets"
           } >> "$GITHUB_STEP_SUMMARY"
