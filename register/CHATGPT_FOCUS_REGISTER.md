@@ -258,3 +258,16 @@ Run #12 generated both media files successfully, then failed because the QC step
 
 ### PNG preview Release command correction — 2027-01-01
 Run #14 (`53145059233`) successfully generated PNG (295,998 bytes; SHA-256 `f8383e83b6dbc32771f3d971fda468927e79cbd9c20ea8597a2f1d3a6aeb352f`) and animated WebP (1,168,348 bytes; 75 frames). The early-preview Release step failed because the YAML contained doubled shell line-continuation backslashes (`\\`), producing `\: syntax error in pattern`. Fixed the preview step to use a single-line `gh release create` invocation with no continuation characters. Fix commit: `d0a07a007db9eb778dfc0b93bc967d078aebda24`. Re-run and Release URL verification pending.
+
+
+### CPU image/WebP lane — verified GREEN milestone (2027-01-01)
+- Workflow run #15 (53159565251) completed with conclusion success; job 164616819796 also concluded success.
+- Verified execution order: CPU model generation → immediate PNG preview Release → media/QC validation → final PNG + animated WebP Release. The PNG preview step completed before QC, so the user can inspect the still image without waiting for the later validation gate.
+- Exact Actions run: https://github.com/sanskaroot/root-media-cloud/actions/runs/53159565251
+- Preview Release cpu-image-preview-15: PNG sanskaroot-cpu-hero.png, 299,924 bytes; SHA-256 103a1b4e9167c1a0ace19bfaa24d659ed4bd09dc0a1cc0dfde7c2ccd7e0cc2fe; direct URL https://github.com/sanskaroot/root-media-cloud/releases/download/cpu-image-preview-15/sanskaroot-cpu-hero.png
+- Final Release cpu-image-webp-15: WebP sanskaroot-cpu-hero-zoom.webp, 1,176,268 bytes; SHA-256 77f8f93eecf5a87fb6c140dbaeb51a56a5776359d17221a3e898a9c575d4ae2c; direct URL https://github.com/sanskaroot/root-media-cloud/releases/download/cpu-image-webp-15/sanskaroot-cpu-hero-zoom.webp
+- Final Release also contains the PNG at https://github.com/sanskaroot/root-media-cloud/releases/download/cpu-image-webp-15/sanskaroot-cpu-hero.png and QC JSON at https://github.com/sanskaroot/root-media-cloud/releases/download/cpu-image-webp-15/image_webp_qc.json (1,252 bytes; SHA-256 0432e015cafce7fcd2abc1773a2d0c692f43025ad9162ab0132254343754bf88).
+- Fix commit: d0a07a007db9eb778dfc0b93bc967d078aebda24 (Fix PNG preview Release command quoting).
+- The five recorded root causes and corrections are preserved in the dedicated CPU pipeline register. Do not delete or rewrite failure history; add later verified amendments.
+- Permanent operating rule: after image generation, publish the PNG preview immediately, before QC. Do not cancel the run or gate the user's first visual inspection on automated QC. QC still must complete before the final WebP Release is reported GREEN.
+- Scope statement: the WebP is a 75-frame, 3-second, 25fps, 512×512 camera-only zoom animation derived from the PNG; it is not actual subject/character animation.
