@@ -1,0 +1,130 @@
+name: SDXS 10-prompt CPU pilot
+
+on:
+  push:
+    branches:
+      - feat/sdxs-10-prompt-cpu-pilot-20270101
+    paths:
+      - ".github/workflows/sdxs-10-prompt-cpu-pilot.yml"
+      - "tools/sdxs-cpu/**"
+      - "register/SDXS_10_PROMPT_CPU_PILOT_20270101.md"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sdxs-10-prompt-cpu-pilot
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Record runner and disk baseline
+        run: |
+          mkdir -p output/sdxs-10prompt logs
+          df -h
+          lscpu | head -n 35
+          python3 --version
+          echo "runner_started_utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)" | tee output/sdxs-10prompt/runner.txt
+
+      - name: Install CPU dependencies
+        id: deps
+        run: |
+          START=$SECONDS
+          python3 -m pip install --upgrade pip
+          python3 -m pip install --no-cache-dir "optimum-intel[openvino]" diffusers transformers onnx huggingface_hub pillow
+          echo "dependency_install_seconds=$((SECONDS-START))" >> "$GITHUB_OUTPUT"
+
+      - name: Download SDXS OpenVINO model
+        id: model
+        run: |
+          START=$SECONDS
+          python3 - <<'PY'
+          from huggingface_hub import snapshot_download
+          path = snapshot_download(
+              repo_id="rupeshs/sdxs-512-0.9-openvino",
+              local_dir="models/sdxs-512-0.9-openvino",
+              local_dir_use_symlinks=False,
+          )
+          print("MODEL_PATH=" + path)
+          PY
+          echo "model_download_seconds=$((SECONDS-START))" >> "$GITHUB_OUTPUT"
+          du -sh models/sdxs-512-0.9-openvino
+
+      - name: Generate ten 512x512 PNGs in one model session
+        id: generate
+        env:
+          OMP_NUM_THREADS: "2"
+          MKL_NUM_THREADS: "2"
+          OPENVINO_NUM_THREADS: "2"
+        run: |
+          START=$SECONDS
+          python3 tools/sdxs-cpu/generate_batch.py
+          echo "batch_generation_step_seconds=$((SECONDS-START))" >> "$GITHUB_OUTPUT"
+
+      - name: Preserve PNGs and logs immediately
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sdxs-10prompt-media-${{ github.run_number }}
+          path: |
+            output/sdxs-10prompt/*.png
+            output/sdxs-10prompt/*.json
+            output/sdxs-10prompt/*.txt
+            logs/*
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Publish preview Release before QC
+        if: success()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: sdxs-10prompt-preview-${{ github.run_number }}
+          name: SDXS 10-Prompt Preview ${{ github.run_number }}
+          draft: false
+          prerelease: true
+          files: |
+            output/sdxs-10prompt/*.png
+            output/sdxs-10prompt/timing.json
+            output/sdxs-10prompt/prompts.json
+            output/sdxs-10prompt/sha256.txt
+          fail_on_unmatched_files: true
+
+      - name: Validate ten PNGs after preview publication
+        if: success()
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          import hashlib, json
+          root=Path("output/sdxs-10prompt")
+          files=sorted(root.glob("*.png"))
+          assert len(files)==10, f"expected 10 PNGs, got {len(files)}"
+          rows=[]
+          for p in files:
+              with Image.open(p) as im:
+                  im.verify()
+              with Image.open(p) as im:
+                  assert im.size==(512,512), f"{p.name}: {im.size}"
+              rows.append({"file":p.name,"bytes":p.stat().st_size,"sha256":hashlib.sha256(p.read_bytes()).hexdigest()})
+          (root/"sha256.txt").write_text("\n".join(f'{x["sha256"]}  {x["file"]}' for x in rows)+"\n")
+          timing=json.loads((root/"timing.json").read_text())
+          timing["qc"]={"png_count":len(rows),"all_512x512":True,"files":rows}
+          (root/"timing.json").write_text(json.dumps(timing,indent=2)+"\n")
+          print(json.dumps(timing["qc"],indent=2))
+          PY
+
+      - name: Upload final QC evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sdxs-10prompt-qc-${{ github.run_number }}
+          path: output/sdxs-10prompt/*
+          if-no-files-found: warn
+          retention-days: 14
