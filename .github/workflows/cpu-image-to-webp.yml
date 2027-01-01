@@ -84,6 +84,9 @@ jobs:
 
       - name: Validate PNG, WebP, and checksums
         run: |
+          # Use the same FastSD virtual environment that generated the media;
+          # the runner's global Python does not contain Pillow.
+          source "$FASTSD_DIR/env/bin/activate"
           test -s image-output/sanskaroot-cpu-hero.png
           test -s image-output/sanskaroot-cpu-hero-zoom.webp
           python - <<'PY'
