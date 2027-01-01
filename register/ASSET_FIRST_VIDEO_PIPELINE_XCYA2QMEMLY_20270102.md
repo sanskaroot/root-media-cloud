@@ -88,3 +88,12 @@ Status only GREEN / PARTIAL / BLOCKED with evidence.
 
 ### Status
 **PARTIAL** — transcript, original script, 22 hero concepts/prompts, source research and manual image workflow implemented and verified. Image generation/download, Release publication, voice and final render remain pending.
+
+
+### Workflow hardening and final static verification
+- Added semantic reuse tags to all 22 prompts and upgraded the workflow preflight to compare those tags against central-library asset tags before deciding whether to generate.
+- Increased workflow timeout to 60 minutes to accommodate sequential provider requests; still 4 steps per inference and no retry on any failure.
+- Latest prompt commit: `391f994addebe14d948994d68546c649c65d1899`.
+- Latest workflow commit: `4537ff38bb0481be5c75718624e8ea1588a4129d`; GitHub file readback SHA: `beaf4fd2b5ac0d396878c8e75c95ff4be635270e`.
+- Final static checks passed: 22 prompts, 22 unique token IDs, semantic tags on all prompts, manual-only trigger, 22-count guard, semantic library matching, 4-step requests, 60-minute timeout, SHA-256 field integrity, dedicated Release tag and append-only library registration.
+- Final library readback remains 68 entries with 0 records for this video. No generation or download has run.
