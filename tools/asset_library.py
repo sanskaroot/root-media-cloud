@@ -10,7 +10,7 @@ from urllib.parse import urlparse
 
 ALLOWED_STATUS = {"needs_review", "approved", "rejected", "archived"}
 REQUIRED = {"asset_id", "filename", "release_url", "source_batch", "source_video", "model", "status", "tags"}
-SAFE_FILENAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]*\\.png$")
+SAFE_FILENAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]*\.png$")
 
 
 def load_library(path: Path) -> dict:
@@ -101,7 +101,7 @@ def main(argv: list[str] | None = None) -> int:
     errors = validate(data)
     if args.command == "validate":
         if errors:
-            print("\\n".join(f"ERROR: {item}" for item in errors), file=sys.stderr)
+            print("\n".join(f"ERROR: {item}" for item in errors), file=sys.stderr)
             return 1
         print(f"VALID: {len(data['assets'])} assets; schema {data['schema_version']}")
         return 0
