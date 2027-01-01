@@ -201,3 +201,33 @@ The first 8-image batch was only a hero-frame pilot and is not accepted as full-
 **Render/QC:** render silent H.264/yuv420p at 1280x720, 30 fps; mux the exact Maya2 MP3 with FFmpeg; verify duration, dimensions, frame rate, audio codec/sample rate/channels, full decode, sampled-frame motion and SHA-256. Inspect representative frames. Publish MP4 + QC + editable source to the existing production Release.
 **Execution boundary:** reuse only existing assets, existing credentials and free GitHub Actions. No Cloudflare dependency, no new secrets, no paid APIs, no Azure, no alternate image model, no extra music. Do not overwrite the source TTS release.
 **Acceptance:** 36/36 visual beats represented; voice audible and fully decoded; final output non-empty; no black gaps; correct 720p landscape profile; output hash and Release URL recorded. M4/M5 stay pending until the evidence is available.
+
+
+## M4-R1 — failed first motion render: root cause and quality rework (REGISTERED BEFORE REIMPLEMENTATION)
+**Failed run:** https://github.com/sanskaroot/root-media-cloud/actions/runs/53186724709
+**Root cause from HyperFrames lint (not an FFmpeg failure):**
+1. Composition element used `data-composition-id="printing-again-v1"` while timeline registered as `window.__timelines.root`; HyperFrames requires the IDs to match. This was a hard lint error.
+2. `Noto Sans Devanagari` was referenced without a renderer-resolvable font declaration; Devanagari captions could fall back to an incorrect generic font. This was a hard lint error.
+3. 72 GSAP `fromTo` tweens did not set `immediateRender:false` after the first tween, producing baseline/seek warnings and risking incorrect scene states.
+4. Initial composition had no Three.js runtime and divided narration evenly into 36 scene slots. Equal-duration slots are not voice alignment and are rejected for final acceptance.
+**Failure evidence:** job 164702570508, step 9 “HyperFrames lint and render”; errors `timeline_id_mismatch` and `font_family_without_font_face`; 2 GSAP warnings; render and mux skipped. Download/build of narration and all 36 primary images passed.
+
+**Revised visual inventory:** Release contains 36 full-script assets plus 7 separately named pilot assets (43 unique PNG files; the pilot's first filename was overwritten by full-batch scene 01). Pilot assets:
+- `02_printer_revival.png` — printing revival / Xerox return
+- `03_cyber_threat.png` — cyber-risk insert
+- `04_banking_disruption.png` — banking disruption insert
+- `05_global_finance_network.png` — global financial network
+- `06_critical_documents.png` — critical records montage
+- `07_secure_backup.png` — backup/resilience insert
+- `08_digital_and_paper.png` — paper + digital dual-layer resilience
+Use them only when storyboard relevance and image QC justify it; do not force every image into the edit. Preserve all 36 full-script scene assets as the baseline coverage set.
+
+**Revised execution plan**
+- Produce a scene/shot storyboard mapping the actual narration to visual beats, with an image candidate, text overlay, motion treatment, and entry/exit timing for every beat.
+- Generate Hindi word/segment timestamps from the locked Maya2 narration using the repository's existing whisper.cpp CPU pipeline; normalize timestamps using `transcription/word_timing.py`. If ASR transcript confidence/coverage or timing is insufficient, fail closed and require manual timing correction rather than reverting to equal-duration scene splits.
+- Use HyperFrames for timeline orchestration and capture; GSAP for precise motion/typography; Three.js for real 2.5D/3D scene elements (layered image planes, depth parallax, animated data/network geometry, document stacks, camera movement and particles) only where the shot design benefits. No static slideshow.
+- Use renderer-supported, explicitly declared Noto Sans Devanagari font assets; do not depend on generic OS fonts or an unresolved remote font.
+- FFmpeg performs final voice mux/encoding, loudness and full-decode QC. Verify each visual beat against actual voice timestamps, no scene gaps/overlaps, captions within safe margins, readable Devanagari, 720p/30 fps H.264 yuv420p, audio duration and hash.
+- Create a contact sheet + automated image integrity/size/duplicate checks for the 43 Release images. Human visual approval remains required before any image is promoted to approved; do not claim visual inspection from automated checks alone.
+
+**Acceptance gate:** all narration phrases covered with word/segment timing; all selected images semantically match the spoken line; old pilot assets reused only when relevant and quality-acceptable; actual Three.js code present in the rendered composition; HyperFrames lint clean; GSAP warnings resolved; font check clean; sampled frames reviewed; full FFmpeg decode passes; final MP4, QC, storyboard/timing JSON, contact sheet and SHA-256 published to the production Release. M4/M5 remain BLOCKED/PENDING until these proofs exist.
