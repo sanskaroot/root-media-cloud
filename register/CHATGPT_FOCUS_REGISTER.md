@@ -247,3 +247,10 @@ Mandatory decisions:
 5. For each pilot, inspect current pricing/credit/overage, use a strict image-count cap, and record cold-start separately from warm inference, actual GPU-seconds, actual cost, and verified image outputs.
 6. Read the dated register's evidence boundary before citing Run #5 or any of the earlier failed attempts as independently verified.
 
+
+
+---
+
+## 9. Three-model CPU benchmark — mandatory run contract
+
+Before implementation or dispatch, read `register/IMAGE_GENERATION_GPU_RESEARCH_AND_TESTS_20270101.md` section 9. User requested exactly 5 images each from SDXS-512-DreamShaper, SD Turbo + TAESD, and Hyper-SD SDXL, all using the same prompt, on public GitHub Actions standard CPU. Keep model identities distinct, seeds 42–46, sequential jobs, 512×512 controlled comparison, per-model timings, artifact-on-failure, 15-image QC and SHA-256. No Modal, GPU, paid provider or automatic retries. Hyper-SDXL resource failure must be reported honestly; do not change the test contract silently.
