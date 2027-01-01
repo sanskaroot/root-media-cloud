@@ -390,3 +390,35 @@ Use them only when storyboard relevance and image QC justify it; do not force ev
 - **Source readback:** workflow blob SHA \`4cbe5a92c3ee8072223151879ed4cbe2d13385ad\`; exact two writers and validation block re-fetched from GitHub. No doubled newline suffix remains in the timing-generation step.
 - **Runtime verification pending:** the workflow's push-triggered run must show the JSON validation passed, then storyboard build, HyperFrames render, FFmpeg mux, full decode, strict QC, and Release publication. Do not report GREEN until all are verified.
 - **Status:** correction committed and source-readback verified; full production run pending.
+
+
+## M4-R11 — consolidated end-to-end failure audit and checkpoint-resume correction gate — 2027-01-02
+
+**User direction:** stop serial one-error-at-a-time retries; audit the full production path and correct known defects together. This entry is recorded before implementation on branch `fix/printing-again-end-to-end-20270102`.
+
+### Latest runtime evidence
+- Run #38: `53194268632`, job `164726564410`, checked-out main commit `d47fb4ef3651d02e4f82dc1e96e2b9d5bdd7a4fa`; overall FAILURE.
+- Reuse was successful: input cache HIT restored 19,907,061 bytes (~19 MB); exact narration MP3 and all 43 PNGs were reused; no TTS or image regeneration/download occurred. Audio full-decode passed; measured duration 97.656 seconds; authored timing JSON validation passed (29 phrases / 252 tokens).
+- Exact failure: builder stopped at `voice window too short: 01_digital_future.png`. The first anchor `सोचिए` and next anchor `जिस दुनिया ने हमें` are close together under phrase-weighted estimated timing, producing a scene window shorter than the hard-coded 0.65-second minimum. This is a scene scheduling defect, not a missing asset, bad JSON, TTS, or HyperFrames failure.
+- Toolchain cache was a MISS in this run. Because the job failed before GSAP/Three.js/HyperFrames installation and the cache-save steps, the dependency cache was not populated. The existing input cache was restored correctly.
+
+### Consolidated source audit findings / required fixes
+1. **Scene scheduler:** replace brittle fail-on-short-window behaviour with deterministic minimum-duration scheduling across the full narration; preserve semantic anchor order, enforce positive monotonic scene windows, ensure every referenced image exists, and ensure all scenes fit inside measured narration duration. Keep the existing authored script/voice and disclose phrase-weighted timing as estimated—not true phoneme/word alignment.
+2. **Durable storyboard checkpoint:** cache validated timing JSON, storyboard JSON, generated HTML and copied scene assets under a versioned key derived from the builder/workflow source. On a warm retry, validate and reuse this checkpoint and skip timing generation + storyboard construction; never rebuild successful upstream stages after a downstream render/mux/QC failure.
+3. **Dependency cache:** preserve the existing pinned Python/npm/HyperFrames/GSAP/Three.js cache; populate it immediately after successful install/prime and before render so a render failure does not lose the work. Keep measured cache-size ceilings and cache-hit/miss evidence.
+4. **Asset/evidence validation:** validate all 43 PNGs decode, build a contact sheet, verify every storyboard scene reference exists, and include the contact sheet in the final Release. Do not describe a contact sheet as published unless the file is generated and uploaded.
+5. **Pre-mux and final QC:** inspect the silent render before mux (dimensions, fps, codec/pixel format, positive duration and voice-duration tolerance); then retain final MP4 metadata checks and full decode. Validate storyboard/caption coverage against measured duration. Fail before publishing if any gate fails.
+6. **Release truthfulness:** publish only files that are actually generated; include MP4, QC, ffprobe, SHA256, timing, storyboard, HTML/source and contact sheet. Do not overwrite a verified final release unless the new output has passed all QC gates.
+
+### Locked boundaries
+- Reuse exact Maya2 narration and 43 SD Turbo images. No TTS, image regeneration, Whisper/ASR, paid services, new credentials, or extra music.
+- Keep 1280x720, 30fps, H.264/yuv420p, AAC 192kbps/48kHz, existing HyperFrames + GSAP + Three.js and FFmpeg pipeline.
+- No destructive cleanup or replacement of source assets. No release publication until complete QC passes.
+
+### Acceptance gates
+- Unit/synthetic tests cover close anchors, dense multi-image groups, minimum duration, monotonicity, final duration bound, missing images, empty timing and malformed JSON.
+- Validate YAML and Python syntax; run builder against cached 43 images and exact 97.656-second timing; verify storyboard/contact sheet and deterministic output.
+- One controlled Actions run must show input cache HIT, checkpoint cache MISS then save, toolchain cache save, successful lint/render, pre-mux QC, final mux/full decode/QC, and final Release readback.
+- A subsequent warm retry must demonstrate checkpoint + toolchain cache HIT and skip upstream builder work. Do not claim this until observed.
+
+**Status:** REGISTERED / implementation pending on feature branch. No new TTS/image inference, paid service, Release overwrite, or final-video success claimed.
