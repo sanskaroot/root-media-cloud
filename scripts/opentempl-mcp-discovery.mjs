@@ -38,6 +38,7 @@ const init = await rpc(1, "initialize", {
   capabilities: {},
   clientInfo: { name: "root-media-cloud-opentempl-discovery", version: "1.0.0" },
 });
+globalThis.negotiatedVersion = init.protocolVersion ?? globalThis.negotiatedVersion;
 console.log("SERVER:", JSON.stringify(init.serverInfo ?? {}));
 console.log("PROTOCOL:", init.protocolVersion ?? "not returned");
 await fetch(endpoint, {
