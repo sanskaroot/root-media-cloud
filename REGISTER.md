@@ -2964,3 +2964,12 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - Readback blob SHAs: workflow d3a81e60f712bbeeff89ba0557ab44cd90832071; Python ff23519350eeebedfa55f3adb7763b3e32b08ced.
 - Live execution intentionally not triggered here. A new manual run still requires user approval (approve_provider_usage=yes) because it makes one request to each provider and may consume quota or incur charges.
 - Status: IMPLEMENTED on feature branch; static readback GREEN; awaiting PR review/merge and user-dispatched provider test.
+
+
+**Provider run #3 findings and next correction — 2027-01-01**
+- Run #3: https://github.com/sanskaroot/root-media-cloud/actions/runs/53172460755; job ID 164657490978; artifact ID 18414304938 (711 bytes; expires 2027-01-08).
+- Both provider steps executed. Gemini returned HTTP 429 (`PROVIDER_HTTP_ERROR`). NVIDIA returned HTTP 200 but artifact finish reason was `CONTENT_FILTERED`; no image was saved. Final combined step correctly failed because both provider steps failed.
+- This proves the sequential workflow correction worked: NVIDIA was no longer skipped when Gemini failed. HTTP 200 does not mean image generation succeeded.
+- Next correction: switch to a benign, non-animal scenic landscape prompt to avoid testing with a potentially sensitive animal depiction; persist a bounded allowlist of NVIDIA finish reason and safe provider error fields in the manifest. Keep one request/provider, manual-only dispatch, and explicit usage approval. Do not change quotas, billing, or keys.
+- Live rerun not authorized by this register update; user must manually approve provider usage again.
+- Status: observed failure causes documented; corrective implementation pending.
