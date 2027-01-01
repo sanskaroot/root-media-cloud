@@ -307,16 +307,60 @@ jobs:
             motion/printing-again/index.html
             motion/printing-again/assets
           key: printing-again-storyboard-${{ runner.os }}-${{ hashFiles('tools/why-companies-printing-again/build_motion.py', '.github/workflows/why-companies-printing-again-motion.yml') }}-v2
+      - name: Restore verified final-video checkpoint
+        id: final-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            renders/printing-again/silent.mp4
+            renders/printing-again/why-companies-printing-again-final.mp4
+            evidence/printing-again/silent-ffprobe.json
+            evidence/printing-again/pre-mux-qc.json
+            evidence/printing-again/qc.json
+            evidence/printing-again/ffprobe.json
+            evidence/printing-again/sha256.txt
+            evidence/printing-again/index.html
+            evidence/printing-again/build_motion.py
+          key: printing-again-final-${{ runner.os }}-${{ hashFiles('tools/why-companies-printing-again/build_motion.py', '.github/workflows/why-companies-printing-again-motion.yml') }}-v1
+      - name: Restore silent-render checkpoint
+        if: steps.final-cache.outputs.cache-hit != 'true'
+        id: silent-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            renders/printing-again/silent.mp4
+            evidence/printing-again/silent-ffprobe.json
+            evidence/printing-again/pre-mux-qc.json
+          key: printing-again-silent-${{ runner.os }}-${{ hashFiles('tools/why-companies-printing-again/build_motion.py', '.github/workflows/why-companies-printing-again-motion.yml') }}-v1
+      - name: Validate restored final-video checkpoint
+        if: steps.final-cache.outputs.cache-hit == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s renders/printing-again/why-companies-printing-again-final.mp4
+          test -s evidence/printing-again/qc.json
+          test -s evidence/printing-again/ffprobe.json
+          test -s evidence/printing-again/sha256.txt
+          (cd renders/printing-again && sha256sum -c ../../evidence/printing-again/sha256.txt)
+          python - <<'PY'
+          import json,subprocess
+          qc=json.load(open('evidence/printing-again/qc.json'))
+          assert qc.get('full_decode')=='PASS' and all(qc.get('checks',{}).values()), 'cached QC is not green'
+          subprocess.run(['ffmpeg','-v','error','-i','renders/printing-again/why-companies-printing-again-final.mp4','-f','null','-'],check=True)
+          print(json.dumps({'final_checkpoint':'VALID','full_decode':'PASS','checks':qc['checks']}))
+          PY
       - name: Install pinned GSAP and Three.js
+        if: steps.final-cache.outputs.cache-hit != 'true' && steps.silent-cache.outputs.cache-hit != 'true'
         run: npm install --prefix motion/printing-again --no-save --no-package-lock gsap@3.14.2 three@0.180.0
       - name: Prime HyperFrames package cache
+        if: steps.final-cache.outputs.cache-hit != 'true' && steps.silent-cache.outputs.cache-hit != 'true'
         env:
           HYPERFRAMES_NO_UPDATE_CHECK: '1'
           HYPERFRAMES_SKIP_SKILLS: '1'
           DO_NOT_TRACK: '1'
         run: npx --yes hyperframes@0.10.18 --help >/dev/null
       - name: Measure and save reusable toolchain caches
-        if: steps.toolchain-cache.outputs.cache-hit != 'true'
+        if: steps.final-cache.outputs.cache-hit != 'true' && steps.silent-cache.outputs.cache-hit != 'true' && steps.toolchain-cache.outputs.cache-hit != 'true'
         id: toolchain-cache-save
         shell: bash
         run: |
@@ -331,7 +375,7 @@ jobs:
             echo "Skipping toolchain cache save: empty or above 1 GB budget."
           fi
       - name: Save reusable Python and Node toolchain caches
-        if: steps.toolchain-cache-save.outputs.cache_ok == 'true'
+        if: steps.final-cache.outputs.cache-hit != 'true' && steps.silent-cache.outputs.cache-hit != 'true' && steps.toolchain-cache-save.outputs.cache_ok == 'true'
         uses: actions/cache/save@v4
         with:
           path: |
@@ -340,6 +384,7 @@ jobs:
             motion/printing-again/node_modules
           key: printing-again-toolchain-${{ runner.os }}-py311-node2219-hf0-hyperframes01018-gsap3142-three0180-v1
       - name: HyperFrames lint and render
+        if: steps.final-cache.outputs.cache-hit != 'true' && steps.silent-cache.outputs.cache-hit != 'true'
         env:
           HYPERFRAMES_NO_UPDATE_CHECK: '1'
           HYPERFRAMES_SKIP_SKILLS: '1'
@@ -349,6 +394,7 @@ jobs:
           mkdir -p renders/printing-again
           npx --yes hyperframes@0.10.18 render ./motion/printing-again --output renders/printing-again/silent.mp4 --fps 30 --quality draft --workers 1
       - name: Pre-mux silent render QC
+        if: steps.final-cache.outputs.cache-hit != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -366,7 +412,17 @@ jobs:
           json.dump(report,open('evidence/printing-again/pre-mux-qc.json','w'),indent=2);print(json.dumps(report,indent=2))
           if not all(checks.values()):sys.exit('PRE-MUX QC FAILED')
           PY
+      - name: Save reusable silent-render checkpoint
+        if: steps.final-cache.outputs.cache-hit != 'true' && steps.silent-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            renders/printing-again/silent.mp4
+            evidence/printing-again/silent-ffprobe.json
+            evidence/printing-again/pre-mux-qc.json
+          key: printing-again-silent-${{ runner.os }}-${{ hashFiles('tools/why-companies-printing-again/build_motion.py', '.github/workflows/why-companies-printing-again-motion.yml') }}-v1
       - name: Mux voice and run strict audio-video QC
+        if: steps.final-cache.outputs.cache-hit != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -385,6 +441,30 @@ jobs:
           sha256sum renders/printing-again/why-companies-printing-again-final.mp4 > evidence/printing-again/sha256.txt
           cp motion/printing-again/index.html evidence/printing-again/index.html
           cp tools/why-companies-printing-again/build_motion.py evidence/printing-again/build_motion.py
+      - name: Measure reusable verified final-video checkpoint
+        if: steps.final-cache.outputs.cache-hit != 'true'
+        id: save-final-checkpoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          SIZE_MB=$(du -sm renders/printing-again/why-companies-printing-again-final.mp4 evidence/printing-again/qc.json evidence/printing-again/ffprobe.json evidence/printing-again/sha256.txt evidence/printing-again/index.html evidence/printing-again/build_motion.py renders/printing-again/silent.mp4 evidence/printing-again/silent-ffprobe.json evidence/printing-again/pre-mux-qc.json | awk '{sum += $1} END {print sum+0}')
+          echo "Verified final-video checkpoint size: ${SIZE_MB} MB"
+          if [ "$SIZE_MB" -gt 0 ] && [ "$SIZE_MB" -le 500 ]; then echo "cache_ok=true" >> "$GITHUB_OUTPUT"; else echo "cache_ok=false" >> "$GITHUB_OUTPUT"; echo "Final checkpoint exceeds 500 MB; skip cache save."; fi
+      - name: Persist verified final-video checkpoint
+        if: steps.final-cache.outputs.cache-hit != 'true' && steps.save-final-checkpoint.outputs.cache_ok == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            renders/printing-again/silent.mp4
+            renders/printing-again/why-companies-printing-again-final.mp4
+            evidence/printing-again/silent-ffprobe.json
+            evidence/printing-again/pre-mux-qc.json
+            evidence/printing-again/qc.json
+            evidence/printing-again/ffprobe.json
+            evidence/printing-again/sha256.txt
+            evidence/printing-again/index.html
+            evidence/printing-again/build_motion.py
+          key: printing-again-final-${{ runner.os }}-${{ hashFiles('tools/why-companies-printing-again/build_motion.py', '.github/workflows/why-companies-printing-again-motion.yml') }}-v1
       - name: Publish final video and complete production evidence
         uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65
         with:
