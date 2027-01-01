@@ -2108,3 +2108,13 @@ Keep a high-quality, regenerable master and derive delivery formats from it. Do 
 - **SHA:** proof scene commit `73f8231af26703ca428ce1b57822b0e08955be0a`; workflow commit `95ba5f2be02ab626ebc63853036a6ab5f1ddff65`.
 - **BLOCKER:** connected GitHub capability can inspect Actions runs but does not expose manual workflow dispatch. The user must start the workflow once from its Actions page; after that, the run and artifact can be inspected.
 - **STATUS:** IMPLEMENTATION GREEN / RUNTIME PROOF PARTIAL-PENDING.
+
+
+### Blender proof run #1 failure — root cause and correction gate — 2027-01-01
+
+- **RUN:** 53066158854; job 164322546908; conclusion FAILURE.
+- **TEST EVIDENCE:** Blender 5.2.5 and FFmpeg installed successfully; failure occurred at first scene setup, before any MP4 was rendered.
+- **ROOT CAUSE:** proof_render.py sets scene.render.engine to BLENDER_EEVEE_NEXT. Blender 5.2.5 on the GitHub runner exposes BLENDER_EEVEE, not BLENDER_EEVEE_NEXT. Blender raised TypeError: enum not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES') at line 80.
+- **IMPACT:** no proof MP4s produced; QC step skipped. Artifact 18372755573 contains only the render log (673 bytes). This is not a visual/render success.
+- **CORRECTION:** use the Blender 5.2.5-supported BLENDER_EEVEE engine; validate against the pinned runtime, then retry only the failed proof job. Do not change voice assets or full-production settings.
+- **STATUS:** BLOCKED pending engine-enum correction and retry evidence.
