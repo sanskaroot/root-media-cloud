@@ -4,7 +4,7 @@
 **Video ID:** `kn2DN16uOys`
 **Production batch:** `why-companies-printing-again`
 **Date:** 2027-01-02
-**Status:** M1 GREEN; M2 GREEN (Maya2 TTS MP3 and QC published); M3 GREEN (44 PNG assets published and counted); M4 PENDING; M5 PENDING.
+**Status:** M1 GREEN; M2 GREEN; M3 GREEN; M3B GREEN (JSON library validation/search and 7 unit tests passed); M4 PENDING; M5 PENDING.
 
 ## Locked production pipeline
 1. Hindi narration using the already-deployed Modal Maya2 Native v4.0 endpoint and locked `suraj_maya2` voice.
@@ -130,7 +130,7 @@ The first 8-image batch was only a hero-frame pilot and is not accepted as full-
 **M3 evidence:** workflow run https://github.com/sanskaroot/root-media-cloud/actions/runs/53184684836 completed successfully. Release tag: `why-companies-printing-again-sd-turbo`. The Release currently exposes 43 unique PNG files representing 44 generation outputs (the pilot and full batch share the filename 01_digital_future.png) and `manifest-sd-turbo.json`. The 36-image manifest validates the full batch; the 8 pilot files remain separately identified as pilot assets, not part of the 36-scene manifest.
 
 
-## M3B — JSON library validator and semantic search (registered before implementation)
+## M3B — JSON library validator and semantic search (GREEN)
 **Objective:** make the JSON visual library safely reusable by later video batches through deterministic validation and tag/status search.
 
 **Implementation scope**
@@ -149,3 +149,15 @@ The first 8-image batch was only a hero-frame pilot and is not accepted as full-
 5. Master Register records workflow run, commit SHAs and evidence before M3B is marked GREEN.
 
 **Execution boundary:** read-only catalogue validation/search; no image regeneration, no Release mutation, no credential use and no paid service.
+
+
+### M3B implementation and test evidence
+- CLI: `tools/asset_library.py` — dependency-free validate and exact-tag/status/source-batch search.
+- Tests: `tests/test_asset_library.py` — 7 offline unit tests covering valid catalogue, duplicate IDs, count mismatch, bad URL, missing field, unsupported status and deterministic multi-tag search.
+- CI: `.github/workflows/asset-library-check.yml` — validates JSON, runs tests and executes a search smoke test.
+- Successful workflow: https://github.com/sanskaroot/root-media-cloud/actions/runs/53185635486
+- Evidence from job log: `VALID: 43 assets; schema 1.0.0`; `Ran 7 tests`; `OK`; search smoke test returned 43 matching assets.
+- Initial run 53185570421 failed because the PNG filename regex was over-escaped. Root cause was corrected in the validator; the successful run above uses corrected regex. No asset files or releases were modified during validation.
+- Implementation commits: validator final fix `9ed4ecb735e14d3bb36cab45330a3b5cb29f344e`; tests `b7593140c7de728d433bdf292516be40050a0c1d`; CI workflow `90549c948e014b9d09f592d3981b7a68c1734681`.
+- Security boundary: read-only JSON validation/search; no model download, GPU, network request, credentials, billing or Release mutation.
+- Remaining limitation: current validator checks URL structure and filename consistency, not remote HTTP availability or image visual quality. Those remain separate review gates.
