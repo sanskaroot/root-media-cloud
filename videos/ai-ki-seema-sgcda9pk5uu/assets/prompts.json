@@ -1,0 +1,32 @@
+[
+  {
+    "id": "ai-seema-scene-01-human-machine",
+    "scene_id": "01",
+    "token_id": "ai-seema-scene-01-human-machine",
+    "prompt": "Premium cinematic documentary still, vertical 9:16 composition. A realistic human face and a sophisticated humanoid robot face each other at close range, both in profile, mirrored symmetrical framing, subtle reflections in their eyes, dark charcoal and deep indigo environment with a restrained warm amber rim light, photorealistic skin and brushed metal, emotionally intelligent visual storytelling, shallow depth of field, fine film grain, dramatic but natural lighting, subject faces fully inside central safe area, no text, no logos, no watermark."
+  },
+  {
+    "id": "ai-seema-scene-02-human-data",
+    "scene_id": "02",
+    "token_id": "ai-seema-scene-02-human-data",
+    "prompt": "Premium cinematic technology documentary still, vertical 9:16 composition. An immense dark archive of human knowledge: old books, handwritten pages, scientific diagrams and distant human silhouettes connected by delicate luminous data threads flowing toward a central abstract neural computing core, deep indigo and charcoal palette with warm amber highlights, realistic volumetric light, intricate details, sophisticated and grounded rather than fantasy, strong foreground midground background separation for parallax, no readable text, no logos, no watermark."
+  },
+  {
+    "id": "ai-seema-scene-03-speed-direction",
+    "scene_id": "03",
+    "token_id": "ai-seema-scene-03-speed-direction",
+    "prompt": "Premium cinematic conceptual documentary still, vertical 9:16 composition. A brilliant high-speed train moving rapidly through a vast intricate fixed rail network and branching maze, viewed from elevated three-quarter angle, glowing motion trails convey speed while the rails clearly define a predetermined route, deep midnight blue and charcoal with amber highlights, photorealistic cinematic environment, atmospheric depth, crisp central subject, no text, no logos, no watermark."
+  },
+  {
+    "id": "ai-seema-scene-04-inner-question",
+    "scene_id": "04",
+    "token_id": "ai-seema-scene-04-inner-question",
+    "prompt": "Intimate philosophical documentary still, vertical 9:16 composition. A solitary adult person seen from behind in a quiet dark reflective room, standing before layered glass reflections and a soft pool of warm light, subtle concentric reflections suggest hidden questions and self-examination, restrained charcoal and deep indigo palette, warm amber light revealing depth, photorealistic cinematic lighting, contemplative mood, elegant negative space in upper third, no text, no logos, no watermark."
+  },
+  {
+    "id": "ai-seema-scene-05-chariot-dialogue",
+    "scene_id": "05",
+    "token_id": "ai-seema-scene-05-chariot-dialogue",
+    "prompt": "Respectful symbolic cinematic depiction inspired by the broad setting of the ancient Indian Mahabharata battlefield, vertical 9:16 composition. At dawn on a vast misty plain, a traditional Indian chariot with two small human silhouettes in conversation, one seated as a troubled warrior and one calm guide, distant army forms only as soft silhouettes, no identifiable deity depiction, no religious iconography, no violence, no weapons in close-up, warm sunrise breaking through deep indigo haze, historically evocative Indian landscape, painterly photorealism, grand scale, no text, no logos, no watermark."
+  }
+]
