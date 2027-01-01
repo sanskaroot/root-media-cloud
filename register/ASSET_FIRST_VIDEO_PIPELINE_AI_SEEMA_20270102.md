@@ -120,3 +120,10 @@ Build a staged asset-first workflow:
 - **TEST EVIDENCE:** transcript status completed; GitHub readback of all six key artifacts succeeded; 43-record library migration verified.
 - **BLOCKED / NEXT USER ACTION:** manual Cloudflare workflow dispatch is required. Set `confirm_generation=yes` to request exactly five images. Until that run completes, no generated image, per-video Release or new asset-library record is claimed.
 - Voice recording, final audio verification, render and final MP4 remain pending.
+
+
+### GitHub workflow registration readback
+- GitHub Actions API returned workflow ID `477138068`, name `AI Ki Seema — Cloudflare Asset Batch`, state `active`, exact path `.github/workflows/ai-ki-seema-cloudflare-assets.yml`.
+- This confirms GitHub recognizes the workflow definition. It does not mean the workflow has run.
+- Manual Actions URL: https://github.com/sanskaroot/root-media-cloud/actions/workflows/ai-ki-seema-cloudflare-assets.yml
+- Current asset generation run count for this workflow: zero; no Release or Cloudflare outputs exist yet.
