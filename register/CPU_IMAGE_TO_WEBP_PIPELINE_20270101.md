@@ -290,3 +290,8 @@ Preserve this chronology. These were real failures; do not hide them, merge unre
 - Status: IMPLEMENTED / NOT DISPATCHED.
 
 - Workflow robustness fix before dispatch: 709ebb53f0b703b6f724b5da2880eef15c61067d; avoid SIGPIPE from piping sd-cli help to head under pipefail. Workflow read-back verified.
+
+## sd.cpp FLUX.2 Klein CPU pilot — dispatched — 2027-01-01
+- Initial run 53163080998 — https://github.com/sanskaroot/root-media-cloud/actions/runs/53163080998; job 164627850648. Runner setup, free-disk guard and CPU build dependencies passed; stable-diffusion.cpp CPU compilation in progress at checkpoint. Model downloads and inference pending.
+- Final workflow fix 709ebb53f0b703b6f724b5da2880eef15c61067 was committed before marker dispatch. Marker commit 5380d69a8e7f1961563a5d05a55da40435a0d615 triggered latest run 53163180531 — https://github.com/sanskaroot/root-media-cloud/actions/runs/53163180531; queued behind initial run.
+- Status: PARTIAL / RUNNING. No image or model success claimed until logs, artifact and PNG preview are verified.
