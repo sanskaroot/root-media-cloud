@@ -2762,3 +2762,13 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - No paid service, GPU rental, new credentials, secrets, automatic batch, or release publication before QC.
 - Current actual output remains 0/245; workflow implementation and run evidence pending.
 - **STATUS:** REGISTERED.
+
+
+### ComfyUI GitHub CPU runtime workflow — implementation readback — 2027-01-01
+
+- **IMPLEMENTED:** added `.github/workflows/comfyui-cpu-runtime-smoke.yml` (commit `de5f13ff8ba870a0eafe3dd26339c042e4105f41`; blob `7ec163d7c52e83ce7c7b86c171dcb97c251cf851`). It clones `sanskaroot/ComfyUI` master, installs CPU-only PyTorch + ComfyUI requirements, starts `main.py --cpu`, and probes `/system_stats`.
+- **INTEGRATED:** workflow is configured for manual dispatch and a narrow push trigger on changes to this workflow file. No secrets or provider credentials.
+- **TEST EVIDENCE:** file committed and read back. GitHub Actions workflow API lookup result: "{\"id\":476508173,\"node_id\":\"W_kwDOWJX-Rs4cZvAN\",\"name\":\"ComfyUI CPU Runtime Smoke Test\",\"path\":\".github/workflows/comfyui-cpu-runtime-smoke.yml\",\"state\":\"active\",\"created_at\":\"2027-01-01T14:05:49.000+05:30\",\"updated_at\":\"2027-01-01T14:05:49.000+05:30\",\"url\":\"https://api.github.com/repos/sanskaroot/root-media-cloud/actions/workflows/476508173\",\"html_url\":\"https://github.com/sanskaroot/root-media-cloud/blob/main/.github/workflows/comfyui-cpu-runtime-smoke.yml\",\"badge_url\":\"https://github.com/sanskaroot/root-media-cloud/workflows/ComfyUI%20CPU%20Runtime%20Smoke%20Test/badge.svg\"}". No run was returned for the commit at readback time; runtime boot is therefore NOT YET VERIFIED.
+- **SECURITY & EXECUTION-BOUNDARY:** CPU-only GitHub-hosted runner; no GPU, paid provider, secret, laptop, or external generation API. 25-minute timeout. This is deliberately a runtime smoke test only; it does not download a checkpoint, run inference, create PNGs, or claim image quality/alpha.
+- **BLOCKERS:** actual image inference still needs a public/licensed checkpoint and an alpha-capable ComfyUI API workflow. No verified model/workflow has been added. Generated PNG count remains 0/245. Workflow execution evidence is pending.
+- **STATUS:** PARTIAL — GitHub CPU ComfyUI boot workflow committed; image generation not yet achieved.
