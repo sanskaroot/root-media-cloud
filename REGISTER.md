@@ -3174,3 +3174,11 @@ Every produced asset must carry: `asset_id`, `episode_id`, `shot_id`, `asset_typ
 - Do not rerun the batch. Rights review, voice and final render remain pending.
 - Detailed evidence: `register/ASSET_FIRST_VIDEO_PIPELINE_X3TNAS_SHX88_20270102.md`.
 - **Status:** GREEN — asset generation/Release/library registration succeeded; final video not yet rendered.
+
+### 2027-01-02 — Binance Crypto Heist workflow failure diagnosis and repair
+- Failed run `53203827856` inspected; generation and Release succeeded, final library append failed because `git push` was rejected as non-fast-forward (`fetch first`) after concurrent main-branch update.
+- Dedicated Release verified: `binance-crypto-heist-xcya2qmemly-assets-v1` contains 54 files: 22 originals, 22 local 480x854 derivatives and 10 support files. Do not regenerate images.
+- Race-safe library append implemented: fetch latest main, rebuild append against latest library, idempotently preserve matching token/SHA records, reject conflicting hashes, and bounded retry for concurrent push races.
+- Workflow fix commit: `2e04016888872af175f632240e8b17e92de14154`; workflow blob SHA: `2cc177ec0340f848d6cd8c8854689e44c4333ed9`.
+- Manual rerun still required to register assets; library-first reuse should prevent repeat inference for assets already present in the central catalogue. No new credentials/billing changes.
+- **Status: PARTIAL** — Release assets GREEN; central library registration awaiting rerun verification.
