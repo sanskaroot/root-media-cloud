@@ -116,3 +116,12 @@ The upstream `stabilityai/sdxl-turbo` model card uses the Stability AI Community
 - Fix: validation step now activates `$FASTSD_DIR/env/bin/activate` before invoking Python, so generation and QC use the same installed dependencies.
 - Fix commit: `346034770468ca91dce24a6094b312526becf4c2`.
 - Release not published by run #12 because QC stopped first. Re-run evidence pending; status PARTIAL.
+
+
+## Root-cause correction — 2027-01-01 (fifth failure)
+- Failed run #14: `53145059233` — https://github.com/sanskaroot/root-media-cloud/actions/runs/53145059233
+- Generation step PASSED. Actual PNG: 295,998 bytes, 512×512; SHA-256 `f8383e83b6dbc32771f3d971fda468927e79cbd9c20ea8597a2f1d3a6aeb352f`. Actual WebP: 1,168,348 bytes; FFmpeg encoded 75 frames at 25fps, 512×512; SHA-256 `b4f256ca1a8bd45f2f8b8cceb7b808f891dab028a835ab382211bb74a22b39f2`.
+- Exact failure was in the preview Release step: YAML supplied doubled shell continuation characters (`\\`); `gh` reported `\\: syntax error in pattern`. This was not a model-generation failure.
+- Fixed `.github/workflows/cpu-image-to-webp.yml` by removing line continuations from the preview `gh release create` command and invoking it on one line.
+- Fix commit: `d0a07a007db9eb778dfc0b93bc967d078aebda24`.
+- New run and direct Release asset evidence: pending. Status remains PARTIAL until preview Release is verified.
